@@ -222,7 +222,13 @@ def dp_assign(tokens,segs,maxgroup=6,allow_tail=False,legal=True,edge_floor=None
         begl=[[legal_head(tokens[k],segs[i][1]) for k in range(B)] for i in range(M)]
         endl=[[legal_end(tokens[k],segs[i][1]) for k in range(B)] for i in range(M)]
     EDGE_COST=0.15
-    EDGE_BIG=1000.0
+    # A bad edge must be worth moving a seam for, and must not be worth an ayah. At 1000 the
+    # DP bought four-word edge windows with 48 s of the next ayah (wG part 37: ayah 4 took the
+    # first three blocks of ayah 5 to make its tail window match). At maxgroup*SKIP*2 = 0.24 it
+    # prefers a seam one or two blocks away and cannot justify swallowing a whole neighbour,
+    # because that costs a segment score the 0.24 cannot cover. Coverage, not this number, is
+    # what makes a misjoin impossible.
+    EDGE_BIG=float(maxgroup)*SKIP*2
     def edge_pen(i,j,k):
         """A boundary that does not carry the ayah's own tail, or whose segment does not start on
         its first word, is discouraged rather than forbidden: a hard rule refused good parts, a
