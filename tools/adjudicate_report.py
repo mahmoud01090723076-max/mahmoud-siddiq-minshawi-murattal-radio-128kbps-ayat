@@ -1,13 +1,21 @@
 """Count flagged files and their classification across every spans file on a branch.
 
-    python3 tools/adjudicate_report.py --ref origin/main
+    python3 tools/adjudicate_report.py --ref origin/main [--json-out FILE]
 
-Each read block's flagged files are counted once per edition. A file is classified from its
-own `adjudicated` entry when the block has one; otherwise from the block's `flagged_note` or
-`method` text if that text names the file; otherwise it is UNNAMED, which is an open flag.
-Categories are keyword reads of the text, so the output is a count to check, not a verdict.
+A flag is counted once per read block that raised it, so the totals are per edition.
+
+Classification form, recorded per block:
+
+  per_file         the block's `adjudicated` map names the file and states a category
+  block_assertion  the block states one category for all of its flags, and does not name them
+                   one by one. Legal for legacy blocks; from tonight a block assertion must
+                   also list the flagged file names inside the block.
+  open             neither, so nobody has said what this flag is
+
+Categories are keyword reads of the stated text: recogniser, boundary_fault, truncated_read,
+source_gap, unclassified. The output is a count to check against the spans, not a verdict.
 """
-import argparse, json, re, subprocess, sys
+import argparse, json, re, subprocess
 
 
 def sh(c):
@@ -15,7 +23,7 @@ def sh(c):
 
 
 def classify(text):
-    t = text.lower()
+    t = (text or '').lower()
     if 'source gap' in t: return 'source_gap'
     if 'truncat' in t or 'stopped' in t or 'chunk' in t: return 'truncated_read'
     if 'boundary' in t or 'misjoin' in t or 'neighbour' in t or 'neighbor' in t: return 'boundary_fault'
@@ -31,36 +39,37 @@ def main():
     a = ap.parse_args()
     names = [n for n in sh('git ls-tree -r --name-only %s' % a.ref).split()
              if re.match(r'work/spans_.*\.json$', n)]
-    totals = {}
-    rows = []
+    totals, forms, rows = {}, {}, []
     for n in sorted(names):
         d = json.loads(sh('git show %s:%s' % (a.ref, n)) or '{}')
         blocks = [(k, v) for k, v in d.items() if k == 'read' or k.startswith('read_')]
-        counts = {}
-        unnamed = []
+        cats, openf, form_here = {}, [], []
         for k, v in blocks:
-            if not isinstance(v, dict):
+            if not isinstance(v, dict) or not v.get('flagged'):
                 continue
-            prose = ' '.join(str(v.get(x) or '') for x in ('flagged_note', 'method', 'note'))
             adj = v.get('adjudicated') or {}
-            for f in (v.get('flagged') or []):
+            prose = ' '.join(str(v.get(x) or '') for x in ('flagged_note', 'method', 'note'))
+            form = 'per_file' if adj else ('block_assertion' if re.search(
+                r'flagged files are|all flags|every flag', prose, re.I) else 'open')
+            form_here.append((k, form))
+            forms[form] = forms.get(form, 0) + 1
+            block_cat = classify(prose) if form == 'block_assertion' else None
+            for f in v['flagged']:
                 if f in adj:
                     c = classify(str(adj[f]))
+                elif block_cat:
+                    c = block_cat
                 else:
-                    stem = f.replace('.mp3', '')
-                    if stem in prose or f in prose:
-                        i = prose.find(stem)
-                        c = classify(prose[max(0, i - 60):i + 260])
-                    else:
-                        c = 'unnamed'
-                        unnamed.append((k, f))
-                counts[c] = counts.get(c, 0) + 1
+                    c = 'open'
+                    openf.append((k, f))
+                cats[c] = cats.get(c, 0) + 1
                 totals[c] = totals.get(c, 0) + 1
-        rows.append({'spans': n, 'surah': d.get('surah'), 'flagged': sum(counts.values()),
-                     'by_category': counts, 'unnamed': unnamed})
-    print(json.dumps({'totals': totals, 'files': rows}, ensure_ascii=False, indent=1))
+        rows.append({'spans': n, 'surah': d.get('surah'), 'by_category': cats,
+                     'forms': form_here, 'open': openf})
+    out = {'totals': totals, 'block_forms': forms, 'files': rows}
+    print(json.dumps(out, ensure_ascii=False, indent=1))
     if a.json_out:
-        json.dump({'totals': totals, 'files': rows}, open(a.json_out, 'w'), ensure_ascii=False, indent=1)
+        json.dump(out, open(a.json_out, 'w'), ensure_ascii=False, indent=1)
 
 
 main()
