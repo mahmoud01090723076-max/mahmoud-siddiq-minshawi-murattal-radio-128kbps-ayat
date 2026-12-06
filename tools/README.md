@@ -208,6 +208,24 @@ are on main. Running this script on 108 with `--t0 1440.630 --t1 1462.575` repro
 the hand cut exactly: same three joins (1446.940, 1453.170, 1457.345), same span table,
 same deltas 0, 0, +1, -1. That is the regression test.
 
+## A clean read is not coverage
+
+Whole-file ASR under-reports in the middle of a file, not only at its tail. A file was found
+whose transcript dropped a five-word interior run, the clause "أذلة على المؤمنين أعزة على
+الكافرين", which sits at 26.80-31.96 s of audio that is correct. Every edge number was zero,
+tail_gap 0.32 s and the letter ratio 0.974. It passed every check in this document.
+
+Two consequences, both now required:
+
+- Every span row carries the transcript's word count and the ayah's expected token count from
+  `text_tokens.json`, per file and per edition. A verdict is not evidence. A count can be
+  audited after the fact, and 105 flags left unclosed across the merged ranges show what a
+  verdict alone is worth.
+- A clean whole-file read is not sufficient. A file whose transcript is short against its own
+  ayah gets a windowed re-read of the missing region before it is called clean. The only way to
+  see a dropped interior run is to compare the transcript with the ayah rather than with the
+  file's edges, which is what readcheck's last-speech-end test does and why it cannot see this.
+
 ## The merge gate, as applied
 
 A branch reaches main only when every one of these holds. They are checked against the
