@@ -1361,20 +1361,24 @@
  "read_128": {
   "edition": "128 and 64",
   "files_read": 61,
-  "clean": 61,
-  "flagged": [],
+  "clean": 60,
+  "flagged": [
+   "051009.mp3"
+  ],
   "chunked": 0,
-  "method": "whole-file ASR with word timestamps (faster-whisper small); chunk re-read when the transcript stopped more than 2.2 s before the file end; every file read in both editions",
-  "flagged_note": "none"
+  "method": "whole-file ASR (faster-whisper small) via readcheck.py coverage read against last speech end, plus a letter-level edge read (joined-letter alignment: ratio, extra or missing letters at head and tail); every file in both editions; 0 chunked, 0 verdict changes",
+  "flagged_note": "051009 heard as يفاكوا عنه من اوفك for يؤفك عنه من أفك: the opening word is garbled by the recogniser and the rest is the ayah's own words, no neighbouring ayah's words at either edge. Found by the letter-level edge read, missed by the looser first/last-token read. readcheck.py coverage read: 0 chunked, 0 verdict changes."
  },
  "read_64": {
   "edition": "128 and 64",
   "files_read": 61,
-  "clean": 61,
-  "flagged": [],
+  "clean": 60,
+  "flagged": [
+   "051009.mp3"
+  ],
   "chunked": 0,
-  "method": "whole-file ASR with word timestamps (faster-whisper small); chunk re-read when the transcript stopped more than 2.2 s before the file end; every file read in both editions",
-  "flagged_note": "none"
+  "method": "whole-file ASR (faster-whisper small) via readcheck.py coverage read against last speech end, plus a letter-level edge read (joined-letter alignment: ratio, extra or missing letters at head and tail); every file in both editions; 0 chunked, 0 verdict changes",
+  "flagged_note": "051009 heard as يفاكوا عنه من اوفك for يؤفك عنه من أفك: the opening word is garbled by the recogniser and the rest is the ayah's own words, no neighbouring ayah's words at either edge. Found by the letter-level edge read, missed by the looser first/last-token read. readcheck.py coverage read: 0 chunked, 0 verdict changes."
  },
  "read_editions": {
   "128": 61,
