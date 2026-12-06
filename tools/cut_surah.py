@@ -167,6 +167,18 @@ def _tail_match(heard_words, ref_words, window=4):
     if r in seg: return True
     return difflib.SequenceMatcher(None,seg,r).ratio()>=0.7
 
+def edge_sim(heard_words, ref_words, which):
+    """Letter similarity between what was heard at a boundary and the words it should carry:
+    the ayah's last two words for a tail, the next ayah's first word for a head."""
+    refs=[w for w in ref_words if w]
+    if not refs or not heard_words: return 1.0
+    r=_letters(refs[-2:] if which=='tail' else refs[:1])
+    h=_letters(heard_words)
+    if not r or not h: return 1.0
+    seg=h[-max(len(r)+4,6):] if which=='tail' else h[:max(len(r)+6,8)]
+    if r in seg: return 1.0
+    return difflib.SequenceMatcher(None,seg,r).ratio()
+
 def legal_head(tokblock,ref):
     """A segment may begin only at a block whose ASR head carries the ayah's first word.
     wB's 003075 ended on بلى, which is 003076's first word."""

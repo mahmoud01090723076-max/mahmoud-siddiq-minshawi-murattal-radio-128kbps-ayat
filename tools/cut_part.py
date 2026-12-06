@@ -120,6 +120,8 @@ def main():
                     help='refuse when a segment holds this many consecutive words that sit in a '
                          'neighbouring ayah and nowhere in its own; 4 fires on 43 of 109 segments '
                          'of the known-good part 34 because ayat repeat phrases, so it is off')
+    ap.add_argument('--edge-report', dest='edge_report', action='store_true',
+                    help='write edge_report.json: letter similarity at every boundary')
     ap.add_argument('--surahs')
     ap.add_argument('--dry', action='store_true')
     ap.add_argument('--tokens', help='ASR token cache keyed by block times; resumes a part')
@@ -324,6 +326,24 @@ def main():
     # at 0.898 and pushed the leftover blocks into the next ayah, so 002062 opened on its
     # neighbour's last phrase with every score high. A score cannot see a short transcript;
     # coverage of the ayah's own reference words can.
+    if getattr(a, 'edge_report', False):
+        rep = []
+        for i, (g0, g1) in enumerate(groups):
+            ref = segs[i][1]
+            endw = list(toks2[g1])[-4:]
+            headw = list(toks2[g0])[:4]
+            nxt = ref
+            rep.append({'ayah': segs[i][0],
+                        'tail_sim': round(CS.edge_sim(endw, ref, 'tail'), 3),
+                        'head_sim': round(CS.edge_sim(headw, nxt, 'head'), 3),
+                        'score': round(scores[i], 3),
+                        'tail_heard': ' '.join(endw), 'ref_tail': ' '.join(ref[-2:]),
+                        'head_heard': ' '.join(headw), 'ref_head': ' '.join(nxt[:1])})
+        json.dump(rep, open(os.path.join(a.out, 'edge_report.json'), 'w'), ensure_ascii=False, indent=1)
+        lo = [r for r in rep if r['tail_sim'] < 0.6 or r['head_sim'] < 0.6]
+        print(f'  edge report: {len(lo)} of {len(rep)} boundaries under 0.6 '
+              f'(min tail {min(r["tail_sim"] for r in rep):.2f})')
+
     weak_cov = []
     for i, (g0, g1) in enumerate(groups):
         if segs[i][0].endswith('000'):
