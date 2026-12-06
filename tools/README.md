@@ -75,7 +75,9 @@ never produces a fat final file. You do not need to cut the following surah as w
    The grid starts at the default 0.8 s and only goes finer when it has to: if any ordinary
    ayah scores below the 0.34 floor, or the opening block still carries the isti'adha, or
    the last block carries صدق الله العظيم together with ayah text, the same run is retried
-   at 0.6, 0.45, 0.3, 0.2, 0.15 s and the first grid that clears everything is the one used.
+   at 0.6 and 0.45 s and the first grid that clears everything is the one used. The ladder
+   stops at 0.45 s and refuses below it: on part 59 a 0.30 s grid split mid-word
+   ("فسب|اح", "بذك|ارب"), and a refusal is better than a cut inside a word.
    Coarsest first, never finest first: a part that is healthy at 0.8 s is never touched.
    Every split is at a measured quiet run, and the run's own midpoint stays the join, so a
    boundary is never placed by anything but a pause. `--gap N` forces one grid instead.
@@ -101,9 +103,14 @@ never produces a fat final file. You do not need to cut the following surah as w
    run one stream at a time. Do not parallelise it.
 3. Assigns consecutive blocks to consecutive segments (basmala, then each ayah) with a
    monotone DP: cost is 1 - word-overlap ratio, plus 0.02 per extra block in a group.
-4. Scores each segment as F1 over both directions (how much of the ayah is heard, and how
-   much of what is heard belongs to it). Recall alone could only rise as a group of blocks
-   grew, so the DP was rewarded for swallowing the next ayah; F1 prices the extra blocks.
+4. Scores each segment as letter-level F1 over both directions (how much of the ayah's
+   letters are heard, and how much of what is heard belongs to it). Two reasons it is
+   letters and not words: recall alone could only rise as a group of blocks grew, so the DP
+   was rewarded for swallowing the next ayah, and a token-overlap score cannot see a merged
+   or split word ("بلهم" for بل هم, "بيرق" for في رق), which read two correct ayat as 0.333
+   and 0.0. Letter F1 keeps the precision side that stops the swallow. Its known blind spot:
+   a block that matches nothing still earns credit for shared letters, so a recognizer
+   degeneration on a muqatta letter name can be absorbed by its neighbour instead of failing.
    Refuses to cut if any segment scores below 0.34. The basmala is the exception and is
    scored on its own rule: threshold 0.5, and at most 2 blocks (one when the surah
    starts mid-part, two when the part's opening basmala is preceded by the isti'adha).
