@@ -216,6 +216,12 @@ def dp_assign(tokens,segs,maxgroup=6,allow_tail=False,legal=True,edge_floor=None
     Groups are capped at maxgroup blocks so a long ayah cannot swallow a whole surah."""
     B=len(tokens); M=len(segs)
     if B<M: return None
+    # The cap on how many blocks one ayah may take is a function of the ayah's own length, not
+    # a flat number. A flat 6 could not represent the 78-word opening of Al-Muzzammil at any
+    # grid: 073020 needs 12 blocks at 0.45 s and the search was forbidden to reach them, so
+    # coverage refused a cut that was right. ceil(words/8)+2 is tight where the ayah is short
+    # (3 words -> 3 blocks) and loose where it is long (78 words -> 12).
+    _mg=[max(2, -(-len([w for w in seg[1] if w])//8)+2) for seg in segs]
     INF=1e9
     best=[[INF]*B for _ in range(M)]; back=[[-1]*B for _ in range(M)]
     if legal:
@@ -258,12 +264,12 @@ def dp_assign(tokens,segs,maxgroup=6,allow_tail=False,legal=True,edge_floor=None
             if edge_sim(tokens[j][:4],segs[i][1],'head')<edge_floor: bad+=1
             if bad: return (1.0-seg_score(tokens[j:k+1],segs[i][1])) + SKIP*(k-j) + EDGE_BIG*bad
         return (1.0-seg_score(tokens[j:k+1],segs[i][1])) + SKIP*(k-j) + edge_pen(i,j,k)
-    for k in range(min(B,maxgroup)):
+    for k in range(min(B,_mg[0])):
         best[0][k]=cost(0,0,k)
     for i in range(1,M):
         for j in range(B):
             if best[i-1][j]>=INF: continue
-            for k in range(j+1,min(B,j+1+maxgroup)):
+            for k in range(j+1,min(B,j+1+_mg[i])):
                 c=best[i-1][j]+cost(i,j+1,k)
                 if c<best[i][k]: best[i][k]=c; back[i][k]=j
     # With a slice, the part usually continues past the last ayah the slice owns, so the
