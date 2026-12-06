@@ -197,3 +197,26 @@ Surah 108 الكوثر and surah 001 الفاتحة were cut by hand before this
 are on main. Running this script on 108 with `--t0 1440.630 --t1 1462.575` reproduces
 the hand cut exactly: same three joins (1446.940, 1453.170, 1457.345), same span table,
 same deltas 0, 0, +1, -1. That is the regression test.
+
+## The merge gate, as applied
+
+A branch reaches main only when every one of these holds. They are checked against the
+branch and its artefacts, never against the cutter's message.
+
+1. Changed paths against current main are additions only, inside the surahs the branch
+   claims, contiguous, with no deletions.
+2. Every added file reads 44100 stereo from its own frame header, and its decoded sample
+   count is within 48 samples of its plan span.
+3. Its span table carries, per file and per edition, rate, channels, decoded samples and
+   delta - required for anything cut from 5f1c47d0 on; for older parts the gate reads the
+   four from the audio instead.
+4. `split_edges` is empty, or every entry is explained.
+5. Every dropped opening block is named with both scores and classifies as isti'adha or
+   basmala; `head_scan` shows the decision for every block the scan looked at.
+6. Letter recall of each ayah's own reference letters is at or above 0.6 for every segment.
+7. Every file is read whole in both editions, with the count stated in the span table's
+   `read` block, and a file whose transcript stops more than 1.5 s before its last speech
+   end counts as unread until it is re-read in overlapping chunks (`readcheck.py`).
+
+A branch that arrives without a read count and a grid waits, whatever else is right
+about it.
