@@ -84,13 +84,20 @@ never produces a fat final file. You do not need to cut the following surah as w
    scored on its own rule: threshold 0.5, and at most 2 blocks (one when the surah
    starts mid-part, two when the part's opening basmala is preceded by the isti'adha).
    A 0.00 basmala score never passes silently.
-5. Places each join at the midpoint of the measured quiet run nearest the block
-   boundary (`tools/joincut.py`). If no quiet run is found at a join, it refuses.
+5. Places each join at the midpoint of the measured quiet run that lies inside the gap
+   the two blocks leave (`tools/joincut.py`). Candidates are confined to that gap, so a
+   quieter dip inside a speech block is never a candidate, however low its mean; the
+   longest run in the gap wins, tie-broken by the lowest mean. If the gap holds no quiet
+   run, it refuses rather than moving the cut somewhere else.
 6. Cuts both editions with ffmpeg at 44100 stereo, and writes the span table with plan
    span, decoded sample count, delta, header rate and channels per file.
 
 Exit code 2 means refused; the reason is in `DIR/refuse.json`. A refusal is a report,
 not a failure to work around — send it back rather than forcing a cut.
+
+The opening scan that drops the part's isti'adha looks at every block in the part, not a
+fixed head window, so a part that opens mid-surah cannot be mis-dropped. `--t0` and `--t1`
+still override the part's own edges when a part genuinely needs hand boundaries.
 
 ## Text
 
