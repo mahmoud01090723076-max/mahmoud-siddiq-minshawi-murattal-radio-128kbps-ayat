@@ -28,6 +28,66 @@ def _sim(x,y):
     # unmemoised ratio() makes a part-sized DP run for minutes.
     import difflib
     return difflib.SequenceMatcher(None,x,y).ratio()
+MUQ_ALPHABET='المصركهيعطسحقن'
+MUQ_NAMES=[('الف','ا'),('لام','ل'),('ميم','م'),('صاد','ص'),
+ ('را','ر'),('كاف','ك'),('ها','ه'),('يا','ي'),('عين','ع'),
+ ('طا','ط'),('سين','س'),('حا','ح'),('قاف','ق'),('نون','ن')]
+MUQ_MIN_SCORE=0.5
+
+def is_muq(seg_words):
+    """A disjoint-letters ayah: one short word drawn only from the muqatta'at alphabet."""
+    if len(seg_words)!=1: return False
+    w=seg_words[0]
+    return 1<=len(w)<=5 and all(c in MUQ_ALPHABET for c in w)
+
+def _letters(tok):
+    if not isinstance(tok,str): tok=' '.join(tok)
+    """Spoken letters of a muqatta'at token: names (الف لام) or bare letters, mixed and fused."""
+    seq=[];i=0
+    while i<len(tok):
+        for name,ch in MUQ_NAMES:
+            if tok.startswith(name,i): seq.append(ch); i+=len(name); break
+        else:
+            ch=tok[i]
+            if ch in MUQ_ALPHABET: seq.append(ch)
+            i+=1
+    return seq
+
+def muq_report(acc_lists,seg_words):
+    """(matched letters, expected letters, heard letters). The refusal message prints these,
+    so a file that opens on the wrong letters cannot pass quietly."""
+    exp=_letters(seg_words[0])
+    got=[c for t in acc_lists for c in _letters(t if isinstance(t,str) else ' '.join(t))]
+    prev=[0]*(len(got)+1)
+    for a in exp:
+        cur=[0]
+        for j,b in enumerate(got):
+            cur.append(prev[j]+1 if a==b else max(prev[j+1],cur[j]))
+        prev=cur
+    return prev[-1],exp,got
+
+def muq_score(block_words,seg_words):
+    """Letter-level score. The reciter spells the letters out and the ASR may fuse or split
+    the names, so word overlap is always zero here; compare the letter sequence instead."""
+    exp=_letters(seg_words[0])
+    got=[]
+    for t in block_words: got+=_letters(t)
+    if not exp: return 0.0
+    # longest common subsequence over letters
+    prev=[0]*(len(got)+1)
+    for a in exp:
+        cur=[0]
+        for j,b in enumerate(got):
+            cur.append(prev[j]+1 if a==b else max(prev[j+1],cur[j]))
+        prev=cur
+    return prev[-1]/len(exp)
+
+def seg_score(acc_lists,seg_words):
+    """One place where a segment is scored, so the DP and the refusal check cannot disagree."""
+    flat=[w for t in acc_lists for w in t]
+    if is_muq(seg_words): return muq_score(flat,seg_words)
+    return overlap_fuzzy(flat,seg_words)/max(len(seg_words),1)
+
 def overlap_fuzzy(block_words,seg_words,thr=0.75):
     from collections import Counter
     c=Counter(block_words); used=Counter(); hit=0
@@ -50,9 +110,7 @@ def dp_assign(tokens,segs,maxgroup=6):
     INF=1e9
     best=[[INF]*B for _ in range(M)]; back=[[-1]*B for _ in range(M)]
     def cost(i,j,k):
-        acc=[]
-        for b in range(j,k+1): acc=acc+tokens[b]
-        return (1.0-overlap_fuzzy(acc,segs[i][1])/max(len(segs[i][1]),1)) + SKIP*(k-j)
+        return (1.0-seg_score(tokens[j:k+1],segs[i][1])) + SKIP*(k-j)
     for k in range(min(B,maxgroup)):
         best[0][k]=cost(0,0,k)
     for i in range(1,M):
@@ -71,9 +129,7 @@ def dp_assign(tokens,segs,maxgroup=6):
     groups.reverse()
     scores=[]
     for i,(j,k) in enumerate(groups):
-        acc=[]
-        for b in range(j,k+1): acc=acc+tokens[b]
-        scores.append(overlap_fuzzy(acc,segs[i][1])/max(len(segs[i][1]),1))
+        scores.append(seg_score(tokens[j:k+1],segs[i][1]))
     return groups,scores
 def main():
     ap=argparse.ArgumentParser()
@@ -110,6 +166,12 @@ def main():
         if is_basmala(i):
             print(f'  basmala segment {segs[i][0]}: score {scores[i]:.3f}, {nb} block(s), threshold 0.5')
             if nb>2: weak.append((segs[i][0],'basmala spread over %d blocks'%nb))
+        if is_muq(segs[i][1]):
+            m,exp,got=muq_report(toks[groups[i][0]:groups[i][1]+1],segs[i][1])
+            print("  muqatta'at %s: %d/%d letters matched, expected %s, heard %s over %d block(s)"%(
+                segs[i][0],m,len(exp),' '.join(exp),' '.join(got),nb))
+            if m<len(exp): weak.append((segs[i][0],'muq letters %d/%d'%(m,len(exp))))
+            continue
         if scores[i]<thr: weak.append((segs[i][0],round(scores[i],3)))
     print('scores min',round(min(scores),3),'weak',weak)
     if weak:

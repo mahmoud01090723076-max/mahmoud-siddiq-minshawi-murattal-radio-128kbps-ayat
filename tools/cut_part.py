@@ -119,6 +119,13 @@ def main():
         nb = groups[i][1] - groups[i][0] + 1
         if isb and nb > 2:
             weak.append((segs[i][0], 'basmala over %d blocks' % nb))
+        if CS.is_muq(segs[i][1]):
+            m, exp, got = CS.muq_report(toks[groups[i][0]:groups[i][1] + 1], segs[i][1])
+            print("  muqatta'at %s: %d/%d letters matched, expected %s, heard %s over %d block(s)" % (
+                segs[i][0], m, len(exp), ' '.join(exp), ' '.join(got), nb))
+            if m < len(exp):
+                weak.append((segs[i][0], 'muq letters %d/%d' % (m, len(exp))))
+            continue
         if scores[i] < thr:
             weak.append((segs[i][0], round(scores[i], 3)))
     print('min score', round(min(scores), 3), 'weak', weak)
