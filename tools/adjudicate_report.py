@@ -23,12 +23,18 @@ def sh(c):
 
 
 def classify(text):
+    """Read a category off a stated sentence. Negations are stripped first, because the common
+    block assertion is "recogniser word-splits at a correct boundary; none truncated" and a
+    plain keyword scan reads that as a boundary fault."""
     t = (text or '').lower()
+    for neg in ('at a correct boundary', 'correct boundary', 'none truncated',
+                'nothing truncated', 'not truncated', 'no boundary fault', '0 truncated'):
+        t = t.replace(neg, ' ')
     if 'source gap' in t: return 'source_gap'
+    if 'recognis' in t or 'recognizer' in t or 'heard' in t or 'mangl' in t or 'respell' in t \
+       or 'cleared' in t or 'word-split' in t: return 'recogniser'
     if 'truncat' in t or 'stopped' in t or 'chunk' in t: return 'truncated_read'
     if 'boundary' in t or 'misjoin' in t or 'neighbour' in t or 'neighbor' in t: return 'boundary_fault'
-    if 'recognis' in t or 'recognizer' in t or 'heard' in t or 'mangl' in t or 'respell' in t \
-       or 'cleared' in t or 'split' in t: return 'recogniser'
     return 'unclassified'
 
 
@@ -49,11 +55,14 @@ def main():
                 continue
             adj = v.get('adjudicated') or {}
             prose = ' '.join(str(v.get(x) or '') for x in ('flagged_note', 'method', 'note'))
-            form = 'per_file' if adj else ('block_assertion' if re.search(
-                r'flagged files are|all flags|every flag', prose, re.I) else 'open')
+            first = re.split(r'[;.]', prose.strip())[0] if prose.strip() else ''
+            states_category = classify(first) != 'unclassified'
+            form = 'per_file' if adj else (
+                'block_assertion' if states_category and not any(
+                    f.replace('.mp3', '') in prose for f in v['flagged']) else 'open')
             form_here.append((k, form))
             forms[form] = forms.get(form, 0) + 1
-            block_cat = classify(prose) if form == 'block_assertion' else None
+            block_cat = classify(first) if form == 'block_assertion' else None
             for f in v['flagged']:
                 if f in adj:
                     c = classify(str(adj[f]))
