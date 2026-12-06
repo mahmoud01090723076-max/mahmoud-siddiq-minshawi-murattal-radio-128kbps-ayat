@@ -103,10 +103,13 @@ def main():
         return 2
     if start:
         print(f'  dropped {start} opening block(s) before {segs[0][0]}')
+    prev_end = blks[start - 1][1] if start else t0
     blks = blks[start:]
     toks = toks[start:]
 
-    r = CS.dp_assign(toks, segs)
+    segs_all = segments_for_part(p, None)
+    tail_allowed = bool(only) and bool(segs) and bool(segs_all) and segs[-1][0] != segs_all[-1][0]
+    r = CS.dp_assign(toks, segs, allow_tail=tail_allowed)
     if r is None:
         json.dump({'refused': 'no assignment'}, open(os.path.join(a.out, 'refuse.json'), 'w'))
         print('REFUSE no assignment')
@@ -138,7 +141,7 @@ def main():
     # part the opening recitation as well: on part 35 that made 019063 22.8 s against a
     # delivered 11.2 s.
     if start:
-        hint = (blks[0][0] + blks[1][0]) / 2 if len(blks) > 1 else blks[0][0]
+        hint = (prev_end + blks[0][0]) / 2
         pr = joincut.pick(a.part, hint)
         bounds = [pr['mid'] if pr else t0]
     else:
@@ -150,7 +153,18 @@ def main():
             print('REFUSE no quiet run at join', segs[i][0], segs[i + 1][0])
             return 2
         bounds.append(pr['mid'])
-    bounds.append(t1)
+    if tail_allowed:
+        # The slice's last ayah ends at the measured join to the next ayah in the map, even
+        # when that ayah belongs to a surah outside the slice and even at the part's edge.
+        last = groups[-1][1]
+        if last + 1 < len(blks):
+            hint = (blks[last][1] + blks[last + 1][0]) / 2
+            pr = joincut.pick(a.part, hint)
+            bounds.append(pr['mid'] if pr else t1)
+        else:
+            bounds.append(t1)
+    else:
+        bounds.append(t1)
 
     # Decode the master once and cut every ayah from that PCM wav. Cutting straight from
     # the mp3 decodes it from sample 0 for every file, so a file at minute 25 of a part

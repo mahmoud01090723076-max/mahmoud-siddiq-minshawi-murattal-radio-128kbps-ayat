@@ -101,7 +101,7 @@ def overlap_fuzzy(block_words,seg_words,thr=0.75):
             if r>best: best=r; bw=v
         if bw is not None and best>=thr: used[bw]+=1; hit+=1
     return hit
-def dp_assign(tokens,segs,maxgroup=6):
+def dp_assign(tokens,segs,maxgroup=6,allow_tail=False):
     """Monotone DP: consecutive blocks -> consecutive segments, every segment non-empty.
     cost(segment i, blocks j..k) = 1 - overlap_ratio + SKIP*(k-j).
     Groups are capped at maxgroup blocks so a long ayah cannot swallow a whole surah."""
@@ -119,8 +119,15 @@ def dp_assign(tokens,segs,maxgroup=6):
             for k in range(j+1,min(B,j+1+maxgroup)):
                 c=best[i-1][j]+cost(i,j+1,k)
                 if c<best[i][k]: best[i][k]=c; back[i][k]=j
-    if best[M-1][B-1]>=INF: return None
-    groups=[]; k=B-1
+    # With a slice, the part usually continues past the last ayah the slice owns, so the
+    # DP must be allowed to leave the trailing blocks unassigned. Forced to consume them,
+    # the last ayah swallowed the whole next surah (part 51: 037182 took 038:1-70).
+    if allow_tail:
+        k=min(range(B),key=lambda x:best[M-1][x])
+    else:
+        k=B-1
+    if best[M-1][k]>=INF: return None
+    groups=[]
     for i in range(M-1,0,-1):
         j=back[i][k]
         if j<0: return None

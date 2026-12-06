@@ -36,6 +36,39 @@ Fixed, and not a worker's choice to tidy:
   first file.
 - صدق الله العظيم appears only at the end of An-Nas (114), inside 114006.
 
+## Requirements and speed
+
+    pip install faster-whisper
+
+The model downloads on first use into the box's own cache, so each box pays for it once.
+ASR is CPU-only, int8, `small`, language `ar`, one block at a time.
+
+Measured on a 1-CPU box, on the same eight blocks (81.7 s of audio):
+
+| model | s per block | RTF (ASR s per audio s) | ASR per minute of audio |
+|-------|-------------|-------------------------|-------------------------|
+| small | 3.8         | 0.369                   | 22 s                    |
+| base  | 1.3         | 0.124                   | 7 s                     |
+| tiny  | 0.6         | 0.059                   | 4 s                     |
+
+Only `small` is validated. `base` and `tiny` are 3x and 6x faster and visibly worse: on a
+test ayah `small` gave "تكاد السماوات يتفطن منه وتنشق الارض وتخر", `base` dropped and
+mangled words, `tiny` more so. Do not switch the model to make a box go faster, and never
+lower the 0.34 floor to fit a model. If a box is slow, report its rate; a 9x slower box is
+a box problem.
+
+A part is about 28 minutes of audio, so expect about 10-11 minutes of ASR at `small`, and
+a full part fits one 35-minute run. On a much slower box, run with `--tokens CACHE` and
+resume: the cache holds one entry per block and every run continues where the last one
+stopped, so no work is lost when a call is cut short.
+
+## Slicing a part
+
+`--surahs 37-38` cuts only those surahs from a part. The last ayah of the slice ends at
+the measured join to the next ayah in the map, even when that ayah belongs to a surah
+outside the slice, and even when it is not the last ayah of the part. A slice therefore
+never produces a fat final file. You do not need to cut the following surah as well.
+
 ## What it does
 
 1. Splits the region into speech blocks at quiet runs of 0.8 s or more
