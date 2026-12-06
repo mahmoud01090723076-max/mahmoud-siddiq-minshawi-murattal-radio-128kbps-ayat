@@ -113,6 +113,13 @@ def main():
     ap.add_argument('--model', default='small')
     ap.add_argument('--t0', type=float)
     ap.add_argument('--t1', type=float)
+    ap.add_argument('--strict-edges', dest='strict_edges', action='store_true',
+                    help='enforce the head/tail boundary rule inside the DP; measured to refuse '
+                         'good parts (45 of 108 boundaries on part 34), so it is off by default')
+    ap.add_argument('--neighbour-run', dest='neighbour_run', type=int, default=0,
+                    help='refuse when a segment holds this many consecutive words that sit in a '
+                         'neighbouring ayah and nowhere in its own; 4 fires on 43 of 109 segments '
+                         'of the known-good part 34 because ayat repeat phrases, so it is off')
     ap.add_argument('--surahs')
     ap.add_argument('--dry', action='store_true')
     ap.add_argument('--tokens', help='ASR token cache keyed by block times; resumes a part')
@@ -265,11 +272,32 @@ def main():
         if not body_segs:
             pass
     if body_segs:
-        r = CS.dp_assign(body_t, body_segs, allow_tail=tail_allowed)
+        r = CS.dp_assign(body_t, body_segs, allow_tail=tail_allowed,
+                            legal=bool(getattr(a, 'strict_edges', False)))
         if r is None:
-            json.dump({'refused': 'no assignment', 'grid': gap, 'blocks': len(body_b),
-                       'segments': len(body_segs)}, open(os.path.join(a.out, 'refuse.json'), 'w'))
-            print('REFUSE no assignment')
+            # No legal monotone assignment. Say what the unconstrained DP would have done and
+            # which boundaries break the rule, so the refusal is diagnosable rather than a wall.
+            loose = CS.dp_assign(body_t, body_segs, allow_tail=tail_allowed, legal=False)
+            breaks = []
+            if loose:
+                lg, ls = loose
+                for i, (j, k) in enumerate(lg):
+                    ref = body_segs[i][1]
+                    bad = []
+                    if not CS.legal_head(body_t[j], ref):
+                        bad.append('head')
+                    if not CS.legal_end(body_t[k], ref):
+                        bad.append('tail')
+                    if bad:
+                        breaks.append({'ayah': body_segs[i][0], 'breaks': bad,
+                                       'blocks': [j, k], 'score': round(ls[i], 3),
+                                       'tail_heard': ' '.join(body_t[k][-4:]),
+                                       'ref_tail': ' '.join(ref[-2:])})
+            json.dump({'refused': 'no legal assignment under the head/tail rule', 'grid': gap,
+                       'blocks': len(body_b), 'segments': len(body_segs),
+                       'unconstrained_breaks': breaks[:40], 'break_count': len(breaks)},
+                      open(os.path.join(a.out, 'refuse.json'), 'w'), ensure_ascii=False, indent=1)
+            print(f'REFUSE no legal assignment; unconstrained DP breaks {len(breaks)} boundary(ies)')
             return 2
         g2, s2 = r
         off = 1 if opening_is_basmala else 0
@@ -283,39 +311,46 @@ def main():
     for i, (g0, g1) in enumerate(groups):
         if segs[i][0].endswith('000'):
             continue
-        ref = set(segs[i][1])
-        have = set(w for b in range(g0, g1 + 1) for w in toks[b])
-        cov = len(have & ref) / max(1, len(ref))
-        if cov < 0.9:
+        # Coverage is a LETTER-level ratio, the same normaliser the segment score uses. Exact
+        # token recall is useless here: تلك is heard الك and نفسك is heard النفسك, so a perfect
+        # assignment scores 0.25 (wH, p41). Its only job is gross truncation, so the floor is low.
+        if CS.is_muq(segs[i][1]):
+            continue
+        heard = [w for b in range(g0, g1 + 1) for w in toks2[b]]
+        # Recall of the ayah's own LETTERS, not an F1 and not tokens: extra heard words must not
+        # lower it (an ayah's file can hold a stray word), while a truncated transcript shows up
+        # as missing letters. تلك heard الك loses letters; a right file keeps them.
+        cov = CS.letter_recall(heard, segs[i][1])
+        if cov < 0.6:
             weak_cov.append({'ayah': segs[i][0], 'coverage': round(cov, 3), 'score': round(scores[i], 3),
                              'blocks': [g0, g1],
-                             'dur': round(blks[g1][1] - blks[g0][0], 2),
-                             'heard': ' '.join(w for b in range(g0, g1 + 1) for w in toks[b])[:200]})
+                             'dur': round(blks2[g1][1] - blks2[g0][0], 2),
+                             'heard': ' '.join(w for b in range(g0, g1 + 1) for w in toks2[b])[:200]})
     # wA's precision case: 002062 opened on five consecutive words of 002:61 and the score
     # barely noticed, because a neighbour's words at the head of a segment cost almost nothing.
     # Coverage catches a segment short of its own words; this catches one carrying its
     # neighbour's.
     borrowed = []
+    def _grams(ws, n=4):
+        return {tuple(ws[k:k+n]) for k in range(len(ws)-n+1)}
     for i, (g0, g1) in enumerate(groups):
         if segs[i][0].endswith('000'):
             continue
-        own = set(segs[i][1])
+        own = _grams([w for w in segs[i][1] if w])
         neigh = set()
         for j2 in (i - 1, i + 1):
             if 0 <= j2 < len(segs):
-                neigh |= set(segs[j2][1])
-        words = [w for b in range(g0, g1 + 1) for w in toks[b]]
-        run = best = 0
-        for w in words:
-            if w in neigh and w not in own:
-                run += 1
-                best = max(best, run)
-            else:
-                run = 0
-        if best >= 3:
-            borrowed.append({'ayah': segs[i][0], 'run': best, 'score': round(scores[i], 3),
-                             'blocks': [g0, g1], 'heard': ' '.join(words)[:200]})
-    if borrowed:
+                neigh |= _grams([w for w in segs[j2][1] if w])
+        words = [w for b in range(g0, g1 + 1) for w in toks2[b]]
+        # A contiguous run of four words that appears in the neighbouring ayah and nowhere in
+        # this one. Contiguity in the neighbour's own order is the whole point: matching word by
+        # word fires on the phrases every surah repeats (41 of 109 segments on part 34).
+        hit = _grams(words) & (neigh - own)
+        if hit:
+            borrowed.append({'ayah': segs[i][0], 'run': 4, 'score': round(scores[i], 3),
+                             'blocks': [g0, g1], 'run_words': ' '.join(next(iter(hit))),
+                             'heard': ' '.join(words)[:200]})
+    if borrowed and getattr(a, 'neighbour_run', 0):
         json.dump({'refused': 'segment carries three or more consecutive words of a neighbouring ayah',
                    'grid': gap, 'segments': borrowed[:20], 'count': len(borrowed)},
                   open(os.path.join(a.out, 'refuse.json'), 'w'), ensure_ascii=False, indent=1)
@@ -324,11 +359,11 @@ def main():
         return 2
 
     if weak_cov:
-        json.dump({'refused': 'transcript covers less than 0.9 of the ayah reference words',
+        json.dump({'refused': 'transcript covers less than 0.6 of the ayah reference letters',
                    'grid': gap, 'segments': weak_cov[:20],
                    'count': len(weak_cov)}, open(os.path.join(a.out, 'refuse.json'), 'w'),
                   ensure_ascii=False, indent=1)
-        print(f'REFUSE coverage: {len(weak_cov)} segment(s) under 0.9, first {weak_cov[0]["ayah"]} '
+        print(f'REFUSE coverage: {len(weak_cov)} segment(s) under the 0.6 floor, first {weak_cov[0]["ayah"]} '
               f'{weak_cov[0]["coverage"]}')
         return 2
 

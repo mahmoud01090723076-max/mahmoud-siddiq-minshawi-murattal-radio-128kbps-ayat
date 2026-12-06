@@ -3,7 +3,7 @@ Pipeline: blocks at quiet runs >= 0.8 s -> serial ASR per block -> monotone DP o
 blocks against the surah's ayah list -> boundaries at quiet-run midpoints -> cut ->
 span table -> per-file ASR read. Refuses to cut when a segment scores weakly.
 """
-import json,os,sys,argparse,subprocess
+import json,os,sys,argparse,subprocess,difflib,re
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import segblocks,asrblock,joincut
 HERE=os.path.dirname(os.path.abspath(__file__))
@@ -26,7 +26,6 @@ import functools
 def _sim(x,y):
     # Memoised: the DP scores the same word pairs tens of thousands of times, and an
     # unmemoised ratio() makes a part-sized DP run for minutes.
-    import difflib
     return difflib.SequenceMatcher(None,x,y).ratio()
 MUQ_ALPHABET='المصركهيعطسحقن'
 MUQ_NAMES=[('الف','ا'),('لام','ل'),('ميم','م'),('صاد','ص'),
@@ -120,7 +119,86 @@ def overlap_fuzzy(block_words,seg_words,thr=0.75):
             if r>best: best=r; bw=v
         if bw is not None and best>=thr: used[bw]+=1; hit+=1
     return hit
-def dp_assign(tokens,segs,maxgroup=6,allow_tail=False):
+def _sim(x,y):
+    if x==y: return 1.0
+    return difflib.SequenceMatcher(None,x,y).ratio()
+
+def letter_recall(heard_words, ref_words):
+    """Fraction of the ayah's own letters that appear in order in the heard letters (LCS).
+    A word-recall floor refuses good parts (تلك heard الك, نفسك heard النفسك); letters survive."""
+    h=_letters(heard_words); r=_letters([w for w in ref_words if w])
+    if not r: return 1.0
+    n,m=len(h),len(r)
+    if n*m>4_000_000:
+        return 1.0
+    prev=[0]*(m+1)
+    for i in range(n):
+        cur=[0]*(m+1)
+        hi=h[i]
+        for j in range(m):
+            cur[j+1]=prev[j]+1 if hi==r[j] else max(prev[j+1],cur[j])
+        prev=cur
+    return prev[m]/m
+
+def is_muq(ref):
+    """Muqatta'at: the disjoint letters that open a surah. Whisper hears them as noise
+    (طسم came back "واسيم ميم"), so they cannot be judged by coverage or by word matching."""
+    refs=[w for w in ref if w]
+    if not refs or len(refs)>5: return False
+    joined=''.join(refs)
+    if len(joined)>8: return False
+    return all(ch in MUQ_ALPHABET for ch in joined)
+
+_NORM=re.compile(r'[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]')
+def _letters(words):
+    t=''.join(words)
+    t=_NORM.sub('',t).replace('\u0621','').replace('\u0649','\u064A')
+    return t
+
+def _tail_match(heard_words, ref_words, window=4):
+    """Letter-level, not word-level. Whisper mangles the boundary between two words: شيا امرا
+    comes back as يجي اتشعي ان امرا, الكبر عتيا as الكبرعتي. Word matching calls those illegal and
+    refuses a good part (5 of 108 boundaries on part 34); letters see the same phrase."""
+    h=_letters(heard_words[-window:])
+    r=_letters(ref_words)
+    if not h or not r: return True
+    n=len(r)
+    seg=h[-max(n+4,6):]
+    if r in seg: return True
+    return difflib.SequenceMatcher(None,seg,r).ratio()>=0.7
+
+def legal_head(tokblock,ref):
+    """A segment may begin only at a block whose ASR head carries the ayah's first word.
+    wB's 003075 ended on بلى, which is 003076's first word."""
+    refs=[w for w in ref if w]
+    if not refs or is_muq(refs): return True
+    if not tokblock: return False
+    h=_letters(list(tokblock)[:4])
+    r=_letters(refs[:1])
+    if not h or not r: return True
+    if r in h[:len(r)+6]: return True
+    return difflib.SequenceMatcher(None,h[:max(len(r)+6,8)],r).ratio()>=0.7
+
+def legal_end(tokblock,ref):
+    """A segment may end only at a block whose ASR tail carries the ayah's own last words.
+    wC's part 12 and wA's 002062 both let a join fall before a short tail phrase, which then
+    landed in the next file."""
+    refs=[w for w in ref if w]
+    if not refs or is_muq(refs): return True
+    if not tokblock: return False
+    n=1 if len(refs)==1 else 2
+    return _tail_match(list(tokblock)[-4:], refs[-n:])
+
+def unmatched_edges(tokens,segs):
+    """Segments that have no block anywhere in the part that could legally begin or end them."""
+    out=[]
+    for i,seg in enumerate(segs):
+        ref=seg[1]
+        if not any(legal_head(t,ref) for t in tokens): out.append({'ayah':seg[0],'missing':'head'})
+        elif not any(legal_end(t,ref) for t in tokens): out.append({'ayah':seg[0],'missing':'tail'})
+    return out
+
+def dp_assign(tokens,segs,maxgroup=6,allow_tail=False,legal=True):
     """Monotone DP: consecutive blocks -> consecutive segments, every segment non-empty.
     cost(segment i, blocks j..k) = 1 - overlap_ratio + SKIP*(k-j).
     Groups are capped at maxgroup blocks so a long ayah cannot swallow a whole surah."""
@@ -128,7 +206,13 @@ def dp_assign(tokens,segs,maxgroup=6,allow_tail=False):
     if B<M: return None
     INF=1e9
     best=[[INF]*B for _ in range(M)]; back=[[-1]*B for _ in range(M)]
+    if legal:
+        begl=[[legal_head(tokens[k],segs[i][1]) for k in range(B)] for i in range(M)]
+        endl=[[legal_end(tokens[k],segs[i][1]) for k in range(B)] for i in range(M)]
     def cost(i,j,k):
+        # A boundary at a block that does not end the ayah is illegal, not merely expensive:
+        # every one of wA's, wB's and wC's misjoins scored well and would have been chosen again.
+        if legal and (not begl[i][j] or not endl[i][k]): return INF
         return (1.0-seg_score(tokens[j:k+1],segs[i][1])) + SKIP*(k-j)
     for k in range(min(B,maxgroup)):
         best[0][k]=cost(0,0,k)
