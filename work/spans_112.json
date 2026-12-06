@@ -1,0 +1,178 @@
+{
+ "surah": 112,
+ "surah_name": "الإخلاص",
+ "edition": "128",
+ "ayah_count": 4,
+ "file_count": 5,
+ "part": 68,
+ "ref": "11483208",
+ "master": "11483208",
+ "parts": [
+  {
+   "part": 68,
+   "ref": "11483208"
+  }
+ ],
+ "note": "one row per file; start_s/end_s are master seconds, boundaries are midpoints of measured quiet runs. Cut on part 68, slice 89-114, grid 0.45 s, build d4592cb.",
+ "grid_s": 0.45,
+ "split_edges": [],
+ "dropped_opening": [],
+ "read_128": {
+  "edition": "128",
+  "files_read": 5,
+  "clean": 2,
+  "flagged": [
+   "112001.mp3",
+   "112002.mp3",
+   "112004.mp3"
+  ],
+  "chunked": 0,
+  "truncated": 0,
+  "hard_fail": [],
+  "adjudicated": {},
+  "method": "whole-file ASR (faster-whisper small int8, unprompted, word timestamps); coverage judged against the file's last speech end, not its duration (tolerance 0.5 s)",
+  "flagged_note": "flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated"
+ },
+ "read_64": {
+  "edition": "64",
+  "files_read": 5,
+  "clean": 2,
+  "flagged": [
+   "112001.mp3",
+   "112002.mp3",
+   "112004.mp3"
+  ],
+  "chunked": 0,
+  "truncated": 0,
+  "hard_fail": [],
+  "adjudicated": {},
+  "method": "whole-file ASR (faster-whisper small int8, unprompted, word timestamps); coverage judged against the file's last speech end, not its duration (tolerance 0.5 s)",
+  "flagged_note": "flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated"
+ },
+ "read_editions": {
+  "128": 5,
+  "64": 5
+ },
+ "files": [
+  {
+   "file": "112000.mp3",
+   "start_s": 1579.675,
+   "end_s": 1586.66,
+   "plan_span": 308038,
+   "samples_44100_plan": 308038,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 308039,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 308039,
+    "delta": 1
+   },
+   "part": 68,
+   "ref": "11483208"
+  },
+  {
+   "file": "112001.mp3",
+   "start_s": 1586.66,
+   "end_s": 1591.665,
+   "plan_span": 220720,
+   "samples_44100_plan": 220720,
+   "score": 0.87,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 220721,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 220721,
+    "delta": 1
+   },
+   "part": 68,
+   "ref": "11483208"
+  },
+  {
+   "file": "112002.mp3",
+   "start_s": 1591.665,
+   "end_s": 1595.79,
+   "plan_span": 181913,
+   "samples_44100_plan": 181913,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 181913,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 181913,
+    "delta": 0
+   },
+   "part": 68,
+   "ref": "11483208"
+  },
+  {
+   "file": "112003.mp3",
+   "start_s": 1595.79,
+   "end_s": 1600.63,
+   "plan_span": 213444,
+   "samples_44100_plan": 213444,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 213444,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 213444,
+    "delta": 0
+   },
+   "part": 68,
+   "ref": "11483208"
+  },
+  {
+   "file": "112004.mp3",
+   "start_s": 1600.63,
+   "end_s": 1606.72,
+   "plan_span": 268569,
+   "samples_44100_plan": 268569,
+   "score": 0.968,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 268569,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 268569,
+    "delta": 0
+   },
+   "part": 68,
+   "ref": "11483208"
+  }
+ ]
+}
