@@ -268,6 +268,29 @@ Three things the audit explains rather than flags, recorded so nobody re-opens t
 - 108 exists on main as four hand-cut files with no spans file, and the 107-to-109 gap of
   21.945 s equals their duration exactly. It is a reference island, not a hole.
 
+## No measured silence, no candidate
+
+A boundary candidate must be a measured silence in the gap the two adjacent segments leave,
+between the last speech of the previous segment and the first speech of the next. Text
+similarity may rank candidates; it may not create one. Where several silences sit inside that
+gap the longest wins, because whisper's word times are estimates and the envelope is a
+measurement.
+
+Two cases, from opposite directions:
+
+- Part 15 admitted two sub-0.1 s speech islands as blocks, at 535.17-535.25 and
+  544.72-544.82, so the DP could use a hundredth of a second as an ayah boundary. 6:72, 6:73
+  and 6:74 broke at both ends and the coverage wall emptied and refused the part.
+- Surah 022 has seams placed inside the ayah where a measured silence sat in the
+  neighbourhood, because the text model scored the wrong boundary higher.
+
+The second case carries a trap. "Longest silence anywhere in the region" is not the rule
+either. On the master held for part 44 (11483222), the silences around the 022:77|78 seam
+measure 1227.32-1228.85 at -45 dB, 1.53 s, midpoint 1228.09, while the audio at 1226.45
+measures -31.5 dB, which is speech. A rule that reached for the longest run in the region
+would move the seam onto a surah-end pause. The candidate set is the gap between the two
+segments; only inside that set does the longest win.
+
 ## A breath is not a block
 
 At a 0.45 s grid a speech island shorter than a breath still becomes a block, and then the DP
