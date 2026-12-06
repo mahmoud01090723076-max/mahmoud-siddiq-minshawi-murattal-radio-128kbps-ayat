@@ -44,6 +44,37 @@ def last_speech(path):
     idx = [i for i, v in enumerate(db) if v >= -45.0]
     return (idx[-1] + 1) * 0.01 if idx else 0.0
 
+WIN_SHORT = 5.0
+OVERLAP_SHORT = 1.0
+
+def transcribe_windowed(model, path, t0=0.0, t1=None, win=WIN_SHORT, ov=OVERLAP_SHORT):
+    """Read in short windows with overlap and merge the tokens.
+
+    A whole-file decode collapses on some files: it emits a handful of words and stops, silently.
+    029029 read 9 of 23 words whole-file and 22 of 23 windowed; 029039 read 3 of 13 whole-file and
+    13 of 13 windowed; a 22 s file collapsed entirely. No window sees more than `win` seconds, so
+    no window can collapse that way. Overlap is merged by dropping the longest run of tokens at
+    the head of the new window that repeats the tail of what is already held."""
+    dur = (t1 - t0) if t1 is not None else duration(path)
+    toks, txts, last_end, t = [], [], t0, t0
+    end = t0 + dur
+    while t < end - 0.05:
+        e = min(end, t + win)
+        tk, le, raw = transcribe(model, path, t, e)
+        if tk:
+            if toks and ov > 0:
+                k = 0
+                for L in range(min(len(tk), len(toks), 12), 0, -1):
+                    if toks[-L:] == tk[:L]:
+                        k = L
+                        break
+                tk = tk[k:]
+            toks += tk
+            txts.append(raw)
+            last_end = le
+        t = e - ov if e < end else end
+    return toks, last_end, ' '.join(txts)
+
 def read_file(model, path, tol=None):
     dur = duration(path)
     ls = last_speech(path)
