@@ -14,18 +14,6 @@
  "dropped_opening": [],
  "delivered_rate": 44100,
  "build": "tools/pipeline bfd28f1",
- "read": {
-  "edition": "128 and 64",
-  "files_read": 46,
-  "clean": 44,
-  "flagged": [
-   "050001.mp3",
-   "050015.mp3"
-  ],
-  "chunked": 2,
-  "method": "whole-file ASR with word timestamps (faster-whisper small); chunk re-read when the transcript stopped more than 2.2 s before the file end; every file read in both editions",
-  "flagged_note": "050001: spoken letter qaf then والقرآن المجيد, correct (ayah 1 opens with the letter). 050015: first word heard as هل for أفعيينا, recogniser misread, 10/10 tokens, last word matches. 050030 and 050037 tripped a tail test and were chunk-re-read, both end in 1.5 s of silence, verdict unchanged."
- },
  "files": [
   {
    "file": "050000.mp3",
@@ -1039,5 +1027,33 @@
     "delta": 1
    }
   }
- ]
+ ],
+ "read_128": {
+  "edition": "128 and 64",
+  "files_read": 46,
+  "clean": 44,
+  "flagged": [
+   "050001.mp3",
+   "050015.mp3"
+  ],
+  "chunked": 2,
+  "method": "whole-file ASR with word timestamps (faster-whisper small); chunk re-read when the transcript stopped more than 2.2 s before the file end; every file read in both editions",
+  "flagged_note": "050001: spoken letter qaf then والقرآن المجيد, correct (ayah 1 opens with the letter). 050015: first word heard as هل for أفعيينا, recogniser misread, 10/10 tokens, last word matches. 050030 and 050037 tripped a tail test and were chunk-re-read, both end in 1.5 s of silence, verdict unchanged."
+ },
+ "read_64": {
+  "edition": "128 and 64",
+  "files_read": 46,
+  "clean": 44,
+  "flagged": [
+   "050001.mp3",
+   "050015.mp3"
+  ],
+  "chunked": 2,
+  "method": "whole-file ASR with word timestamps (faster-whisper small); chunk re-read when the transcript stopped more than 2.2 s before the file end; every file read in both editions",
+  "flagged_note": "050001: spoken letter qaf then والقرآن المجيد, correct (ayah 1 opens with the letter). 050015: first word heard as هل for أفعيينا, recogniser misread, 10/10 tokens, last word matches. 050030 and 050037 tripped a tail test and were chunk-re-read, both end in 1.5 s of silence, verdict unchanged."
+ },
+ "read_editions": {
+  "128": 46,
+  "64": 46
+ }
 }

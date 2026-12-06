@@ -16,46 +16,6 @@
  "note": "boundaries are midpoints of measured quiet runs; p23 cut on the 0.8 s grid with hand boundaries --t0 5.49 after the istiadha and --t1 1796.21 before sadaqa Allah al-azim; p24 on the 0.8 s grid with the opening istiadha dropped by the build",
  "split_edges": [],
  "dropped_opening": [],
- "read": {
-  "edition": "128+64",
-  "files_read": 220,
-  "clean": 215,
-  "flagged": [
-   "010001",
-   "010021",
-   "010057"
-  ],
-  "chunked": 3,
-  "method": "whole-file ASR per edition; coverage judged against the file's last speech end, not its duration; tail re-read in overlapping chunk when the transcript stops before the last speech",
-  "flagged_note": "010001 muqattaat الر heard as \"الف\" - letter-level, not a boundary fault; 010057 \"يا\" for \"يايها\" split-word artefact of the recogniser; 010021 whole-file read lost its final word, tail read at 24.9 s and 26.9 s hears \"يكتبون ما تمكرون\" so the file does end on its own last word",
-  "by_edition": {
-   "128": {
-    "edition": "128",
-    "files_read": 110,
-    "clean": 107,
-    "flagged": [
-     "010001",
-     "010021",
-     "010057"
-    ],
-    "chunked": 2,
-    "method": "whole-file ASR; coverage judged against the file's last speech end, not its duration; tail re-read in a chunk when the transcript stops before the last speech",
-    "flagged_note": "see read.flagged_note"
-   },
-   "64": {
-    "edition": "64",
-    "files_read": 110,
-    "clean": 108,
-    "flagged": [
-     "010001",
-     "010057"
-    ],
-    "chunked": 1,
-    "method": "whole-file ASR; coverage judged against the file's last speech end, not its duration; tail re-read in a chunk when the transcript stops before the last speech",
-    "flagged_note": "see read.flagged_note"
-   }
-  }
- },
  "files": [
   {
    "file": "010000.mp3",
@@ -3027,5 +2987,89 @@
    "end_sample_48000": 46993680,
    "samples_48000": 748320
   }
- ]
+ ],
+ "read_128": {
+  "edition": "128+64",
+  "files_read": 220,
+  "clean": 215,
+  "flagged": [
+   "010001",
+   "010021",
+   "010057"
+  ],
+  "chunked": 3,
+  "method": "whole-file ASR per edition; coverage judged against the file's last speech end, not its duration; tail re-read in overlapping chunk when the transcript stops before the last speech",
+  "flagged_note": "010001 muqattaat الر heard as \"الف\" - letter-level, not a boundary fault; 010057 \"يا\" for \"يايها\" split-word artefact of the recogniser; 010021 whole-file read lost its final word, tail read at 24.9 s and 26.9 s hears \"يكتبون ما تمكرون\" so the file does end on its own last word",
+  "by_edition": {
+   "128": {
+    "edition": "128",
+    "files_read": 110,
+    "clean": 107,
+    "flagged": [
+     "010001",
+     "010021",
+     "010057"
+    ],
+    "chunked": 2,
+    "method": "whole-file ASR; coverage judged against the file's last speech end, not its duration; tail re-read in a chunk when the transcript stops before the last speech",
+    "flagged_note": "see read.flagged_note"
+   },
+   "64": {
+    "edition": "64",
+    "files_read": 110,
+    "clean": 108,
+    "flagged": [
+     "010001",
+     "010057"
+    ],
+    "chunked": 1,
+    "method": "whole-file ASR; coverage judged against the file's last speech end, not its duration; tail re-read in a chunk when the transcript stops before the last speech",
+    "flagged_note": "see read.flagged_note"
+   }
+  }
+ },
+ "read_64": {
+  "edition": "128+64",
+  "files_read": 220,
+  "clean": 215,
+  "flagged": [
+   "010001",
+   "010021",
+   "010057"
+  ],
+  "chunked": 3,
+  "method": "whole-file ASR per edition; coverage judged against the file's last speech end, not its duration; tail re-read in overlapping chunk when the transcript stops before the last speech",
+  "flagged_note": "010001 muqattaat الر heard as \"الف\" - letter-level, not a boundary fault; 010057 \"يا\" for \"يايها\" split-word artefact of the recogniser; 010021 whole-file read lost its final word, tail read at 24.9 s and 26.9 s hears \"يكتبون ما تمكرون\" so the file does end on its own last word",
+  "by_edition": {
+   "128": {
+    "edition": "128",
+    "files_read": 110,
+    "clean": 107,
+    "flagged": [
+     "010001",
+     "010021",
+     "010057"
+    ],
+    "chunked": 2,
+    "method": "whole-file ASR; coverage judged against the file's last speech end, not its duration; tail re-read in a chunk when the transcript stops before the last speech",
+    "flagged_note": "see read.flagged_note"
+   },
+   "64": {
+    "edition": "64",
+    "files_read": 110,
+    "clean": 108,
+    "flagged": [
+     "010001",
+     "010057"
+    ],
+    "chunked": 1,
+    "method": "whole-file ASR; coverage judged against the file's last speech end, not its duration; tail re-read in a chunk when the transcript stops before the last speech",
+    "flagged_note": "see read.flagged_note"
+   }
+  }
+ },
+ "read_editions": {
+  "128": 220,
+  "64": 220
+ }
 }

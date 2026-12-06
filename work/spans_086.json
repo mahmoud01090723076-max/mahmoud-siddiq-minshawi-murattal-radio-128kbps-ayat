@@ -451,7 +451,7 @@
  "master": "11483198",
  "split_edges": [],
  "dropped_opening": [],
- "read": {
+ "read_128": {
   "edition": "128",
   "files_read": 18,
   "clean": 12,
@@ -468,7 +468,7 @@
   "method": "whole-file ASR (faster-whisper small int8, unprompted, word timestamps); coverage judged against the file's last speech end, not its duration (tolerance 0.5 s)",
   "flagged_note": "all flagged files are recogniser word-splits or mangled letters at a correct boundary: first-word letter F1 >= 0.92 and last-word letter F1 >= 0.75 on every file, none truncated, none with extra neighbour words"
  },
- "read_other_edition": {
+ "read_64": {
   "edition": "64",
   "files_read": 18,
   "clean": 14,
@@ -482,5 +482,9 @@
   "truncated": 0,
   "method": "whole-file ASR (faster-whisper small int8, unprompted, word timestamps); coverage judged against the file's last speech end, not its duration (tolerance 0.5 s)",
   "flagged_note": "all flagged files are recogniser word-splits or mangled letters at a correct boundary: first-word letter F1 >= 0.92 and last-word letter F1 >= 0.75 on every file, none truncated, none with extra neighbour words"
+ },
+ "read_editions": {
+  "128": 18,
+  "64": 18
  }
 }

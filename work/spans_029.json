@@ -1759,7 +1759,7 @@
    "samples_48000": 775920
   }
  ],
- "read": {
+ "read_128": {
   "edition": "128,64",
   "files_read": 70,
   "clean": 60,
@@ -1790,5 +1790,41 @@
    "029068.mp3": "tail"
   },
   "flagged_note": "every file read whole in both editions; a read counts only when its last word reaches the file's last speech end, and a file whose whole read stopped early was re-read in overlapping chunks. 10 flagged: 2 edge, 8 tail. tail means the transcript ran past the last speech into the pause the cut sits in and reordered words there, with the ayah's own words present at 0.9 coverage or better; edge means the first word is wrong or coverage is under 0.9, which can mean a bad cut"
+ },
+ "read_64": {
+  "edition": "128,64",
+  "files_read": 70,
+  "clean": 60,
+  "flagged": [
+   "029023.mp3",
+   "029024.mp3",
+   "029027.mp3",
+   "029029.mp3",
+   "029039.mp3",
+   "029045.mp3",
+   "029052.mp3",
+   "029056.mp3",
+   "029064.mp3",
+   "029068.mp3"
+  ],
+  "chunked": 8,
+  "method": "whole-file ASR against the file's own ayah, first and last word, both editions",
+  "flag_species": {
+   "029023.mp3": "tail",
+   "029024.mp3": "tail",
+   "029027.mp3": "tail",
+   "029029.mp3": "tail",
+   "029039.mp3": "tail",
+   "029045.mp3": "edge",
+   "029052.mp3": "tail",
+   "029056.mp3": "edge",
+   "029064.mp3": "tail",
+   "029068.mp3": "tail"
+  },
+  "flagged_note": "every file read whole in both editions; a read counts only when its last word reaches the file's last speech end, and a file whose whole read stopped early was re-read in overlapping chunks. 10 flagged: 2 edge, 8 tail. tail means the transcript ran past the last speech into the pause the cut sits in and reordered words there, with the ayah's own words present at 0.9 coverage or better; edge means the first word is wrong or coverage is under 0.9, which can mean a bad cut"
+ },
+ "read_editions": {
+  "128": 70,
+  "64": 70
  }
 }

@@ -27,61 +27,6 @@
    "basm": 0.65
   }
  ],
- "read": {
-  "edition": "128",
-  "files_read": 31,
-  "clean": 15,
-  "flagged": [
-   "089003.mp3",
-   "089004.mp3",
-   "089005.mp3",
-   "089006.mp3",
-   "089007.mp3",
-   "089008.mp3",
-   "089011.mp3",
-   "089012.mp3",
-   "089014.mp3",
-   "089015.mp3",
-   "089016.mp3",
-   "089020.mp3",
-   "089023.mp3",
-   "089027.mp3",
-   "089029.mp3",
-   "089030.mp3"
-  ],
-  "chunked": 1,
-  "truncated": 0,
-  "hard_fail": [],
-  "method": "whole-file ASR (faster-whisper small int8, unprompted, word timestamps); coverage judged against the file's last speech end, not its duration (tolerance 0.5 s)",
-  "flagged_note": "flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated"
- },
- "read_other_edition": {
-  "edition": "64",
-  "files_read": 31,
-  "clean": 16,
-  "flagged": [
-   "089003.mp3",
-   "089004.mp3",
-   "089005.mp3",
-   "089007.mp3",
-   "089008.mp3",
-   "089011.mp3",
-   "089012.mp3",
-   "089014.mp3",
-   "089015.mp3",
-   "089016.mp3",
-   "089020.mp3",
-   "089023.mp3",
-   "089027.mp3",
-   "089029.mp3",
-   "089030.mp3"
-  ],
-  "chunked": 2,
-  "truncated": 0,
-  "hard_fail": [],
-  "method": "whole-file ASR (faster-whisper small int8, unprompted, word timestamps); coverage judged against the file's last speech end, not its duration (tolerance 0.5 s)",
-  "flagged_note": "flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated"
- },
  "files": [
   {
    "file": "089000.mp3",
@@ -827,5 +772,64 @@
    "part": 68,
    "ref": "11483208"
   }
- ]
+ ],
+ "read_128": {
+  "edition": "128",
+  "files_read": 31,
+  "clean": 15,
+  "flagged": [
+   "089003.mp3",
+   "089004.mp3",
+   "089005.mp3",
+   "089006.mp3",
+   "089007.mp3",
+   "089008.mp3",
+   "089011.mp3",
+   "089012.mp3",
+   "089014.mp3",
+   "089015.mp3",
+   "089016.mp3",
+   "089020.mp3",
+   "089023.mp3",
+   "089027.mp3",
+   "089029.mp3",
+   "089030.mp3"
+  ],
+  "chunked": 1,
+  "truncated": 0,
+  "hard_fail": [],
+  "method": "whole-file ASR (faster-whisper small int8, unprompted, word timestamps); coverage judged against the file's last speech end, not its duration (tolerance 0.5 s)",
+  "flagged_note": "flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated"
+ },
+ "read_64": {
+  "edition": "64",
+  "files_read": 31,
+  "clean": 16,
+  "flagged": [
+   "089003.mp3",
+   "089004.mp3",
+   "089005.mp3",
+   "089007.mp3",
+   "089008.mp3",
+   "089011.mp3",
+   "089012.mp3",
+   "089014.mp3",
+   "089015.mp3",
+   "089016.mp3",
+   "089020.mp3",
+   "089023.mp3",
+   "089027.mp3",
+   "089029.mp3",
+   "089030.mp3"
+  ],
+  "chunked": 2,
+  "truncated": 0,
+  "hard_fail": [],
+  "method": "whole-file ASR (faster-whisper small int8, unprompted, word timestamps); coverage judged against the file's last speech end, not its duration (tolerance 0.5 s)",
+  "flagged_note": "flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated"
+ },
+ "read_editions": {
+  "128": 31,
+  "64": 31
+ }
 }

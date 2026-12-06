@@ -369,7 +369,7 @@
    "samples_48000": 660480
   }
  ],
- "read": {
+ "read_128": {
   "edition": "128",
   "files_read": 20,
   "clean": 16,
@@ -382,5 +382,9 @@
   "chunked": 0,
   "method": "whole-file ASR; coverage judged against the file's last speech end, not its duration",
   "flagged_note": "all four are recogniser artifacts at a correct boundary: 073001 و073004 are split/joined words (يا أيها, أو زد), 073005 و073006 mishear the final word (ثقيلا as فقيله, قيلا as مقيله)"
+ },
+ "read_editions": {
+  "128": 20,
+  "64": null
  }
 }

@@ -2223,43 +2223,45 @@
    "decision": "dropped, part basmala"
   }
  ],
- "read": [
-  {
-   "edition": "128",
-   "files_read": 100,
-   "clean": 91,
-   "flagged": [
-    "015001",
-    "015044",
-    "015049",
-    "015054",
-    "015060",
-    "015061",
-    "015063",
-    "015092",
-    "015095"
-   ],
-   "chunked": 10,
-   "method": "whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checked against the file own ayah",
-   "flagged_note": "all nine are recogniser mangling of the edge word at a correct boundary - each file was re-read as a direct 3 s head and 3 s tail and opens on its own ayah first word and closes on its last; 015001 is muqatta at (الر)"
-  },
-  {
-   "edition": "64",
-   "files_read": 100,
-   "clean": 92,
-   "flagged": [
-    "015001",
-    "015033",
-    "015054",
-    "015060",
-    "015061",
-    "015063",
-    "015092",
-    "015095"
-   ],
-   "chunked": 7,
-   "method": "whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checked against the file own ayah",
-   "flagged_note": "all nine are recogniser mangling of the edge word at a correct boundary - each file was re-read as a direct 3 s head and 3 s tail and opens on its own ayah first word and closes on its last; 015001 is muqatta at (الر)"
-  }
- ]
+ "read_128": {
+  "edition": "128",
+  "files_read": 100,
+  "clean": 91,
+  "flagged": [
+   "015001",
+   "015044",
+   "015049",
+   "015054",
+   "015060",
+   "015061",
+   "015063",
+   "015092",
+   "015095"
+  ],
+  "chunked": 10,
+  "method": "whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checked against the file own ayah",
+  "flagged_note": "all nine are recogniser mangling of the edge word at a correct boundary - each file was re-read as a direct 3 s head and 3 s tail and opens on its own ayah first word and closes on its last; 015001 is muqatta at (الر)"
+ },
+ "read_64": {
+  "edition": "64",
+  "files_read": 100,
+  "clean": 92,
+  "flagged": [
+   "015001",
+   "015033",
+   "015054",
+   "015060",
+   "015061",
+   "015063",
+   "015092",
+   "015095"
+  ],
+  "chunked": 7,
+  "method": "whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checked against the file own ayah",
+  "flagged_note": "all nine are recogniser mangling of the edge word at a correct boundary - each file was re-read as a direct 3 s head and 3 s tail and opens on its own ayah first word and closes on its last; 015001 is muqatta at (الر)"
+ },
+ "read_editions": {
+  "128": 100,
+  "64": 100
+ }
 }

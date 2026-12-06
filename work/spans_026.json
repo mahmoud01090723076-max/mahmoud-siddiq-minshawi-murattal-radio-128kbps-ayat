@@ -29,18 +29,6 @@
    "decision": "dropped: part 42 opens mid-surah 26, so this basmala is not a file"
   }
  ],
- "read": {
-  "edition": "128",
-  "files_read": 228,
-  "clean": 226,
-  "flagged": [
-   "026083.mp3",
-   "026132.mp3"
-  ],
-  "chunked": 1,
-  "method": "whole-file ASR, every file in both editions; truncation judged against the file's last speech end, not its duration",
-  "flagged_note": "first-word recogniser spellings of the ayah's own first word (واتقوا heard as والتقل, رب هب لي as ربها بلي); last word 0.94-1.00 on every one and the paired edition agrees"
- },
  "files": [
   {
    "file": "026000.mp3",
@@ -5514,5 +5502,21 @@
    "ref": "11483223",
    "part": 42
   }
- ]
+ ],
+ "read_128": {
+  "edition": "128",
+  "files_read": 228,
+  "clean": 226,
+  "flagged": [
+   "026083.mp3",
+   "026132.mp3"
+  ],
+  "chunked": 1,
+  "method": "whole-file ASR, every file in both editions; truncation judged against the file's last speech end, not its duration",
+  "flagged_note": "first-word recogniser spellings of the ayah's own first word (واتقوا heard as والتقل, رب هب لي as ربها بلي); last word 0.94-1.00 on every one and the paired edition agrees"
+ },
+ "read_editions": {
+  "128": 228,
+  "64": null
+ }
 }

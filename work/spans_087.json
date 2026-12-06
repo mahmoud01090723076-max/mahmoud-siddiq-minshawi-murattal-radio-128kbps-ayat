@@ -17,45 +17,6 @@
  "grid_s": 0.45,
  "split_edges": [],
  "dropped_opening": [],
- "read": {
-  "edition": "128",
-  "files_read": 20,
-  "clean": 12,
-  "flagged": [
-   "087003.mp3",
-   "087004.mp3",
-   "087006.mp3",
-   "087008.mp3",
-   "087009.mp3",
-   "087011.mp3",
-   "087013.mp3",
-   "087014.mp3"
-  ],
-  "chunked": 0,
-  "truncated": 0,
-  "method": "whole-file ASR (faster-whisper small int8, unprompted, word timestamps); coverage judged against the file's last speech end, not its duration (tolerance 0.5 s)",
-  "flagged_note": "all flagged files are recogniser word-splits or mangled letters at a correct boundary: first word matches its own ayah first word, last word matches own last word at letter level (088016 on 64k heard \"وزراب يوم بسوسه\" for وزرابي مبثوثه, last-word letter F1 0.55, same cut as 128k), none truncated, no neighbour words"
- },
- "read_other_edition": {
-  "edition": "64",
-  "files_read": 20,
-  "clean": 11,
-  "flagged": [
-   "087003.mp3",
-   "087004.mp3",
-   "087005.mp3",
-   "087008.mp3",
-   "087009.mp3",
-   "087011.mp3",
-   "087012.mp3",
-   "087013.mp3",
-   "087014.mp3"
-  ],
-  "chunked": 0,
-  "truncated": 0,
-  "method": "whole-file ASR (faster-whisper small int8, unprompted, word timestamps); coverage judged against the file's last speech end, not its duration (tolerance 0.5 s)",
-  "flagged_note": "all flagged files are recogniser word-splits or mangled letters at a correct boundary: first word matches its own ayah first word, last word matches own last word at letter level (088016 on 64k heard \"وزراب يوم بسوسه\" for وزرابي مبثوثه, last-word letter F1 0.55, same cut as 128k), none truncated, no neighbour words"
- },
  "files": [
   {
    "file": "087000.mp3",
@@ -537,5 +498,48 @@
    "part": 67,
    "ref": "11483198"
   }
- ]
+ ],
+ "read_128": {
+  "edition": "128",
+  "files_read": 20,
+  "clean": 12,
+  "flagged": [
+   "087003.mp3",
+   "087004.mp3",
+   "087006.mp3",
+   "087008.mp3",
+   "087009.mp3",
+   "087011.mp3",
+   "087013.mp3",
+   "087014.mp3"
+  ],
+  "chunked": 0,
+  "truncated": 0,
+  "method": "whole-file ASR (faster-whisper small int8, unprompted, word timestamps); coverage judged against the file's last speech end, not its duration (tolerance 0.5 s)",
+  "flagged_note": "all flagged files are recogniser word-splits or mangled letters at a correct boundary: first word matches its own ayah first word, last word matches own last word at letter level (088016 on 64k heard \"وزراب يوم بسوسه\" for وزرابي مبثوثه, last-word letter F1 0.55, same cut as 128k), none truncated, no neighbour words"
+ },
+ "read_64": {
+  "edition": "64",
+  "files_read": 20,
+  "clean": 11,
+  "flagged": [
+   "087003.mp3",
+   "087004.mp3",
+   "087005.mp3",
+   "087008.mp3",
+   "087009.mp3",
+   "087011.mp3",
+   "087012.mp3",
+   "087013.mp3",
+   "087014.mp3"
+  ],
+  "chunked": 0,
+  "truncated": 0,
+  "method": "whole-file ASR (faster-whisper small int8, unprompted, word timestamps); coverage judged against the file's last speech end, not its duration (tolerance 0.5 s)",
+  "flagged_note": "all flagged files are recogniser word-splits or mangled letters at a correct boundary: first word matches its own ayah first word, last word matches own last word at letter level (088016 on 64k heard \"وزراب يوم بسوسه\" for وزرابي مبثوثه, last-word letter F1 0.55, same cut as 128k), none truncated, no neighbour words"
+ },
+ "read_editions": {
+  "128": 20,
+  "64": 20
+ }
 }

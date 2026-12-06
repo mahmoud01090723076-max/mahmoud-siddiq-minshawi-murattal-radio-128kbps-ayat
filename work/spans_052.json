@@ -14,20 +14,6 @@
  "dropped_opening": [],
  "delivered_rate": 44100,
  "build": "tools/pipeline bfd28f1",
- "read": {
-  "edition": "128 and 64",
-  "files_read": 50,
-  "clean": 46,
-  "flagged": [
-   "052001.mp3",
-   "052013.mp3",
-   "052027.mp3",
-   "052034.mp3"
-  ],
-  "chunked": 1,
-  "method": "whole-file ASR with word timestamps (faster-whisper small); chunk re-read when the transcript stopped more than 2.2 s before the file end; every file read in both editions",
-  "flagged_note": "052001 والطور heard as وقتور (one-word ayah, recogniser misread, boundaries are real 1 s pauses). 052013 last word heard as مدعى for دعا. 052027 heard السم for السموم at the tail (chunk re-read, verdict unchanged). 052034 heard with tashkeel as فَلْ يَأْتُوْ for فليأتوا, normalisation split. All four are recogniser readings of the right words at a correct boundary. 052049 ends on إدبار النجوم, صدق الله العظيم is outside it (starts 1678.43)."
- },
  "files": [
   {
    "file": "052000.mp3",
@@ -1129,5 +1115,37 @@
     "delta": 0
    }
   }
- ]
+ ],
+ "read_128": {
+  "edition": "128 and 64",
+  "files_read": 50,
+  "clean": 46,
+  "flagged": [
+   "052001.mp3",
+   "052013.mp3",
+   "052027.mp3",
+   "052034.mp3"
+  ],
+  "chunked": 1,
+  "method": "whole-file ASR with word timestamps (faster-whisper small); chunk re-read when the transcript stopped more than 2.2 s before the file end; every file read in both editions",
+  "flagged_note": "052001 والطور heard as وقتور (one-word ayah, recogniser misread, boundaries are real 1 s pauses). 052013 last word heard as مدعى for دعا. 052027 heard السم for السموم at the tail (chunk re-read, verdict unchanged). 052034 heard with tashkeel as فَلْ يَأْتُوْ for فليأتوا, normalisation split. All four are recogniser readings of the right words at a correct boundary. 052049 ends on إدبار النجوم, صدق الله العظيم is outside it (starts 1678.43)."
+ },
+ "read_64": {
+  "edition": "128 and 64",
+  "files_read": 50,
+  "clean": 46,
+  "flagged": [
+   "052001.mp3",
+   "052013.mp3",
+   "052027.mp3",
+   "052034.mp3"
+  ],
+  "chunked": 1,
+  "method": "whole-file ASR with word timestamps (faster-whisper small); chunk re-read when the transcript stopped more than 2.2 s before the file end; every file read in both editions",
+  "flagged_note": "052001 والطور heard as وقتور (one-word ayah, recogniser misread, boundaries are real 1 s pauses). 052013 last word heard as مدعى for دعا. 052027 heard السم for السموم at the tail (chunk re-read, verdict unchanged). 052034 heard with tashkeel as فَلْ يَأْتُوْ for فليأتوا, normalisation split. All four are recogniser readings of the right words at a correct boundary. 052049 ends on إدبار النجوم, صدق الله العظيم is outside it (starts 1678.43)."
+ },
+ "read_editions": {
+  "128": 50,
+  "64": 50
+ }
 }
