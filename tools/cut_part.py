@@ -252,8 +252,12 @@ def main():
         # both long and reads well as both, which the head rule cannot split by identity.
         # Clear margin, not bare resemblance: a real ayah block must never classify as either,
         # or the scan walks past the basmala and eats the surah's first ayah (part 37 did).
-        is_isti = f_i >= 0.75 and f_i - f_b >= 0.15
-        is_basm = f_b >= 0.75 and f_b - f_i >= 0.15
+        # Length matters as much as letters: letter-F1 against a 24-letter phrase rewards any
+        # long block that shares its letters, so 038:71 scored 0.764 on the isti'adha and was
+        # dropped as one (wJ, p52). The head phrases are short; nothing over 8 s is one.
+        short = dur_w <= 8.0
+        is_isti = short and f_i >= 0.75 and f_i - f_b >= 0.15
+        is_basm = short and f_b >= 0.75 and f_b - f_i >= 0.15
         together = dur_w > 7.0 and f_i >= 0.6 and f_b >= 0.6
         if opening_is_basmala and together:
             json.dump({'refused': 'opening block holds the isti adha and the basmala together',
@@ -264,6 +268,13 @@ def main():
             start += 1
             continue
         break
+    head_scan = [{'block': [round(blks[i][0], 2), round(blks[i][1], 2)],
+                  'dur': round(blks[i][1] - blks[i][0], 2),
+                  'isti': round(letter_f1(toks[i], ISTI_REF), 2),
+                  'basm': round(letter_f1(toks[i], BASM_REF), 2),
+                  'heard': ' '.join(toks[i])[:120],
+                  'decision': 'dropped' if i < start else ('kept' if i == start else 'not scanned')}
+                 for i in range(min(len(blks), start + 1))]
     dropped = [{'block': [round(blks[i][0], 2), round(blks[i][1], 2)],
                 'heard': ' '.join(toks[i]),
                 'isti': round(letter_f1(toks[i], ISTI_REF), 2),
@@ -491,7 +502,7 @@ def main():
            'grid_s': gap,
            'note': 'boundaries are midpoints of measured quiet runs; gap_used_s is the quiet-run '
                    'width the block splitter needed (0.8 is the default, below that the part was '
-                   'split at shorter pauses)', 'dropped_opening_blocks': accepted['dropped'], 'split_edges': edges, 'files': rows}
+                   'split at shorter pauses)', 'dropped_opening_blocks': accepted['dropped'], 'head_scan': head_scan, 'split_edges': edges, 'files': rows}
     json.dump(doc, open(os.path.join(a.out, f'spans_part{a.part_index:02d}.json'), 'w'),
               ensure_ascii=False, indent=1)
     print(f'wrote {len(rows)} span rows, gap used {gap}s, {len(edges)} reported split edge(s)')
