@@ -249,6 +249,46 @@ entry is an open flag - prose in a note does not close it. A per-file map can be
 across the build; free text cannot, and the build-wide count per category is the number that
 says whether the reads are working or only being performed.
 
+## What a range audit looks like
+
+086-114 was audited table against file and is the shape every range should get: 330 files per
+edition against the span tables with no extra, missing or duplicate row; 302 joins per edition
+with every row end equal to the next row start to 1e-6 and the 128k and 64k time tables
+identical row for row; every join at the midpoint of a measured quiet run of at least 0.49 s,
+median 0.99 s, worst midpoint deviation one envelope frame; ayah numbering complete and in
+order for all 28 surahs with counts matching Hafs; the single override, 114006, naming a pause
+measured 1.74 s below the -45 dBFS floor rather than a whisper estimate; and all 660 encoder
+deltas matching ffprobe.
+
+Three things the audit explains rather than flags, recorded so nobody re-opens them:
+
+- 088's last row ends 4.27 s before part 67's container end, which is the part-end closing
+  line the pipeline drops as normal.
+- 114006 ends 11 ms before the master's last sample, inside trailing silence.
+- 108 exists on main as four hand-cut files with no spans file, and the 107-to-109 gap of
+  21.945 s equals their duration exactly. It is a reference island, not a hole.
+
+## A breath is not a block
+
+At a 0.45 s grid a speech island shorter than a breath still becomes a block, and then the DP
+can use a hundredth of a second as an ayah boundary. Part 15 has three: 326.23-326.31,
+535.17-535.25 and 544.72-544.82. One of them opened 6:73, which broke the tail of 6:72 and
+both ends of 6:73 and 6:74, and the coverage wall then emptied and refused the part.
+
+`segblocks.MIN_BLOCK_S = 0.20` absorbs such an island into its neighbour before the DP sees it,
+taking its quiet gap with it, so the two pauses either side of a breath are one candidate and
+not two. Part 34 is unchanged at 109 rows and edge_bad 3; part 15 goes from 172 blocks to 169
+with no island left under 0.30 s.
+
+Where the floor sits, and why it is on the island rather than on the pause. The measured
+minimum quiet width across the 302 joins of 086-114 is 0.49 s, and the strict-edge calibration
+puts the reader's resolution at about 1.2 s. A floor on the pause therefore has to sit under
+0.49 s or it starts refusing joins that are real, and above a breath or it admits the
+artefact - a narrow band, and one that would have to be re-argued for every part. The island
+floor has no such tension: a block under 0.20 s is never a recitation unit, and no real join is
+affected, which part 34's unchanged output demonstrates. The pause side needs no floor of its
+own because the longest measured run in the gap is what the join is taken from.
+
 ## A pause comes from the envelope
 
 A pause named in a span table must come from the envelope, not from the transcript. On
