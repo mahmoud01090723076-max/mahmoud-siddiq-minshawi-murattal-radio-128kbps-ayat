@@ -133,7 +133,16 @@ def main():
         json.dump({'refused': 'weak', 'weak': weak}, open(os.path.join(a.out, 'refuse.json'), 'w'), ensure_ascii=False)
         return 2
 
-    bounds = [t0]
+    # The first file starts at the measured pause after whatever was dropped (the part's
+    # opening isti'adha and basmala), not at t0. Starting at t0 gave the first ayah of a
+    # part the opening recitation as well: on part 35 that made 019063 22.8 s against a
+    # delivered 11.2 s.
+    if start:
+        hint = (blks[0][0] + blks[1][0]) / 2 if len(blks) > 1 else blks[0][0]
+        pr = joincut.pick(a.part, hint)
+        bounds = [pr['mid'] if pr else t0]
+    else:
+        bounds = [t0]
     for i in range(len(groups) - 1):
         hint = (blks[groups[i][1]][1] + blks[groups[i + 1][0]][0]) / 2
         pr = joincut.pick(a.part, hint)
@@ -142,6 +151,15 @@ def main():
             return 2
         bounds.append(pr['mid'])
     bounds.append(t1)
+
+    # Decode the master once and cut every ayah from that PCM wav. Cutting straight from
+    # the mp3 decodes it from sample 0 for every file, so a file at minute 25 of a part
+    # pays for 25 minutes of decode; from the wav, input seeking is sample-exact and fast.
+    wav = os.path.join(a.out, 'master_44100.wav')
+    if not a.dry and not os.path.exists(wav):
+        subprocess.run(['ffmpeg', '-v', 'error', '-i', a.part, '-ar', '44100', '-ac', '2',
+                        '-c:a', 'pcm_s16le', wav, '-y'], check=True)
+    src = wav if not a.dry else a.part
 
     rows = []
     for i, (name, _) in enumerate(segs):
@@ -153,7 +171,7 @@ def main():
                 continue
             os.makedirs(os.path.join(a.out, ed), exist_ok=True)
             out = os.path.join(a.out, ed, name + '.mp3')
-            subprocess.run(['ffmpeg', '-v', 'error', '-i', a.part, '-ss', f'{s:.3f}', '-t', f'{e-s:.3f}',
+            subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{s:.3f}', '-t', f'{e-s:.3f}', '-i', src,
                             '-ar', '44100', '-ac', '2', '-c:a', 'libmp3lame', '-b:a', br, out, '-y'])
             pr = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'a:0',
                                  '-show_entries', 'stream=sample_rate,channels,bit_rate',
