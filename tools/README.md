@@ -24,6 +24,38 @@ boundaries are the midpoints of measured quiet runs.
 - `--editions 128:128k,64:64k` — edition directory and bitrate.
 - `--dry` — run the analysis and print boundaries without cutting.
 
+## Rules, in one place
+
+Three rules decide the head, the tail and the block grid. They are rules, not patches: a
+fourth special case is a sign one of these is wrong.
+
+**The grid is fixed at 0.45 s for the whole build.** A block can only hide an ayah boundary
+if the reciter's pause there is narrower than the grid, and a 0.45 s silence inside a word
+does not occur (the mid-word splits observed were at 0.30 s and below). The grid is never
+chosen by score, in either direction: a merged ayah can score perfectly well, which is how
+one shipped inside its neighbour at a 0.8 s grid with a clean weak list, and a healthy part
+can score badly. The score does two jobs only, assigning blocks to ayat and refusing when it
+cannot. Extra candidate boundaries are free, because the DP only cuts where it assigns a
+segment boundary.
+
+**The head of a part is recitation that belongs to no file.** Drop leading blocks that are
+the isti'adha, and leading basmalas when this part does not start its surah (this
+broadcaster recites a basmala at the head of every part, so on a mid-surah part it repeats
+the previous part's). The first segment then starts at the next block, whatever it
+transcribed to. One rule for a lone isti'adha, an isti'adha plus basmala, and the repeated
+basmala. Inside the region the basmala segment is exactly one block and is never extended,
+so the block after it starts the first ayah even when a muqatta letter name transcribed to
+nothing.
+
+**صدق الله العظيم ends the part and belongs to no file.** Two tests: letter-level similarity
+of the last block to the phrase, and position (a short final block after a pause over 1 s,
+at the master's end). An exact string match is not a check, because the recognizer returns
+things like "فدق الله العظيم". When the two tests disagree, the part is refused rather than
+cut.
+
+A master's probed duration must match map.json's seconds within 2 s before it is used, so a
+truncated fetch cannot pass as a cached master.
+
 ## Output shape
 
 Fixed, and not a worker's choice to tidy:

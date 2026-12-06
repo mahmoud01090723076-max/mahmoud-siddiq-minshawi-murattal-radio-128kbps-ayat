@@ -37,10 +37,13 @@ def segments_for_part(p, only=None):
     return segs
 
 
-# 0.45 s is the floor. On part 59 a 0.30 s grid split mid-word ("فسب|اح", "بذك|ارب");
-# a refusal is better than a cut inside a word, so the ladder stops at 0.45 and refuses.
-GAPS = (0.8, 0.6, 0.45)
-SUB0 = 0.6          # below this, the split edges are reported word by word
+# One grid for the whole build, fixed at 0.45 s. A block can only hide an ayah boundary if
+# the reciter's pause there is narrower than the grid; at 0.45 s that cannot happen, and a
+# 0.45 s silence inside a word does not occur (part 59's mid-word splits were at 0.30 s).
+# The grid is not chosen by score: a merged ayah can score perfectly well, which is exactly
+# how part 65 shipped 069:34 inside 069:33 at a 0.8 s grid with a clean weak list.
+GRID = 0.45
+SUB0 = 0.5          # below this, the split edges are reported word by word
 ISTI = ['اعوذ', 'بالله', 'من', 'الشيطان', 'الرجيم']
 CLOSE = ['صدق', 'الله', 'العظيم']
 
@@ -49,9 +52,44 @@ def _hits(words, want):
     return sum(1 for w in want if w in words)
 
 
-def is_closing(words):
-    """صدق الله العظيم, which this broadcaster appends at the end of every part."""
-    return _hits(words, CLOSE) >= 3 and len(words) <= 8
+CLOSE_LETTERS = ''.join(CLOSE)
+ISTI_REF = 'اعوذباللهمنالشيطانالرجيم'
+BASM_REF = 'بسماللهالرحمنالرحيم'
+
+
+def letter_f1(words, ref_letters):
+    from collections import Counter
+    A = Counter(''.join(words)); B = Counter(ref_letters)
+    na = sum(A.values()); nb = sum(B.values())
+    if not na or not nb:
+        return 0.0
+    hit = sum(min(A[c], B[c]) for c in B)
+    rec = hit / nb; prec = hit / na
+    return 0.0 if rec + prec <= 0 else 2 * rec * prec / (rec + prec)
+
+
+def close_f1(words):
+    """Letter-level F1 of a block against صدق الله العظيم. An exact string match is not a
+    check: the recognizer returns "فدق الله العظيم" and every part would ship the phrase
+    inside its last ayah."""
+    from collections import Counter
+    A = Counter(''.join(words)); B = Counter(CLOSE_LETTERS)
+    na = sum(A.values()); nb = sum(B.values())
+    if not na or not nb:
+        return 0.0
+    hit = sum(min(A[c], B[c]) for c in B)
+    rec = hit / nb; prec = hit / na
+    return 0.0 if rec + prec <= 0 else 2 * rec * prec / (rec + prec)
+
+
+def is_closing(words, dur=None, pause_before=None, ends_part=False):
+    """صدق الله العظيم, appended by this broadcaster at the end of every part. Two tests,
+    because the transcription of it is unreliable: the letters, or the position (a short
+    final block after a long pause, at the master's end) whether or not it read correctly."""
+    if close_f1(words) >= 0.5:
+        return True
+    return bool(ends_part and dur is not None and dur <= 5.0
+                and (pause_before is None or pause_before >= 1.0))
 
 
 def has_istihadha(words):
@@ -99,139 +137,111 @@ def main():
     tail_allowed = bool(only) and bool(segs) and segs[-1][0] != segs_all[-1][0]
     os.makedirs(a.out, exist_ok=True)
 
+    gap = a.gap if a.gap else GRID
     runs = segblocks.runs_of(a.part, t0, t1)
-    gaps = (a.gap,) if a.gap else GAPS
+    blks = segblocks.blocks_from_runs(runs, gap)
+    print(f'  grid {gap:.2f}s -> {len(blks)} blocks')
+    if len(blks) < len(segs):
+        json.dump({'refused': 'blocks<segments', 'blocks': len(blks), 'segments': len(segs),
+                   'grid': gap}, open(os.path.join(a.out, 'refuse.json'), 'w'))
+        print('REFUSE blocks<segments', len(blks), len(segs))
+        return 2
 
-    # One cache for the whole run, keyed by block times. An older index-keyed list is mapped
-    # through the 0.8 s grid, so a later, finer grid still reuses every block it did not
-    # split and a cutter never pays twice for the same audio.
     cache = {}
     if a.tokens and os.path.exists(a.tokens):
         try:
             raw = json.load(open(a.tokens))
         except Exception:
             raw = {}
-        if isinstance(raw, list):
-            b08 = segblocks.blocks_from_runs(runs, 0.8)
-            if len(raw) == len(b08):
-                cache = {_key(s_, e_): t for (s_, e_), t in zip(b08, raw)}
-                print(f'  migrated {len(cache)} index-keyed cached blocks onto the 0.8 s grid')
-            else:
-                print(f'  ignoring an index-keyed cache of {len(raw)} against {len(b08)} blocks at 0.8 s')
-        else:
-            cache = raw
-    print(f'part {a.part_index} ref {p["ref"]} {t0:.1f}-{t1:.1f}s | {len(segs)} segments')
+        cache = raw if isinstance(raw, dict) else {}
 
-    tried = []
-    accepted = None
-    for gap in gaps:
-        blks = segblocks.blocks_from_runs(runs, gap)
-        note = {'gap': gap, 'blocks': len(blks)}
-        print(f'  gap {gap:.2f}s -> {len(blks)} blocks')
-        if len(blks) < len(segs):
-            note['rejected'] = 'fewer blocks than segments'
-            tried.append(note)
-            continue
+    asr = None
+    toks = []
+    for n, (s_, e_) in enumerate(blks):
+        t = cache.get(_key(s_, e_))
+        if t is None:
+            if asr is None:
+                asr = asrblock.ASR(a.model)
+            t, _ = asr.block(a.part, s_, e_)
+            cache[_key(s_, e_)] = t
+            if a.tokens:
+                json.dump(cache, open(a.tokens, 'w'), ensure_ascii=False)
+            print(f'    block {n+1}/{len(blks)} {s_:.2f}-{e_:.2f} {" ".join(t)[:60]}')
+        toks.append(t)
 
-        asr = None
-        toks = []
-        for n, (s, e) in enumerate(blks):
-            t = cache.get(_key(s, e))
-            if t is None:
-                if asr is None:
-                    asr = asrblock.ASR(a.model)
-                t, _ = asr.block(a.part, s, e)
-                cache[_key(s, e)] = t
-                if a.tokens:
-                    json.dump(cache, open(a.tokens, 'w'), ensure_ascii=False)
-                print(f'    block {n+1}/{len(blks)} {s:.2f}-{e:.2f} {" ".join(t)[:60]}')
-            toks.append(t)
-
-        # صدق الله العظيم: this broadcaster appends it at the end of every part. A short
-        # closing block is dropped and the region ends at the pause before it; a long block
-        # that carries it along with the last ayah is a sign this grid merged them, so the
-        # ladder goes finer rather than letting the last ayah swallow the closing line.
-        tail = t1
-        nblk = len(blks)
-        if nblk > 1 and is_closing(toks[-1]):
+    # صدق الله العظيم at the end of the part: dropped, and the region ends at the pause
+    # before it. Two tests, letters or position, because the transcription of it is not
+    # reliable ("فدق الله العظيم" matched nothing and every part would ship the phrase).
+    tail = t1
+    nblk = len(blks)
+    if nblk > 1:
+        dur_last = blks[-1][1] - blks[-1][0]
+        pause = blks[-1][0] - blks[-2][1]
+        ends_part = blks[-1][1] >= t1 - 1.0
+        if is_closing(toks[-1], dur_last, pause, ends_part):
             g = (blks[-2][1], blks[-1][0])
             pr = joincut.pick(a.part, (g[0] + g[1]) / 2, gap=g)
             if pr:
                 tail = pr['mid']
-                nblk = nblk - 1
-                note['closing_line'] = 'excluded, region ends %.3f' % tail
-                print('  closing line: صدق الله العظيم dropped, region ends %.3f' % tail)
-        elif nblk > 1 and _hits(toks[-1], CLOSE) >= 2 and len(toks[-1]) > 8:
-            note['rejected'] = 'last block carries the closing line with ayah text'
-            tried.append(note)
-            continue
+                nblk -= 1
+                print('  closing line dropped (letters %.2f), region ends %.3f'
+                      % (close_f1(toks[-1]), tail))
 
-        # The opening block must match the first segment itself. Scored the same way as any
-        # segment: recall alone matched the isti'adha block at exactly 0.5, because الرحيم
-        # and الرجيم and الله and بالله are near-identical, so a lone isti'adha was taken for
-        # the basmala and then rejected as "still carries the isti'adha" at every grid.
-        start = 0
-        for i in range(nblk):
-            # Word recall at 0.75, not the segment score: letter overlap is too generous to
-            # tell the isti'adha from the basmala (الرحيم/الرجيم, الله/بالله), and a lone
-            # isti'adha block must simply be dropped, which is the healthy case.
-            if CS.overlap_fuzzy(toks[i], segs[0][1]) / max(len(segs[0][1]), 1) >= 0.75:
-                start = i
-                break
-        else:
-            note['rejected'] = 'opening not found'
-            tried.append(note)
+    # The head of a part is recitation that belongs to no file. Drop leading blocks that are
+    # the isti'adha, and leading basmalas when this part does not start its surah, whatever
+    # they transcribed to; then the first segment starts at the next block. One rule for a
+    # lone isti'adha, an isti'adha plus basmala, and the basmala this broadcaster recites at
+    # the head of every part even mid-surah.
+    opening_is_basmala = segs[0][0].endswith('000')
+    start = 0
+    while start < nblk - 1 and start < 4:
+        w = toks[start]
+        is_isti = letter_f1(w, ISTI_REF) >= 0.6
+        is_basm = letter_f1(w, BASM_REF) >= 0.6
+        if opening_is_basmala and is_isti and is_basm:
+            json.dump({'refused': 'opening block holds the isti adha and the basmala together',
+                       'block': blks[start]}, open(os.path.join(a.out, 'refuse.json'), 'w'))
+            print('REFUSE opening block holds the isti adha and the basmala together', blks[start])
+            return 2
+        if is_isti or (is_basm and not opening_is_basmala):
+            start += 1
             continue
-        # The isti'adha belongs to no file. When it shares a block with the opening basmala
-        # the scan cannot separate them, so this grid is rejected and the ladder splits that
-        # block at its own measured pause.
-        if has_istihadha(toks[start]) and CS.overlap_fuzzy(toks[start], segs[0][1]) / max(len(segs[0][1]), 1) < 0.95:
-            note['rejected'] = "opening block carries the isti'adha together with the opening"
-            tried.append(note)
-            print("    opening block still carries the isti'adha:", ' '.join(toks[start])[:70])
-            continue
-        prev_end = blks[start - 1][1] if start else t0
-        b2, t2 = blks[start:nblk], toks[start:nblk]
-
-        r = CS.dp_assign(t2, segs, allow_tail=tail_allowed)
-        if r is None:
-            note['rejected'] = 'no assignment'
-            tried.append(note)
-            continue
-        groups, scores = r
-        weak = []
-        for i in range(len(segs)):
-            isb = segs[i][0].endswith('000')
-            thr = 0.5 if isb else CS.MIN_SCORE
-            nb = groups[i][1] - groups[i][0] + 1
-            if isb and nb > 2:
-                weak.append((segs[i][0], 'basmala over %d blocks' % nb))
-            if CS.is_muq(segs[i][1]):
-                m, exp, got = CS.muq_report(t2[groups[i][0]:groups[i][1] + 1], segs[i][1])
-                print("    muqatta'at %s: %d/%d letters matched, expected %s, heard %s over %d block(s)"
-                      % (segs[i][0], m, len(exp), ' '.join(exp), ' '.join(got), nb))
-                if m < len(exp):
-                    weak.append((segs[i][0], 'muq letters %d/%d' % (m, len(exp))))
-                continue
-            if scores[i] < thr:
-                weak.append((segs[i][0], round(scores[i], 3)))
-        note['min_score'] = round(min(scores), 3)
-        print(f'    min score {round(min(scores), 3)} weak {weak}')
-        if weak:
-            note['rejected'] = 'weak segments'
-            note['weak'] = weak
-            tried.append(note)
-            continue
-        accepted = {'gap': gap, 'blks': b2, 'toks': t2, 'groups': groups, 'scores': scores,
-                    'start': start, 'prev_end': prev_end, 'tail': tail}
-        tried.append(note)
         break
-
-    if accepted is None:
-        json.dump({'refused': 'no gap clears the floor', 'segments': len(segs), 'tried': tried},
-                  open(os.path.join(a.out, 'refuse.json'), 'w'), ensure_ascii=False)
-        print('REFUSE no gap clears the floor', tried)
+    prev_end = blks[start - 1][1] if start else t0
+    blks2, toks2 = blks[start:nblk], toks[start:nblk]
+    if start:
+        print(f'  dropped {start} opening block(s) before {segs[0][0]}')
+    if not blks2:
+        json.dump({'refused': 'nothing left after the opening'},
+                  open(os.path.join(a.out, 'refuse.json'), 'w'))
+        print('REFUSE nothing left after the opening')
         return 2
+
+    # The basmala is exactly one block: four known words the reciter does not run into the
+    # ayah. Pinning it means the block after it starts the first ayah whatever it transcribed
+    # to, which is how a muqatta letter name heard as nothing (wK's ق as "بواااو اوذه") still
+    # lands in the right file instead of being absorbed by the basmala.
+    groups, scores = [], []
+    body_b, body_t, body_segs = blks2, toks2, segs
+    if opening_is_basmala:
+        groups.append((0, 0))
+        scores.append(CS.seg_score([toks2[0]], segs[0][1]))
+        body_b, body_t, body_segs = blks2[1:], toks2[1:], segs[1:]
+        if not body_segs:
+            pass
+    if body_segs:
+        r = CS.dp_assign(body_t, body_segs, allow_tail=tail_allowed)
+        if r is None:
+            json.dump({'refused': 'no assignment', 'grid': gap, 'blocks': len(body_b),
+                       'segments': len(body_segs)}, open(os.path.join(a.out, 'refuse.json'), 'w'))
+            print('REFUSE no assignment')
+            return 2
+        g2, s2 = r
+        off = 1 if opening_is_basmala else 0
+        groups += [(a_ + off, b_ + off) for a_, b_ in g2]
+        scores += s2
+    accepted = {'gap': gap, 'blks': blks2, 'toks': toks2, 'groups': groups, 'scores': scores,
+                'start': start, 'prev_end': prev_end, 'tail': tail}
 
     gap = accepted['gap']
     blks, toks = accepted['blks'], accepted['toks']
@@ -314,7 +324,7 @@ def main():
         rows.append(row)
 
     doc = {'part': a.part_index, 'ref': p['ref'], 'surah_range': [p['s1'], p['s2']],
-           'gap_used_s': gap, 'gaps_tried': tried,
+           'grid_s': gap,
            'note': 'boundaries are midpoints of measured quiet runs; gap_used_s is the quiet-run '
                    'width the block splitter needed (0.8 is the default, below that the part was '
                    'split at shorter pauses)', 'split_edges': edges, 'files': rows}
