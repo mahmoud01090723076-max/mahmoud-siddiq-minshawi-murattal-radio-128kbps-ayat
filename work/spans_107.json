@@ -1,0 +1,253 @@
+{
+ "surah": 107,
+ "surah_name": "الماعون",
+ "edition": "128",
+ "ayah_count": 7,
+ "file_count": 8,
+ "part": 68,
+ "ref": "11483208",
+ "master": "11483208",
+ "parts": [
+  {
+   "part": 68,
+   "ref": "11483208"
+  }
+ ],
+ "note": "one row per file; start_s/end_s are master seconds, boundaries are midpoints of measured quiet runs. Cut on part 68, slice 89-114, grid 0.45 s, build d4592cb.",
+ "grid_s": 0.45,
+ "split_edges": [],
+ "dropped_opening": [],
+ "read_128": {
+  "edition": "128",
+  "files_read": 8,
+  "clean": 5,
+  "flagged": [
+   "107001.mp3",
+   "107004.mp3",
+   "107005.mp3"
+  ],
+  "chunked": 0,
+  "truncated": 0,
+  "hard_fail": [],
+  "adjudicated": {
+   "107005.mp3": "reciter's own repeat of 107:4 at the head of this file: whole-file read hears فويل للمصلين (0.00-3.72 s of the file, master 1419.215+) then الذين هم عن صلاتهم ساهون (3.72-9.68 s). Option (b) measured and not available: the envelope between the repeat and الذين holds no quiet run (speech 1419.885-1423.695 continuous, the only dip is 0.03 s at 1423.695, inside الذين), so no boundary was invented; kept as cut, 107004 is its own full ayah (4.66 s). File carries its own ayah complete; first-word check fails only because of the repeat."
+  },
+  "method": "whole-file ASR (faster-whisper small int8, unprompted, word timestamps); coverage judged against the file's last speech end, not its duration (tolerance 0.5 s)",
+  "flagged_note": "flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated"
+ },
+ "read_64": {
+  "edition": "64",
+  "files_read": 8,
+  "clean": 6,
+  "flagged": [
+   "107001.mp3",
+   "107005.mp3"
+  ],
+  "chunked": 0,
+  "truncated": 0,
+  "hard_fail": [],
+  "adjudicated": {
+   "107005.mp3": "reciter's own repeat of 107:4 at the head of this file: whole-file read hears فويل للمصلين (0.00-3.72 s of the file, master 1419.215+) then الذين هم عن صلاتهم ساهون (3.72-9.68 s). Option (b) measured and not available: the envelope between the repeat and الذين holds no quiet run (speech 1419.885-1423.695 continuous, the only dip is 0.03 s at 1423.695, inside الذين), so no boundary was invented; kept as cut, 107004 is its own full ayah (4.66 s). File carries its own ayah complete; first-word check fails only because of the repeat."
+  },
+  "method": "whole-file ASR (faster-whisper small int8, unprompted, word timestamps); coverage judged against the file's last speech end, not its duration (tolerance 0.5 s)",
+  "flagged_note": "flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated"
+ },
+ "read_editions": {
+  "128": 8,
+  "64": 8
+ },
+ "files": [
+  {
+   "file": "107000.mp3",
+   "start_s": 1390.26,
+   "end_s": 1396.17,
+   "plan_span": 260631,
+   "samples_44100_plan": 260631,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 260631,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 260631,
+    "delta": 0
+   },
+   "part": 68,
+   "ref": "11483208"
+  },
+  {
+   "file": "107001.mp3",
+   "start_s": 1396.17,
+   "end_s": 1402.14,
+   "plan_span": 263277,
+   "samples_44100_plan": 263277,
+   "score": 0.973,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 263277,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 263277,
+    "delta": 0
+   },
+   "part": 68,
+   "ref": "11483208"
+  },
+  {
+   "file": "107002.mp3",
+   "start_s": 1402.14,
+   "end_s": 1407.97,
+   "plan_span": 257103,
+   "samples_44100_plan": 257103,
+   "score": 0.971,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 257103,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 257103,
+    "delta": 0
+   },
+   "part": 68,
+   "ref": "11483208"
+  },
+  {
+   "file": "107003.mp3",
+   "start_s": 1407.97,
+   "end_s": 1414.56,
+   "plan_span": 290619,
+   "samples_44100_plan": 290619,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 290619,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 290619,
+    "delta": 0
+   },
+   "part": 68,
+   "ref": "11483208"
+  },
+  {
+   "file": "107004.mp3",
+   "start_s": 1414.56,
+   "end_s": 1419.215,
+   "plan_span": 205286,
+   "samples_44100_plan": 205286,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 205286,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 205286,
+    "delta": 0
+   },
+   "part": 68,
+   "ref": "11483208"
+  },
+  {
+   "file": "107005.mp3",
+   "start_s": 1419.215,
+   "end_s": 1429.55,
+   "plan_span": 455773,
+   "samples_44100_plan": 455773,
+   "score": 0.784,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 455774,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 455774,
+    "delta": 1
+   },
+   "part": 68,
+   "ref": "11483208"
+  },
+  {
+   "file": "107006.mp3",
+   "start_s": 1429.55,
+   "end_s": 1435.6,
+   "plan_span": 266805,
+   "samples_44100_plan": 266805,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 266805,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 266805,
+    "delta": 0
+   },
+   "part": 68,
+   "ref": "11483208"
+  },
+  {
+   "file": "107007.mp3",
+   "start_s": 1435.6,
+   "end_s": 1440.62,
+   "plan_span": 221382,
+   "samples_44100_plan": 221382,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 221382,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 221382,
+    "delta": 0
+   },
+   "part": 68,
+   "ref": "11483208"
+  }
+ ]
+}
