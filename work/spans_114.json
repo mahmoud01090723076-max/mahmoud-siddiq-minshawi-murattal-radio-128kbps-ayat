@@ -1,0 +1,238 @@
+{
+ "surah": 114,
+ "surah_name": "الناس",
+ "edition": "128",
+ "ayah_count": 6,
+ "file_count": 7,
+ "part": 68,
+ "ref": "11483208",
+ "master": "11483208",
+ "parts": [
+  {
+   "part": 68,
+   "ref": "11483208"
+  }
+ ],
+ "note": "one row per file; start_s/end_s are master seconds, boundaries are midpoints of measured quiet runs. Cut on part 68, slice 89-114, grid 0.45 s, build d4592cb.",
+ "grid_s": 0.45,
+ "split_edges": [],
+ "dropped_opening": [],
+ "read_128": {
+  "edition": "128",
+  "files_read": 7,
+  "clean": 6,
+  "flagged": [
+   "114003.mp3"
+  ],
+  "chunked": 0,
+  "truncated": 0,
+  "hard_fail": [],
+  "adjudicated": {
+   "114006.mp3": "whole-file read of the re-cut 114006 hears \"من الجنه والناس صدق الله العظيم\": the ayah followed by the closing phrase, last word end 9.72 vs last speech end 10.11, file 10.49 s; closing line retained deliberately (final file of the mushaf)"
+  },
+  "method": "whole-file ASR (faster-whisper small int8, unprompted, word timestamps); coverage judged against the file's last speech end, not its duration (tolerance 0.5 s)",
+  "flagged_note": "flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated; 114006 re-read after the closing-line override"
+ },
+ "read_64": {
+  "edition": "64",
+  "files_read": 7,
+  "clean": 6,
+  "flagged": [
+   "114003.mp3"
+  ],
+  "chunked": 0,
+  "truncated": 0,
+  "hard_fail": [],
+  "adjudicated": {
+   "114006.mp3": "whole-file read of the re-cut 114006 hears \"من الجنه والناس صدق الله العظيم\": the ayah followed by the closing phrase, last word end 9.70 vs last speech end 10.11, file 10.49 s; closing line retained deliberately (final file of the mushaf)"
+  },
+  "method": "whole-file ASR (faster-whisper small int8, unprompted, word timestamps); coverage judged against the file's last speech end, not its duration (tolerance 0.5 s)",
+  "flagged_note": "flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated; 114006 re-read after the closing-line override"
+ },
+ "read_editions": {
+  "128": 7,
+  "64": 7
+ },
+ "files": [
+  {
+   "file": "114000.mp3",
+   "start_s": 1644.22,
+   "end_s": 1650.995,
+   "plan_span": 298778,
+   "samples_44100_plan": 298778,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 298778,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 298778,
+    "delta": 0
+   },
+   "part": 68,
+   "ref": "11483208"
+  },
+  {
+   "file": "114001.mp3",
+   "start_s": 1650.995,
+   "end_s": 1656.49,
+   "plan_span": 242329,
+   "samples_44100_plan": 242329,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 242330,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 242330,
+    "delta": 1
+   },
+   "part": 68,
+   "ref": "11483208"
+  },
+  {
+   "file": "114002.mp3",
+   "start_s": 1656.49,
+   "end_s": 1660.455,
+   "plan_span": 174857,
+   "samples_44100_plan": 174857,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 174857,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 174857,
+    "delta": 0
+   },
+   "part": 68,
+   "ref": "11483208"
+  },
+  {
+   "file": "114003.mp3",
+   "start_s": 1660.455,
+   "end_s": 1664.52,
+   "plan_span": 179266,
+   "samples_44100_plan": 179266,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 179267,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 179267,
+    "delta": 1
+   },
+   "part": 68,
+   "ref": "11483208"
+  },
+  {
+   "file": "114004.mp3",
+   "start_s": 1664.52,
+   "end_s": 1671.06,
+   "plan_span": 288414,
+   "samples_44100_plan": 288414,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 288414,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 288414,
+    "delta": 0
+   },
+   "part": 68,
+   "ref": "11483208"
+  },
+  {
+   "file": "114005.mp3",
+   "start_s": 1671.06,
+   "end_s": 1677.925,
+   "plan_span": 302746,
+   "samples_44100_plan": 302746,
+   "score": 0.95,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 302747,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 302747,
+    "delta": 1
+   },
+   "part": 68,
+   "ref": "11483208"
+  },
+  {
+   "file": "114006.mp3",
+   "start_s": 1677.925,
+   "end_s": 1688.413,
+   "plan_span": 462521,
+   "samples_44100_plan": 462521,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 462520,
+    "delta": -1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 462520,
+    "delta": -1
+   },
+   "part": 68,
+   "ref": "11483208",
+   "closing_line_override": {
+    "rule": "closing صدق الله العظيم is dropped at every part end by the pipeline; deliberately retained here",
+    "reason": "final file of the mushaf, closing phrase retained deliberately",
+    "block": [
+     1684.56,
+     1688.41
+    ],
+    "letters_score": 0.92,
+    "follows_quiet_run_ending": 1684.56,
+    "file": "114006 cut 1677.925-1688.413 (master end), hand --t1 slice bound, same ffmpeg command as the pipeline (master_44100.wav, libmp3lame), delta -1"
+   }
+  }
+ ],
+ "closing_line_override": true
+}
