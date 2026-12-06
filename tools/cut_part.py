@@ -159,13 +159,30 @@ def main():
 
     gap = a.gap if a.gap else GRID
     asr = None
-    cache = {}
+    # The token cache is stamped with the grid it was built at. A time key that happens to
+    # match a block from another grid is a silent reuse: the boundaries moved, the transcript
+    # is for different audio, and every score downstream is quietly wrong.
+    cache, cache_grid = {}, None
     if a.tokens and os.path.exists(a.tokens):
         try:
             raw = json.load(open(a.tokens))
         except Exception:
             raw = {}
-        cache = raw if isinstance(raw, dict) else {}
+        if isinstance(raw, dict) and '_blocks' in raw:
+            cache_grid = raw.get('_grid')
+            cache = raw['_blocks'] if isinstance(raw['_blocks'], dict) else {}
+        elif isinstance(raw, dict):
+            cache = raw
+    if cache_grid is not None and abs(float(cache_grid) - gap) > 1e-6:
+        print(f'  token cache was built at grid {cache_grid}s, this run uses {gap}s: ignoring it')
+        cache = {}
+    elif cache:
+        print(f'  token cache: {len(cache)} blocks, grid '
+              f'{cache_grid if cache_grid is not None else "unstamped"}')
+
+    def _save_cache():
+        if a.tokens:
+            json.dump({'_grid': gap, '_blocks': cache}, open(a.tokens, 'w'), ensure_ascii=False)
     # A slice must be given its own bounds. Guessing them is what dropped 41 blocks of part 30
     # and put 015067 onto 16:1 (wF), so there is no anchor search and no basmala guessing in
     # this file: the cutter measures the pause and passes --t0/--t1.
@@ -195,7 +212,7 @@ def main():
             t, _ = asr.block(a.part, s_, e_)
             cache[_key(s_, e_)] = t
             if a.tokens:
-                json.dump(cache, open(a.tokens, 'w'), ensure_ascii=False)
+                _save_cache()
             print(f'    block {n+1}/{len(blks)} {s_:.2f}-{e_:.2f} {" ".join(t)[:60]}')
         toks.append(t)
 
