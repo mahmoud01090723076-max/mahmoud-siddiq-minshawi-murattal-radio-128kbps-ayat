@@ -218,5 +218,15 @@ branch and its artefacts, never against the cutter's message.
    `read` block, and a file whose transcript stops more than 1.5 s before its last speech
    end counts as unread until it is re-read in overlapping chunks (`readcheck.py`).
 
+8. Every flagged file is classified in the span table's `read` block under one of three
+   names, and the count of each is stated: **recogniser**, meaning the boundary is right
+   and the transcript mangled the edge word; **truncated read**, meaning the ayah's words
+   are present in the file and the transcript simply stopped early, so the file was
+   re-read in chunks; **source gap**, meaning the ayah's closing words are absent from
+   the file AND absent from the master's audio at that point. A source gap is not a
+   cleared flag: it is a hole in the broadcast master, it is named in the merge message
+   with the file and the missing words, and the count of source gaps across the whole
+   build is carried in every merge report.
+
 A branch that arrives without a read count and a grid waits, whatever else is right
 about it.
