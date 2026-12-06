@@ -71,8 +71,29 @@ never produces a fat final file. You do not need to cut the following surah as w
 
 ## What it does
 
-1. Splits the region into speech blocks at quiet runs of 0.8 s or more
-   (10 ms RMS windows, threshold -45 dB).
+1. Splits the region into speech blocks at quiet runs (10 ms RMS windows, threshold -45 dB).
+   The grid starts at the default 0.8 s and only goes finer when it has to: if any ordinary
+   ayah scores below the 0.34 floor, or the opening block still carries the isti'adha, or
+   the last block carries صدق الله العظيم together with ayah text, the same run is retried
+   at 0.6, 0.45, 0.3, 0.2, 0.15 s and the first grid that clears everything is the one used.
+   Coarsest first, never finest first: a part that is healthy at 0.8 s is never touched.
+   Every split is at a measured quiet run, and the run's own midpoint stays the join, so a
+   boundary is never placed by anything but a pause. `--gap N` forces one grid instead.
+
+   Why a grid change is needed at all: short surahs run their ayat together with pauses
+   under 0.8 s, so one block can carry two or three ayat and the DP has fewer blocks than
+   segments; and a single sub-0.8 s pause inside an otherwise healthy block splits an ayah
+   pair while the block count still looks comfortable. Both are fixed by the same ladder.
+
+   The span table records `gap_used_s` and every grid it tried, so any part that rests on a
+   split below 0.8 s is visible at a glance. When the grid used is below 0.6 s, every split
+   edge is printed and written to `split_edges` with the words heard on each side, because a
+   short split can in principle land inside a word; those parts get a full whole-file read
+   before they are pushed.
+
+   The token cache (`--tokens`) is keyed by block times, not by block index, so moving the
+   grid only costs the blocks the move actually split. A cutter's cached transcription is
+   never thrown away because a parameter changed.
 2. Transcribes each block **serially**, one at a time, with retry
    (`tools/asrblock.py`, faster-whisper `small`, int8). Serial is not an optimisation
    choice: three parallel streams produced "Did not transcribe audio" on 81 of 173
@@ -80,7 +101,10 @@ never produces a fat final file. You do not need to cut the following surah as w
    run one stream at a time. Do not parallelise it.
 3. Assigns consecutive blocks to consecutive segments (basmala, then each ayah) with a
    monotone DP: cost is 1 - word-overlap ratio, plus 0.02 per extra block in a group.
-4. Refuses to cut if any segment scores below 0.34. The basmala is the exception and is
+4. Scores each segment as F1 over both directions (how much of the ayah is heard, and how
+   much of what is heard belongs to it). Recall alone could only rise as a group of blocks
+   grew, so the DP was rewarded for swallowing the next ayah; F1 prices the extra blocks.
+   Refuses to cut if any segment scores below 0.34. The basmala is the exception and is
    scored on its own rule: threshold 0.5, and at most 2 blocks (one when the surah
    starts mid-part, two when the part's opening basmala is preceded by the isti'adha).
    A 0.00 basmala score never passes silently.
@@ -96,8 +120,15 @@ Exit code 2 means refused; the reason is in `DIR/refuse.json`. A refusal is a re
 not a failure to work around — send it back rather than forcing a cut.
 
 The opening scan that drops the part's isti'adha looks at every block in the part, not a
-fixed head window, so a part that opens mid-surah cannot be mis-dropped. `--t0` and `--t1`
+fixed head window, so a part that opens mid-surah cannot be mis-dropped. If the opening
+block still carries the isti'adha alongside the basmala, the grid goes finer until the
+pause between them is a block edge, and the isti'adha ends up in no file. `--t0` and `--t1`
 still override the part's own edges when a part genuinely needs hand boundaries.
+
+صدق الله العظيم is appended by this broadcaster at the end of every part, not only 114. A
+short final block that reads as the closing line is dropped and the region ends at the pause
+before it, automatically, so no part needs a hand-set `--t1` for it. If the closing line
+shares a block with the last ayah, the grid goes finer until they separate.
 
 ## Text
 
