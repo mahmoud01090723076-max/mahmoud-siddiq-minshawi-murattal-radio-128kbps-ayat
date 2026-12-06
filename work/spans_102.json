@@ -1,0 +1,279 @@
+{
+ "surah": 102,
+ "surah_name": "التكاثر",
+ "edition": "128",
+ "ayah_count": 8,
+ "file_count": 9,
+ "part": 68,
+ "ref": "11483208",
+ "master": "11483208",
+ "parts": [
+  {
+   "part": 68,
+   "ref": "11483208"
+  }
+ ],
+ "note": "one row per file; start_s/end_s are master seconds, boundaries are midpoints of measured quiet runs. Cut on part 68, slice 89-114, grid 0.45 s, build d4592cb.",
+ "grid_s": 0.45,
+ "split_edges": [],
+ "dropped_opening": [],
+ "read_128": {
+  "edition": "128",
+  "files_read": 9,
+  "clean": 6,
+  "flagged": [
+   "102001.mp3",
+   "102006.mp3",
+   "102008.mp3"
+  ],
+  "chunked": 0,
+  "truncated": 0,
+  "hard_fail": [],
+  "adjudicated": {
+   "102006.mp3": "heard \"لا ترون الجحيم\" for \"لترون الجحيم\": the first word split by the recogniser (لا ترون for لترون), last words match, no neighbour words (102:5 ends اليقين), cleared",
+   "102008.mp3": "heard \"ثم لا تسالن يوم اذن عن النعيم\" for \"ثم لتسلن يومئذ عن النعيم\": words split by the recogniser, one extra heard word only from the split, first and last words match, no neighbour words, cleared"
+  },
+  "method": "whole-file ASR (faster-whisper small int8, unprompted, word timestamps); coverage judged against the file's last speech end, not its duration (tolerance 0.5 s)",
+  "flagged_note": "flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated"
+ },
+ "read_64": {
+  "edition": "64",
+  "files_read": 9,
+  "clean": 7,
+  "flagged": [
+   "102001.mp3",
+   "102008.mp3"
+  ],
+  "chunked": 0,
+  "truncated": 0,
+  "hard_fail": [],
+  "adjudicated": {
+   "102006.mp3": "heard \"لا ترون الجحيم\" for \"لترون الجحيم\": the first word split by the recogniser (لا ترون for لترون), last words match, no neighbour words (102:5 ends اليقين), cleared",
+   "102008.mp3": "heard \"ثم لا تسالن يوم اذن عن النعيم\" for \"ثم لتسلن يومئذ عن النعيم\": words split by the recogniser, one extra heard word only from the split, first and last words match, no neighbour words, cleared"
+  },
+  "method": "whole-file ASR (faster-whisper small int8, unprompted, word timestamps); coverage judged against the file's last speech end, not its duration (tolerance 0.5 s)",
+  "flagged_note": "flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated"
+ },
+ "read_editions": {
+  "128": 9,
+  "64": 9
+ },
+ "files": [
+  {
+   "file": "102000.mp3",
+   "start_s": 1175.79,
+   "end_s": 1181.37,
+   "plan_span": 246078,
+   "samples_44100_plan": 246078,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 246078,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 246078,
+    "delta": 0
+   },
+   "part": 68,
+   "ref": "11483208"
+  },
+  {
+   "file": "102001.mp3",
+   "start_s": 1181.37,
+   "end_s": 1185.585,
+   "plan_span": 185881,
+   "samples_44100_plan": 185881,
+   "score": 0.846,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 185882,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 185882,
+    "delta": 1
+   },
+   "part": 68,
+   "ref": "11483208"
+  },
+  {
+   "file": "102002.mp3",
+   "start_s": 1185.585,
+   "end_s": 1190.2,
+   "plan_span": 203522,
+   "samples_44100_plan": 203522,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 203522,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 203522,
+    "delta": 0
+   },
+   "part": 68,
+   "ref": "11483208"
+  },
+  {
+   "file": "102003.mp3",
+   "start_s": 1190.2,
+   "end_s": 1195.565,
+   "plan_span": 236596,
+   "samples_44100_plan": 236596,
+   "score": 0.917,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 236597,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 236597,
+    "delta": 1
+   },
+   "part": 68,
+   "ref": "11483208"
+  },
+  {
+   "file": "102004.mp3",
+   "start_s": 1195.565,
+   "end_s": 1202.19,
+   "plan_span": 292163,
+   "samples_44100_plan": 292163,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 292163,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 292163,
+    "delta": 0
+   },
+   "part": 68,
+   "ref": "11483208"
+  },
+  {
+   "file": "102005.mp3",
+   "start_s": 1202.19,
+   "end_s": 1209.32,
+   "plan_span": 314433,
+   "samples_44100_plan": 314433,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 314433,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 314433,
+    "delta": 0
+   },
+   "part": 68,
+   "ref": "11483208"
+  },
+  {
+   "file": "102006.mp3",
+   "start_s": 1209.32,
+   "end_s": 1214.11,
+   "plan_span": 211239,
+   "samples_44100_plan": 211239,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 211239,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 211239,
+    "delta": 0
+   },
+   "part": 68,
+   "ref": "11483208"
+  },
+  {
+   "file": "102007.mp3",
+   "start_s": 1214.11,
+   "end_s": 1221.115,
+   "plan_span": 308921,
+   "samples_44100_plan": 308921,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 308921,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 308921,
+    "delta": 0
+   },
+   "part": 68,
+   "ref": "11483208"
+  },
+  {
+   "file": "102008.mp3",
+   "start_s": 1221.115,
+   "end_s": 1230.34,
+   "plan_span": 406822,
+   "samples_44100_plan": 406822,
+   "score": 0.976,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 406823,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 406823,
+    "delta": 1
+   },
+   "part": 68,
+   "ref": "11483208"
+  }
+ ]
+}
