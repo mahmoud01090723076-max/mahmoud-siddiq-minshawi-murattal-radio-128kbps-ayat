@@ -30,6 +30,11 @@ def edge_read(heard_tokens, ref_tokens, tail_gap=0.0, min_block=2):
             'tail_gap': round(tail_gap, 3), 'ratio': round(sm.ratio(), 3)}
 
 def flags(r, first_of_muqatta=False, tol=3, tail_tol=1.5):
+    # 99 is the no-match sentinel, not a count: no matching block of two letters survived at all.
+    # A muqatta'at opening is heard as letter names or noise, so the sentinel is expected there
+    # and every such surah was reporting 99 three times over (019001, 020001, 026001).
+    if first_of_muqatta and 99 in (r['extra_head'], r['extra_tail'], r['missing_head'], r['missing_tail']):
+        return []
     out = []
     if r['extra_head'] > tol: out.append('extra_head %d' % r['extra_head'])
     if r['extra_tail'] > tol: out.append('extra_tail %d' % r['extra_tail'])

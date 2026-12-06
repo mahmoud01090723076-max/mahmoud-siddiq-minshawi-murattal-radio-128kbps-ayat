@@ -120,6 +120,9 @@ def main():
                     help='refuse when a segment holds this many consecutive words that sit in a '
                          'neighbouring ayah and nowhere in its own; 4 fires on 43 of 109 segments '
                          'of the known-good part 34 because ayat repeat phrases, so it is off')
+    ap.add_argument('--prefer-longest-pause', dest='prefer_longest', action='store_true',
+                    help='let the longest measured pause at a boundary outrank the text score; the '
+                         'five misjoin cases all chose a shorter run in the same region')
     ap.add_argument('--edge-report', dest='edge_report', action='store_true',
                     help='write edge_report.json: letter similarity at every boundary')
     ap.add_argument('--surahs')
@@ -323,6 +326,10 @@ def main():
         body_b, body_t, body_segs = blks2[pin + 1:], toks2[pin + 1:], segs[1:]
         if not body_segs:
             pass
+    def _widths(bl):
+        # The measured quiet run between consecutive blocks, in seconds: the number the boundary
+        # is actually taken from, so the number the search should be ranking.
+        return [max(0.0, bl[k + 1][0] - bl[k][1]) for k in range(len(bl) - 1)]
     if body_segs:
         # Coverage wall inside the search. The DP is re-run with the offending assignment
         # banned until the solution it returns is coverage-legal, or until no legal assignment
@@ -334,7 +341,8 @@ def main():
         for _round in range(40):
             r = CS.dp_assign(body_t, body_segs, allow_tail=tail_allowed,
                              legal=bool(getattr(a, 'strict_edges', False)), edge_floor=0.45,
-                             banned=banned)
+                             banned=banned, widths=_widths(body_b),
+                             prefer_longest=bool(getattr(a, 'prefer_longest', False)))
             if r is None:
                 break
             g2t, s2t = r
