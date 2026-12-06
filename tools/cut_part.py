@@ -322,8 +322,42 @@ def main():
         if not body_segs:
             pass
     if body_segs:
-        r = CS.dp_assign(body_t, body_segs, allow_tail=tail_allowed,
-                         legal=bool(getattr(a, 'strict_edges', False)), edge_floor=0.45)
+        # Coverage wall inside the search. The DP is re-run with the offending assignment
+        # banned until the solution it returns is coverage-legal, or until no legal assignment
+        # is left and the part refuses honestly. Banning is a lazy constraint: the search
+        # never visits an assignment it has been told is illegal, and nothing outside the
+        # search changes - the bad-edge count still comes first among legal assignments.
+        banned = set()
+        cov_ban = []
+        for _round in range(40):
+            r = CS.dp_assign(body_t, body_segs, allow_tail=tail_allowed,
+                             legal=bool(getattr(a, 'strict_edges', False)), edge_floor=0.45,
+                             banned=banned)
+            if r is None:
+                break
+            g2t, s2t = r
+            hit = None
+            for i2, (j2, k2) in enumerate(g2t):
+                ref2 = body_segs[i2][1]
+                if CS.is_muq(ref2):
+                    continue
+                rl2 = CS._letters([w for w in ref2 if w])
+                if len(rl2) < 15:
+                    continue
+                heard2 = [w for b2 in range(j2, k2 + 1) for w in body_t[b2]]
+                cv2 = CS.letter_recall(heard2, ref2)
+                if cv2 < 0.6:
+                    hit = (i2, j2, k2, ref2[0], round(cv2, 3))
+                    break
+            if hit is None:
+                break
+            banned.add((hit[0], hit[1], hit[2]))
+            cov_ban.append({'ayah': hit[3], 'coverage': hit[4], 'blocks': [hit[1], hit[2]]})
+        else:
+            r = None
+        if r is not None and cov_ban:
+            print(f'  coverage wall banned {len(cov_ban)} assignment(s), '
+                  f'first {cov_ban[0]["ayah"]} at {cov_ban[0]["coverage"]}')
         if r is None:
             # No legal monotone assignment. Say what the unconstrained DP would have done and
             # which boundaries break the rule, so the refusal is diagnosable rather than a wall.

@@ -210,7 +210,7 @@ def unmatched_edges(tokens,segs):
         elif not any(legal_end(t,ref) for t in tokens): out.append({'ayah':seg[0],'missing':'tail'})
     return out
 
-def dp_assign(tokens,segs,maxgroup=6,allow_tail=False,legal=True,edge_floor=None):
+def dp_assign(tokens,segs,maxgroup=6,allow_tail=False,legal=True,edge_floor=None,banned=None):
     """Monotone DP: consecutive blocks -> consecutive segments, every segment non-empty.
     cost(segment i, blocks j..k) = 1 - overlap_ratio + SKIP*(k-j).
     Groups are capped at maxgroup blocks so a long ayah cannot swallow a whole surah."""
@@ -233,6 +233,11 @@ def dp_assign(tokens,segs,maxgroup=6,allow_tail=False,legal=True,edge_floor=None
         if edge_sim(tokens[j][:4],segs[i][1],'head')<0.45: pen+=EDGE_COST
         return pen
     def cost(i,j,k):
+        # Coverage is a wall, not a weight: an assignment whose transcript covers less than
+        # the floor of the ayah's own letters is not a candidate at all. wJ's p52 traded three
+        # blocks across 5|6 to buy one better seam at 6|7; every one of those assignments was
+        # coverage-illegal, and coverage only caught it after the search had committed.
+        if banned and (i,j,k) in banned: return INF
         # A boundary at a block that does not end the ayah is illegal, not merely expensive:
         # every one of wA's, wB's and wC's misjoins scored well and would have been chosen again.
         if legal and (not begl[i][j] or not endl[i][k]): return INF
