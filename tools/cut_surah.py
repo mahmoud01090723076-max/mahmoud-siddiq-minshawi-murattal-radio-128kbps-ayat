@@ -21,16 +21,21 @@ def overlap(a,b):
     from collections import Counter
     ca,cb=Counter(a),Counter(b)
     return sum(min(ca[w],cb[w]) for w in cb)
+import functools
+@functools.lru_cache(maxsize=None)
 def _sim(x,y):
+    # Memoised: the DP scores the same word pairs tens of thousands of times, and an
+    # unmemoised ratio() makes a part-sized DP run for minutes.
     import difflib
     return difflib.SequenceMatcher(None,x,y).ratio()
 def overlap_fuzzy(block_words,seg_words,thr=0.75):
     from collections import Counter
     c=Counter(block_words); used=Counter(); hit=0
+    cand=list(c)
     for w in seg_words:
         if c[w]-used[w]>0: used[w]+=1; hit+=1; continue
         best=0.0; bw=None
-        for v in c:
+        for v in cand:
             if c[v]-used[v]<=0: continue
             r=_sim(w,v)
             if r>best: best=r; bw=v

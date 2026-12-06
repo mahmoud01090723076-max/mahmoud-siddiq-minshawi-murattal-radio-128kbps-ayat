@@ -49,6 +49,7 @@ def main():
     ap.add_argument('--t1', type=float)
     ap.add_argument('--surahs')
     ap.add_argument('--dry', action='store_true')
+    ap.add_argument('--tokens', help='ASR token cache: resumes a part, one JSON entry per block')
     a = ap.parse_args()
 
     p = MAP[a.part_index - 1]
@@ -77,11 +78,18 @@ def main():
         print('REFUSE blocks<segments')
         return 2
 
-    asr = asrblock.ASR(a.model)
-    toks = []
-    for n, (s, e) in enumerate(blks):
+    toks = json.load(open(a.tokens)) if a.tokens and os.path.exists(a.tokens) else []
+    if toks:
+        print(f'  resuming ASR from {len(toks)} of {len(blks)} cached blocks')
+        if len(toks) > len(blks):
+            toks = toks[:len(blks)]
+    asr = asrblock.ASR(a.model) if len(toks) < len(blks) else None
+    for n in range(len(toks), len(blks)):
+        s, e = blks[n]
         t, _ = asr.block(a.part, s, e)
         toks.append(t)
+        if a.tokens:
+            json.dump(toks, open(a.tokens, 'w'), ensure_ascii=False)
         print(f'  block {n+1}/{len(blks)} {s:.2f}-{e:.2f} {" ".join(t)[:60]}')
 
     start = 0
