@@ -1,0 +1,541 @@
+{
+ "surah": 87,
+ "surah_name": "الأعلى",
+ "edition": "128",
+ "ayah_count": 19,
+ "file_count": 20,
+ "part": 67,
+ "ref": "11483198",
+ "master": "11483198",
+ "parts": [
+  {
+   "part": 67,
+   "ref": "11483198"
+  }
+ ],
+ "note": "one row per file; start_s/end_s are master seconds, boundaries are midpoints of measured quiet runs. Cut with --t0 1388.44 --t1 1736.52 on part 67 (slice 86-88), grid 0.45 s, build 8887500.",
+ "grid_s": 0.45,
+ "split_edges": [],
+ "dropped_opening": [],
+ "read": {
+  "edition": "128",
+  "files_read": 20,
+  "clean": 12,
+  "flagged": [
+   "087003.mp3",
+   "087004.mp3",
+   "087006.mp3",
+   "087008.mp3",
+   "087009.mp3",
+   "087011.mp3",
+   "087013.mp3",
+   "087014.mp3"
+  ],
+  "chunked": 0,
+  "truncated": 0,
+  "method": "whole-file ASR (faster-whisper small int8, unprompted, word timestamps); coverage judged against the file's last speech end, not its duration (tolerance 0.5 s)",
+  "flagged_note": "all flagged files are recogniser word-splits or mangled letters at a correct boundary: first word matches its own ayah first word, last word matches own last word at letter level (088016 on 64k heard \"وزراب يوم بسوسه\" for وزرابي مبثوثه, last-word letter F1 0.55, same cut as 128k), none truncated, no neighbour words"
+ },
+ "read_other_edition": {
+  "edition": "64",
+  "files_read": 20,
+  "clean": 11,
+  "flagged": [
+   "087003.mp3",
+   "087004.mp3",
+   "087005.mp3",
+   "087008.mp3",
+   "087009.mp3",
+   "087011.mp3",
+   "087012.mp3",
+   "087013.mp3",
+   "087014.mp3"
+  ],
+  "chunked": 0,
+  "truncated": 0,
+  "method": "whole-file ASR (faster-whisper small int8, unprompted, word timestamps); coverage judged against the file's last speech end, not its duration (tolerance 0.5 s)",
+  "flagged_note": "all flagged files are recogniser word-splits or mangled letters at a correct boundary: first word matches its own ayah first word, last word matches own last word at letter level (088016 on 64k heard \"وزراب يوم بسوسه\" for وزرابي مبثوثه, last-word letter F1 0.55, same cut as 128k), none truncated, no neighbour words"
+ },
+ "files": [
+  {
+   "file": "087000.mp3",
+   "start_s": 1489.655,
+   "end_s": 1495.125,
+   "plan_span": 241226,
+   "samples_44100_plan": 241226,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 241227,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 241227,
+    "delta": 1
+   },
+   "part": 67,
+   "ref": "11483198"
+  },
+  {
+   "file": "087001.mp3",
+   "start_s": 1495.125,
+   "end_s": 1499.77,
+   "plan_span": 204845,
+   "samples_44100_plan": 204845,
+   "score": 0.938,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 204845,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 204845,
+    "delta": 0
+   },
+   "part": 67,
+   "ref": "11483198"
+  },
+  {
+   "file": "087002.mp3",
+   "start_s": 1499.77,
+   "end_s": 1503.77,
+   "plan_span": 176400,
+   "samples_44100_plan": 176400,
+   "score": 0.87,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 176400,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 176400,
+    "delta": 0
+   },
+   "part": 67,
+   "ref": "11483198"
+  },
+  {
+   "file": "087003.mp3",
+   "start_s": 1503.77,
+   "end_s": 1507.93,
+   "plan_span": 183456,
+   "samples_44100_plan": 183456,
+   "score": 0.957,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 183456,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 183456,
+    "delta": 0
+   },
+   "part": 67,
+   "ref": "11483198"
+  },
+  {
+   "file": "087004.mp3",
+   "start_s": 1507.93,
+   "end_s": 1512.11,
+   "plan_span": 184338,
+   "samples_44100_plan": 184338,
+   "score": 0.903,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 184367,
+    "delta": 29
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 184367,
+    "delta": 29
+   },
+   "part": 67,
+   "ref": "11483198"
+  },
+  {
+   "file": "087005.mp3",
+   "start_s": 1512.11,
+   "end_s": 1518.055,
+   "plan_span": 262175,
+   "samples_44100_plan": 262175,
+   "score": 0.96,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 262175,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 262175,
+    "delta": 0
+   },
+   "part": 67,
+   "ref": "11483198"
+  },
+  {
+   "file": "087006.mp3",
+   "start_s": 1518.055,
+   "end_s": 1523.23,
+   "plan_span": 228217,
+   "samples_44100_plan": 228217,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 228218,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 228218,
+    "delta": 1
+   },
+   "part": 67,
+   "ref": "11483198"
+  },
+  {
+   "file": "087007.mp3",
+   "start_s": 1523.23,
+   "end_s": 1534.97,
+   "plan_span": 517734,
+   "samples_44100_plan": 517734,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 517734,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 517734,
+    "delta": 0
+   },
+   "part": 67,
+   "ref": "11483198"
+  },
+  {
+   "file": "087008.mp3",
+   "start_s": 1534.97,
+   "end_s": 1539.19,
+   "plan_span": 186102,
+   "samples_44100_plan": 186102,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 186102,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 186102,
+    "delta": 0
+   },
+   "part": 67,
+   "ref": "11483198"
+  },
+  {
+   "file": "087009.mp3",
+   "start_s": 1539.19,
+   "end_s": 1544.605,
+   "plan_span": 238801,
+   "samples_44100_plan": 238801,
+   "score": 0.812,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 238802,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 238802,
+    "delta": 1
+   },
+   "part": 67,
+   "ref": "11483198"
+  },
+  {
+   "file": "087010.mp3",
+   "start_s": 1544.605,
+   "end_s": 1549.215,
+   "plan_span": 203302,
+   "samples_44100_plan": 203302,
+   "score": 0.818,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 203301,
+    "delta": -1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 203301,
+    "delta": -1
+   },
+   "part": 67,
+   "ref": "11483198"
+  },
+  {
+   "file": "087011.mp3",
+   "start_s": 1549.215,
+   "end_s": 1553.77,
+   "plan_span": 200875,
+   "samples_44100_plan": 200875,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 200876,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 200876,
+    "delta": 1
+   },
+   "part": 67,
+   "ref": "11483198"
+  },
+  {
+   "file": "087012.mp3",
+   "start_s": 1553.77,
+   "end_s": 1559.49,
+   "plan_span": 252252,
+   "samples_44100_plan": 252252,
+   "score": 0.889,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 252252,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 252252,
+    "delta": 0
+   },
+   "part": 67,
+   "ref": "11483198"
+  },
+  {
+   "file": "087013.mp3",
+   "start_s": 1559.49,
+   "end_s": 1565.925,
+   "plan_span": 283783,
+   "samples_44100_plan": 283783,
+   "score": 0.947,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 283784,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 283784,
+    "delta": 1
+   },
+   "part": 67,
+   "ref": "11483198"
+  },
+  {
+   "file": "087014.mp3",
+   "start_s": 1565.925,
+   "end_s": 1570.71,
+   "plan_span": 211019,
+   "samples_44100_plan": 211019,
+   "score": 0.87,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 211019,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 211019,
+    "delta": 0
+   },
+   "part": 67,
+   "ref": "11483198"
+  },
+  {
+   "file": "087015.mp3",
+   "start_s": 1570.71,
+   "end_s": 1575.555,
+   "plan_span": 213665,
+   "samples_44100_plan": 213665,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 213665,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 213665,
+    "delta": 0
+   },
+   "part": 67,
+   "ref": "11483198"
+  },
+  {
+   "file": "087016.mp3",
+   "start_s": 1575.555,
+   "end_s": 1580.96,
+   "plan_span": 238360,
+   "samples_44100_plan": 238360,
+   "score": 0.95,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 238361,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 238361,
+    "delta": 1
+   },
+   "part": 67,
+   "ref": "11483198"
+  },
+  {
+   "file": "087017.mp3",
+   "start_s": 1580.96,
+   "end_s": 1586.335,
+   "plan_span": 237038,
+   "samples_44100_plan": 237038,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 237038,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 237038,
+    "delta": 0
+   },
+   "part": 67,
+   "ref": "11483198"
+  },
+  {
+   "file": "087018.mp3",
+   "start_s": 1586.335,
+   "end_s": 1592.5,
+   "plan_span": 271876,
+   "samples_44100_plan": 271876,
+   "score": 0.973,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 271919,
+    "delta": 43
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 271919,
+    "delta": 43
+   },
+   "part": 67,
+   "ref": "11483198"
+  },
+  {
+   "file": "087019.mp3",
+   "start_s": 1592.5,
+   "end_s": 1597.13,
+   "plan_span": 204183,
+   "samples_44100_plan": 204183,
+   "score": 0.966,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 204183,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 204183,
+    "delta": 0
+   },
+   "part": 67,
+   "ref": "11483198"
+  }
+ ]
+}
