@@ -238,11 +238,26 @@ branch and its artefacts, never against the cutter's message.
    with the file and the missing words, and the count of source gaps across the whole
    build is carried in every merge report.
 
+The closing line is dropped at every part end and retained in the final file of the mushaf,
+deliberately. 114006 ends on صدق الله العظيم and records it as a documented override with the
+block times and the reason; a last file that stops dead on والناس is not how the recording
+ends, and every other file in the build still excludes the line.
+
 The classification lives in an `adjudicated` map keyed by file. `flagged_note` stays legal
 for a block-wide remark that applies to the whole read, and a flag with no `adjudicated`
 entry is an open flag - prose in a note does not close it. A per-file map can be counted
 across the build; free text cannot, and the build-wide count per category is the number that
 says whether the reads are working or only being performed.
+
+## A pause comes from the envelope
+
+A pause named in a span table must come from the envelope, not from the transcript. On
+002060|002061 whisper's word times put the pause at 1393.16-1395.02 and a 10 ms RMS envelope
+of the master puts true silence at 1393.98-1395.93, mean -75.6 dB. Whisper is about 0.9 s
+early at both ends, because the window it calls silence still holds the previous word's decay
+at -35 dB. The cut moved to 1394.96, the real midpoint. A span row that cites a pause which
+is not silent is wrong even when the cut it justifies is safe, and every boundary reasoned
+from word times alone carries that risk.
 
 ## Where a boundary must land
 
