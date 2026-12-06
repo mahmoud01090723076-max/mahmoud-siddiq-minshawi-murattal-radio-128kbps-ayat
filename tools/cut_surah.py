@@ -210,7 +210,7 @@ def unmatched_edges(tokens,segs):
         elif not any(legal_end(t,ref) for t in tokens): out.append({'ayah':seg[0],'missing':'tail'})
     return out
 
-def dp_assign(tokens,segs,maxgroup=6,allow_tail=False,legal=True):
+def dp_assign(tokens,segs,maxgroup=6,allow_tail=False,legal=True,edge_floor=None):
     """Monotone DP: consecutive blocks -> consecutive segments, every segment non-empty.
     cost(segment i, blocks j..k) = 1 - overlap_ratio + SKIP*(k-j).
     Groups are capped at maxgroup blocks so a long ayah cannot swallow a whole surah."""
@@ -235,6 +235,12 @@ def dp_assign(tokens,segs,maxgroup=6,allow_tail=False,legal=True):
         # A boundary at a block that does not end the ayah is illegal, not merely expensive:
         # every one of wA's, wB's and wC's misjoins scored well and would have been chosen again.
         if legal and (not begl[i][j] or not endl[i][k]): return INF
+        if edge_floor:
+            # Conditional constraint, wC's shape: a boundary whose tail or head scores under the
+            # floor is forbidden when the part can be cut without one. cut_part retries without
+            # the floor when that makes the part infeasible, and records the relaxation.
+            if edge_sim(tokens[k][-4:],segs[i][1],'tail')<edge_floor: return INF
+            if edge_sim(tokens[j][:4],segs[i][1],'head')<edge_floor: return INF
         return (1.0-seg_score(tokens[j:k+1],segs[i][1])) + SKIP*(k-j) + edge_pen(i,j,k)
     for k in range(min(B,maxgroup)):
         best[0][k]=cost(0,0,k)

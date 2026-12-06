@@ -322,8 +322,16 @@ def main():
         if not body_segs:
             pass
     if body_segs:
+        edge_state = 'satisfied'
         r = CS.dp_assign(body_t, body_segs, allow_tail=tail_allowed,
-                            legal=bool(getattr(a, 'strict_edges', False)))
+                         legal=bool(getattr(a, 'strict_edges', False)), edge_floor=0.45)
+        if r is None:
+            # Second pass: the part cannot be cut with every edge above the floor, so take the
+            # least-bad edges (the penalty still applies) and say so in the span table. A part is
+            # never refused for its edges alone.
+            r = CS.dp_assign(body_t, body_segs, allow_tail=tail_allowed,
+                             legal=bool(getattr(a, 'strict_edges', False)))
+            edge_state = 'relaxed'
         if r is None:
             # No legal monotone assignment. Say what the unconstrained DP would have done and
             # which boundaries break the rule, so the refusal is diagnosable rather than a wall.
@@ -540,7 +548,7 @@ def main():
            'grid_s': gap,
            'note': 'boundaries are midpoints of measured quiet runs; gap_used_s is the quiet-run '
                    'width the block splitter needed (0.8 is the default, below that the part was '
-                   'split at shorter pauses)', 'dropped_opening_blocks': accepted['dropped'], 'short_ayah_ends': short_ends, 'head_scan': head_scan, 'split_edges': edges, 'files': rows}
+                   'split at shorter pauses)', 'dropped_opening_blocks': accepted['dropped'], 'edge_constraint': edge_state, 'short_ayah_ends': short_ends, 'head_scan': head_scan, 'split_edges': edges, 'files': rows}
     json.dump(doc, open(os.path.join(a.out, f'spans_part{a.part_index:02d}.json'), 'w'),
               ensure_ascii=False, indent=1)
     print(f'wrote {len(rows)} span rows, gap used {gap}s, {len(edges)} reported split edge(s)')
