@@ -93,7 +93,7 @@ def main():
         print(f'  block {n+1}/{len(blks)} {s:.2f}-{e:.2f} {" ".join(t)[:60]}')
 
     start = 0
-    for i in range(min(len(blks), 12)):
+    for i in range(len(blks)):
         if CS.overlap_fuzzy(toks[i], segs[0][1]) / max(len(segs[0][1]), 1) >= 0.5:
             start = i
             break
@@ -141,14 +141,14 @@ def main():
     # part the opening recitation as well: on part 35 that made 019063 22.8 s against a
     # delivered 11.2 s.
     if start:
-        hint = (prev_end + blks[0][0]) / 2
-        pr = joincut.pick(a.part, hint)
+        gap = (prev_end, blks[0][0])
+        pr = joincut.pick(a.part, (gap[0] + gap[1]) / 2, gap=gap)
         bounds = [pr['mid'] if pr else t0]
     else:
         bounds = [t0]
     for i in range(len(groups) - 1):
-        hint = (blks[groups[i][1]][1] + blks[groups[i + 1][0]][0]) / 2
-        pr = joincut.pick(a.part, hint)
+        gap = (blks[groups[i][1]][1], blks[groups[i + 1][0]][0])
+        pr = joincut.pick(a.part, (gap[0] + gap[1]) / 2, gap=gap)
         if not pr:
             print('REFUSE no quiet run at join', segs[i][0], segs[i + 1][0])
             return 2
@@ -158,11 +158,17 @@ def main():
         # when that ayah belongs to a surah outside the slice and even at the part's edge.
         last = groups[-1][1]
         if last + 1 < len(blks):
-            hint = (blks[last][1] + blks[last + 1][0]) / 2
-            pr = joincut.pick(a.part, hint)
+            gap = (blks[last][1], blks[last + 1][0])
+            pr = joincut.pick(a.part, (gap[0] + gap[1]) / 2, gap=gap)
             bounds.append(pr['mid'] if pr else t1)
         else:
             bounds.append(t1)
+    elif blks[-1][1] < t1 - 0.3:
+        # A full part whose last block ends before the part does: cut in the trailing pause
+        # rather than letting the last ayah carry the tail.
+        gap = (blks[-1][1], t1)
+        pr = joincut.pick(a.part, (gap[0] + gap[1]) / 2, gap=gap)
+        bounds.append(pr['mid'] if pr else t1)
     else:
         bounds.append(t1)
 

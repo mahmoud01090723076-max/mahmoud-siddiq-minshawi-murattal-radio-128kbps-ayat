@@ -1,7 +1,8 @@
-"""Place a cut at the midpoint of the measured quiet run nearest a given join time.
-Envelope: 10 ms RMS windows at 48 kHz from the master. A quiet run is a maximal run
-below TH. If several runs lie within WIN of the hint, take the one with the lowest
-mean level, tie-broken by the longer run."""
+"""Place a cut at the midpoint of the measured quiet run that lies inside the gap two
+blocks leave, so a cut can never land inside speech. Envelope: 10 ms RMS windows at 48 kHz
+from the master. Candidates are the maximal runs below TH that fall entirely within the
+gap; the longest wins, tie-broken by the lowest mean level. If the gap holds no run, the
+join is refused rather than moved somewhere else."""
 import subprocess,math,array,sys,json
 TH=-45.0
 def env(P,t0,dur,sr=48000,win=0.01):
@@ -21,11 +22,18 @@ def quiet_runs(db,t0,win):
         if db[i]<TH: runs.append({'start':t0+i*win,'end':t0+j*win,'dur':(j-i)*win,'mean':sum(db[i:j])/(j-i),'min':min(db[i:j])})
         i=j
     return runs
-def pick(P,hint,win=2.0,min_dur=0.15):
-    db,t0,w=env(P,max(0,hint-win),2*win)
-    runs=[r for r in quiet_runs(db,t0,w) if r['dur']>=min_dur and abs((r['start']+r['end'])/2-hint)<=win]
+def pick(P,hint,gap=None,win=2.0,min_dur=0.15,pad=0.02):
+    """gap=(end of the previous block, start of the next block). Candidates are confined to
+    it: a quieter dip inside a speech block is not a candidate, however low its mean."""
+    if gap:
+        lo,hi=max(0.0,gap[0]-pad),gap[1]+pad
+    else:
+        lo,hi=max(0.0,hint-win),hint+win
+    if hi-lo<min_dur: return None
+    db,t0,w=env(P,lo,(hi-lo))
+    runs=[r for r in quiet_runs(db,t0,w) if r['dur']>=min_dur and r['start']>=lo-1e-6 and r['end']<=hi+1e-6]
     if not runs: return None
-    runs.sort(key=lambda r:(r['mean'],-r['dur']))
+    runs.sort(key=lambda r:(-r['dur'],r['mean']))
     r=runs[0]; r['mid']=round((r['start']+r['end'])/2,3); r['n_candidates']=len(runs)
     return r
 if __name__=='__main__':

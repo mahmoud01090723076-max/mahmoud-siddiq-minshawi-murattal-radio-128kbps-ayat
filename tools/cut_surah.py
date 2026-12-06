@@ -187,8 +187,7 @@ def main():
     bounds=[a.t0]
     for i in range(len(groups)-1):
         last_end=blks[groups[i][1]][1]; next_start=blks[groups[i+1][0]][0]
-        hint=(last_end+next_start)/2
-        p=joincut.pick(a.part,hint)
+        p=joincut.pick(a.part,(last_end+next_start)/2,gap=(last_end,next_start))
         print(f'  join {segs[i][0]}|{segs[i+1][0]} hint {hint:.2f} -> {"mid %.3f run %.2f-%.2f %.2fs"%(p["mid"],p["start"],p["end"],p["dur"]) if p else "NO RUN"}')
         if not p:
             print('REFUSE: no measured quiet run at a join'); return 2
