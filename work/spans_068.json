@@ -984,6 +984,25 @@
  },
  "read_editions": {
   "128": 53,
-  "64": null
+  "64": 53
+ },
+ "read_64": {
+  "edition": "64",
+  "files_read": 53,
+  "clean": 44,
+  "flagged": [
+   "068001.mp3",
+   "068005.mp3",
+   "068009.mp3",
+   "068012.mp3",
+   "068013.mp3",
+   "068024.mp3",
+   "068030.mp3",
+   "068031.mp3",
+   "068049.mp3"
+  ],
+  "chunked": 0,
+  "method": "whole-file ASR; coverage judged against the file's last speech end",
+  "flagged_note": "nine flags. 068001 opens on the muqatta letter ن, verified by an isolated read of the first 4 s which returns \"نون\"; in the whole-file read whisper drops the standalone letter and starts at والقلم. The other eight are recogniser splits and mishearings at a correct boundary (ودوا heard ود, مناع heard من, عتل heard عطل, مذموم heard مذم, طغين heard طاقين)."
  }
 }

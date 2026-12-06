@@ -385,6 +385,20 @@
  },
  "read_editions": {
   "128": 20,
-  "64": null
+  "64": 20
+ },
+ "read_64": {
+  "edition": "64",
+  "files_read": 20,
+  "clean": 16,
+  "flagged": [
+   "073001.mp3",
+   "073004.mp3",
+   "073005.mp3",
+   "073006.mp3"
+  ],
+  "chunked": 0,
+  "method": "whole-file ASR; coverage judged against the file's last speech end, not its duration",
+  "flagged_note": "all four are recogniser artifacts at a correct boundary: 073001 و073004 are split/joined words (يا أيها, أو زد), 073005 و073006 mishear the final word (ثقيلا as فقيله, قيلا as مقيله)"
  }
 }
