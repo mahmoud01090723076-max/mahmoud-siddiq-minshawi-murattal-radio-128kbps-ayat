@@ -343,7 +343,10 @@ hour on it.
 
 The sample-delta limit is 48 and the highest passed so far is 42 (029, part 45). Anything
 within 6 samples of the limit gets the encoder looked at rather than waived - a delta that
-large is the encoder rounding, not the cut.
+large is the encoder rounding, not the cut. The limit is absolute samples, not a fraction of
+the file, so the shortest file in a surah deserves the closer look: 110's worst delta of 38
+is on its basmala file, a few seconds long, where the same 38 on a ninety-second ayah would
+be a different thing.
 
 A branch that arrives without a read count and a grid waits, whatever else is right
 about it.
@@ -387,8 +390,13 @@ fail before it is trusted to say a file is fine:
 - 2.0 s of the next ayah's opening appended to 091003: extra_tail 9, flagged.
 - First 2.5 s dropped from 091015: all four counts 99, no matching block of two letters
   survives, flagged.
-- First 1.2 s dropped from 091013: missing_head 3, not flagged. A 1.2 s opening loss sits at
-  the tolerance of 3, so the gate is blind to an opening clipped by less than about 1.2 s.
+- First 1.2 s dropped from 091013: missing_head 3, not flagged.
+
+The last control is the gate's limit and it belongs in the gate rather than in a footnote.
+Below about 1.2 s of head loss the count lands on the tolerance of 3 and the gate cannot see
+it. That is a word or two of audio, and it is a read question, not a counting one. It also
+says what the gate is for: catching a boundary that is a phrase out, not a boundary that is a
+syllable out. Those are different failures and only the first one ships silently.
 
 A count above 3 that is not explained by a recogniser mangle on the edge word is worth a
 direct read of that file. The instrument describes; the reader decides.
