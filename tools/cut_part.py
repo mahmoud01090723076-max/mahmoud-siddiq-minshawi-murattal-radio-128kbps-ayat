@@ -167,22 +167,29 @@ def main():
         runs_all = segblocks.runs_of(a.part, t0, t1)
         blks_all = segblocks.blocks_from_runs(runs_all, gap)
         anchor = None
-        for i in range(1, len(blks_all)):
-            s_, e_ = blks_all[i]
-            pause = s_ - blks_all[i - 1][1]
-            w = cache.get(_key(s_, e_))
-            if w is None:
-                if asr is None:
-                    asr = asrblock.ASR(a.model)
-                w, _ = asr.block(a.part, s_, e_)
-                cache[_key(s_, e_)] = w
-                if a.tokens:
-                    json.dump(cache, open(a.tokens, 'w'), ensure_ascii=False)
-            f_b, f_i = letter_f1(w, BASM_REF), letter_f1(w, ISTI_REF)
-            if f_b >= 0.85 and f_b > f_i and pause >= 1.0:
-                anchor = s_
-                print(f'  slice anchored on basmala at {s_:.2f} ({f_b:.2f}, pause {pause:.2f}s)')
-                break
+        if segs and segs_all and segs[0][0] != segs_all[0][0]:
+            seen_ayah = False
+            for i in range(1, len(blks_all)):
+                s_, e_ = blks_all[i]
+                pause = s_ - blks_all[i - 1][1]
+                w = cache.get(_key(s_, e_))
+                if w is None:
+                    if asr is None:
+                        asr = asrblock.ASR(a.model)
+                    w, _ = asr.block(a.part, s_, e_)
+                    cache[_key(s_, e_)] = w
+                    if a.tokens:
+                        json.dump(cache, open(a.tokens, 'w'), ensure_ascii=False)
+                f_b, f_i = letter_f1(w, BASM_REF), letter_f1(w, ISTI_REF)
+                # A part can open on a spurious isti'adha+basmala and then finish the previous
+                # surah before the slice's own basmala (wI's p45: 028:76 then 029's basmala).
+                # So only a basmala heard after real recitation has begun can anchor a slice.
+                if f_b >= 0.85 and f_b - f_i >= 0.15 and pause >= 1.0 and seen_ayah:
+                    anchor = s_
+                    print(f'  slice anchored on basmala at {s_:.2f} ({f_b:.2f}, pause {pause:.2f}s)')
+                    break
+                if not (f_i >= 0.75 or f_b >= 0.75):
+                    seen_ayah = True
         if anchor is None:
             json.dump({'refused': 'slice anchor not found: no clear basmala after the part head',
                        'slice': a.surahs}, open(os.path.join(a.out, 'refuse.json'), 'w'))
@@ -295,6 +302,31 @@ def main():
         off = 1 if opening_is_basmala else 0
         groups += [(a_ + off, b_ + off) for a_, b_ in g2]
         scores += s2
+    # wA's case, part 1 002061: the ASR truncated an 88 s block, the DP called the ayah covered
+    # at 0.898 and pushed the leftover blocks into the next ayah, so 002062 opened on its
+    # neighbour's last phrase with every score high. A score cannot see a short transcript;
+    # coverage of the ayah's own reference words can.
+    weak_cov = []
+    for i, (g0, g1) in enumerate(groups):
+        if segs[i][0].endswith('000'):
+            continue
+        ref = set(segs[i][1])
+        have = set(w for b in range(g0, g1 + 1) for w in toks[b])
+        cov = len(have & ref) / max(1, len(ref))
+        if cov < 0.9:
+            weak_cov.append({'ayah': segs[i][0], 'coverage': round(cov, 3), 'score': round(scores[i], 3),
+                             'blocks': [g0, g1],
+                             'dur': round(blks[g1][1] - blks[g0][0], 2),
+                             'heard': ' '.join(w for b in range(g0, g1 + 1) for w in toks[b])[:200]})
+    if weak_cov:
+        json.dump({'refused': 'transcript covers less than 0.9 of the ayah reference words',
+                   'grid': gap, 'segments': weak_cov[:20],
+                   'count': len(weak_cov)}, open(os.path.join(a.out, 'refuse.json'), 'w'),
+                  ensure_ascii=False, indent=1)
+        print(f'REFUSE coverage: {len(weak_cov)} segment(s) under 0.9, first {weak_cov[0]["ayah"]} '
+              f'{weak_cov[0]["coverage"]}')
+        return 2
+
     accepted = {'dropped': dropped, 'gap': gap, 'blks': blks2, 'toks': toks2, 'groups': groups, 'scores': scores,
                 'start': start, 'prev_end': prev_end, 'tail': tail}
 
