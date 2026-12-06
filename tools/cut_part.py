@@ -361,8 +361,13 @@ def main():
             print(f'  coverage wall banned {len(cov_ban)} assignment(s), '
                   f'first {cov_ban[0]["ayah"]} at {cov_ban[0]["coverage"]}')
         if r is None:
-            # No legal monotone assignment. Say what the unconstrained DP would have done and
-            # which boundaries break the rule, so the refusal is diagnosable rather than a wall.
+            # Two different walls end here and the refusal must say which one. The coverage
+            # wall bans assignments until the search empties; --strict-edges makes the DP
+            # refuse a head/tail break outright. The message used to name the head/tail rule
+            # for both, which cost wC a night of chasing a gate that was off.
+            wall = 'strict_edges' if getattr(a, 'strict_edges', False) else 'coverage_wall'
+            # Say what the unconstrained DP would have done and which boundaries break the rule,
+            # so the refusal is diagnosable rather than a wall.
             loose = CS.dp_assign(body_t, body_segs, allow_tail=tail_allowed, legal=False)
             breaks = []
             if loose:
@@ -379,11 +384,12 @@ def main():
                                        'blocks': [j, k], 'score': round(ls[i], 3),
                                        'tail_heard': ' '.join(body_t[k][-4:]),
                                        'ref_tail': ' '.join(ref[-2:])})
-            json.dump({'refused': 'no legal assignment under the head/tail rule', 'grid': gap,
+            json.dump({'refused': 'no legal assignment', 'wall': wall, 'grid': gap,
                        'blocks': len(body_b), 'segments': len(body_segs),
                        'unconstrained_breaks': breaks[:40], 'break_count': len(breaks)},
                       open(os.path.join(a.out, 'refuse.json'), 'w'), ensure_ascii=False, indent=1)
-            print(f'REFUSE no legal assignment; unconstrained DP breaks {len(breaks)} boundary(ies)')
+            print(f'REFUSE no legal assignment ({wall}); unconstrained DP breaks '
+                  f'{len(breaks)} boundary(ies)')
             return 2
         g2, s2 = r
         off = (pin + 1) if opening_is_basmala else 0
