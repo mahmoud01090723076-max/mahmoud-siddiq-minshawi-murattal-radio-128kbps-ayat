@@ -159,43 +159,16 @@ def main():
         except Exception:
             raw = {}
         cache = raw if isinstance(raw, dict) else {}
-    if only and a.t0 is None:
-        # A slice must restrict the BLOCK SET, not only the segment list. The first surah of
-        # a slice starts at ayah 1, so its head is a basmala: anchor the region on the first
-        # clear basmala after the part's own head. Without this the opening match can land on
-        # an earlier surah's basmala and every score downstream collapses.
-        runs_all = segblocks.runs_of(a.part, t0, t1)
-        blks_all = segblocks.blocks_from_runs(runs_all, gap)
-        anchor = None
-        if segs and segs_all and segs[0][0] != segs_all[0][0]:
-            seen_ayah = False
-            for i in range(1, len(blks_all)):
-                s_, e_ = blks_all[i]
-                pause = s_ - blks_all[i - 1][1]
-                w = cache.get(_key(s_, e_))
-                if w is None:
-                    if asr is None:
-                        asr = asrblock.ASR(a.model)
-                    w, _ = asr.block(a.part, s_, e_)
-                    cache[_key(s_, e_)] = w
-                    if a.tokens:
-                        json.dump(cache, open(a.tokens, 'w'), ensure_ascii=False)
-                f_b, f_i = letter_f1(w, BASM_REF), letter_f1(w, ISTI_REF)
-                # A part can open on a spurious isti'adha+basmala and then finish the previous
-                # surah before the slice's own basmala (wI's p45: 028:76 then 029's basmala).
-                # So only a basmala heard after real recitation has begun can anchor a slice.
-                if f_b >= 0.85 and f_b - f_i >= 0.15 and pause >= 1.0 and seen_ayah:
-                    anchor = s_
-                    print(f'  slice anchored on basmala at {s_:.2f} ({f_b:.2f}, pause {pause:.2f}s)')
-                    break
-                if not (f_i >= 0.75 or f_b >= 0.75):
-                    seen_ayah = True
-        if anchor is None:
-            json.dump({'refused': 'slice anchor not found: no clear basmala after the part head',
-                       'slice': a.surahs}, open(os.path.join(a.out, 'refuse.json'), 'w'))
-            print('REFUSE slice anchor not found', a.surahs)
-            return 2
-        t0 = anchor
+    # A slice must be given its own bounds. Guessing them is what dropped 41 blocks of part 30
+    # and put 015067 onto 16:1 (wF), so there is no anchor search and no basmala guessing in
+    # this file: the cutter measures the pause and passes --t0/--t1.
+    if only and segs and segs_all and segs[0][0] != segs_all[0][0] \
+            and (a.t0 is None or a.t1 is None):
+        json.dump({'refused': 'slice does not start its surah: --t0 and --t1 are required',
+                   'slice': a.surahs, 'first_segment': segs[0][0]}, 
+                  open(os.path.join(a.out, 'refuse.json'), 'w'))
+        print('REFUSE slice does not start its surah and has no --t0/--t1', a.surahs)
+        return 2
     runs = segblocks.runs_of(a.part, t0, t1)
     blks = segblocks.blocks_from_runs(runs, gap)
     print(f'  grid {gap:.2f}s -> {len(blks)} blocks')
@@ -318,6 +291,38 @@ def main():
                              'blocks': [g0, g1],
                              'dur': round(blks[g1][1] - blks[g0][0], 2),
                              'heard': ' '.join(w for b in range(g0, g1 + 1) for w in toks[b])[:200]})
+    # wA's precision case: 002062 opened on five consecutive words of 002:61 and the score
+    # barely noticed, because a neighbour's words at the head of a segment cost almost nothing.
+    # Coverage catches a segment short of its own words; this catches one carrying its
+    # neighbour's.
+    borrowed = []
+    for i, (g0, g1) in enumerate(groups):
+        if segs[i][0].endswith('000'):
+            continue
+        own = set(segs[i][1])
+        neigh = set()
+        for j2 in (i - 1, i + 1):
+            if 0 <= j2 < len(segs):
+                neigh |= set(segs[j2][1])
+        words = [w for b in range(g0, g1 + 1) for w in toks[b]]
+        run = best = 0
+        for w in words:
+            if w in neigh and w not in own:
+                run += 1
+                best = max(best, run)
+            else:
+                run = 0
+        if best >= 3:
+            borrowed.append({'ayah': segs[i][0], 'run': best, 'score': round(scores[i], 3),
+                             'blocks': [g0, g1], 'heard': ' '.join(words)[:200]})
+    if borrowed:
+        json.dump({'refused': 'segment carries three or more consecutive words of a neighbouring ayah',
+                   'grid': gap, 'segments': borrowed[:20], 'count': len(borrowed)},
+                  open(os.path.join(a.out, 'refuse.json'), 'w'), ensure_ascii=False, indent=1)
+        print(f'REFUSE neighbour run: {len(borrowed)} segment(s), first {borrowed[0]["ayah"]} '
+              f'run {borrowed[0]["run"]}')
+        return 2
+
     if weak_cov:
         json.dump({'refused': 'transcript covers less than 0.9 of the ayah reference words',
                    'grid': gap, 'segments': weak_cov[:20],
