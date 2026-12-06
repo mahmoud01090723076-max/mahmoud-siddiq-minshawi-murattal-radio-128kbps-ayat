@@ -1123,8 +1123,37 @@
    }
   }
  ],
- "read_editions": {
-  "128": null,
-  "64": null
+ "read_128": {
+  "edition": "128",
+  "files_read": 53,
+  "clean": 46,
+  "flagged": [
+   "014001",
+   "014004",
+   "014007",
+   "014017",
+   "014025",
+   "014027",
+   "014041"
+  ],
+  "chunked": 2,
+  "method": "whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checked against the file own ayah",
+  "flagged_note": "recogniser mangling of the edge word at a correct boundary; 014001 is the muqatta at الر read as الف لا مري, 014041 opens on ربنا read as رب نغفر لي, 014004 read hallucinates a repeat over its tail while the master shows the cut sits right after الحكيم"
+ },
+ "read_64": {
+  "edition": "64",
+  "files_read": 53,
+  "clean": 47,
+  "flagged": [
+   "014001",
+   "014004",
+   "014007",
+   "014017",
+   "014025",
+   "014041"
+  ],
+  "chunked": 1,
+  "method": "whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checked against the file own ayah",
+  "flagged_note": "recogniser mangling of the edge word at a correct boundary; 014001 is the muqatta at الر read as الف لا مري, 014041 opens on ربنا read as رب نغفر لي, 014004 read hallucinates a repeat over its tail while the master shows the cut sits right after الحكيم"
  }
 }
