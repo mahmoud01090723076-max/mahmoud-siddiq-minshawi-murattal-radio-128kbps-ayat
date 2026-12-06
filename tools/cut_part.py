@@ -369,6 +369,23 @@ def main():
         # lower it (an ayah's file can hold a stray word), while a truncated transcript shows up
         # as missing letters. تلك heard الك loses letters; a right file keeps them.
         cov = CS.letter_recall(heard, segs[i][1])
+        # A short ayah cannot be judged by a fraction of its letters: 090:13 فك رقبة heard as
+        # "بقو رقب" is a correct cut at 0.5, and 093:1 والضحى heard "وضحا" likewise. Under 15
+        # letters the test becomes the two ends - first letter and last letter must match - and
+        # the letter recall is reported so the read can see what the recogniser did.
+        ref_letters = CS._letters([w for w in segs[i][1] if w])
+        if len(ref_letters) < 15:
+            hl = CS._letters(heard)
+            # The first letter is often mangled (فاتبع heard باتبع), so it must appear in the
+            # opening of the reference rather than be equal to its first letter.
+            ok = bool(hl) and hl[-1] in ref_letters[-4:] and hl[0] in ref_letters[:6]
+            if not ok:
+                weak_cov.append({'ayah': segs[i][0], 'coverage': round(cov, 3),
+                                 'short_ayah': True, 'letters': len(ref_letters),
+                                 'heard_letters': hl[:40], 'ref_letters': ref_letters,
+                                 'score': round(scores[i], 3), 'blocks': [g0, g1],
+                                 'heard': ' '.join(heard)[:200]})
+            continue
         if cov < 0.6:
             weak_cov.append({'ayah': segs[i][0], 'coverage': round(cov, 3), 'score': round(scores[i], 3),
                              'blocks': [g0, g1],
