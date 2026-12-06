@@ -8,7 +8,7 @@ overlapping chunks until a chunk's last word reaches the end. The verdict is the
 """
 import argparse, json, os, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import asrblock
+import asrblock, segblocks
 
 TAIL_TOL = 1.5
 WIN = 30.0
@@ -36,13 +36,22 @@ def transcribe(model, path, t0=0.0, t1=None):
         try: os.unlink(wav)
         except OSError: pass
 
+def last_speech(path):
+    """End of the last audio above the speech threshold. Every file ends in up to 1.7 s of
+    trailing silence because cuts land on pause midpoints, so the read must be judged against
+    the last speech, not the file's duration."""
+    db = segblocks.env(path, 0.0, duration(path))
+    idx = [i for i, v in enumerate(db) if v >= -45.0]
+    return (idx[-1] + 1) * 0.01 if idx else 0.0
+
 def read_file(model, path, tol=None):
     dur = duration(path)
+    ls = last_speech(path)
     toks, last_end, txt = transcribe(model, path)
-    out = {'file': os.path.basename(path), 'dur': round(dur, 3),
-           'last_word_end': round(last_end, 3), 'tail_gap': round(dur - last_end, 3),
+    out = {'file': os.path.basename(path), 'dur': round(dur, 3), 'last_speech': round(ls, 3),
+           'last_word_end': round(last_end, 3), 'tail_gap': round(ls - last_end, 3),
            'chunked': False, 'chunks': 0, 'tokens': toks, 'text': txt[:300]}
-    if dur - last_end <= (tol if tol is not None else TAIL_TOL):
+    if ls - last_end <= (tol if tol is not None else TAIL_TOL):
         return out
     # the transcript stopped early: read again in overlapping windows to the end
     out['chunked'] = True
@@ -52,7 +61,7 @@ def read_file(model, path, tol=None):
         ct, ce, _ = transcribe(model, path, t0, t1)
         chunk_toks += ct
         out['chunks'] += 1
-        if ce >= dur - (tol if tol is not None else TAIL_TOL):
+        if ce >= ls - (tol if tol is not None else TAIL_TOL):
             break
         t0 = max(t1 - OVERLAP, t0 + 1.0)
     out['chunked_tokens'] = chunk_toks

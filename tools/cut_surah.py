@@ -221,11 +221,21 @@ def dp_assign(tokens,segs,maxgroup=6,allow_tail=False,legal=True):
     if legal:
         begl=[[legal_head(tokens[k],segs[i][1]) for k in range(B)] for i in range(M)]
         endl=[[legal_end(tokens[k],segs[i][1]) for k in range(B)] for i in range(M)]
+    EDGE_COST=0.15
+    def edge_pen(i,j,k):
+        """A boundary that does not carry the ayah's own tail, or whose segment does not start on
+        its first word, is discouraged rather than forbidden: a hard rule refused good parts, a
+        penalty lets the DP prefer a boundary it can see is bad while still cutting when no better
+        one exists (wC part 12: 8 of 9 misjoins under 0.45, the ninth reuses a tail word)."""
+        pen=0.0
+        if edge_sim(tokens[k][-4:],segs[i][1],'tail')<0.45: pen+=EDGE_COST
+        if edge_sim(tokens[j][:4],segs[i][1],'head')<0.45: pen+=EDGE_COST
+        return pen
     def cost(i,j,k):
         # A boundary at a block that does not end the ayah is illegal, not merely expensive:
         # every one of wA's, wB's and wC's misjoins scored well and would have been chosen again.
         if legal and (not begl[i][j] or not endl[i][k]): return INF
-        return (1.0-seg_score(tokens[j:k+1],segs[i][1])) + SKIP*(k-j)
+        return (1.0-seg_score(tokens[j:k+1],segs[i][1])) + SKIP*(k-j) + edge_pen(i,j,k)
     for k in range(min(B,maxgroup)):
         best[0][k]=cost(0,0,k)
     for i in range(1,M):
