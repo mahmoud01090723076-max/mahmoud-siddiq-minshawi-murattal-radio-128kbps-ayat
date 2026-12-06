@@ -1,0 +1,1902 @@
+{
+ "surah": "002",
+ "part": 1,
+ "ref": "11483193",
+ "master": "11483193",
+ "grid_s": 0.45,
+ "note": "boundaries are midpoints of measured quiet runs; gap_used_s is the quiet-run width the block splitter needed (0.8 is the default, below that the part was split at shorter pauses)",
+ "split_edges": [],
+ "dropped_opening": [],
+ "overrides": [
+  {
+   "join": [
+    "002060",
+    "002061"
+   ],
+   "kind": "override of the DP boundary, placed at the midpoint of the measured quiet run",
+   "dp_boundary_s": 1416.37,
+   "override_boundary_s": 1394.96,
+   "pause_s": [
+    1393.98,
+    1395.93
+   ],
+   "pause_len_s": 1.95,
+   "pause_mean_db": -75.6,
+   "pause_mid_s": 1394.96,
+   "measurement": "10 ms RMS envelope of the 44100 master; silence floor about -75 dB, speech and its decay above -45 dB",
+   "transcript_pause_estimate_s": [
+    1393.16,
+    1395.02
+   ],
+   "transcript_pause_len_s": 1.86,
+   "transcript_pause_mean_db": -39.9,
+   "transcript_offset_note": "whisper small word times run about 0.9 s early at both ends of this pause; the window they call a pause still holds the decay of مفسدين at -35 dB, so the boundary follows the envelope, not the transcript",
+   "word_before": {
+    "word": "مفسدين",
+    "start_s": 1392.14,
+    "end_s": 1393.16,
+    "decay_ends_s": 1393.95
+   },
+   "word_after": {
+    "word": "وإذ قلتم يا موسى",
+    "transcript_start_s": 1395.02,
+    "speech_onset_s": 1395.95
+   },
+   "reason": "the reciter repeats \"فادع لنا ربك يخرج لنا مما تنبت الأرض من بقلها\" at 1417.12-1435.28 and the DP anchors 002:61 on that repeat because the transcript matches densely there, dumping the 002:61 opening into the previous file; the repeat is not a boundary",
+   "read_confirmed": null
+  }
+ ],
+ "files": [
+  {
+   "file": "002000.mp3",
+   "start_s": 47.4,
+   "end_s": 52.89,
+   "plan_span": 242109,
+   "samples_44100_plan": 242109,
+   "score": 0.947,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 242109,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 242109,
+    "delta": 0
+   },
+   "start_sample_48000": 2275200,
+   "end_sample_48000": 2538720,
+   "samples_48000": 263520
+  },
+  {
+   "file": "002001.mp3",
+   "start_s": 52.89,
+   "end_s": 62.62,
+   "plan_span": 429093,
+   "samples_44100_plan": 429093,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 429093,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 429093,
+    "delta": 0
+   },
+   "start_sample_48000": 2538720,
+   "end_sample_48000": 3005760,
+   "samples_48000": 467040
+  },
+  {
+   "file": "002002.mp3",
+   "start_s": 62.62,
+   "end_s": 72.4,
+   "plan_span": 431298,
+   "samples_44100_plan": 431298,
+   "score": 0.906,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 431298,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 431298,
+    "delta": 0
+   },
+   "start_sample_48000": 3005760,
+   "end_sample_48000": 3475200,
+   "samples_48000": 469440
+  },
+  {
+   "file": "002003.mp3",
+   "start_s": 72.4,
+   "end_s": 85.615,
+   "plan_span": 582782,
+   "samples_44100_plan": 582782,
+   "score": 0.957,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 582782,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 582782,
+    "delta": 0
+   },
+   "start_sample_48000": 3475200,
+   "end_sample_48000": 4109520,
+   "samples_48000": 634320
+  },
+  {
+   "file": "002004.mp3",
+   "start_s": 85.615,
+   "end_s": 101.29,
+   "plan_span": 691267,
+   "samples_44100_plan": 691267,
+   "score": 0.971,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 691268,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 691268,
+    "delta": 1
+   },
+   "start_sample_48000": 4109520,
+   "end_sample_48000": 4861920,
+   "samples_48000": 752400
+  },
+  {
+   "file": "002005.mp3",
+   "start_s": 101.29,
+   "end_s": 116.745,
+   "plan_span": 681565,
+   "samples_44100_plan": 681565,
+   "score": 0.985,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 681566,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 681566,
+    "delta": 1
+   },
+   "start_sample_48000": 4861920,
+   "end_sample_48000": 5603760,
+   "samples_48000": 741840
+  },
+  {
+   "file": "002006.mp3",
+   "start_s": 116.745,
+   "end_s": 132.955,
+   "plan_span": 714862,
+   "samples_44100_plan": 714862,
+   "score": 0.989,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 714861,
+    "delta": -1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 714861,
+    "delta": -1
+   },
+   "start_sample_48000": 5603760,
+   "end_sample_48000": 6381840,
+   "samples_48000": 778080
+  },
+  {
+   "file": "002007.mp3",
+   "start_s": 132.955,
+   "end_s": 150.52,
+   "plan_span": 774616,
+   "samples_44100_plan": 774616,
+   "score": 0.914,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 774617,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 774617,
+    "delta": 1
+   },
+   "start_sample_48000": 6381840,
+   "end_sample_48000": 7224960,
+   "samples_48000": 843120
+  },
+  {
+   "file": "002008.mp3",
+   "start_s": 150.52,
+   "end_s": 165.915,
+   "plan_span": 678920,
+   "samples_44100_plan": 678920,
+   "score": 0.989,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 678920,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 678920,
+    "delta": 0
+   },
+   "start_sample_48000": 7224960,
+   "end_sample_48000": 7963920,
+   "samples_48000": 738960
+  },
+  {
+   "file": "002009.mp3",
+   "start_s": 165.915,
+   "end_s": 180.42,
+   "plan_span": 639670,
+   "samples_44100_plan": 639670,
+   "score": 0.99,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 639671,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 639671,
+    "delta": 1
+   },
+   "start_sample_48000": 7963920,
+   "end_sample_48000": 8660160,
+   "samples_48000": 696240
+  },
+  {
+   "file": "002010.mp3",
+   "start_s": 180.42,
+   "end_s": 200.435,
+   "plan_span": 882662,
+   "samples_44100_plan": 882662,
+   "score": 0.99,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 882662,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 882662,
+    "delta": 0
+   },
+   "start_sample_48000": 8660160,
+   "end_sample_48000": 9620880,
+   "samples_48000": 960720
+  },
+  {
+   "file": "002011.mp3",
+   "start_s": 200.435,
+   "end_s": 212.61,
+   "plan_span": 536917,
+   "samples_44100_plan": 536917,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 536918,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 536918,
+    "delta": 1
+   },
+   "start_sample_48000": 9620880,
+   "end_sample_48000": 10205280,
+   "samples_48000": 584400
+  },
+  {
+   "file": "002012.mp3",
+   "start_s": 212.61,
+   "end_s": 222.37,
+   "plan_span": 430416,
+   "samples_44100_plan": 430416,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 430416,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 430416,
+    "delta": 0
+   },
+   "start_sample_48000": 10205280,
+   "end_sample_48000": 10673760,
+   "samples_48000": 468480
+  },
+  {
+   "file": "002013.mp3",
+   "start_s": 222.37,
+   "end_s": 248.68,
+   "plan_span": 1160271,
+   "samples_44100_plan": 1160271,
+   "score": 0.98,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1160271,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1160271,
+    "delta": 0
+   },
+   "start_sample_48000": 10673760,
+   "end_sample_48000": 11936640,
+   "samples_48000": 1262880
+  },
+  {
+   "file": "002014.mp3",
+   "start_s": 248.68,
+   "end_s": 279.375,
+   "plan_span": 1353650,
+   "samples_44100_plan": 1353650,
+   "score": 0.807,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1353650,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1353650,
+    "delta": 0
+   },
+   "start_sample_48000": 11936640,
+   "end_sample_48000": 13410000,
+   "samples_48000": 1473360
+  },
+  {
+   "file": "002015.mp3",
+   "start_s": 279.375,
+   "end_s": 289.84,
+   "plan_span": 461506,
+   "samples_44100_plan": 461506,
+   "score": 0.985,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 461507,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 461507,
+    "delta": 1
+   },
+   "start_sample_48000": 13410000,
+   "end_sample_48000": 13912320,
+   "samples_48000": 502320
+  },
+  {
+   "file": "002016.mp3",
+   "start_s": 289.84,
+   "end_s": 305.015,
+   "plan_span": 669218,
+   "samples_44100_plan": 669218,
+   "score": 0.964,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 669218,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 669218,
+    "delta": 0
+   },
+   "start_sample_48000": 13912320,
+   "end_sample_48000": 14640720,
+   "samples_48000": 728400
+  },
+  {
+   "file": "002017.mp3",
+   "start_s": 305.015,
+   "end_s": 337.245,
+   "plan_span": 1421342,
+   "samples_44100_plan": 1421342,
+   "score": 0.833,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1421343,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1421343,
+    "delta": 1
+   },
+   "start_sample_48000": 14640720,
+   "end_sample_48000": 16187760,
+   "samples_48000": 1547040
+  },
+  {
+   "file": "002018.mp3",
+   "start_s": 337.245,
+   "end_s": 346.98,
+   "plan_span": 429314,
+   "samples_44100_plan": 429314,
+   "score": 0.95,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 429314,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 429314,
+    "delta": 0
+   },
+   "start_sample_48000": 16187760,
+   "end_sample_48000": 16655040,
+   "samples_48000": 467280
+  },
+  {
+   "file": "002019.mp3",
+   "start_s": 346.98,
+   "end_s": 377.325,
+   "plan_span": 1338214,
+   "samples_44100_plan": 1338214,
+   "score": 0.976,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1338215,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1338215,
+    "delta": 1
+   },
+   "start_sample_48000": 16655040,
+   "end_sample_48000": 18111600,
+   "samples_48000": 1456560
+  },
+  {
+   "file": "002020.mp3",
+   "start_s": 377.325,
+   "end_s": 414.365,
+   "plan_span": 1633464,
+   "samples_44100_plan": 1633464,
+   "score": 0.96,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1633464,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1633464,
+    "delta": 0
+   },
+   "start_sample_48000": 18111600,
+   "end_sample_48000": 19889520,
+   "samples_48000": 1777920
+  },
+  {
+   "file": "002021.mp3",
+   "start_s": 414.365,
+   "end_s": 430.355,
+   "plan_span": 705160,
+   "samples_44100_plan": 705160,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 705159,
+    "delta": -1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 705159,
+    "delta": -1
+   },
+   "start_sample_48000": 19889520,
+   "end_sample_48000": 20657040,
+   "samples_48000": 767520
+  },
+  {
+   "file": "002022.mp3",
+   "start_s": 430.355,
+   "end_s": 477.405,
+   "plan_span": 2074904,
+   "samples_44100_plan": 2074904,
+   "score": 0.916,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 2074905,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 2074905,
+    "delta": 1
+   },
+   "start_sample_48000": 20657040,
+   "end_sample_48000": 22915440,
+   "samples_48000": 2258400
+  },
+  {
+   "file": "002023.mp3",
+   "start_s": 477.405,
+   "end_s": 512.1,
+   "plan_span": 1530050,
+   "samples_44100_plan": 1530050,
+   "score": 0.933,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1530050,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1530050,
+    "delta": 0
+   },
+   "start_sample_48000": 22915440,
+   "end_sample_48000": 24580800,
+   "samples_48000": 1665360
+  },
+  {
+   "file": "002024.mp3",
+   "start_s": 512.1,
+   "end_s": 531.16,
+   "plan_span": 840546,
+   "samples_44100_plan": 840546,
+   "score": 0.977,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 840546,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 840546,
+    "delta": 0
+   },
+   "start_sample_48000": 24580800,
+   "end_sample_48000": 25495680,
+   "samples_48000": 914880
+  },
+  {
+   "file": "002025.mp3",
+   "start_s": 531.16,
+   "end_s": 577.745,
+   "plan_span": 2054398,
+   "samples_44100_plan": 2054398,
+   "score": 0.968,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 2054399,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 2054399,
+    "delta": 1
+   },
+   "start_sample_48000": 25495680,
+   "end_sample_48000": 27731760,
+   "samples_48000": 2236080
+  },
+  {
+   "file": "002026.mp3",
+   "start_s": 577.745,
+   "end_s": 631.17,
+   "plan_span": 2356043,
+   "samples_44100_plan": 2356043,
+   "score": 0.987,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 2356043,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 2356043,
+    "delta": 0
+   },
+   "start_sample_48000": 27731760,
+   "end_sample_48000": 30296160,
+   "samples_48000": 2564400
+  },
+  {
+   "file": "002027.mp3",
+   "start_s": 631.17,
+   "end_s": 665.815,
+   "plan_span": 1527845,
+   "samples_44100_plan": 1527845,
+   "score": 0.856,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1527845,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1527845,
+    "delta": 0
+   },
+   "start_sample_48000": 30296160,
+   "end_sample_48000": 31959120,
+   "samples_48000": 1662960
+  },
+  {
+   "file": "002028.mp3",
+   "start_s": 665.815,
+   "end_s": 687.09,
+   "plan_span": 938227,
+   "samples_44100_plan": 938227,
+   "score": 0.983,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 938228,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 938228,
+    "delta": 1
+   },
+   "start_sample_48000": 31959120,
+   "end_sample_48000": 32980320,
+   "samples_48000": 1021200
+  },
+  {
+   "file": "002029.mp3",
+   "start_s": 687.09,
+   "end_s": 711.295,
+   "plan_span": 1067441,
+   "samples_44100_plan": 1067441,
+   "score": 0.947,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1067441,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1067441,
+    "delta": 0
+   },
+   "start_sample_48000": 32980320,
+   "end_sample_48000": 34142160,
+   "samples_48000": 1161840
+  },
+  {
+   "file": "002030.mp3",
+   "start_s": 711.295,
+   "end_s": 746.71,
+   "plan_span": 1561801,
+   "samples_44100_plan": 1561801,
+   "score": 0.995,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1561802,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1561802,
+    "delta": 1
+   },
+   "start_sample_48000": 34142160,
+   "end_sample_48000": 35842080,
+   "samples_48000": 1699920
+  },
+  {
+   "file": "002031.mp3",
+   "start_s": 746.71,
+   "end_s": 779.28,
+   "plan_span": 1436337,
+   "samples_44100_plan": 1436337,
+   "score": 0.914,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1436337,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1436337,
+    "delta": 0
+   },
+   "start_sample_48000": 35842080,
+   "end_sample_48000": 37405440,
+   "samples_48000": 1563360
+  },
+  {
+   "file": "002032.mp3",
+   "start_s": 779.28,
+   "end_s": 795.665,
+   "plan_span": 722578,
+   "samples_44100_plan": 722578,
+   "score": 0.989,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 722579,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 722579,
+    "delta": 1
+   },
+   "start_sample_48000": 37405440,
+   "end_sample_48000": 38191920,
+   "samples_48000": 786480
+  },
+  {
+   "file": "002033.mp3",
+   "start_s": 795.665,
+   "end_s": 842.235,
+   "plan_span": 2053738,
+   "samples_44100_plan": 2053738,
+   "score": 0.819,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 2053737,
+    "delta": -1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 2053737,
+    "delta": -1
+   },
+   "start_sample_48000": 38191920,
+   "end_sample_48000": 40427280,
+   "samples_48000": 2235360
+  },
+  {
+   "file": "002034.mp3",
+   "start_s": 842.235,
+   "end_s": 861.73,
+   "plan_span": 859729,
+   "samples_44100_plan": 859729,
+   "score": 0.959,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 859730,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 859730,
+    "delta": 1
+   },
+   "start_sample_48000": 40427280,
+   "end_sample_48000": 41363040,
+   "samples_48000": 935760
+  },
+  {
+   "file": "002035.mp3",
+   "start_s": 861.73,
+   "end_s": 888.805,
+   "plan_span": 1194007,
+   "samples_44100_plan": 1194007,
+   "score": 0.901,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1194008,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1194008,
+    "delta": 1
+   },
+   "start_sample_48000": 41363040,
+   "end_sample_48000": 42662640,
+   "samples_48000": 1299600
+  },
+  {
+   "file": "002036.mp3",
+   "start_s": 888.805,
+   "end_s": 915.545,
+   "plan_span": 1179234,
+   "samples_44100_plan": 1179234,
+   "score": 0.964,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1179234,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1179234,
+    "delta": 0
+   },
+   "start_sample_48000": 42662640,
+   "end_sample_48000": 43946160,
+   "samples_48000": 1283520
+  },
+  {
+   "file": "002037.mp3",
+   "start_s": 915.545,
+   "end_s": 932.49,
+   "plan_span": 747275,
+   "samples_44100_plan": 747275,
+   "score": 0.976,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 747275,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 747275,
+    "delta": 0
+   },
+   "start_sample_48000": 43946160,
+   "end_sample_48000": 44759520,
+   "samples_48000": 813360
+  },
+  {
+   "file": "002038.mp3",
+   "start_s": 932.49,
+   "end_s": 955.905,
+   "plan_span": 1032601,
+   "samples_44100_plan": 1032601,
+   "score": 0.978,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1032602,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1032602,
+    "delta": 1
+   },
+   "start_sample_48000": 44759520,
+   "end_sample_48000": 45883440,
+   "samples_48000": 1123920
+  },
+  {
+   "file": "002039.mp3",
+   "start_s": 955.905,
+   "end_s": 972.605,
+   "plan_span": 736470,
+   "samples_44100_plan": 736470,
+   "score": 0.949,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 736470,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 736470,
+    "delta": 0
+   },
+   "start_sample_48000": 45883440,
+   "end_sample_48000": 46685040,
+   "samples_48000": 801600
+  },
+  {
+   "file": "002040.mp3",
+   "start_s": 972.605,
+   "end_s": 992.895,
+   "plan_span": 894790,
+   "samples_44100_plan": 894790,
+   "score": 0.977,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 894789,
+    "delta": -1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 894789,
+    "delta": -1
+   },
+   "start_sample_48000": 46685040,
+   "end_sample_48000": 47658960,
+   "samples_48000": 973920
+  },
+  {
+   "file": "002041.mp3",
+   "start_s": 992.895,
+   "end_s": 1018.29,
+   "plan_span": 1119919,
+   "samples_44100_plan": 1119919,
+   "score": 0.968,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1119920,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1119920,
+    "delta": 1
+   },
+   "start_sample_48000": 47658960,
+   "end_sample_48000": 48877920,
+   "samples_48000": 1218960
+  },
+  {
+   "file": "002042.mp3",
+   "start_s": 1018.29,
+   "end_s": 1029.295,
+   "plan_span": 485321,
+   "samples_44100_plan": 485321,
+   "score": 0.962,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 485321,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 485321,
+    "delta": 0
+   },
+   "start_sample_48000": 48877920,
+   "end_sample_48000": 49406160,
+   "samples_48000": 528240
+  },
+  {
+   "file": "002043.mp3",
+   "start_s": 1029.295,
+   "end_s": 1039.07,
+   "plan_span": 431077,
+   "samples_44100_plan": 431077,
+   "score": 0.927,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 431078,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 431078,
+    "delta": 1
+   },
+   "start_sample_48000": 49406160,
+   "end_sample_48000": 49875360,
+   "samples_48000": 469200
+  },
+  {
+   "file": "002044.mp3",
+   "start_s": 1039.07,
+   "end_s": 1057.365,
+   "plan_span": 806809,
+   "samples_44100_plan": 806809,
+   "score": 0.982,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 806810,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 806810,
+    "delta": 1
+   },
+   "start_sample_48000": 49875360,
+   "end_sample_48000": 50753520,
+   "samples_48000": 878160
+  },
+  {
+   "file": "002045.mp3",
+   "start_s": 1057.365,
+   "end_s": 1071.135,
+   "plan_span": 607258,
+   "samples_44100_plan": 607258,
+   "score": 0.968,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 607257,
+    "delta": -1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 607257,
+    "delta": -1
+   },
+   "start_sample_48000": 50753520,
+   "end_sample_48000": 51414480,
+   "samples_48000": 660960
+  },
+  {
+   "file": "002046.mp3",
+   "start_s": 1071.135,
+   "end_s": 1085.34,
+   "plan_span": 626440,
+   "samples_44100_plan": 626440,
+   "score": 0.974,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 626441,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 626441,
+    "delta": 1
+   },
+   "start_sample_48000": 51414480,
+   "end_sample_48000": 52096320,
+   "samples_48000": 681840
+  },
+  {
+   "file": "002047.mp3",
+   "start_s": 1085.34,
+   "end_s": 1102.695,
+   "plan_span": 765356,
+   "samples_44100_plan": 765356,
+   "score": 0.964,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 765356,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 765356,
+    "delta": 0
+   },
+   "start_sample_48000": 52096320,
+   "end_sample_48000": 52929360,
+   "samples_48000": 833040
+  },
+  {
+   "file": "002048.mp3",
+   "start_s": 1102.695,
+   "end_s": 1125.035,
+   "plan_span": 985194,
+   "samples_44100_plan": 985194,
+   "score": 0.97,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 985194,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 985194,
+    "delta": 0
+   },
+   "start_sample_48000": 52929360,
+   "end_sample_48000": 54001680,
+   "samples_48000": 1072320
+  },
+  {
+   "file": "002049.mp3",
+   "start_s": 1125.035,
+   "end_s": 1155.705,
+   "plan_span": 1352546,
+   "samples_44100_plan": 1352546,
+   "score": 0.963,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1352547,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1352547,
+    "delta": 1
+   },
+   "start_sample_48000": 54001680,
+   "end_sample_48000": 55473840,
+   "samples_48000": 1472160
+  },
+  {
+   "file": "002050.mp3",
+   "start_s": 1155.705,
+   "end_s": 1171.13,
+   "plan_span": 680243,
+   "samples_44100_plan": 680243,
+   "score": 0.99,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 680243,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 680243,
+    "delta": 0
+   },
+   "start_sample_48000": 55473840,
+   "end_sample_48000": 56214240,
+   "samples_48000": 740400
+  },
+  {
+   "file": "002051.mp3",
+   "start_s": 1171.13,
+   "end_s": 1187.485,
+   "plan_span": 721255,
+   "samples_44100_plan": 721255,
+   "score": 0.99,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 721256,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 721256,
+    "delta": 1
+   },
+   "start_sample_48000": 56214240,
+   "end_sample_48000": 56999280,
+   "samples_48000": 785040
+  },
+  {
+   "file": "002052.mp3",
+   "start_s": 1187.485,
+   "end_s": 1199.575,
+   "plan_span": 533170,
+   "samples_44100_plan": 533170,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 533169,
+    "delta": -1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 533169,
+    "delta": -1
+   },
+   "start_sample_48000": 56999280,
+   "end_sample_48000": 57579600,
+   "samples_48000": 580320
+  },
+  {
+   "file": "002053.mp3",
+   "start_s": 1199.575,
+   "end_s": 1210.005,
+   "plan_span": 459963,
+   "samples_44100_plan": 459963,
+   "score": 0.973,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 459963,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 459963,
+    "delta": 0
+   },
+   "start_sample_48000": 57579600,
+   "end_sample_48000": 58080240,
+   "samples_48000": 500640
+  },
+  {
+   "file": "002054.mp3",
+   "start_s": 1210.005,
+   "end_s": 1250.12,
+   "plan_span": 1769071,
+   "samples_44100_plan": 1769071,
+   "score": 0.98,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1769072,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1769072,
+    "delta": 1
+   },
+   "start_sample_48000": 58080240,
+   "end_sample_48000": 60005760,
+   "samples_48000": 1925520
+  },
+  {
+   "file": "002055.mp3",
+   "start_s": 1250.12,
+   "end_s": 1268.055,
+   "plan_span": 790934,
+   "samples_44100_plan": 790934,
+   "score": 0.974,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 790934,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 790934,
+    "delta": 0
+   },
+   "start_sample_48000": 60005760,
+   "end_sample_48000": 60866640,
+   "samples_48000": 860880
+  },
+  {
+   "file": "002056.mp3",
+   "start_s": 1268.055,
+   "end_s": 1279.15,
+   "plan_span": 489289,
+   "samples_44100_plan": 489289,
+   "score": 0.966,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 489290,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 489290,
+    "delta": 1
+   },
+   "start_sample_48000": 60866640,
+   "end_sample_48000": 61399200,
+   "samples_48000": 532560
+  },
+  {
+   "file": "002057.mp3",
+   "start_s": 1279.15,
+   "end_s": 1307.8,
+   "plan_span": 1263465,
+   "samples_44100_plan": 1263465,
+   "score": 0.972,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1263465,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1263465,
+    "delta": 0
+   },
+   "start_sample_48000": 61399200,
+   "end_sample_48000": 62774400,
+   "samples_48000": 1375200
+  },
+  {
+   "file": "002058.mp3",
+   "start_s": 1307.8,
+   "end_s": 1334.06,
+   "plan_span": 1158066,
+   "samples_44100_plan": 1158066,
+   "score": 0.989,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1158066,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1158066,
+    "delta": 0
+   },
+   "start_sample_48000": 62774400,
+   "end_sample_48000": 64034880,
+   "samples_48000": 1260480
+  },
+  {
+   "file": "002059.mp3",
+   "start_s": 1334.06,
+   "end_s": 1361.67,
+   "plan_span": 1217601,
+   "samples_44100_plan": 1217601,
+   "score": 0.884,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1217601,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1217601,
+    "delta": 0
+   },
+   "start_sample_48000": 64034880,
+   "end_sample_48000": 65360160,
+   "samples_48000": 1325280
+  },
+  {
+   "file": "002060.mp3",
+   "start_s": 1361.67,
+   "end_s": 1394.96,
+   "plan_span": 1468089,
+   "samples_44100_plan": 1468089,
+   "score": 0.803,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1468089,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1468089,
+    "delta": 0
+   },
+   "score_note": "DP score from the pre-override assignment; boundary replaced by measurement",
+   "start_sample_48000": 65360160,
+   "end_sample_48000": 66958080,
+   "samples_48000": 1597920
+  },
+  {
+   "file": "002061.mp3",
+   "start_s": 1394.96,
+   "end_s": 1490.36,
+   "plan_span": 4207140,
+   "samples_44100_plan": 4207140,
+   "score": 0.932,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 4207151,
+    "delta": 11
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 4207151,
+    "delta": 11
+   },
+   "score_note": "DP score from the pre-override assignment; boundary replaced by measurement",
+   "start_sample_48000": 66958080,
+   "end_sample_48000": 71537280,
+   "samples_48000": 4579200
+  },
+  {
+   "file": "002062.mp3",
+   "start_s": 1490.36,
+   "end_s": 1532.765,
+   "plan_span": 1870060,
+   "samples_44100_plan": 1870060,
+   "score": 0.849,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1870061,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1870061,
+    "delta": 1
+   },
+   "start_sample_48000": 71537280,
+   "end_sample_48000": 73572720,
+   "samples_48000": 2035440
+  },
+  {
+   "file": "002063.mp3",
+   "start_s": 1532.765,
+   "end_s": 1561.795,
+   "plan_span": 1280224,
+   "samples_44100_plan": 1280224,
+   "score": 0.85,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1280223,
+    "delta": -1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1280223,
+    "delta": -1
+   },
+   "start_sample_48000": 73572720,
+   "end_sample_48000": 74966160,
+   "samples_48000": 1393440
+  },
+  {
+   "file": "002064.mp3",
+   "start_s": 1561.795,
+   "end_s": 1581.255,
+   "plan_span": 858186,
+   "samples_44100_plan": 858186,
+   "score": 0.991,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 858186,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 858186,
+    "delta": 0
+   },
+   "start_sample_48000": 74966160,
+   "end_sample_48000": 75900240,
+   "samples_48000": 934080
+  },
+  {
+   "file": "002065.mp3",
+   "start_s": 1581.255,
+   "end_s": 1595.425,
+   "plan_span": 624896,
+   "samples_44100_plan": 624896,
+   "score": 0.981,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 624897,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 624897,
+    "delta": 1
+   },
+   "start_sample_48000": 75900240,
+   "end_sample_48000": 76580400,
+   "samples_48000": 680160
+  },
+  {
+   "file": "002066.mp3",
+   "start_s": 1595.425,
+   "end_s": 1608.675,
+   "plan_span": 584326,
+   "samples_44100_plan": 584326,
+   "score": 0.966,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 584325,
+    "delta": -1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 584325,
+    "delta": -1
+   },
+   "start_sample_48000": 76580400,
+   "end_sample_48000": 77216400,
+   "samples_48000": 636000
+  },
+  {
+   "file": "002067.mp3",
+   "start_s": 1608.675,
+   "end_s": 1634.0,
+   "plan_span": 1116832,
+   "samples_44100_plan": 1116832,
+   "score": 0.988,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1116833,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1116833,
+    "delta": 1
+   },
+   "start_sample_48000": 77216400,
+   "end_sample_48000": 78432000,
+   "samples_48000": 1215600
+  },
+  {
+   "file": "002068.mp3",
+   "start_s": 1634.0,
+   "end_s": 1659.69,
+   "plan_span": 1132929,
+   "samples_44100_plan": 1132929,
+   "score": 0.969,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1132929,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1132929,
+    "delta": 0
+   },
+   "start_sample_48000": 78432000,
+   "end_sample_48000": 79665120,
+   "samples_48000": 1233120
+  },
+  {
+   "file": "002069.mp3",
+   "start_s": 1659.69,
+   "end_s": 1682.925,
+   "plan_span": 1024663,
+   "samples_44100_plan": 1024663,
+   "score": 0.965,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1024664,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1024664,
+    "delta": 1
+   },
+   "start_sample_48000": 79665120,
+   "end_sample_48000": 80780400,
+   "samples_48000": 1115280
+  },
+  {
+   "file": "002070.mp3",
+   "start_s": 1682.925,
+   "end_s": 1708.165,
+   "plan_span": 1113084,
+   "samples_44100_plan": 1113084,
+   "score": 0.857,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1113084,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1113084,
+    "delta": 0
+   },
+   "start_sample_48000": 80780400,
+   "end_sample_48000": 81991920,
+   "samples_48000": 1211520
+  },
+  {
+   "file": "002071.mp3",
+   "start_s": 1708.165,
+   "end_s": 1736.995,
+   "plan_span": 1271404,
+   "samples_44100_plan": 1271404,
+   "score": 0.944,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1271403,
+    "delta": -1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1271403,
+    "delta": -1
+   },
+   "start_sample_48000": 81991920,
+   "end_sample_48000": 83375760,
+   "samples_48000": 1383840
+  }
+ ],
+ "read_128": {
+  "edition": "128",
+  "files_read": 72,
+  "clean": 68,
+  "flagged": [
+   "002001.mp3",
+   "002040.mp3",
+   "002047.mp3",
+   "002049.mp3"
+  ],
+  "chunked": 0,
+  "method": "whole-file ASR; coverage judged against the file's last speech end, not its duration",
+  "flagged_note": "002001 heard as the muqatta'at letter names (الف لاميم), correct - the ayah is those letters. 002040 and 002047 are the Uthmani joined token يبني against the heard يا بني, correct. 002049 lost its last word in the transcript only; the master says it and 002050 opens on its own first word, so the boundary is right. 002060 and 002061 were the pre-override defect and are no longer flagged: after the override at 1394.96 both were read whole in both editions and hold their own ayah (002060 opens واذ استسقي موسي and ends في الارض مفسدين; 002061 opens واذ قلتم يا موسي and ends وكانوا يعتدون).",
+  "reread_after_override": [
+   "002060.mp3",
+   "002061.mp3"
+  ]
+ },
+ "read_64": {
+  "edition": "64",
+  "files_read": 72,
+  "clean": 69,
+  "flagged": [
+   "002001.mp3",
+   "002040.mp3",
+   "002047.mp3"
+  ],
+  "chunked": 0,
+  "method": "whole-file ASR; coverage judged against the file's last speech end, not its duration",
+  "flagged_note": "002001 heard as the muqatta'at letter names (الف لاميم), correct - the ayah is those letters. 002040 and 002047 are the Uthmani joined token يبني against the heard يا بني, correct. 002049 lost its last word in the transcript only; the master says it and 002050 opens on its own first word, so the boundary is right. 002060 and 002061 were the pre-override defect and are no longer flagged: after the override at 1394.96 both were read whole in both editions and hold their own ayah (002060 opens واذ استسقي موسي and ends في الارض مفسدين; 002061 opens واذ قلتم يا موسي and ends وكانوا يعتدون).",
+  "reread_after_override": [
+   "002060.mp3",
+   "002061.mp3"
+  ]
+ },
+ "read_editions": {
+  "128": 72,
+  "64": 72
+ },
+ "parts_complete": [
+  1
+ ],
+ "parts_pending": [
+  2,
+  3,
+  4,
+  5,
+  6
+ ]
+}
