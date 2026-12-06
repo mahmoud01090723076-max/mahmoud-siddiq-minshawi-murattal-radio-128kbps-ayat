@@ -285,11 +285,17 @@ Two cases, from opposite directions:
   neighbourhood, because the text model scored the wrong boundary higher.
 
 The second case carries a trap. "Longest silence anywhere in the region" is not the rule
-either. On the master held for part 44 (11483222), the silences around the 022:77|78 seam
-measure 1227.32-1228.85 at -45 dB, 1.53 s, midpoint 1228.09, while the audio at 1226.45
-measures -31.5 dB, which is speech. A rule that reached for the longest run in the region
-would move the seam onto a surah-end pause. The candidate set is the gap between the two
-segments; only inside that set does the longest win.
+either: a part holds many silences, and the longest one near a seam may belong to the surah's
+own end. The candidate set is the gap between the two segments, and only inside that set does
+the longest win.
+
+Both 022 seams measure as reported, each on the master its own part owns. 022:4|5 is part 37
+(11483160) and 022:77|78 is part 38 (11483203), not the same part:
+  1082.600-1084.140, 1.54 s, -71.7 dB, midpoint 1083.370
+  1225.880-1227.020, 1.14 s, -70.1 dB, midpoint 1226.450
+A time on its own says nothing. Measured against another part's master both of these read as
+speech, which is how this table briefly came to hold a wrong row: part 44 is 028:7-75, and it
+was never the right audio for either seam.
 
 ## A breath is not a block
 
