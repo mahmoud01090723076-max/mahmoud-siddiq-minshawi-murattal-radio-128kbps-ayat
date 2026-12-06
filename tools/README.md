@@ -208,6 +208,29 @@ are on main. Running this script on 108 with `--t0 1440.630 --t1 1462.575` repro
 the hand cut exactly: same three joins (1446.940, 1453.170, 1457.345), same span table,
 same deltas 0, 0, +1, -1. That is the regression test.
 
+## A repair, as distinct from a merge
+
+A merged surah can change after it merges. The word count finds files that are cut correctly
+but missing words inside, and the fix is one file, not a branch. That is a repair, and it
+carries its own record so a re-cut cannot arrive looking like a merge.
+
+A repair names, in one place:
+
+- the file, and only that file, per edition;
+- the words missing and where they were heard;
+- the counts before and after, transcript words against expected tokens, per edition;
+- the read of the new file, whole and windowed, in both editions;
+- a statement that no boundary moved, and the join sweep re-run over that file's two seams;
+- the owner's decision, recorded by name, because a change to merged content is not a
+  cutter's branch fix.
+
+The span row is amended in place with a `repair` block holding those numbers and the date. The
+audio file is replaced rather than added, so the surah's file count never changes and a repair
+can never be mistaken for a new surah arriving.
+
+A repair that moves a boundary is not a repair. It is a re-cut of that surah and goes through
+the merge gate from the beginning, with the branch and the diff that gate expects.
+
 ## The two post-merge instruments
 
 `joinsweep.py` measures every seam on the delivered audio itself, decoded gapless so one
