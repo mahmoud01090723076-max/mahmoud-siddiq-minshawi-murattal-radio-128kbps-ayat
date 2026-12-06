@@ -228,5 +228,17 @@ branch and its artefacts, never against the cutter's message.
    with the file and the missing words, and the count of source gaps across the whole
    build is carried in every merge report.
 
+## A coarse grid, and when it is accepted
+
+0.45 s is the default, not the only admissible grid. A part cut on 0.8 s is accepted when
+the cutter reports the shortest measured quiet run at any interior join, and that number
+is at least the grid step: re-decode four seconds around every boundary, rebuild the 10 ms
+envelope at -45 dB, and take the width of the quiet run containing the boundary. 010 passed
+this way, shortest run 0.840 s at the 010068|010069 seam against a 0.8 grid.
+
+Boundary-identity is the weaker evidence - a 0.45 cut that reproduces a 0.8 cut proves only
+that the two grids agreed on that part - so it is accepted only when the per-seam numbers
+are not available. A coarse-grid branch that offers neither is re-cut at 0.45.
+
 A branch that arrives without a read count and a grid waits, whatever else is right
 about it.
