@@ -1,22 +1,30 @@
 {
- "surah": 50,
+ "surah": "050",
  "name": "ق",
  "ayahs": 45,
+ "part": 59,
  "parts": [
   59
  ],
- "boundaries": "midpoints of measured quiet runs",
- "delivered_rate": 44100,
+ "ref": "11483181",
+ "master": "11483181",
  "grid_s": 0.45,
+ "note": "boundaries are midpoints of measured quiet runs; gap_used_s is the quiet-run width the block splitter needed (0.8 is the default, below that the part was split at shorter pauses)",
  "split_edges": [],
- "dropped_opening_blocks": [],
- "build": "cut on tools/pipeline bfd28f1 (128k)",
+ "dropped_opening": [],
+ "delivered_rate": 44100,
+ "build": "tools/pipeline bfd28f1",
  "read": {
-  "files_per_edition": 46,
-  "editions": 2,
-  "reader": "faster-whisper small, whole file, word timestamps",
+  "edition": "128 and 64",
+  "files_read": 46,
+  "clean": 44,
+  "flagged": [
+   "050001.mp3",
+   "050015.mp3"
+  ],
   "chunked": 2,
-  "notes": "050001 opens on spoken letter qaf then والقرآن المجيد (ayah 1 starts with the letter); 050015 first word heard as هل for أفعيينا (ASR artefact, neighbours clean)"
+  "method": "whole-file ASR with word timestamps (faster-whisper small); chunk re-read when the transcript stopped more than 2.2 s before the file end; every file read in both editions",
+  "flagged_note": "050001: spoken letter qaf then والقرآن المجيد, correct (ayah 1 opens with the letter). 050015: first word heard as هل for أفعيينا, recogniser misread, 10/10 tokens, last word matches. 050030 and 050037 tripped a tail test and were chunk-re-read, both end in 1.5 s of silence, verdict unchanged."
  },
  "files": [
   {
