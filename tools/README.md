@@ -52,7 +52,22 @@ not a failure to work around — send it back rather than forcing a cut.
 `tools/text_tokens.json` is Hafs Uthmani, fetched from api.alquran.cloud
 (`/v1/quran/quran-uthmani`), validated as 114 surahs / 6236 ayahs with per-surah counts
 matching, and with the basmala stripped from ayah 1 of every surah except 001 (where it
-is ayah 1) and 009 (which has none). Tokens are diacritic-stripped and alef-normalised.
+is ayah 1) and 009 (which has none). Tokens are diacritic-stripped and letter-normalised.
+
+Letter normalisation must fold every shape of the same letter to one code point, in both
+the reference text and the ASR output, or a token that should match scores zero and can
+steal or split an ayah. Covered: alef shapes (آ أ إ ٱ) to bare alef; alef maqsura to yeh;
+teh marbuta to heh; bare hamza dropped; Persian/Urdu yeh and yeh barree to yeh; keheh to
+kaf; heh goal, heh with yeh above and heh with hamza above to heh. A new shape is a
+one-line addition to `asrblock.norm`, not a workaround in the DP.
+
+## Worker branches
+
+Every worker branch must commit its span table (`spans_NNN.json`) alongside the audio,
+at the same path the script writes it. The merge gate reads that file: it proves each
+file's plan span, decoded sample count, delta, header rate and channel count. A file-name
+set alone only proves which ayahs were produced, not that their durations are right.
+A branch without its span table is sent back, not merged.
 
 ## Reference outputs
 

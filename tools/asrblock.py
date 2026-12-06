@@ -6,6 +6,11 @@ def norm(s):
     s=_norm_re.sub('',s)
     s=re.sub(r'[\u0622\u0623\u0625\u0671]','\u0627',s)
     s=s.replace('\u0649','\u064A').replace('\u0629','\u0647').replace('\u0621','')
+    # Persian/Urdu letter shapes: same letter, different code point. Left unfolded they
+    # score zero against the Uthmani text and can steal or split an ayah.
+    s=s.replace('\u06CC','\u064A').replace('\u06D2','\u064A')   # farsi yeh, yeh barree
+    s=s.replace('\u06A9','\u0643')                                  # keheh
+    s=s.replace('\u06C1','\u0647').replace('\u06C0','\u0647').replace('\u06C2','\u0647')  # heh goal/yeh above/heh hamza above
     return [w for w in re.split(r'\s+',s) if w]
 class ASR:
     def __init__(self,model='small'):
