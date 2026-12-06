@@ -238,6 +238,39 @@ branch and its artefacts, never against the cutter's message.
    with the file and the missing words, and the count of source gaps across the whole
    build is carried in every merge report.
 
+## Next build: one global alignment per part
+
+Every defect in this pipeline has the same shape: a local decision made without knowing what
+the rest of the surah needs. The edge term bought a seam with 48 s of the next ayah because
+1000 outscored a segment's own letters. The repeat in 002:61 anchored the DP because a
+repeated phrase is a second dense local match. A segment ended on its neighbour's tail
+because nothing in the objective knew the next ayah needed those words. Coverage stayed
+blind to a missing short block because that block was a minority of a long ayah's letters.
+Write that sentence down and keep it: the argument against the next proposed edge weight is
+that it is another local score, not that it is badly tuned.
+
+The formulation that has none of these is one global monotone alignment per part:
+
+- Build the reference as the part's ayat in their own order, concatenated, with a marker at
+  every ayah boundary, and a repeat appearing as many times as the text contains it.
+- Build the hypothesis as the block transcripts in order, with a marker at every block
+  boundary.
+- Align them once, word level with letter-level scoring inside words.
+- Read the ayah boundaries off the alignment and snap each to the nearest block boundary.
+
+A repeat cannot be used twice because the alignment is monotone and must consume the whole
+reference, so 002:61's repeated phrase stops being an attractor and becomes what it is - a
+phrase the reference also contains twice. A borrowed tail is not a local choice; the
+alignment has already assigned that stretch of hypothesis to the next ayah. There are no edge
+windows, no EDGE_BIG, no coverage floor, no K words: the only tunable is the substitution
+cost and it is the same everywhere. Coverage and the ayah count become assertions about the
+alignment rather than constraints imposed on it.
+
+The one caveat, and it is small: an alignment boundary lands at a word, and a word is not a
+cut. The cut still has to be the midpoint of a measured quiet run, so the snap chooses which
+block boundary to prefer and the envelope still validates it. Nothing in the alignment
+replaces the quiet-run rule.
+
 ## A coarse grid, and when it is accepted
 
 0.45 s is the default, not the only admissible grid. A part cut on 0.8 s is accepted when
