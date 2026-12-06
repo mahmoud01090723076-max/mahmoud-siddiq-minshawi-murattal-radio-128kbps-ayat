@@ -1830,6 +1830,7 @@
     "read": {
      "expected": 31,
      "words": 33,
+     "delta": 2,
      "chunked": false,
      "verdict": "clean"
     }
@@ -1862,6 +1863,7 @@
     "read": {
      "expected": 15,
      "words": 16,
+     "delta": 1,
      "chunked": false,
      "verdict": "clean"
     }
@@ -1894,6 +1896,7 @@
     "read": {
      "expected": 19,
      "words": 19,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -1926,6 +1929,7 @@
     "read": {
      "expected": 14,
      "words": 14,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -1958,6 +1962,7 @@
     "read": {
      "expected": 13,
      "words": 13,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -1990,6 +1995,7 @@
     "read": {
      "expected": 13,
      "words": 13,
+     "delta": 0,
      "chunked": false,
      "verdict": "flag"
     }
@@ -2022,6 +2028,7 @@
     "read": {
      "expected": 8,
      "words": 9,
+     "delta": 1,
      "chunked": false,
      "verdict": "clean"
     }
@@ -2054,6 +2061,7 @@
     "read": {
      "expected": 10,
      "words": 11,
+     "delta": 1,
      "chunked": false,
      "verdict": "clean"
     }
@@ -2086,6 +2094,7 @@
     "read": {
      "expected": 17,
      "words": 17,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -2118,8 +2127,10 @@
     "read": {
      "expected": 32,
      "words": 30,
+     "delta": -2,
      "chunked": false,
-     "verdict": "clean"
+     "verdict": "flag",
+     "note": "count short by 2 through recogniser merges, not missing words: لمن تبع دينكم heard as لمن تبعدينكم, عند ربكم as يندربكم, واسع عليم as واسعُن عليم"
     }
    },
    "64": {
@@ -2150,6 +2161,7 @@
     "read": {
      "expected": 8,
      "words": 8,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -2182,9 +2194,10 @@
     "read": {
      "expected": 36,
      "words": 28,
+     "delta": -8,
      "chunked": false,
      "verdict": "clean",
-     "note": "whole-file read dropped the middle of the ayah (28 words of 36); a read from 14.0 s to the end hears the rest of the ayah to the end of the file, so the file holds the whole ayah and ends on its own last word"
+     "note": "whole-file read dropped 8 interior words (ومنهم من إن تأمنه بدينار); a read from 14.0 s hears them to the end of the file, so the audio holds the whole ayah and the file ends on وهم يعلمون"
     }
    },
    "64": {
@@ -2215,6 +2228,7 @@
     "read": {
      "expected": 9,
      "words": 9,
+     "delta": 0,
      "chunked": false,
      "verdict": "flag"
     }
@@ -2248,6 +2262,7 @@
     "read": {
      "expected": 27,
      "words": 27,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -2280,6 +2295,7 @@
     "read": {
      "expected": 29,
      "words": 29,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -2312,8 +2328,10 @@
     "read": {
      "expected": 28,
      "words": 26,
+     "delta": -2,
      "chunked": false,
-     "verdict": "clean"
+     "verdict": "clean",
+     "note": "whole-file read dropped ولكن كونوا before ربانيين; a read from 27.8 s hears ولكن كونوا ربانيين بما كنتم تعلمون الكتاب وبما كنتم تدرسون to the end of the file"
     }
    },
    "64": {
@@ -2344,6 +2362,7 @@
     "read": {
      "expected": 13,
      "words": 13,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -2376,6 +2395,7 @@
     "read": {
      "expected": 33,
      "words": 33,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -2408,6 +2428,7 @@
     "read": {
      "expected": 7,
      "words": 7,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -2440,6 +2461,7 @@
     "read": {
      "expected": 14,
      "words": 14,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -2472,6 +2494,7 @@
     "read": {
      "expected": 29,
      "words": 30,
+     "delta": 1,
      "chunked": false,
      "verdict": "clean"
     }
@@ -2504,6 +2527,7 @@
     "read": {
      "expected": 13,
      "words": 13,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -2536,6 +2560,7 @@
     "read": {
      "expected": 18,
      "words": 18,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -2568,6 +2593,7 @@
     "read": {
      "expected": 9,
      "words": 9,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -2600,6 +2626,7 @@
     "read": {
      "expected": 9,
      "words": 9,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -2632,6 +2659,7 @@
     "read": {
      "expected": 11,
      "words": 11,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -2664,6 +2692,7 @@
     "read": {
      "expected": 14,
      "words": 14,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -2696,6 +2725,7 @@
     "read": {
      "expected": 24,
      "words": 23,
+     "delta": -1,
      "chunked": false,
      "verdict": "clean"
     }
@@ -2728,6 +2758,7 @@
     "read": {
      "expected": 15,
      "words": 15,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -2760,6 +2791,7 @@
     "read": {
      "expected": 24,
      "words": 24,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -2792,6 +2824,7 @@
     "read": {
      "expected": 11,
      "words": 11,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -2824,6 +2857,7 @@
     "read": {
      "expected": 11,
      "words": 11,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -2856,6 +2890,7 @@
     "read": {
      "expected": 10,
      "words": 10,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -2888,6 +2923,7 @@
     "read": {
      "expected": 25,
      "words": 25,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -2920,6 +2956,7 @@
     "read": {
      "expected": 12,
      "words": 13,
+     "delta": 1,
      "chunked": false,
      "verdict": "clean"
     }
@@ -2952,6 +2989,7 @@
     "read": {
      "expected": 19,
      "words": 21,
+     "delta": 2,
      "chunked": false,
      "verdict": "clean"
     }
@@ -2984,6 +3022,7 @@
     "read": {
      "expected": 14,
      "words": 15,
+     "delta": 1,
      "chunked": false,
      "verdict": "clean"
     }
@@ -3016,6 +3055,7 @@
     "read": {
      "expected": 17,
      "words": 17,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -3048,6 +3088,7 @@
     "read": {
      "expected": 12,
      "words": 13,
+     "delta": 1,
      "chunked": false,
      "verdict": "clean"
     }
@@ -3080,6 +3121,7 @@
     "read": {
      "expected": 34,
      "words": 34,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -3112,6 +3154,7 @@
     "read": {
      "expected": 14,
      "words": 14,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -3144,6 +3187,7 @@
     "read": {
      "expected": 14,
      "words": 14,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -3176,6 +3220,7 @@
     "read": {
      "expected": 17,
      "words": 17,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -3208,6 +3253,7 @@
     "read": {
      "expected": 10,
      "words": 10,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -3240,6 +3286,7 @@
     "read": {
      "expected": 11,
      "words": 11,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -3272,6 +3319,7 @@
     "read": {
      "expected": 11,
      "words": 11,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -3304,6 +3352,7 @@
     "read": {
      "expected": 23,
      "words": 23,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -3336,6 +3385,7 @@
     "read": {
      "expected": 11,
      "words": 11,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -3368,6 +3418,7 @@
     "read": {
      "expected": 35,
      "words": 35,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -3400,6 +3451,7 @@
     "read": {
      "expected": 14,
      "words": 14,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -3432,6 +3484,7 @@
     "read": {
      "expected": 15,
      "words": 15,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -3464,6 +3517,7 @@
     "read": {
      "expected": 9,
      "words": 9,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -3496,6 +3550,7 @@
     "read": {
      "expected": 18,
      "words": 18,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -3528,6 +3583,7 @@
     "read": {
      "expected": 23,
      "words": 23,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -3560,6 +3616,7 @@
     "read": {
      "expected": 30,
      "words": 31,
+     "delta": 1,
      "chunked": false,
      "verdict": "clean"
     }
@@ -3592,6 +3649,7 @@
     "read": {
      "expected": 27,
      "words": 28,
+     "delta": 1,
      "chunked": false,
      "verdict": "clean"
     }
@@ -3624,6 +3682,7 @@
     "read": {
      "expected": 21,
      "words": 21,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -3656,6 +3715,7 @@
     "read": {
      "expected": 11,
      "words": 11,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -3688,6 +3748,7 @@
     "read": {
      "expected": 12,
      "words": 16,
+     "delta": 4,
      "chunked": false,
      "verdict": "clean"
     }
@@ -3720,6 +3781,7 @@
     "read": {
      "expected": 10,
      "words": 10,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -3752,6 +3814,7 @@
     "read": {
      "expected": 13,
      "words": 13,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -3784,6 +3847,7 @@
     "read": {
      "expected": 15,
      "words": 15,
+     "delta": 0,
      "chunked": false,
      "verdict": "flag"
     }
@@ -3816,6 +3880,7 @@
     "read": {
      "expected": 17,
      "words": 17,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -3848,6 +3913,7 @@
     "read": {
      "expected": 9,
      "words": 9,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -3880,6 +3946,7 @@
     "read": {
      "expected": 12,
      "words": 12,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -3912,6 +3979,7 @@
     "read": {
      "expected": 16,
      "words": 15,
+     "delta": -1,
      "chunked": false,
      "verdict": "flag"
     }
@@ -3944,6 +4012,7 @@
     "read": {
      "expected": 12,
      "words": 13,
+     "delta": 1,
      "chunked": false,
      "verdict": "clean"
     }
@@ -3976,9 +4045,9 @@
     "read": {
      "expected": 5,
      "words": 4,
+     "delta": -1,
      "chunked": false,
-     "verdict": "flag",
-     "note": "short count is a spelling artefact: the recogniser hears واتقوا النار as one garbled token, so 4 words stand for 5 tokens; the words are all there and the file ends on للكافرين, its own last word"
+     "verdict": "flag"
     }
    },
    "64": {
@@ -4009,6 +4078,7 @@
     "read": {
      "expected": 5,
      "words": 5,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -4041,6 +4111,7 @@
     "read": {
      "expected": 11,
      "words": 11,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -4073,6 +4144,7 @@
     "read": {
      "expected": 13,
      "words": 13,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -4105,6 +4177,7 @@
     "read": {
      "expected": 23,
      "words": 23,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -4137,6 +4210,7 @@
     "read": {
      "expected": 15,
      "words": 15,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -4169,6 +4243,7 @@
     "read": {
      "expected": 13,
      "words": 13,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -4201,6 +4276,7 @@
     "read": {
      "expected": 6,
      "words": 6,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -4233,6 +4309,7 @@
     "read": {
      "expected": 9,
      "words": 9,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -4265,6 +4342,7 @@
     "read": {
      "expected": 24,
      "words": 25,
+     "delta": 1,
      "chunked": false,
      "verdict": "clean"
     }
@@ -4297,6 +4375,7 @@
     "read": {
      "expected": 6,
      "words": 6,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -4329,6 +4408,7 @@
     "read": {
      "expected": 13,
      "words": 13,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -4361,6 +4441,7 @@
     "read": {
      "expected": 12,
      "words": 12,
+     "delta": 0,
      "chunked": false,
      "verdict": "clean"
     }
@@ -4391,7 +4472,12 @@
     "samples": 1455741,
     "delta": 0,
     "read": {
-     "expected": 27
+     "expected": 27,
+     "words": 25,
+     "delta": -2,
+     "chunked": false,
+     "verdict": "flag",
+     "note": "count short by 2 through recogniser merges, not missing words: أفإن مات أو قتل heard as أفئما تأوقتلا, وسيجزي as وسيجز; the file ends on الشاكرين, its own last word"
     }
    },
    "64": {
@@ -4420,7 +4506,11 @@
     "samples": 1200623,
     "delta": 1,
     "read": {
-     "expected": 24
+     "expected": 24,
+     "words": 24,
+     "delta": 0,
+     "chunked": false,
+     "verdict": "clean"
     }
    },
    "64": {
@@ -4449,7 +4539,11 @@
     "samples": 1073394,
     "delta": 0,
     "read": {
-     "expected": 21
+     "expected": 21,
+     "words": 21,
+     "delta": 0,
+     "chunked": false,
+     "verdict": "clean"
     }
    },
    "64": {
@@ -4478,7 +4572,11 @@
     "samples": 891702,
     "delta": 0,
     "read": {
-     "expected": 19
+     "expected": 19,
+     "words": 19,
+     "delta": 0,
+     "chunked": false,
+     "verdict": "clean"
     }
    },
    "64": {
@@ -4507,7 +4605,11 @@
     "samples": 574623,
     "delta": -1,
     "read": {
-     "expected": 10
+     "expected": 10,
+     "words": 10,
+     "delta": 0,
+     "chunked": false,
+     "verdict": "clean"
     }
    },
    "64": {
@@ -4536,7 +4638,11 @@
     "samples": 663926,
     "delta": 1,
     "read": {
-     "expected": 12
+     "expected": 12,
+     "words": 13,
+     "delta": 1,
+     "chunked": false,
+     "verdict": "clean"
     }
    },
    "64": {
@@ -4565,7 +4671,11 @@
     "samples": 371984,
     "delta": 1,
     "read": {
-     "expected": 6
+     "expected": 6,
+     "words": 6,
+     "delta": 0,
+     "chunked": false,
+     "verdict": "clean"
     }
    },
    "64": {
@@ -4594,7 +4704,11 @@
     "samples": 951678,
     "delta": 0,
     "read": {
-     "expected": 19
+     "expected": 19,
+     "words": 19,
+     "delta": 0,
+     "chunked": false,
+     "verdict": "clean"
     }
    },
    "64": {
@@ -4623,7 +4737,11 @@
     "samples": 2340167,
     "delta": 0,
     "read": {
-     "expected": 40
+     "expected": 40,
+     "words": 40,
+     "delta": 0,
+     "chunked": false,
+     "verdict": "clean"
     }
    },
    "64": {
@@ -4652,7 +4770,11 @@
     "samples": 3255683,
     "delta": 0,
     "read": {
-     "expected": 25
+     "expected": 25,
+     "words": 54,
+     "delta": 29,
+     "chunked": false,
+     "verdict": "flag"
     }
    },
    "64": {
@@ -4681,7 +4803,11 @@
     "samples": 2402348,
     "delta": 1,
     "read": {
-     "expected": 75
+     "expected": 75,
+     "words": 49,
+     "delta": -26,
+     "chunked": false,
+     "verdict": "short"
     }
    },
    "64": {
@@ -6055,6 +6181,8 @@
   "128": 0,
   "64": 0
  },
- "read_short": [],
- "token_audit": "per file per edition: read.expected is the ayah's token count from tools/text_tokens.json, read.words is the whole-file transcript's word count; a transcript below 0.85 of expected gets a windowed re-read before it is called clean"
+ "read_short": [
+  "003154.mp3/128 words 49 of 75 (-26)"
+ ],
+ "token_audit": "per file per edition: read.expected is the ayah's token count from tools/text_tokens.json, read.words the whole-file transcript's word count, read.delta their difference. A delta of -2 or lower means missing words until a windowed re-read of the region says otherwise."
 }
