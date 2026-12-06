@@ -208,6 +208,39 @@ are on main. Running this script on 108 with `--t0 1440.630 --t1 1462.575` repro
 the hand cut exactly: same three joins (1446.940, 1453.170, 1457.345), same span table,
 same deltas 0, 0, +1, -1. That is the regression test.
 
+## The two post-merge instruments
+
+`joinsweep.py` measures every seam on the delivered audio itself, decoded gapless so one
+file's last sample is adjacent to the next one's first. Run it after every merge. On the
+merged mushaf it measured 2239 joins across 2264 files per edition and every one sits inside
+a measured quiet run at least 0.48 s wide and at least 11 dB below the -45 dBFS floor, median
+1.50 s at -81.9 dB. Calibrated on 086-114 first, where it returned silence. Its ranked list is
+two entries, 050:2 and 029:23, both explained by the next ayah's boundary on the far side of a
+short ayah with speech between them: a different boundary, not a better place for this one. It
+takes about 105 seconds per edition.
+
+Two seams it does not measure, and the gap matters: where the part changes, and where surahs
+are missing between two delivered files. The first is where a part's last file sits, so the
+last-file rule is not covered by this sweep.
+
+`wordcount.py` is the read gate's completeness check: the transcript's word count against the
+ayah's expected token count from `text_tokens.json`, per file and per edition. Calibrated on
+086-114, 334 files per edition, against reads that had already been audited:
+0: 288 / 293, -1: 17 / 15, +1: 25 / 22, +2: 3 / 3, +3: 1 / 1, and nothing at -2 or below. So
+the rule is: flag at -2 or below, report +2 and +3 as informational, flag +4 or above unless
+the file is on the documented override list. Those thresholds are empirical and are not to be
+changed without re-running the calibration.
+
+It earns its place on one case: 089021 stopped before the second دكا of كلا اذا دكت الارض دكا
+دكا, the edge gate passed it because the last heard word ended at the last speech end, and the
+count caught the missing word at the shoulder. A muqatta'at opening is counted and never
+judged, because whisper hears the letters as names or noise.
+
+The limit that decides how far it reaches: stored transcripts exist only for 086-114. Every
+other range kept verdicts and prose and no text, so the check runs there only against the
+cutter's own ASR cache. Each cutter runs it and reports its flagged count; there is no central
+re-ASR.
+
 ## A clean read is not coverage
 
 Whole-file ASR under-reports in the middle of a file, not only at its tail. A file was found
