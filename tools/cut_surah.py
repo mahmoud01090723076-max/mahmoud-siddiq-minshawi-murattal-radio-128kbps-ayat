@@ -21,31 +21,54 @@ def overlap(a,b):
     from collections import Counter
     ca,cb=Counter(a),Counter(b)
     return sum(min(ca[w],cb[w]) for w in cb)
-def dp_assign(tokens,segs):
+def _sim(x,y):
+    import difflib
+    return difflib.SequenceMatcher(None,x,y).ratio()
+def overlap_fuzzy(block_words,seg_words,thr=0.75):
+    from collections import Counter
+    c=Counter(block_words); used=Counter(); hit=0
+    for w in seg_words:
+        if c[w]-used[w]>0: used[w]+=1; hit+=1; continue
+        best=0.0; bw=None
+        for v in c:
+            if c[v]-used[v]<=0: continue
+            r=_sim(w,v)
+            if r>best: best=r; bw=v
+        if bw is not None and best>=thr: used[bw]+=1; hit+=1
+    return hit
+def dp_assign(tokens,segs,maxgroup=6):
+    """Monotone DP: consecutive blocks -> consecutive segments, every segment non-empty.
+    cost(segment i, blocks j..k) = 1 - overlap_ratio + SKIP*(k-j).
+    Groups are capped at maxgroup blocks so a long ayah cannot swallow a whole surah."""
     B=len(tokens); M=len(segs)
     if B<M: return None
     INF=1e9
-    cost=[[0.0]*B for _ in range(M)]
-    for i in range(M):
-        for j in range(B):
-            acc=[]
-            for k in range(j,B):
-                acc=acc+tokens[k]
-                cost[i][k]= (1.0-overlap(acc,segs[i][1])/max(len(segs[i][1]),1)) + SKIP*(k-j)
     best=[[INF]*B for _ in range(M)]; back=[[-1]*B for _ in range(M)]
-    for j in range(B): best[0][j]=cost[0][j]
+    def cost(i,j,k):
+        acc=[]
+        for b in range(j,k+1): acc=acc+tokens[b]
+        return (1.0-overlap_fuzzy(acc,segs[i][1])/max(len(segs[i][1]),1)) + SKIP*(k-j)
+    for k in range(min(B,maxgroup)):
+        best[0][k]=cost(0,0,k)
     for i in range(1,M):
-        for k in range(B):
-            for j in range(k):
-                if best[i-1][j]+cost[i][k]<best[i][k]:
-                    best[i][k]=best[i-1][j]+cost[i][k]; back[i][k]=j
+        for j in range(B):
+            if best[i-1][j]>=INF: continue
+            for k in range(j+1,min(B,j+1+maxgroup)):
+                c=best[i-1][j]+cost(i,j+1,k)
+                if c<best[i][k]: best[i][k]=c; back[i][k]=j
     if best[M-1][B-1]>=INF: return None
-    groups=[];k=B-1
-    for i in range(M-1,-1,-1):
+    groups=[]; k=B-1
+    for i in range(M-1,0,-1):
         j=back[i][k]
+        if j<0: return None
         groups.append((j+1,k)); k=j
+    groups.append((0,k))
     groups.reverse()
-    scores=[1.0-cost[i][groups[i][1]]+SKIP*(groups[i][1]-groups[i][0]) for i in range(M)]
+    scores=[]
+    for i,(j,k) in enumerate(groups):
+        acc=[]
+        for b in range(j,k+1): acc=acc+tokens[b]
+        scores.append(overlap_fuzzy(acc,segs[i][1])/max(len(segs[i][1]),1))
     return groups,scores
 def main():
     ap=argparse.ArgumentParser()
