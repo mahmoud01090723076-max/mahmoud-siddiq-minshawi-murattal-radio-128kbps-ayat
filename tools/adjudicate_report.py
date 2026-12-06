@@ -28,9 +28,11 @@ def classify(text):
     plain keyword scan reads that as a boundary fault."""
     t = (text or '').lower()
     for neg in ('at a correct boundary', 'correct boundary', 'none truncated',
-                'nothing truncated', 'not truncated', 'no boundary fault', '0 truncated'):
+                'nothing truncated', 'not truncated', 'no boundary fault', '0 truncated',
+                'no boundary', 'no quiet run', 'no legal boundary'):
         t = t.replace(neg, ' ')
     if 'source gap' in t: return 'source_gap'
+    if 'repeat' in t: return 'reciter_repeat'
     if 'recognis' in t or 'recognizer' in t or 'heard' in t or 'mangl' in t or 'respell' in t \
        or 'cleared' in t or 'word-split' in t: return 'recogniser'
     if 'truncat' in t or 'stopped' in t or 'chunk' in t: return 'truncated_read'
@@ -57,9 +59,15 @@ def main():
             prose = ' '.join(str(v.get(x) or '') for x in ('flagged_note', 'method', 'note'))
             first = re.split(r'[;.]', prose.strip())[0] if prose.strip() else ''
             states_category = classify(first) != 'unclassified'
-            form = 'per_file' if adj else (
-                'block_assertion' if states_category and not any(
-                    f.replace('.mp3', '') in prose for f in v['flagged']) else 'open')
+            named = [f for f in v['flagged'] if f.replace('.mp3', '') in prose]
+            if adj:
+                form = 'per_file'
+            elif named and len(named) == len(v['flagged']):
+                form = 'per_file_prose'
+            elif states_category and not named:
+                form = 'block_assertion'
+            else:
+                form = 'open'
             form_here.append((k, form))
             forms[form] = forms.get(form, 0) + 1
             block_cat = classify(first) if form == 'block_assertion' else None
@@ -68,6 +76,14 @@ def main():
                     c = classify(str(adj[f]))
                 elif block_cat:
                     c = block_cat
+                elif f.replace('.mp3', '') in prose:
+                    stem = f.replace('.mp3', '')
+                    for sent in re.split(r'[;.]', prose):
+                        if stem in sent:
+                            c = classify(sent)
+                            break
+                    else:
+                        c = 'unclassified'
                 else:
                     c = 'open'
                     openf.append((k, f))
