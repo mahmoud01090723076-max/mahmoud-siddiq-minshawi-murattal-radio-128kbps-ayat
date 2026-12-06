@@ -317,8 +317,11 @@ def main():
             print(f'  basmala pinned at block {pin} ({blks2[pin][0]:.2f}), not at the region start')
         groups.append((pin, pin))
         scores.append(CS.seg_score([toks2[pin]], segs[0][1]))
-        body_b, body_t = blks2[pin + 1:], toks2[pin + 1:]
-        body_b, body_t, body_segs = blks2[1:], toks2[1:], segs[1:]
+        # The body starts after the PINNED block, not after the region's first block: the pin
+        # can sit at block 1, and taking blks2[1:] then leaves the pin inside the body, so the
+        # first body group starts at the pin and the join it prints runs backwards (wG, part 36:
+        # "REFUSE no quiet run at join 021000 021001", gap 813.35 to 809.29).
+        body_b, body_t, body_segs = blks2[pin + 1:], toks2[pin + 1:], segs[1:]
         if not body_segs:
             pass
     if body_segs:
@@ -384,7 +387,7 @@ def main():
             print(f'REFUSE no legal assignment; unconstrained DP breaks {len(breaks)} boundary(ies)')
             return 2
         g2, s2 = r
-        off = 1 if opening_is_basmala else 0
+        off = (pin + 1) if opening_is_basmala else 0
         groups += [(a_ + off, b_ + off) for a_, b_ in g2]
         scores += s2
     # wA's case, part 1 002061: the ASR truncated an 88 s block, the DP called the ayah covered
@@ -518,6 +521,14 @@ def main():
     edges = []
     for i in range(len(groups) - 1):
         g = (blks[groups[i][1]][1], blks[groups[i + 1][0]][0])
+        # A reversed gap is not a quiet run, it is crossed indices, and a tired reader takes a
+        # reversed number in a log for a typo. Refuse it as what it is.
+        if g[1] < g[0]:
+            json.dump({'refused': 'join indices crossed', 'join': [segs[i][0], segs[i + 1][0]],
+                       'gap': g, 'blocks': [groups[i][1], groups[i + 1][0]]},
+                      open(os.path.join(a.out, 'refuse.json'), 'w'))
+            print('REFUSE join indices crossed', segs[i][0], segs[i + 1][0], g)
+            return 2
         pr = joincut.pick(a.part, (g[0] + g[1]) / 2, gap=g)
         if not pr:
             json.dump({'refused': 'no quiet run at join', 'join': [segs[i][0], segs[i + 1][0]],
