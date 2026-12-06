@@ -238,6 +238,12 @@ branch and its artefacts, never against the cutter's message.
    with the file and the missing words, and the count of source gaps across the whole
    build is carried in every merge report.
 
+The classification lives in an `adjudicated` map keyed by file. `flagged_note` stays legal
+for a block-wide remark that applies to the whole read, and a flag with no `adjudicated`
+entry is an open flag - prose in a note does not close it. A per-file map can be counted
+across the build; free text cannot, and the build-wide count per category is the number that
+says whether the reads are working or only being performed.
+
 ## Where a boundary must land
 
 Interior joins and the end of a part's last file are two different assertions, and asserting
