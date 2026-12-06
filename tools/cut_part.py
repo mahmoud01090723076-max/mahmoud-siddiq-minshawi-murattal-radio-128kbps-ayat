@@ -217,6 +217,8 @@ def main():
             start += 1
             continue
         break
+    dropped = [{'block': [round(blks[i][0], 2), round(blks[i][1], 2)],
+                'heard': ' '.join(toks[i])} for i in range(start)]
     prev_end = blks[start - 1][1] if start else t0
     blks2, toks2 = blks[start:nblk], toks[start:nblk]
     if start:
@@ -250,7 +252,7 @@ def main():
         off = 1 if opening_is_basmala else 0
         groups += [(a_ + off, b_ + off) for a_, b_ in g2]
         scores += s2
-    accepted = {'gap': gap, 'blks': blks2, 'toks': toks2, 'groups': groups, 'scores': scores,
+    accepted = {'dropped': dropped, 'gap': gap, 'blks': blks2, 'toks': toks2, 'groups': groups, 'scores': scores,
                 'start': start, 'prev_end': prev_end, 'tail': tail}
 
     gap = accepted['gap']
@@ -337,7 +339,7 @@ def main():
            'grid_s': gap,
            'note': 'boundaries are midpoints of measured quiet runs; gap_used_s is the quiet-run '
                    'width the block splitter needed (0.8 is the default, below that the part was '
-                   'split at shorter pauses)', 'split_edges': edges, 'files': rows}
+                   'split at shorter pauses)', 'dropped_opening_blocks': accepted['dropped'], 'split_edges': edges, 'files': rows}
     json.dump(doc, open(os.path.join(a.out, f'spans_part{a.part_index:02d}.json'), 'w'),
               ensure_ascii=False, indent=1)
     print(f'wrote {len(rows)} span rows, gap used {gap}s, {len(edges)} reported split edge(s)')
