@@ -64,7 +64,7 @@ def main():
                 form = 'per_file'
             elif named and len(named) == len(v['flagged']):
                 form = 'per_file_prose'
-            elif states_category and not named:
+            elif states_category:
                 form = 'block_assertion'
             else:
                 form = 'open'
@@ -74,8 +74,6 @@ def main():
             for f in v['flagged']:
                 if f in adj:
                     c = classify(str(adj[f]))
-                elif block_cat:
-                    c = block_cat
                 elif f.replace('.mp3', '') in prose:
                     stem = f.replace('.mp3', '')
                     for sent in re.split(r'[;.]', prose):
@@ -84,6 +82,8 @@ def main():
                             break
                     else:
                         c = 'unclassified'
+                elif block_cat:
+                    c = block_cat
                 else:
                     c = 'open'
                     openf.append((k, f))
