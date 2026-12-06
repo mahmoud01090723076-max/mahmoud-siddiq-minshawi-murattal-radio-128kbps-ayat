@@ -1,0 +1,62 @@
+# Cut pipeline
+
+Cuts one surah per ayah from a Minshawi master (Egyptian Quran Radio, 48 kHz) into
+44100 Hz files for both editions. No transcription text ever becomes a boundary:
+boundaries are the midpoints of measured quiet runs.
+
+## CLI
+
+    python3 tools/cut_surah.py --ref 11483208 --surah 108 --t0 1440.630 --t1 1462.575 \
+        --out /work/108 --editions 128:128k,64:64k
+
+- `--ref REFNO` or `--part PATH` — one is required. With `--ref` the script downloads
+  the master itself into `$MINSHAWI_CACHE` (default `/tmp/minshawi-parts`) using
+  `tools/fetchpart.py`: `GET /api/MediaService/GetVideoHlsUrl?videoRefno=<ref>`, reads
+  `response.video_url` (NOT a top-level key), takes the first variant URL from the
+  master playlist, probes the codec and remuxes losslessly — `.mp3` when the stream is
+  MP3, `.m4a` when it is AAC. It never transcodes. 61 parts are MP3, 7 are AAC.
+- `--surah N` — 1..114. Segment list comes from `tools/text_tokens.json`.
+- `--t0 --t1` — the surah's outer boundaries in master seconds. These are the two
+  quiet-run midpoints that bracket the surah: the previous surah's tail boundary and
+  the next surah's head boundary. The script does not invent them; you take them from
+  the map and from the neighbouring cut.
+- `--out DIR` — writes `DIR/128/*.mp3`, `DIR/64/*.mp3` and `DIR/spans_NNN.json`.
+- `--editions 128:128k,64:64k` — edition directory and bitrate.
+- `--dry` — run the analysis and print boundaries without cutting.
+
+## What it does
+
+1. Splits the region into speech blocks at quiet runs of 0.8 s or more
+   (10 ms RMS windows, threshold -45 dB).
+2. Transcribes each block **serially**, one at a time, with retry
+   (`tools/asrblock.py`, faster-whisper `small`, int8). Serial is not an optimisation
+   choice: three parallel streams produced "Did not transcribe audio" on 81 of 173
+   blocks in one worker's run, and the same blocks transcribed with zero failures when
+   run one stream at a time. Do not parallelise it.
+3. Assigns consecutive blocks to consecutive segments (basmala, then each ayah) with a
+   monotone DP: cost is 1 - word-overlap ratio, plus 0.02 per extra block in a group.
+4. Refuses to cut if any segment scores below 0.34. The basmala is the exception and is
+   scored on its own rule: threshold 0.5, and at most 2 blocks (one when the surah
+   starts mid-part, two when the part's opening basmala is preceded by the isti'adha).
+   A 0.00 basmala score never passes silently.
+5. Places each join at the midpoint of the measured quiet run nearest the block
+   boundary (`tools/joincut.py`). If no quiet run is found at a join, it refuses.
+6. Cuts both editions with ffmpeg at 44100 stereo, and writes the span table with plan
+   span, decoded sample count, delta, header rate and channels per file.
+
+Exit code 2 means refused; the reason is in `DIR/refuse.json`. A refusal is a report,
+not a failure to work around — send it back rather than forcing a cut.
+
+## Text
+
+`tools/text_tokens.json` is Hafs Uthmani, fetched from api.alquran.cloud
+(`/v1/quran/quran-uthmani`), validated as 114 surahs / 6236 ayahs with per-surah counts
+matching, and with the basmala stripped from ayah 1 of every surah except 001 (where it
+is ayah 1) and 009 (which has none). Tokens are diacritic-stripped and alef-normalised.
+
+## Reference outputs
+
+Surah 108 الكوثر and surah 001 الفاتحة were cut by hand before this script existed and
+are on main. Running this script on 108 with `--t0 1440.630 --t1 1462.575` reproduces
+the hand cut exactly: same three joins (1446.940, 1453.170, 1457.345), same span table,
+same deltas 0, 0, +1, -1. That is the regression test.

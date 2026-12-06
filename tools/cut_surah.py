@@ -1,0 +1,116 @@
+"""Cut one surah per ayah from a 48 kHz master, both editions.
+Pipeline: blocks at quiet runs >= 0.8 s -> serial ASR per block -> monotone DP of
+blocks against the surah's ayah list -> boundaries at quiet-run midpoints -> cut ->
+span table -> per-file ASR read. Refuses to cut when a segment scores weakly.
+"""
+import json,os,sys,argparse,subprocess
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import segblocks,asrblock,joincut
+HERE=os.path.dirname(os.path.abspath(__file__))
+TEXT=json.load(open(os.path.join(HERE,'text_tokens.json')))
+BASMALA=['بسم','الله','الرحمن','الرحيم']
+SKIP=0.02
+MIN_SCORE=0.34
+def segments_for(surah):
+    ay=TEXT[str(surah)]
+    if surah in (1,9): return [(f'{surah:03d}{i+1:03d}',ay[i]) for i in range(len(ay))]
+    segs=[(f'{surah:03d}000',BASMALA)]
+    segs+= [(f'{surah:03d}{i+1:03d}',ay[i]) for i in range(len(ay))]
+    return segs
+def overlap(a,b):
+    from collections import Counter
+    ca,cb=Counter(a),Counter(b)
+    return sum(min(ca[w],cb[w]) for w in cb)
+def dp_assign(tokens,segs):
+    B=len(tokens); M=len(segs)
+    if B<M: return None
+    INF=1e9
+    cost=[[0.0]*B for _ in range(M)]
+    for i in range(M):
+        for j in range(B):
+            acc=[]
+            for k in range(j,B):
+                acc=acc+tokens[k]
+                cost[i][k]= (1.0-overlap(acc,segs[i][1])/max(len(segs[i][1]),1)) + SKIP*(k-j)
+    best=[[INF]*B for _ in range(M)]; back=[[-1]*B for _ in range(M)]
+    for j in range(B): best[0][j]=cost[0][j]
+    for i in range(1,M):
+        for k in range(B):
+            for j in range(k):
+                if best[i-1][j]+cost[i][k]<best[i][k]:
+                    best[i][k]=best[i-1][j]+cost[i][k]; back[i][k]=j
+    if best[M-1][B-1]>=INF: return None
+    groups=[];k=B-1
+    for i in range(M-1,-1,-1):
+        j=back[i][k]
+        groups.append((j+1,k)); k=j
+    groups.reverse()
+    scores=[1.0-cost[i][groups[i][1]]+SKIP*(groups[i][1]-groups[i][0]) for i in range(M)]
+    return groups,scores
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument('--part'); ap.add_argument('--ref')
+    ap.add_argument('--surah',type=int,required=True)
+    ap.add_argument('--t0',type=float,required=True); ap.add_argument('--t1',type=float,required=True)
+    ap.add_argument('--out',required=True); ap.add_argument('--editions',default='128,64')
+    ap.add_argument('--model',default='small'); ap.add_argument('--dry',action='store_true')
+    a=ap.parse_args()
+    if not a.part:
+        if not a.ref: ap.error('give --part PATH or --ref REFNO')
+        import fetchpart; a.part=fetchpart.fetch(a.ref); print('master',a.part)
+    segs=segments_for(a.surah)
+    blks,qr=segblocks.blocks(a.part,a.t0,a.t1)
+    print(f'{len(segs)} segments, {len(blks)} blocks, {len(qr)} quiet runs >= 0.8 s')
+    if len(blks)<len(segs):
+        print('REFUSE: fewer blocks than ayahs'); json.dump({'refused':'blocks<ayahs','blocks':len(blks),'ayahs':len(segs)},open(os.path.join(a.out,'refuse.json'),'w')); return 2
+    asr=asrblock.ASR(a.model)
+    toks=[]
+    for n,(s,e) in enumerate(blks):
+        t,raw=asr.block(a.part,s,e)
+        toks.append(t)
+        print(f'  block {n+1}/{len(blks)} {s:.2f}-{e:.2f} ({e-s:.2f}s) {len(t)} words: {" ".join(t)[:70]}')
+    r=dp_assign(toks,segs)
+    if r is None:
+        print('REFUSE: no monotone assignment'); json.dump({'refused':'no assignment'},open(os.path.join(a.out,'refuse.json'),'w')); return 2
+    groups,scores=r
+    def is_basmala(i):
+        return a.surah not in (1,9) and i==0
+    weak=[]
+    for i in range(len(segs)):
+        thr=0.5 if is_basmala(i) else MIN_SCORE
+        nb=groups[i][1]-groups[i][0]+1
+        if is_basmala(i):
+            print(f'  basmala segment {segs[i][0]}: score {scores[i]:.3f}, {nb} block(s), threshold 0.5')
+            if nb>2: weak.append((segs[i][0],'basmala spread over %d blocks'%nb))
+        if scores[i]<thr: weak.append((segs[i][0],round(scores[i],3)))
+    print('scores min',round(min(scores),3),'weak',weak)
+    if weak:
+        print('REFUSE: weak segment scores',weak)
+        json.dump({'refused':'weak scores','weak':weak},open(os.path.join(a.out,'refuse.json'),'w'),ensure_ascii=False); return 2
+    bounds=[a.t0]
+    for i in range(len(groups)-1):
+        last_end=blks[groups[i][1]][1]; next_start=blks[groups[i+1][0]][0]
+        hint=(last_end+next_start)/2
+        p=joincut.pick(a.part,hint)
+        print(f'  join {segs[i][0]}|{segs[i+1][0]} hint {hint:.2f} -> {"mid %.3f run %.2f-%.2f %.2fs"%(p["mid"],p["start"],p["end"],p["dur"]) if p else "NO RUN"}')
+        if not p:
+            print('REFUSE: no measured quiet run at a join'); return 2
+        bounds.append(p['mid'])
+    bounds.append(a.t1)
+    rows=[]
+    for i,(name,_) in enumerate(segs):
+        s,e=bounds[i],bounds[i+1]
+        row={'file':name+'.mp3','start_s':round(s,3),'end_s':round(e,3),'plan_span':round(e*44100)-round(s*44100),'score':round(scores[i],3),'blocks':list(groups[i])}
+        for ed,br in [x.split(':') for x in a.editions.split(',')]:
+            if a.dry: continue
+            os.makedirs(os.path.join(a.out,ed),exist_ok=True)
+            out=os.path.join(a.out,ed,name+'.mp3')
+            subprocess.run(['ffmpeg','-v','error','-i',a.part,'-ss',f'{s:.3f}','-t',f'{e-s:.3f}','-ar','44100','-ac','2','-c:a','libmp3lame','-b:a',br,out,'-y'],check=False)
+            p=subprocess.run(['ffprobe','-v','error','-select_streams','a:0','-show_entries','stream=sample_rate,channels,bit_rate','-show_entries','format=duration','-of','json',out],capture_output=True,text=True)
+            j=json.loads(p.stdout); st=j['streams'][0]; dur=float(j['format']['duration'])
+            row[ed]={'sr':st['sample_rate'],'ch':st['channels'],'br':st['bit_rate'],'samples':round(dur*44100),'delta':round(dur*44100)-row['plan_span'],'bytes':os.path.getsize(out)}
+        rows.append(row)
+    json.dump(rows,open(os.path.join(a.out,f'spans_{a.surah:03d}.json'),'w'),ensure_ascii=False,indent=1)
+    for r_ in rows: print(r_['file'],r_['start_s'],r_['end_s'],r_['plan_span'],r_.get('128',{}).get('delta'),r_.get('64',{}).get('delta'))
+    return 0
+if __name__=='__main__': sys.exit(main())
