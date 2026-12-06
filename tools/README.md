@@ -348,6 +348,17 @@ large is the encoder rounding, not the cut.
 A branch that arrives without a read count and a grid waits, whatever else is right
 about it.
 
+## A documented override
+
+Overriding the DP's choice is legitimate only when the entry names what the DP did and why
+the measurement beats it. The reference example is 039's `dp_overrides` entry: the seams 6|7
+and 7|8, the old cuts 342.245 and 386.03, the new cuts 346.840 and 392.995, the blocks that
+moved and the quiet runs that carry them, and the reason stated. The old cuts were not
+merely imprecise, they were the midpoints of the wrong quiet runs - 341.51-343.00 and
+384.87-387.21 against real seams at 345.99-347.69 and 392.21-393.78 - so a whole block sat
+on the wrong side of each one. Only the three affected files were re-cut, 039006 to 039008,
+with sample deltas 0, 0 and +1 in both editions, not the part.
+
 ## The strict edge read
 
 `tools/strict_edge.py` reports four numbers per file and no verdict: `extra_head`,
