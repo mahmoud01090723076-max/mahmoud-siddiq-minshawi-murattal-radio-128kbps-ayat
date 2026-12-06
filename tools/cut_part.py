@@ -86,10 +86,13 @@ def is_closing(words, dur=None, pause_before=None, ends_part=False):
     """صدق الله العظيم, appended by this broadcaster at the end of every part. Two tests,
     because the transcription of it is unreliable: the letters, or the position (a short
     final block after a long pause, at the master's end) whether or not it read correctly."""
-    if close_f1(words) >= 0.5:
-        return True
-    return bool(ends_part and dur is not None and dur <= 5.0
-                and (pause_before is None or pause_before >= 1.0))
+    # Position is a requirement, not a tie-breaker: the phrase is only ever the last short
+    # block of a part, after a long pause, at the master's end. Without all three, a real
+    # ayah that happens to score 0.5 against the phrase (088:26 did) would be cut off.
+    if not (ends_part and dur is not None and dur <= 5.0
+            and (pause_before is None or pause_before >= 1.0)):
+        return False
+    return close_f1(words) >= 0.5
 
 
 def has_istihadha(words):
@@ -148,6 +151,44 @@ def main():
     os.makedirs(a.out, exist_ok=True)
 
     gap = a.gap if a.gap else GRID
+    asr = None
+    cache = {}
+    if a.tokens and os.path.exists(a.tokens):
+        try:
+            raw = json.load(open(a.tokens))
+        except Exception:
+            raw = {}
+        cache = raw if isinstance(raw, dict) else {}
+    if only and a.t0 is None:
+        # A slice must restrict the BLOCK SET, not only the segment list. The first surah of
+        # a slice starts at ayah 1, so its head is a basmala: anchor the region on the first
+        # clear basmala after the part's own head. Without this the opening match can land on
+        # an earlier surah's basmala and every score downstream collapses.
+        runs_all = segblocks.runs_of(a.part, t0, t1)
+        blks_all = segblocks.blocks_from_runs(runs_all, gap)
+        anchor = None
+        for i in range(1, len(blks_all)):
+            s_, e_ = blks_all[i]
+            pause = s_ - blks_all[i - 1][1]
+            w = cache.get(_key(s_, e_))
+            if w is None:
+                if asr is None:
+                    asr = asrblock.ASR(a.model)
+                w, _ = asr.block(a.part, s_, e_)
+                cache[_key(s_, e_)] = w
+                if a.tokens:
+                    json.dump(cache, open(a.tokens, 'w'), ensure_ascii=False)
+            f_b, f_i = letter_f1(w, BASM_REF), letter_f1(w, ISTI_REF)
+            if f_b >= 0.85 and f_b > f_i and pause >= 1.0:
+                anchor = s_
+                print(f'  slice anchored on basmala at {s_:.2f} ({f_b:.2f}, pause {pause:.2f}s)')
+                break
+        if anchor is None:
+            json.dump({'refused': 'slice anchor not found: no clear basmala after the part head',
+                       'slice': a.surahs}, open(os.path.join(a.out, 'refuse.json'), 'w'))
+            print('REFUSE slice anchor not found', a.surahs)
+            return 2
+        t0 = anchor
     runs = segblocks.runs_of(a.part, t0, t1)
     blks = segblocks.blocks_from_runs(runs, gap)
     print(f'  grid {gap:.2f}s -> {len(blks)} blocks')
@@ -157,15 +198,7 @@ def main():
         print('REFUSE blocks<segments', len(blks), len(segs))
         return 2
 
-    cache = {}
-    if a.tokens and os.path.exists(a.tokens):
-        try:
-            raw = json.load(open(a.tokens))
-        except Exception:
-            raw = {}
-        cache = raw if isinstance(raw, dict) else {}
 
-    asr = None
     toks = []
     for n, (s_, e_) in enumerate(blks):
         t = cache.get(_key(s_, e_))
@@ -206,9 +239,17 @@ def main():
     start = 0
     while start < nblk - 1 and start < 4:
         w = toks[start]
-        is_isti = letter_f1(w, ISTI_REF) >= 0.6
-        is_basm = letter_f1(w, BASM_REF) >= 0.6
-        if opening_is_basmala and is_isti and is_basm:
+        f_i, f_b = letter_f1(w, ISTI_REF), letter_f1(w, BASM_REF)
+        dur_w = blks[start][1] - blks[start][0]
+        # A lone block scores about 0.65 against the other phrase too, so both tests pass for
+        # any single phrase; classify by the higher score. "Together" means one block that is
+        # both long and reads well as both, which the head rule cannot split by identity.
+        # Clear margin, not bare resemblance: a real ayah block must never classify as either,
+        # or the scan walks past the basmala and eats the surah's first ayah (part 37 did).
+        is_isti = f_i >= 0.75 and f_i - f_b >= 0.15
+        is_basm = f_b >= 0.75 and f_b - f_i >= 0.15
+        together = dur_w > 7.0 and f_i >= 0.6 and f_b >= 0.6
+        if opening_is_basmala and together:
             json.dump({'refused': 'opening block holds the isti adha and the basmala together',
                        'block': blks[start]}, open(os.path.join(a.out, 'refuse.json'), 'w'))
             print('REFUSE opening block holds the isti adha and the basmala together', blks[start])
@@ -218,7 +259,9 @@ def main():
             continue
         break
     dropped = [{'block': [round(blks[i][0], 2), round(blks[i][1], 2)],
-                'heard': ' '.join(toks[i])} for i in range(start)]
+                'heard': ' '.join(toks[i]),
+                'isti': round(letter_f1(toks[i], ISTI_REF), 2),
+                'basm': round(letter_f1(toks[i], BASM_REF), 2)} for i in range(start)]
     prev_end = blks[start - 1][1] if start else t0
     blks2, toks2 = blks[start:nblk], toks[start:nblk]
     if start:
