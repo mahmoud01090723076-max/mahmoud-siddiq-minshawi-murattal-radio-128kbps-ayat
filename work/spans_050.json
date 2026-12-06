@@ -22,8 +22,8 @@
    "050001.mp3",
    "050015.mp3"
   ],
-  "chunked": 2,
-  "method": "whole-file ASR with word timestamps (faster-whisper small); chunk re-read when the transcript stopped more than 2.2 s before the file end; every file read in both editions",
+  "chunked": 0,
+  "method": "whole-file ASR (faster-whisper small) via readcheck.py coverage read against last speech end, plus a letter-level edge read (joined-letter alignment: ratio, extra or missing letters at head and tail); every file in both editions; 0 chunked, 0 verdict changes",
   "flagged_note": "050001: spoken letter qaf then والقرآن المجيد, correct (ayah 1 opens with the letter). 050015: first word heard as هل for أفعيينا, recogniser misread, 10/10 tokens, last word matches. 050030 and 050037 tripped a tail test and were chunk-re-read, both end in 1.5 s of silence, verdict unchanged."
  },
  "files": [
