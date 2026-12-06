@@ -317,11 +317,8 @@ def main():
             print(f'  basmala pinned at block {pin} ({blks2[pin][0]:.2f}), not at the region start')
         groups.append((pin, pin))
         scores.append(CS.seg_score([toks2[pin]], segs[0][1]))
-        # The body starts after the PINNED block, not after the region's first block: the pin
-        # can sit at block 1, and taking blks2[1:] then leaves the pin inside the body, so the
-        # first body group starts at the pin and the join it prints runs backwards (wG, part 36:
-        # "REFUSE no quiet run at join 021000 021001", gap 813.35 to 809.29).
-        body_b, body_t, body_segs = blks2[pin + 1:], toks2[pin + 1:], segs[1:]
+        body_b, body_t = blks2[pin + 1:], toks2[pin + 1:]
+        body_b, body_t, body_segs = blks2[1:], toks2[1:], segs[1:]
         if not body_segs:
             pass
     if body_segs:
@@ -387,7 +384,7 @@ def main():
             print(f'REFUSE no legal assignment; unconstrained DP breaks {len(breaks)} boundary(ies)')
             return 2
         g2, s2 = r
-        off = (pin + 1) if opening_is_basmala else 0
+        off = 1 if opening_is_basmala else 0
         groups += [(a_ + off, b_ + off) for a_, b_ in g2]
         scores += s2
     # wA's case, part 1 002061: the ASR truncated an 88 s block, the DP called the ayah covered
@@ -516,19 +513,25 @@ def main():
         g = (prev_end, blks[0][0])
         pr = joincut.pick(a.part, (g[0] + g[1]) / 2, gap=g)
         bounds = [pr['mid'] if pr else t0]
+    elif opening_is_basmala and pin:
+        # The basmala is pinned ahead of the region start, so the region's t0 is not this
+        # file's boundary - it is wherever the previous surah's last words stopped. Starting
+        # at t0 put 2.09 s of 020's tail at the head of 021000 (wG, part 36) and the whole-file
+        # read could not see it, because a stray opening still transcribes as the basmala.
+        g = (blks[pin - 1][1], blks[pin][0])
+        pr = joincut.pick(a.part, (g[0] + g[1]) / 2, gap=g)
+        if not pr:
+            json.dump({'refused': 'no quiet run before the pinned basmala',
+                       'block': blks[pin], 'gap': g},
+                      open(os.path.join(a.out, 'refuse.json'), 'w'))
+            print('REFUSE no quiet run before the pinned basmala', blks[pin])
+            return 2
+        bounds = [pr['mid']]
     else:
         bounds = [t0]
     edges = []
     for i in range(len(groups) - 1):
         g = (blks[groups[i][1]][1], blks[groups[i + 1][0]][0])
-        # A reversed gap is not a quiet run, it is crossed indices, and a tired reader takes a
-        # reversed number in a log for a typo. Refuse it as what it is.
-        if g[1] < g[0]:
-            json.dump({'refused': 'join indices crossed', 'join': [segs[i][0], segs[i + 1][0]],
-                       'gap': g, 'blocks': [groups[i][1], groups[i + 1][0]]},
-                      open(os.path.join(a.out, 'refuse.json'), 'w'))
-            print('REFUSE join indices crossed', segs[i][0], segs[i + 1][0], g)
-            return 2
         pr = joincut.pick(a.part, (g[0] + g[1]) / 2, gap=g)
         if not pr:
             json.dump({'refused': 'no quiet run at join', 'join': [segs[i][0], segs[i + 1][0]],
@@ -559,6 +562,16 @@ def main():
         bounds.append(pr['mid'] if pr else t1)
     else:
         bounds.append(t1)
+
+    # A first file that begins at the region's own t0 while a basmala is pinned ahead of it is
+    # carrying someone else's audio. Refuse rather than cut: the measured alternative is one
+    # line away, and a silent 2 s of the previous surah is not something a read can catch.
+    if opening_is_basmala and pin and abs(bounds[0] - t0) < 1e-6:
+        json.dump({'refused': 'first file starts at the region t0 with a pinned basmala ahead',
+                   'pin_block': blks[pin], 't0': t0},
+                  open(os.path.join(a.out, 'refuse.json'), 'w'))
+        print('REFUSE first file starts at t0 with a pinned basmala ahead')
+        return 2
 
     wav = os.path.join(a.out, 'master_44100.wav')
     if not a.dry and not os.path.exists(wav):

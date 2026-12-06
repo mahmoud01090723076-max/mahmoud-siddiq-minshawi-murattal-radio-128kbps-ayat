@@ -183,6 +183,16 @@ teh marbuta to heh; bare hamza dropped; Persian/Urdu yeh and yeh barree to yeh; 
 kaf; heh goal, heh with yeh above and heh with hamza above to heh. A new shape is a
 one-line addition to `asrblock.norm`, not a workaround in the DP.
 
+## Reading the token cache, and never re-reading a part
+
+A token cache is JSON with top-level `_grid` and `_blocks`: `len()` on the parsed file reads 2,
+and the block count is `len(_blocks)`. An empty cache and a stamped-but-empty cache look alike
+otherwise, and two of us have been one step from re-transcribing a whole part over that.
+
+A read pass writes to a named JSON file and resumes from it. Never restart one from scratch
+because a run died: wB lost part 7's read to a 2 GB box and resumed it from
+`/downloads/work/read_p7c.json` instead of paying for 81 files again.
+
 ## Worker branches
 
 Every worker branch must commit its span table (`spans_NNN.json`) alongside the audio,
