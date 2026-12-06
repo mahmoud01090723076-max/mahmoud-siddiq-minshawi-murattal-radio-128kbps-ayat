@@ -24,6 +24,18 @@ boundaries are the midpoints of measured quiet runs.
 - `--editions 128:128k,64:64k` — edition directory and bitrate.
 - `--dry` — run the analysis and print boundaries without cutting.
 
+## Output shape
+
+Fixed, and not a worker's choice to tidy:
+
+- `NNN000.mp3` is the basmala, its own file, one per surah (except 001, where the basmala is
+  ayah 1, and 009, which has none). It is never merged into the first ayah.
+- The isti'adha belongs to no file. It is part of no cut and appears nowhere in the output.
+- Every other ayah is one file, named `NNNaaa.mp3`, the surah number and the ayah number.
+- Surah 001 is the one exception: seven files, with the isti'adha and the basmala inside the
+  first file.
+- صدق الله العظيم appears only at the end of An-Nas (114), inside 114006.
+
 ## What it does
 
 1. Splits the region into speech blocks at quiet runs of 0.8 s or more
