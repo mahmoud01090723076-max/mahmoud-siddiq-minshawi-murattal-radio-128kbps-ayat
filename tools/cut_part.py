@@ -296,8 +296,28 @@ def main():
     groups, scores = [], []
     body_b, body_t, body_segs = blks2, toks2, segs
     if opening_is_basmala:
-        groups.append((0, 0))
-        scores.append(CS.seg_score([toks2[0]], segs[0][1]))
+        # Pin by TEXT, not by position. The block after the previous ayah's last assigned block
+        # can be a stub that completes that ayah: wJ's 039 part had "وقيل الحمد لله رب العالمين"
+        # pinned as 040000 and the real basmala swallowed by 040001. A pin on the wrong block
+        # ships a file named for the basmala that holds the previous surah's last ayah.
+        pin = None
+        for k in range(min(4, len(toks2))):
+            if letter_f1(toks2[k], BASM_REF) >= 0.6:
+                pin = k
+                break
+        if pin is None:
+            json.dump({'refused': 'no block reads as the basmala where the surah starts',
+                       'grid': gap, 'first_blocks': [{'heard': ' '.join(toks2[k]),
+                                                      'basm': round(letter_f1(toks2[k], BASM_REF), 2)}
+                                                     for k in range(min(4, len(toks2)))]},
+                      open(os.path.join(a.out, 'refuse.json'), 'w'), ensure_ascii=False, indent=1)
+            print('REFUSE no block reads as the basmala where the surah starts')
+            return 2
+        if pin:
+            print(f'  basmala pinned at block {pin} ({blks2[pin][0]:.2f}), not at the region start')
+        groups.append((pin, pin))
+        scores.append(CS.seg_score([toks2[pin]], segs[0][1]))
+        body_b, body_t = blks2[pin + 1:], toks2[pin + 1:]
         body_b, body_t, body_segs = blks2[1:], toks2[1:], segs[1:]
         if not body_segs:
             pass
@@ -355,7 +375,7 @@ def main():
         print(f'  edge report: {len(lo)} of {len(rep)} boundaries under 0.6 '
               f'(min tail {min(r["tail_sim"] for r in rep):.2f})')
 
-    weak_cov = []
+    weak_cov, short_ends = [], []
     for i, (g0, g1) in enumerate(groups):
         if segs[i][0].endswith('000'):
             continue
@@ -375,16 +395,17 @@ def main():
         # the letter recall is reported so the read can see what the recogniser did.
         ref_letters = CS._letters([w for w in segs[i][1] if w])
         if len(ref_letters) < 15:
+            # Under 15 letters the end test is INFORMATIONAL, not a gate. Ayah-final letters are
+            # where Arabic elongates and the recogniser writes a sound-alike - 089001 والفجو for
+            # والفجر, 103002 لفيخص for لفيخسر - and 18 correct cuts of p68 refused on exactly that.
             hl = CS._letters(heard)
-            # The first letter is often mangled (فاتبع heard باتبع), so it must appear in the
-            # opening of the reference rather than be equal to its first letter.
-            ok = bool(hl) and hl[-1] in ref_letters[-4:] and hl[0] in ref_letters[:6]
-            if not ok:
-                weak_cov.append({'ayah': segs[i][0], 'coverage': round(cov, 3),
-                                 'short_ayah': True, 'letters': len(ref_letters),
-                                 'heard_letters': hl[:40], 'ref_letters': ref_letters,
-                                 'score': round(scores[i], 3), 'blocks': [g0, g1],
-                                 'heard': ' '.join(heard)[:200]})
+            short_ends.append({'ayah': segs[i][0], 'letters': len(ref_letters),
+                               'coverage': round(cov, 3), 'score': round(scores[i], 3),
+                               'first_heard': (heard[0] if heard else ''),
+                               'last_heard': (heard[-1] if heard else ''),
+                               'first_letter_f1': round(CS.edge_sim(heard[:2], segs[i][1], 'head'), 2),
+                               'last_letter_f1': round(CS.edge_sim(heard[-2:], segs[i][1], 'tail'), 2),
+                               'ref_letters': ref_letters, 'blocks': [g0, g1]})
             continue
         if cov < 0.6:
             weak_cov.append({'ayah': segs[i][0], 'coverage': round(cov, 3), 'score': round(scores[i], 3),
@@ -519,7 +540,7 @@ def main():
            'grid_s': gap,
            'note': 'boundaries are midpoints of measured quiet runs; gap_used_s is the quiet-run '
                    'width the block splitter needed (0.8 is the default, below that the part was '
-                   'split at shorter pauses)', 'dropped_opening_blocks': accepted['dropped'], 'head_scan': head_scan, 'split_edges': edges, 'files': rows}
+                   'split at shorter pauses)', 'dropped_opening_blocks': accepted['dropped'], 'short_ayah_ends': short_ends, 'head_scan': head_scan, 'split_edges': edges, 'files': rows}
     json.dump(doc, open(os.path.join(a.out, f'spans_part{a.part_index:02d}.json'), 'w'),
               ensure_ascii=False, indent=1)
     print(f'wrote {len(rows)} span rows, gap used {gap}s, {len(edges)} reported split edge(s)')
