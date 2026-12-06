@@ -210,7 +210,8 @@ def unmatched_edges(tokens,segs):
         elif not any(legal_end(t,ref) for t in tokens): out.append({'ayah':seg[0],'missing':'tail'})
     return out
 
-def dp_assign(tokens,segs,maxgroup=6,allow_tail=False,legal=True,edge_floor=None,banned=None):
+def dp_assign(tokens,segs,maxgroup=6,allow_tail=False,legal=True,edge_floor=None,banned=None,
+              widths=None,prefer_longest=False):
     """Monotone DP: consecutive blocks -> consecutive segments, every segment non-empty.
     cost(segment i, blocks j..k) = 1 - overlap_ratio + SKIP*(k-j).
     Groups are capped at maxgroup blocks so a long ayah cannot swallow a whole surah."""
@@ -227,6 +228,15 @@ def dp_assign(tokens,segs,maxgroup=6,allow_tail=False,legal=True,edge_floor=None
     if legal:
         begl=[[legal_head(tokens[k],segs[i][1]) for k in range(B)] for i in range(M)]
         endl=[[legal_end(tokens[k],segs[i][1]) for k in range(B)] for i in range(M)]
+    # Prefer the longest measured pause at a boundary, structurally. The text score ranks
+    # segments; it does not choose the point between them. Five cases show what happens when it
+    # does: 022004|005 placed a boundary 47.565 s from the ayah end on scores 0.436/0.863,
+    # 022077|078 9.185 s late on 0.832/0.933, wA's cascades 16.70, 18.00, 16.23 and 10.31 s out,
+    # and 6:73|74 chose 1.41 s of silence while 2.32 s sat 9.5 s away. In every one a longer
+    # measured run sat in the same inter-ayah region. PAUSE_REF is the width at which a pause
+    # stops being penalised; PAUSE_W prices each missing second against the score.
+    PAUSE_REF=1.20
+    PAUSE_W=1.0
     EDGE_COST=0.15
     # A bad edge must be worth moving a seam for, and must not be worth an ayah. At 1000 the
     # DP bought four-word edge windows with 48 s of the next ayah (wG part 37: ayah 4 took the
@@ -250,6 +260,9 @@ def dp_assign(tokens,segs,maxgroup=6,allow_tail=False,legal=True,edge_floor=None
         # blocks across 5|6 to buy one better seam at 6|7; every one of those assignments was
         # coverage-illegal, and coverage only caught it after the search had committed.
         if banned and (i,j,k) in banned: return INF
+        pause_pen=0.0
+        if prefer_longest and widths is not None and k < len(widths):
+            pause_pen=PAUSE_W*max(0.0, PAUSE_REF-widths[k])
         # A boundary at a block that does not end the ayah is illegal, not merely expensive:
         # every one of wA's, wB's and wC's misjoins scored well and would have been chosen again.
         if legal and (not begl[i][j] or not endl[i][k]): return INF
@@ -263,7 +276,7 @@ def dp_assign(tokens,segs,maxgroup=6,allow_tail=False,legal=True,edge_floor=None
             if edge_sim(tokens[k][-4:],segs[i][1],'tail')<edge_floor: bad+=1
             if edge_sim(tokens[j][:4],segs[i][1],'head')<edge_floor: bad+=1
             if bad: return (1.0-seg_score(tokens[j:k+1],segs[i][1])) + SKIP*(k-j) + EDGE_BIG*bad
-        return (1.0-seg_score(tokens[j:k+1],segs[i][1])) + SKIP*(k-j) + edge_pen(i,j,k)
+        return (1.0-seg_score(tokens[j:k+1],segs[i][1])) + SKIP*(k-j) + edge_pen(i,j,k) + pause_pen
     for k in range(min(B,_mg[0])):
         best[0][k]=cost(0,0,k)
     for i in range(1,M):
