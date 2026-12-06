@@ -208,6 +208,41 @@ are on main. Running this script on 108 with `--t0 1440.630 --t1 1462.575` repro
 the hand cut exactly: same three joins (1446.940, 1453.170, 1457.345), same span table,
 same deltas 0, 0, +1, -1. That is the regression test.
 
+## The gate cannot see a segment that is too long
+
+A segment carrying the next ayah's opening still recalls its own letters, so the letter-recall
+floor passes it. 003153 carried 21 words belonging to 003154 and 003154 started on token 33 of
+its own ayah; the pair read +21 and -26, and 003153 scored 0.644, the lowest in its part, and
+passed. Every test was right about the question it asked; the question was too narrow.
+
+## A flagged pair is a boundary defect
+
+The word count closes that blind spot from both sides: a boundary that lands late shows as a
+short file at -2 or below and a long file at +4 or above, and a flagged pair on adjacent files
+is a boundary defect until proven otherwise. After a re-cut both deltas move toward zero
+together, or the re-cut did not fix it.
+
+The count runs on every surah before it is called clean, not only as a census afterwards, and
+it needs no windowed read to earn that place. A single-sided flag is a screen and not a
+verdict: 050030 and 053026 were cleared by a windowed re-read, words fused in one transcript
+and لمن يشاء dropped from the middle of the other, and 002023 cleared the same way. Both
+records belong in the span, the count and the re-read that answered it. A census hit rate
+measures how often whole-file ASR drops words, which is a property of the recogniser and not
+of the mushaf.
+
+## The text score outranked a measured silence
+
+Four cases placed a boundary the audio does not contain: 022004|005 on scores 0.436 and 0.863
+with the DP 47.565 s from the ayah end, 022077|078 on 0.832 and 0.933 with the DP 9.185 s late,
+and wA's two cascades 16.70 and 18.00 s late. In two of the four the cause is a repeated
+phrase the DP followed; in the other two there is no repeat and the DP stopped inside the ayah
+on text alone. The repeat is one way this happens, not the mechanism, and a cutter who reads
+"repeat" as the cause will hunt for a repeat that is not there while the pause goes unmeasured.
+
+The rule that follows is the one in "No measured silence, no candidate": the text score ranks
+segments and does not choose the point between them. Inside the gap between two consecutive
+segments the longest measured run wins, and the difference is recorded rather than overridden.
+
 ## A repair, as distinct from a merge
 
 A merged surah can change after it merges. The word count finds files that are cut correctly
@@ -258,6 +293,14 @@ It earns its place on one case: 089021 stopped before the second دكا of كل�
 دكا, the edge gate passed it because the last heard word ended at the last speech end, and the
 count caught the missing word at the shoulder. A muqatta'at opening is counted and never
 judged, because whisper hears the letters as names or noise.
+
+A read of a superseded cut is not evidence about the file in the repo. wA's ledger held a read
+of the pre-override 002061 whose text began فدعو لنا ربك, and the tool reported it at -8: a hit
+on a file that no longer exists, and a repair waiting to be opened on correct audio.
+`wordcount.py` stamps a read with the file's sha256 (`--hash-out` writes the hashes for a
+repo) and treats a mismatch as stale: reported separately, never a hit, never a failure. A read
+with no hash is reported as unverified, also never a hit. Timestamps are not used, because a
+timestamp cannot tell two cuts of the same file apart.
 
 The limit that decides how far it reaches: stored transcripts exist only for 086-114. Every
 other range kept verdicts and prose and no text, so the check runs there only against the
