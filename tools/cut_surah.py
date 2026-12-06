@@ -93,8 +93,17 @@ def seg_score(acc_lists,seg_words):
     flat=[w for t in acc_lists for w in t]
     if is_muq(seg_words): return muq_score(flat,seg_words)
     if not seg_words or not flat: return 0.0
-    rec=overlap_fuzzy(flat,seg_words)/len(seg_words)
-    prec=overlap_fuzzy(seg_words,flat)/len(flat)
+    # Letters, not tokens. A merged or split word is the same letters ("بلهم" for بل هم,
+    # "بيرق" for في رق), and a token-overlap score cannot see that: it read a correct two-block
+    # ayah as 0.333 and a correct one-word ayah as 0.0. Letter F1 keeps the precision side
+    # that stops the DP swallowing the next ayah, because the extra letters are not this
+    # ayah's letters.
+    from collections import Counter
+    A=Counter(''.join(flat)); B=Counter(''.join(seg_words))
+    na=sum(A.values()); nb=sum(B.values())
+    if not na or not nb: return 0.0
+    hit=sum(min(A[c],B[c]) for c in B)
+    rec=hit/nb; prec=hit/na
     if rec+prec<=0: return 0.0
     return 2*rec*prec/(rec+prec)
 

@@ -37,7 +37,9 @@ def segments_for_part(p, only=None):
     return segs
 
 
-GAPS = (0.8, 0.6, 0.45, 0.3, 0.2, 0.15)
+# 0.45 s is the floor. On part 59 a 0.30 s grid split mid-word ("فسب|اح", "بذك|ارب");
+# a refusal is better than a cut inside a word, so the ladder stops at 0.45 and refuses.
+GAPS = (0.8, 0.6, 0.45)
 SUB0 = 0.6          # below this, the split edges are reported word by word
 ISTI = ['اعوذ', 'بالله', 'من', 'الشيطان', 'الرجيم']
 CLOSE = ['صدق', 'الله', 'العظيم']
@@ -164,9 +166,16 @@ def main():
             tried.append(note)
             continue
 
+        # The opening block must match the first segment itself. Scored the same way as any
+        # segment: recall alone matched the isti'adha block at exactly 0.5, because الرحيم
+        # and الرجيم and الله and بالله are near-identical, so a lone isti'adha was taken for
+        # the basmala and then rejected as "still carries the isti'adha" at every grid.
         start = 0
         for i in range(nblk):
-            if CS.overlap_fuzzy(toks[i], segs[0][1]) / max(len(segs[0][1]), 1) >= 0.5:
+            # Word recall at 0.75, not the segment score: letter overlap is too generous to
+            # tell the isti'adha from the basmala (الرحيم/الرجيم, الله/بالله), and a lone
+            # isti'adha block must simply be dropped, which is the healthy case.
+            if CS.overlap_fuzzy(toks[i], segs[0][1]) / max(len(segs[0][1]), 1) >= 0.75:
                 start = i
                 break
         else:
@@ -176,8 +185,8 @@ def main():
         # The isti'adha belongs to no file. When it shares a block with the opening basmala
         # the scan cannot separate them, so this grid is rejected and the ladder splits that
         # block at its own measured pause.
-        if has_istihadha(toks[start]):
-            note['rejected'] = "opening block still carries the isti'adha"
+        if has_istihadha(toks[start]) and CS.overlap_fuzzy(toks[start], segs[0][1]) / max(len(segs[0][1]), 1) < 0.95:
+            note['rejected'] = "opening block carries the isti'adha together with the opening"
             tried.append(note)
             print("    opening block still carries the isti'adha:", ' '.join(toks[start])[:70])
             continue
