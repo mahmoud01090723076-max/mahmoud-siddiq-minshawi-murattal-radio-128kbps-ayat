@@ -283,5 +283,16 @@ Boundary-identity is the weaker evidence - a 0.45 cut that reproduces a 0.8 cut 
 that the two grids agreed on that part - so it is accepted only when the per-seam numbers
 are not available. A coarse-grid branch that offers neither is re-cut at 0.45.
 
+## Two gate notes that keep getting re-derived
+
+The ayah-count check is part-aware. Expect only the ayat whose part is merged: part 65 ends
+at 73:19 and part 66, which starts at 73:20, is not merged, so 073 reads one file short on
+main and is correct. Reading 1662.33-1676.09 of part 65 gives ayah 19 alone. Do not spend an
+hour on it.
+
+The sample-delta limit is 48 and the highest passed so far is 42 (029, part 45). Anything
+within 6 samples of the limit gets the encoder looked at rather than waived - a delta that
+large is the encoder rounding, not the cut.
+
 A branch that arrives without a read count and a grid waits, whatever else is right
 about it.
