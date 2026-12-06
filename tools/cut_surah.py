@@ -83,10 +83,20 @@ def muq_score(block_words,seg_words):
     return prev[-1]/len(exp)
 
 def seg_score(acc_lists,seg_words):
-    """One place where a segment is scored, so the DP and the refusal check cannot disagree."""
+    """One place where a segment is scored, so the DP and the refusal check cannot disagree.
+
+    F1 over the two directions, not recall alone. Recall alone could only rise as a group
+    grew, because a bigger group offers more candidate words, so the DP was rewarded for
+    swallowing the next ayah: on part 11 it gave 5:1 five blocks instead of three and
+    scored 0.519 while the file contained two ayat. Precision is what prices the extra
+    blocks: their words are not in this ayah, so they cost."""
     flat=[w for t in acc_lists for w in t]
     if is_muq(seg_words): return muq_score(flat,seg_words)
-    return overlap_fuzzy(flat,seg_words)/max(len(seg_words),1)
+    if not seg_words or not flat: return 0.0
+    rec=overlap_fuzzy(flat,seg_words)/len(seg_words)
+    prec=overlap_fuzzy(seg_words,flat)/len(flat)
+    if rec+prec<=0: return 0.0
+    return 2*rec*prec/(rec+prec)
 
 def overlap_fuzzy(block_words,seg_words,thr=0.75):
     from collections import Counter
