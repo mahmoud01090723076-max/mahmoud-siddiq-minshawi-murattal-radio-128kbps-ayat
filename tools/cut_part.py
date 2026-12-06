@@ -130,6 +130,16 @@ def main():
     dur = float(subprocess.run(
         ['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'default=nw=1:nk=1', a.part],
         capture_output=True, text=True).stdout)
+    # A truncated fetch used to pass as a cached master and then fail in a way that looked
+    # like a pipeline bug. The map's own seconds are the check.
+    sec = p.get('sec')
+    if sec and abs(dur - float(sec)) > 2.0:
+        json.dump({'refused': 'master duration does not match map.json',
+                   'master': os.path.basename(a.part), 'probed_s': round(dur, 2),
+                   'map_s': sec, 'diff_s': round(dur - float(sec), 2)},
+                  open(os.path.join(a.out, 'refuse.json'), 'w'))
+        print(f'REFUSE master duration {dur:.2f}s against map.json {sec}s, diff {dur-float(sec):+.2f}s')
+        return 2
     t0 = a.t0 if a.t0 is not None else 0.0
     t1 = a.t1 if a.t1 is not None else dur
     segs = segments_for_part(p, only)
@@ -269,7 +279,7 @@ def main():
             print('REFUSE no quiet run at join', segs[i][0], segs[i + 1][0])
             return 2
         bounds.append(pr['mid'])
-        if gap < SUB0:
+        if (g[1] - g[0]) < SUB0:
             left = toks[groups[i][1]][-3:]
             right = toks[groups[i + 1][0]][:3]
             edges.append({'join': [segs[i][0], segs[i + 1][0]], 'quiet_s': round(g[1] - g[0], 2),
