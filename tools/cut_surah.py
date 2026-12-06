@@ -222,6 +222,7 @@ def dp_assign(tokens,segs,maxgroup=6,allow_tail=False,legal=True,edge_floor=None
         begl=[[legal_head(tokens[k],segs[i][1]) for k in range(B)] for i in range(M)]
         endl=[[legal_end(tokens[k],segs[i][1]) for k in range(B)] for i in range(M)]
     EDGE_COST=0.15
+    EDGE_BIG=1000.0
     def edge_pen(i,j,k):
         """A boundary that does not carry the ayah's own tail, or whose segment does not start on
         its first word, is discouraged rather than forbidden: a hard rule refused good parts, a
@@ -236,11 +237,15 @@ def dp_assign(tokens,segs,maxgroup=6,allow_tail=False,legal=True,edge_floor=None
         # every one of wA's, wB's and wC's misjoins scored well and would have been chosen again.
         if legal and (not begl[i][j] or not endl[i][k]): return INF
         if edge_floor:
-            # Conditional constraint, wC's shape: a boundary whose tail or head scores under the
-            # floor is forbidden when the part can be cut without one. cut_part retries without
-            # the floor when that makes the part infeasible, and records the relaxation.
-            if edge_sim(tokens[k][-4:],segs[i][1],'tail')<edge_floor: return INF
-            if edge_sim(tokens[j][:4],segs[i][1],'head')<edge_floor: return INF
+            # Lexicographic, not a constraint: each boundary under the floor costs more than any
+            # score the DP could gain, so the count of bad edges is minimised first and the score
+            # is optimised only among assignments that achieve that minimum. A part with three
+            # unavoidable spelling artifacts keeps them and says 3; a part with eight real
+            # misjoins moves them because alternatives exist. No part is ever refused.
+            bad=0
+            if edge_sim(tokens[k][-4:],segs[i][1],'tail')<edge_floor: bad+=1
+            if edge_sim(tokens[j][:4],segs[i][1],'head')<edge_floor: bad+=1
+            if bad: return (1.0-seg_score(tokens[j:k+1],segs[i][1])) + SKIP*(k-j) + EDGE_BIG*bad
         return (1.0-seg_score(tokens[j:k+1],segs[i][1])) + SKIP*(k-j) + edge_pen(i,j,k)
     for k in range(min(B,maxgroup)):
         best[0][k]=cost(0,0,k)

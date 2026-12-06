@@ -322,16 +322,8 @@ def main():
         if not body_segs:
             pass
     if body_segs:
-        edge_state = 'satisfied'
         r = CS.dp_assign(body_t, body_segs, allow_tail=tail_allowed,
                          legal=bool(getattr(a, 'strict_edges', False)), edge_floor=0.45)
-        if r is None:
-            # Second pass: the part cannot be cut with every edge above the floor, so take the
-            # least-bad edges (the penalty still applies) and say so in the span table. A part is
-            # never refused for its edges alone.
-            r = CS.dp_assign(body_t, body_segs, allow_tail=tail_allowed,
-                             legal=bool(getattr(a, 'strict_edges', False)))
-            edge_state = 'relaxed'
         if r is None:
             # No legal monotone assignment. Say what the unconstrained DP would have done and
             # which boundaries break the rule, so the refusal is diagnosable rather than a wall.
@@ -383,6 +375,15 @@ def main():
         print(f'  edge report: {len(lo)} of {len(rep)} boundaries under 0.6 '
               f'(min tail {min(r["tail_sim"] for r in rep):.2f})')
 
+    edge_bad = []
+    for i2, (g0, g1) in enumerate(groups):
+        ref2 = segs[i2][1]
+        ts = round(CS.edge_sim(list(toks2[g1])[-4:], ref2, 'tail'), 3)
+        hs = round(CS.edge_sim(list(toks2[g0])[:4], ref2, 'head'), 3)
+        if ts < 0.45 or hs < 0.45:
+            edge_bad.append({'ayah': segs[i2][0], 'tail': ts, 'head': hs,
+                             'tail_heard': ' '.join(list(toks2[g1])[-4:]),
+                             'ref_tail': ' '.join(ref2[-2:])})
     weak_cov, short_ends = [], []
     for i, (g0, g1) in enumerate(groups):
         if segs[i][0].endswith('000'):
@@ -548,7 +549,7 @@ def main():
            'grid_s': gap,
            'note': 'boundaries are midpoints of measured quiet runs; gap_used_s is the quiet-run '
                    'width the block splitter needed (0.8 is the default, below that the part was '
-                   'split at shorter pauses)', 'dropped_opening_blocks': accepted['dropped'], 'edge_constraint': edge_state, 'short_ayah_ends': short_ends, 'head_scan': head_scan, 'split_edges': edges, 'files': rows}
+                   'split at shorter pauses)', 'dropped_opening_blocks': accepted['dropped'], 'edge_bad_count': len(edge_bad), 'edge_bad': edge_bad, 'short_ayah_ends': short_ends, 'head_scan': head_scan, 'split_edges': edges, 'files': rows}
     json.dump(doc, open(os.path.join(a.out, f'spans_part{a.part_index:02d}.json'), 'w'),
               ensure_ascii=False, indent=1)
     print(f'wrote {len(rows)} span rows, gap used {gap}s, {len(edges)} reported split edge(s)')
