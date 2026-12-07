@@ -1457,7 +1457,7 @@
      "last_heard": "فراره",
      "last_expected": "فرارا",
      "verdict": "cleared",
-     "note": "cleared: windowed re-read recovers the whole of 033:13, cover 0.960, واذ قالت طائفة منهم يا اهل يثرب لا مقام لكم فارجعوا ... ان يريدون الا فرارا. Not a defect. (The row n is the whole-file count; the token figure in this note is the windowed pass.)",
+     "note": "cleared: windowed re-read recovers the whole of 033:13, cover 0.960, واذ قالت طائفة منهم يا اهل يثرب لا مقام لكم فارجعوا ... ان يريدون الا فرارا. Not a defect. (The row n is the whole-file count; the token figure in this note is the windowed pass.) The excess is one hallucinated phrase, not a repetition: the narrow read over the flagged stretch at 33.03 s returns «اشتركوا في القناة», and the stretch is a held voiced tone - f0 pinned between 152 and 157 Hz with spectral flatness 0.017 to 0.030 across 0.50 to 1.60 s, against ordinary recitation in the same file that runs 110, 122, 127, 132, 138, 145, 156, 162, 169, 175, 181, 189, 191, 193 Hz across four tenths of a second. Whisper names a sustained tone with that template and the template's tokens land in the count. The audio is right; the count is the reader's. Measured frame by frame on the same window by two readers.",
      "instrument": "verify3.py (my own wrapper): faster-whisper small int8, one whole-file pass over the delivered mp3, first and last word judged against the ayah, transcript stored in full - readcheck.read_file's 300-character txt truncation is not in this path",
      "transcript": "whole-file"
     },
@@ -1505,7 +1505,7 @@
       "الا",
       "فرارا"
      ],
-     "note": "exit-20 re-read: 26 heard against 25 reference tokens (the row carried 11); the count came back on the whole-file pass. Duration 38.580 s equals the plan span to 0.001 s. Edges: first \"واذ\" against reference \"واذ\", last \"فرارا\" against \"فرارا\"."
+     "note": "exit-20 re-read: 26 heard against 25 reference tokens (the row carried 11); the count came back on the whole-file pass. Duration 38.580 s equals the plan span to 0.001 s. Edges: first \"واذ\" against reference \"واذ\", last \"فرارا\" against \"فرارا\". The excess is one hallucinated phrase at a held voiced tone, not a repetition: the narrow read over the flagged stretch at 33.03 s returns «اشتركوا في القناة», the stretch holds f0 between 152 and 157 Hz with spectral flatness 0.017 to 0.030 across 0.50 to 1.60 s while ordinary recitation in the same file runs 110 to 193 Hz across four tenths of a second, and whisper names a sustained tone with that template. The audio is right; the count is the reader's."
     }
    },
    "cleared": "cleared: windowed re-read recovers the whole of 033:13, cover 0.960, واذ قالت طائفة منهم يا اهل يثرب لا مقام لكم فارجعوا ... ان يريدون الا فرارا. Not a defect. (The row n is the whole-file count; the token figure in this note is the windowed pass.)",
