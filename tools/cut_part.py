@@ -116,6 +116,8 @@ def main():
     ap.add_argument('--strict-edges', dest='strict_edges', action='store_true',
                     help='enforce the head/tail boundary rule inside the DP; measured to refuse '
                          'good parts (45 of 108 boundaries on part 34), so it is off by default')
+    ap.add_argument('--waive-heads', default='', help='comma-separated ayah ids the head '
+                    'diagnostic could not confirm; each still needs the head_waiver predicate')
     ap.add_argument('--neighbour-run', dest='neighbour_run', type=int, default=0,
                     help='refuse when a segment holds this many consecutive words that sit in a '
                          'neighbouring ayah and nowhere in its own; 4 fires on 43 of 109 segments '
@@ -338,11 +340,27 @@ def main():
         # search changes - the bad-edge count still comes first among legal assignments.
         banned = set()
         cov_ban = []
+        # Heads the reader cannot confirm at any window: the predicate decides, this only
+        # reports which ayat it fired for, and every row it fires for carries the waiver.
+        # A waiver needs BOTH the predicate and a diagnostic record saying the head could not
+        # be confirmed by a wider read. The predicate alone also fires for heads a wider read
+        # does confirm (056:030 and 056:043, وظل heard وضل), and waiving those would put a
+        # false entry in the record when a better instrument settles them.
+        named = {x.strip() for x in (getattr(a, 'waive_heads', '') or '').split(',') if x.strip()}
+        # The DP decides whether a legal block is available; this only says which named
+        # segments may use the waiver. Requiring "no block anywhere has a legal head" was
+        # wrong: a legal head can exist and still be unreachable, because the assignment is
+        # monotone and that block is needed by the ayah before it.
+        waive = {i for i, seg in enumerate(body_segs)
+                 if seg[0] in named and any(CS.head_waiver(x, seg[1]) for x in body_t)}
+        if waive:
+            print('  head waiver: ' + ', '.join(body_segs[i][0] for i in sorted(waive)))
         for _round in range(40):
             r = CS.dp_assign(body_t, body_segs, allow_tail=tail_allowed,
                              legal=bool(getattr(a, 'strict_edges', False)), edge_floor=0.45,
                              banned=banned, widths=_widths(body_b),
-                             prefer_longest=bool(getattr(a, 'prefer_longest', False)))
+                             prefer_longest=bool(getattr(a, 'prefer_longest', False)),
+                             waive=waive)
             if r is None:
                 break
             g2t, s2t = r
@@ -430,6 +448,8 @@ def main():
         ref2 = segs[i2][1]
         ts = round(CS.edge_sim(list(toks2[g1])[-4:], ref2, 'tail'), 3)
         hs = round(CS.edge_sim(list(toks2[g0])[:4], ref2, 'head'), 3)
+        if hs < 0.45 and CS.head_waiver(toks2[g0], ref2) is not None:
+            continue   # waived head; the row carries the waiver with its evidence
         if ts < 0.45 or hs < 0.45:
             edge_bad.append({'ayah': segs[i2][0], 'tail': ts, 'head': hs,
                              'tail_heard': ' '.join(list(toks2[g1])[-4:]),
@@ -648,6 +668,9 @@ def main():
         plan = round(e * 44100) - round(s * 44100)
         row = {'file': name + '.mp3', 'start_s': round(s, 3), 'end_s': round(e, 3),
                'plan_span': plan, 'samples_44100_plan': plan, 'score': round(scores[i], 3)}
+        wv = (CS.head_waiver(toks2[groups[i][0]], segs[i][1])
+              if not CS.legal_head(toks2[groups[i][0]], segs[i][1]) else None)
+        if wv: row['head_waiver'] = wv
         for ed, br in [x.split(':') for x in a.editions.split(',')]:
             if a.dry:
                 continue
