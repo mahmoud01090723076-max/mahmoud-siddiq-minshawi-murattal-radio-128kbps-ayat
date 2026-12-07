@@ -3903,7 +3903,7 @@
      "file_dur": 36.18,
      "words_end": 35.12,
      "verdict": "cleared",
-     "note": "named evidence: the part's cut cache over this same span also carries the clause ولا يأتون الصلاة إلا وهم كسالى twice (28 tokens against 22 expected), so the repetition is in the master - a reciter restatement kept as broadcast, not a reader artefact - and the read runs to كارهون, the ayah's last word. Count +6 is the repeat.",
+     "note": "named evidence: the part's cut cache over this same span also carries the clause ولا يأتون الصلاة إلا وهم كسالى twice (28 tokens against 22 expected), so the repetition is in the master - a reciter restatement kept as broadcast, not a reader artefact - and the read runs to كارهون, the ayah's last word. Count +6 is the repeat. VAD screen flagged this row and the whole-file VAD-off read did not settle it: that read chunked, gave 19 tokens against 22 and did not reach the ayah's last word. A VAD-off read of the last 8 s of the file hears 'لا ولا ينفقون الا وهم كارهون' and ends on كارهون for كرهون, the ayah's own last word, so the file is whole and the fault is in that read, not in the file. The VAD-on read stands.",
      "instrument": "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file token list joined from the model's own segments - it never reads an archived text field, so no stored-text cap applies",
      "transcript": "whole-file",
      "tail_class": "normal",
@@ -9375,7 +9375,8 @@
     "009123.mp3"
    ],
    "chunked": 3,
-   "_derived": "recomputed from the rows by tools/spanwrite.py"
+   "_derived": "recomputed from the rows by tools/spanwrite.py",
+   "_source": "128k repo"
   },
   "64": {
    "edition": "64",
@@ -9425,7 +9426,8 @@
     "009123.mp3"
    ],
    "chunked": 1,
-   "_derived": "recomputed from the rows by tools/spanwrite.py"
+   "_derived": "recomputed from the rows by tools/spanwrite.py",
+   "_source": "128k repo"
   }
  }
 }
