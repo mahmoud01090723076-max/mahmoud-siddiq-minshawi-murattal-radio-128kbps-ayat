@@ -651,7 +651,41 @@
      "dur_s": 31.375,
      "last_word_end_s": 32.0,
      "tail_class": "last word end past the file end (-1.85 s), overrun",
-     "counted": null
+     "counted": null,
+     "tail_measurement": {
+      "span_s": 1.85,
+      "tail_window_s": [
+       1611.555,
+       1613.405
+      ],
+      "f0_median_hz": 155.34,
+      "f0_sd_hz": 31.06,
+      "flatness_median": 0.0101,
+      "voiced_frac": 0.361,
+      "control_f0_median_hz": 168.42,
+      "control_f0_sd_hz": 17.26,
+      "control_window_s": [
+       1606.555,
+       1610.555
+      ],
+      "instrument": "f0 by autocorrelation and spectral flatness per 100 ms frame (50 ms hop) over the tail span, and the same over a same-file speech control; calibrated on synthetic input (pure tone sd 0.00, vibrato 1.13, white noise unvoiced)",
+      "master": "/tmp/minshawi-parts/11483223.mp3"
+     },
+     "tail_correlation": {
+      "peak_cc": 0.79,
+      "matched_at_s": 1554.06,
+      "search_window_s": 89.53,
+      "instrument": "normalised cross-correlation of the tail against the part before it (fftconvolve, valid lags, window-energy normalised); calibrated on a sample-exact splice in real audio (1.000 at the pasted offset) against unrelated audio (0.104)",
+      "finding": "duplicate candidate, not disposed"
+     },
+     "tail_transcription": {
+      "text": "ون",
+      "tokens": 1,
+      "ayah_token_fraction": 0.0,
+      "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
+     },
+     "tail_direction": "undetermined",
+     "tail_direction_note": "undetermined: the tail transcription could not be placed against the reference, or the row records no last stored token"
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately.",
