@@ -95,9 +95,49 @@ def test_window_bound():
 
 test_insertions(); test_window_bound()
 
+def test_repeated_tail():
+    ref = CS.TEXT['56'][9]
+    assert CS._same_word(ref[-1], ref[-2]) and ref[-1] != ref[-2]
+    ok = CS.legal_end(['والسابقون'], ref)
+    print('POSITIVE repeated tail 056:010 heard والسابقون ref %s/%s -> %s' % (ref[-2], ref[-1], ok))
+    assert ok
+    prev_tail = list(CS.TEXT['56'][8][-4:])
+    bad = CS.legal_end(prev_tail, ref)
+    print('NEGATIVE repeated tail 056:009 tail %r against 056:010 -> %s' % (' '.join(prev_tail), bad))
+    assert not bad
+
+
+def test_head_waiver():
+    for ayah, blk in ((13, ['تلت', 'من', 'الاولين']), (39, ['نلت', 'من', 'الاولين'])):
+        ref = CS.TEXT['56'][ayah - 1]
+        w = CS.head_waiver(blk, ref)
+        print('POSITIVE waiver 056:%03d heard %s ref %s -> %s (letters %s, ceiling %s, rest %s)'
+              % (ayah, blk[0], ref[0], bool(w), (w or {}).get('reference_letters'),
+                 (w or {}).get('ratio_ceiling'), (w or {}).get('rest_ratio')))
+        assert w and w['reference_letters'] <= 3
+    swept = 0
+    for surah, ayat in CS.TEXT.items():
+        for i, ref in enumerate(ayat, 1):
+            refs = [x for x in ref if x]
+            if not refs or len(CS._letters(refs[:1])) < 4:
+                continue
+            assert CS.head_waiver(list(ref), refs) is None, (surah, i)
+            swept += 1
+    print('GUARD whole reference: head_waiver None for all %d ayat whose first word is 4+ letters' % swept)
+    bad = CS.head_waiver(list(CS.TEXT['49'][10][-4:]), CS.TEXT['49'][11])
+    print('NEGATIVE waiver 049:012 opening against 049:011 tail -> %s' % bad)
+    assert bad is None
+    ref_b = ['ثله', 'من', 'الاولين']
+    bad_b = CS.head_waiver(['تلت', 'والاخرين', 'كثيرا'], ref_b)
+    print('NEGATIVE waiver condition (b): rest of the ayah absent -> %s' % bad_b)
+    assert bad_b is None
+    bad_c = CS.head_waiver(['تلت', 'من', 'الاولين', 'اليمين'], ref_b)
+    print('NEGATIVE waiver condition (c): rest matches, tail is another ayah -> %s' % bad_c)
+    assert bad_c is None
+
 
 def main2():
-    test_insertions(); test_window_bound(); return 0
+    test_insertions(); test_window_bound(); test_repeated_tail(); test_head_waiver(); return 0
 
 
 if __name__ == '__main__':

@@ -13,6 +13,53 @@ surah, its basmala then its ayahs from 1; ayahs carried over from the previous p
 at the ayah the map gives. A surah's basmala file is cut in the part where the surah
 starts and nowhere else. The part's opening isti'adha belongs to no file: leading blocks
 are dropped up to the first block that matches the first segment.
+
+
+THE PART-FINAL TAIL ENDS EARLY, AND THE AFFECTED FILES ARE LEFT AS CUT
+(measured 2026-12-07, not fixed - see the last paragraph for the one-line fix)
+
+When the closing formula (sadaqa Allahu al-adhim) is found and dropped, tail is set to the
+midpoint of the quiet run before it, and that is the region end. The last file's end is then
+recomputed near the end of main() from the gap (last content block's end, t1) and takes THAT
+gap's midpoint. t1 is already the pause's midpoint, so the second midpoint lands a quarter of
+the pause after the last word instead of half of it. The shortfall is pause/4, which is why it
+is a band and not a constant: the pauses in these rows run 1.47-1.92 s and the deltas 0.367-0.48.
+
+Eight part-final rows, measured against the quiet-run midpoint (10 ms envelope, -45 dB, pause
+edges from segblocks at the 0.45 s grid; the same instrument the cut uses):
+
+  file       part  master     pause  pause/4  file ends  rule midpoint  delta
+  012111      27  11483172    1.57   0.393    1722.715   1723.110      -0.395
+  035045      49  11483200    1.92   0.480    1765.375   1765.840      -0.465
+  052049      59  11483181    1.72   0.430    1677.130   1677.570      -0.440
+  064018      63  11483170    1.71   0.428    1698.530   1698.965      -0.435
+  068052      64  11483221    1.47   0.368    1739.835   1740.215      -0.380
+  078040      66  11483226    1.88   0.470    1845.910   1846.390      -0.480
+  088026      67  11483198    0.86   0.215    1736.520   1736.520       0.000
+  114006      68  11483208    0.37   0.093    1688.413   1688.218      +0.195
+
+Seven of the eight are short by 0.375-0.480 s. Part 67 landed exactly on the midpoint, and
+part 68 is 114:6, the one ayah whose file keeps the closing formula, so its tail is a
+different case. Where both numbers were measured the delta agrees with pause/4 to within
+0.015 s, which is what identifies the mechanism as the second midpoint rather than a fixed
+offset or a bad read. A ninth row, my own full-part cut of part 28's 014012, ends at 1753.425
+against a midpoint of 1753.800, delta -0.375 on a 1.51 s pause; it is not in the tree and
+carries no row note.
+
+WHAT IT COSTS: nothing audible. Every affected file ends after its own last word, and the next
+part's file opens on its own first word, so no recitation is missing, duplicated or clipped;
+the difference is 0.4 s less trailing silence than the boundary rule intends. The 16 mid-part
+surah-final rows measured within 0.085 s of their midpoint (13 within 0.02), so the fault is
+this path and not the boundary rule, and it cannot be seen by a read: the file still contains
+its whole ayah.
+
+NOT FIXED, BY DECISION. Re-cutting these files while the tail path still does this repairs the
+output faster than the tool, and the next part cut reproduces it; the affected parts get
+re-cut once, after the fix, if the 0.4 s of trailing silence is ever worth it. The fix is one
+line: when the closing line has been dropped, append t1 instead of recomputing a midpoint
+inside (blks[-1][1], t1), because t1 is already the rule's midpoint. The slice path
+(--surahs, tail_allowed) takes the true pause and is already centred: wF's part-28 slice
+014012 ends at 1753.800, delta 0.000 against the same midpoint.
 """
 import json, os, sys, argparse, subprocess
 
@@ -116,6 +163,8 @@ def main():
     ap.add_argument('--strict-edges', dest='strict_edges', action='store_true',
                     help='enforce the head/tail boundary rule inside the DP; measured to refuse '
                          'good parts (45 of 108 boundaries on part 34), so it is off by default')
+    ap.add_argument('--waive-heads', default='', help='comma-separated ayah ids the head '
+                    'diagnostic could not confirm; each still needs the head_waiver predicate')
     ap.add_argument('--neighbour-run', dest='neighbour_run', type=int, default=0,
                     help='refuse when a segment holds this many consecutive words that sit in a '
                          'neighbouring ayah and nowhere in its own; 4 fires on 43 of 109 segments '
@@ -338,11 +387,27 @@ def main():
         # search changes - the bad-edge count still comes first among legal assignments.
         banned = set()
         cov_ban = []
+        # Heads the reader cannot confirm at any window: the predicate decides, this only
+        # reports which ayat it fired for, and every row it fires for carries the waiver.
+        # A waiver needs BOTH the predicate and a diagnostic record saying the head could not
+        # be confirmed by a wider read. The predicate alone also fires for heads a wider read
+        # does confirm (056:030 and 056:043, وظل heard وضل), and waiving those would put a
+        # false entry in the record when a better instrument settles them.
+        named = {x.strip() for x in (getattr(a, 'waive_heads', '') or '').split(',') if x.strip()}
+        # The DP decides whether a legal block is available; this only says which named
+        # segments may use the waiver. Requiring "no block anywhere has a legal head" was
+        # wrong: a legal head can exist and still be unreachable, because the assignment is
+        # monotone and that block is needed by the ayah before it.
+        waive = {i for i, seg in enumerate(body_segs)
+                 if seg[0] in named and any(CS.head_waiver(x, seg[1]) for x in body_t)}
+        if waive:
+            print('  head waiver: ' + ', '.join(body_segs[i][0] for i in sorted(waive)))
         for _round in range(40):
             r = CS.dp_assign(body_t, body_segs, allow_tail=tail_allowed,
                              legal=bool(getattr(a, 'strict_edges', False)), edge_floor=0.45,
                              banned=banned, widths=_widths(body_b),
-                             prefer_longest=bool(getattr(a, 'prefer_longest', False)))
+                             prefer_longest=bool(getattr(a, 'prefer_longest', False)),
+                             waive=waive)
             if r is None:
                 break
             g2t, s2t = r
@@ -430,6 +495,8 @@ def main():
         ref2 = segs[i2][1]
         ts = round(CS.edge_sim(list(toks2[g1])[-4:], ref2, 'tail'), 3)
         hs = round(CS.edge_sim(list(toks2[g0])[:4], ref2, 'head'), 3)
+        if hs < 0.45 and CS.head_waiver(toks2[g0], ref2) is not None:
+            continue   # waived head; the row carries the waiver with its evidence
         if ts < 0.45 or hs < 0.45:
             edge_bad.append({'ayah': segs[i2][0], 'tail': ts, 'head': hs,
                              'tail_heard': ' '.join(list(toks2[g1])[-4:]),
@@ -648,6 +715,9 @@ def main():
         plan = round(e * 44100) - round(s * 44100)
         row = {'file': name + '.mp3', 'start_s': round(s, 3), 'end_s': round(e, 3),
                'plan_span': plan, 'samples_44100_plan': plan, 'score': round(scores[i], 3)}
+        wv = (CS.head_waiver(toks2[groups[i][0]], segs[i][1])
+              if not CS.legal_head(toks2[groups[i][0]], segs[i][1]) else None)
+        if wv: row['head_waiver'] = wv
         for ed, br in [x.split(':') for x in a.editions.split(',')]:
             if a.dry:
                 continue

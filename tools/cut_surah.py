@@ -155,6 +155,20 @@ def _letters(words):
     t=_NORM.sub('',t).replace('\u0621','').replace('\u0649','\u064A')
     return t
 
+
+def _same_word(a, b):
+    """True when two reference words are the same word, allowing a leading conjunction و.
+
+    056:010 is والسبقون السبقون: the same word twice, the first carrying the و. A string
+    comparison finds nothing, and the joined pair can never appear in a transcript because
+    the recogniser emits the repeated word once.
+    """
+    x=_letters(a); y=_letters(b)
+    if x==y: return True
+    if len(x)==len(y)+1 and x[0]=='و' and x[1:]==y: return True
+    if len(y)==len(x)+1 and y[0]=='و' and y[1:]==x: return True
+    return False
+
 def _tail_match(heard_words, ref_words, window=4):
     """Letter-level, not word-level. Whisper mangles the boundary between two words: شيا امرا
     comes back as يجي اتشعي ان امرا, الكبر عتيا as الكبرعتي. Word matching calls those illegal and
@@ -239,7 +253,50 @@ def legal_end(tokblock,ref):
     if not refs or is_muq(refs): return True
     if not tokblock: return False
     n=1 if len(refs)==1 else 2
+    if n==2 and _same_word(refs[-1], refs[-2]):
+        # The reference repeats its own last word, so the joined pair can never appear in a
+        # transcript: the recogniser emits the repeated word once (056:010 والسبقون السبقون,
+        # heard والسابقون). Compare against ONE occurrence. This fires only where the
+        # reference repeats itself, so it cannot admit a spill - a spill's tail is a
+        # different word, and the single-occurrence comparison still has to clear 0.7.
+        n=1
     return _tail_match(list(tokblock)[-4:], refs[-n:])
+
+
+def head_waiver(tokblock, ref):
+    """A named exception for a head no window can confirm, and the conditions it may fire on.
+
+    056:013 and 056:039 open on ثله, three letters. The recogniser writes تلت and نلت - the
+    ث as ت, the ة as ت - and it does the same with two seconds of lead-in, so the reader
+    cannot confirm those heads at any window. The waiver may fire only when all three hold:
+      (a) the reference's first word is three letters or fewer, so the ratio ceiling at that
+          length is 0.50 and no spelling difference can pass it;
+      (b) every token after the first matches the ayah's tokens after the first, in order
+          and completely (letter ratio >= 0.9) - the block is this ayah, not a fragment;
+      (c) the block's own tail ends on the ayah's last words, i.e. legal_end passes.
+    Returns None or a dict the row records verbatim. It is a waiver, not a clearance.
+    """
+    refs=[w for w in ref if w]
+    if not refs or is_muq(refs): return None
+    if not tokblock: return None
+    r=_letters(refs[:1]); n=len(r)
+    if n==0 or n>3: return None
+    hw=list(tokblock)
+    hb=_letters(hw[1:]); rb=_letters(refs[1:])
+    if not rb: return None
+    b=difflib.SequenceMatcher(None,hb,rb).ratio()
+    if b<0.9: return None
+    if not legal_end(tokblock, ref): return None
+    return {'heard': hw[0], 'reference': refs[0], 'reference_letters': n,
+            'ratio_ceiling': round(2.0*n/(max(n+6,8)+n),3), 'rest_ratio': round(b,3),
+            'conditions': ('a: the opening word is three letters or fewer; b: every token '
+                           'after the first matches the ayah in order and completely; '
+                           'c: the block ends on the ayah own last words'),
+            'does_not_require': ('the opening word to match: at three letters the ratio '
+                                 'ceiling is 0.50, so a one-letter spelling difference can '
+                                 'never pass and no window size fixes it'),
+            'note': ('head waived: the opening word is three letters or fewer and the rest of '
+                     'the ayah matches in order and completely')}
 
 def unmatched_edges(tokens,segs):
     """Segments that have no block anywhere in the part that could legally begin or end them."""
@@ -251,7 +308,7 @@ def unmatched_edges(tokens,segs):
     return out
 
 def dp_assign(tokens,segs,maxgroup=6,allow_tail=False,legal=True,edge_floor=None,banned=None,
-              widths=None,prefer_longest=False):
+              widths=None,prefer_longest=False,waive=None):
     """Monotone DP: consecutive blocks -> consecutive segments, every segment non-empty.
     cost(segment i, blocks j..k) = 1 - overlap_ratio + SKIP*(k-j).
     Groups are capped at maxgroup blocks so a long ayah cannot swallow a whole surah."""
@@ -266,7 +323,9 @@ def dp_assign(tokens,segs,maxgroup=6,allow_tail=False,legal=True,edge_floor=None
     INF=1e9
     best=[[INF]*B for _ in range(M)]; back=[[-1]*B for _ in range(M)]
     if legal:
-        begl=[[legal_head(tokens[k],segs[i][1]) for k in range(B)] for i in range(M)]
+        begl=[[legal_head(tokens[k],segs[i][1]) or
+               (bool(waive) and i in waive and head_waiver(tokens[k],segs[i][1]) is not None)
+               for k in range(B)] for i in range(M)]
         endl=[[legal_end(tokens[k],segs[i][1]) for k in range(B)] for i in range(M)]
     # Prefer the longest measured pause at a boundary, structurally. The text score ranks
     # segments; it does not choose the point between them. Five cases show what happens when it

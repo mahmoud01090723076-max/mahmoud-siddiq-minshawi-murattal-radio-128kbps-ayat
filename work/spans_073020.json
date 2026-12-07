@@ -55,7 +55,19 @@
      "chunked": true,
      "tail_gap": -0.09,
      "verdict": "cleared",
-     "note": "counted from the WINDOWED transcript (7 windows of 18 s, 1 s overlap, longest-overlap merge), 79 words against 78 expected. Rejected: whole-file 128k 82 (+4, two phrases duplicated) and whole-file 64k 68 (-10, interior run dropped)."
+     "note": "counted from the WINDOWED transcript (7 windows of 18 s, 1 s overlap, longest-overlap merge), 79 words against 78 expected. Rejected: whole-file 128k 82 (+4, two phrases duplicated) and whole-file 64k 68 (-10, interior run dropped). | first and last tokens come from 10 s opening and closing window reads, not from a whole-file read: this file is 112 s and the whole-file instrument both duplicated phrases at 128k (+4) and dropped an interior run at 64k (-10), so its edges are stamped from windows only",
+     "instrument": "verify5.py: faster-whisper small int8 through readcheck.transcribe",
+     "transcript": "windowed-stitch",
+     "first_heard": "ان",
+     "first_expected": "ان",
+     "last_heard": "الرحيم",
+     "last_expected": "رحيم",
+     "token_source": "tokens taken from my own opening and closing window reads of this file (10 s each), not from the reference",
+     "edge_windows": {
+      "opening": "إن ربك يعلم أنك تقوم أدنى من ثلثي الليل",
+      "closing": "واستغفر الله إن الله غفور الرحيم",
+      "window_s": 10.0
+     }
     },
     "64": {
      "heard_words": 79,
@@ -64,7 +76,19 @@
      "chunked": true,
      "tail_gap": -0.09,
      "verdict": "cleared",
-     "note": "counted from the WINDOWED transcript (7 windows of 18 s, 1 s overlap, longest-overlap merge), 79 words against 78 expected. Rejected: whole-file 128k 82 (+4, two phrases duplicated) and whole-file 64k 68 (-10, interior run dropped)."
+     "note": "counted from the WINDOWED transcript (7 windows of 18 s, 1 s overlap, longest-overlap merge), 79 words against 78 expected. Rejected: whole-file 128k 82 (+4, two phrases duplicated) and whole-file 64k 68 (-10, interior run dropped). | first and last tokens come from 10 s opening and closing window reads, not from a whole-file read: this file is 112 s and the whole-file instrument both duplicated phrases at 128k (+4) and dropped an interior run at 64k (-10), so its edges are stamped from windows only",
+     "instrument": "verify5.py: faster-whisper small int8 through readcheck.transcribe",
+     "transcript": "windowed-stitch",
+     "first_heard": "ان",
+     "first_expected": "ان",
+     "last_heard": "الرحيم",
+     "last_expected": "رحيم",
+     "token_source": "tokens taken from my own opening and closing window reads of this file (10 s each), not from the reference",
+     "edge_windows": {
+      "opening": "إن ربك يعلم أنك تقوم أدنى من ثلثي الليل",
+      "closing": "واستغفر الله إن الله غفور الرحيم",
+      "window_s": 10.0
+     }
     }
    },
    "part": 66,

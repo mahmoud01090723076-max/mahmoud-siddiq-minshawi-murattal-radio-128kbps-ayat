@@ -23,6 +23,7 @@ import sys
 
 
 GOOD = ('clean', 'cleared', 'stands')
+NEG_WORDS = {'waivered', 'waived', 'unresolved', 'unexamined', 'unsettled', 'pending', 'open'}
 
 
 def load_counts(repo):
@@ -66,6 +67,15 @@ def closed_set(repo, rows, mp, counts):
                     ok = False
                     break
             if not ok:
+                break
+            # a classification field that contradicts the verdict opens the part, so a waiver cannot
+            # hide beside a positive verdict
+            words = {r.get(f) for f in ('head_class', 'class', 'classification', 'count_status', 'token_status')}
+            hw = r.get('head_waiver')
+            if isinstance(hw, dict):
+                words.add(hw.get('class'))
+            if any(isinstance(w, str) and w.lower() in NEG_WORDS for w in words):
+                ok = False
                 break
         if ok and str(m['part']) not in held:
             out.add(m['part'])
@@ -113,12 +123,53 @@ def gate(repo):
                 rc = rc or 6
             else:
                 print('GATE ok both clones agree on the closed count: %d' % len(c_now))
+            # the closed count agreeing is not the trees agreeing: compare every table byte for byte
+            import subprocess as _s2
+            mine = {}
+            for p2 in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+                mine[os.path.basename(p2)] = open(p2, 'rb').read()
+            theirs = {}
+            for p2 in sorted(glob.glob(os.path.join(other, 'work', 'spans_*.json'))):
+                theirs[os.path.basename(p2)] = open(p2, 'rb').read()
+            diff_t = sorted(k for k in set(mine) | set(theirs) if mine.get(k) != theirs.get(k))
+            if diff_t:
+                print('GATE FAIL %d table(s) differ between the clones: %s' % (len(diff_t), diff_t))
+                rc = rc or 11
+            else:
+                print('GATE ok every span table is byte-identical in both clones (%d tables)' % len(mine))
         except FileNotFoundError as e:
             print('GATE cannot compare clones: %s is missing in %s' % (e.filename, other))
             rc = rc or 5
     # a note that describes work the tree does not contain is worse than no note
     bad_audio = []
     import subprocess as _sp
+    # which edition this clone holds, so a [64] claim is checked against the 64k clone's file and a
+    # [128] claim against the 128k clone's. Without --other the local clone is used for both, which is
+    # only correct when the clone holds the edition in question.
+    other = sys.argv[sys.argv.index('--other') + 1] if '--other' in sys.argv else None
+    clone_ed = None
+    if '--clone-edition' in sys.argv:
+        clone_ed = sys.argv[sys.argv.index('--clone-edition') + 1]
+    elif other:
+        probe = ['012043.mp3', '001001.mp3', '002000.mp3']
+        for name in probe:
+            here, there = os.path.join(repo, name), os.path.join(other, name)
+            if os.path.exists(here) and os.path.exists(there):
+                bh = _sp.run(['ffprobe', '-v', 'error', '-select_streams', 'a:0', '-show_entries',
+                              'stream=bit_rate', '-of', 'csv=p=0', here], capture_output=True, text=True).stdout.strip()
+                bt = _sp.run(['ffprobe', '-v', 'error', '-select_streams', 'a:0', '-show_entries',
+                              'stream=bit_rate', '-of', 'csv=p=0', there], capture_output=True, text=True).stdout.strip()
+                if (bh, bt) == ('128000', '64000'):
+                    clone_ed = '128'
+                elif (bh, bt) == ('64000', '128000'):
+                    clone_ed = '64'
+                if clone_ed:
+                    break
+    def audio_path(name, ed):
+        if other and clone_ed and ed != clone_ed:
+            return os.path.join(other, name)
+        return os.path.join(repo, name)
+    import hashlib
     for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
         d = json.load(open(tbl))
         note = str(d.get('edition_note') or '')
@@ -129,7 +180,7 @@ def gate(repo):
             continue
         want_br = '64000' if ed == '64' else '128000'
         for r in d.get('files') or []:
-            path = os.path.join(repo, r['file'])
+            path = audio_path(r['file'], ed)
             if not os.path.exists(path):
                 continue
             out = _sp.run(['ffprobe', '-v', 'error', '-select_streams', 'a:0',
@@ -137,6 +188,98 @@ def gate(repo):
                           capture_output=True, text=True).stdout.strip()
             if out and out != want_br:
                 bad_audio.append((r['file'], ed, out, want_br))
+    # where a row records the file's own sha256 and size, the file in that edition's clone must match:
+    # a re-encode that merely probes at the right bitrate still fails this, and a clobbered file that
+    # was never re-encoded fails it too
+    bad_hash = []
+    unchecked = 0
+    import re as _re
+    for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+        d = json.load(open(tbl))
+        for r in d.get('files') or []:
+            b = r.get('read_counts') or r.get('read') or {}
+            for ed in ('128', '64'):
+                blk = b.get(ed) if isinstance(b.get(ed), dict) else {}
+                audio = r.get(ed) if isinstance(r.get(ed), dict) else {}
+                want_sha = None
+                want_sz = None
+                for src in (audio, blk):
+                    for k2, v2 in src.items():
+                        if isinstance(v2, str) and _re.fullmatch(r'[0-9a-f]{64}', v2):
+                            want_sha = v2
+                        if isinstance(v2, int) and ('byte' in k2.lower() or 'size' in k2.lower()):
+                            want_sz = v2
+                if not want_sha and not want_sz:
+                    unchecked += 1
+                    continue
+                path = audio_path(r['file'], ed)
+                if not os.path.exists(path):
+                    bad_hash.append((r['file'], ed, 'missing file', 'present'))
+                    continue
+                if want_sz and int(want_sz) != os.path.getsize(path):
+                    bad_hash.append((r['file'], ed, 'size %d' % os.path.getsize(path), str(want_sz)))
+                    continue
+                if want_sha:
+                    h = hashlib.sha256(open(path, 'rb').read()).hexdigest()
+                    if h != want_sha:
+                        bad_hash.append((r['file'], ed, 'sha ' + h[:16], want_sha[:16]))
+    if bad_hash:
+        print('GATE FAIL %d file(s) do not match the sha256/size their row records (%d row-editions could not be checked, no sha recorded):' % (len(bad_hash), unchecked))
+        for k, ed, got, want in bad_hash[:20]:
+            print('   %s [%s] file has %s, row records %s' % (k, ed, got, want))
+        rc = rc or 8
+    else:
+        print('GATE ok every row that records a sha256 or a size matches its file (%d row-editions could not be checked: no sha recorded)' % unchecked)
+    # a block that records the other edition's bitrate is a contradiction on its face: the copied-block
+    # fault wrote the 128k measurement into the 64 block, and no audio is needed to see it
+    br_bad = []
+    for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+        d = json.load(open(tbl))
+        for r in d.get('files') or []:
+            b = r.get('read_counts') or r.get('read') or {}
+            for ed, want in (('128', '128000'), ('64', '64000')):
+                got = None
+                for cand in (b.get(ed), r.get(ed)):
+                    if isinstance(cand, dict):
+                        got = cand.get('br') or cand.get('bit_rate') or cand.get('audio_bit_rate')
+                        if got:
+                            break
+                if got is None:
+                    continue
+                if str(got) != want:
+                    br_bad.append((r['file'], ed, str(got), want))
+    if br_bad:
+        print('GATE FAIL %d block(s) record a bitrate that belongs to the other edition:' % len(br_bad))
+        for k, ed, got, want in br_bad[:20]:
+            print('   %s [%s] records br %s, the edition is %s' % (k, ed, got, want))
+        rc = rc or 10
+    # a classification field that contradicts a positive verdict fails the row: the waiver lived in a
+    # different field from the verdict, so the verdict check never saw it
+    NEG = NEG_WORDS
+    contra = []
+    for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+        d = json.load(open(tbl))
+        for r in d.get('files') or []:
+            b = r.get('read_counts') or r.get('read') or {}
+            for ed in ('128', '64'):
+                blk = b.get(ed)
+                if not isinstance(blk, dict) or blk.get('verdict') not in GOOD:
+                    continue
+                words = set()
+                for fld in ('head_class', 'class', 'classification', 'count_status', 'token_status'):
+                    if isinstance(r.get(fld), str):
+                        words.add(r[fld])
+                hw = r.get('head_waiver')
+                if isinstance(hw, dict) and isinstance(hw.get('class'), str):
+                    words.add(hw['class'])
+                bad = sorted(w for w in words if w.lower() in NEG)
+                if bad:
+                    contra.append((r['file'], ed, blk.get('verdict'), ','.join(bad)))
+    if contra:
+        print('GATE FAIL %d row-edition(s) carry a positive verdict beside a contradicting classification:' % len(contra))
+        for k, ed, v, w in contra[:20]:
+            print('   %s [%s] verdict %s beside %s' % (k, ed, v, w))
+        rc = rc or 9
     for k, r in now.items():
         b = r.get('read_counts') or r.get('read') or {}
         for ed, want_br in (('128', '128000'), ('64', '64000')):
@@ -160,6 +303,29 @@ def gate(repo):
         for k, ed, got, want in bad_audio[:20]:
             print('   %s [%s] probes %s bps, the note says %s' % (k, ed, got, want))
         rc = rc or 7
+    # a table write that drops a read block the ref already had is the hand-written-table hazard:
+    # it nulls the other edition or wipes a decision, and no verdict "changed" so the checks above miss it
+    lost = []
+    for k, o in was.items():
+        ob = o.get('read_counts') or o.get('read') or {}
+        r = now.get(k)
+        nb = (r.get('read_counts') or r.get('read') or {}) if r else {}
+        for ed in ('128', '64'):
+            pblk, nblk = ob.get(ed), nb.get(ed)
+            pr = isinstance(pblk, dict) and (pblk.get('verdict') and pblk.get('verdict') != 'unexamined'
+                                             or pblk.get('instrument') and pblk.get('instrument') != 'unknown')
+            nr = isinstance(nblk, dict) and (nblk.get('verdict') and nblk.get('verdict') != 'unexamined'
+                                             or nblk.get('instrument') and nblk.get('instrument') != 'unknown')
+            if pr and not nr:
+                lost.append((k, ed, pblk.get('verdict') if isinstance(pblk, dict) else None,
+                             nblk.get('verdict') if isinstance(nblk, dict) else None))
+    if lost:
+        print('GATE FAIL %d row-edition(s) lost a read the ref already had:' % len(lost))
+        for k, ed, a, b in lost[:20]:
+            print('   %s [%s] was %s, now %s' % (k, ed, a, b))
+        rc = rc or 4
+    else:
+        print('GATE ok no read lost against the ref')
     unread = []
     for k, r in now.items():
         o = was.get(k)
@@ -181,6 +347,7 @@ def gate(repo):
         rc = rc or 3
     else:
         print('GATE ok no verdict changed without a new read')
+    print('EXIT %d' % rc)
     return rc
 
 
@@ -253,6 +420,9 @@ def main():
         tot['present'] += len(present)
         print('%4d %13d %12d %16d %16d %s'
               % (m['part'], len(want), len(present), bad['128'], bad['64'], state))
+    # the report and the gate must not disagree: closed means what closed_set says, including the
+    # contradiction rule, so a waiver cannot show as closed in one place and open in the other
+    closed = [p for p in closed if p in closed_set(repo, rows, mp, counts)]
     print('')
     print('closed parts: %d of %d' % (len(closed), len(mp)))
     print('closed: %s' % closed)
