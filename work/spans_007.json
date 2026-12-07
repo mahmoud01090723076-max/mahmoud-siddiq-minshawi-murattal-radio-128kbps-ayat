@@ -1512,7 +1512,9 @@
      "verdict": "cleared",
      "note": "cleared: heard 23 against 25 reference tokens (-2), first and last word right. Both shortfalls are joins, not missing words - \"ما وري سواتهما\" is heard as ماهوري + سواتهما and \"من الخلدين\" as الخالدين - and the letters align end to end (ratio 0.945, 6 reference and 5 heard characters differ). The 128k read of the same cut hears 25 exact.",
      "bytes": 268164,
-     "sha256": "025f262dce00f685f544806b07b7cc4c3542b0491f597c330e80a17ba4b6f41f"
+     "sha256": "025f262dce00f685f544806b07b7cc4c3542b0491f597c330e80a17ba4b6f41f",
+     "tokens": "فوسوس لهم الشيطان ليبدي لهما ماهوري عنهما من سواتهما وقال ما نهاكما ربكما عن هذه الشجره الا ان تكون ملكين او تكون الخالدين",
+     "counted_from": "whole-file token list joined from the model's own segments"
     }
    },
    "master": "11483188",
@@ -1924,7 +1926,9 @@
      "verdict": "cleared",
      "note": "cleared: heard 20 against 19 (+1) and the first word as يا against the reference يبني - the vocative split wA named: 7:26 opens يا بني, and the recogniser splits the vocative into two tokens where the Uthmani token list has one (the same false positive as 002254 يا أيها). The 3 s head read hears \"يا بني ادمي\". The letters align end to end (ratio 0.938) and the last word is right.",
      "bytes": 432631,
-     "sha256": "a1a5e92edea17c860e56134f672edc36c3bda44761c4c78030c96cefaabc6284"
+     "sha256": "a1a5e92edea17c860e56134f672edc36c3bda44761c4c78030c96cefaabc6284",
+     "tokens": "يا بني ادم قد انزلنا عليكم لباس واريس واتكم وريشه ولباس التقوي ذلك خير ذلك من ايات الله لعنهم يذكرون",
+     "counted_from": "whole-file token list joined from the model's own segments"
     },
     "64": {
      "n": 20,
@@ -1946,7 +1950,9 @@
      "verdict": "cleared",
      "note": "cleared: heard 20 against 19 (+1) and the first word as يا against the reference يبني - the vocative split wA named: 7:26 opens يا بني, and the recogniser splits the vocative into two tokens where the Uthmani token list has one (the same false positive as 002254 يا أيها). The 3 s head read hears \"يا بني ادمي\". The letters align end to end (ratio 0.925) and the last word is right.",
      "bytes": 216337,
-     "sha256": "5977f687cf6f7559f1b99b3c1dc2373626606d2d3bee781438755c7d043af89b"
+     "sha256": "5977f687cf6f7559f1b99b3c1dc2373626606d2d3bee781438755c7d043af89b",
+     "tokens": "يا بني ادم قد انزلنا عليكم لباس واريسه اتكم وريشه ولباس التقوي ذلك خير ذلك من ايات الله لعنهم يذكرون",
+     "counted_from": "whole-file token list joined from the model's own segments"
     }
    },
    "master": "11483188",
@@ -2003,7 +2009,9 @@
      "verdict": "cleared",
      "note": "cleared: heard 31 against 30 (+1) and the first word as يا against the reference يبني - the vocative split wA named: 7:27 opens يا بني, and the recogniser splits the vocative into two tokens where the Uthmani token list has one (the same false positive as 002254 يا أيها). The rest of the ayah is heard end to end (ratio 0.967, 2 reference characters differ) and the last word is right.",
      "bytes": 704723,
-     "sha256": "4879f1f43dc65bad00e7dda3ac99d4c9d2e0541f4352787c3cab01c8b9e6c20f"
+     "sha256": "4879f1f43dc65bad00e7dda3ac99d4c9d2e0541f4352787c3cab01c8b9e6c20f",
+     "tokens": "يا بني ادم لا يفتننكم الشيطان كما اخرج ابويكم من الجنه ينزع عنهما لباسهما ليريههما سو اتيهما انه يراكمه وقبيله من حيث لا ترونهم انا جعلنا الشياطين اوليا للذين لا يؤمنون",
+     "counted_from": "whole-file token list joined from the model's own segments"
     },
     "64": {
      "n": 31,
@@ -2025,7 +2033,9 @@
      "verdict": "cleared",
      "note": "cleared: heard 31 against 30 (+1) and the first word as يا against the reference يبني - the vocative split wA named: 7:27 opens يا بني, and the recogniser splits the vocative into two tokens where the Uthmani token list has one (the same false positive as 002254 يا أيها). This read is the vad_filter=True pass: two plain passes dropped the interior run \"انه يريكم هو وقبيله من حيث لا ترونهم\" and this one hears it, matching the 128k read of the same cut word for word.",
      "bytes": 352383,
-     "sha256": "3b38f1f2d670ce174395108c28222589843d3bd9ee23d9cc90ba7fda61260e15"
+     "sha256": "3b38f1f2d670ce174395108c28222589843d3bd9ee23d9cc90ba7fda61260e15",
+     "tokens": "يا بني ادم لا يفتننكم الشيطان كما اخرج ابويكم من الجنه ينزع عنهما لباسهما ليريههما سو اتيهما انه يراكمه وقبيله من حيث لا ترونهم ان جعلنا الشياطين اوليا للذين لا يؤمنون",
+     "counted_from": "whole-file token list joined from the model's own segments"
     }
    },
    "master": "11483188",
@@ -2295,7 +2305,9 @@
      "verdict": "cleared",
      "note": "cleared: the count is exact at 15 and the first word is heard as يا against the reference يبني - the vocative split wA named: 7:31 opens يا بني, and the recogniser splits the vocative into two tokens where the Uthmani token list has one (the same false positive as 002254 يا أيها) - while the +1 it adds is cancelled by one join, \"خذوا زينتكم\" heard as خذوزينتكم, so the total lands on 15. The letters align end to end (ratio 0.959).",
      "bytes": 327724,
-     "sha256": "66103b44006fc1f3ea1d63fea42bd02de7c3d5c0e4566583d39d5a2d073a75f3"
+     "sha256": "66103b44006fc1f3ea1d63fea42bd02de7c3d5c0e4566583d39d5a2d073a75f3",
+     "tokens": "يا بني ادم خذوزينتكم عند كل مسجد وكلوا وشرب ولا تسرفوا انه لا يحب المسرفين",
+     "counted_from": "whole-file token list joined from the model's own segments"
     },
     "64": {
      "n": 16,
@@ -2317,7 +2329,9 @@
      "verdict": "cleared",
      "note": "cleared: heard 16 against 15 (+1) and the first word as يا against the reference يبني - the vocative split wA named: 7:31 opens يا بني, and the recogniser splits the vocative into two tokens where the Uthmani token list has one (the same false positive as 002254 يا أيها). Nothing else differs beyond single letters (ratio 0.968).",
      "bytes": 163884,
-     "sha256": "72fa58b35a706719e725df8f34d1598c931df5d6b8bc39be8013ea8cc782a795"
+     "sha256": "72fa58b35a706719e725df8f34d1598c931df5d6b8bc39be8013ea8cc782a795",
+     "tokens": "يا بني ادم خذوا زينتكم عند كل مسجد وكلوا وشرب ولا تسرفوا انه لا يحب المسرفين",
+     "counted_from": "whole-file token list joined from the model's own segments"
     }
    },
    "master": "11483188",
@@ -2445,7 +2459,9 @@
      "verdict": "clean",
      "note": "clean: 29 of 29 tokens, first and last word right; the only differences are orthographic (الفواحش/الفوحش, سلطانا/سلطنا), ratio 0.991.",
      "bytes": 650806,
-     "sha256": "0ebd42fed06836b5f7ce95e32875d08d6eb466e0c78a643e38e3964b795f3dde"
+     "sha256": "0ebd42fed06836b5f7ce95e32875d08d6eb466e0c78a643e38e3964b795f3dde",
+     "tokens": "قل انما حرم ربي الفواحش ما ظهر منها وما بطن والاثم والبغي بغير الحق وان تشركوا بالله ما لم ينزل به سلطانا وان تقولوا علي الله ما لا تعلمون",
+     "counted_from": "whole-file token list joined from the model's own segments"
     },
     "64": {
      "n": 29,
@@ -2467,7 +2483,9 @@
      "verdict": "clean",
      "note": "clean: 29 of 29 tokens, first and last word right; the only differences are orthographic (الفواحش/الفوحش, سلطانا/سلطنا), ratio 0.991.",
      "bytes": 325425,
-     "sha256": "c876b82f2b9a899cbaca673e8591cb0dea4fed305b15b7dc16ca67d7cf348530"
+     "sha256": "c876b82f2b9a899cbaca673e8591cb0dea4fed305b15b7dc16ca67d7cf348530",
+     "tokens": "قل انما حرم ربي الفواحش ما ظهر منها وما بطن والاثم والبغي بغير الحق وان تشركوا بالله ما لم ينزل به سلطانا وان تقولوا علي الله ما لا تعلمون",
+     "counted_from": "whole-file token list joined from the model's own segments"
     }
    },
    "master": "11483188",
@@ -2595,7 +2613,9 @@
      "verdict": "cleared",
      "note": "cleared: heard 20 against 18 (+2). One is the vocative split wA named: 7:35 opens يا بني, and the recogniser splits the vocative into two tokens where the Uthmani token list has one (the same false positive as 002254 يا أيها); the other is \"ياتينكم\" heard as ياتي + انكم. The letters align end to end (ratio 0.973, 1 reference character differs) and both boundary words are right.",
      "bytes": 409226,
-     "sha256": "21283c68470e399ee3ef718ddf54e650c612b50a1dc46e186925e3fd2aaacd2b"
+     "sha256": "21283c68470e399ee3ef718ddf54e650c612b50a1dc46e186925e3fd2aaacd2b",
+     "tokens": "يا بني ادم اما ياتي انكم رسل منكم يقصون عليكم ايات فمن اتقي واصلح فلا خوف عليهم ولا هم يحزنون",
+     "counted_from": "whole-file token list joined from the model's own segments"
     },
     "64": {
      "n": 20,
@@ -2617,7 +2637,9 @@
      "verdict": "cleared",
      "note": "cleared: heard 20 against 18 (+2). One is the vocative split wA named: 7:35 opens يا بني, and the recogniser splits the vocative into two tokens where the Uthmani token list has one (the same false positive as 002254 يا أيها); the other is \"ياتينكم\" heard as ياتي + انكم. The letters align end to end (ratio 0.953) and both boundary words are right.",
      "bytes": 204635,
-     "sha256": "bcb6728db0904040e594185ebf982efef83584bff8bc13194e17e29d1d2f3f89"
+     "sha256": "bcb6728db0904040e594185ebf982efef83584bff8bc13194e17e29d1d2f3f89",
+     "tokens": "يا بني ادم اما ياتي انكم رسل منكم يقصون عليكم اياتي فمن التقاوي اصلح فلا خوف عليهم ولا هم يحزنون",
+     "counted_from": "whole-file token list joined from the model's own segments"
     }
    },
    "master": "11483188",
@@ -2745,7 +2767,9 @@
      "verdict": "cleared",
      "note": "cleared: 37 of 37 tokens, first word right; the last is heard as كافرين against the reference كفرين, which is the same word written without its alif in the reference token list. Ratio 0.984, every other difference a single letter.",
      "bytes": 853934,
-     "sha256": "9e9061523c32f730164b40e9d8ad28a35c2ac7d00b33aad72a773b3b9b66d83a"
+     "sha256": "9e9061523c32f730164b40e9d8ad28a35c2ac7d00b33aad72a773b3b9b66d83a",
+     "tokens": "فمن اظلم من من افتري علي الله كذبا او كذب باياته اولئك ينالهم نصيبهم من الكتاب حتي اذا جاتهم رسلنا يتوفونهم قالوا اينما كنتم تدعون من دون الله قالوا ضلوا عننا وشهدوا علي انفسهم انهم كانوا كافرين",
+     "counted_from": "whole-file token list joined from the model's own segments"
     },
     "64": {
      "n": 37,
@@ -2767,7 +2791,9 @@
      "verdict": "cleared",
      "note": "cleared: 37 of 37 tokens, first word right; the last is heard as كافرين against the reference كفرين, which is the same word written without its alif in the reference token list. Ratio 0.984, every other difference a single letter.",
      "bytes": 426989,
-     "sha256": "2888b71865f5d56545fec04be5ab637f0201dbe55980775fbeff82a064609f0e"
+     "sha256": "2888b71865f5d56545fec04be5ab637f0201dbe55980775fbeff82a064609f0e",
+     "tokens": "فمن اظلم من من افتري علي الله كذبا او كذب باياته اولئك ينالهم نصيبهم من الكتاب حتي اذا جاتهم رسلنا يتوفونهم قالوا اينما كنتم تدعون من دون الله قالوا ضلوا عننا وشهدوا علي انفسهم انهم كانوا كافرين",
+     "counted_from": "whole-file token list joined from the model's own segments"
     }
    },
    "master": "11483188",
@@ -2824,7 +2850,9 @@
      "verdict": "cleared",
      "note": "cleared: heard 41 against 40 (+1), both boundary words right. Every difference is a single letter or a segmentation change - ادخلوا heard as دخلوا (the joined recitation drops the hamzat wasl), لعنت as اللعنه, اداركوا as الدارك - and no run of the ayah is missing: ratio 0.953 with 7 reference and 8 heard characters differing.",
      "bytes": 937526,
-     "sha256": "0b935ed6d6db5b095c27b9a9097466490d9e0e421bfd0d5157824c418fe6391b"
+     "sha256": "0b935ed6d6db5b095c27b9a9097466490d9e0e421bfd0d5157824c418fe6391b",
+     "tokens": "قال دخلوا في ام من قد خلت من قبلكم من الجن والانس في النار كلما دخلت امه اللعنه اختها حتي اذا الدارك فيها جميعا قالت اخراهم لاولاهم ربنا هؤلا اضلون فااتهم عذابا ضعفا من النار قال لكل ضعف ولكن لا تعلمون",
+     "counted_from": "whole-file token list joined from the model's own segments"
     },
     "64": {
      "n": 43,
@@ -2846,7 +2874,9 @@
      "verdict": "cleared",
      "note": "cleared: heard 43 against 40 (+3), both boundary words right. Same single-letter and segmentation differences as the 128k read plus two more splits (كلما as كل ما), no run missing: ratio 0.960 with 6 reference and 7 heard characters differing.",
      "bytes": 468785,
-     "sha256": "c4fe5b513b3444163ed0fbe7c9867f411711eeed88716c199f7cfe063751842d"
+     "sha256": "c4fe5b513b3444163ed0fbe7c9867f411711eeed88716c199f7cfe063751842d",
+     "tokens": "قال دخلوا في ام من قد خلت من قبلكم من الجن والانس في النار كل ما دخلت امه اللعنه اختها حتي اذا داركوا فيها جميعا قالت اخري هم لاولاهم ربنا هؤلا اضلون فاتيهم عذابا ضعفا من النار قال لكل ضعف ولا كلا تعلمون",
+     "counted_from": "whole-file token list joined from the model's own segments"
     }
    },
    "master": "11483188",
@@ -3187,7 +3217,9 @@
      "verdict": "cleared",
      "note": "cleared: heard 37 against 36 (+1). The +1 is لولا heard as يلو + لا; the other differences are the reciter's own elisions (هدينا/هدانا, ونودوا/ونود, اورثتموها/اورثتمها) and single letters. Nothing is missing: ratio 0.962, 8 reference and 3 heard characters differ.",
      "bytes": 812556,
-     "sha256": "d6c56d8da36e631c09216c61a04f7725d81d686f65216526414a4d4afda0b0e0"
+     "sha256": "d6c56d8da36e631c09216c61a04f7725d81d686f65216526414a4d4afda0b0e0",
+     "tokens": "ونزعنا ما في صدورهم من غل تجري من تحتهم الانهار وقال الحمد لله الذي هدانا لهذا وما كنا لنهتد يلو لا ان هدان الله لقد جات رسل ربنا بالحق ونود ان تلكم الجنه اورثتمها بما كنتم تعملون",
+     "counted_from": "whole-file token list joined from the model's own segments"
     },
     "64": {
      "n": 37,
@@ -3209,7 +3241,9 @@
      "verdict": "cleared",
      "note": "cleared: heard 37 against 36 (+1). The +1 is لولا heard as يلو + لا; the other differences are the reciter's own elisions (هدينا/هدانا, ونودوا/ونود, اورثتموها/اورثتمها) and single letters. Nothing is missing: ratio 0.962, 8 reference and 3 heard characters differ.",
      "bytes": 406300,
-     "sha256": "bf388c8b826fcdc5e8ebbdfa808971e4361467566f87e9fe2ddd06eadbf868f4"
+     "sha256": "bf388c8b826fcdc5e8ebbdfa808971e4361467566f87e9fe2ddd06eadbf868f4",
+     "tokens": "ونزعنا ما في صدورهم من غل تجري من تحتهم الانهار وقال الحمد لله الذي هدانا لهذا وما كنا لنهتد يلو لا ان هدان الله لقد جات رسل ربنا بالحق ونود ان تلكم الجنه اورثتمها بما كنتم تعملون",
+     "counted_from": "whole-file token list joined from the model's own segments"
     }
    },
    "master": "11483188",
@@ -3621,7 +3655,9 @@
      "verdict": "cleared",
      "note": "cleared: heard 16 against 15 (+1). The +1 is اهؤلا heard as هل + هؤلا - the 3 s head read hears \"اها اولا\" - and the last word is right. Ratio 0.955 with no run missing.",
      "bytes": 377879,
-     "sha256": "3ee1d434c5c04af1e0a2b6bd1124dd8c19792fb841d78d5e163b3e9d9f8dbd89"
+     "sha256": "3ee1d434c5c04af1e0a2b6bd1124dd8c19792fb841d78d5e163b3e9d9f8dbd89",
+     "tokens": "هل هؤلا الذين اقسمتم لا يناله الله برحمه ادخل الجنه لا خوف عليكم ولا انتم تحزنون",
+     "counted_from": "whole-file token list joined from the model's own segments"
     },
     "64": {
      "n": 16,
@@ -3643,7 +3679,9 @@
      "verdict": "cleared",
      "note": "cleared: heard 16 against 15 (+1). The +1 is اهؤلا heard as هل + هؤلا - the 3 s head read hears \"اها اولا\" - and the last word is right. Ratio 0.962 with no run missing.",
      "bytes": 188961,
-     "sha256": "e1bbeb0835459b1b0bb525f6a272eb50835c1bb5c36ebe5869b55f4d55b415eb"
+     "sha256": "e1bbeb0835459b1b0bb525f6a272eb50835c1bb5c36ebe5869b55f4d55b415eb",
+     "tokens": "هل هؤلا الذين اقسمتم لا ينالهم الله برحمه ادخل الجنه لا خوف عليكم ولا انتم تحزنون",
+     "counted_from": "whole-file token list joined from the model's own segments"
     }
    },
    "master": "11483188",
@@ -3913,7 +3951,9 @@
      "verdict": "cleared",
      "note": "cleared: heard 42 against 38 (+4). The four are the phrase \"فهل لنا من شفعا\" heard twice in a row; it stands once in the ayah and the repeat proof refutes the second hearing. Nothing else is missing - 0 reference characters unmatched, ratio 0.960 - and the doubling is identical in both editions, which is the model repeating its own previous phrase.",
      "bytes": 901999,
-     "sha256": "bf4ce197973eb9aaf57cea572b6f524804381fe7c38e4bdca6ab46f3eec562c8"
+     "sha256": "bf4ce197973eb9aaf57cea572b6f524804381fe7c38e4bdca6ab46f3eec562c8",
+     "tokens": "هل ينظرون الا تاويله يوم ياتي تاويله يقول الذين نسوه من قبل قد جات رسل ربنا بالحق فهل لنا من شفعا فهل لنا من شفعا فيشفعوا لنا او نرد فنعمل غير الذي كنا نعمل قد خسروا انفسهم وضل عنهم ما كانوا يفترون",
+     "counted_from": "whole-file token list joined from the model's own segments"
     },
     "64": {
      "n": 42,
@@ -3935,7 +3975,9 @@
      "verdict": "cleared",
      "note": "cleared: heard 42 against 38 (+4). The four are the phrase \"فهل لنا من شفعا\" heard twice in a row; it stands once in the ayah and the repeat proof refutes the second hearing. Nothing else is missing - 0 reference characters unmatched, ratio 0.960 - and the doubling is identical in both editions, which is the model repeating its own previous phrase.",
      "bytes": 451021,
-     "sha256": "d5ae5da712184d91ea899f392c65d47735ad611b00460532161eef9229192647"
+     "sha256": "d5ae5da712184d91ea899f392c65d47735ad611b00460532161eef9229192647",
+     "tokens": "هل ينظرون الا تاويله يوم ياتي تاويله يقول الذين نسوه من قبل قد جات رسل ربنا بالحق فهل لنا من شفعا فهل لنا من شفعا فيشفعوا لنا او نرد فنعمل غير الذي كنا نعمل قد خسروا انفسهم وضل عنهم ما كانوا يفترون",
+     "counted_from": "whole-file token list joined from the model's own segments"
     }
    },
    "master": "11483188",
@@ -3992,7 +4034,9 @@
      "verdict": "cleared",
      "note": "cleared: heard 31 against 32 (-1), which is inside the tolerance, first word right; the last is heard as العالمين against the reference العلمين, the same word written without its alif. Ratio 0.972, every difference orthographic (السماوات/السموت, مسخرات/مسخرت).",
      "bytes": 718515,
-     "sha256": "11858a84de8ec5f2da0d3879d93b7bd224b501643d9c4d1f87bcc8200b5755dc"
+     "sha256": "11858a84de8ec5f2da0d3879d93b7bd224b501643d9c4d1f87bcc8200b5755dc",
+     "tokens": "ان ربكم الله الذي خلق السماوات والارض في سته ايام ثم استوي علي العرش يغش الليل النهار يطلبه حثيثا والشمس والقمر وانجوم مسخرات بامره الاله الخلق والام تبارك الله رب العالمين",
+     "counted_from": "whole-file token list joined from the model's own segments"
     },
     "64": {
      "n": 31,
@@ -4014,7 +4058,9 @@
      "verdict": "cleared",
      "note": "cleared: heard 31 against 32 (-1), which is inside the tolerance, first word right; the last is heard as العالمين against the reference العلمين, the same word written without its alif. Ratio 0.961, every difference orthographic.",
      "bytes": 359279,
-     "sha256": "8a9e86c880ee826040b96194d5d338f3d9fe709545706b7c7d23bffaf0566e62"
+     "sha256": "8a9e86c880ee826040b96194d5d338f3d9fe709545706b7c7d23bffaf0566e62",
+     "tokens": "ان ربكم الله الذي خلق السماوات والارض في سته ايام ثم استواع علي العرش يغش الليل النهار يطلبه حثيثا والشمس والقمر وانجوم مسخرات بامره الاله الخلق والام تبارك الله رب العالمين",
+     "counted_from": "whole-file token list joined from the model's own segments"
     }
    },
    "master": "11483188",
@@ -4211,7 +4257,9 @@
      "verdict": "clean",
      "note": "clean: 29 of 29 tokens single pass, both boundary words right. The previous block for this row was chunked and heard 31 (+2); the stitch was the defect and this whole-file pass settles it at the 64k twin's count. Ratio 0.979, differences orthographic only (الرياح/الريح, سقناه/سقنه, الثمرات/الثمرت).",
      "bytes": 689676,
-     "sha256": "42f83187e94221a930df11adb38e7b9196d68796d754c9359666a8cd5bb9d8ec"
+     "sha256": "42f83187e94221a930df11adb38e7b9196d68796d754c9359666a8cd5bb9d8ec",
+     "tokens": "وهو الذي يرسل الرياح بشرن بين يدي رحمته حتي اذا اقلت سحابا ثقالا سقناه لبلد ميت فانزلنا به الما فاخرجنا به من كل الثمرات كذلك نخرج الموتي لعلكم تذكرون",
+     "counted_from": "whole-file token list joined from the model's own segments"
     },
     "64": {
      "n": 29,
@@ -4643,7 +4691,9 @@
      "verdict": "cleared",
      "note": "cleared: heard 14 against 13 (+1) and the first word as او against the reference اوعجبتم - the recogniser splits the opening word in two (the 3 s head read hears \"او عجبتم ان\"). Nothing is missing: ratio 0.983, 1 reference character differs, and the last word is right.",
      "bytes": 357817,
-     "sha256": "386c0fb0c7992df9a2dd964cc056754a7ba236c2045a1bb9540cbb1966c0aa2b"
+     "sha256": "386c0fb0c7992df9a2dd964cc056754a7ba236c2045a1bb9540cbb1966c0aa2b",
+     "tokens": "او عجبتم ان جاكم ذكر من ربكم علي رجل منكم لينذركم ولتتقوي ولعلكم ترحمون",
+     "counted_from": "whole-file token list joined from the model's own segments"
     },
     "64": {
      "n": 14,
@@ -4665,7 +4715,9 @@
      "verdict": "cleared",
      "note": "cleared: heard 14 against 13 (+1) and the first word as او against the reference اوعجبتم - the recogniser splits the opening word in two (the 3 s head read hears \"او عجبتم ان\"). The heard letters are identical to the ayah, ratio 1.000, and the last word is right.",
      "bytes": 178930,
-     "sha256": "ed8c325361cdffbe88c3cf9ea7c637de3cc62c10fa0372778e81ff45ff3f9f4a"
+     "sha256": "ed8c325361cdffbe88c3cf9ea7c637de3cc62c10fa0372778e81ff45ff3f9f4a",
+     "tokens": "او عجبتم ان جاكم ذكر من ربكم علي رجل منكم لينذركم ولتتقوا ولعلكم ترحمون",
+     "counted_from": "whole-file token list joined from the model's own segments"
     }
    },
    "master": "11483188",
@@ -5077,7 +5129,9 @@
      "verdict": "cleared",
      "note": "cleared: heard 28 against 27 (+1) and the first word as او against the reference اوعجبتم - the same opening split as 007063. The rest are single-letter variants (واذكروا/وذكروا, بصطه/بسطه, فاذكروا/فذكروا). Ratio 0.982, last word right.",
      "bytes": 684661,
-     "sha256": "2188d0951481810cf8dd55708eb16817aced11eb794226d76bd7e64bd362fdd8"
+     "sha256": "2188d0951481810cf8dd55708eb16817aced11eb794226d76bd7e64bd362fdd8",
+     "tokens": "او عجبتم ان جاكم ذكر من ربكم علي رجل منكم لينذركم وذكروا اذ جعلكم خلفا من بعد قوم نوح وزادكم في الخلق بسطه فذكروا الا الله لعلكم تفلحون",
+     "counted_from": "whole-file token list joined from the model's own segments"
     },
     "64": {
      "n": 28,
@@ -5099,7 +5153,9 @@
      "verdict": "cleared",
      "note": "cleared: heard 28 against 27 (+1) and the first word as او against the reference اوعجبتم - the same opening split as 007063. The rest are single-letter variants (واذكروا/وذكروا, بصطه/بسطه, فاذكروا/فذكروا). Ratio 0.982, last word right.",
      "bytes": 342352,
-     "sha256": "b5d8db64c6cd7bdef59c414190691914a81b30f9cb3c8585dbcc4884dc3539f6"
+     "sha256": "b5d8db64c6cd7bdef59c414190691914a81b30f9cb3c8585dbcc4884dc3539f6",
+     "tokens": "او عجبتم ان جاكم ذكر من ربكم علي رجل منكم لينذركم وذكروا اذ جعلكم خلفا من بعد قوم نوح وزادكم في الخلق بسطه فذكروا الا الله لعلكم تفلحون",
+     "counted_from": "whole-file token list joined from the model's own segments"
     }
    },
    "master": "11483188",
@@ -5529,7 +5585,9 @@
      "verdict": "clean",
      "note": "clean: 23 of 23 tokens, first word قال and last مؤمنون, matching the 128k read of the same cut. This read is the vad_filter=True pass: two plain passes hallucinated a repeat and reported a last word end of 43.0 s on a 31.16 s file, which is impossible and made them worthless as evidence.",
      "bytes": 249774,
-     "sha256": "453165af26cf267b78f78b6ed02893daeee26c4ed1e8e05919e0832eac21bda8"
+     "sha256": "453165af26cf267b78f78b6ed02893daeee26c4ed1e8e05919e0832eac21bda8",
+     "tokens": "قال الملا الذين استكبروا من قومه للذين استضعفوا لمن امن منهم اتعلمون ان صالحا مرسل من ربه قالوا ان بما ارسل به مؤمنون",
+     "counted_from": "whole-file token list joined from the model's own segments"
     }
    },
    "master": "11483188",
@@ -6225,7 +6283,9 @@
      "verdict": "clean",
      "note": "clean: 37 of 37 tokens, both boundary words right. The differences are elisions of a final و (قالوا heard قال, عبدوا heard عبد, فاوفوا heard فاوف) and the joined والي مدين heard والي مدينا - the letters align end to end, ratio 0.960, 9 reference characters unmatched against 3 heard.",
      "bytes": 829693,
-     "sha256": "a74660432150f114793f33119249e09f79f4c642e20e9ecfa5fc9cffb2c27758"
+     "sha256": "a74660432150f114793f33119249e09f79f4c642e20e9ecfa5fc9cffb2c27758",
+     "tokens": "والي مدينا اخاهم شعيب قال يا قوم عبد الله مالكم من اله غيره قد جاتكم بينه من ربكم فاوف الكيل والميزان ولا تبخس الناس اشياهم ولا تفسدوا في الارض بعد اصلاحها ذلك خير لكم ان كنتم مؤمنين",
+     "counted_from": "whole-file token list joined from the model's own segments"
     },
     "64": {
      "n": 37,
@@ -6247,7 +6307,9 @@
      "verdict": "clean",
      "note": "clean: 37 of 37 tokens, both boundary words right. The differences are elisions of a final و (قالوا heard قال, عبدوا heard عبد, فاوفوا heard فاوف) and the joined والي مدين heard والي مدينا - the letters align end to end, ratio 0.960, 9 reference characters unmatched against 3 heard.",
      "bytes": 414868,
-     "sha256": "f45c71643fffdd8bcea70492fc12d5e910c09ffdd381b4297fc237a72d1ce63b"
+     "sha256": "f45c71643fffdd8bcea70492fc12d5e910c09ffdd381b4297fc237a72d1ce63b",
+     "tokens": "والي مدينا اخاهم شعيب قال يا قوم عبد الله مالكم من اله غيره قد جاتكم بينه من ربكم فاوف الكيل والميزان ولا تبخس الناس اشياهم ولا تفسدوا في الارض بعد اصلاحها ذلك خير لكم ان كنتم مؤمنين",
+     "counted_from": "whole-file token list joined from the model's own segments"
     }
    },
    "master": "11483230",
@@ -6517,7 +6579,9 @@
      "verdict": "cleared",
      "note": "cleared: 42 of 42 tokens, first word right; the last is heard as الفاتحين against the reference الفتحين, the same word written without its alif in the reference token list. Ratio 0.981, every other difference a single letter.",
      "bytes": 874832,
-     "sha256": "ba922f9727d0fb3f15d06e4d8a27bc1eb7637ae89f74dd145a21b4b77ba71427"
+     "sha256": "ba922f9727d0fb3f15d06e4d8a27bc1eb7637ae89f74dd145a21b4b77ba71427",
+     "tokens": "قد افترينا علي الله كذبا ان عدنا في ملتكم بعد اذ نجان الله منها وما يكون لنا ان عود فيها الا ان يشا الله ربنا وسع ربنا كل شي علما علي الله توكلنا ربنا فتح بيننا وبين قومنا بالحق وانت خير الفاتحين",
+     "counted_from": "whole-file token list joined from the model's own segments"
     },
     "64": {
      "n": 42,
@@ -6539,7 +6603,9 @@
      "verdict": "cleared",
      "note": "cleared: 42 of 42 tokens, first word right; the last is heard as الفاتحين against the reference الفتحين, the same word written without its alif in the reference token list. Ratio 0.981, every other difference a single letter.",
      "bytes": 437438,
-     "sha256": "ca4296605a64414cc74a517b62bd3f4a5164dd47749557e0f2a16fa4ae0ec021"
+     "sha256": "ca4296605a64414cc74a517b62bd3f4a5164dd47749557e0f2a16fa4ae0ec021",
+     "tokens": "قد افترينا علي الله كذبا ان عدنا في ملتكم بعد اذ نجان الله منها وما يكون لنا ان عود فيها الا ان يشا الله ربنا وسع ربنا كل شي علما علي الله توكلنا ربنا فتح بيننا وبين قومنا بالحق وانت خير الفاتحين",
+     "counted_from": "whole-file token list joined from the model's own segments"
     }
    },
    "master": "11483230",
@@ -6878,7 +6944,9 @@
      "verdict": "clean",
      "note": "clean: 13 of 13 tokens single pass, first and last word right, and the heard letters are identical to the ayah - ratio 1.000, nothing unmatched. The previous block for this row was a windowed stitch; this whole-file pass replaces it.",
      "bytes": 377461,
-     "sha256": "a87bc4783d1fc5b7db962b9a2aa0a272f5a5118aa5e9ad46f68f9da3cfe74510"
+     "sha256": "a87bc4783d1fc5b7db962b9a2aa0a272f5a5118aa5e9ad46f68f9da3cfe74510",
+     "tokens": "وما ارسلنا في قريه من نبي الا اخذنا اهلها بالباسا والضرا لعلهم يضرعون",
+     "counted_from": "whole-file token list joined from the model's own segments"
     },
     "64": {
      "n": 13,
@@ -7026,7 +7094,9 @@
      "verdict": "cleared",
      "note": "cleared: heard 20 against 18 (+2). The extra tokens are the phrase \"ولكن كذبوا\" heard twice in a row; it stands once in the ayah, so the repeat proof refutes the second hearing. Nothing else is missing - 3 reference characters unmatched, ratio 0.913 - and the doubling is identical in both editions, which is the model repeating its own previous phrase rather than the reciter.",
      "bytes": 534195,
-     "sha256": "c0a8db350355596b207f657bc866e8289aa33c5010f6e580ba4ffe330beee6f2"
+     "sha256": "c0a8db350355596b207f657bc866e8289aa33c5010f6e580ba4ffe330beee6f2",
+     "tokens": "ولو ان اهل القري امن والتقول فتحنا عليهم بركات من السما والارض ولكن كذبوا ولكن كذبوا فاخذناهم بما كانوا يكسبون",
+     "counted_from": "whole-file token list joined from the model's own segments"
     },
     "64": {
      "n": 20,
@@ -7048,7 +7118,9 @@
      "verdict": "cleared",
      "note": "cleared: heard 20 against 18 (+2). The extra tokens are the phrase \"ولكن كذبوا\" heard twice in a row; it stands once in the ayah, so the repeat proof refutes the second hearing. Nothing else is missing - 1 reference characters unmatched, ratio 0.926 - and the doubling is identical in both editions, which is the model repeating its own previous phrase rather than the reciter.",
      "bytes": 267119,
-     "sha256": "36ec50ce6d42657328293cc142e665b49f2b3af3cba613b24452af1c567d34dc"
+     "sha256": "36ec50ce6d42657328293cc142e665b49f2b3af3cba613b24452af1c567d34dc",
+     "tokens": "ولو ان اهل القري امنوا والتقول فتحنا عليهم بركات من السما والارض ولكن كذبوا ولكن كذبوا فاخذناهم بما كانوا يكسبون",
+     "counted_from": "whole-file token list joined from the model's own segments"
     }
    },
    "master": "11483230",
@@ -7176,7 +7248,9 @@
      "verdict": "cleared",
      "note": "cleared: heard 10 against 9 (+1) and the first word as او against the reference اوامن - the recogniser splits the opening word اوامن into او + امن. Nothing is missing: ratio 0.947, 2 reference characters unmatched, last word right.",
      "bytes": 219472,
-     "sha256": "6cc0840221a7f68981f9fa2c1b491ea547352bb3dcf2b6b7b5106dcb64b265dc"
+     "sha256": "6cc0840221a7f68981f9fa2c1b491ea547352bb3dcf2b6b7b5106dcb64b265dc",
+     "tokens": "او امن اهل القرا ان ياتيهم باسنا ضحا وهم يلعبون",
+     "counted_from": "whole-file token list joined from the model's own segments"
     },
     "64": {
      "n": 10,
@@ -7198,7 +7272,9 @@
      "verdict": "cleared",
      "note": "cleared: heard 10 against 9 (+1) and the first word as او against the reference اوامن - the recogniser splits the opening word اوامن into او + امن. Nothing is missing: ratio 0.947, 2 reference characters unmatched, last word right.",
      "bytes": 109758,
-     "sha256": "d738fa5d62b2ff479974db3239b969fc6eeb153d2b282741b6996976bf112c26"
+     "sha256": "d738fa5d62b2ff479974db3239b969fc6eeb153d2b282741b6996976bf112c26",
+     "tokens": "او امن اهل القرا ان ياتيهم باسنا ضحا وهم يلعبون",
+     "counted_from": "whole-file token list joined from the model's own segments"
     }
    },
    "master": "11483230",
@@ -7255,7 +7331,9 @@
      "verdict": "cleared",
      "note": "cleared: heard 11 against 10 (+1) and the first word as افام against the reference افامنوا - the opening word is split. The last is heard as الخاسرون against the reference الخسرون, the same word written without its alif. Ratio 0.953 with nothing missing.",
      "bytes": 226577,
-     "sha256": "1e504481ad5ae97f273a44c885b519706817abdad4890ab4363018404b5b79d5"
+     "sha256": "1e504481ad5ae97f273a44c885b519706817abdad4890ab4363018404b5b79d5",
+     "tokens": "افام من مكر الله فلا يامن مكر الله الا القوم الخاسرون",
+     "counted_from": "whole-file token list joined from the model's own segments"
     },
     "64": {
      "n": 11,
@@ -7277,7 +7355,9 @@
      "verdict": "cleared",
      "note": "cleared: heard 11 against 10 (+1) and the first word as افام against the reference افامنوا - the opening word is split. The last is heard as الخاسرون against the reference الخسرون, the same word written without its alif. Ratio 0.953 with nothing missing.",
      "bytes": 113310,
-     "sha256": "e0f3d456e49ff8a42be2cd0b88ee92cf654925aa895e9c200d2381d2fc5f99f0"
+     "sha256": "e0f3d456e49ff8a42be2cd0b88ee92cf654925aa895e9c200d2381d2fc5f99f0",
+     "tokens": "افام من مكر الله فلا يامن مكر الله الا القوم الخاسرون",
+     "counted_from": "whole-file token list joined from the model's own segments"
     }
    },
    "master": "11483230",
@@ -7831,7 +7911,9 @@
      "verdict": "cleared",
      "note": "cleared: heard 4 against 6 (-2). This is a six-word ayah heard as four: فألقى عصاه is heard as one word فالقاصاه and هي ثعبان as هيثعبان, so two pairs are joined, not dropped. Only 2 reference characters are unmatched (ratio 0.936) and the last word مبين is right.",
      "bytes": 144657,
-     "sha256": "8f509d14820fee99b3d36c240880610d1f8abf268e2a17d3ca89047434048076"
+     "sha256": "8f509d14820fee99b3d36c240880610d1f8abf268e2a17d3ca89047434048076",
+     "tokens": "فالقاصاه فاذا هيثعبان مبين",
+     "counted_from": "whole-file token list joined from the model's own segments"
     },
     "64": {
      "n": 5,
@@ -7853,7 +7935,9 @@
      "verdict": "cleared",
      "note": "cleared: heard 5 against 6 (-1), the same two joins as the 128k read with one of them resolved (فألقى عصاه heard as فالقاصاه, هي ثعبان kept apart). Only 2 reference characters are unmatched (ratio 0.936) and the last word مبين is right.",
      "bytes": 72350,
-     "sha256": "7c76145858f9727af07bd3b9e998ec3eb855ac1b251404c7f82e43477fba7619"
+     "sha256": "7c76145858f9727af07bd3b9e998ec3eb855ac1b251404c7f82e43477fba7619",
+     "tokens": "فالقاصاه فاذا هي ثعبان مبين",
+     "counted_from": "whole-file token list joined from the model's own segments"
     }
    },
    "master": "11483230",
@@ -9756,7 +9840,9 @@
      "verdict": "cleared",
      "note": "cleared: heard 24 against 22 (+2), the last word heard as اسرائيل against the reference اسريل, the same word. Both extra tokens are splits - قالوا يموسي heard as قالوا يا موسي, and لئن كشفت as لانك شفت - and the rest are single letters (ratio 0.937, 5 reference characters unmatched).",
      "bytes": 514969,
-     "sha256": "3a15ff8a5e29c92800fd06c4c1a3bb7dc5b2670c9c37ee15d139c4afee9fff78"
+     "sha256": "3a15ff8a5e29c92800fd06c4c1a3bb7dc5b2670c9c37ee15d139c4afee9fff78",
+     "tokens": "ولما وقع عليه مرجز قالوا يا موسي دعو لنا ربك بما عهد عندك لانك شفت عن الرجز لنؤمنن لك ولا نرسلن معك بني اسرائيل",
+     "counted_from": "whole-file token list joined from the model's own segments"
     },
     "64": {
      "n": 24,
@@ -9778,7 +9864,9 @@
      "verdict": "cleared",
      "note": "cleared: heard 24 against 22 (+2), the last word heard as اسرائيل against the reference اسريل, the same word. Both extra tokens are splits - قالوا يموسي heard as قالوا يا موسي, and لئن كشفت as لانك شفت - and the rest are single letters (ratio 0.937, 5 reference characters unmatched).",
      "bytes": 257506,
-     "sha256": "03a99cc081bd1cd8f7bdf835eb60a988e57a348479fb5bbf158ffea98bfa66b3"
+     "sha256": "03a99cc081bd1cd8f7bdf835eb60a988e57a348479fb5bbf158ffea98bfa66b3",
+     "tokens": "ولما وقع عليه مرجز قالوا يا موسي دعو لنا ربك بما عهد عندك لانك شفت عن الرجز لنؤمنن لك ولا نرسلن معك بني اسرائيل",
+     "counted_from": "whole-file token list joined from the model's own segments"
     }
    },
    "master": "11483230",
@@ -9833,7 +9921,9 @@
      "verdict": "cleared",
      "note": "cleared: heard 9 against 11 (-2) with no reference character missing - 0 unmatched, ratio 0.988, one extra heard character. The two tokens are merges, not dropped words, and both boundary words are right.",
      "bytes": 261686,
-     "sha256": "55ad551073424942c3e83e93a01e9e603fa747eaa030546dfbacb841b967c56b"
+     "sha256": "55ad551073424942c3e83e93a01e9e603fa747eaa030546dfbacb841b967c56b",
+     "tokens": "فلما كشفنا عنهم الرجز الي اجلهم بالغوه اذاهم ينكثون",
+     "counted_from": "whole-file token list joined from the model's own segments"
     },
     "64": {
      "n": 10,
@@ -10407,7 +10497,9 @@
      "verdict": "clean",
      "note": "clean: heard 40 against 41 (-1), inside the tolerance, both boundary words right; the differences are single letters and one merge (ratio 0.969, 5 reference characters unmatched).",
      "bytes": 988935,
-     "sha256": "3e5756e7babd10d6f569c18537ba94e0cb8ee689f8febc6c3017e3a1df0cc6b1"
+     "sha256": "3e5756e7babd10d6f569c18537ba94e0cb8ee689f8febc6c3017e3a1df0cc6b1",
+     "tokens": "ولما جا موسي لميقاتنا وكلمه ربه قال رب ارني انظر اليك قال لن تراني ولكن ينظر الي الجبل فان استقر مكانه فسوف تراني فلما تجل ربه للجبل جعله دك وخرموسي صعقا فلما افاق قال سبحانك تبت اليك وانا اول المؤمنين",
+     "counted_from": "whole-file token list joined from the model's own segments"
     },
     "64": {
      "n": 41,
@@ -10429,7 +10521,9 @@
      "verdict": "clean",
      "note": "clean: 41 of 41 tokens, both boundary words right; the differences are single letters (ratio 0.963, 6 reference characters unmatched).",
      "bytes": 494489,
-     "sha256": "2979bc251c14daa3c908e144acb491b0c8816af9564bf10156353c8d90b21d43"
+     "sha256": "2979bc251c14daa3c908e144acb491b0c8816af9564bf10156353c8d90b21d43",
+     "tokens": "ولما جا موسي لميقاتنا وكلمه ربه قال رب الني انظر اليك قال لن تراني ولكن ينظر الي الجبل فان استقر مكانه فسوف تراني فلما تجل ربه للجبل جعله دك وخر موسي صعقا فلما افاق قال سبحانك تبت اليك وانا اول المؤمنين",
+     "counted_from": "whole-file token list joined from the model's own segments"
     }
    },
    "master": "11483230",
@@ -10628,7 +10722,9 @@
      "verdict": "cleared",
      "note": "cleared: heard 43 against 36 (+7). The extra tokens are the phrase \"وان يروا سبيل الرشد لا يتخذوه سبيل\" heard twice in a row; it stands once in the ayah, so the repeat proof refutes the second hearing. Nothing else is missing - 2 reference characters unmatched, ratio 0.889 - and the doubling is identical in both editions, which is the model repeating its own previous phrase rather than the reciter.",
      "bytes": 941706,
-     "sha256": "3545198407c19413d1a1f055abcbb3e28a2c81ae98db708ff33effd6da6fc3c2"
+     "sha256": "3545198407c19413d1a1f055abcbb3e28a2c81ae98db708ff33effd6da6fc3c2",
+     "tokens": "ساصرف عن اياتي الذين يتكبرون في الارض بغير الحق وان يروا كل ايات لا يؤمنوا بها وان يروا سبيل الرشد لا يتخذواه سبيل وان يروا سبيل الرشد لا يتخذواه سبيل وان يروا سبيل الغي يتخذواه سبيل ذلك بانهم كذبوا باياتنا وكانوا عنها غافلين",
+     "counted_from": "whole-file token list joined from the model's own segments"
     },
     "64": {
      "n": 43,
@@ -10650,7 +10746,9 @@
      "verdict": "cleared",
      "note": "cleared: heard 43 against 36 (+7). The extra tokens are the phrase \"وان يروا سبيل الرشد لا يتخذوه سبيل\" heard twice in a row; it stands once in the ayah, so the repeat proof refutes the second hearing. Nothing else is missing - 2 reference characters unmatched, ratio 0.889 - and the doubling is identical in both editions, which is the model repeating its own previous phrase rather than the reciter.",
      "bytes": 470875,
-     "sha256": "f0791c7d1f1e199a04794ac3d001967b4ff7d327a973c5bd8252ca610056a7db"
+     "sha256": "f0791c7d1f1e199a04794ac3d001967b4ff7d327a973c5bd8252ca610056a7db",
+     "tokens": "ساصرف عن اياتي الذين يتكبرون في الارض بغير الحق وان يروا كل ايات لا يؤمنوا بها وان يروا سبيل الرشد لا يتخذواه سبيل وان يروا سبيل الرشد لا يتخذواه سبيل وان يروا سبيل الغي يتخذواه سبيل ذلك بانهم كذبوا باياتنا وكانوا عنها غافلين",
+     "counted_from": "whole-file token list joined from the model's own segments"
     }
    },
    "master": "11483230",
@@ -10778,7 +10876,9 @@
      "verdict": "cleared",
      "note": "cleared: 22 of 22 tokens. The first word is heard والتخذ against the reference واتخذ and the last ظالمين against ظلمين, both the same words with a single letter moved; ratio 0.972, 2 reference characters unmatched.",
      "bytes": 506192,
-     "sha256": "994d621f3cf6d5359f2a4a3733ef8d4dc909eba720e826c7db3113947780503e"
+     "sha256": "994d621f3cf6d5359f2a4a3733ef8d4dc909eba720e826c7db3113947780503e",
+     "tokens": "والتخذ قوم موسي من بعده من حليهم عجلا جسد له خوار الم يروا انه لا يكلمهم ولا يهديهم سبيل اتخذواه وكانوا ظالمين",
+     "counted_from": "whole-file token list joined from the model's own segments"
     },
     "64": {
      "n": 22,
@@ -10800,7 +10900,9 @@
      "verdict": "cleared",
      "note": "cleared: 22 of 22 tokens. The first word is heard والتخذ against the reference واتخذ and the last ظالمين against ظلمين, both the same words with a single letter moved; ratio 0.972, 2 reference characters unmatched.",
      "bytes": 253118,
-     "sha256": "bbe6dd6c97d53b3fdd5ee2bd145689d617103eb96db0c1e382d5637242cebe7c"
+     "sha256": "bbe6dd6c97d53b3fdd5ee2bd145689d617103eb96db0c1e382d5637242cebe7c",
+     "tokens": "والتخذ قوم موسي من بعده من حليهم عجلا جسد له خوار الم يروا انه لا يكلمهم ولا يهديهم سبيل اتخذواه وكانوا ظالمين",
+     "counted_from": "whole-file token list joined from the model's own segments"
     }
    },
    "master": "11483230",
@@ -10928,7 +11030,9 @@
      "verdict": "cleared",
      "note": "cleared: heard 40 against 39 (+1), first word right; the last is heard as الظالمين against the reference الظلمين, the same word written without its alif. Ratio 0.982, 2 reference characters unmatched.",
      "bytes": 912448,
-     "sha256": "65e7d553d3a85436db4c042039f7bdb785c8c99f3a151fe6181751e623ba13a2"
+     "sha256": "65e7d553d3a85436db4c042039f7bdb785c8c99f3a151fe6181751e623ba13a2",
+     "tokens": "ولما رجع موسي الي قومه غبانا اسفا قال باسما خلفت موني من بعدي اعجلتم امر ربكم والقي الالواح واخذ براس اخيه يجره اليه قال ابن ام ان القوم استضعفوني وكادوا يقتلونني فلا تشمت بي الاعدا ولا تجعلني مع القوم الظالمين",
+     "counted_from": "whole-file token list joined from the model's own segments"
     },
     "64": {
      "n": 39,
@@ -10950,7 +11054,9 @@
      "verdict": "cleared",
      "note": "cleared: 39 of 39 tokens, first word right; the last is heard as الظالمين against the reference الظلمين, the same word. This read is the vad_filter=True pass: the plain pass dropped the interior run \"اعجلتما امر ربكم والقي الالواح واخذ براس اخيه يجر\" and heard 29, and this one hears the whole ayah.",
      "bytes": 456246,
-     "sha256": "83dde25504f0154c13c43e4aad1ef2414265aa9c71747a89f3dea6f2017132c0"
+     "sha256": "83dde25504f0154c13c43e4aad1ef2414265aa9c71747a89f3dea6f2017132c0",
+     "tokens": "ولما رجع موسي الي قومه غبان اسفا قال باسما خلفتموني من بعد اعجلتم امر ربكم والقي الواح واخذ براس اخيه يجره اليه قال ابن ام ان القوم استضعفوني وكادوا يقتلونني فلا تشمد بي الاعدا ولا تجعلني مع القوم الظالمين",
+     "counted_from": "whole-file token list joined from the model's own segments"
     }
    },
    "master": "11483230",
@@ -11291,7 +11397,9 @@
      "verdict": "cleared",
      "note": "cleared: 41 of 41 tokens, first word right; the last is heard as الغافرين against the reference الغفرين, the same word written without its alif. Ratio 0.982, 2 reference characters unmatched.",
      "bytes": 1009415,
-     "sha256": "a44828c72b7217023bf54caae8caf9c163515dfa34026bb63ae6dae88000fe51"
+     "sha256": "a44828c72b7217023bf54caae8caf9c163515dfa34026bb63ae6dae88000fe51",
+     "tokens": "واختار موسي قومه سبعين رجلا لميقاتنا فلما اخذتهم الرجفه قال رب لو شئت اهلكتهم من قبل واياي اتهلكنا بما فعل السفها مننا ان هي الا فتنتك تضل بها من تشا وتهدي من تشا انت ولينا فغفر لنا ورحمنا وانت خير الغافرين",
+     "counted_from": "whole-file token list joined from the model's own segments"
     },
     "64": {
      "n": 41,
@@ -11313,7 +11421,9 @@
      "verdict": "cleared",
      "note": "cleared: 41 of 41 tokens, first word right; the last is heard as الغافرين against the reference الغفرين, the same word written without its alif. Ratio 0.982, 2 reference characters unmatched.",
      "bytes": 504729,
-     "sha256": "7df8a2563b00522f351985901b77dbd04aa36c1c8e9ab6f8a5b1595e847f2787"
+     "sha256": "7df8a2563b00522f351985901b77dbd04aa36c1c8e9ab6f8a5b1595e847f2787",
+     "tokens": "واختار موسي قومه سبعين رجلا لميقاتنا فلما اخذتهم الرجفه قال رب لو شئت اهلكتهم من قبل واياي اتهلكنا بما فعل السفها مننا ان هي الا فتنتك تضل بها من تشا وتهدي من تشا انت ولينا فغفر لنا ورحمنا وانت خير الغافرين",
+     "counted_from": "whole-file token list joined from the model's own segments"
     }
    },
    "master": "11483230",
@@ -11407,20 +11517,24 @@
     "ch": 2,
     "br": "128000",
     "samples": 3497792,
-    "delta": 0
+    "delta": 0,
+    "bytes": 1270222,
+    "sha256": "d2795a46d73905940a5330d8d7168f3cafa1cdace33a9df16b0d1d75ebbb5478"
    },
    "64": {
     "sr": "44100",
     "ch": 2,
     "br": "64000",
     "samples": 3497792,
-    "delta": 0
+    "delta": 0,
+    "bytes": 635133,
+    "sha256": "6b54f71cc9cb6f02bc0d8200aa6f2a7fa731c28e150a031a4fcff3b4b92feda9"
    },
    "read": {
     "128": {
-     "n": 25,
+     "n": 47,
      "expected": 43,
-     "diff": -18,
+     "diff": 4,
      "chunked": false,
      "tail_gap": 1.32,
      "first_ok": true,
@@ -11431,16 +11545,18 @@
      "exp_last": "المفلحون",
      "file_dur": 79.32,
      "last_word_end": 78.0,
-     "instrument": "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file token list joined from the model's own segments - it never reads an archived text field, so no stored-text cap applies",
+     "instrument": "wF pinned reader read007.py (faster-whisper small int8, whole-file single pass, count from the token list joined from the model's own segments) ; ctranslate2 cpu_threads=4, PINNED in the reader (WhisperModel(model, device=cpu, compute_type=int8, cpu_threads=4)); comparable to any other read taken at cpu_threads=4 ; host Intel(R) Xeon(R) 6975P-C, 1 core visible",
      "transcript": "whole-file",
      "tail_class": "normal",
-     "verdict": "unsettled",
-     "note": "OPEN: heard 25 against 43 reference tokens (-18), first_ok=True last_ok=True, tail_gap=1.32. The count is the only evidence and it is outside +/-1."
+     "tokens": "الذين يتبعون الرسول النبي الامي الذي يجدونه مكتوبا عندهم في التورات والانجيل يامرهم بالمعروف وينهاهم عن المنكر ويحل لهم الطيبات ويحرم عليهم الخبائث ويضعوا عنهم اصرهم والاغلال ويضعوا عنهم اصرهم والاغلال التي كانت عليهم فالذين امنوا به وعزرواه ونصرواه واتبعوا النور الذي انزل معه اولئك هم المفلحون",
+     "counted_from": "whole-file token list joined from the model's own segments",
+     "verdict": "cleared",
+     "note": "cleared: heard 47 against 43 (+4). The four are \"ويضعوا عنهم اصرهم والاغلال\" heard twice in a row; it stands once in the ayah, so the repeat proof refutes the second hearing. Nothing else is missing (3 reference characters unmatched, ratio 0.923) and the last word المفلحون is right."
     },
     "64": {
-     "n": 25,
+     "n": 47,
      "expected": 43,
-     "diff": -18,
+     "diff": 4,
      "chunked": false,
      "tail_gap": 1.32,
      "first_ok": true,
@@ -11451,11 +11567,13 @@
      "exp_last": "المفلحون",
      "file_dur": 79.32,
      "last_word_end": 78.0,
-     "instrument": "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file token list joined from the model's own segments - it never reads an archived text field, so no stored-text cap applies",
+     "instrument": "wF pinned reader read007.py (faster-whisper small int8, whole-file single pass, count from the token list joined from the model's own segments) ; ctranslate2 cpu_threads=4, PINNED in the reader (WhisperModel(model, device=cpu, compute_type=int8, cpu_threads=4)); comparable to any other read taken at cpu_threads=4 ; host Intel(R) Xeon(R) 6975P-C, 1 core visible",
      "transcript": "whole-file",
      "tail_class": "normal",
-     "verdict": "unsettled",
-     "note": "OPEN: heard 25 against 43 reference tokens (-18), first_ok=True last_ok=True, tail_gap=1.32. The count is the only evidence and it is outside +/-1."
+     "tokens": "الذين يتبعون الرسول النبي الامي الذي يجدونه مكتوبا عندهم في التورات والانجيل يامرهم بالمعروف وينهاهم عن المنكر ويحل لهم الطيبات ويحرم عليهم الخبائث ويضعوا عنهم اصرهم والاغلال ويضعوا عنهم اصرهم والاغلال التي كانت عليهم فالذين امنوا به وعزرواه ونصرواه واتبعوا النور الذي انزل معه اولئك هم المفلحون",
+     "counted_from": "whole-file token list joined from the model's own segments",
+     "verdict": "cleared",
+     "note": "cleared: heard 47 against 43 (+4). The four are \"ويضعوا عنهم اصرهم والاغلال\" heard twice in a row; it stands once in the ayah, so the repeat proof refutes the second hearing. Nothing else is missing (3 reference characters unmatched, ratio 0.923) and the last word المفلحون is right."
     }
    },
    "rate_note": "restated: an earlier screen reported 3.17 s per word by dividing 79.31 s by the read's own 25 tokens. The ayah is 43 tokens, so the rate is 1.84 s per word, inside the band. The cut cache over the same span reads 47 against 43 expected, first word الذين and last المفلحون both exact. The divisor is the reference token count, not the read's.",
@@ -11621,23 +11739,27 @@
     "ch": 2,
     "br": "128000",
     "samples": 2935296,
-    "delta": 0
+    "delta": 0,
+    "bytes": 1065839,
+    "sha256": "6861cf7731b1176b4fac5ae0e0d992a5cff06c316507db5263de0f7fa724fe28"
    },
    "64": {
     "sr": "44100",
     "ch": 2,
     "br": "64000",
     "samples": 2935296,
-    "delta": 0
+    "delta": 0,
+    "bytes": 532941,
+    "sha256": "7f215d329790ab0df152368107bf6a95f9801db6050f81248b2a27dca5dbcd01"
    },
    "read": {
     "128": {
-     "n": 30,
+     "n": 43,
      "expected": 43,
-     "diff": -13,
+     "diff": 0,
      "chunked": false,
      "tail_gap": 0.56,
-     "first_ok": true,
+     "first_ok": false,
      "last_ok": true,
      "first": "وقطعناه",
      "exp_first": "وقطعنهم",
@@ -11645,31 +11767,35 @@
      "exp_last": "يظلمون",
      "file_dur": 66.56,
      "last_word_end": 66.0,
-     "instrument": "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file token list joined from the model's own segments - it never reads an archived text field, so no stored-text cap applies",
+     "instrument": "wF pinned reader read007.py (faster-whisper small int8, whole-file single pass, count from the token list joined from the model's own segments) ; ctranslate2 cpu_threads=4, PINNED in the reader (WhisperModel(model, device=cpu, compute_type=int8, cpu_threads=4)); comparable to any other read taken at cpu_threads=4 ; host Intel(R) Xeon(R) 6975P-C, 1 core visible",
      "transcript": "whole-file",
      "tail_class": "normal",
-     "verdict": "unsettled",
-     "note": "OPEN: heard 30 against 43 reference tokens (-13), first_ok=True last_ok=True, tail_gap=0.56. The count is the only evidence and it is outside +/-1."
+     "tokens": "وقطعناه مثنت عشره اسباطا اماما واوحينا الي موسي اذ استسقاه قومه ان ضرب عصاك الحجر فنبجست منه ثنت عشره عينه قد علم كل اناس مشربهم وظللنا عليهم الغمام وانزلنا عليهم المن والسلوي كلوا من طيبات ما رزقناكم وما ظلمون ولكن كانوا انفسهم يظلمون",
+     "counted_from": "whole-file token list joined from the model's own segments",
+     "verdict": "cleared",
+     "note": "cleared: 43 of 43 tokens. The first word is heard وقطعناه against the reference وقطعنهم - the same verb with the final letter heard as ا - and the rest are single-letter differences (ratio 0.956, 10 reference characters unmatched across the whole ayah). No run is missing."
     },
     "64": {
-     "n": 30,
+     "n": 43,
      "expected": 43,
-     "diff": -13,
-     "chunked": true,
-     "tail_gap": 0.0,
-     "first_ok": true,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 1.56,
+     "first_ok": false,
      "last_ok": true,
      "first": "وقطعناه",
      "exp_first": "وقطعنهم",
      "last": "يظلمون",
      "exp_last": "يظلمون",
      "file_dur": 66.56,
-     "last_word_end": 66.56,
-     "instrument": "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file token list joined from the model's own segments - it never reads an archived text field, so no stored-text cap applies",
-     "transcript": "windowed-stitch",
+     "last_word_end": 65.0,
+     "instrument": "wF pinned reader read007.py (faster-whisper small int8, whole-file single pass, count from the token list joined from the model's own segments) ; ctranslate2 cpu_threads=4, PINNED in the reader (WhisperModel(model, device=cpu, compute_type=int8, cpu_threads=4)); comparable to any other read taken at cpu_threads=4 ; host Intel(R) Xeon(R) 6975P-C, 1 core visible",
+     "transcript": "whole-file",
      "tail_class": "normal",
-     "verdict": "unsettled",
-     "note": "OPEN: heard 30 against 43 reference tokens (-13), first_ok=True last_ok=True, tail_gap=0.0. The count is the only evidence and it is outside +/-1."
+     "tokens": "وقطعناه مثنت عشره اسباطا اماما واوحينا الي موسي اذ استسقاه قومه ان ضرب عصاك الحجر فنبجست منه ثنت عشره عينه قد علم كل اناس مشربهم وظللنا عليهم الغمام وانزلنا عليهم المن والسلوي كلوا من طيبات ما رزقناكم وما ظلمون ولكن كانوا انفسهم يظلمون",
+     "counted_from": "whole-file token list joined from the model's own segments",
+     "verdict": "cleared",
+     "note": "cleared: 43 of 43 tokens. The first word is heard وقطعناه against the reference وقطعنهم - the same verb with the final letter heard as ا - and the rest are single-letter differences (ratio 0.956, 10 reference characters unmatched across the whole ayah). No run is missing."
     }
    },
    "master": "11483180",
@@ -12260,20 +12386,24 @@
     "ch": 2,
     "br": "128000",
     "samples": 2504439,
-    "delta": 0
+    "delta": 0,
+    "bytes": 909523,
+    "sha256": "56a69e9992d8cd3acba5506f55d31bb16786073ad2b722253a11144760553e66"
    },
    "64": {
     "sr": "44100",
     "ch": 2,
     "br": "64000",
     "samples": 2504439,
-    "delta": 0
+    "delta": 0,
+    "bytes": 454783,
+    "sha256": "633f699fb4632fe99a2aa7766497e11a99513a602253b8f962f8ea3c9603aaa0"
    },
    "read": {
     "128": {
-     "n": 31,
+     "n": 39,
      "expected": 40,
-     "diff": -9,
+     "diff": -1,
      "chunked": false,
      "tail_gap": 0.79,
      "first_ok": true,
@@ -12284,16 +12414,18 @@
      "exp_last": "تعقلون",
      "file_dur": 56.79,
      "last_word_end": 56.0,
-     "instrument": "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file token list joined from the model's own segments - it never reads an archived text field, so no stored-text cap applies",
+     "instrument": "wF pinned reader read007.py (faster-whisper small int8, whole-file single pass, count from the token list joined from the model's own segments) ; ctranslate2 cpu_threads=4, PINNED in the reader (WhisperModel(model, device=cpu, compute_type=int8, cpu_threads=4)); comparable to any other read taken at cpu_threads=4 ; host Intel(R) Xeon(R) 6975P-C, 1 core visible",
      "transcript": "whole-file",
      "tail_class": "normal",
-     "verdict": "unsettled",
-     "note": "OPEN: heard 31 against 40 reference tokens (-9), first_ok=True last_ok=True, tail_gap=0.79. The count is the only evidence and it is outside +/-1."
+     "tokens": "فخلف من بعدهم خلف ورث الكتاب ياخذون عرض هذا الادني ويقولون سيغفر لنا وان ياتيهم عرض مثله ياخذوه الم ياخذ عليهم مثاق الكتاب الا يقولوا علي الله الا الحق ودرسوا ما فيه والدار الاخره خير للذين يتقون افلا تعقلون",
+     "counted_from": "whole-file token list joined from the model's own segments",
+     "verdict": "clean",
+     "note": "clean: heard 39 against 40 (-1), inside the tolerance, both boundary words right, ratio 0.970 with 5 reference characters unmatched - merges, not dropped words."
     },
     "64": {
-     "n": 31,
+     "n": 39,
      "expected": 40,
-     "diff": -9,
+     "diff": -1,
      "chunked": false,
      "tail_gap": 0.79,
      "first_ok": true,
@@ -12304,11 +12436,13 @@
      "exp_last": "تعقلون",
      "file_dur": 56.79,
      "last_word_end": 56.0,
-     "instrument": "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file token list joined from the model's own segments - it never reads an archived text field, so no stored-text cap applies",
+     "instrument": "wF pinned reader read007.py (faster-whisper small int8, whole-file single pass, count from the token list joined from the model's own segments) ; ctranslate2 cpu_threads=4, PINNED in the reader (WhisperModel(model, device=cpu, compute_type=int8, cpu_threads=4)); comparable to any other read taken at cpu_threads=4 ; host Intel(R) Xeon(R) 6975P-C, 1 core visible",
      "transcript": "whole-file",
      "tail_class": "normal",
-     "verdict": "unsettled",
-     "note": "OPEN: heard 31 against 40 reference tokens (-9), first_ok=True last_ok=True, tail_gap=0.79. The count is the only evidence and it is outside +/-1."
+     "tokens": "فخلف من بعدهم خلف ورث الكتاب ياخذون عرض هذا الادني ويقولون سيغفر لنا وان ياتيهم عرض مثله ياخذوه الم ياخذ عليهم مثاق الكتاب الا يقولوا علي الله الا الحق ودرسوا ما فيه والدار الاخره خير للذين يتقون افلا تعقلون",
+     "counted_from": "whole-file token list joined from the model's own segments",
+     "verdict": "clean",
+     "note": "clean: heard 39 against 40 (-1), inside the tolerance, both boundary words right, ratio 0.970 with 5 reference characters unmatched - merges, not dropped words."
     }
    },
    "master": "11483180",
@@ -12970,7 +13104,9 @@
     "ch": 2,
     "br": "128000",
     "samples": 2019560,
-    "delta": 1
+    "delta": 1,
+    "bytes": 733980,
+    "sha256": "86ab5ad77f153c1bdba755d784f41dd5a20e85ece90c7c3b74b8e89b87e90b2e"
    },
    "64": {
     "sr": "44100",
@@ -12987,18 +13123,20 @@
      "chunked": false,
      "tail_gap": 0.4,
      "first_ok": true,
-     "last_ok": true,
+     "last_ok": false,
      "first": "ولقد",
      "exp_first": "ولقد",
      "last": "الغافلون",
      "exp_last": "الغفلون",
      "file_dur": 45.8,
      "last_word_end": 45.4,
-     "instrument": "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file token list joined from the model's own segments - it never reads an archived text field, so no stored-text cap applies",
+     "instrument": "wF pinned reader read007.py (faster-whisper small int8, whole-file single pass, count from the token list joined from the model's own segments) ; ctranslate2 cpu_threads=4, PINNED in the reader (WhisperModel(model, device=cpu, compute_type=int8, cpu_threads=4)); comparable to any other read taken at cpu_threads=4 ; host Intel(R) Xeon(R) 6975P-C, 1 core visible",
      "transcript": "whole-file",
      "tail_class": "normal",
-     "verdict": "unsettled",
-     "note": "OPEN: heard 28 against 30 reference tokens (-2), first_ok=True last_ok=True, tail_gap=0.4. The count is the only evidence and it is outside +/-1."
+     "tokens": "ولقد ذرانا لجهن مكثيرا من الجن والانس لهم قلوب لا يفقهن بها ولهم اعين لا يبصرون بها ولهم اذان لا يسمعون بها اولئكك الانعام بلهم اضل اولئكهم الغافلون",
+     "counted_from": "whole-file token list joined from the model's own segments",
+     "verdict": "cleared",
+     "note": "cleared: heard 28 against 30 (-2), first word right; the last is heard as الغافلون against the reference الغفلون, the same word written without its alif. Only 1 reference character is unmatched (ratio 0.988): the two tokens are merges - لجهنم كثيرا heard لجهن مكثيرا, اولئك هم اضل heard اولئكهم اضل."
     },
     "64": {
      "n": 29,
@@ -13254,14 +13392,18 @@
     "ch": 2,
     "br": "128000",
     "samples": 348170,
-    "delta": 1
+    "delta": 1,
+    "bytes": 127521,
+    "sha256": "7ca87d78ac012d1e0eaf24556bc1cbb8ad023733f2e6e26c2328f56ad1484e6d"
    },
    "64": {
     "sr": "44100",
     "ch": 2,
     "br": "64000",
     "samples": 348170,
-    "delta": 1
+    "delta": 1,
+    "bytes": 63782,
+    "sha256": "2e014ec448840d7fc809e88077d45de83dd15abfa98c78824f68adab2c6911b1"
    },
    "read": {
     "128": {
@@ -13270,7 +13412,7 @@
      "diff": -1,
      "chunked": false,
      "tail_gap": 0.1,
-     "first_ok": true,
+     "first_ok": false,
      "last_ok": false,
      "first": "وامل",
      "exp_first": "واملي",
@@ -13278,11 +13420,13 @@
      "exp_last": "متين",
      "file_dur": 7.9,
      "last_word_end": 7.8,
-     "instrument": "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file token list joined from the model's own segments - it never reads an archived text field, so no stored-text cap applies",
+     "instrument": "wF pinned reader read007.py (faster-whisper small int8, whole-file single pass, count from the token list joined from the model's own segments) ; ctranslate2 cpu_threads=4, PINNED in the reader (WhisperModel(model, device=cpu, compute_type=int8, cpu_threads=4)); comparable to any other read taken at cpu_threads=4 ; host Intel(R) Xeon(R) 6975P-C, 1 core visible",
      "transcript": "whole-file",
      "tail_class": "normal",
-     "verdict": "unsettled",
-     "note": "OPEN: heard 4 against 5 reference tokens (-1), first_ok=True last_ok=False, tail_gap=0.1. The count is the only evidence and it is outside +/-1."
+     "tokens": "وامل لهم ان كيديمتين",
+     "counted_from": "whole-file token list joined from the model's own segments",
+     "verdict": "cleared",
+     "note": "cleared: heard 4 against 5 (-1), inside the tolerance. The first word is heard وامل against the reference واملي and the last is كيديمتين, which is كيدي متين heard as one word - the merge accounts for the -1. Ratio 0.971, 1 reference character unmatched."
     },
     "64": {
      "n": 4,
@@ -13290,7 +13434,7 @@
      "diff": -1,
      "chunked": false,
      "tail_gap": 0.1,
-     "first_ok": true,
+     "first_ok": false,
      "last_ok": false,
      "first": "وامل",
      "exp_first": "واملي",
@@ -13298,11 +13442,13 @@
      "exp_last": "متين",
      "file_dur": 7.9,
      "last_word_end": 7.8,
-     "instrument": "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file token list joined from the model's own segments - it never reads an archived text field, so no stored-text cap applies",
+     "instrument": "wF pinned reader read007.py (faster-whisper small int8, whole-file single pass, count from the token list joined from the model's own segments) ; ctranslate2 cpu_threads=4, PINNED in the reader (WhisperModel(model, device=cpu, compute_type=int8, cpu_threads=4)); comparable to any other read taken at cpu_threads=4 ; host Intel(R) Xeon(R) 6975P-C, 1 core visible",
      "transcript": "whole-file",
      "tail_class": "normal",
-     "verdict": "unsettled",
-     "note": "OPEN: heard 4 against 5 reference tokens (-1), first_ok=True last_ok=False, tail_gap=0.1. The count is the only evidence and it is outside +/-1."
+     "tokens": "وامل لهم ان كيديمتين",
+     "counted_from": "whole-file token list joined from the model's own segments",
+     "verdict": "cleared",
+     "note": "cleared: heard 4 against 5 (-1), inside the tolerance. The first word is heard وامل against the reference واملي and the last is كيديمتين, which is كيدي متين heard as one word - the merge accounts for the -1. Ratio 0.971, 1 reference character unmatched."
     }
    },
    "master": "11483180",
@@ -13396,22 +13542,26 @@
     "ch": 2,
     "br": "128000",
     "samples": 1336671,
-    "delta": -1
+    "delta": -1,
+    "bytes": 486130,
+    "sha256": "c8377a05f47b215345c4adca1aa64ba4f22723c6826aa5e697c23d260f4899d9"
    },
    "64": {
     "sr": "44100",
     "ch": 2,
     "br": "64000",
     "samples": 1336671,
-    "delta": -1
+    "delta": -1,
+    "bytes": 243087,
+    "sha256": "c3d0a8baa8c3a9fb66f0fab5329423b4e32a7daf1c32b6feab04569ba9a873a0"
    },
    "read": {
     "128": {
-     "n": 33,
+     "n": 22,
      "expected": 22,
-     "diff": 11,
+     "diff": 0,
      "chunked": false,
-     "tail_gap": -17.69,
+     "tail_gap": 0.48,
      "first_ok": true,
      "last_ok": true,
      "first": "اولم",
@@ -13419,19 +13569,21 @@
      "last": "يؤمنون",
      "exp_last": "يؤمنون",
      "file_dur": 30.31,
-     "last_word_end": 48.0,
-     "instrument": "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file token list joined from the model's own segments - it never reads an archived text field, so no stored-text cap applies",
+     "last_word_end": 29.83,
+     "instrument": "wF pinned reader retry007c.py (faster-whisper small int8, whole-file single pass, condition_on_previous_text=True, vad_filter=True, count from the token list joined from the model's own segments); ctranslate2 cpu_threads=4, PINNED in the reader; host Intel(R) Xeon(R) 6975P-C, 1 core visible",
      "transcript": "whole-file",
      "tail_class": "invalid-tail",
-     "verdict": "unsettled",
-     "note": "OPEN: heard 33 against 22 reference tokens (+11), first_ok=True last_ok=True, tail_gap=-17.69. The count is the only evidence and it is outside +/-1."
+     "tokens": "اولم ينظروا في ملكوت السماوات والارض وما خلق الله من شي وان عسي ان يكون قد قترب اجلهم فباي حديث بعده يؤمنون",
+     "counted_from": "whole-file token list joined from the model's own segments",
+     "verdict": "clean",
+     "note": "clean: 22 of 22 tokens, both boundary words right, and this is the vad_filter=True pass. The two plain passes repeated the whole ayah a second time and reported a last word end of 48.0 s on a 30.31 s file, which is impossible, so they were not evidence. Only orthographic differences remain (السماوات against the reference السموت)."
     },
     "64": {
-     "n": 33,
+     "n": 22,
      "expected": 22,
-     "diff": 11,
+     "diff": 0,
      "chunked": false,
-     "tail_gap": -19.69,
+     "tail_gap": 0.45,
      "first_ok": true,
      "last_ok": true,
      "first": "اولم",
@@ -13439,12 +13591,14 @@
      "last": "يؤمنون",
      "exp_last": "يؤمنون",
      "file_dur": 30.31,
-     "last_word_end": 50.0,
-     "instrument": "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file token list joined from the model's own segments - it never reads an archived text field, so no stored-text cap applies",
+     "last_word_end": 29.86,
+     "instrument": "wF pinned reader retry007c.py (faster-whisper small int8, whole-file single pass, condition_on_previous_text=True, vad_filter=True, count from the token list joined from the model's own segments); ctranslate2 cpu_threads=4, PINNED in the reader; host Intel(R) Xeon(R) 6975P-C, 1 core visible",
      "transcript": "whole-file",
      "tail_class": "invalid-tail",
-     "verdict": "unsettled",
-     "note": "OPEN: heard 33 against 22 reference tokens (+11), first_ok=True last_ok=True, tail_gap=-19.69. The count is the only evidence and it is outside +/-1."
+     "tokens": "اولم ينظروا في ملكوت السماوات والارض وما خلق الله من شي وان عسي ان يكون قد قترب اجلهم فباي حديث بعده يؤمنون",
+     "counted_from": "whole-file token list joined from the model's own segments",
+     "verdict": "clean",
+     "note": "clean: 22 of 22 tokens, both boundary words right, and this is the vad_filter=True pass. The plain pass repeated the whole ayah a second time and ran past the end of a 30.31 s file, so it was not evidence. Only orthographic differences remain (السماوات against the reference السموت)."
     }
    },
    "master": "11483180",
@@ -13538,23 +13692,27 @@
     "ch": 2,
     "br": "128000",
     "samples": 2533325,
-    "delta": 0
+    "delta": 0,
+    "bytes": 920390,
+    "sha256": "75a3e1c3add6853111539e0195d5b32664111fec869a9db7c44d5312683cb2a7"
    },
    "64": {
     "sr": "44100",
     "ch": 2,
     "br": "64000",
     "samples": 2533325,
-    "delta": 0
+    "delta": 0,
+    "bytes": 460217,
+    "sha256": "7951a4f2d98266ba36287a560cb50b00e718007e024dafb26a52e413596a2aef"
    },
    "read": {
     "128": {
-     "n": 32,
+     "n": 37,
      "expected": 37,
-     "diff": -5,
+     "diff": 0,
      "chunked": false,
      "tail_gap": 0.45,
-     "first_ok": true,
+     "first_ok": false,
      "last_ok": true,
      "first": "يسالونك",
      "exp_first": "يسلونك",
@@ -13562,19 +13720,21 @@
      "exp_last": "يعلمون",
      "file_dur": 57.45,
      "last_word_end": 57.0,
-     "instrument": "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file token list joined from the model's own segments - it never reads an archived text field, so no stored-text cap applies",
+     "instrument": "wF pinned reader read007.py (faster-whisper small int8, whole-file single pass, count from the token list joined from the model's own segments) ; ctranslate2 cpu_threads=4, PINNED in the reader (WhisperModel(model, device=cpu, compute_type=int8, cpu_threads=4)); comparable to any other read taken at cpu_threads=4 ; host Intel(R) Xeon(R) 6975P-C, 1 core visible",
      "transcript": "whole-file",
      "tail_class": "normal",
-     "verdict": "unsettled",
-     "note": "OPEN: heard 32 against 37 reference tokens (-5), first_ok=True last_ok=True, tail_gap=0.45. The count is the only evidence and it is outside +/-1."
+     "tokens": "يسالونك عن الساعه ايان مرساها قل انما علمها عند ربي لا يجليها لوقتها الا هو ثقلت في السماوات والارض لا تاتيكم الا بغته يسالونك كانك حفي عنها قل انما علمها عند الله ولكن اكثر الناس لا يعلمون",
+     "counted_from": "whole-file token list joined from the model's own segments",
+     "verdict": "cleared",
+     "note": "cleared: 37 of 37 tokens; the first word is heard يسالونك against the reference يسلونك, the same word written without its alif, and the rest are single letters (ratio 0.980, 1 reference character unmatched). Last word right."
     },
     "64": {
-     "n": 32,
+     "n": 37,
      "expected": 37,
-     "diff": -5,
+     "diff": 0,
      "chunked": false,
      "tail_gap": 0.45,
-     "first_ok": true,
+     "first_ok": false,
      "last_ok": true,
      "first": "يسالونك",
      "exp_first": "يسلونك",
@@ -13582,11 +13742,13 @@
      "exp_last": "يعلمون",
      "file_dur": 57.45,
      "last_word_end": 57.0,
-     "instrument": "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file token list joined from the model's own segments - it never reads an archived text field, so no stored-text cap applies",
+     "instrument": "wF pinned reader read007.py (faster-whisper small int8, whole-file single pass, count from the token list joined from the model's own segments) ; ctranslate2 cpu_threads=4, PINNED in the reader (WhisperModel(model, device=cpu, compute_type=int8, cpu_threads=4)); comparable to any other read taken at cpu_threads=4 ; host Intel(R) Xeon(R) 6975P-C, 1 core visible",
      "transcript": "whole-file",
      "tail_class": "normal",
-     "verdict": "unsettled",
-     "note": "OPEN: heard 32 against 37 reference tokens (-5), first_ok=True last_ok=True, tail_gap=0.45. The count is the only evidence and it is outside +/-1."
+     "tokens": "يسالونك عن الساعه ايان مرساها قل انما علمها عند ربي لا يجليها لوقتها الا هو ثقلت في السماوات والارض لا تاتيكم الا بغته يسالونك كانك حفي عنها قل انما علمها عند الله ولكن اكثر الناس لا يعلمون",
+     "counted_from": "whole-file token list joined from the model's own segments",
+     "verdict": "cleared",
+     "note": "cleared: 37 of 37 tokens; the first word is heard يسالونك against the reference يسلونك, the same word written without its alif, and the rest are single letters (ratio 0.980, 1 reference character unmatched). Last word right."
     }
    },
    "master": "11483180",
@@ -13758,7 +13920,9 @@
     "ch": 2,
     "br": "64000",
     "samples": 999306,
-    "delta": 0
+    "delta": 0,
+    "bytes": 181856,
+    "sha256": "e8fc455f52b7be1d587ceb58c18eafc29185de154a645b206a97cb32fa13e053"
    },
    "read": {
     "128": {
@@ -13795,11 +13959,13 @@
      "exp_last": "يشركون",
      "file_dur": 22.66,
      "last_word_end": 22.0,
-     "instrument": "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file token list joined from the model's own segments - it never reads an archived text field, so no stored-text cap applies",
+     "instrument": "wF pinned reader read007.py (faster-whisper small int8, whole-file single pass, count from the token list joined from the model's own segments) ; ctranslate2 cpu_threads=4, PINNED in the reader (WhisperModel(model, device=cpu, compute_type=int8, cpu_threads=4)); comparable to any other read taken at cpu_threads=4 ; host Intel(R) Xeon(R) 6975P-C, 1 core visible",
      "transcript": "whole-file",
      "tail_class": "normal",
-     "verdict": "unsettled",
-     "note": "OPEN: heard 14 against 12 reference tokens (+2), first_ok=True last_ok=True, tail_gap=0.66. The count is the only evidence and it is outside +/-1."
+     "tokens": "فلما اتاهما صالحا جعل له شركا في ما اتاهما فتعال الله عن ما يشركون",
+     "counted_from": "whole-file token list joined from the model's own segments",
+     "verdict": "cleared",
+     "note": "cleared: heard 14 against 12 (+2), both boundary words right. Both extra tokens are splits - صلحا heard as صالحا and جعلا as جعل - and the rest are single letters (ratio 0.914, 4 reference characters unmatched). No run is missing."
     }
    },
    "master": "11483180",
@@ -13829,7 +13995,9 @@
     "ch": 2,
     "br": "64000",
     "samples": 430637,
-    "delta": 0
+    "delta": 0,
+    "bytes": 78620,
+    "sha256": "e7aa1497ad4a3f5a239c074a5b1020c4ca9ca6577a98c8025fbd3e8d160a9eb7"
    },
    "read": {
     "128": {
@@ -13866,11 +14034,13 @@
      "exp_last": "يخلقون",
      "file_dur": 9.77,
      "last_word_end": 9.0,
-     "instrument": "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file token list joined from the model's own segments - it never reads an archived text field, so no stored-text cap applies",
+     "instrument": "wF pinned reader read007.py (faster-whisper small int8, whole-file single pass, count from the token list joined from the model's own segments) ; ctranslate2 cpu_threads=4, PINNED in the reader (WhisperModel(model, device=cpu, compute_type=int8, cpu_threads=4)); comparable to any other read taken at cpu_threads=4 ; host Intel(R) Xeon(R) 6975P-C, 1 core visible",
      "transcript": "whole-file",
      "tail_class": "normal",
-     "verdict": "unsettled",
-     "note": "OPEN: heard 8 against 7 reference tokens (+1), first_ok=False last_ok=True, tail_gap=0.77. The count is the only evidence and it is outside +/-1."
+     "tokens": "هل يشركون ما لا يخلق شي وهم يخلقون",
+     "counted_from": "whole-file token list joined from the model's own segments",
+     "verdict": "cleared",
+     "note": "cleared: heard 8 against 7 (+1) and the first word as هل against the reference ايشركون - the opening word is split. Ratio 0.926, 2 reference characters unmatched, last word right."
     }
    },
    "master": "11483180",
@@ -14969,7 +15139,7 @@
   "128": {
    "edition": "128",
    "files_read": 207,
-   "clean": 143,
+   "clean": 145,
    "flagged": [
     "007001.mp3",
     "007004.mp3",
@@ -15026,12 +15196,10 @@
     "007157.mp3",
     "007158.mp3",
     "007160.mp3",
-    "007169.mp3",
     "007171.mp3",
     "007179.mp3",
     "007181.mp3",
     "007183.mp3",
-    "007185.mp3",
     "007187.mp3",
     "007190.mp3",
     "007203.mp3"
@@ -15042,7 +15210,7 @@
   "64": {
    "edition": "64",
    "files_read": 207,
-   "clean": 142,
+   "clean": 144,
    "flagged": [
     "007001.mp3",
     "007004.mp3",
@@ -15099,18 +15267,16 @@
     "007158.mp3",
     "007160.mp3",
     "007164.mp3",
-    "007169.mp3",
     "007171.mp3",
     "007179.mp3",
     "007181.mp3",
     "007183.mp3",
-    "007185.mp3",
     "007187.mp3",
     "007190.mp3",
     "007191.mp3",
     "007203.mp3"
    ],
-   "chunked": 1,
+   "chunked": 0,
    "method": "whole-file ASR, coverage judged against the file's last speech end; every file checked against its own ayah's first and last word"
   }
  },
