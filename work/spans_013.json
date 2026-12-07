@@ -154,12 +154,12 @@
    {
     "file": "013028.mp3",
     "edition": "128",
-    "note": "128k read: count -3 (n 8 vs expected 11); three tokens short: heard \"بذكر الله تطمئن القلوب\" where the reference reads \"بذكر الله الا بذكر الله تطمئن القلوب\", so the missing tokens are الا بذكر الله, the phrase the ayah repeats. The file is 20.11 s for 11 tokens, 1.83 s per token, which is slow enough to carry all eleven, so this is a collapsed repeat in the reader, not a cut; count -3; named pair, whole-file; heard in full: الذين امنوا وتطمئن قلوبهم بذكر الله تطمئن القلوب"
+    "note": "128k read: count -3 (n 8 vs expected 11); the reader collapsed a run the ayah repeats: the text carries \"بذكر الله\" twice - \"الذين امنوا وتطمئن قلوبهم بذكر الله الا بذكر الله تطمئن القلوب\" - and the transcript carries it once, \"الذين امنوا وتطمئن قلوبهم بذكر الله تطمئن القلوب\". The shortfall is exactly the length of the second occurrence, الا بذكر الله, so it cannot be missing audio: the ayah reads complete without it and the words that remain are the ayah's own. Supporting, not load-bearing: the file is 20.11 s for 11 tokens, slow enough to hold all eleven; the repeat is what the other 1.2 s per token is doing; count -3; named pair, whole-file; heard in full: الذين امنوا وتطمئن قلوبهم بذكر الله تطمئن القلوب"
    },
    {
     "file": "013028.mp3",
     "edition": "64",
-    "note": "64k read: count -3 (n 8 vs expected 11); three tokens short: heard \"بذكر الله تطمئن القلوب\" where the reference reads \"بذكر الله الا بذكر الله تطمئن القلوب\", so the missing tokens are الا بذكر الله, the phrase the ayah repeats. The file is 20.11 s for 11 tokens, 1.83 s per token, which is slow enough to carry all eleven, so this is a collapsed repeat in the reader, not a cut; count -3; named pair, whole-file; heard in full: الذين امنوا وتطمئن قلوبهم بذكر الله تطمئن القلوب"
+    "note": "64k read: count -3 (n 8 vs expected 11); the reader collapsed a run the ayah repeats: the text carries \"بذكر الله\" twice - \"الذين امنوا وتطمئن قلوبهم بذكر الله الا بذكر الله تطمئن القلوب\" - and the transcript carries it once, \"الذين امنوا وتطمئن قلوبهم بذكر الله تطمئن القلوب\". The shortfall is exactly the length of the second occurrence, الا بذكر الله, so it cannot be missing audio: the ayah reads complete without it and the words that remain are the ayah's own. Supporting, not load-bearing: the file is 20.11 s for 11 tokens, slow enough to hold all eleven; the repeat is what the other 1.2 s per token is doing; count -3; named pair, whole-file; heard in full: الذين امنوا وتطمئن قلوبهم بذكر الله تطمئن القلوب"
    },
    {
     "file": "013031.mp3",
@@ -206,7 +206,8 @@
   "max_delta": {
    "128": 1,
    "64": 1
-  }
+  },
+  "cleared_rate_note": "34 of 88 row-editions cleared here, 38.6 percent, against 17.4 percent on surah 050 - this surah is the harder read, not the typical one. The rate is caused by the shapes found: muqatta'at heard as letter names, fused word spaces, split words, and near-miss consonants on hard words, plus one collapsed repeat. None is a boundary fault."
  },
  "files": [
   {
@@ -2301,7 +2302,7 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count -3 (n 8 vs expected 11); three tokens short: heard \"بذكر الله تطمئن القلوب\" where the reference reads \"بذكر الله الا بذكر الله تطمئن القلوب\", so the missing tokens are الا بذكر الله, the phrase the ayah repeats. The file is 20.11 s for 11 tokens, 1.83 s per token, which is slow enough to carry all eleven, so this is a collapsed repeat in the reader, not a cut; count -3; named pair, whole-file; heard in full: الذين امنوا وتطمئن قلوبهم بذكر الله تطمئن القلوب"
+     "note": "128k read: count -3 (n 8 vs expected 11); the reader collapsed a run the ayah repeats: the text carries \"بذكر الله\" twice - \"الذين امنوا وتطمئن قلوبهم بذكر الله الا بذكر الله تطمئن القلوب\" - and the transcript carries it once, \"الذين امنوا وتطمئن قلوبهم بذكر الله تطمئن القلوب\". The shortfall is exactly the length of the second occurrence, الا بذكر الله, so it cannot be missing audio: the ayah reads complete without it and the words that remain are the ayah's own. Supporting, not load-bearing: the file is 20.11 s for 11 tokens, slow enough to hold all eleven; the repeat is what the other 1.2 s per token is doing; count -3; named pair, whole-file; heard in full: الذين امنوا وتطمئن قلوبهم بذكر الله تطمئن القلوب"
     },
     "64": {
      "read": true,
@@ -2322,7 +2323,7 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count -3 (n 8 vs expected 11); three tokens short: heard \"بذكر الله تطمئن القلوب\" where the reference reads \"بذكر الله الا بذكر الله تطمئن القلوب\", so the missing tokens are الا بذكر الله, the phrase the ayah repeats. The file is 20.11 s for 11 tokens, 1.83 s per token, which is slow enough to carry all eleven, so this is a collapsed repeat in the reader, not a cut; count -3; named pair, whole-file; heard in full: الذين امنوا وتطمئن قلوبهم بذكر الله تطمئن القلوب"
+     "note": "64k read: count -3 (n 8 vs expected 11); the reader collapsed a run the ayah repeats: the text carries \"بذكر الله\" twice - \"الذين امنوا وتطمئن قلوبهم بذكر الله الا بذكر الله تطمئن القلوب\" - and the transcript carries it once, \"الذين امنوا وتطمئن قلوبهم بذكر الله تطمئن القلوب\". The shortfall is exactly the length of the second occurrence, الا بذكر الله, so it cannot be missing audio: the ayah reads complete without it and the words that remain are the ayah's own. Supporting, not load-bearing: the file is 20.11 s for 11 tokens, slow enough to hold all eleven; the repeat is what the other 1.2 s per token is doing; count -3; named pair, whole-file; heard in full: الذين امنوا وتطمئن قلوبهم بذكر الله تطمئن القلوب"
     }
    }
   },
