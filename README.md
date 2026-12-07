@@ -1312,3 +1312,31 @@ Read this before writing a table.
     recogniser merely spells differently. Every lane grades on this ladder or says in its report that it did not,
     because otherwise a clean in one lane is not a clean in another and the pass rates across surahs are not comparable
     - the same disease as two readers wearing one instrument string.
+
+155. EXIT 20 HAS A NAMED ROW NOW, AND A DISPOSITION IS NOT A DEFECT. (wD's read of spans_009, the first merge after
+    the screen began printing names.) exit 20 lists every row-edition whose positive verdict sits at least 3 counts
+    below the ayah's token count. Until this merge it listed 107 rows and not one of them could be named. wD read the
+    58 undecided row-editions in spans_009 whole-file with word timestamps; one of them, 009117 [128], came out
+    cleared at 22 against 27 and is the first row to enter the list with evidence attached: five reference words
+    carry no heard token, the read opens on the ayah's own first word and closes on its own last word, and the
+    per-token duration is 1.677 s against the 1.508 s median. A collapse that costs 5 of 27 tokens and still leaves
+    the per-token time above the median is a reader collapsing a run of short words, not audio missing from the
+    file. So it is recorded as a reader-collapse in work/exit20_dispositions.json, it is not a re-cut, and it does
+    not block a push. The rule: exit 20 is a disposition list, and a disposition is a finding about the read, the
+    same kind of thing as fusion and split. A row in that list is not thereby an audio defect; an audio defect is a
+    different finding with a different name.
+    Keep this list and the seam class apart in the code. A seam whose frames are voiced on both sides may sit
+    inside a continuous sound, which is an audio question answered by a window or by the owner's ear, and exit 20
+    counts words. A row that lands in both appears in both places with both reasons, and neither one closes the other.
+
+156. A VERDICT CARRIES ITS PROVENANCE, AND INHERITED IS NOT A PASS. (the exit 13 fix, and its residue.) exit 13 used
+    to say 372 row-editions carried a verdict stamped from an edition block, which named a count and no owner. Every
+    positive verdict now carries verdict_source: measured, meaning this tree read it and names the instrument, or
+    inherited, meaning it is carried from an earlier edition with no read of its own here. A row that carries a token
+    list can never be marked inherited, because it could have been measured and the marker is for what this tree
+    cannot measure, not for what nobody has tried yet. An unmarked row has no default, because a default would bless
+    every unmarked row in the corpus at once. The gate prints the split on a line that is not a pass: measured 8,
+    inherited 352, unmarked 12. The 12 are spans_001's 001001 to 001006 in both editions, the rows whose read copy
+    was folded when the double read key was cleared. They are printed as a residue and today they do not fail the
+    line. That is the open item here: the intent was that an unmarked row fails as it did before, and the number to
+    watch until it does is 12.
