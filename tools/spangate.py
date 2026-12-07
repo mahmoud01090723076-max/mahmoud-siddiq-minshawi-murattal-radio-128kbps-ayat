@@ -869,7 +869,8 @@ def main():
     # as a second path and reported as "1 file(s) could not be opened or parsed" while the
     # real table PASSed above it. An argument the tool does not understand is refused by
     # name, never treated as input.
-    KNOWN = ('--require-reads', '--require-provenance', '--require-first-token')
+    KNOWN = ('--require-reads', '--require-provenance', '--require-first-token',
+             '--require-evidence', '--require-tailfit')
     unknown = [a for a in av if a.startswith('-') and a not in KNOWN]
     if unknown:
         print('FAIL: unknown flag(s) %s' % ' '.join(unknown))
@@ -948,6 +949,13 @@ def main():
     if prov_required and n_prov:
         print('FAIL: %d row(s) carry a count with no named instrument or transcript' % n_prov)
         return 2
+    tf = tailfit_rows(paths) if '--require-tailfit' in sys.argv else []
+    if tf:
+        print('FAIL: %d row(s) report a tail gap longer than the file itself:' % len(tf))
+        for t, f, ed, n, exp, diff, tg, dur, v in tf:
+            print('   %s %s [%s] count %s expected %s diff %s tail_gap %s file %s s verdict %s'
+                  % (t, f, ed, n, exp, diff, tg, dur, v))
+        return 4
     nr = noreader_rows(paths) if '--require-evidence' in sys.argv else []
     if nr:
         print('FAIL: %d row(s) carry a count and a positive verdict with no reader behind it:' % len(nr))
@@ -958,6 +966,47 @@ def main():
         print('FAIL: %d file(s) carry no usable per-row read record, and --require-reads was given' % noread)
         return 2
     return 1 if (files_shape or files_judge or files_both) else 0
+
+
+# ---------------------------------------------------------------- arithmetic that cannot hold
+# A tail gap says how far the last speech sits from the end of the file. A gap longer than
+# the file is impossible for the file the instrument was reading, whatever the audio says.
+# A recogniser loop inflates the heard count and drags the computed end of speech past the
+# file end, so this is the fingerprint of a loop, not a boundary fault - and it needs no
+# listening, no class count and no second instrument: the row already carries both numbers.
+def tailfit_rows(paths):
+    bad = []
+    for path in paths:
+        try:
+            doc = json.load(open(path))
+        except Exception:
+            continue
+        for r in doc.get('files') or []:
+            name = r.get('file', '?')
+            dur = r.get('duration_s')
+            if dur is None and r.get('end_s') is not None and r.get('start_s') is not None:
+                dur = float(r['end_s']) - float(r['start_s'])
+            if not dur:
+                continue
+            blocks = []
+            if isinstance(r.get('read_counts'), dict):
+                blocks = list(r['read_counts'].items())
+            elif isinstance(r.get('read'), dict):
+                blocks = [(doc.get('edition', 'row'), r['read'])]
+            else:
+                blocks = [(ed, r[ed].get('read')) for ed in ('128', '64')
+                          if isinstance(r.get(ed), dict) and isinstance(r[ed].get('read'), dict)]
+            for ed, blk in blocks:
+                if not isinstance(blk, dict):
+                    continue
+                tg = blk.get('tail_gap')
+                if tg is None:
+                    continue
+                if abs(float(tg)) > float(dur):
+                    bad.append((os.path.basename(path), name, ed, blk.get('heard_words'),
+                                blk.get('expected_tokens'), blk.get('diff'), float(tg), float(dur),
+                                blk.get('verdict')))
+    return bad
 
 
 # ---------------------------------------------------------------- evidence that is not evidence
