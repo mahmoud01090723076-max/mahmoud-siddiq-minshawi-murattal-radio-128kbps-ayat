@@ -477,5 +477,41 @@
  "master_refs": {
   "68": "11483208"
  },
- "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured."
+ "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured.",
+ "read_by_edition": {
+  "128": {
+   "edition": "128",
+   "files_read": 7,
+   "clean": 6,
+   "flagged": [
+    "114003.mp3"
+   ],
+   "chunked": 0,
+   "truncated": 0,
+   "hard_fail": [],
+   "adjudicated": {
+    "114006.mp3": "whole-file read of the re-cut 114006 hears \"من الجنه والناس صدق الله العظيم\": the ayah followed by the closing phrase, last word end 9.72 vs last speech end 10.11, file 10.49 s; closing line retained deliberately (final file of the mushaf)"
+   },
+   "method": "whole-file ASR (faster-whisper small int8, unprompted, word timestamps); coverage judged against the file's last speech end, not its duration (tolerance 0.5 s)",
+   "flagged_note": "flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated; 114006 re-read after the closing-line override",
+   "_source": "128k repo"
+  },
+  "64": {
+   "edition": "64",
+   "files_read": 7,
+   "clean": 6,
+   "flagged": [
+    "114003.mp3"
+   ],
+   "chunked": 0,
+   "truncated": 0,
+   "hard_fail": [],
+   "adjudicated": {
+    "114006.mp3": "whole-file read of the re-cut 114006 hears \"من الجنه والناس صدق الله العظيم\": the ayah followed by the closing phrase, last word end 9.70 vs last speech end 10.11, file 10.49 s; closing line retained deliberately (final file of the mushaf)"
+   },
+   "method": "whole-file ASR (faster-whisper small int8, unprompted, word timestamps); coverage judged against the file's last speech end, not its duration (tolerance 0.5 s)",
+   "flagged_note": "flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated; 114006 re-read after the closing-line override",
+   "_source": "128k repo"
+  }
+ }
 }
