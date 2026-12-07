@@ -4196,5 +4196,7 @@
  ],
  "clearance_note": "the coverage refusal set is 056:008, 056:009, 056:027, 056:041 - six clearances in this file are boundary clearances (six heads and one tail) and four are coverage clearances; the set looked like four in the loose assignment only because clearing 008 and 009 moved the wall onto 027 and 041. Every one of the four is cured by a 1.2 s lead-in read of the same block span. Instrument for every read in this file: asrblock.ASR(model=small, compute_type=int8, cpu_threads=4), vad_filter=False, master /tmp/minshawi-parts/12169441.m4a, sha256 recorded by fetchpart; the lead-in window of each entry is its leadin_span, so every clearance can be re-run from this file alone. A larger model was tried first and does not fit the machine: medium int8 loads and is OOM-killed during the first transcribe (1.9 GB RAM, kernel oom-kill at anon-rss 1.90 GB).",
  "supersedes": "the earlier part-61 table (97 surah-56 rows) recorded a cut whose files were never published; this table is the cut that was published, 145 rows, with the clearances in work/clearances_p61.json",
- "previous_row_count": 97
+ "previous_row_count": 97,
+ "retired": true,
+ "retired_note": "Retired 2026-12-07 as a tombstone. This file is the cut run's own output for part 61: 145 rows produced when the part was cut. Every one of those pairs now has a real row in the per-surah tables - spans_055 (23), spans_056 (97) and spans_057 (25) - so this file covers nothing the tree does not already hold, and while it stayed counted the tree reported 145 pairs twice. It is kept, not deleted: it is the only record of what the cutter produced for that part, and the day someone questions a boundary in spans_056 this file is the evidence. No gate line counts its rows."
 }

@@ -139,6 +139,8 @@ def key_defects(repo):
     both, mixed = [], []
     for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
         d = json.load(open(tbl))
+        if d.get('retired'):
+            continue
         name = os.path.basename(tbl)
         kinds = collections.Counter()
         for r in d.get('files') or []:
@@ -162,6 +164,8 @@ def scan_row_editions(repo):
     for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
         name = os.path.basename(tbl)
         d = json.load(open(tbl))
+        if d.get('retired'):
+            continue
         parts = set()
         for r in d.get('files') or []:
             if isinstance(r.get('part'), int):
@@ -201,6 +205,8 @@ def part_stamps(repo, closed):
     # attribute by the row's own part, not the table's name
     for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
         d = json.load(open(tbl))
+        if d.get('retired'):
+            continue
         for r in d.get('files') or []:
             p = r.get('part')
             if p not in closed:
@@ -303,6 +309,18 @@ def gate(repo):
     import subprocess
     global _HELD_OVERRIDE
     ref = sys.argv[sys.argv.index('--against') + 1] if '--against' in sys.argv else 'origin/main'
+
+    retired = []
+    for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+        try:
+            d = json.load(open(tbl))
+        except Exception:
+            continue
+        if d.get('retired'):
+            retired.append('%s (%d rows)' % (os.path.basename(tbl), len(d.get('files') or [])))
+    if retired:
+        print('GATE retired table(s), kept as record and not counted by any line below: %s'
+              % ', '.join(retired))
 
     def ref_json(name):
         """Read tools/<name> from the --against ref, not from the worktree. A gate assembled from a branch's
@@ -470,6 +488,8 @@ def gate(repo):
     import hashlib
     for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
         d = json.load(open(tbl))
+        if d.get('retired'):
+            continue
         note = str(d.get('edition_note') or '')
         if 're-encod' not in note and 'reencod' not in note:
             continue
@@ -512,6 +532,8 @@ def gate(repo):
     import re as _re
     for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
         d = json.load(open(tbl))
+        if d.get('retired'):
+            continue
         for r in d.get('files') or []:
             b = r.get('read_counts') or r.get('read') or {}
             for ed in ('128', '64'):
@@ -644,6 +666,8 @@ def gate(repo):
     no_n_unexam = collections.Counter()
     for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
         d = json.load(open(tbl))
+        if d.get('retired'):
+            continue
         for r in d.get('files') or []:
             for ed in ('128', '64'):
                 b = row_block(r, ed)
@@ -684,6 +708,8 @@ def gate(repo):
     key_split = []
     for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
         d = json.load(open(tbl))
+        if d.get('retired'):
+            continue
         name = os.path.basename(tbl)
         # the key is compared by NAME, never by type: spans_016 and spans_027 carry a top-level "read"
         # that is a LIST of two edition blocks, and a type check would skip exactly the two tables whose
@@ -735,6 +761,8 @@ def gate(repo):
     hdr_unverifiable = []
     for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
         d = json.load(open(tbl))
+        if d.get('retired'):
+            continue
         name = os.path.basename(tbl)
         rows = d.get('files') or []
         for ed in ('128', '64'):
@@ -806,6 +834,8 @@ def gate(repo):
     br_bad = []
     for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
         d = json.load(open(tbl))
+        if d.get('retired'):
+            continue
         for r in d.get('files') or []:
             b = r.get('read_counts') or r.get('read') or {}
             for ed, want in (('128', '128000'), ('64', '64000')):
@@ -830,6 +860,8 @@ def gate(repo):
     contra = []
     for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
         d = json.load(open(tbl))
+        if d.get('retired'):
+            continue
         for r in d.get('files') or []:
             b = r.get('read_counts') or r.get('read') or {}
             for ed in ('128', '64'):
@@ -943,6 +975,8 @@ def gate(repo):
     for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
         name = os.path.basename(tbl)
         d = json.load(open(tbl))
+        if d.get('retired'):
+            continue
         per = collections.Counter()
         for r in d.get('files') or []:
             f = str(r.get('file') or '')
@@ -1011,6 +1045,8 @@ def gate(repo):
         n_on = 0
         for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
             d = json.load(open(tbl))
+            if d.get('retired'):
+                continue
             for r in d.get('files') or []:
                 f = str(r.get('file') or '')
                 try:
@@ -1046,6 +1082,8 @@ def gate(repo):
     wrong = []
     for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
         d = json.load(open(tbl))
+        if d.get('retired'):
+            continue
         nm = os.path.basename(tbl)
         for r in d.get('files') or []:
             for ed in ('128', '64'):
@@ -1107,6 +1145,8 @@ def gate(repo):
     if os.path.exists(ttok):
         for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
             d = json.load(open(tbl))
+            if d.get('retired'):
+                continue
             name = os.path.basename(tbl)
             for r in d.get('files') or []:
                 f = str(r.get('file') or '')
@@ -1142,6 +1182,8 @@ def gate(repo):
     resets, gaps, unchecked, boundaries = [], [], [], 0
     for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
         d = json.load(open(tbl))
+        if d.get('retired'):
+            continue
         name = os.path.basename(tbl)
         prev = None
         for r in d.get('files') or []:
@@ -1184,6 +1226,8 @@ def gate(repo):
     ed_div, ed_compared, ed_var, ed_uncomparable = [], 0, [], []
     for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
         d = json.load(open(tbl))
+        if d.get('retired'):
+            continue
         name = os.path.basename(tbl)
         for r in d.get('files') or []:
             a, b = r.get('128'), r.get('64')
