@@ -446,6 +446,7 @@ def main():
     print('CANONICAL transcript=<whole-file|windowed|truncated + which transcript>  aliases counted_from, source')
     print('CANONICAL n=<heard words>  aliases heard_words; expected=<tokens>  aliases expected_tokens')
     print('CANONICAL note=<what was examined and what it showed>  a cleared verdict needs this, a template does not count')
+    print('TEMPLATE  a cleared note that is a generic phrase, or the identical note on 10 or more rows in one table, is not a clearance')
     print('VERDICTS  %s  (unexamined never satisfies a clean-required check)' % ', '.join(sorted(VERDICTS)))
     print('CLEARED   note must name an evidence class: whole-file, re-read, named pair, fused/duplicated, window, waveform, cache, strict-edge/tail')
     print('CLEAN     must state its transcript (whole-file eligible, windowed or truncated not) and the instrument that produced the count')
@@ -474,6 +475,27 @@ def main():
 
 def mergecheck_mode(repo, tip, scope):
     bad = 0
+    # resolve the comparison base ourselves and print it. A stale origin/main ref answers
+    # about the wrong input and looks exactly like a pass; a missing one prints nothing.
+    fr = subprocess.run(['git', '-C', repo, 'fetch', '-q', 'origin', '+refs/heads/main:refs/remotes/origin/main'],
+                        capture_output=True, text=True)
+    if fr.returncode != 0:
+        print('FAIL: could not fetch origin/main into %s: %s' % (repo, fr.stderr.strip()[:200]))
+        return 1
+    base = subprocess.run(['git', '-C', repo, 'rev-parse', 'origin/main'],
+                          capture_output=True, text=True)
+    if base.returncode != 0 or not base.stdout.strip():
+        print('FAIL: origin/main does not resolve in %s after an explicit fetch' % repo)
+        return 1
+    base_sha = base.stdout.strip()
+    remote = subprocess.run(['git', '-C', repo, 'ls-remote', 'origin', 'refs/heads/main'],
+                            capture_output=True, text=True).stdout.split()
+    remote_sha = remote[0] if remote else ''
+    print('  base compared against: origin/main %s, remote %s%s'
+          % (base_sha[:12], remote_sha[:12] or 'UNREADABLE',
+             '' if (remote_sha and remote_sha == base_sha) else '  MISMATCH - the local ref is not the remote'))
+    if remote_sha and remote_sha != base_sha:
+        bad += 1
     r = subprocess.run(['git', '-C', repo, 'rev-list', '--count', tip + '..origin/main'],
                        capture_output=True, text=True)
     if r.returncode != 0:
