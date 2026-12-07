@@ -4,6 +4,23 @@ Cuts one surah per ayah from a Minshawi master (Egyptian Quran Radio, 48 kHz) in
 44100 Hz files for both editions. No transcription text ever becomes a boundary:
 boundaries are the midpoints of measured quiet runs.
 
+## ASR runtime
+
+The reader pins `cpu_threads=4` in `tools/asrblock.py`. ctranslate2 resolves the default
+`cpu_threads=0` to a thread count it derives itself and it does not honour the container
+cgroup: on a box where `nproc`, `os.cpu_count()` and `sched_getaffinity` all reported 1, a
+two-second decode ran at a peak of 5 threads. The resolved number varies by host even
+between identical CPU models, and thread count changes floating-point reduction order, so
+an unpinned count is comparable to nothing.
+
+Two counts may be compared only when `cpu_threads`, the CPU model, `faster_whisper`,
+`ctranslate2` and the weights hash all match; otherwise the comparison is unversioned and
+refused. Record all five in the instrument string of every read.
+
+The two editions are two encodes of the same cut, so their counts differ by construction.
+Judge each edition against the reference on its own encode; never use one edition as
+corroboration for the other.
+
 ## CLI
 
     python3 tools/cut_surah.py --ref 11483208 --surah 108 --t0 1440.630 --t1 1462.575 \
