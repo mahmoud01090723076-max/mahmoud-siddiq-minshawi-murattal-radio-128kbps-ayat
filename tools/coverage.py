@@ -274,7 +274,11 @@ def gate(repo):
     for _p, _h in [(repo, _h1)] + [(o, _head(o)) for o in _others]:
         _m = subprocess.run(['git', '-C', _p, 'rev-parse', '--short', 'origin/main'],
                             capture_output=True, text=True).stdout.strip()
-        if _m and _m != _h:
+        # parked means main is not behind this HEAD: a branch that is ahead of main is a branch, not a
+        # stale clone, and gating a branch is the normal use of this tool
+        _anc = subprocess.run(['git', '-C', _p, 'merge-base', '--is-ancestor', 'origin/main', 'HEAD'],
+                              capture_output=True).returncode == 0
+        if _m and _m != _h and not _anc:
             _parked.append('%s at %s, origin/main %s' % (_p, _h, _m))
     if _parked:
         print('GATE warning this gate is running on a tree that is not at main: %s' % '; '.join(_parked))
@@ -944,6 +948,31 @@ def gate(repo):
     else:
         print('GATE repeated ayahs: tools/text_tokens.json is missing, so the repeated-ayah census could '
               'not run')
+
+    # two call sites that both transcribe and each pass their own arguments are a divergence waiting to
+    # happen, and it happened: mainread.py passed no vad_filter (library default False) while another
+    # reader passed True, and no line in the tree compared them. Every transcribe() call site is printed
+    # with the vad_filter it passes, and two different answers is a failure, not a note.
+    import re as _re3
+    calls = []
+    for f in sorted(glob.glob(os.path.join(repo, 'tools', '*.py'))):
+        try:
+            src = open(f, encoding='utf-8').read().splitlines()
+        except Exception:
+            continue
+        for i, line in enumerate(src, 1):
+            if 'transcribe(' not in line or line.strip().startswith('#'):
+                continue
+            m = _re3.search(r'vad_filter\s*=\s*(True|False)', line)
+            calls.append((os.path.basename(f), i, m.group(1) if m else 'not passed (library default)'))
+    if calls:
+        vals = {c[2] for c in calls}
+        print('GATE transcribe call sites: %s' % '; '.join('%s:%d %s' % c for c in calls))
+        if len(vals) > 1:
+            print('GATE FAIL exit 23: the tree transcribes with %d different vad_filter settings: %s. Two '
+                  'readers that disagree produce reads that are not comparable, and no other line here '
+                  'would see it' % (len(vals), ' / '.join(sorted(vals))))
+            rc = rc or 23
 
     # wD found a count taken from a 160-character excerpt: 009040 read 33 where the ayah has 43, because
     # the excerpt stopped mid-ayah. The excerpt field itself is not in the tree, so the check cannot look
