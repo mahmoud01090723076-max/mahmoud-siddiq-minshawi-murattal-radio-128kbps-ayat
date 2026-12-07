@@ -263,7 +263,11 @@ The masters are 48000 Hz from misrquran.gov.eg.
     those three tables: 724 of 736 rows carry a first heard token, against a zero an hour earlier.
     What did not move is the row's expected side: none of the 736 carries first_expected, so a
     coverage census that requires both tokens in the row still counts them as recorded-not-measured.
-    Two different questions, and a table can answer one while leaving the other open.
+    Two different questions, and a table can answer one while leaving the other open. Screenable
+    and measured are different properties: a row is screenable when a boundary test can be run on it
+    from whatever sources exist at test time, and measured when the row itself carries both sides.
+    A row can be screenable and unmeasured, which is exactly the state those 736 were in for an
+    hour, and the census counts the second.
 
 59. A row can be cleared while one of its instruments is declared unusable, and that is a state worth
     naming rather than folding into the verdict. 025018 was read twice on identical audio and the two
