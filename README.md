@@ -1890,3 +1890,23 @@ Read this before writing a table.
     instrument naming its method and its numbers, a tail gap with its measurement, the edge words it compared, a
     level or a per-token measurement, or an owner message id - and on today's tree it fails 0 of 3212 cleared
     row-editions: 2639 cite in the note, 573 in a field.
+
+196. A DUPLICATED PHRASE IN A TAIL WINDOW IS EVIDENCE ABOUT THE WINDOW BEFORE IT IS EVIDENCE ABOUT THE RECITATION.
+    (main, 2026-12-08, after 006044[64].) The tail read of 006044[64] covered 28.78 s of a 30.2 s file, the least room
+    any row in this build gives, and it transcribed "بغته اخذناهم بغته" twice. A single pass over the whole file hears it
+    once. The duplicate was the stitcher's overlap logic doubling a phrase at the seam, not something the reciter did, and
+    it was caught only by re-reading whole-file. So: when a tail window covers most of its file, a repeated phrase is a
+    property of the window first. Re-read the whole file before a duplicate is written on a row as a finding, and when the
+    two disagree the whole-file read is the one that stands. The same rule covers the reverse error: a fusion at a window
+    edge (نسوا+ما heard as نسوما in that same row) is also a window property until the whole-file read agrees.
+
+    The rule has four worked cases behind it, all from one night (main, 2026-12-08). A tail-window read of five rows
+    produced five "continuation" findings: four tokens heard beyond the last stored token on 005016, eleven on 006014[64],
+    five on 006046[64], four on 033052[64]. The whole-file reads dissolved most of them. 006014[64]'s eleven were a seam
+    artefact and its whole-file read hears 24 of 24. 006046[64]'s five were a fusion (ثم+هم heard as ثمهم) misread as a
+    surplus. 033052[64] was genuinely short, 19 against 25, and the whole-file read hears 25 of 25. 005016 is the only
+    real truncation, and its whole-file read also loops - the phrase ويخرجهم من الظلمات الي النور twice, five of eighteen
+    positions repeated, which is why n is 18 on the strength of the repetition being partial and the span being too short
+    for a second full recitation. Two of four were window artefacts, one was a fusion, one was real. A window that
+    manufactures findings three times in one night is a window to check before a row is written, and that is what the rule
+    above now requires.
