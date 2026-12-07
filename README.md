@@ -62,3 +62,16 @@ The masters are 48000 Hz from misrquran.gov.eg.
     last_heard/last_expected and first/exp_first/last/exp_last - and normalises
     internally. New tables use the canonical four. No table is rewritten for
     spelling alone.
+
+31. "missing necessary objects" on a push is almost never the commit. It is a
+    stale shallow base: the worktree is depth-1 and the commit was made against a
+    tip fetched minutes earlier. Refetch, recommit on the current tip, push.
+    Never force.
+
+32. A generated table that lives only in an unpushed commit can vanish. Keep
+    every generated table's ledger outside the worktree, or its loss is
+    permanent. Regenerate from the ledger, never from memory.
+
+33. A surah table is proved by arithmetic, not by the envelope: its files must
+    fill the gap between the previous surah's last row end and the next surah's
+    first row start, with nothing missing and nothing counted twice.
