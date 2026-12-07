@@ -156,6 +156,7 @@ def load_counts(repo):
 
 
 _HELD_OVERRIDE = None
+_HELD_TREE = None
 
 
 def held_out(repo):
@@ -164,7 +165,10 @@ def held_out(repo):
     tools/held_out.json names them with the reason. A part held out is printed as held, not closed and
     not open, so the count cannot claim a part whose audio is known wrong - the same absence-reads-as-
     health failure this file exists to prevent."""
-    if _HELD_OVERRIDE is not None:
+    # the override is this tree's tools/held_out.json, read from the --against ref. Lending it to another
+    # repo compares a set held by one tree's list against a set held by another's, which is a false
+    # comparison and worse than a gap: the other clone's own list is read instead.
+    if _HELD_OVERRIDE is not None and os.path.abspath(repo) == os.path.abspath(_HELD_TREE):
         return _HELD_OVERRIDE
     path = os.path.join(repo, 'tools', 'held_out.json')
     if not os.path.exists(path):
@@ -255,6 +259,8 @@ def gate(repo):
         return 5
     counts = counts_raw['ayah_count']
     _HELD_OVERRIDE = held_raw.get('parts') or {}
+    global _HELD_TREE
+    _HELD_TREE = repo
     print('GATE maps: map.json from %s, ayah_counts.json from %s, held_out.json from %s (%d held part(s))'
           % (src_map, src_counts, src_held, len(_HELD_OVERRIDE)))
     # --other compares two working trees, so it means nothing unless both are checked out at main. Print
@@ -430,6 +436,8 @@ def gate(repo):
     # was never re-encoded fails it too
     bad_hash = []
     unchecked = 0
+    unchecked_nosha = 0
+    unchecked_noed = 0
     import re as _re
     for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
         d = json.load(open(tbl))
@@ -447,10 +455,10 @@ def gate(repo):
                         if isinstance(v2, int) and ('byte' in k2.lower() or 'size' in k2.lower()):
                             want_sz = v2
                 if not want_sha and not want_sz:
-                    unchecked += 1
+                    unchecked_nosha += 1
                     continue
                 if not checkable(ed):
-                    unchecked += 1
+                    unchecked_noed += 1
                     continue
                 path = audio_path(r['file'], ed)
                 if not os.path.exists(path):
@@ -464,12 +472,14 @@ def gate(repo):
                     if h != want_sha:
                         bad_hash.append((r['file'], ed, 'sha ' + h[:16], want_sha[:16]))
     if bad_hash:
-        print('GATE FAIL %d file(s) do not match the sha256/size their row records (%d row-editions could not be checked, no sha recorded):' % (len(bad_hash), unchecked))
+        print('GATE FAIL %d file(s) do not match the sha256/size their row records (%d row-editions could not be checked: %d record no sha, %d name an edition this clone does not hold):' % (len(bad_hash), unchecked_nosha + unchecked_noed, unchecked_nosha, unchecked_noed))
         for k, ed, got, want in bad_hash[:20]:
             print('   %s [%s] file has %s, row records %s' % (k, ed, got, want))
         rc = rc or 8
     else:
-        print('GATE ok every row that records a sha256 or a size matches its file (%d row-editions could not be checked: no sha recorded)' % unchecked)
+        print('GATE ok every row that records a sha256 or a size matches its file')
+        print('GATE not checked %d row-edition(s): %d record no sha and no size, %d name an edition this '
+              'clone does not hold and no --other was given' % (unchecked_nosha + unchecked_noed, unchecked_nosha, unchecked_noed))
     # a verdict with nothing behind it is a claim, not a measurement: no count, no tokens or transcript,
     # no named instrument. And an instrument string is not evidence when the note says the block's counts
     # were copied onto the row. Both are counted per row-edition and printed as a list that sums to its
@@ -948,6 +958,45 @@ def gate(repo):
     else:
         print('GATE repeated ayahs: tools/text_tokens.json is missing, so the repeated-ayah census could '
               'not run')
+
+    # a key that lands in the wrong block is invisible to every name-based check: the name is right, the
+    # block is wrong, and a reader that looks in the right block sees nothing. wI's --placement pass put 14
+    # placement lines into the audio blocks as well as the read blocks, because every row carries 128 and 64
+    # keys in both places. This compares the key sets, not the names.
+    # only keys that have no meaning in an audio block: 'note' and 'read' are legitimate in both places,
+    # and counting them made this line report 2728 rows, which is a line nobody can act on
+    # Some tables legitimately keep heard_words, diff and expected_tokens in the audio block (spans_039 does
+    # for all 39 rows), so this list holds only the keys that have no meaning in an audio block at all.
+    READ_KEYS = {'placement', 'instrument', 'transcript', 'verdict', 'first_heard', 'last_heard',
+                 'first_expected', 'last_expected'}
+    # 'br' is recorded inside read blocks on 668 rows as the bitrate that was read, so it is not a signal;
+    # these are the keys that have no meaning in a read block
+    AUDIO_KEYS = {'sr', 'ch', 'samples', 'delta', 'samples_44100_plan', 'sample_rate', 'channels'}
+    wrong = []
+    for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+        d = json.load(open(tbl))
+        nm = os.path.basename(tbl)
+        for r in d.get('files') or []:
+            for ed in ('128', '64'):
+                ab = r.get(ed)
+                if isinstance(ab, dict):
+                    bad = sorted(set(ab) & READ_KEYS)
+                    if bad:
+                        wrong.append((nm, r.get('file'), ed, 'audio block holds read key(s) %s' % ', '.join(bad)))
+                for k in ('read_counts', 'read'):
+                    v = r.get(k)
+                    if isinstance(v, dict) and isinstance(v.get(ed), dict):
+                        bad = sorted(set(v[ed]) & AUDIO_KEYS)
+                        if bad:
+                            wrong.append((nm, r.get('file'), ed, 'read block holds audio key(s) %s' % ', '.join(bad)))
+    if wrong:
+        print('GATE FAIL exit 24: %d row-edition(s) carry a key in the wrong block (the name is right, the '
+              'block is not, so a reader of the right block sees nothing):' % len(wrong))
+        for x in wrong[:10]:
+            print('   %-24s %s [%s] %s' % x)
+        rc = rc or 24
+    else:
+        print('GATE ok no read key sits in an audio block and no audio key in a read block')
 
     # two call sites that both transcribe and each pass their own arguments are a divergence waiting to
     # happen, and it happened: mainread.py passed no vad_filter (library default False) while another
