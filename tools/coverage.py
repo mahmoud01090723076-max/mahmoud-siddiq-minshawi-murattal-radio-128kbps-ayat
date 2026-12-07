@@ -215,6 +215,8 @@ def gate(repo):
             for ed, want in (('128', '128000'), ('64', '64000')):
                 blk = b.get(ed)
                 if not isinstance(blk, dict):
+                    blk = r.get(ed) if isinstance(r.get(ed), dict) else None
+                if not isinstance(blk, dict):
                     continue
                 got = blk.get('br') or blk.get('bit_rate') or blk.get('audio_bit_rate')
                 if got is None:
