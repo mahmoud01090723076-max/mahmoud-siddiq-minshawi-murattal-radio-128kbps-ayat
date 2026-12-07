@@ -825,3 +825,20 @@ Rule: lone shortfall, re-read; paired shortfall with a long neighbour, re-cut; l
 check the transcript for a repeat before anything else. This is the same failure as a flat
 threshold on a length-dependent quantity, in the opposite direction - treating a one-sided
 number as if it were structural.
+
+## A derived field is a cache
+
+The sample gate on 007 and 008 reported one file out by 442,763 samples - about ten seconds on a
+ten-second file. The audio was fine: 007092 is 424,463 samples against its span's 424,462, one
+sample out. The gate had read a convenience "samples" field in the span row that disagreed with
+that same row's start and end.
+
+The shape is worth separating from the ratio failures. Here nothing was wrong with the
+threshold or the measurement; the row carried the truth in start_s and end_s and a derived field
+beside them said something else. A derived field is a cache, and a cache that disagrees with its
+source is wrong by definition. So a check computes from start_s and end_s, and reads "samples"
+only to compare the two: if they disagree, the disagreement is the finding and it is reported as
+a span-row defect, not as a file defect.
+
+That is the sixth instrument of the night to fail, and like the other five it failed by trusting
+a number instead of the measurement the number came from.
