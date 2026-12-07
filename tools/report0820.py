@@ -240,3 +240,39 @@ nof = [s for s in range(1, 115) if mp3_by_surah.get(s, 0) == 0]
 print('   mp3 files on main: %d; canonical ayat: %d; gap: %d' % (tot_mp3, tot_ayat, tot_ayat - tot_mp3))
 print('   surahs with no mp3 at all (%d): %s' % (len(nof), ', '.join(str(x) for x in nof)))
 print('   049011|012 negative: reference-level, not file-level - tools/test_legal_head.py builds it from CS.TEXT[49], the token reference, so it keeps its force while part 58 is unbuilt')
+
+print()
+print('7. TAIL GAP, wG band (+1.0 s / -3.0 s), from tools/spangate.py --require-tailfit on every table')
+paths = sorted(glob.glob('work/spans_*.json'))
+tf = spangate.tailfit_rows(paths)
+tot = tg = 0
+for p_ in paths:
+    d = json.load(open(p_))
+    for r in d.get('files') or []:
+        for blk in (r.get('read_counts') or {}).values():
+            if isinstance(blk, dict):
+                tot += 1
+                if blk.get('tail_gap') is not None:
+                    tg += 1
+print('   row-editions with a read record: %d; with a tail_gap: %d; outside the band: %d' % (tot, tg, len(tf)))
+for t, f, ed, n, exp, diff, gap, dur, v in tf:
+    print('      %-22s %s [%s] %s heard %s expected %s tail_gap %s file %.3f s' % (t, f, ed, v, n, exp, gap, dur))
+cl = [x for x in tf if x[8] == 'cleared']
+print('   of those, marked CLEARED while the read shows the loop fingerprint: %d' % len(cl))
+for t, f, ed, n, exp, diff, gap, dur, v in cl:
+    print('      %-22s %s [%s] %s vs %s tail_gap %s' % (t, f, ed, n, exp, gap))
+to = spangate.tailout_rows(paths)
+print('   rows whose last word is timestamped after the file end, so the last-word coverage'
+      ' argument is unavailable on them: %d of %d with a tail_gap (%.1f%%)' % (len(to), tg, 100.0 * len(to) / tg))
+print('   LIMIT: those durations are the plan spans (end_s minus start_s) in the tables, not measured on disk.'
+      ' wG measured 89 of 679 on disk in parts 019-024; same class, different denominator.')
+
+print()
+print('8. VERDICTS WITH NO READER BEHIND THEM, tools/spangate.py --require-evidence')
+nr = spangate.noreader_rows(paths)
+print('   rows carrying a count and a positive verdict with no reader named: %d' % len(nr))
+by = collections.Counter(t for t, f, ed, v, tr in nr)
+for t, c in by.most_common():
+    print('      %-22s %d' % (t, c))
+print('   005-style unexamined rows are outside this class by design: a read that ran and kept no'
+      ' evidence is a different fault from a verdict that looks decided.')
