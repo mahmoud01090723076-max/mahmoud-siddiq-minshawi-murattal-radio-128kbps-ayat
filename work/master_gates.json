@@ -1,0 +1,2820 @@
+{
+ "note": "Minshawi master-gate record, built by tools/mastergates.py. Three groups per part: gated with numbers, rejected with no duration recorded after the re-fetch, and cut from with no duration recorded. A part in the third group is not a defect in its own right; it is a part whose master duration cannot be shown to have been checked, which is the state rule 151 exists to make visible.",
+ "tolerance_s": 2.0,
+ "how_looked": {
+  "blocks_tried": [
+   "masters",
+   "master_files",
+   "master",
+   "master_check"
+  ],
+  "duration_fields_tried": [
+   "duration_s",
+   "decoded_s",
+   "catalogue_s",
+   "catalogue",
+   "duration_diff_s",
+   "dur_s"
+  ],
+  "ledger": "tools/master_check.json masters{}",
+  "rejection": "refus|truncat|short fetch|came back at|arrived at \\d|re-?fetch|retry"
+ },
+ "counts": {
+  "gated": 1,
+  "rejected_then_resolved": 19,
+  "no_duration_recorded": 47
+ },
+ "groups": {
+  "gated": [
+   58
+  ],
+  "rejected_then_resolved": [
+   12,
+   14,
+   15,
+   16,
+   20,
+   31,
+   32,
+   33,
+   37,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   67,
+   68
+  ],
+  "no_duration_recorded": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   13,
+   17,
+   18,
+   19,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   30,
+   34,
+   35,
+   36,
+   38,
+   39,
+   40,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66
+  ]
+ },
+ "parts": {
+  "1": {
+   "part": 1,
+   "refs": [
+    "11483193"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_001.json",
+    "spans_002.json"
+   ],
+   "instruments": [
+    "energy pass: readcheck.duration + readcheck.last_speech on the delivered mp3 (10 ms RMS en",
+    "readcheck.read_file (tools/ main, whole-file pass; tokens from the full transcript)",
+    "readcheck.read_file (tools/ main, windowed fallback; tokens from the windowed transcript)",
+    "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens fr",
+    "tools/readcheck.py read_file (repo reader; faster-whisper 1.2.1, ctranslate2 4.9.2, model "
+   ],
+   "names_loop_param": false,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "2": {
+   "part": 2,
+   "refs": [
+    "11483217"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_002.json"
+   ],
+   "instruments": [
+    "readcheck.read_file (tools/ main, whole-file pass; tokens from the full transcript)",
+    "readcheck.read_file (tools/ main, windowed fallback; tokens from the windowed transcript)",
+    "tools/readcheck.py read_file (repo reader; faster-whisper 1.2.1, ctranslate2 4.9.2, model "
+   ],
+   "names_loop_param": false,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "3": {
+   "part": 3,
+   "refs": [
+    "11483171"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_002.json"
+   ],
+   "instruments": [
+    "energy pass: readcheck.duration + readcheck.last_speech on the delivered mp3 (10 ms RMS en",
+    "readcheck.read_file (tools/ main, whole-file pass; tokens from the full transcript)",
+    "tools/readcheck.py read_file (repo reader; faster-whisper 1.2.1, ctranslate2 4.9.2, model "
+   ],
+   "names_loop_param": false,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "4": {
+   "part": 4,
+   "refs": [
+    "11483195"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_002.json"
+   ],
+   "instruments": [
+    "readcheck.read_file (tools/ main, whole-file pass; tokens from the full transcript)",
+    "readcheck.read_file (tools/ main, windowed fallback; tokens from the windowed transcript)",
+    "tools/readcheck.py read_file (repo reader; faster-whisper 1.2.1, ctranslate2 4.9.2, model "
+   ],
+   "names_loop_param": false,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "5": {
+   "part": 5,
+   "refs": [],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_002.json"
+   ],
+   "instruments": [
+    "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin",
+    "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / mod"
+   ],
+   "names_loop_param": false,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "6": {
+   "part": 6,
+   "refs": [
+    "12022668"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_002.json",
+    "spans_003.json"
+   ],
+   "instruments": [
+    "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / mod",
+    "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used f"
+   ],
+   "names_loop_param": false,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "7": {
+   "part": 7,
+   "refs": [
+    "11483213"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_003.json"
+   ],
+   "instruments": [
+    "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used f"
+   ],
+   "names_loop_param": false,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "8": {
+   "part": 8,
+   "refs": [
+    "11483234"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_003.json",
+    "spans_004.json"
+   ],
+   "instruments": [
+    "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used f"
+   ],
+   "names_loop_param": false,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "9": {
+   "part": 9,
+   "refs": [
+    "11483227"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_004.json"
+   ],
+   "instruments": [
+    "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used f"
+   ],
+   "names_loop_param": false,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "10": {
+   "part": 10,
+   "refs": [
+    "11483218"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_004.json"
+   ],
+   "instruments": [
+    "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used f"
+   ],
+   "names_loop_param": false,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "11": {
+   "part": 11,
+   "refs": [
+    "11483194"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_004.json",
+    "spans_005.json"
+   ],
+   "instruments": [
+    "rd005.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no",
+    "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used f"
+   ],
+   "names_loop_param": false,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "12": {
+   "part": 12,
+   "refs": [],
+   "duration": [],
+   "rejection": [
+    {
+     "table": "spans_005.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_005.json",
+     "what": "truncat"
+    }
+   ],
+   "tables": [
+    "spans_005.json"
+   ],
+   "instruments": [
+    "rd005.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no",
+    "rd3.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no r"
+   ],
+   "names_loop_param": false,
+   "status": "a rejection or a re-fetch is mentioned for this part and no duration is recorded after it"
+  },
+  "13": {
+   "part": 13,
+   "refs": [],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_005.json"
+   ],
+   "instruments": [
+    "rd005.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no"
+   ],
+   "names_loop_param": false,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "14": {
+   "part": 14,
+   "refs": [
+    "11483202"
+   ],
+   "duration": [],
+   "rejection": [
+    {
+     "table": "spans_006.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_006.json",
+     "what": "truncat"
+    }
+   ],
+   "tables": [
+    "spans_005.json",
+    "spans_006.json"
+   ],
+   "instruments": [
+    "rd005.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no",
+    "vad006.py (faster-whisper small int8 cpu, ar) two whole-file passes per file, vad off and ",
+    "verify.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; n"
+   ],
+   "names_loop_param": false,
+   "status": "a rejection or a re-fetch is mentioned for this part and no duration is recorded after it"
+  },
+  "15": {
+   "part": 15,
+   "refs": [
+    "11483236"
+   ],
+   "duration": [],
+   "rejection": [
+    {
+     "table": "spans_006.json",
+     "what": "truncat"
+    }
+   ],
+   "tables": [
+    "spans_006.json"
+   ],
+   "instruments": [
+    "vad006.py (faster-whisper small int8 cpu, ar) two whole-file passes per file, vad off and ",
+    "verify.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; n"
+   ],
+   "names_loop_param": false,
+   "status": "a rejection or a re-fetch is mentioned for this part and no duration is recorded after it"
+  },
+  "16": {
+   "part": 16,
+   "refs": [
+    "11483235"
+   ],
+   "duration": [],
+   "rejection": [
+    {
+     "table": "spans_006.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_007.json",
+     "what": "retry"
+    }
+   ],
+   "tables": [
+    "spans_006.json",
+    "spans_007.json"
+   ],
+   "instruments": [
+    "r9g/cut92 readers (faster-whisper small int8, vad_filter=False, word_timestamps); whole-fi",
+    "vad006.py (faster-whisper small int8 cpu, ar) two whole-file passes per file, vad off and ",
+    "verify.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; n",
+    "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file t"
+   ],
+   "names_loop_param": false,
+   "status": "a rejection or a re-fetch is mentioned for this part and no duration is recorded after it"
+  },
+  "17": {
+   "part": 17,
+   "refs": [
+    "11483188"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_007.json"
+   ],
+   "instruments": [
+    "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file t",
+    "wF pinned reader read007.py (faster-whisper small int8, whole-file single pass, count from",
+    "wF pinned reader retry007c.py (faster-whisper small int8, whole-file single pass, conditio"
+   ],
+   "names_loop_param": true,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "18": {
+   "part": 18,
+   "refs": [
+    "11483230"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_007.json"
+   ],
+   "instruments": [
+    "r9g/cut92 readers (faster-whisper small int8, vad_filter=False, word_timestamps); whole-fi",
+    "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file t",
+    "wF pinned reader read007.py (faster-whisper small int8, whole-file single pass, count from",
+    "wF pinned reader retry007c.py (faster-whisper small int8, whole-file single pass, conditio"
+   ],
+   "names_loop_param": true,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "19": {
+   "part": 19,
+   "refs": [
+    "11483180"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_007.json"
+   ],
+   "instruments": [
+    "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file t",
+    "wF pinned reader read007.py (faster-whisper small int8, whole-file single pass, count from",
+    "wF pinned reader retry007c.py (faster-whisper small int8, whole-file single pass, conditio"
+   ],
+   "names_loop_param": true,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "20": {
+   "part": 20,
+   "refs": [
+    "11483162"
+   ],
+   "duration": [],
+   "rejection": [
+    {
+     "table": "spans_009.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_009.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_009.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_009.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_009.json",
+     "what": "truncat"
+    }
+   ],
+   "tables": [
+    "spans_009.json"
+   ],
+   "instruments": [
+    "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file t"
+   ],
+   "names_loop_param": false,
+   "status": "a rejection or a re-fetch is mentioned for this part and no duration is recorded after it"
+  },
+  "21": {
+   "part": 21,
+   "refs": [
+    "11483191"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_009.json"
+   ],
+   "instruments": [
+    "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file t"
+   ],
+   "names_loop_param": false,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "22": {
+   "part": 22,
+   "refs": [
+    "12169445"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_009.json"
+   ],
+   "instruments": [
+    "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file t"
+   ],
+   "names_loop_param": false,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "23": {
+   "part": 23,
+   "refs": [
+    "11483219"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_010.json"
+   ],
+   "instruments": [
+    "readcheck/asrblock normalisation with faster-whisper small int8, cpu_threads=4 pinned, vad",
+    "whole-file readcheck pass: faster-whisper small (asrblock.ASR), whole-file transcript, tok"
+   ],
+   "names_loop_param": true,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "24": {
+   "part": 24,
+   "refs": [
+    "11483216"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_010.json",
+    "spans_011.json"
+   ],
+   "instruments": [
+    "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, toke",
+    "whole-file readcheck pass: faster-whisper small (asrblock.ASR), whole-file transcript, tok"
+   ],
+   "names_loop_param": false,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "25": {
+   "part": 25,
+   "refs": [
+    "11483199"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_011.json"
+   ],
+   "instruments": [
+    "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, toke"
+   ],
+   "names_loop_param": false,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "26": {
+   "part": 26,
+   "refs": [
+    "11483211"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_011.json",
+    "spans_012.json"
+   ],
+   "instruments": [
+    "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, toke",
+    "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_thread"
+   ],
+   "names_loop_param": false,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "27": {
+   "part": 27,
+   "refs": [
+    "11483172"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_012.json"
+   ],
+   "instruments": [
+    "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_thread"
+   ],
+   "names_loop_param": false,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "28": {
+   "part": 28,
+   "refs": [
+    "12169444"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_013.json"
+   ],
+   "instruments": [
+    "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, toke"
+   ],
+   "names_loop_param": false,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "30": {
+   "part": 30,
+   "refs": [
+    "12169443"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_016.json"
+   ],
+   "instruments": [
+    "single-pass whole-file re-read (faster-whisper small, one pass over the whole file, no chu",
+    "the whole-file ASR reader that wrote the 016 read record file (faster-whisper small, whole"
+   ],
+   "names_loop_param": false,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "31": {
+   "part": 31,
+   "refs": [
+    "11483176"
+   ],
+   "duration": [],
+   "rejection": [
+    {
+     "table": "spans_017.json",
+     "what": "truncat"
+    }
+   ],
+   "tables": [
+    "spans_016.json",
+    "spans_017.json"
+   ],
+   "instruments": [
+    "single-pass whole-file re-read (faster-whisper small, one pass over the whole file, no chu",
+    "the whole-file ASR reader that wrote the 016 read record file (faster-whisper small, whole",
+    "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcr"
+   ],
+   "names_loop_param": false,
+   "status": "a rejection or a re-fetch is mentioned for this part and no duration is recorded after it"
+  },
+  "32": {
+   "part": 32,
+   "refs": [
+    "11483165"
+   ],
+   "duration": [],
+   "rejection": [
+    {
+     "table": "spans_017.json",
+     "what": "truncat"
+    }
+   ],
+   "tables": [
+    "spans_017.json"
+   ],
+   "instruments": [
+    "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcr"
+   ],
+   "names_loop_param": false,
+   "status": "a rejection or a re-fetch is mentioned for this part and no duration is recorded after it"
+  },
+  "33": {
+   "part": 33,
+   "refs": [
+    "11483177"
+   ],
+   "duration": [],
+   "rejection": [
+    {
+     "table": "spans_017.json",
+     "what": "truncat"
+    }
+   ],
+   "tables": [
+    "spans_017.json",
+    "spans_018.json"
+   ],
+   "instruments": [
+    "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcr",
+    "wholefix: faster-whisper small, single whole-file transcription, full normalized token lis"
+   ],
+   "names_loop_param": false,
+   "status": "a rejection or a re-fetch is mentioned for this part and no duration is recorded after it"
+  },
+  "34": {
+   "part": 34,
+   "refs": [
+    "11483204"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_018.json",
+    "spans_019.json"
+   ],
+   "instruments": [
+    "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transc",
+    "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcr",
+    "wholefix: faster-whisper small, single whole-file transcription, full normalized token lis"
+   ],
+   "names_loop_param": false,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "35": {
+   "part": 35,
+   "refs": [
+    "11483169"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_019.json",
+    "spans_020.json"
+   ],
+   "instruments": [
+    "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transc"
+   ],
+   "names_loop_param": false,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "36": {
+   "part": 36,
+   "refs": [
+    "11483158"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_020.json",
+    "spans_021.json"
+   ],
+   "instruments": [
+    "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transc",
+    "readstub.py: faster-whisper small int8, cpu_threads=4, whole-file through readcheck.transc"
+   ],
+   "names_loop_param": false,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "37": {
+   "part": 37,
+   "refs": [
+    "11483160"
+   ],
+   "duration": [],
+   "rejection": [
+    {
+     "table": "spans_021.json",
+     "what": "truncat"
+    }
+   ],
+   "tables": [
+    "spans_021.json",
+    "spans_022.json"
+   ],
+   "instruments": [
+    "rc14.py whole-file pass (faster-whisper small int8, Systran snapshot 536b066, model.bin 48",
+    "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transc"
+   ],
+   "names_loop_param": false,
+   "status": "a rejection or a re-fetch is mentioned for this part and no duration is recorded after it"
+  },
+  "38": {
+   "part": 38,
+   "refs": [
+    "11483203"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_022.json",
+    "spans_023.json"
+   ],
+   "instruments": [
+    "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transc",
+    "readcheck.transcribe windowed read, 2 windows of 15.0 s no overlap (faster-whisper small i",
+    "wF edge fill: faster-whisper small int8, word_timestamps on, vad_filter off, one whole-fil"
+   ],
+   "names_loop_param": false,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "39": {
+   "part": 39,
+   "refs": [
+    "11483196"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_023.json",
+    "spans_024.json"
+   ],
+   "instruments": [
+    "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transc",
+    "wF edge fill: faster-whisper small int8, word_timestamps on, vad_filter off, one whole-fil"
+   ],
+   "names_loop_param": false,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "40": {
+   "part": 40,
+   "refs": [
+    "11483185"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_024.json",
+    "spans_025.json"
+   ],
+   "instruments": [
+    "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from ",
+    "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transc"
+   ],
+   "names_loop_param": false,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "41": {
+   "part": 41,
+   "refs": [
+    "11483212"
+   ],
+   "duration": [],
+   "rejection": [
+    {
+     "table": "spans_025.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_025.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_025.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_026.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_026.json",
+     "what": "truncat"
+    }
+   ],
+   "tables": [
+    "spans_025.json",
+    "spans_026.json"
+   ],
+   "instruments": [
+    "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from ",
+    "readcheck.py read_file for the three whole-file passes; readcheck.last_speech energy pass "
+   ],
+   "names_loop_param": false,
+   "status": "a rejection or a re-fetch is mentioned for this part and no duration is recorded after it"
+  },
+  "42": {
+   "part": 42,
+   "refs": [
+    "11483223"
+   ],
+   "duration": [],
+   "rejection": [
+    {
+     "table": "spans_026.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_026.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_026.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_026.json",
+     "what": "truncat"
+    }
+   ],
+   "tables": [
+    "spans_026.json",
+    "spans_027.json"
+   ],
+   "instruments": [
+    "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from "
+   ],
+   "names_loop_param": false,
+   "status": "a rejection or a re-fetch is mentioned for this part and no duration is recorded after it"
+  },
+  "43": {
+   "part": 43,
+   "refs": [
+    "11483183"
+   ],
+   "duration": [],
+   "rejection": [
+    {
+     "table": "spans_027.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_027.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_027.json",
+     "what": "truncat"
+    }
+   ],
+   "tables": [
+    "spans_027.json",
+    "spans_028.json"
+   ],
+   "instruments": [
+    "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from "
+   ],
+   "names_loop_param": false,
+   "status": "a rejection or a re-fetch is mentioned for this part and no duration is recorded after it"
+  },
+  "44": {
+   "part": 44,
+   "refs": [
+    "11483222"
+   ],
+   "duration": [],
+   "rejection": [
+    {
+     "table": "spans_028.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_028.json",
+     "what": "truncat"
+    }
+   ],
+   "tables": [
+    "spans_028.json"
+   ],
+   "instruments": [
+    "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from "
+   ],
+   "names_loop_param": false,
+   "status": "a rejection or a re-fetch is mentioned for this part and no duration is recorded after it"
+  },
+  "45": {
+   "part": 45,
+   "refs": [
+    "11483229"
+   ],
+   "duration": [],
+   "rejection": [
+    {
+     "table": "spans_028.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_028.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_029.json",
+     "what": "truncat"
+    }
+   ],
+   "tables": [
+    "spans_028.json",
+    "spans_029.json"
+   ],
+   "instruments": [
+    "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from ",
+    "verify3.py (my own wrapper): faster-whisper small int8, one whole-file pass over the deliv"
+   ],
+   "names_loop_param": false,
+   "status": "a rejection or a re-fetch is mentioned for this part and no duration is recorded after it"
+  },
+  "46": {
+   "part": 46,
+   "refs": [
+    "11483164",
+    "11483214"
+   ],
+   "duration": [],
+   "rejection": [
+    {
+     "table": "spans_029.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_029.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_030.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_030.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_031.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_031.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_031.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_031.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_031.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_031.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_031.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_031.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_031.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_031.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_031.json",
+     "what": "truncat"
+    }
+   ],
+   "tables": [
+    "spans_029.json",
+    "spans_030.json",
+    "spans_031.json"
+   ],
+   "instruments": [
+    "verify3.py (my own wrapper): faster-whisper small int8, one whole-file pass over the deliv"
+   ],
+   "names_loop_param": false,
+   "status": "a rejection or a re-fetch is mentioned for this part and no duration is recorded after it"
+  },
+  "47": {
+   "part": 47,
+   "refs": [
+    "11483214"
+   ],
+   "duration": [],
+   "rejection": [
+    {
+     "table": "spans_031.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_031.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_031.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_031.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_031.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_031.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_031.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_031.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_031.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_031.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_031.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_031.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_031.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_031.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_031.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_031.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_031.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_032.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_032.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_032.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_032.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_032.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_032.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_032.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_032.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_032.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_032.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_032.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_032.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_032.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_032.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_032.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_032.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_032.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_032.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_032.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_032.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_032.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_032.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_032.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_032.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_032.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_032.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_032.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_032.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_032.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_032.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    }
+   ],
+   "tables": [
+    "spans_031.json",
+    "spans_032.json",
+    "spans_033.json"
+   ],
+   "instruments": [
+    "verify3.py (my own wrapper): faster-whisper small int8, one whole-file pass over the deliv"
+   ],
+   "names_loop_param": false,
+   "status": "a rejection or a re-fetch is mentioned for this part and no duration is recorded after it"
+  },
+  "48": {
+   "part": 48,
+   "refs": [
+    "11483206"
+   ],
+   "duration": [],
+   "rejection": [
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_033.json",
+     "what": "truncat"
+    }
+   ],
+   "tables": [
+    "spans_033.json",
+    "spans_034.json"
+   ],
+   "instruments": [
+    "verify3.py (my own wrapper): faster-whisper small int8, one whole-file pass over the deliv",
+    "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole"
+   ],
+   "names_loop_param": false,
+   "status": "a rejection or a re-fetch is mentioned for this part and no duration is recorded after it"
+  },
+  "49": {
+   "part": 49,
+   "refs": [
+    "11483200"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_034.json",
+    "spans_035.json"
+   ],
+   "instruments": [
+    "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole"
+   ],
+   "names_loop_param": false,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "50": {
+   "part": 50,
+   "refs": [
+    "11483179"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_036.json",
+    "spans_037_part50.json"
+   ],
+   "instruments": [
+    "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used f"
+   ],
+   "names_loop_param": false,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "51": {
+   "part": 51,
+   "refs": [
+    "11483163"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_038.json"
+   ],
+   "instruments": [
+    "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file t"
+   ],
+   "names_loop_param": false,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "52": {
+   "part": 52,
+   "refs": [
+    "11483197"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_038.json",
+    "spans_039.json"
+   ],
+   "instruments": [
+    "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation",
+    "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file t"
+   ],
+   "names_loop_param": false,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "53": {
+   "part": 53,
+   "refs": [
+    "11483186"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_039.json",
+    "spans_040.json"
+   ],
+   "instruments": [
+    "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation",
+    "readall.py own reader, whole-file pass (single block): faster-whisper small int8; windowed",
+    "readall.py own reader, whole-file pass for every file: faster-whisper small int8, transcri",
+    "readcheck.py read_file re-read whole-file (faster-whisper small int8) plus segblocks 10 ms"
+   ],
+   "names_loop_param": false,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "54": {
+   "part": 54,
+   "refs": [
+    "11483205"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_040.json",
+    "spans_041.json",
+    "spans_042.json"
+   ],
+   "instruments": [
+    "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation",
+    "readall.py own reader, whole-file pass (single block): faster-whisper small int8; windowed",
+    "readall.py own reader, whole-file pass (whole.py, single block): faster-whisper small int8",
+    "readall.py own reader, whole-file pass for every file: faster-whisper small int8, transcri"
+   ],
+   "names_loop_param": false,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "55": {
+   "part": 55,
+   "refs": [
+    "11483182"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_042.json",
+    "spans_043.json"
+   ],
+   "instruments": [
+    "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation",
+    "readall.py own reader, single whole-file block (file under 22 s, windowed pass did not fir",
+    "readall.py own reader, whole-file pass (single block): faster-whisper small int8",
+    "readall.py own reader, whole-file pass (whole.py, single block 0-1e6): faster-whisper smal",
+    "readall.py own reader, whole-file pass (whole.py, single block): faster-whisper small int8"
+   ],
+   "names_loop_param": false,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "56": {
+   "part": 56,
+   "refs": [
+    "12169442"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_043_part56.json",
+    "spans_044.json",
+    "spans_045_part56.json"
+   ],
+   "instruments": [
+    "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcr",
+    "wholefix56.py: faster-whisper small, one whole-file pass with no chunking (the coverage ru"
+   ],
+   "names_loop_param": false,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "57": {
+   "part": 57,
+   "refs": [
+    "11483224"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_045.json",
+    "spans_046.json",
+    "spans_047.json"
+   ],
+   "instruments": [
+    "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list,"
+   ],
+   "names_loop_param": false,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "58": {
+   "part": 58,
+   "refs": [],
+   "duration": [
+    {
+     "table": "spans_048.json",
+     "block": "master_files",
+     "fields": {
+      "catalogue_s": 1750,
+      "duration_diff_s": 0.5
+     }
+    },
+    {
+     "table": "spans_048.json",
+     "block": "master_files.kept[0]",
+     "fields": {
+      "duration_s": 1750.5
+     }
+    }
+   ],
+   "rejection": [],
+   "tables": [
+    "spans_047_part58.json",
+    "spans_048.json",
+    "spans_049_part58.json"
+   ],
+   "instruments": [
+    "faster-whisper 1.2.1, small, int8, cpu_threads=4, language ar, beam 1, word_timestamps on,",
+    "readcheck.py (faster-whisper small int8, cpu_threads=4, vad_filter=False); whole-file tran",
+    "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file t",
+    "windowed word-timed read of the disputed region: faster-whisper small int8, cpu_threads=4,"
+   ],
+   "names_loop_param": false,
+   "status": "gated"
+  },
+  "59": {
+   "part": 59,
+   "refs": [
+    "11483181"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_050.json",
+    "spans_051.json",
+    "spans_052.json"
+   ],
+   "instruments": [
+    "read051.py whole-file ASR, faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 965",
+    "read052.py whole-file ASR, faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 965",
+    "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, toke"
+   ],
+   "names_loop_param": false,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "60": {
+   "part": 60,
+   "refs": [
+    "11483192"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_053.json",
+    "spans_054.json",
+    "spans_055.json"
+   ],
+   "instruments": [
+    "faster-whisper 1.2.1, small, int8, cpu_threads=4, language ar, beam 1, word_timestamps on,",
+    "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from "
+   ],
+   "names_loop_param": false,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "61": {
+   "part": 61,
+   "refs": [
+    "12169441"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_055.json",
+    "spans_057.json"
+   ],
+   "instruments": [
+    "readcheck.py read_file (my 64k read of this cut, faster-whisper small int8, language ar, w",
+    "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from ",
+    "readcheck.read_file whole-file transcript, ~/backfill/v5_057_64.json (faster-whisper small",
+    "verify5.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it s"
+   ],
+   "names_loop_param": false,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "62": {
+   "part": 62,
+   "refs": [
+    "11483228"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_057_part62.json",
+    "spans_058.json",
+    "spans_059.json"
+   ],
+   "instruments": [
+    "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from ",
+    "verify5.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it s"
+   ],
+   "names_loop_param": false,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "63": {
+   "part": 63,
+   "refs": [
+    "11483170"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_063.json"
+   ],
+   "instruments": [
+    "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word times"
+   ],
+   "names_loop_param": false,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "64": {
+   "part": 64,
+   "refs": [
+    "11483221"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_065.json",
+    "spans_066.json",
+    "spans_067.json",
+    "spans_068.json"
+   ],
+   "instruments": [
+    "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipe",
+    "verify5.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it s"
+   ],
+   "names_loop_param": false,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "65": {
+   "part": 65,
+   "refs": [
+    "12169437"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_069.json",
+    "spans_070.json",
+    "spans_071.json",
+    "spans_072.json",
+    "spans_073.json"
+   ],
+   "instruments": [
+    "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipe"
+   ],
+   "names_loop_param": false,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "66": {
+   "part": 66,
+   "refs": [
+    "11483226"
+   ],
+   "duration": [],
+   "rejection": [],
+   "tables": [
+    "spans_073020.json",
+    "spans_074.json",
+    "spans_075.json",
+    "spans_076.json",
+    "spans_077.json",
+    "spans_078.json"
+   ],
+   "instruments": [
+    "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipe",
+    "verify5.py: faster-whisper small int8 through readcheck.transcribe",
+    "verify5.py: faster-whisper small int8 through readcheck.transcribe, one whole-file pass pe",
+    "wF pinned reader readscan.py (faster-whisper small int8, whole-file single pass, count fro"
+   ],
+   "names_loop_param": false,
+   "status": "cut from, no decoded duration recorded"
+  },
+  "67": {
+   "part": 67,
+   "refs": [
+    "11483198"
+   ],
+   "duration": [],
+   "rejection": [
+    {
+     "table": "spans_079.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_079.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_079.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_079.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_079.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_079.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_079.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_079.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_079.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_079.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_079.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_079.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_079.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_079.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_079.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_079.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_079.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_079.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_079.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_079.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_079.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_079.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_079.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_079.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_079.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_079.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_079.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_079.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_079.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_079.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_079.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_079.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_079.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_079.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_079.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_079.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_080.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_080.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_080.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_080.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_080.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_080.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_080.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_080.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_080.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_080.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_080.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_080.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_080.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_080.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_080.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_080.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_080.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_080.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_080.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_080.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_080.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_080.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_080.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_080.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_080.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_080.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_080.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_080.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_080.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_080.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_080.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_080.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_080.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_080.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_080.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_080.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_080.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_080.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_080.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_081.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_081.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_081.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_081.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_081.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_081.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_081.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_081.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_081.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_081.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_081.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_081.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_081.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_081.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_081.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_081.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_081.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_081.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_081.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_081.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_081.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_081.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_081.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_081.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_081.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_081.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_081.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_081.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_081.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_082.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_082.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_082.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_082.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_082.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_082.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_082.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_082.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_082.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_082.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_082.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_082.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_082.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_082.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_082.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_082.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_082.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_082.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_083.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_083.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_083.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_083.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_083.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_083.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_083.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_083.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_083.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_083.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_083.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_083.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_083.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_083.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_083.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_083.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_083.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_083.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_083.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_083.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_083.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_083.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_083.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_083.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_083.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_083.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_083.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_083.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_083.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_083.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_083.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_083.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_084.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_084.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_084.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_084.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_084.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_084.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_084.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_084.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_084.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_084.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_084.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_084.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_084.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_084.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_084.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_084.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_084.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_084.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_084.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_084.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_084.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_084.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_085.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_085.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_085.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_085.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_085.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_085.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_085.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_085.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_085.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_085.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_085.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_085.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_085.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_085.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_085.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_085.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_085.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_085.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_085.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_086.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_087.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_088.json",
+     "what": "truncat"
+    }
+   ],
+   "tables": [
+    "spans_079.json",
+    "spans_080.json",
+    "spans_081.json",
+    "spans_082.json",
+    "spans_083.json",
+    "spans_084.json",
+    "spans_085.json",
+    "spans_086.json",
+    "spans_087.json",
+    "spans_088.json"
+   ],
+   "instruments": [
+    "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from ",
+    "whole_file_asr"
+   ],
+   "names_loop_param": false,
+   "status": "a rejection or a re-fetch is mentioned for this part and no duration is recorded after it"
+  },
+  "68": {
+   "part": 68,
+   "refs": [
+    "11483208"
+   ],
+   "duration": [],
+   "rejection": [
+    {
+     "table": "spans_089.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_090.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_091.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_092.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_093.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_094.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_095.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_096.json",
+     "what": "truncat"
+    },
+    {
+     "table": "spans_097.json",
+     "what": "truncat"
+    }
+   ],
+   "tables": [
+    "spans_089.json",
+    "spans_090.json",
+    "spans_091.json",
+    "spans_092.json",
+    "spans_093.json",
+    "spans_094.json",
+    "spans_095.json",
+    "spans_096.json",
+    "spans_097.json",
+    "spans_098.json",
+    "spans_099.json",
+    "spans_100.json",
+    "spans_101.json",
+    "spans_102.json",
+    "spans_103.json",
+    "spans_104.json",
+    "spans_105.json",
+    "spans_106.json",
+    "spans_107.json",
+    "spans_108.json",
+    "spans_109.json",
+    "spans_110.json",
+    "spans_111.json",
+    "spans_112.json",
+    "spans_113.json",
+    "spans_114.json"
+   ],
+   "instruments": [
+    "whole_file_asr"
+   ],
+   "names_loop_param": false,
+   "status": "a rejection or a re-fetch is mentioned for this part and no duration is recorded after it"
+  }
+ }
+}
