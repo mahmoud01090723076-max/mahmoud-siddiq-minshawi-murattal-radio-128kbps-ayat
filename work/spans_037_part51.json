@@ -47,29 +47,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 289296,
-    "delta": 0,
-    "read": {
-     "n": 4,
-     "expected": 4,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.1,
-     "cover": 1.0,
-     "first_heard": "وان",
-     "first_expected": "وان",
-     "last_heard": "لابراهيم",
-     "last_expected": "لابرهيم",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 571200,
    "end_sample_48000": 886080,
    "samples_48000": 314880,
@@ -119,29 +96,6 @@
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 363825,
-    "delta": 0,
-    "read": {
-     "n": 5,
-     "expected": 5,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.77,
-     "cover": 0.8,
-     "first_heard": "اذ",
-     "first_expected": "اذ",
-     "last_heard": "سليم",
-     "last_expected": "سليم",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
     "samples": 363825,
     "delta": 0,
     "read": {
@@ -229,29 +183,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 352580,
-    "delta": 1,
-    "read": {
-     "n": 6,
-     "expected": 6,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.84,
-     "cover": 1.0,
-     "first_heard": "اذ",
-     "first_expected": "اذ",
-     "last_heard": "تعبدون",
-     "last_expected": "تعبدون",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 1282080,
    "end_sample_48000": 1665840,
    "samples_48000": 383760,
@@ -301,29 +232,6 @@
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 342878,
-    "delta": 0,
-    "read": {
-     "n": 6,
-     "expected": 5,
-     "diff": 1,
-     "chunked": false,
-     "tail_gap": -0.09,
-     "cover": 0.8,
-     "first_heard": "اعفك",
-     "first_expected": "ائفكا",
-     "last_heard": "تريدون",
-     "last_expected": "تريدون",
-     "verdict": "cleared",
-     "note": "first word heard اعفك against the reference token ائفكا - a mis-decode of this ayah's own opening word, not a word of the previous ayah; last word heard تريدون against تريدون is the ayah's own last word; 6 heard against 5 reference tokens, cover 0.800; the count came from the whole-file pass. Verdict cleared on the named pair.",
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
     "samples": 342878,
     "delta": 0,
     "read": {
@@ -411,29 +319,6 @@
      "transcript": "windowed-stitch"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 316418,
-    "delta": 0,
-    "read": {
-     "n": 4,
-     "expected": 4,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.1,
-     "cover": 1.0,
-     "first_heard": "فما",
-     "first_expected": "فما",
-     "last_heard": "العالمين",
-     "last_expected": "العلمين",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 2039040,
    "end_sample_48000": 2383440,
    "samples_48000": 344400,
@@ -483,29 +368,6 @@
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 293927,
-    "delta": 1,
-    "read": {
-     "n": 4,
-     "expected": 4,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": -0.05,
-     "cover": 1.0,
-     "first_heard": "فنظر",
-     "first_expected": "فنظر",
-     "last_heard": "النجوم",
-     "last_expected": "النجوم",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
     "samples": 293927,
     "delta": 1,
     "read": {
@@ -593,29 +455,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 217413,
-    "delta": 0,
-    "read": {
-     "n": 3,
-     "expected": 3,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.47,
-     "cover": 1.0,
-     "first_heard": "فقال",
-     "first_expected": "فقال",
-     "last_heard": "سقيم",
-     "last_expected": "سقيم",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 2703360,
    "end_sample_48000": 2940000,
    "samples_48000": 236640,
@@ -665,29 +504,6 @@
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 210578,
-    "delta": 0,
-    "read": {
-     "n": 3,
-     "expected": 3,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": -0.1,
-     "cover": 1.0,
-     "first_heard": "فتولوا",
-     "first_expected": "فتولوا",
-     "last_heard": "مدبرين",
-     "last_expected": "مدبرين",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
     "samples": 210578,
     "delta": 0,
     "read": {
@@ -775,29 +591,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 349493,
-    "delta": 1,
-    "read": {
-     "n": 6,
-     "expected": 6,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.2,
-     "cover": 1.0,
-     "first_heard": "فراغ",
-     "first_expected": "فراغ",
-     "last_heard": "تاكلون",
-     "last_expected": "تاكلون",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 3169200,
    "end_sample_48000": 3549600,
    "samples_48000": 380400,
@@ -847,29 +640,6 @@
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 216972,
-    "delta": 0,
-    "read": {
-     "n": 4,
-     "expected": 4,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.64,
-     "cover": 1.0,
-     "first_heard": "ما",
-     "first_expected": "ما",
-     "last_heard": "تنطقون",
-     "last_expected": "تنطقون",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
     "samples": 216972,
     "delta": 0,
     "read": {
@@ -957,29 +727,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 285327,
-    "delta": 0,
-    "read": {
-     "n": 4,
-     "expected": 4,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.28,
-     "cover": 1.0,
-     "first_heard": "فراغ",
-     "first_expected": "فراغ",
-     "last_heard": "باليمين",
-     "last_expected": "باليمين",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 3785760,
    "end_sample_48000": 4096320,
    "samples_48000": 310560,
@@ -1029,29 +776,6 @@
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 228218,
-    "delta": 0,
-    "read": {
-     "n": 3,
-     "expected": 3,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.38,
-     "cover": 1.0,
-     "first_heard": "فاقبلوا",
-     "first_expected": "فاقبلوا",
-     "last_heard": "يزفون",
-     "last_expected": "يزفون",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
     "samples": 228218,
     "delta": 0,
     "read": {
@@ -1139,29 +863,6 @@
      "transcript": "windowed-stitch"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 260852,
-    "delta": 1,
-    "read": {
-     "n": 6,
-     "expected": 4,
-     "diff": 2,
-     "chunked": true,
-     "tail_gap": -0.47,
-     "cover": 1.0,
-     "first_heard": "قال",
-     "first_expected": "قال",
-     "last_heard": "تنحطون",
-     "last_expected": "تنحتون",
-     "verdict": "cleared",
-     "note": "first word heard قال is the reference's own first token قال; last word heard تنحطون against تنحتون is the ayah's own last word; 6 heard against 4 reference tokens, cover 1.000; the count came from the chunked re-read because the whole-file pass stopped before last speech. Verdict cleared on the named pair.",
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "windowed-stitch"
-    }
-   },
    "start_sample_48000": 4344720,
    "end_sample_48000": 4628640,
    "samples_48000": 283920,
@@ -1211,29 +912,6 @@
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 284225,
-    "delta": 0,
-    "read": {
-     "n": 4,
-     "expected": 4,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.35,
-     "cover": 1.0,
-     "first_heard": "والله",
-     "first_expected": "والله",
-     "last_heard": "تعملون",
-     "last_expected": "تعملون",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
     "samples": 284225,
     "delta": 0,
     "read": {
@@ -1321,29 +999,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 380142,
-    "delta": 0,
-    "read": {
-     "n": 7,
-     "expected": 7,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.2,
-     "cover": 1.0,
-     "first_heard": "قال",
-     "first_expected": "قالوا",
-     "last_heard": "الجحيم",
-     "last_expected": "الجحيم",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 4938000,
    "end_sample_48000": 5351760,
    "samples_48000": 413760,
@@ -1393,29 +1048,6 @@
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 367574,
-    "delta": 1,
-    "read": {
-     "n": 5,
-     "expected": 5,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.18,
-     "cover": 1.0,
-     "first_heard": "فارادوا",
-     "first_expected": "فارادوا",
-     "last_heard": "الاسفلين",
-     "last_expected": "الاسفلين",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
     "samples": 367574,
     "delta": 1,
     "read": {
@@ -1503,29 +1135,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 336924,
-    "delta": 0,
-    "read": {
-     "n": 6,
-     "expected": 6,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.21,
-     "cover": 1.0,
-     "first_heard": "وقال",
-     "first_expected": "وقال",
-     "last_heard": "سيهدين",
-     "last_expected": "سيهدين",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 5751840,
    "end_sample_48000": 6118560,
    "samples_48000": 366720,
@@ -1575,29 +1184,6 @@
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 227115,
-    "delta": 0,
-    "read": {
-     "n": 4,
-     "expected": 5,
-     "diff": -1,
-     "chunked": false,
-     "tail_gap": 0.54,
-     "cover": 0.6,
-     "first_heard": "ربها",
-     "first_expected": "رب",
-     "last_heard": "الصالحين",
-     "last_expected": "الصلحين",
-     "verdict": "cleared",
-     "note": "first word heard ربها against the reference token رب - a mis-decode of this ayah's own opening word, not a word of the previous ayah; last word heard الصالحين against الصلحين is the ayah's own last word; 4 heard against 5 reference tokens, cover 0.600; the count came from the whole-file pass. Verdict cleared on the named pair.",
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
     "samples": 227115,
     "delta": 0,
     "read": {
@@ -1685,29 +1271,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 251370,
-    "delta": 0,
-    "read": {
-     "n": 3,
-     "expected": 3,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.14,
-     "cover": 1.0,
-     "first_heard": "فبشرناه",
-     "first_expected": "فبشرنه",
-     "last_heard": "حليم",
-     "last_expected": "حليم",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 6365760,
    "end_sample_48000": 6639360,
    "samples_48000": 273600,
@@ -1776,29 +1339,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 1424210,
-    "delta": 0,
-    "read": {
-     "n": 29,
-     "expected": 26,
-     "diff": 3,
-     "chunked": true,
-     "tail_gap": -0.57,
-     "cover": 0.923,
-     "first_heard": "فلما",
-     "first_expected": "فلما",
-     "last_heard": "الصابرين",
-     "last_expected": "الصبرين",
-     "verdict": "cleared",
-     "note": "first word heard فلما is the reference's own first token فلما; last word heard الصابرين against الصبرين is the ayah's own last word; 29 heard against 26 reference tokens, cover 0.923; the count came from the chunked re-read because the whole-file pass stopped before last speech. Verdict cleared on the named pair.",
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "windowed-stitch"
-    }
-   },
    "start_sample_48000": 6639360,
    "end_sample_48000": 8189520,
    "samples_48000": 1550160,
@@ -1848,29 +1388,6 @@
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 320607,
-    "delta": 1,
-    "read": {
-     "n": 4,
-     "expected": 4,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.28,
-     "cover": 1.0,
-     "first_heard": "فلما",
-     "first_expected": "فلما",
-     "last_heard": "للجبين",
-     "last_expected": "للجبين",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
     "samples": 320607,
     "delta": 1,
     "read": {
@@ -1958,29 +1475,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 300321,
-    "delta": -1,
-    "read": {
-     "n": 4,
-     "expected": 3,
-     "diff": 1,
-     "chunked": false,
-     "tail_gap": 0.64,
-     "cover": 1.0,
-     "first_heard": "وناديناه",
-     "first_expected": "وندينه",
-     "last_heard": "ابراهيم",
-     "last_expected": "يابرهيم",
-     "verdict": "cleared",
-     "note": "first word heard وناديناه is the reference's own first token وندينه; last word heard ابراهيم against يابرهيم is the ayah's own last word; 4 heard against 3 reference tokens, cover 1.000; the count came from the whole-file pass. Verdict cleared on the named pair.",
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 8538480,
    "end_sample_48000": 8865360,
    "samples_48000": 326880,
@@ -2049,29 +1543,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 493038,
-    "delta": 0,
-    "read": {
-     "n": 7,
-     "expected": 7,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.56,
-     "cover": 0.857,
-     "first_heard": "قاد",
-     "first_expected": "قد",
-     "last_heard": "المحسنين",
-     "last_expected": "المحسنين",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 8865360,
    "end_sample_48000": 9402000,
    "samples_48000": 536640,
@@ -2121,29 +1592,6 @@
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 354344,
-    "delta": 1,
-    "read": {
-     "n": 5,
-     "expected": 5,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.23,
-     "cover": 1.0,
-     "first_heard": "ان",
-     "first_expected": "ان",
-     "last_heard": "المبين",
-     "last_expected": "المبين",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
     "samples": 354344,
     "delta": 1,
     "read": {
@@ -2231,29 +1679,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 243653,
-    "delta": 0,
-    "read": {
-     "n": 3,
-     "expected": 3,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.06,
-     "cover": 1.0,
-     "first_heard": "وفديناه",
-     "first_expected": "وفدينه",
-     "last_heard": "عظيم",
-     "last_expected": "عظيم",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 9787680,
    "end_sample_48000": 10052880,
    "samples_48000": 265200,
@@ -2303,29 +1728,6 @@
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 259308,
-    "delta": 0,
-    "read": {
-     "n": 4,
-     "expected": 4,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.39,
-     "cover": 1.0,
-     "first_heard": "وتركنا",
-     "first_expected": "وتركنا",
-     "last_heard": "الاخرين",
-     "last_expected": "الاخرين",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
     "samples": 259308,
     "delta": 0,
     "read": {
@@ -2413,29 +1815,6 @@
      "transcript": "windowed-stitch"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 218075,
-    "delta": 1,
-    "read": {
-     "n": 3,
-     "expected": 3,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.52,
-     "cover": 1.0,
-     "first_heard": "سلام",
-     "first_expected": "سلم",
-     "last_heard": "ابراهيم",
-     "last_expected": "ابرهيم",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 10335120,
    "end_sample_48000": 10572480,
    "samples_48000": 237360,
@@ -2500,29 +1879,6 @@
      "last_expected": "المحسنين",
      "verdict": "cleared",
      "note": "first word heard كدالي against the reference token كذلك - a mis-decode of this ayah's own opening word, not a word of the previous ayah; last word heard المحسينين against المحسنين is the ayah's own last word; 6 heard against 3 reference tokens, cover 0.667; the count came from the chunked re-read because the whole-file pass stopped before last speech. Verdict cleared on the named pair.",
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "windowed-stitch"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 203742,
-    "delta": 0,
-    "read": {
-     "n": 5,
-     "expected": 3,
-     "diff": 2,
-     "chunked": true,
-     "tail_gap": -0.16,
-     "cover": 1.0,
-     "first_heard": "كذلكنج",
-     "first_expected": "كذلك",
-     "last_heard": "المحسينين",
-     "last_expected": "المحسنين",
-     "verdict": "cleared",
-     "note": "first word heard كذلكنج is the reference's own first token كذلك; last word heard المحسينين against المحسنين is the ayah's own last word; 5 heard against 3 reference tokens, cover 1.000; the count came from the chunked re-read because the whole-file pass stopped before last speech. Verdict cleared on the named pair.",
      "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
      "transcript": "windowed-stitch"
     }
@@ -2595,29 +1951,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 270333,
-    "delta": 0,
-    "read": {
-     "n": 4,
-     "expected": 4,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.28,
-     "cover": 1.0,
-     "first_heard": "انه",
-     "first_expected": "انه",
-     "last_heard": "المؤمنين",
-     "last_expected": "المؤمنين",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 10794240,
    "end_sample_48000": 11088480,
    "samples_48000": 294240,
@@ -2667,29 +2000,6 @@
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 381465,
-    "delta": 0,
-    "read": {
-     "n": 5,
-     "expected": 5,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.04,
-     "cover": 1.0,
-     "first_heard": "وبشعناه",
-     "first_expected": "وبشرنه",
-     "last_heard": "الصالحين",
-     "last_expected": "الصلحين",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
     "samples": 381465,
     "delta": 0,
     "read": {
@@ -2777,29 +2087,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 717743,
-    "delta": 15,
-    "read": {
-     "n": 11,
-     "expected": 10,
-     "diff": 1,
-     "chunked": false,
-     "tail_gap": 0.4,
-     "cover": 1.0,
-     "first_heard": "وباركنا",
-     "first_expected": "وبركنا",
-     "last_heard": "مبين",
-     "last_expected": "مبين",
-     "verdict": "cleared",
-     "note": "first word heard وباركنا is the reference's own first token وبركنا; last word heard مبين against مبين is the ayah's own last word; 11 heard against 10 reference tokens, cover 1.000; the count came from the whole-file pass. Verdict cleared on the named pair.",
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 11503680,
    "end_sample_48000": 12284880,
    "samples_48000": 781200,
@@ -2849,29 +2136,6 @@
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 325238,
-    "delta": 1,
-    "read": {
-     "n": 5,
-     "expected": 5,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.39,
-     "cover": 1.0,
-     "first_heard": "ولقد",
-     "first_expected": "ولقد",
-     "last_heard": "وهارون",
-     "last_expected": "وهرون",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
     "samples": 325238,
     "delta": 1,
     "read": {
@@ -2959,29 +2223,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 375732,
-    "delta": 0,
-    "read": {
-     "n": 5,
-     "expected": 5,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.51,
-     "cover": 1.0,
-     "first_heard": "ونجيناهما",
-     "first_expected": "ونجينهما",
-     "last_heard": "العظيم",
-     "last_expected": "العظيم",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 12638880,
    "end_sample_48000": 13047840,
    "samples_48000": 408960,
@@ -3046,29 +2287,6 @@
      "last_expected": "الغلبين",
      "verdict": "cleared",
      "note": "first word heard ونصرناه is the reference's own first token ونصرنهم; last word heard الغالبين against الغلبين is the ayah's own last word; 5 heard against 4 reference tokens, cover 1.000; the count came from the chunked re-read because the whole-file pass stopped before last speech. Verdict cleared on the named pair.",
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "windowed-stitch"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 319505,
-    "delta": 0,
-    "read": {
-     "n": 5,
-     "expected": 4,
-     "diff": 1,
-     "chunked": true,
-     "tail_gap": -0.37,
-     "cover": 0.75,
-     "first_heard": "ونصرناه",
-     "first_expected": "ونصرنهم",
-     "last_heard": "الغالبين",
-     "last_expected": "الغلبين",
-     "verdict": "cleared",
-     "note": "first word heard ونصرناه is the reference's own first token ونصرنهم; last word heard الغالبين against الغلبين is the ayah's own last word; 5 heard against 4 reference tokens, cover 0.750; the count came from the chunked re-read because the whole-file pass stopped before last speech. Verdict cleared on the named pair.",
      "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
      "transcript": "windowed-stitch"
     }
@@ -3141,29 +2359,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 302306,
-    "delta": 1,
-    "read": {
-     "n": 3,
-     "expected": 3,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.68,
-     "cover": 1.0,
-     "first_heard": "واتيناهم",
-     "first_expected": "واتينهما",
-     "last_heard": "المستبين",
-     "last_expected": "المستبين",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 13395600,
    "end_sample_48000": 13724640,
    "samples_48000": 329040,
@@ -3213,29 +2408,6 @@
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 287091,
-    "delta": 0,
-    "read": {
-     "n": 3,
-     "expected": 3,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.23,
-     "cover": 1.0,
-     "first_heard": "وهديناهم",
-     "first_expected": "وهدينهما",
-     "last_heard": "المستقيم",
-     "last_expected": "المستقيم",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
     "samples": 287091,
     "delta": 0,
     "read": {
@@ -3323,29 +2495,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 287532,
-    "delta": 0,
-    "read": {
-     "n": 4,
-     "expected": 4,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.24,
-     "cover": 1.0,
-     "first_heard": "وتركنا",
-     "first_expected": "وتركنا",
-     "last_heard": "الاخرين",
-     "last_expected": "الاخرين",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 14037120,
    "end_sample_48000": 14350080,
    "samples_48000": 312960,
@@ -3412,29 +2561,6 @@
      "note": "first word heard سلام is the reference's own first token سلم; last word heard ساوهارون against وهرون is the ayah's own last word; 6 heard against 4 reference tokens, cover 0.750; the count came from the chunked re-read because the whole-file pass stopped before last speech. Verdict cleared on the named pair.",
      "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
      "transcript": "windowed-stitch"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 261293,
-    "delta": 1,
-    "read": {
-     "n": 4,
-     "expected": 4,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.29,
-     "cover": 0.75,
-     "first_heard": "ثلام",
-     "first_expected": "سلم",
-     "last_heard": "وهارون",
-     "last_expected": "وهرون",
-     "verdict": "cleared",
-     "note": "first word heard ثلام against the reference token سلم - a mis-decode of this ayah's own opening word, not a word of the previous ayah; last word heard وهارون against وهرون is the ayah's own last word; 4 heard against 4 reference tokens, cover 0.750; the count came from the whole-file pass. Verdict cleared on the named pair.",
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
     }
    },
    "start_sample_48000": 14350080,
@@ -3505,29 +2631,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 289517,
-    "delta": 0,
-    "read": {
-     "n": 4,
-     "expected": 4,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.14,
-     "cover": 1.0,
-     "first_heard": "ان",
-     "first_expected": "انا",
-     "last_heard": "المحسنين",
-     "last_expected": "المحسنين",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 14634480,
    "end_sample_48000": 14949600,
    "samples_48000": 315120,
@@ -3577,29 +2680,6 @@
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 296573,
-    "delta": 0,
-    "read": {
-     "n": 4,
-     "expected": 4,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": -0.08,
-     "cover": 1.0,
-     "first_heard": "انهما",
-     "first_expected": "انهما",
-     "last_heard": "المؤمنين",
-     "last_expected": "المؤمنين",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
     "samples": 296573,
     "delta": 0,
     "read": {
@@ -3687,29 +2767,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 284225,
-    "delta": 1,
-    "read": {
-     "n": 4,
-     "expected": 4,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.18,
-     "cover": 1.0,
-     "first_heard": "وان",
-     "first_expected": "وان",
-     "last_heard": "المرسلين",
-     "last_expected": "المرسلين",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 15272400,
    "end_sample_48000": 15581760,
    "samples_48000": 309360,
@@ -3759,29 +2816,6 @@
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 290399,
-    "delta": 1,
-    "read": {
-     "n": 5,
-     "expected": 5,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.19,
-     "cover": 1.0,
-     "first_heard": "اذ",
-     "first_expected": "اذ",
-     "last_heard": "تتقون",
-     "last_expected": "تتقون",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
     "samples": 290399,
     "delta": 1,
     "read": {
@@ -3869,29 +2903,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 368235,
-    "delta": -1,
-    "read": {
-     "n": 5,
-     "expected": 5,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.32,
-     "cover": 1.0,
-     "first_heard": "اتدعون",
-     "first_expected": "اتدعون",
-     "last_heard": "الخالقين",
-     "last_expected": "الخلقين",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 15897840,
    "end_sample_48000": 16298640,
    "samples_48000": 400800,
@@ -3941,29 +2952,6 @@
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 421817,
-    "delta": 1,
-    "read": {
-     "n": 5,
-     "expected": 5,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.45,
-     "cover": 1.0,
-     "first_heard": "الله",
-     "first_expected": "الله",
-     "last_heard": "الاولين",
-     "last_expected": "الاولين",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
     "samples": 421817,
     "delta": 1,
     "read": {
@@ -4051,29 +3039,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 310244,
-    "delta": 1,
-    "read": {
-     "n": 3,
-     "expected": 3,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.42,
-     "cover": 1.0,
-     "first_heard": "فكذبوه",
-     "first_expected": "فكذبوه",
-     "last_heard": "لمحضرون",
-     "last_expected": "لمحضرون",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 16757760,
    "end_sample_48000": 17095440,
    "samples_48000": 337680,
@@ -4142,29 +3107,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 259749,
-    "delta": 0,
-    "read": {
-     "n": 4,
-     "expected": 4,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.66,
-     "cover": 1.0,
-     "first_heard": "الا",
-     "first_expected": "الا",
-     "last_heard": "المخلصين",
-     "last_expected": "المخلصين",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 17095440,
    "end_sample_48000": 17378160,
    "samples_48000": 282720,
@@ -4214,29 +3156,6 @@
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 249606,
-    "delta": 0,
-    "read": {
-     "n": 4,
-     "expected": 4,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": -0.04,
-     "cover": 1.0,
-     "first_heard": "وتركنا",
-     "first_expected": "وتركنا",
-     "last_heard": "الاخرين",
-     "last_expected": "الاخرين",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
     "samples": 249606,
     "delta": 0,
     "read": {
@@ -4324,29 +3243,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 222264,
-    "delta": 0,
-    "read": {
-     "n": 3,
-     "expected": 4,
-     "diff": -1,
-     "chunked": false,
-     "tail_gap": 0.58,
-     "cover": 0.75,
-     "first_heard": "سلام",
-     "first_expected": "سلم",
-     "last_heard": "الياسين",
-     "last_expected": "ياسين",
-     "verdict": "cleared",
-     "note": "first word heard سلام is the reference's own first token سلم; last word heard الياسين against ياسين is the ayah's own last word; 3 heard against 4 reference tokens, cover 0.750; the count came from the whole-file pass. Verdict cleared on the named pair.",
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 17649840,
    "end_sample_48000": 17891760,
    "samples_48000": 241920,
@@ -4415,29 +3311,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 277169,
-    "delta": 0,
-    "read": {
-     "n": 4,
-     "expected": 4,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.23,
-     "cover": 0.5,
-     "first_heard": "انك",
-     "first_expected": "انا",
-     "last_heard": "المحسنين",
-     "last_expected": "المحسنين",
-     "verdict": "cleared",
-     "note": "first word heard انك against the reference token انا - a mis-decode of this ayah's own opening word, not a word of the previous ayah; last word heard المحسنين against المحسنين is the ayah's own last word; 4 heard against 4 reference tokens, cover 0.500; the count came from the whole-file pass. Verdict cleared on the named pair.",
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 17891760,
    "end_sample_48000": 18193440,
    "samples_48000": 301680,
@@ -4487,29 +3360,6 @@
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 290619,
-    "delta": 0,
-    "read": {
-     "n": 4,
-     "expected": 4,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.12,
-     "cover": 1.0,
-     "first_heard": "انه",
-     "first_expected": "انه",
-     "last_heard": "المؤمنين",
-     "last_expected": "المؤمنين",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
     "samples": 290619,
     "delta": 0,
     "read": {
@@ -4597,29 +3447,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 278933,
-    "delta": 1,
-    "read": {
-     "n": 4,
-     "expected": 4,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.48,
-     "cover": 1.0,
-     "first_heard": "وان",
-     "first_expected": "وان",
-     "last_heard": "المرسلين",
-     "last_expected": "المرسلين",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 18509760,
    "end_sample_48000": 18813360,
    "samples_48000": 303600,
@@ -4669,29 +3496,6 @@
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 288635,
-    "delta": 0,
-    "read": {
-     "n": 4,
-     "expected": 4,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.39,
-     "cover": 1.0,
-     "first_heard": "اذن",
-     "first_expected": "اذ",
-     "last_heard": "اجمعين",
-     "last_expected": "اجمعين",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
     "samples": 288635,
     "delta": 0,
     "read": {
@@ -4779,29 +3583,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 244314,
-    "delta": 0,
-    "read": {
-     "n": 4,
-     "expected": 4,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": -0.04,
-     "cover": 1.0,
-     "first_heard": "الا",
-     "first_expected": "الا",
-     "last_heard": "الغابرين",
-     "last_expected": "الغبرين",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 19127520,
    "end_sample_48000": 19393440,
    "samples_48000": 265920,
@@ -4870,29 +3651,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 250929,
-    "delta": 0,
-    "read": {
-     "n": 3,
-     "expected": 3,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.35,
-     "cover": 1.0,
-     "first_heard": "ثم",
-     "first_expected": "ثم",
-     "last_heard": "الاخرين",
-     "last_expected": "الاخرين",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 19393440,
    "end_sample_48000": 19666560,
    "samples_48000": 273120,
@@ -4942,29 +3700,6 @@
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 347067,
-    "delta": 0,
-    "read": {
-     "n": 4,
-     "expected": 4,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.23,
-     "cover": 1.0,
-     "first_heard": "وانكم",
-     "first_expected": "وانكم",
-     "last_heard": "مصبحين",
-     "last_expected": "مصبحين",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
     "samples": 347067,
     "delta": 0,
     "read": {
@@ -5052,29 +3787,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 284445,
-    "delta": 0,
-    "read": {
-     "n": 4,
-     "expected": 3,
-     "diff": 1,
-     "chunked": false,
-     "tail_gap": 0.2,
-     "cover": 1.0,
-     "first_heard": "و",
-     "first_expected": "وباليل",
-     "last_heard": "تعقلون",
-     "last_expected": "تعقلون",
-     "verdict": "cleared",
-     "note": "first word heard و against the reference token وباليل - the reader emits the ayah's own opening word as a prefix of the reference token, not as a word of the previous ayah; last word heard تعقلون against تعقلون is the ayah's own last word; 4 heard against 3 reference tokens, cover 1.000; the count came from the whole-file pass. Verdict cleared on the named pair.",
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 20044320,
    "end_sample_48000": 20353920,
    "samples_48000": 309600,
@@ -5143,29 +3855,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 264821,
-    "delta": 1,
-    "read": {
-     "n": 4,
-     "expected": 4,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.38,
-     "cover": 1.0,
-     "first_heard": "وان",
-     "first_expected": "وان",
-     "last_heard": "المرسلين",
-     "last_expected": "المرسلين",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 20353920,
    "end_sample_48000": 20642160,
    "samples_48000": 288240,
@@ -5215,29 +3904,6 @@
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 240345,
-    "delta": -1,
-    "read": {
-     "n": 5,
-     "expected": 5,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.23,
-     "cover": 1.0,
-     "first_heard": "اذ",
-     "first_expected": "اذ",
-     "last_heard": "المشحون",
-     "last_expected": "المشحون",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
     "samples": 240345,
     "delta": -1,
     "read": {
@@ -5325,29 +3991,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 264821,
-    "delta": 1,
-    "read": {
-     "n": 4,
-     "expected": 4,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.28,
-     "cover": 1.0,
-     "first_heard": "فساهم",
-     "first_expected": "فساهم",
-     "last_heard": "المدحضين",
-     "last_expected": "المدحضين",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 20903760,
    "end_sample_48000": 21192000,
    "samples_48000": 288240,
@@ -5397,29 +4040,6 @@
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 238140,
-    "delta": 0,
-    "read": {
-     "n": 4,
-     "expected": 4,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.13,
-     "cover": 1.0,
-     "first_heard": "فالتقمه",
-     "first_expected": "فالتقمه",
-     "last_heard": "مليم",
-     "last_expected": "مليم",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
     "samples": 238140,
     "delta": 0,
     "read": {
@@ -5507,29 +4127,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 380583,
-    "delta": 0,
-    "read": {
-     "n": 5,
-     "expected": 5,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.1,
-     "cover": 1.0,
-     "first_heard": "فلولا",
-     "first_expected": "فلولا",
-     "last_heard": "المسبحين",
-     "last_expected": "المسبحين",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 21451200,
    "end_sample_48000": 21865440,
    "samples_48000": 414240,
@@ -5579,29 +4176,6 @@
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 336263,
-    "delta": 0,
-    "read": {
-     "n": 7,
-     "expected": 6,
-     "diff": 1,
-     "chunked": false,
-     "tail_gap": 0.42,
-     "cover": 0.833,
-     "first_heard": "لا",
-     "first_expected": "للبث",
-     "last_heard": "يبعثون",
-     "last_expected": "يبعثون",
-     "verdict": "cleared",
-     "note": "first word heard لا against the reference token للبث - a mis-decode of this ayah's own opening word, not a word of the previous ayah; last word heard يبعثون against يبعثون is the ayah's own last word; 7 heard against 6 reference tokens, cover 0.833; the count came from the whole-file pass. Verdict cleared on the named pair.",
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
     "samples": 336263,
     "delta": 0,
     "read": {
@@ -5689,29 +4263,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 345524,
-    "delta": 1,
-    "read": {
-     "n": 4,
-     "expected": 4,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.0,
-     "cover": 1.0,
-     "first_heard": "فنبذناه",
-     "first_expected": "فنبذنه",
-     "last_heard": "سقيم",
-     "last_expected": "سقيم",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 22231440,
    "end_sample_48000": 22607520,
    "samples_48000": 376080,
@@ -5769,29 +4320,6 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": 0.34,
-     "cover": 1.0,
-     "first_heard": "وانبتنا",
-     "first_expected": "وانبتنا",
-     "last_heard": "يقطين",
-     "last_expected": "يقطين",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 390065,
-    "delta": 0,
-    "read": {
-     "n": 5,
-     "expected": 5,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.24,
      "cover": 1.0,
      "first_heard": "وانبتنا",
      "first_expected": "وانبتنا",
@@ -5871,29 +4399,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 351918,
-    "delta": 0,
-    "read": {
-     "n": 6,
-     "expected": 6,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.4,
-     "cover": 1.0,
-     "first_heard": "وارسلناه",
-     "first_expected": "وارسلنه",
-     "last_heard": "يزيدون",
-     "last_expected": "يزيدون",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 23032080,
    "end_sample_48000": 23415120,
    "samples_48000": 383040,
@@ -5943,29 +4448,6 @@
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 288194,
-    "delta": 1,
-    "read": {
-     "n": 4,
-     "expected": 4,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.0,
-     "cover": 1.0,
-     "first_heard": "فامنوا",
-     "first_expected": "فامنوا",
-     "last_heard": "حين",
-     "last_expected": "حين",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
     "samples": 288194,
     "delta": 1,
     "read": {
@@ -6053,29 +4535,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 338909,
-    "delta": 0,
-    "read": {
-     "n": 5,
-     "expected": 5,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.4,
-     "cover": 1.0,
-     "first_heard": "فاستفتهم",
-     "first_expected": "فاستفتهم",
-     "last_heard": "البنون",
-     "last_expected": "البنون",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 23728800,
    "end_sample_48000": 24097680,
    "samples_48000": 368880,
@@ -6125,29 +4584,6 @@
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 422699,
-    "delta": 1,
-    "read": {
-     "n": 6,
-     "expected": 6,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.21,
-     "cover": 1.0,
-     "first_heard": "ام",
-     "first_expected": "ام",
-     "last_heard": "شاهدون",
-     "last_expected": "شهدون",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
     "samples": 422699,
     "delta": 1,
     "read": {
@@ -6235,29 +4671,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 357210,
-    "delta": 0,
-    "read": {
-     "n": 5,
-     "expected": 5,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.52,
-     "cover": 1.0,
-     "first_heard": "الا",
-     "first_expected": "الا",
-     "last_heard": "ليقولون",
-     "last_expected": "ليقولون",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 24557760,
    "end_sample_48000": 24946560,
    "samples_48000": 388800,
@@ -6315,29 +4728,6 @@
      "diff": 3,
      "chunked": false,
      "tail_gap": 0.14,
-     "cover": 1.0,
-     "first_heard": "من",
-     "first_expected": "ولد",
-     "last_heard": "لكاذبون",
-     "last_expected": "لكذبون",
-     "verdict": "cleared",
-     "note": "first word heard من against the reference token ولد - a mis-decode of this ayah's own opening word, not a word of the previous ayah; last word heard لكاذبون against لكذبون is the ayah's own last word; 7 heard against 4 reference tokens, cover 1.000; the count came from the whole-file pass. Verdict cleared on the named pair.",
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 514868,
-    "delta": 0,
-    "read": {
-     "n": 7,
-     "expected": 4,
-     "diff": 3,
-     "chunked": false,
-     "tail_gap": 0.3,
      "cover": 1.0,
      "first_heard": "من",
      "first_expected": "ولد",
@@ -6417,29 +4807,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 222264,
-    "delta": 1,
-    "read": {
-     "n": 4,
-     "expected": 4,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.33,
-     "cover": 1.0,
-     "first_heard": "اصطف",
-     "first_expected": "اصطفي",
-     "last_heard": "البنين",
-     "last_expected": "البنين",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 25506960,
    "end_sample_48000": 25748880,
    "samples_48000": 241920,
@@ -6489,29 +4856,6 @@
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 228659,
-    "delta": 0,
-    "read": {
-     "n": 4,
-     "expected": 4,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.19,
-     "cover": 1.0,
-     "first_heard": "ما",
-     "first_expected": "ما",
-     "last_heard": "تحكمون",
-     "last_expected": "تحكمون",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
     "samples": 228659,
     "delta": 0,
     "read": {
@@ -6599,29 +4943,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 170888,
-    "delta": 0,
-    "read": {
-     "n": 2,
-     "expected": 2,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.28,
-     "cover": 1.0,
-     "first_heard": "افلا",
-     "first_expected": "افلا",
-     "last_heard": "تذكرون",
-     "last_expected": "تذكرون",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 25997760,
    "end_sample_48000": 26183760,
    "samples_48000": 186000,
@@ -6671,29 +4992,6 @@
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 227777,
-    "delta": 1,
-    "read": {
-     "n": 4,
-     "expected": 4,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.35,
-     "cover": 1.0,
-     "first_heard": "ام",
-     "first_expected": "ام",
-     "last_heard": "مبين",
-     "last_expected": "مبين",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
     "samples": 227777,
     "delta": 1,
     "read": {
@@ -6781,29 +5079,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 355667,
-    "delta": 1,
-    "read": {
-     "n": 5,
-     "expected": 5,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.39,
-     "cover": 1.0,
-     "first_heard": "فاتوا",
-     "first_expected": "فاتوا",
-     "last_heard": "صادقين",
-     "last_expected": "صدقين",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 26431680,
    "end_sample_48000": 26818800,
    "samples_48000": 387120,
@@ -6853,29 +5128,6 @@
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 688401,
-    "delta": -1,
-    "read": {
-     "n": 10,
-     "expected": 10,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": -0.05,
-     "cover": 1.0,
-     "first_heard": "وجعلوا",
-     "first_expected": "وجعلوا",
-     "last_heard": "لمحضرون",
-     "last_expected": "لمحضرون",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
     "samples": 688401,
     "delta": -1,
     "read": {
@@ -6963,29 +5215,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 268349,
-    "delta": 1,
-    "read": {
-     "n": 5,
-     "expected": 4,
-     "diff": 1,
-     "chunked": false,
-     "tail_gap": 0.39,
-     "cover": 1.0,
-     "first_heard": "سبحان",
-     "first_expected": "سبحن",
-     "last_heard": "يصفون",
-     "last_expected": "يصفون",
-     "verdict": "cleared",
-     "note": "first word heard سبحان is the reference's own first token سبحن; last word heard يصفون against يصفون is the ayah's own last word; 5 heard against 4 reference tokens, cover 1.000; the count came from the whole-file pass. Verdict cleared on the named pair.",
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 27568080,
    "end_sample_48000": 27860160,
    "samples_48000": 292080,
@@ -7035,29 +5264,6 @@
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 256221,
-    "delta": 0,
-    "read": {
-     "n": 4,
-     "expected": 4,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.24,
-     "cover": 1.0,
-     "first_heard": "الا",
-     "first_expected": "الا",
-     "last_heard": "المخلصين",
-     "last_expected": "المخلصين",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
     "samples": 256221,
     "delta": 0,
     "read": {
@@ -7145,29 +5351,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 227336,
-    "delta": 1,
-    "read": {
-     "n": 3,
-     "expected": 3,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.26,
-     "cover": 1.0,
-     "first_heard": "فانكم",
-     "first_expected": "فانكم",
-     "last_heard": "تعبدون",
-     "last_expected": "تعبدون",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 28139040,
    "end_sample_48000": 28386480,
    "samples_48000": 247440,
@@ -7217,29 +5400,6 @@
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 262395,
-    "delta": -1,
-    "read": {
-     "n": 4,
-     "expected": 4,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.33,
-     "cover": 1.0,
-     "first_heard": "ما",
-     "first_expected": "ما",
-     "last_heard": "بفاتنين",
-     "last_expected": "بفتنين",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
     "samples": 262395,
     "delta": -1,
     "read": {
@@ -7327,29 +5487,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 232407,
-    "delta": 1,
-    "read": {
-     "n": 5,
-     "expected": 5,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.26,
-     "cover": 1.0,
-     "first_heard": "الا",
-     "first_expected": "الا",
-     "last_heard": "الجحيم",
-     "last_expected": "الجحيم",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 28672080,
    "end_sample_48000": 28925040,
    "samples_48000": 252960,
@@ -7399,29 +5536,6 @@
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 365369,
-    "delta": 0,
-    "read": {
-     "n": 6,
-     "expected": 6,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.25,
-     "cover": 1.0,
-     "first_heard": "وما",
-     "first_expected": "وما",
-     "last_heard": "معلوم",
-     "last_expected": "معلوم",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
     "samples": 365369,
     "delta": 0,
     "read": {
@@ -7509,29 +5623,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 344201,
-    "delta": 0,
-    "read": {
-     "n": 3,
-     "expected": 3,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.23,
-     "cover": 1.0,
-     "first_heard": "واننا",
-     "first_expected": "وانا",
-     "last_heard": "الصافون",
-     "last_expected": "الصافون",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 29322720,
    "end_sample_48000": 29697360,
    "samples_48000": 374640,
@@ -7581,29 +5672,6 @@
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 277169,
-    "delta": 1,
-    "read": {
-     "n": 3,
-     "expected": 3,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.16,
-     "cover": 1.0,
-     "first_heard": "وانا",
-     "first_expected": "وانا",
-     "last_heard": "المسبحون",
-     "last_expected": "المسبحون",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
     "samples": 277169,
     "delta": 1,
     "read": {
@@ -7691,29 +5759,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 252473,
-    "delta": 1,
-    "read": {
-     "n": 3,
-     "expected": 3,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.23,
-     "cover": 1.0,
-     "first_heard": "وان",
-     "first_expected": "وان",
-     "last_heard": "ليقولون",
-     "last_expected": "ليقولون",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 29999040,
    "end_sample_48000": 30273840,
    "samples_48000": 274800,
@@ -7763,29 +5808,6 @@
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 348831,
-    "delta": -1,
-    "read": {
-     "n": 6,
-     "expected": 6,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.31,
-     "cover": 1.0,
-     "first_heard": "لو",
-     "first_expected": "لو",
-     "last_heard": "الاولين",
-     "last_expected": "الاولين",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
     "samples": 348831,
     "delta": -1,
     "read": {
@@ -7873,29 +5895,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 304952,
-    "delta": 1,
-    "read": {
-     "n": 4,
-     "expected": 4,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.3,
-     "cover": 1.0,
-     "first_heard": "لكن",
-     "first_expected": "لكنا",
-     "last_heard": "المخلصين",
-     "last_expected": "المخلصين",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 30653520,
    "end_sample_48000": 30985440,
    "samples_48000": 331920,
@@ -7945,29 +5944,6 @@
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 290399,
-    "delta": 0,
-    "read": {
-     "n": 4,
-     "expected": 4,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.1,
-     "cover": 1.0,
-     "first_heard": "فكفروا",
-     "first_expected": "فكفروا",
-     "last_heard": "يعلمون",
-     "last_expected": "يعلمون",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
     "samples": 290399,
     "delta": 0,
     "read": {
@@ -8055,29 +6031,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 368015,
-    "delta": 1,
-    "read": {
-     "n": 5,
-     "expected": 5,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.25,
-     "cover": 1.0,
-     "first_heard": "ولقد",
-     "first_expected": "ولقد",
-     "last_heard": "المرسلين",
-     "last_expected": "المرسلين",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 31301520,
    "end_sample_48000": 31702080,
    "samples_48000": 400560,
@@ -8127,29 +6080,6 @@
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 276948,
-    "delta": 0,
-    "read": {
-     "n": 3,
-     "expected": 3,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.18,
-     "cover": 1.0,
-     "first_heard": "انهم",
-     "first_expected": "انهم",
-     "last_heard": "المنصورون",
-     "last_expected": "المنصورون",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
     "samples": 276948,
     "delta": 0,
     "read": {
@@ -8237,29 +6167,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 310905,
-    "delta": 0,
-    "read": {
-     "n": 4,
-     "expected": 4,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.17,
-     "cover": 1.0,
-     "first_heard": "وان",
-     "first_expected": "وان",
-     "last_heard": "الغالبون",
-     "last_expected": "الغلبون",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 32003520,
    "end_sample_48000": 32341920,
    "samples_48000": 338400,
@@ -8309,29 +6216,6 @@
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 230447,
-    "delta": 24,
-    "read": {
-     "n": 4,
-     "expected": 4,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.25,
-     "cover": 1.0,
-     "first_heard": "فتول",
-     "first_expected": "فتول",
-     "last_heard": "حين",
-     "last_expected": "حين",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
     "samples": 230447,
     "delta": 24,
     "read": {
@@ -8419,29 +6303,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 233289,
-    "delta": 1,
-    "read": {
-     "n": 3,
-     "expected": 3,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.16,
-     "cover": 1.0,
-     "first_heard": "وابصرهم",
-     "first_expected": "وابصرهم",
-     "last_heard": "يبصرون",
-     "last_expected": "يبصرون",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 32592720,
    "end_sample_48000": 32846640,
    "samples_48000": 253920,
@@ -8491,29 +6352,6 @@
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 237920,
-    "delta": 0,
-    "read": {
-     "n": 3,
-     "expected": 2,
-     "diff": 1,
-     "chunked": false,
-     "tail_gap": 0.2,
-     "cover": 1.0,
-     "first_heard": "افب",
-     "first_expected": "افبعذابنا",
-     "last_heard": "يستعجلون",
-     "last_expected": "يستعجلون",
-     "verdict": "cleared",
-     "note": "first word heard افب against the reference token افبعذابنا - the reader emits the ayah's own opening word as a prefix of the reference token, not as a word of the previous ayah; last word heard يستعجلون against يستعجلون is the ayah's own last word; 3 heard against 2 reference tokens, cover 1.000; the count came from the whole-file pass. Verdict cleared on the named pair.",
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
     "samples": 237920,
     "delta": 0,
     "read": {
@@ -8601,29 +6439,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 445871,
-    "delta": 20,
-    "read": {
-     "n": 6,
-     "expected": 6,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.1,
-     "cover": 1.0,
-     "first_heard": "فاذا",
-     "first_expected": "فاذا",
-     "last_heard": "المنذرين",
-     "last_expected": "المنذرين",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 33105600,
    "end_sample_48000": 33590880,
    "samples_48000": 485280,
@@ -8673,29 +6488,6 @@
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 226895,
-    "delta": 0,
-    "read": {
-     "n": 4,
-     "expected": 4,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.3,
-     "cover": 1.0,
-     "first_heard": "وتول",
-     "first_expected": "وتول",
-     "last_heard": "حين",
-     "last_expected": "حين",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
     "samples": 226895,
     "delta": 0,
     "read": {
@@ -8783,29 +6575,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 236597,
-    "delta": 1,
-    "read": {
-     "n": 3,
-     "expected": 3,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.57,
-     "cover": 1.0,
-     "first_heard": "وابصر",
-     "first_expected": "وابصر",
-     "last_heard": "يبصرون",
-     "last_expected": "يبصرون",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 33837840,
    "end_sample_48000": 34095360,
    "samples_48000": 257520,
@@ -8855,29 +6624,6 @@
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 362061,
-    "delta": 0,
-    "read": {
-     "n": 6,
-     "expected": 6,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.14,
-     "cover": 1.0,
-     "first_heard": "سبحان",
-     "first_expected": "سبحن",
-     "last_heard": "يصفون",
-     "last_expected": "يصفون",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
     "samples": 362061,
     "delta": 0,
     "read": {
@@ -8965,29 +6711,6 @@
      "transcript": "whole-file"
     }
    },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
-    "samples": 198009,
-    "delta": 0,
-    "read": {
-     "n": 3,
-     "expected": 3,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.29,
-     "cover": 1.0,
-     "first_heard": "وسلام",
-     "first_expected": "وسلم",
-     "last_heard": "المرسلين",
-     "last_expected": "المرسلين",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
    "start_sample_48000": 34489440,
    "end_sample_48000": 34704960,
    "samples_48000": 215520,
@@ -9037,29 +6760,6 @@
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 268128,
-    "delta": 0,
-    "read": {
-     "n": 4,
-     "expected": 4,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.47,
-     "cover": 1.0,
-     "first_heard": "والحمد",
-     "first_expected": "والحمد",
-     "last_heard": "العالمين",
-     "last_expected": "العلمين",
-     "verdict": "clean",
-     "note": null,
-     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
-    }
-   },
-   "64": {
-    "sr": "44100",
-    "ch": 2,
-    "br": "64000",
     "samples": 268128,
     "delta": 0,
     "read": {
@@ -9133,21 +6833,6 @@
   },
   "verdict_note": "Every flagged row is adjudicated; stands 0 and unsettled 0. cleared means flagged or count moved, resolved as not a defect, with the named pair in the row note."
  },
- "read_64": {
-  "edition": "64",
-  "reader": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-  "files_read": 100,
-  "clean": 84,
-  "flagged": 16,
-  "chunked_by_reader": 4,
-  "verdict_counts": {
-   "clean": 84,
-   "cleared": 16,
-   "stands": 0,
-   "unsettled": 0
-  },
-  "verdict_note": "Every flagged row is adjudicated; stands 0 and unsettled 0. cleared means flagged or count moved, resolved as not a defect, with the named pair in the row note."
- },
  "read": {
   "edition": "128,64",
   "files_read": 100,
@@ -9179,5 +6864,54 @@
   "summary_rule": "clean means clean in both editions",
   "superseded_reads": "35 of the 100 128k files were first read before the thread pin existed and were discarded and re-read pinned, so every row in this table comes from one recorded instrument"
  },
- "file_count": 100
+ "file_count": 100,
+ "read_by_edition": {
+  "128": {
+   "edition": "128",
+   "reader": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+   "files_read": 100,
+   "clean": 81,
+   "flagged": 19,
+   "chunked_by_reader": 6,
+   "verdict_counts": {
+    "clean": 81,
+    "cleared": 19,
+    "stands": 0,
+    "unsettled": 0
+   },
+   "verdict_note": "Every flagged row is adjudicated; stands 0 and unsettled 0. cleared means flagged or count moved, resolved as not a defect, with the named pair in the row note.",
+   "_source": "128k repo"
+  },
+  "64": {
+   "edition": "64",
+   "reader": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+   "files_read": 100,
+   "clean": 84,
+   "flagged": 16,
+   "chunked_by_reader": 4,
+   "verdict_counts": {
+    "clean": 84,
+    "cleared": 16,
+    "stands": 0,
+    "unsettled": 0
+   },
+   "verdict_note": "Every flagged row is adjudicated; stands 0 and unsettled 0. cleared means flagged or count moved, resolved as not a defect, with the named pair in the row note.",
+   "_source": "64k"
+  }
+ },
+ "read_64": {
+  "edition": "64",
+  "reader": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+  "files_read": 100,
+  "clean": 84,
+  "flagged": 16,
+  "chunked_by_reader": 4,
+  "verdict_counts": {
+   "clean": 84,
+   "cleared": 16,
+   "stands": 0,
+   "unsettled": 0
+  },
+  "verdict_note": "Every flagged row is adjudicated; stands 0 and unsettled 0. cleared means flagged or count moved, resolved as not a defect, with the named pair in the row note."
+ }
 }
