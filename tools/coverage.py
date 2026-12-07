@@ -1220,8 +1220,17 @@ def gate(repo):
 
     # exit 25: a master that arrived truncated cuts audio that is short at an arbitrary point, and nothing
     # downstream can see it - the cut is legal, the span is legal, only the audio is not the ayah's length.
-    # The test reads the decoded stream against the catalogue duration; a byte size cannot show this, and a
-    # known-bad list cannot either. A master that is not on disk is could-not-check, which is not cleared.
+    # The test reads the decoded stream against the catalogue duration; a byte size cannot show this (w13
+    # nearly wrote that check and a 224 s master of a 1804 s part would have walked through it), and a
+    # known-bad list cannot either, because the truncation lands at an arbitrary point at an arbitrary size.
+    #
+    # WHAT THIS LINE CANNOT SAY FOR THIS BUILD, stated here so a later reader does not mistake silence for a
+    # pass: the masters for the Minshawi build are not on this box and most are gone from disk entirely, so
+    # the check cannot be run retroactively for these cuts. Every part reports could-not-check, and that is
+    # the recorded answer - not a pass, not a fail. What covers the consequence instead is the output-level
+    # duration screen (tools/dur_audit.py, work/duration_screen.json): a truncated master yields a short
+    # cut, and exactly one row across 116 tables comes out short. That one row is the whole residue of the
+    # unverifiable-master class, and it is flagged rather than cleared.
     parts_used = set()
     for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
         for r in json.load(open(tbl)).get('files') or []:
@@ -1246,7 +1255,9 @@ def gate(repo):
         else:
             m_fail.append((p, e['decoded_s'], e['catalogue_s']))
     print('GATE %s exit 25: master integrity, decoded duration against the catalogue duration within %.1f s: '
-          '%d part(s) pass, %d fail, %d could-not-check (no decoded master on disk)%s'
+          '%d part(s) pass, %d fail, %d could-not-check - the masters for this build are not on this box and '
+          'most are gone from disk, so this check cannot be run retroactively and a later reader must not read '
+          'the silence as a pass; the output duration screen is what covers it%s'
           % ('FAIL' if m_fail else 'ok', MASTER_TOL, len(m_pass), len(m_fail), len(m_gone),
              (': %s' % '; '.join('part %d decoded %.1f s, catalogue %.1f s' % x for x in m_fail[:8])) if m_fail else ''))
     if m_gone:
