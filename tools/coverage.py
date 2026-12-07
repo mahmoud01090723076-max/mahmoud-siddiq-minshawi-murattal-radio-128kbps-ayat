@@ -25,7 +25,27 @@ import sys
 GOOD = ('clean', 'cleared', 'stands')
 
 
+def load_counts(repo):
+    path = os.path.join(repo, 'tools', 'ayah_counts.json')
+    if not os.path.exists(path):
+        raise FileNotFoundError(2, 'No such file', path)
+    return json.load(open(path))['ayah_count']
+
+
+def held_out(repo):
+    """Parts held out of the closed count while a known audio fault stands.
+
+    tools/held_out.json names them with the reason. A part held out is printed as held, not closed and
+    not open, so the count cannot claim a part whose audio is known wrong - the same absence-reads-as-
+    health failure this file exists to prevent."""
+    path = os.path.join(repo, 'tools', 'held_out.json')
+    if not os.path.exists(path):
+        return {}
+    return json.load(open(path)).get('parts') or {}
+
+
 def closed_set(repo, rows, mp, counts):
+    held = held_out(repo)
     out = set()
     for m in mp:
         want = []
@@ -47,7 +67,7 @@ def closed_set(repo, rows, mp, counts):
                     break
             if not ok:
                 break
-        if ok:
+        if ok and str(m['part']) not in held:
             out.add(m['part'])
     return out
 
@@ -60,7 +80,12 @@ def gate(repo):
     transcript or note, 4 when a row disappeared or appeared under an existing part's range."""
     import subprocess
     ref = sys.argv[sys.argv.index('--against') + 1] if '--against' in sys.argv else 'origin/main'
-    counts = json.load(open(os.path.join(repo, 'tools', 'ayah_counts.json')))['ayah_count']
+    try:
+        counts = load_counts(repo)
+    except FileNotFoundError as e:
+        print('GATE cannot judge: %s is missing, so this branch predates the canonical counts and its'
+              ' coverage cannot be computed. Rebase onto current main; this is a stale base, not a bad edit.' % e.filename)
+        return 5
     mp = json.load(open(os.path.join(repo, 'tools', 'map.json')))
     now, _ = load_rows(repo)
     was, _ = load_rows(repo, ref)
@@ -72,6 +97,69 @@ def gate(repo):
         rc = 2
     else:
         print('GATE ok closed count %d -> %d' % (len(c_was), len(c_now)))
+    # a closed count that differs between the two clones is not a count, it is a bug report
+    if '--other' in sys.argv:
+        other = sys.argv[sys.argv.index('--other') + 1]
+        try:
+            o_counts = load_counts(other)
+            o_rows, _ = load_rows(other)
+            o_mp = json.load(open(os.path.join(other, 'tools', 'map.json')))
+            c_other = closed_set(other, o_rows, o_mp, o_counts)
+            if c_other != c_now:
+                print('GATE FAIL the two clones disagree on the closed count: this repo %d, %s %d'
+                      % (len(c_now), other, len(c_other)))
+                print('   only here: %s | only there: %s'
+                      % (sorted(c_now - c_other), sorted(c_other - c_now)))
+                rc = rc or 6
+            else:
+                print('GATE ok both clones agree on the closed count: %d' % len(c_now))
+        except FileNotFoundError as e:
+            print('GATE cannot compare clones: %s is missing in %s' % (e.filename, other))
+            rc = rc or 5
+    # a note that describes work the tree does not contain is worse than no note
+    bad_audio = []
+    import subprocess as _sp
+    for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+        d = json.load(open(tbl))
+        note = str(d.get('edition_note') or '')
+        if 're-encod' not in note and 'reencod' not in note:
+            continue
+        ed = '64' if '64k edition' in note else ('128' if '128k edition' in note else None)
+        if ed is None:
+            continue
+        want_br = '64000' if ed == '64' else '128000'
+        for r in d.get('files') or []:
+            path = os.path.join(repo, r['file'])
+            if not os.path.exists(path):
+                continue
+            out = _sp.run(['ffprobe', '-v', 'error', '-select_streams', 'a:0',
+                           '-show_entries', 'stream=bit_rate', '-of', 'csv=p=0', path],
+                          capture_output=True, text=True).stdout.strip()
+            if out and out != want_br:
+                bad_audio.append((r['file'], ed, out, want_br))
+    for k, r in now.items():
+        b = r.get('read_counts') or r.get('read') or {}
+        for ed, want_br in (('128', '128000'), ('64', '64000')):
+            blk = b.get(ed)
+            if not isinstance(blk, dict):
+                continue
+            note = ' '.join(str(blk.get(f) or '') for f in ('edition_note', 'note'))
+            if 're-encod' not in note and 'reencod' not in note:
+                continue
+            path = os.path.join(repo, k)
+            if not os.path.exists(path):
+                continue
+            import subprocess
+            out = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'a:0',
+                                  '-show_entries', 'stream=bit_rate', '-of', 'csv=p=0', path],
+                                 capture_output=True, text=True).stdout.strip()
+            if out and out != want_br:
+                bad_audio.append((k, ed, out, want_br))
+    if bad_audio:
+        print('GATE FAIL %d file(s) carry a re-encode note but the file is not that encode:' % len(bad_audio))
+        for k, ed, got, want in bad_audio[:20]:
+            print('   %s [%s] probes %s bps, the note says %s' % (k, ed, got, want))
+        rc = rc or 7
     unread = []
     for k, r in now.items():
         o = was.get(k)
@@ -129,10 +217,10 @@ def main():
         repo = sys.argv[sys.argv.index('--repo') + 1]
     if '--gate' in sys.argv:
         return gate(repo)
-    counts = json.load(open(os.path.join(repo, 'tools', 'ayah_counts.json')))['ayah_count']
+    counts = load_counts(repo)
     mp = json.load(open(os.path.join(repo, 'tools', 'map.json')))
     rows, tables = load_rows(repo)
-    good = ('clean', 'cleared', 'stands')
+    good = GOOD
 
     def verdict(name, ed):
         r = rows.get(name)
@@ -143,6 +231,7 @@ def main():
         return blk.get('verdict') if isinstance(blk, dict) else None
 
     closed = []
+    held = held_out(repo)
     print('part rows_expected rows_present no_positive_128 no_positive_64 state')
     tot = collections.Counter()
     for m in mp:
@@ -154,13 +243,16 @@ def main():
         present = [k for k in want if k in rows]
         bad = {ed: sum(1 for k in present if verdict(k, ed) not in good) for ed in ('128', '64')}
         is_closed = len(present) == len(want) and bad['128'] == 0 and bad['64'] == 0
+        state = 'closed' if is_closed else 'open'
+        if str(m['part']) in held:
+            state = 'held: %s' % held[str(m['part'])]
+            is_closed = False
         if is_closed:
             closed.append(m['part'])
         tot['want'] += len(want)
         tot['present'] += len(present)
         print('%4d %13d %12d %16d %16d %s'
-              % (m['part'], len(want), len(present), bad['128'], bad['64'],
-                 'closed' if is_closed else 'open'))
+              % (m['part'], len(want), len(present), bad['128'], bad['64'], state))
     print('')
     print('closed parts: %d of %d' % (len(closed), len(mp)))
     print('closed: %s' % closed)
