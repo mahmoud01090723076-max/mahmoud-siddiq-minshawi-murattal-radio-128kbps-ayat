@@ -1956,15 +1956,15 @@
    "score": 0.92,
    "read": {
     "128": {
-     "n": 22,
+     "n": 17,
      "expected": 19,
-     "diff": 3,
-     "chunked": true,
+     "diff": -2,
+     "chunked": false,
      "tail_gap": 1.31,
-     "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
+     "instrument": "wholefix: faster-whisper small, single whole-file transcription, full normalized token list",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "named pair قبله heard for قبلا at the close; the whole-file transcript opens on the ayah first word وما; count 22 against 19"
+     "note": "re-read whole-file without chunking: 17 tokens against 19, opening heard وما for وما, closing heard العذاب for قبلا, last speech at 29.98 s inside a 32.06 s file"
     },
     "64": {
      "n": 18,
@@ -2026,26 +2026,26 @@
    "score": 0.987,
    "read": {
     "128": {
-     "n": 33,
+     "n": 32,
      "expected": 30,
-     "diff": 3,
-     "chunked": true,
+     "diff": 2,
+     "chunked": false,
      "tail_gap": 0.45,
-     "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
+     "instrument": "wholefix: faster-whisper small, single whole-file transcription, full normalized token list",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "count moved +3: whole-file transcript has من where the ayah has ذكر, a fused or split rendering rather than lost speech; count 33 against 30"
+     "note": "re-read whole-file without chunking: 32 tokens against 30, opening heard ومن for ومن, closing heard ابدا for ابدا, last speech at 43.0 s inside a 44.45 s file"
     },
     "64": {
-     "n": 35,
+     "n": 32,
      "expected": 30,
-     "diff": 5,
-     "chunked": true,
-     "tail_gap": null,
-     "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
+     "diff": 2,
+     "chunked": false,
+     "tail_gap": 0.45,
+     "instrument": "wholefix: faster-whisper small, single whole-file transcription, full normalized token list",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "count moved +5: whole-file transcript has من where the ayah has ذكر, a fused or split rendering rather than lost speech; count 35 against 30"
+     "note": "re-read whole-file without chunking: 32 tokens against 30, opening heard ومن for ومن, closing heard ابدا for ابدا, last speech at 43.0 s inside a 44.45 s file"
     }
    }
   },
@@ -2726,15 +2726,15 @@
    "score": 0.949,
    "read": {
     "128": {
-     "n": 31,
+     "n": 26,
      "expected": 24,
-     "diff": 7,
-     "chunked": true,
+     "diff": 2,
+     "chunked": false,
      "tail_gap": 0.54,
-     "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
+     "instrument": "wholefix: faster-whisper small, single whole-file transcription, full normalized token list",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "count moved +7: whole-file transcript has يا where the ayah has اهل, a fused or split rendering rather than lost speech; count 31 against 24"
+     "note": "re-read whole-file without chunking: 26 tokens against 24, opening heard فانطلقي for فانطلقا, closing heard اجرا for اجرا, last speech at 35.0 s inside a 36.27 s file"
     },
     "64": {
      "n": 26,
@@ -3881,26 +3881,26 @@
    "score": 1.0,
    "read": {
     "128": {
-     "n": 27,
+     "n": 24,
      "expected": 24,
-     "diff": 3,
-     "chunked": true,
+     "diff": 0,
+     "chunked": false,
      "tail_gap": 0.35,
-     "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
+     "instrument": "wholefix: faster-whisper small, single whole-file transcription, full normalized token list",
      "transcript": "whole-file",
-     "verdict": "cleared",
-     "note": "count moved +3: whole-file transcript has الهكم where the ayah has وحد, a fused or split rendering rather than lost speech; count 27 against 24"
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
-     "n": 27,
+     "n": 24,
      "expected": 24,
-     "diff": 3,
-     "chunked": true,
-     "tail_gap": null,
-     "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.35,
+     "instrument": "wholefix: faster-whisper small, single whole-file transcription, full normalized token list",
      "transcript": "whole-file",
-     "verdict": "cleared",
-     "note": "count moved +3: whole-file transcript has الهكم where the ayah has وحد, a fused or split rendering rather than lost speech; count 27 against 24"
+     "verdict": "clean",
+     "note": ""
     }
    }
   }
