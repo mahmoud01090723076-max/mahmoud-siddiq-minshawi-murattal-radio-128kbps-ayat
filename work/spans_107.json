@@ -537,5 +537,44 @@
  "master_refs": {
   "68": "11483208"
  },
- "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured."
+ "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured.",
+ "read_by_edition": {
+  "128": {
+   "edition": "128",
+   "files_read": 8,
+   "clean": 5,
+   "flagged": [
+    "107001.mp3",
+    "107004.mp3",
+    "107005.mp3"
+   ],
+   "chunked": 0,
+   "truncated": 0,
+   "hard_fail": [],
+   "adjudicated": {
+    "107005.mp3": "reciter's own repeat of 107:4 at the head of this file: whole-file read hears فويل للمصلين (0.00-3.72 s of the file, master 1419.215+) then الذين هم عن صلاتهم ساهون (3.72-9.68 s). Option (b) measured and not available: the envelope between the repeat and الذين holds no quiet run (speech 1419.885-1423.695 continuous, the only dip is 0.03 s at 1423.695, inside الذين), so no boundary was invented; kept as cut, 107004 is its own full ayah (4.66 s). File carries its own ayah complete; first-word check fails only because of the repeat."
+   },
+   "method": "whole-file ASR (faster-whisper small int8, unprompted, word timestamps); coverage judged against the file's last speech end, not its duration (tolerance 0.5 s)",
+   "flagged_note": "flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated",
+   "_source": "128k repo"
+  },
+  "64": {
+   "edition": "64",
+   "files_read": 8,
+   "clean": 6,
+   "flagged": [
+    "107001.mp3",
+    "107005.mp3"
+   ],
+   "chunked": 0,
+   "truncated": 0,
+   "hard_fail": [],
+   "adjudicated": {
+    "107005.mp3": "reciter's own repeat of 107:4 at the head of this file: whole-file read hears فويل للمصلين (0.00-3.72 s of the file, master 1419.215+) then الذين هم عن صلاتهم ساهون (3.72-9.68 s). Option (b) measured and not available: the envelope between the repeat and الذين holds no quiet run (speech 1419.885-1423.695 continuous, the only dip is 0.03 s at 1423.695, inside الذين), so no boundary was invented; kept as cut, 107004 is its own full ayah (4.66 s). File carries its own ayah complete; first-word check fails only because of the repeat."
+   },
+   "method": "whole-file ASR (faster-whisper small int8, unprompted, word timestamps); coverage judged against the file's last speech end, not its duration (tolerance 0.5 s)",
+   "flagged_note": "flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated",
+   "_source": "128k repo"
+  }
+ }
 }
