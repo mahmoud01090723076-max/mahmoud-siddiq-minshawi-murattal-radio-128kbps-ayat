@@ -1221,8 +1221,15 @@ Read this before writing a table.
     is the same class, not a late cut, unless a tail window from the start of the suspect audio returns voiced words.
     Three conditions tighten it. One: the four-token window is a screen, never a verdict - a row where the word is not
     in the last four is UNEXAMINED, not failed, and it must be written down as unexamined so nobody reads a miss as a
-    fault. Two: a pass on this class requires the window read that names whose words they are; a surplus with no window
-    is a note without a measurement. Three: nothing in this class authorises a re-cut - a window that returns the next
+    fault. Two: a pass on this class requires EITHER the envelope showing the whole surplus region unvoiced OR the
+    window read that names whose words the surplus is; a surplus with neither is a note without a measurement. The
+    envelope is enough for the same reason silence under a tail proves a hallucination (rule 147): words cannot be
+    hiding in audio that is not there, so a surplus over unvoiced time is the reader appending words, and no window can
+    change that. wJ's 048027 is the worked case - the 64k pass appends شكرا at 48.88-50.16 over 0.0003 rms. But the
+    envelope only settles it when the WHOLE surplus region is at or below the stated threshold; any voiced part of it
+    means a window, because a quiet real word under a threshold is exactly what the threshold cannot rule out. The note
+    must carry the interval and the measurement either way, so a reader can see which test was used. This is the same
+    principle the early-cut screen runs on, and it is cheaper: the envelope is already stored, a window is not. Three: nothing in this class authorises a re-cut - a window that returns the next
     ayah's first word over voiced audio is a late cut and goes to the owner, and the grader still does not cut. Every
     lane grades with this class or says in its report that it did not, because a pass rate computed across lanes using
     different classes is not a pass rate.
