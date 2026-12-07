@@ -3962,134 +3962,58 @@
   {
    "file": "055059.mp3",
    "start_s": 47.965,
-   "end_s": 57.68,
-   "plan_span": 428432,
-   "samples_44100_plan": 428432,
+   "end_s": 56.97,
+   "plan_span": 397121,
+   "samples_44100_plan": 397121,
    "score": 1.0,
    "128": {
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 428432,
+    "samples": 397121,
     "delta": 0
    },
    "64": {
     "sr": "44100",
     "ch": 2,
     "br": "64000",
-    "samples": 428432,
+    "samples": 397121,
     "delta": 0
    },
-   "part": 61,
-   "ref_tokens": 4,
-   "read_words": {
-    "128": 5,
-    "64": 5
-   },
-   "windowed_reread": false,
-   "read": {
-    "128": {
-     "n": 5,
-     "expected": 4,
-     "diff": 1,
-     "chunked": false,
-     "tail_gap": 0.01,
-     "dur": 9.715,
-     "last_word_end": 9.0,
-     "verdict": "cleared",
-     "note": "055059.mp3 at 128k: whole-file count 5 against 4 expected, +1; examined against the reference and cleared as tokenisation, not audio.",
-     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list; no row in these tables reaches the cap - longest stored transcript is 283 chars) + whole-file pass only, no windowed read used for the count",
-     "transcript": "whole-file",
-     "first_heard": "فباي",
-     "first_expected": "فباي",
-     "last_heard": "تكذبان",
-     "last_expected": "تكذبان"
-    },
-    "64": {
-     "n": 5,
-     "expected": 4,
-     "diff": 1,
-     "chunked": false,
-     "tail_gap": 0.01,
-     "dur": 9.715,
-     "last_word_end": 9.0,
-     "verdict": "cleared",
-     "note": "055059.mp3 at 64k: whole-file count 5 against 4 expected, +1; examined against the reference and cleared as tokenisation, not audio.",
-     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list; no row in these tables reaches the cap - longest stored transcript is 283 chars) + whole-file pass only, no windowed read used for the count",
-     "transcript": "whole-file",
-     "first_heard": "فباي",
-     "first_expected": "فباي",
-     "last_heard": "تكذبان",
-     "last_expected": "تكذبان"
-    }
-   },
-   "master": "12169441"
+   "note": "boundary moved at 055059|055060: 055060 now starts at 56.970 (the measured end of the block before it, where the lead-in read hears هل) instead of the quiet-run midpoint 57.680; 055059 ends at the same 56.970, join delta 0. The read record that stood on the old boundary is dropped with the old audio: clearance work/clearances_p61.json, class start."
   },
   {
    "file": "055060.mp3",
-   "start_s": 57.68,
+   "start_s": 56.97,
    "end_s": 66.72,
-   "plan_span": 398664,
-   "samples_44100_plan": 398664,
-   "score": 0.905,
+   "plan_span": 429975,
+   "samples_44100_plan": 429975,
+   "score": 0.955,
+   "head_waiver": {
+    "heard": "الجزا",
+    "reference": "هل",
+    "reference_letters": 2,
+    "ratio_ceiling": 0.4,
+    "rest_ratio": 0.919,
+    "conditions": "a: the opening word is three letters or fewer; b: every token after the first matches the ayah in order and completely; c: the block ends on the ayah own last words",
+    "does_not_require": "the opening word to match: at three letters the ratio ceiling is 0.50, so a one-letter spelling difference can never pass and no window size fixes it",
+    "note": "head waived: the opening word is three letters or fewer and the rest of the ayah matches in order and completely"
+   },
    "128": {
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 398664,
+    "samples": 429975,
     "delta": 0
    },
    "64": {
     "sr": "44100",
     "ch": 2,
     "br": "64000",
-    "samples": 398664,
+    "samples": 429975,
     "delta": 0
    },
-   "part": 61,
-   "ref_tokens": 5,
-   "read_words": {
-    "128": 5,
-    "64": 5
-   },
-   "windowed_reread": false,
-   "read": {
-    "128": {
-     "n": 5,
-     "expected": 5,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.25,
-     "dur": 9.04,
-     "last_word_end": 8.0,
-     "verdict": "clean",
-     "note": "",
-     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list; no row in these tables reaches the cap - longest stored transcript is 283 chars) + whole-file pass only, no windowed read used for the count",
-     "transcript": "whole-file",
-     "first_heard": "هل",
-     "first_expected": "هل",
-     "last_heard": "الاحسان",
-     "last_expected": "الاحسن"
-    },
-    "64": {
-     "n": 5,
-     "expected": 5,
-     "diff": 0,
-     "chunked": false,
-     "tail_gap": 0.25,
-     "dur": 9.04,
-     "last_word_end": 8.0,
-     "verdict": "clean",
-     "note": "",
-     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list; no row in these tables reaches the cap - longest stored transcript is 283 chars) + whole-file pass only, no windowed read used for the count",
-     "transcript": "whole-file",
-     "first_heard": "هل",
-     "first_expected": "هل",
-     "last_heard": "الاحسان",
-     "last_expected": "الاحسن"
-    }
-   },
-   "master": "12169441"
+   "note": "boundary moved at 055059|055060: 055060 now starts at 56.970 (the measured end of the block before it, where the lead-in read hears هل) instead of the quiet-run midpoint 57.680; 055059 ends at the same 56.970, join delta 0. The read record that stood on the old boundary is dropped with the old audio: clearance work/clearances_p61.json, class start."
   },
   {
    "file": "055061.mp3",
