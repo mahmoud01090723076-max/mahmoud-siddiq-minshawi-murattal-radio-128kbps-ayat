@@ -3353,8 +3353,8 @@
   },
   "64": {
    "edition": "64",
-   "files_read": 57,
-   "clean": 52,
+   "files_read": 56,
+   "clean": 49,
    "flagged": [
     "074001.mp3",
     "074007.mp3",
@@ -3366,7 +3366,10 @@
    "method": "whole-file ASR via the repo readcheck; coverage judged against the file's last speech end; word count reconciled with tools/wordcount.py against text_tokens.json",
    "wordcount_histogram": "-1:1 +0:49 +1:6 +10:1",
    "count_gate": "flag at diff <= -2; nothing in this surah reaches it",
-   "_source": "64k repo"
+   "_source": "64k repo",
+   "cleared": 7,
+   "recomputed_from_rows": true,
+   "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)"
   }
  }
 }
