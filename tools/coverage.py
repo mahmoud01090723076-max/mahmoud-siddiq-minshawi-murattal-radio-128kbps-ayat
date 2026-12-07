@@ -1015,13 +1015,28 @@ def _drop_paths(obj, allowed, path=''):
     return obj
 
 
-def edition_shared_digest(repo):
-    """sha256 over the shared fields of work/, per-edition files and paths dropped.
+def edition_change_digest(repo):
+    """sha256 over the whole work record, with only the paths that cannot be identical left out.
 
-    This is the same projection edition_parity compares across the two editions, so the digest and the parity check
-    measure one thing: the part of the work tree both editions must agree on. A file the editions are allowed to
-    differ in is left out entirely, because a digest that moved when a per-edition field moved would cry wolf on
-    every legitimate 64k read.
+    WHAT IT MEASURES, since the file's historical name says otherwise and a reader will believe the name: this is a
+    WHOLE-RECORD CHANGE DETECTOR, not a comparator between the editions. It drops the files and paths that are
+    per-edition by construction (read_, sweep_ledger.json, /edition, /entries[]/edition, /entries[]/tree_sha,
+    /entries[]/measured_at, /read_by_edition/*/_source) and keeps everything else, including the per-edition read
+    blocks. So a change to either edition's read moves it, and a digest rewrite is REQUIRED whenever either edition's
+    read changes. That is not bookkeeping and the record should say so: a lane's digest bump after an n change is
+    load-bearing, and the ownership rule that requires the bump is what stops a read change landing in one edition
+    and nobody noticing.
+
+    The coverage was established by measurement, not by reading the projection: bumping one row's 64 n by one in
+    memory moves the digest, so the read blocks are inside it.
+
+    Two consequences, both stated rather than implied. It is not a cross-edition comparator, so nobody may diff the
+    128 digest against the 64 digest and read anything into the difference; the digests are equal today because the
+    two work trees are equal, and that equality is exit 26's question, not this one's. And it deliberately overlaps
+    exit 47: the digest catches any read change anywhere, while exit 47 catches the two editions disagreeing about
+    the same ayah. Overlapping coverage is not redundancy when the two catch different failures - exit 47 needs a
+    count in both editions to compare at all (5,989 rows), only 2,871 rows carry an n in both, and 3,614 carry no n
+    anywhere, so a digest without the read blocks would leave n unwatched on every row exit 47 cannot compare.
     """
     import hashlib
     items = []
@@ -1120,7 +1135,7 @@ def edition_digest_shape(repo):
 
 def edition_digest_write(repo):
     """Write the committed digest from the tree as it stands, and say what it covers."""
-    dig, n = edition_shared_digest(repo)
+    dig, n = edition_change_digest(repo)
     path = os.path.join(repo, 'work', '.edition-shared.sha256')
     open(path, 'w', encoding='utf-8').write(
         '# The shared fields of work/, as the gate projects them: every work file except the per-edition ones\n'
@@ -3842,7 +3857,7 @@ def gate(repo):
         rc = _fail(3, rc)
     else:
         print('GATE ok no verdict changed without a new read')
-    _dig, _ndig = edition_shared_digest(repo)
+    _dig, _ndig = edition_change_digest(repo)
     _shape, _shdetail = edition_digest_shape(repo)
     _committed = edition_digest_read(repo)
     if _committed is None:
