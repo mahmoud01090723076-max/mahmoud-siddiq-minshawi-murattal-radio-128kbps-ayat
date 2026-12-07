@@ -612,7 +612,18 @@ def main():
             lp = 'work/sweep_ledger.json'
         return ledger_mode(lp, opt('--repo', '.'), opt('--tree', 'HEAD'))
     require = '--require-reads' in av
-    args = [a for a in av if a != '--require-reads']
+    # Every flag this branch understands must be stripped before the rest is read as table
+    # paths, or a flag becomes an unparseable file: wK's --require-first-token was consumed
+    # as a second path and reported as "1 file(s) could not be opened or parsed" while the
+    # real table PASSed above it. An argument the tool does not understand is refused by
+    # name, never treated as input.
+    KNOWN = ('--require-reads', '--require-provenance', '--require-first-token')
+    unknown = [a for a in av if a.startswith('-') and a not in KNOWN]
+    if unknown:
+        print('FAIL: unknown flag(s) %s' % ' '.join(unknown))
+        print('      this mode takes table paths plus %s' % ' '.join(KNOWN))
+        return 3
+    args = [a for a in av if not a.startswith('-')]
     if not args:
         print('usage: spangate.py WORK/spans_NNN.json [...] [--require-reads]')
         print('       spangate.py --ledger [work/sweep_ledger.json] [--repo .] [--tree SHA]')
