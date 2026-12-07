@@ -865,3 +865,15 @@ Read this before writing a table.
     refuses any push that would carry the old reference past it. Do not delete it, do not merge it, do not
     treat its tree as evidence of anything.
 
+
+120. A window is placed from word timestamps, never from a fraction of the file. Two windows placed
+    by proportion (25-34 s of a 37.8 s file, 27-37 s of a 48.6 s file) landed past the word they
+    were meant to examine and heard only its neighbours, so they confirmed nothing and refuted
+    nothing. A window that hears neither the disputed word nor the words on either side of it has
+    produced nothing: it is not a confirmation and not a failure, and it must not be recorded as
+    either. Re-place it from the anchor word's own start and end times (faster-whisper
+    word_timestamps) and say in the note that the window was anchored on that word.
+    The same screen showed both directions of the vad question in one table: vad off dropped a
+    13-token middle of 006052 and a 10-token middle of 006108 [128], and vad on recovered both, so
+    neither setting dominates and the coverage score - the tokens of the ayah the transcript
+    accounts for - is the instrument in both directions. "Vad off is safe" is now known to be false.
