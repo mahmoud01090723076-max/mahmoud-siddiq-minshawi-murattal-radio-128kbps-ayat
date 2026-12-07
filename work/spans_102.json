@@ -596,5 +596,46 @@
  "master_refs": {
   "68": "11483208"
  },
- "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured."
+ "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured.",
+ "read_by_edition": {
+  "128": {
+   "edition": "128",
+   "files_read": 9,
+   "clean": 6,
+   "flagged": [
+    "102001.mp3",
+    "102006.mp3",
+    "102008.mp3"
+   ],
+   "chunked": 0,
+   "truncated": 0,
+   "hard_fail": [],
+   "adjudicated": {
+    "102006.mp3": "heard \"لا ترون الجحيم\" for \"لترون الجحيم\": the first word split by the recogniser (لا ترون for لترون), last words match, no neighbour words (102:5 ends اليقين), cleared",
+    "102008.mp3": "heard \"ثم لا تسالن يوم اذن عن النعيم\" for \"ثم لتسلن يومئذ عن النعيم\": words split by the recogniser, one extra heard word only from the split, first and last words match, no neighbour words, cleared"
+   },
+   "method": "whole-file ASR (faster-whisper small int8, unprompted, word timestamps); coverage judged against the file's last speech end, not its duration (tolerance 0.5 s)",
+   "flagged_note": "flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated",
+   "_source": "128k repo"
+  },
+  "64": {
+   "edition": "64",
+   "files_read": 9,
+   "clean": 7,
+   "flagged": [
+    "102001.mp3",
+    "102008.mp3"
+   ],
+   "chunked": 0,
+   "truncated": 0,
+   "hard_fail": [],
+   "adjudicated": {
+    "102006.mp3": "heard \"لا ترون الجحيم\" for \"لترون الجحيم\": the first word split by the recogniser (لا ترون for لترون), last words match, no neighbour words (102:5 ends اليقين), cleared",
+    "102008.mp3": "heard \"ثم لا تسالن يوم اذن عن النعيم\" for \"ثم لتسلن يومئذ عن النعيم\": words split by the recogniser, one extra heard word only from the split, first and last words match, no neighbour words, cleared"
+   },
+   "method": "whole-file ASR (faster-whisper small int8, unprompted, word timestamps); coverage judged against the file's last speech end, not its duration (tolerance 0.5 s)",
+   "flagged_note": "flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated",
+   "_source": "128k repo"
+  }
+ }
 }
