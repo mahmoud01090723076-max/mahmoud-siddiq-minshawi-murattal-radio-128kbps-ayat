@@ -1406,3 +1406,21 @@ Read this before writing a table.
     same lesson in a smaller place: 13abc3e's commit message said 107 because it was written before the 009 merge
     added 009117, which is deficit 5, while the file and the gate both said 108. A total quoted in a commit message
     is a total nobody re-derives, so the number belongs in the file that carries the rows.
+
+163. THE 110 AGAINST 108 WAS A STALE CHECKOUT, AND THE DIFF SAID SO IN ONE COMMAND. (wA's reproduction against
+    work/exit20_population.json.) Six row-editions over five files, and every one was a row whose stored block differs
+    between main and the branch wA was standing on, not a row the two sides counted differently. 009117 [128] is
+    cleared at 22 of 27 on main and unsettled on wA's copy, and unsettled is not a positive verdict. 007092 moves
+    both editions from 7 of 13 to 9 of 13, which is the same pair changing cells from deficit 6 to deficit 4. 006052
+    both editions at 12 of 25 and 006108 [128] at 15 of 25 are in wA's tree and not in main's file at all. The cause
+    is position, not arithmetic: p61-meta's merge base is e7973d7, main is 161 commits ahead of it, and spans_006,
+    spans_007 and spans_009 have all been rewritten on main since. wA then ran the predicate over main's tables and
+    reproduced the file exactly, 108, cell for cell, with the tool printing that the two populations are the same set.
+    So 108 is right for main and 110 was right for the tree wA was standing in, and the tool settled in one command
+    what would otherwise have been two people reading 108 rows.
+
+    The mechanism is worth its own line, because it is a trap rather than a curiosity: a row can leave this population
+    by being rewritten, not only by being cleared. 009117 was unsettled, which is not a positive verdict, so it was
+    absent; a later read made it cleared at 22 of 27, so it entered at deficit 5. The population is a function of the
+    tree it is computed on, which is why the file now carries the rows and the diff tool compares trees rather than
+    arguments.
