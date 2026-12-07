@@ -1001,7 +1001,10 @@ Read this before writing a table.
     converting it: العالمين is stored as العلمين. A block graded against that file is not a measurement of the audio.
     Go by the sha256 and never by the size: mktext.py prints a logical token-text size (645,716 for the unfixed
     output, 655,442 for the fixed one) that is not the size of the file it writes, which is how two different
-    numbers came to be quoted for the same file tonight. Every row records the sha256 of the reference beside its
+    numbers came to be quoted for the same file tonight. As of 2026-12-07 the tree has exactly one recorded reference sha - spans_053's, put
+    there by wJ - and 38 tables that name a reference file with no sha256, which means whoever comes after us can
+    identify the document but cannot re-grade against its bytes. That is the one number here that is neither a defect
+    nor a clean bill: it is a table that cannot be re-graded, and it costs one line per table to fix. Every row records the sha256 of the reference beside its
     decode setting, and a grader checks the hash before it grades a row, not after. The gate refuses to grade
     against a reference whose sha is not the canonical one (exit 27), in whichever clone holds it. Only 8a864b98 is
     read. Three workers graded against 051867f1 tonight and one of them got a clean result by luck rather than
@@ -1053,6 +1056,17 @@ Read this before writing a table.
     The contamination size on that block: 439 of 1,222 rows, 35.9 percent, were graded against 051867f1. No verdict
     could flip, because the edge matcher strips the alef, so the damage was nil - but that is a property of the
     matcher and not luck, and the distinction is the whole point of 133.
+
+136b. spans_086-114 IS CLOSED ON THE EDGE TEST, AND ON 2026-12-07 THE COUNT TEST WAS ADDED TO IT.
+    wJ measured all 352 row-editions that carried a positive verdict with no per-row count: every one was the same
+    block shape - n null, verdict clean, instrument whole_file_asr, from one run, juz30-wholefile-asr-2026-12-07T0145+0200
+    across 28 tables, 176 files times two editions - stamped from the edition block's arithmetic (files_read equals
+    rows, clean equals rows minus flagged) rather than from counting that file's words. So the edges were read and the
+    count was never written down. wM's payload exists: /downloads/juz30_stamps-2f4000b2.json carries heard, exp and
+    diff for all 668 row-editions, and heard equals exp plus diff on every one, so all 668 now have n, diff and
+    n_source written from it. Until that write, the block was closed on the edge test and NOT on the count test, and
+    those are two different claims. Any earlier sentence that called this block closed without that qualifier was
+    describing one claim and asserting both.
 
 138. THE SHORT-COUNT CENSUS IS A STATED LIMIT, NOT AN EXPLANATION. 831 short row-editions carry a positive verdict, 0 of
     them sit in a part whose seam screen reported a candidate, 645 are one token short, 88 run below 1.2 s per expected
@@ -1164,3 +1178,20 @@ Read this before writing a table.
     the same row, so no check can tell them apart by shape - only by name. Compare a field you have named, never a string
     that looks like the right kind of value. This replaced nothing: the word-timestamped case above stays, because that one
     is a substring in a word and this one is a different fact in the same shape, and a reader meets both.
+147. SILENCE UNDER A TAIL SURPLUS PROVES A HALLUCINATION; REAL AUDIO UNDER IT PROVES NOTHING. THE TAIL-WINDOW READ
+    DECIDES WHOSE WORDS THEY ARE. (wH, correcting a weaker form of this rule.) شكرا لكم at a tail was being called a
+    Whisper hallucination on the strength of unvoiced time beneath it, and wH showed the phrase can sit on real audio:
+    004090 carries it at 58.90-60.09 s, peak -24.2 dB, 105 of 193 frames voiced - and that audio is the ayah's own
+    last word سبيلا drawn out, which the whole-file pass split into سبيل plus شكرا لكم. So silence under the phrase
+    proves a hallucination, and real audio under it does not prove a cut. The test that discriminates is a windowed
+    read started at the beginning of the suspect audio: on 004090 a window from 57.0 s renders كم عليهم سبيل and from
+    59.0 s renders بيلة - both the tail of سبيلا, neither belonging to the next ayah, so the surplus is the reader.
+148. A SURPLUS THAT OPENS ON THE NEXT AYAH'S FIRST WORD IS NOT A LATE CUT UNLESS THERE IS VOICED AUDIO BENEATH IT.
+    (wH.) 004091 looked like a textbook late cut because its surplus opened on ستجدون, which is 004092's first word.
+    The envelope showed those words at 49.240-49.340 with zero duration, 0 of 27 frames voiced, peak -70.8 dB, and a
+    window from 49.0 s returned nothing: 4:91 and 4:92 both simply open on ستجدون. A rule with one condition cannot
+    tell a coincidence from a fault. No surplus at a tail authorises a re-cut on its own - the envelope decides
+    whether anything is there and the tail-window read decides whose words they are - and neither of those is a
+    re-cut authority anyway. Only a word missing from a file that turns up at the head of the next one is, and that
+    one goes to the owner.
+
