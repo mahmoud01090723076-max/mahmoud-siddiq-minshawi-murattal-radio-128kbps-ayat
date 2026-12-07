@@ -1923,6 +1923,15 @@ Read this before writing a table.
     this reader returns the station ident, which is where the stored last token on both editions came from. A token with no audio
     behind it is never evidence of content. The operational form, demonstrated on this file: two readers over the same 1 s of room tone at -66 dBFS, one returning the station ident and one returning nothing, so a station word in a stored read is never evidence that the ident is in the audio. These two rules are numbered 204 and 205 because the merge-gate lane's block of 200 to 203 landed in this README first and a number is a citation target: the lane that arrives second moves.
 
+206. A SHARED FILE IS EDITED IN PLACE AND DIFFED, NEVER COPIED OVER. (main, 2026-12-08, after this lane deleted four rules from
+    this README.) A copy made at one moment and written at another carries every change the other lanes made in between, and it
+    carries them as deletions, silently: a copy leaves no conflict, no marker and no failed check, so the tree reads clean while
+    the other lane's work is gone. On this README that cost rules 200 to 203, in two commits, from a copy taken twenty minutes
+    before the write. So edit the file where it lives, and if you do copy it out, diff the result against origin/main before
+    committing and confirm that every line you did not write is unchanged. If a diff shows deletions you cannot account for, stop
+    and read them. The same discipline covers values: read the tip, the count or the file at the moment of writing it, never from
+    a copy made while working, because a stale value and a stale file fail the same way and only one of them is visible in a diff.
+
     A CORRECTION, TWICE OVER (main, 2026-12-08, same night). It was reported that the ident template «اشتركوا في القناة» was absent
     from all 25 measured tails and that the hypothesis was dead, and then that 011056's 21.37 s tail was a content defect because 74 per
     cent of it is voiced. Both readings needed the audio read whole. The span 744.32 to 774.06 of part 25, read whole in both editions,
