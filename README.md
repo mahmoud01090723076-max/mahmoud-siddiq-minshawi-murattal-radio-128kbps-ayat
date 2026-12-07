@@ -470,3 +470,46 @@ The masters are 48000 Hz from misrquran.gov.eg.
     required, because such a spelling is a seat and not a mishearing, and --groups lists all 25 so
     a verdict that turned on one can be re-checked. The tool self-tests against an invented word
     and a word every surah contains, and refuses to run if either is wrong.
+
+79. The duration screen is a screen, not a proof. A duration argument is decisive only when the
+    implied words per second exceeds the fastest exact read in the same surah; otherwise a file
+    that could hold the words says nothing about whether it does. Measured over the whole tree on
+    both row shapes: 8,374 cleared row-editions have a computable margin (file duration minus the
+    seconds the heard words need at that surah's median rate). 215 of them rest on a duration
+    argument inside a five-second band with no repeat proof cited. They are not re-adjudicated;
+    they are listed as resting on a screen. The unit is the row-edition, each file once per
+    edition, so a count of files will be about half these figures and both are correct.
+    Rates for the three surahs where the test was applied and stated in the notes: 014 0.838
+    words per second (014038), 015 0.823 (015032), 016 0.848 (016073).
+80. A negative margin is not a fault. It means the heard count needs more seconds than the file
+    has, which is what a reader that over-hears produces: the transcript carries a repeated run
+    the audio cannot contain. 4,440 cleared row-editions sit there, and 3,551 sit between zero and
+    five seconds, where the arithmetic neither refutes nor supports. Read a negative margin as
+    "the reader over-heard and the row was cleared on other evidence", never as "the audio is
+    short" - a file whose span matches its plan cannot be short.
+81. The reader is deterministic; a disagreement is a difference of input. 41 of 41 re-reads with
+    identical config came back identical - same count, same first token, same last token, worst
+    delta 0 - half of them drawn from rows where two runs had disagreed. So the 79-of-246 figure
+    is not a noise floor. It is an unexplained difference between two runs, and the current lead
+    is that some 002 counts were made against a cut that predates the 002060|002061 override. Two
+    reads of the same row that disagree were not the same audio or not the same tool, and the pair
+    has to be identified before the disagreement says anything about the recitation.
+82. An install is an instrument. Every read record carries the reader's faster_whisper version,
+    its ctranslate2 version and the model.bin sha256, in fields or in the instrument string.
+    spangate --compare refuses a comparison between two records whose triples differ (exit 13) and
+    one where either side is unversioned (exit 14), naming both installs. As of this rule 0 of
+    11,620 read records in the tree carry the triple: every cross-worker comparison made so far
+    compares unnamed installs, and the gate says so instead of passing. An honest "unversioned" is
+    worth more than a backfilled guess.
+83. A part closes against the map, not against the files that arrived. A part is closed when every
+    ayah of its map range is present as a row and both editions carry a verdict of clean, cleared
+    or stands. Against canonical ayah counts the 68 ranges need 6,236 ayah rows and the tree holds
+    5,944: 292 absent, in five parts - 5 (39 rows, 002246-002284), 6 (2, 002285-002286), 51 (100,
+    037083-037182), 58 (55, 047031-049018), 61 (96, 056001-056096). 31 of 68 parts are closed.
+    Parts 5 and 6 are surah 2's tail, 41 ayat uncut, owner being confirmed - not unassigned.
+    A part that closes on the files it delivered is the same fault as a check that narrows its
+    own input; the account comes from tools/map.json against tools/ayah_counts.json.
+84. A cleared rate is a property of the surah's text, not of the build's quality. 013 clears 34 of
+    88 row-editions (38.6 percent) against 050's 17.4 percent, because 013 opens on muqatta'at
+    heard as letter names and carries fused spaces, split words and near-miss consonants. Quote a
+    rate with its surah named, or do not quote it.
