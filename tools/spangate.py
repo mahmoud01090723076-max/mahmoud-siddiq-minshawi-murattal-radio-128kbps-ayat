@@ -21,7 +21,7 @@ per-row read record is also a failure (exit 2): a gate must not pass a file it n
 An exit 2 names what it found, not only what it wanted - "read recorded as a boolean on
 121 rows" and "no per-row read record" are different facts about different work.
 """
-import json, sys, os, hashlib, subprocess
+import json, sys, os, hashlib, subprocess, glob
 
 VERDICTS = {'clean', 'cleared', 'stands', 'unsettled'}
 LEDGER_FIELDS = ['surah', 'edition', 'tree_sha', 'span_sha', 'instrument', 'joins_total',
@@ -192,6 +192,9 @@ def _probe_samples(path):
 
 
 def files_mode(paths, repo, tol=1):
+    if not paths:
+        print('FAIL: --files was given no span table to check. A sweep that measures nothing is not a pass.')
+        return 1
     rows_checked = drifted = missing = 0
     for p in paths:
         try:
@@ -227,8 +230,11 @@ def files_mode(paths, repo, tol=1):
                 drifted += 1
                 print('DRIFT     %s  row says %s, file has %s (%+d)' % (f, stated, actual, actual - stated))
     print('')
-    print('%d row(s) checked: %d drifted more than %d sample(s), %d unreadable'
-          % (rows_checked, drifted, tol, missing))
+    print('%d table(s), %d row(s) checked: %d drifted more than %d sample(s), %d unreadable'
+          % (len(paths), rows_checked, drifted, tol, missing))
+    if rows_checked == 0:
+        print('FAIL: 0 rows checked - no table carried a stated sample count. Not a pass.')
+        return 1
     return 1 if (drifted or missing) else 0
 
 def main():
@@ -243,7 +249,10 @@ def main():
                 return default
             k = av.index(name) + 1
             return av[k] if k < len(av) else default
-        paths = [a for a in av if a.endswith('.json')]
+        if '--sweep' in av:
+            paths = sorted(glob.glob(os.path.join(opt('--repo', '.'), 'work', 'spans_*.json')))
+        else:
+            paths = [a for a in av if a.endswith('.json')]
         return files_mode(paths, opt('--repo', '.'), int(opt('--tol', '1')))
     if '--ledger' in av:
         def opt(name, default=None):
