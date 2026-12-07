@@ -174,6 +174,13 @@ def check(path):
                 if isinstance(d, (int, float)) and abs(d) > DELTA_TOL:
                     judge.append((nm, ed, 'sample delta %+d exceeds the %d-sample tolerance: '
                                           'the count wins over the verdict' % (d, DELTA_TOL)))
+    for r in doc.get('files') or []:
+        b128, b64 = r.get('128'), r.get('64')
+        if isinstance(b128, dict) and isinstance(b64, dict):
+            s128, s64 = b128.get('samples'), b64.get('samples')
+            if s128 is not None and s128 == s64 and str(b64.get('br')) == '128000':
+                judge.append((r.get('file'), '64', 'copied block: the 64 record repeats the 128 '
+                                                     'measurement (samples %s on both, br 128000)' % s128))
     for name, ed, rd in rows_of(doc):
         seen += 1
         missing = [f for f in FIELDS if f not in rd]
@@ -281,6 +288,18 @@ def _classify(path, require, count_backfill=True):
         pass
     nbool = _bool_reads(doc)
     covered = len({n for n, _e, _r in rows_of(doc)})
+    if seen and require:
+        # A record is not a verdict. A table whose rows are all "unexamined" carries
+        # records and decides nothing; --require-reads used to pass it.
+        decided = set()
+        for n, _e, rd in rows_of(doc):
+            if rd.get('verdict') in ('clean', 'cleared', 'unsettled', 'stands'):
+                decided.add(n)
+        if not decided:
+            return ('fail', seen, shape, judge + [(n, _e, 'record present but no decided verdict: '
+                                                   'every row is unexamined')
+                                                  for n, _e, _r in list(rows_of(doc))[:1]], prov,
+                    'no decided verdict on any row')
     if seen == 0:
         if nbool:
             return 'noread', 0, shape, judge, prov, ('read recorded as a boolean on %d row(s), no per-row record' % nbool)
@@ -331,13 +350,20 @@ def _selftest():
     json.dump({'file_count': 1, 'files': [{'file': '000000.mp3', 'read': {'128': dict(
         n=None, expected=4, diff=None, chunked=False, tail_gap=None, verdict='unexamined',
         note='nobody looked', transcript='none', instrument='none')}}]}, open(unex, 'w'))
-    cases.append(('unexamined verdict is legal', unex, 'pass'))
+    cases.append(('a table of unexamined rows fails --require-reads', unex, 'fail'))
+    # the same table must still be a legal verdict when the flag is not asked for
+    if _classify(unex, False, count_backfill=False)[0] != 'pass':
+        bad_pre = True
+    else:
+        bad_pre = False
     failtr = os.path.join(d, 'failed_transcript.json')
     json.dump({'file_count': 1, 'files': [{'file': '000000.mp3', 'read': {'128': dict(
         n=15, expected=15, diff=0, chunked=True, tail_gap=0.1, verdict='clean', note='',
         transcript='FAILED:empty', instrument='readcheck')}}]}, open(failtr, 'w'))
     cases.append(('transcript that says FAILED is refused', failtr, 'fail'))
     bad = []
+    if bad_pre:
+        bad.append('unexamined verdict is legal without --require-reads: wanted pass')
     for label, path, want in cases:
         got = _classify(path, True, count_backfill=False)[0]
         if got != want:
@@ -707,7 +733,13 @@ def coverage_mode(repo):
             to_own = max(_sim_ar(first2, w) for w in own[:4])
             to_prev = max(_sim_ar(first2, w) for w in prev[-4:])
             tail_into_own = max(_sim_ar(last1, w) for w in own[:2])
-            if to_prev >= 0.9 and to_prev > to_own:
+            # The reference decides. If the two ayat share edge words in the canonical
+            # text, an overlap in the audio is the text repeating itself (78:4|78:5,
+            # 76:15|76:16); only an overlap the text does not have is a spill.
+            refrain = any(w in own[:3] for w in prev[-3:])
+            if refrain:
+                cleared += 1
+            elif to_prev >= 0.9 and to_prev > to_own:
                 cand.append('%s: opens on the previous ayah\'s words (%r matches the previous ayah better than its own %r)'
                              % (f2, first2, own[0]))
             elif tail_into_own >= 0.9:
