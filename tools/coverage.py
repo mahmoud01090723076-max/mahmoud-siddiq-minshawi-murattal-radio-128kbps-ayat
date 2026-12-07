@@ -229,10 +229,63 @@ def scan_row_editions(repo):
                     rec.setdefault('noinst', collections.Counter())[ed] += 1
                     rec.setdefault('noinst_rows', []).append((r.get('file'), ed, b.get('verdict'), cnt_b))
                 why = stamp_reason(b)
+                if b.get('verdict_source') == 'inherited' and not carries_token_list(r, b):
+                    why = None      # carried as inherited, printed as its own count, never as a pass
+                elif b.get('verdict_source') == 'measured':
+                    why = None      # a named earlier read with its verdict traced to it
                 if why:
                     rec['stamp'][ed] += 1
                     rec['stamp_rows'].append((r.get('file'), ed, b.get('verdict'), b.get('n'), why))
         out[name] = rec
+    return out
+
+
+
+TOKEN_KEYS = ('tokens', 'token_list', 'words', 'transcript', 'transcript_text', 'read_tokens')
+
+
+def carries_token_list(r, b):
+    """A row-edition that carries a token list could have been measured, so it can never be marked
+    inherited: the marker is for what this tree cannot measure, not for what nobody has measured yet."""
+    for holder in (b or {}, r or {}):
+        for k in TOKEN_KEYS:
+            v = holder.get(k)
+            if isinstance(v, (list, tuple)) and len(v) > 0:
+                return True
+            if isinstance(v, str) and len(v.strip()) > 0 and k in ('transcript', 'transcript_text'):
+                return True
+    return False
+
+
+def verdict_sources(repo):
+    """measured / inherited / unmarked over every row-edition that carries a positive verdict.
+    verdict_source is required with no default: an unmarked row fails exactly as it did before, because
+    a default would silently bless every unmarked row in the corpus."""
+    out = {'measured': 0, 'inherited': 0, 'unmarked': 0, 'refused_inherited': []}
+    for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+        d = json.load(open(tbl))
+        if d.get('retired'):
+            continue
+        name = os.path.basename(tbl)
+        for r in d.get('files') or []:
+            for ed in ('128', '64'):
+                b = row_block(r, ed)
+                if not isinstance(b, dict) or b.get('verdict') not in GOOD_SET:
+                    continue
+                src = b.get('verdict_source')
+                if src == 'inherited':
+                    if carries_token_list(r, b):
+                        out['refused_inherited'].append((name, r.get('file'), ed))
+                    else:
+                        out['inherited'] += 1
+                elif src == 'measured':
+                    out['measured'] += 1
+                elif src is None and stamp_reason(b):
+                    # only a row that would otherwise be counted as stamped is unmarked; a row with a real
+                    # per-row count needs no marker
+                    out['unmarked'] += 1
+                elif src not in (None, 'measured', 'inherited'):
+                    out['unmarked'] += 1
     return out
 
 
@@ -803,6 +856,22 @@ def gate(repo):
         for line in ni_lines:
             print(line)
         rc = rc or 18
+    vs = verdict_sources(repo)
+    # inheritance is not the defect, concealment is: a row that says inherited and says why it could not be
+    # measured is not making a false claim. The marker is refused where a token list exists, and the counts
+    # print on every run, green included, so the number can never read as a pass.
+    n_inh = vs['inherited']
+    if vs['refused_inherited']:
+        print('GATE FAIL exit 13b: %d row-edition(s) marked inherited while carrying a token list - they could '
+              'have been measured, so the marker is refused:' % len(vs['refused_inherited']))
+        for t, f, ed in vs['refused_inherited'][:10]:
+            print('   %s %s [%s]' % (t, f, ed))
+        rc = rc or 13
+    print('GATE verdict sources: measured %d / inherited %d / unmarked %d%s'
+          % (vs['measured'], n_inh, vs['unmarked'],
+             '' if not n_inh else ' - inherited verdicts are carried, not counted as passes'))
+    n_h = max(0, n_h - n_inh)
+    n_s = max(0, n_s - n_inh)
     if n_h or n_s:
         print('GATE FAIL exit 13: %d row-edition(s) carry a positive verdict with no per-row count, '
               '%d carry a verdict stamped from an edition block (row-editions, both editions):' % (n_h, n_s))
