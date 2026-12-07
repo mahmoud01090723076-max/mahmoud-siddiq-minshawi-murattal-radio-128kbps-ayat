@@ -855,3 +855,30 @@ presented. That surplus is invented by construction and the file is not the susp
 boundary signature is the opposite - speech that runs past the file's end. So before spending a
 windowed read: last_word_end greater than last_speech means transcript artefact; last_speech
 greater than last_word_end means go and read it.
+
+## A cache carries its own shape, and a consumer refuses what it cannot read
+
+There are two cache shapes in the fleet and one of them lies.
+
+- A block-grid cache - p64, p66, p67 - is {"_grid": 0.45, "_blocks": {"t0-t1": [tokens]}} with
+  disjoint blocks covering the part. A file's count is the sum of the blocks whose midpoint falls
+  in its span.
+- p65_tokens.json is a flat map of 330 "start-end" span keys over a 176-file part, holding
+  whole-ayah reads and nested partial re-reads of the same span side by side: 069017 carries a
+  10-token whole-ayah entry plus 3-, 6-, 3- and 4-token fragments of the same ayah; 072002's only
+  entry is a 5-token fragment of a 9-token ayah; four entries hold no tokens at all.
+
+Both consequences are measured. A consumer that assumes the grid shape and sums every entry
+overlapping a file's span over-counts, worst case 069017 at 26 heard against 9 expected, and
+another file at +28. A consumer that de-duplicates by keeping the largest covering entry
+under-counts every file whose only entry is a fragment, which is 21 of the 176 against their own
+whole-file reads.
+
+So: every cache file declares its shape - grid with its value, or spanmap - and the count
+function raises on anything it does not recognise rather than guessing. p65 is regenerated as a
+grid rather than left as the one file that lies.
+
+This is the third instance of the same defect: a derived "samples" field that disagreed with its
+own span, a private copy of the instrument, and now a cache whose shape is not in the file. In
+all three a convenience artefact looked authoritative and was not, and the fix is identical - the
+artefact states what it is, and the consumer refuses what it cannot verify.
