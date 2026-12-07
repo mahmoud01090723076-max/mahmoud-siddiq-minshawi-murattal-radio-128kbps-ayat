@@ -5763,7 +5763,11 @@
    },
    "read": {
     "128": {
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 2},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 2
+     },
      "n": 6,
      "expected": 6,
      "diff": 0,
@@ -5781,15 +5785,14 @@
      "transcript": "whole-file",
      "tail_class": "normal",
      "verdict": "clean",
-     "note": "",
-     "placement": {
-      "decided_by": "order",
-      "occurrence": 1,
-      "candidates": 2
-     }
+     "note": ""
     },
     "64": {
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 2},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 2
+     },
      "n": 6,
      "expected": 6,
      "diff": 0,
@@ -5807,12 +5810,7 @@
      "transcript": "whole-file",
      "tail_class": "normal",
      "verdict": "clean",
-     "note": "",
-     "placement": {
-      "decided_by": "order",
-      "occurrence": 1,
-      "candidates": 2
-     }
+     "note": ""
     }
    },
    "master": "11483188",
@@ -6722,7 +6720,11 @@
    },
    "read": {
     "128": {
-     "placement": {"decided_by": "order", "occurrence": 2, "candidates": 2},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 2,
+      "candidates": 2
+     },
      "n": 6,
      "expected": 6,
      "diff": 0,
@@ -6740,15 +6742,14 @@
      "transcript": "whole-file",
      "tail_class": "normal",
      "verdict": "clean",
-     "note": "",
-     "placement": {
-      "decided_by": "order",
-      "occurrence": 2,
-      "candidates": 2
-     }
+     "note": ""
     },
     "64": {
-     "placement": {"decided_by": "order", "occurrence": 2, "candidates": 2},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 2,
+      "candidates": 2
+     },
      "n": 6,
      "expected": 6,
      "diff": 0,
@@ -6766,12 +6767,7 @@
      "transcript": "whole-file",
      "tail_class": "normal",
      "verdict": "clean",
-     "note": "",
-     "placement": {
-      "decided_by": "order",
-      "occurrence": 2,
-      "candidates": 2
-     }
+     "note": ""
     }
    },
    "master": "11483230",
@@ -6784,65 +6780,66 @@
    "part": 18,
    "ref": "11483230",
    "start_s": 321.555,
-   "end_s": 331.18,
-   "duration_s": 9.625,
-   "s_per_word_expected": 0.74,
-   "plan_span": 424462,
-   "score": 0.974,
+   "end_s": 341.23,
+   "duration_s": 19.675,
+   "s_per_word_expected": 1.513,
+   "plan_span": 867667,
    "128": {
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 424463,
+    "samples": 867668,
     "delta": 1
    },
    "64": {
     "sr": "44100",
     "ch": 2,
     "br": "64000",
-    "samples": 424463,
+    "samples": 867668,
     "delta": 1
    },
    "read": {
     "128": {
-     "n": 7,
+     "n": 9,
      "expected": 13,
-     "diff": -6,
+     "diff": -4,
      "chunked": false,
-     "tail_gap": 0.63,
+     "tail_gap": 1.04,
      "first_ok": true,
-     "last_ok": false,
+     "last_ok": true,
      "first": "الذين",
      "exp_first": "الذين",
-     "last": "فيها",
+     "last": "الخاسرين",
      "exp_last": "الخسرين",
-     "file_dur": 9.63,
-     "last_word_end": 9.0,
-     "instrument": "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file token list joined from the model's own segments - it never reads an archived text field, so no stored-text cap applies",
+     "file_dur": 19.675,
+     "last_word_end": 18.64,
+     "instrument": "r9g/cut92 readers (faster-whisper small int8, vad_filter=False, word_timestamps); whole-file count from the model's own segment token list, plus a windowed interior read at 8.0-17.5 s",
      "transcript": "whole-file",
      "tail_class": "normal",
-     "verdict": "stands",
-     "note": "stands: source gap. The master has the first half of 7:92, then the reciter repeats the 7:90 close, then 7:93; no complete 7:92 exists in the master. Established three ways: the letter search over p18's block cache (best 0.444, unrelated block), a probe of the master 318-345 s in three chunkings, and the count (7 heard against 13 expected). Kept as broadcast; do not re-cut, do not synthesise."
+     "verdict": "cleared",
+     "note": "re-cut from the master, not patched. The old span ended at 331.180, the midpoint of the internal pause after the ayah's first clause فيها, so the file carried 7:92's first half only. A word-timestamped read of master 11483230 over 318-352 s has the whole ayah in one pass: الذين 322.30 ... فيها 330.22, then الذين 331.88 ... الخاسرين 340.24, then 7:93 at 342.20. The old stands: source gap note was wrong: what it read as the reciter repeating the 7:90 close is 7:92's own second الذين كذبوا شعيبا. New end 341.230 is the midpoint of the measured quiet run 340.280-342.180 (1.90 s, -45 dBFS on the master's 0.02 s envelope); the internal pause 330.380-332.000 (1.62 s, mid 331.190) is the one the old cut took. Documented shortfall, reader collapse named by token and time range: the single token كانوهم spans 8.76-16.68 s of the produced file and swallows the second الذين كذبوا شعيبا كانوا هم, so the whole-file count is 9 against 13 while the audio carries all 13. Independent checks agree: per-token duration 19.675/13 = 1.513 s against the 1.508 s median, and a windowed read of 8.0-17.5 s hears the interior in order (فيها الذين كذبوا شعيبا كانوا هم الخاسرين). Whole-file read opens الذين and closes الخاسرين.",
+     "words_end": 18.64
     },
     "64": {
-     "n": 7,
+     "n": 9,
      "expected": 13,
-     "diff": -6,
+     "diff": -4,
      "chunked": false,
-     "tail_gap": 0.63,
+     "tail_gap": 1.07,
      "first_ok": true,
-     "last_ok": false,
+     "last_ok": true,
      "first": "الذين",
      "exp_first": "الذين",
-     "last": "فيها",
+     "last": "الخاسرين",
      "exp_last": "الخسرين",
-     "file_dur": 9.63,
-     "last_word_end": 9.0,
-     "instrument": "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file token list joined from the model's own segments - it never reads an archived text field, so no stored-text cap applies",
+     "file_dur": 19.675,
+     "last_word_end": 18.6,
+     "instrument": "r9g/cut92 readers (faster-whisper small int8, vad_filter=False, word_timestamps); whole-file count from the model's own segment token list, plus a windowed interior read at 8.0-17.5 s",
      "transcript": "whole-file",
      "tail_class": "normal",
-     "verdict": "stands",
-     "note": "stands: the same source gap as the 128k row; see that row. Kept as broadcast; do not re-cut, do not synthesise."
+     "verdict": "cleared",
+     "note": "re-cut from the master, not patched. The old span ended at 331.180, the midpoint of the internal pause after the ayah's first clause فيها, so the file carried 7:92's first half only. A word-timestamped read of master 11483230 over 318-352 s has the whole ayah in one pass: الذين 322.30 ... فيها 330.22, then الذين 331.88 ... الخاسرين 340.24, then 7:93 at 342.20. The old stands: source gap note was wrong: what it read as the reciter repeating the 7:90 close is 7:92's own second الذين كذبوا شعيبا. New end 341.230 is the midpoint of the measured quiet run 340.280-342.180 (1.90 s, -45 dBFS on the master's 0.02 s envelope); the internal pause 330.380-332.000 (1.62 s, mid 331.190) is the one the old cut took. Documented shortfall, reader collapse named by token and time range: the token كانوا spans 9.02-16.10 s of the produced file and swallows the second الذين كذبوا شعيبا, so the whole-file count is 9 against 13 while the audio carries all 13. Independent checks agree: per-token duration 19.675/13 = 1.513 s against the 1.508 s median, and a windowed read of 8.0-17.5 s hears the interior in order (فيها الذين كذبوا شعيبا كانوا هم الخاسرين). Whole-file read opens الذين and closes الخاسرين; same cut, same master, same two boundaries as the 128k row.",
+     "words_end": 18.6
     }
    },
    "master": "11483230",
@@ -7916,7 +7913,11 @@
    },
    "read": {
     "128": {
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 2},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 2
+     },
      "n": 4,
      "expected": 6,
      "diff": -2,
@@ -7938,15 +7939,14 @@
      "bytes": 144657,
      "sha256": "8f509d14820fee99b3d36c240880610d1f8abf268e2a17d3ca89047434048076",
      "tokens": "فالقاصاه فاذا هيثعبان مبين",
-     "counted_from": "whole-file token list joined from the model's own segments",
+     "counted_from": "whole-file token list joined from the model's own segments"
+    },
+    "64": {
      "placement": {
       "decided_by": "order",
       "occurrence": 1,
       "candidates": 2
-     }
-    },
-    "64": {
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 2},
+     },
      "n": 5,
      "expected": 6,
      "diff": -1,
@@ -7968,12 +7968,7 @@
      "bytes": 72350,
      "sha256": "7c76145858f9727af07bd3b9e998ec3eb855ac1b251404c7f82e43477fba7619",
      "tokens": "فالقاصاه فاذا هي ثعبان مبين",
-     "counted_from": "whole-file token list joined from the model's own segments",
-     "placement": {
-      "decided_by": "order",
-      "occurrence": 1,
-      "candidates": 2
-     }
+     "counted_from": "whole-file token list joined from the model's own segments"
     }
    },
    "master": "11483230",
@@ -8007,7 +8002,11 @@
    },
    "read": {
     "128": {
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 2},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 2
+     },
      "n": 6,
      "expected": 6,
      "diff": 0,
@@ -8025,15 +8024,14 @@
      "transcript": "whole-file",
      "tail_class": "normal",
      "verdict": "clean",
-     "note": "",
+     "note": ""
+    },
+    "64": {
      "placement": {
       "decided_by": "order",
       "occurrence": 1,
       "candidates": 2
-     }
-    },
-    "64": {
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 2},
+     },
      "n": 6,
      "expected": 6,
      "diff": 0,
@@ -8051,12 +8049,7 @@
      "transcript": "whole-file",
      "tail_class": "normal",
      "verdict": "clean",
-     "note": "",
-     "placement": {
-      "decided_by": "order",
-      "occurrence": 1,
-      "candidates": 2
-     }
+     "note": ""
     }
    },
    "master": "11483230",
@@ -8942,7 +8935,11 @@
    },
    "read": {
     "128": {
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 2},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 2
+     },
      "n": 4,
      "expected": 4,
      "diff": 0,
@@ -8960,15 +8957,14 @@
      "transcript": "whole-file",
      "tail_class": "normal",
      "verdict": "clean",
-     "note": "",
-     "placement": {
-      "decided_by": "order",
-      "occurrence": 1,
-      "candidates": 2
-     }
+     "note": ""
     },
     "64": {
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 2},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 2
+     },
      "n": 4,
      "expected": 4,
      "diff": 0,
@@ -8986,12 +8982,7 @@
      "transcript": "whole-file",
      "tail_class": "normal",
      "verdict": "clean",
-     "note": "",
-     "placement": {
-      "decided_by": "order",
-      "occurrence": 1,
-      "candidates": 2
-     }
+     "note": ""
     }
    },
    "master": "11483230",
@@ -9025,7 +9016,11 @@
    },
    "read": {
     "128": {
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 2},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 2
+     },
      "n": 3,
      "expected": 3,
      "diff": 0,
@@ -9043,15 +9038,14 @@
      "transcript": "whole-file",
      "tail_class": "quantised",
      "verdict": "clean",
-     "note": "",
-     "placement": {
-      "decided_by": "order",
-      "occurrence": 1,
-      "candidates": 2
-     }
+     "note": ""
     },
     "64": {
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 2},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 2
+     },
      "n": 3,
      "expected": 3,
      "diff": 0,
@@ -9069,12 +9063,7 @@
      "transcript": "whole-file",
      "tail_class": "quantised",
      "verdict": "clean",
-     "note": "",
-     "placement": {
-      "decided_by": "order",
-      "occurrence": 1,
-      "candidates": 2
-     }
+     "note": ""
     }
    },
    "master": "11483230",
@@ -13479,7 +13468,11 @@
    },
    "read": {
     "128": {
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 2},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 2
+     },
      "n": 4,
      "expected": 5,
      "diff": -1,
@@ -13499,15 +13492,14 @@
      "tokens": "وامل لهم ان كيديمتين",
      "counted_from": "whole-file token list joined from the model's own segments",
      "verdict": "cleared",
-     "note": "cleared: heard 4 against 5 (-1), inside the tolerance. The first word is heard وامل against the reference واملي and the last is كيديمتين, which is كيدي متين heard as one word - the merge accounts for the -1. Ratio 0.971, 1 reference character unmatched.",
-     "placement": {
-      "decided_by": "order",
-      "occurrence": 1,
-      "candidates": 2
-     }
+     "note": "cleared: heard 4 against 5 (-1), inside the tolerance. The first word is heard وامل against the reference واملي and the last is كيديمتين, which is كيدي متين heard as one word - the merge accounts for the -1. Ratio 0.971, 1 reference character unmatched."
     },
     "64": {
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 2},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 2
+     },
      "n": 4,
      "expected": 5,
      "diff": -1,
@@ -13527,12 +13519,7 @@
      "tokens": "وامل لهم ان كيديمتين",
      "counted_from": "whole-file token list joined from the model's own segments",
      "verdict": "cleared",
-     "note": "cleared: heard 4 against 5 (-1), inside the tolerance. The first word is heard وامل against the reference واملي and the last is كيديمتين, which is كيدي متين heard as one word - the merge accounts for the -1. Ratio 0.971, 1 reference character unmatched.",
-     "placement": {
-      "decided_by": "order",
-      "occurrence": 1,
-      "candidates": 2
-     }
+     "note": "cleared: heard 4 against 5 (-1), inside the tolerance. The first word is heard وامل against the reference واملي and the last is كيديمتين, which is كيدي متين heard as one word - the merge accounts for the -1. Ratio 0.971, 1 reference character unmatched."
     }
    },
    "master": "11483180",
