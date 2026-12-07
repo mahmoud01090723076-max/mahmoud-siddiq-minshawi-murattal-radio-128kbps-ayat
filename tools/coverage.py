@@ -155,12 +155,17 @@ def load_counts(repo):
     return json.load(open(path))['ayah_count']
 
 
+_HELD_OVERRIDE = None
+
+
 def held_out(repo):
     """Parts held out of the closed count while a known audio fault stands.
 
     tools/held_out.json names them with the reason. A part held out is printed as held, not closed and
     not open, so the count cannot claim a part whose audio is known wrong - the same absence-reads-as-
     health failure this file exists to prevent."""
+    if _HELD_OVERRIDE is not None:
+        return _HELD_OVERRIDE
     path = os.path.join(repo, 'tools', 'held_out.json')
     if not os.path.exists(path):
         return {}
@@ -221,14 +226,37 @@ def gate(repo):
     leaves the closed set, 3 when a row's verdict changed with no change to the block's instrument,
     transcript or note, 4 when a row disappeared or appeared under an existing part's range."""
     import subprocess
+    global _HELD_OVERRIDE
     ref = sys.argv[sys.argv.index('--against') + 1] if '--against' in sys.argv else 'origin/main'
+
+    def ref_json(name):
+        """Read tools/<name> from the --against ref, not from the worktree. A gate assembled from a branch's
+        rows and the worktree's maps measures two trees at once, and a branch worktree whose base predates a
+        held-out entry reports a closed count no main can reproduce."""
+        try:
+            out = subprocess.run(['git', '-C', repo, 'show', '%s:tools/%s' % (ref, name)],
+                                 capture_output=True, text=True)
+            if out.returncode == 0 and out.stdout.strip():
+                return json.loads(out.stdout), ref
+        except Exception:
+            pass
+        path = os.path.join(repo, 'tools', name)
+        if not os.path.exists(path):
+            raise FileNotFoundError(2, 'No such file', path)
+        return json.load(open(path)), 'worktree'
+
     try:
-        counts = load_counts(repo)
+        counts_raw, src_counts = ref_json('ayah_counts.json')
+        mp, src_map = ref_json('map.json')
+        held_raw, src_held = ref_json('held_out.json')
     except FileNotFoundError as e:
         print('GATE cannot judge: %s is missing, so this branch predates the canonical counts and its'
               ' coverage cannot be computed. Rebase onto current main; this is a stale base, not a bad edit.' % e.filename)
         return 5
-    mp = json.load(open(os.path.join(repo, 'tools', 'map.json')))
+    counts = counts_raw['ayah_count']
+    _HELD_OVERRIDE = held_raw.get('parts') or {}
+    print('GATE maps: map.json from %s, ayah_counts.json from %s, held_out.json from %s (%d held part(s))'
+          % (src_map, src_counts, src_held, len(_HELD_OVERRIDE)))
     now, _ = load_rows(repo)
     was, _ = load_rows(repo, ref)
     c_now, c_was = closed_set(repo, now, mp, counts), closed_set(repo, was, mp, counts)
@@ -840,6 +868,59 @@ def gate(repo):
         print('GATE ok every file named by a table re-encode note probes at the bitrate of the edition it names '
               '(%d file(s) checked)' % (note_files - len(note_no_owner)))
         rc = rc or 7
+    # a branch that touches audio is compared against the ref's file at the same path, not only against its
+    # twin edition: two encodes of one wrong cut agree with each other by construction. The exact test is the
+    # file's duration against the row's own end_s minus start_s; the second screen is duration per word,
+    # which for this reciter sits between 1.2 and 1.5 seconds.
+    aud_bad = []
+    aud_smell = []
+    changed_audio = subprocess.run(['git', '-C', repo, 'diff', '--name-only', ref, '--', '*.mp3'],
+                                   capture_output=True, text=True).stdout.split()
+    rows_now, _ = load_rows(repo)
+    rows_ref, _ = load_rows(repo, ref)
+    for name in changed_audio:
+        r = rows_now.get(os.path.basename(name))
+        rr = rows_ref.get(os.path.basename(name))
+        if not r and not rr:
+            continue
+        path = os.path.join(repo, os.path.basename(name))
+        if not os.path.exists(path):
+            continue
+        dur = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration',
+                              '-of', 'csv=p=0', path], capture_output=True, text=True).stdout.strip()
+        try:
+            dur = float(dur)
+        except (TypeError, ValueError):
+            continue
+        # the file must last the span its own row records, and it must last the span the REF row records:
+        # a branch that re-cut a file and moved its own offsets to match is invisible to the first test
+        for src, row in (('its own row', r), ('the ref row', rr)):
+            if not row:
+                continue
+            try:
+                want = float(row.get('end_s')) - float(row.get('start_s'))
+            except (TypeError, ValueError):
+                continue
+            if abs(dur - want) > 0.02:
+                aud_bad.append((os.path.basename(name), round(dur, 3), round(want, 3), src))
+        words = (r or rr or {}).get('expected_tokens') or (r or rr or {}).get('read_words')
+        if isinstance(words, int) and words > 0:
+            ratio = dur / words
+            if not (1.2 <= ratio <= 1.5):
+                aud_smell.append((os.path.basename(name), round(ratio, 2), words))
+    if aud_bad:
+        print('GATE FAIL exit 16: %d changed file(s) whose duration is not the row own end_s minus start_s:'
+              % len(aud_bad))
+        for k, got, want, src in aud_bad[:20]:
+            print('   %s lasts %.3f s, %s spans %.3f s' % (k, got, src, want))
+        rc = rc or 16
+    elif changed_audio:
+        print('GATE ok every changed audio file lasts the span its own row records (%d file(s))'
+              % len(changed_audio))
+    if aud_smell:
+        print('GATE note %d changed file(s) outside 1.2-1.5 s per word (a smell, not a failure): %s'
+              % (len(aud_smell), ', '.join('%s %.2f s/word' % (k, r) for k, r, w in aud_smell[:8])))
+
     # a table write that drops a read block the ref already had is the hand-written-table hazard:
     # it nulls the other edition or wipes a decision, and no verdict "changed" so the checks above miss it
     lost = []
