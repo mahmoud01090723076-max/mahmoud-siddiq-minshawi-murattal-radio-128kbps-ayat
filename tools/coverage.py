@@ -255,6 +255,29 @@ def gate(repo):
         for k, ed, got, want in bad_audio[:20]:
             print('   %s [%s] probes %s bps, the note says %s' % (k, ed, got, want))
         rc = rc or 7
+    # a table write that drops a read block the ref already had is the hand-written-table hazard:
+    # it nulls the other edition or wipes a decision, and no verdict "changed" so the checks above miss it
+    lost = []
+    for k, o in was.items():
+        ob = o.get('read_counts') or o.get('read') or {}
+        r = now.get(k)
+        nb = (r.get('read_counts') or r.get('read') or {}) if r else {}
+        for ed in ('128', '64'):
+            pblk, nblk = ob.get(ed), nb.get(ed)
+            pr = isinstance(pblk, dict) and (pblk.get('verdict') and pblk.get('verdict') != 'unexamined'
+                                             or pblk.get('instrument') and pblk.get('instrument') != 'unknown')
+            nr = isinstance(nblk, dict) and (nblk.get('verdict') and nblk.get('verdict') != 'unexamined'
+                                             or nblk.get('instrument') and nblk.get('instrument') != 'unknown')
+            if pr and not nr:
+                lost.append((k, ed, pblk.get('verdict') if isinstance(pblk, dict) else None,
+                             nblk.get('verdict') if isinstance(nblk, dict) else None))
+    if lost:
+        print('GATE FAIL %d row-edition(s) lost a read the ref already had:' % len(lost))
+        for k, ed, a, b in lost[:20]:
+            print('   %s [%s] was %s, now %s' % (k, ed, a, b))
+        rc = rc or 4
+    else:
+        print('GATE ok no read lost against the ref')
     unread = []
     for k, r in now.items():
         o = was.get(k)
