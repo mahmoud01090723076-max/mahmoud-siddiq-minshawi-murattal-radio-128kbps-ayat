@@ -111,24 +111,61 @@
  },
  "47": {
   "code": 47,
-  "count": 391,
+  "count": 390,
   "direction": "down",
   "evaluated": 6248,
   "history": [
    {
     "count": 478,
-    "set_in": "bca854e659f19b0f7f2872e6e41aab79be49204b",
+    "set_in": "7b669786dfeec8a9282b555fc29b29aa626dd4b2",
     "why": "first baseline: every row whose two blocks both carried an integer n or heard_words and disagreed, 478 of 6248"
    },
    {
     "count": 391,
-    "set_in": "bca854e659f19b0f7f2872e6e41aab79be49204b",
+    "set_in": "7b669786dfeec8a9282b555fc29b29aa626dd4b2",
     "why": "lowered, and the fall is a corrected question rather than a fixed row: the comparison is now like for like, so a row carrying n in one edition and heard_words in the other is a field mismatch and not two reads of the same audio disagreeing. 87 rows left the count that way and are named on the mixed-field line instead; 259 rows in all carry a mixed pair. 391 of 5989 like-for-like rows disagree, 6.5 per cent"
+   },
+   {
+    "count": 390,
+    "set_in": "7b669786dfeec8a9282b555fc29b29aa626dd4b2",
+    "why": "lowered to 390 in the commit that lands exit 48 and 49, and the row that left is 006044: its 64 edition n fell from 40 to 19 in f8f7059 (a windowed pass over the whole 30.2 s span, one named fusion) and the 128 edition reads 19, so the two editions no longer disagree. 390 of 5989 like-for-like rows disagree, 6.5 per cent"
    }
   ],
-  "set_in": "bca854e659f19b0f7f2872e6e41aab79be49204b",
+  "set_in": "7b669786dfeec8a9282b555fc29b29aa626dd4b2",
   "unit": "row",
   "what": "a row where the two editions read the same audio, carry the SAME count field (n against n, heard_words against heard_words) and disagree on its value. Rows carrying n in one edition and heard_words in the other are a field mismatch, are reported on their own line and are counted nowhere here"
+ },
+ "48": {
+  "code": 48,
+  "count": 161,
+  "direction": "down",
+  "evaluated": 12137,
+  "history": [
+   {
+    "count": 161,
+    "set_in": "7b669786dfeec8a9282b555fc29b29aa626dd4b2",
+    "why": "first baseline: 161 row-editions over 87 files carry a split-or-fused clearance whose note names no measurement (no narrow read, window, frame-by-frame pass, f0, flatness or rms), measured on the tree at 7b66978 with the exit-48 block. Kept apart from the 12137 positively-verdicted row-editions that carry no non-recitation screen at all, which are a could-not-check line and not this count"
+   }
+  ],
+  "set_in": "7b669786dfeec8a9282b555fc29b29aa626dd4b2",
+  "unit": "row-edition",
+  "what": "a row-edition whose clearance explains a discrepancy from the edges of the artefact (split or fused) with no measurement of the stretch that produced it - a method that cannot see the thing it clears, so it can never fail"
+ },
+ "49": {
+  "code": 49,
+  "count": 0,
+  "direction": "down",
+  "evaluated": 6493,
+  "history": [
+   {
+    "count": 0,
+    "set_in": "7b669786dfeec8a9282b555fc29b29aa626dd4b2",
+    "why": "first baseline: 0 of 6493 published rows are unnameable. 334 rows carry no master field but the catalogue places them, so they are a lookup and not a gap - that includes 037100 and 015060, the two rows named in the ruling, and the five NNN000 basmala files, which have no ayah of their own and take the part holding their surah's first ayah. Measured on the tree at 7b66978 with the exit-49 block"
+   }
+  ],
+  "set_in": "7b669786dfeec8a9282b555fc29b29aa626dd4b2",
+  "unit": "row",
+  "what": "a published row that cannot name its source: no master, no part and no ref, and not placed by tools/map.json - kept apart from a row that names a master the catalogue does not hold, which is the worse repair because the record asserts a source that is not there"
  },
  "_how": "A baseline is the count of a code as of the commit it names in set_in - the commit the count was measured on, which is why the value can be a real sha rather than the commit that writes it. The gate fails when a count EXCEEDS its baseline and never when it equals it, so a check passes on the day it is born and every fixed row lowers the working number. A baseline RATCHETS DOWN (rule 200): lowering it is expected work and happens in the commit that closes the rows, naming them; raising it needs a stated reason in the entry itself, so a reviewer meets the justification beside the number. The gate checks the history on every run (exit 44) and refuses a raise with no reason."
 }

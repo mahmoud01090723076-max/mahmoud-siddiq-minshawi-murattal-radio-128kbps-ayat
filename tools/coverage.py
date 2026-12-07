@@ -2888,6 +2888,117 @@ def gate(repo):
               'here so the two questions never merge into one number: %s'
               % (len(_mix47), '; '.join('%s %s 128 %s / 64 %s' % x for x in _mix47[:6])))
     rc = _baseline_fail(47, len(_dis47), rc)
+    # exit 48: non-recitation audio in a published file, and the clearances that could never have found it. Two
+    # populations kept apart on purpose: a file cleared by a rule that explains the discrepancy from the EDGES of the
+    # artefact was looked at by a method that cannot see the thing, which is a different unknown from a file nobody
+    # looked at at all. The first is a queue, the second is a gap, and one number for both would hide the queue.
+    _edge48 = []
+    for _t48 in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+        try:
+            _d48 = json.load(open(_t48))
+        except Exception:
+            continue
+        for _r48 in _d48.get('files') or []:
+            for _ed48 in ('128', '64'):
+                _b48 = ((_r48.get('read_counts') or {}).get(_ed48)
+                        or (_r48.get('read') or {}).get(_ed48) or {})
+                if _b48.get('verdict') != 'cleared':
+                    continue
+                _n48 = _b48.get('note') or ''
+                if _re.search(r'split or fused|recogniser split', _n48) and not _re.search(
+                        r'narrow read|windowed|frame by frame|f0|flatness|rms|measured', _n48):
+                    _edge48.append((os.path.basename(_t48), _r48.get('file'), _ed48, _b48.get('diff')))
+    _pos48 = 0
+    for _t48b in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+        try:
+            _d48b = json.load(open(_t48b))
+        except Exception:
+            continue
+        for _r48b in _d48b.get('files') or []:
+            for _ed48b in ('128', '64'):
+                _b48b = ((_r48b.get('read_counts') or {}).get(_ed48b)
+                         or (_r48b.get('read') or {}).get(_ed48b) or {})
+                if _b48b.get('verdict') in GOOD_SET:
+                    _pos48 += 1
+    _scr48 = os.path.join(repo, 'work', 'screen_nonrecitation.json')
+    _screened48 = set()
+    if os.path.exists(_scr48):
+        try:
+            _screened48 = set((json.load(open(_scr48)).get('files') or {}))
+        except Exception:
+            _screened48 = set()
+    _w48, _d48w = _baseline_word(48, len(_edge48))
+    print('GATE %s exit 48: non-recitation - %d row-edition(s) over %d file(s) were cleared by a rule that explains '
+          'the discrepancy from the edges of the file with no measurement of the stretch that produced it, which is a '
+          'method that cannot see the thing it cleared: %s'
+          % (_w48, len(_edge48), len(set(x[1] for x in _edge48)), _d48w))
+    print('   could-not-check: %d of %d row-edition(s) with a positive verdict carry no non-recitation screen, so '
+          'nothing here says whether non-recitation audio is in them. This line is not a pass.'
+          % (_pos48 - len(_screened48), _pos48))
+    if _edge48:
+        print('   first: %s' % '; '.join('%s %s [%s] diff %s' % x for x in _edge48[:8]))
+    rc = _baseline_fail(48, len(_edge48), rc)
+
+    # exit 49: a published row that cannot name its source. Not a hole and not a deficit - a row that exists, is
+    # counted and is published, and cannot be traced to the master it came from, so no boundary read can ever close
+    # it. HARD rather than could-not-check: could-not-check implies somebody could check later, and here the record
+    # itself is the obstruction. A master derivable from tools/map.json is a lookup and not a gap, and is counted
+    # separately so the two never merge.
+    try:
+        _map49 = json.load(open(os.path.join(repo, 'tools', 'map.json')))
+    except Exception:
+        _map49 = []
+    _refs49 = set(str(e.get('ref')) for e in _map49 if isinstance(e, dict) and e.get('ref'))
+    _noname49, _bogus49, _deriv49 = [], [], 0
+    for _t49 in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+        try:
+            _d49 = json.load(open(_t49))
+        except Exception:
+            continue
+        for _r49 in _d49.get('files') or []:
+            _f49 = _r49.get('file') or ''
+            _part49, _master49 = _r49.get('part'), _r49.get('master')
+            _ref49 = set()
+            for _ed49 in ('128', '64'):
+                _b49 = ((_r49.get('read_counts') or {}).get(_ed49)
+                        or (_r49.get('read') or {}).get(_ed49) or {})
+                if _b49.get('ref'):
+                    _ref49.add(str(_b49['ref']))
+            _named49 = _part49 is not None or bool(_master49) or bool(_ref49)
+            if not _named49:
+                _m = _re.match(r'(\d{3})(\d{3})', _f49)
+                _derivable = False
+                if _m:
+                    _su, _ay = int(_m.group(1)), int(_m.group(2))
+                    # a basmala file (NNN000) has no ayah of its own; it belongs to the part that holds the surah's
+                    # first ayah, which is a lookup and not a gap
+                    if _ay == 0:
+                        _ay = 1
+                    for _e49 in _map49:
+                        if not isinstance(_e49, dict):
+                            continue
+                        if (_e49.get('s1'), _e49.get('a1')) <= (_su, _ay) <= (_e49.get('s2'), _e49.get('a2')):
+                            _derivable = True
+                            break
+                if _derivable:
+                    _deriv49 += 1
+                else:
+                    _noname49.append((os.path.basename(_t49), _f49))
+                continue
+            _bad49 = [x for x in (_ref49 | set([str(_master49)] if _master49 else [])) if x and x not in _refs49]
+            if _bad49:
+                _bogus49.append((os.path.basename(_t49), _f49, ','.join(sorted(_bad49))))
+    _w49, _d49w = _baseline_word(49, len(_noname49) + len(_bogus49))
+    print('GATE %s exit 49: %d published row(s) cannot name their source - %d with no master, part or ref at all '
+          'and not placed by tools/map.json, %d naming a master the catalogue does not hold (the worse repair, '
+          'because the record asserts a source that is not there): %s'
+          % (_w49, len(_noname49) + len(_bogus49), len(_noname49), len(_bogus49), _d49w))
+    print('   %d row(s) carry no master field but the catalogue places them, so they are a lookup and not a gap'
+          % _deriv49)
+    if _noname49 or _bogus49:
+        print('   rows: %s' % '; '.join('%s %s' % (a, b) for a, b in _noname49[:12]))
+    rc = _baseline_fail(49, len(_noname49) + len(_bogus49), rc)
+
     # exit 31: a gate protects the tree; nothing protects the reading. The pre-push hook refuses the unfixed
     # reference, but a worker can grade a whole surah range against that file and push no rows at all, which
     # is what happened to 086-114. So a table that names the reference it was graded against must name its
@@ -3930,6 +4041,14 @@ CODES = {
         'look exactly like one that found nothing, and the baseline would cover a silent block',
     46: 'the shared fields of work/ do not match the digest committed in work/.edition-shared.sha256, so one '
         'edition changed something both editions must agree on',
+    48: 'non-recitation audio in a published file, reported as two populations kept apart: rows cleared by a rule '
+        'that explains the discrepancy from the EDGES of the file with no measurement of the stretch that produced '
+        'it (a method that cannot see the thing it cleared, and a queue), and rows carrying no non-recitation screen '
+        'at all (a gap, and could-not-check). One number for both would hide the queue',
+    49: 'a published row that cannot name its source - no master, no part, no ref, and not placed by tools/map.json '
+        '- so no boundary read can ever close it. HARD rather than could-not-check: could-not-check implies somebody '
+        'could check later, and here the record is the obstruction. A master the catalogue does not hold is counted '
+        'apart from a missing one, because it is the worse repair',
     47: 'a row where the two editions read the same audio, carry the SAME count field, and disagree on its value. '
         'A REPORTED POPULATION with a baseline, not a defect list: it is the cheapest detector for the one count '
         'defect class proven to corrupt counts (004119 lost four tokens to a repeated phrase collapsing), it needs '
@@ -3939,7 +4058,7 @@ CODES = {
 }
 
 def _code_class(c):
-    if c in [3, 4, 8, 9, 10, 11, 12, 13, 14, 16, 18, 19, 21, 22, 23, 24, 28, 29, 30, 35, 37, 41, 42, 43, 44, 45, 46, 47]:
+    if c in [3, 4, 8, 9, 10, 11, 12, 13, 14, 16, 18, 19, 21, 22, 23, 24, 28, 29, 30, 35, 37, 41, 42, 43, 44, 45, 46, 47, 48, 49]:
         return 'HARD'
     if c in [32]:
         return 'CANDIDATE'
