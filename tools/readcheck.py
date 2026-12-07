@@ -75,16 +75,30 @@ def transcribe_windowed(model, path, t0=0.0, t1=None, win=WIN_SHORT, ov=OVERLAP_
         t = e - ov if e < end else end
     return toks, last_end, ' '.join(txts)
 
-def read_file(model, path, tol=None):
+def read_file(model, path, tol=None, windowed=True):
+    """Whole-file decode first as the fast pass, then a windowed read as a matter of course.
+
+    The counted transcript is the windowed one. A whole-file decode can collapse silently on a
+    short file (029029: 9 of 23 words; 029039: 3 of 13; a 22 s file: nothing), so a short whole-file
+    read is no longer a finding to investigate but the expected case the windowed read settles. The
+    whole-file number is kept beside it so the collapse stays visible."""
     dur = duration(path)
     ls = last_speech(path)
     toks, last_end, txt = transcribe(model, path)
     out = {'file': os.path.basename(path), 'dur': round(dur, 3), 'last_speech': round(ls, 3),
-           'last_word_end': round(last_end, 3), 'tail_gap': round(ls - last_end, 3),
-           'chunked': False, 'chunks': 0, 'tokens': toks, 'text': txt[:300]}
+           'first_pass_words': len(toks), 'windowed': bool(windowed),
+           'chunked': False, 'chunks': 0, 'tokens': toks, 'text': txt[:300],
+           'last_word_end': round(last_end, 3), 'tail_gap': round(ls - last_end, 3)}
+    if windowed:
+        wtoks, wend, wtxt = transcribe_windowed(model, path)
+        out['windowed_words'] = len(wtoks)
+        out['windowed_added'] = len(wtoks) - len(toks)
+        toks, last_end, txt = wtoks, wend, wtxt
+        out.update({'tokens': toks, 'text': txt[:300], 'last_word_end': round(last_end, 3),
+                    'tail_gap': round(ls - last_end, 3)})
     if ls - last_end <= (tol if tol is not None else TAIL_TOL):
         return out
-    # the transcript stopped early: read again in overlapping windows to the end
+    # still short after the windowed read: read again in wider overlapping windows to the end
     out['chunked'] = True
     chunk_toks, t0 = [], 0.0
     while t0 < dur - 0.05:
