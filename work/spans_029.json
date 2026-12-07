@@ -5012,7 +5012,35 @@
        ]
       ],
       "reference": "tools/text_tokens.json"
-     }
+     },
+     "tail_measurement": {
+      "span_s": null,
+      "tail_window_s": null,
+      "f0_median_hz": null,
+      "f0_sd_hz": null,
+      "flatness_median": null,
+      "voiced_frac": null,
+      "control_f0_median_hz": null,
+      "control_f0_sd_hz": null,
+      "control_window_s": null,
+      "instrument": "f0 by autocorrelation and spectral flatness per 100 ms frame (50 ms hop) over the tail span, and the same over a same-file speech control; calibrated on synthetic input (pure tone sd 0.00, vibrato 1.13, white noise unvoiced)",
+      "master": null
+     },
+     "tail_correlation": {
+      "peak_cc": 0.045,
+      "matched_at_s": 1480.11,
+      "search_window_s": 84.47,
+      "instrument": "normalised cross-correlation of the tail against the part before it (fftconvolve, valid lags, window-energy normalised); calibrated on a sample-exact splice in real audio (1.000 at the pasted offset) against unrelated audio (0.104)",
+      "finding": "no near-exact duplicate"
+     },
+     "tail_transcription": {
+      "text": "وانزل إليكم وإلهنا وإلهكم واحد وإلهنا وإلهكم واحد ونحن له مسلمون",
+      "tokens": 11,
+      "ayah_token_fraction": 0.64,
+      "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
+     },
+     "tail_direction": "repetition",
+     "tail_direction_note": "repetition: the tail transcribes words the row already covers, its first matched reference token at 17 against the row last stored token at 24, so the read looped over the tail and n counts a repeat"
     },
     "64": {
      "n": 25,
@@ -5028,7 +5056,41 @@
      "verdict": "clean",
      "note": "tail_gap -20.27 s with a tail that is this file's own Quran text repeated - the last word heard is مسلمون, the ayah's own, so this is the repetition artefact class and not a hallucination. Count and verdict stand.",
      "instrument": "verify3.py (my own wrapper): faster-whisper small int8, one whole-file pass over the delivered mp3, first and last word judged against the ayah, transcript stored in full - readcheck.read_file's 300-character txt truncation is not in this path",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "tail_measurement": {
+      "span_s": 20.27,
+      "tail_window_s": [
+       1513.4,
+       1533.67
+      ],
+      "f0_median_hz": 197.53,
+      "f0_sd_hz": 22.17,
+      "flatness_median": 0.002,
+      "voiced_frac": 0.755,
+      "control_f0_median_hz": 210.53,
+      "control_f0_sd_hz": 14.01,
+      "control_window_s": [
+       1502.4,
+       1512.4
+      ],
+      "instrument": "f0 by autocorrelation and spectral flatness per 100 ms frame (50 ms hop) over the tail span, and the same over a same-file speech control; calibrated on synthetic input (pure tone sd 0.00, vibrato 1.13, white noise unvoiced)",
+      "master": "/tmp/minshawi-parts/11483229.mp3"
+     },
+     "tail_correlation": {
+      "peak_cc": 0.045,
+      "matched_at_s": 1480.11,
+      "search_window_s": 84.47,
+      "instrument": "normalised cross-correlation of the tail against the part before it (fftconvolve, valid lags, window-energy normalised); calibrated on a sample-exact splice in real audio (1.000 at the pasted offset) against unrelated audio (0.104)",
+      "finding": "no near-exact duplicate"
+     },
+     "tail_transcription": {
+      "text": "وانزل إليكم وإلهنا وإلهكم واحد وإلهنا وإلهكم واحد ونحن له مسلمون",
+      "tokens": 11,
+      "ayah_token_fraction": 0.64,
+      "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
+     },
+     "tail_direction": "repetition",
+     "tail_direction_note": "repetition: the tail transcribes words the row already covers, its first matched reference token at 17 against the row last stored token at 24, so the read looped over the tail and n counts a repeat"
     }
    },
    "cleared": "Windowed re-read clears the whole-file flag. Cover 0.960 over 128, 41 tokens heard against 25 reference tokens; transcript carries the ayah end to end. windowed re-read (6 s windows, 1.5 s overlap, merged tokens) recovers the whole ayah; the -N was a single-pass whole-file decode collapsing on a short file, not missing audio. (The row n is the whole-file count; the token figure quoted here is the windowed pass.)",
