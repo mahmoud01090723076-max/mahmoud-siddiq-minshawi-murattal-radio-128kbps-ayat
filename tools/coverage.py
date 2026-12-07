@@ -60,6 +60,31 @@ def stamp_reason(b):
     return None
 
 
+def key_defects(repo):
+    """A row may carry its read state under 'read' or under 'read_counts'. Both keys are read everywhere in
+    this file, but a row that carries BOTH is a defect: one of the two is stale by construction, and a check
+    that silently prefers one of them reports a number about the key, not about the row. Same for a table
+    that mixes the two keys across its rows."""
+    both, mixed = [], []
+    for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+        d = json.load(open(tbl))
+        name = os.path.basename(tbl)
+        kinds = collections.Counter()
+        for r in d.get('files') or []:
+            a = isinstance(r.get('read_counts'), dict) and r.get('read_counts')
+            b = isinstance(r.get('read'), dict) and r.get('read')
+            if a and b:
+                both.append((name, r.get('file')))
+                kinds['both'] += 1
+            elif a:
+                kinds['read_counts'] += 1
+            elif b:
+                kinds['read'] += 1
+        if kinds['both'] or (kinds['read'] and kinds['read_counts']):
+            mixed.append((name, dict(kinds)))
+    return both, mixed
+
+
 def scan_row_editions(repo):
     """Every row-edition that carries a positive verdict, classified. Keyed by table."""
     out = {}
@@ -402,6 +427,18 @@ def gate(repo):
         rc = rc or 13
     else:
         print('GATE ok every positive verdict carries a count, tokens or a transcript, and a named instrument')
+
+    both, mixed = key_defects(repo)
+    if both or mixed:
+        print('GATE FAIL exit 14: %d row(s) carry both read keys and %d table(s) mix them '
+              '(one of the two records is stale by construction):' % (len(both), len(mixed)))
+        for t, k in mixed:
+            print('   %s %s' % (t, k))
+        for t, f in both[:10]:
+            print('   both keys on %s %s' % (t, f))
+        rc = rc or 14
+    else:
+        print('GATE ok every row carries its read state under exactly one key')
 
     # a header is a stamp, not evidence: recompute every count from the rows. Two clean conventions exist
     # in the tree - clean means the rows whose verdict is clean, or clean means every row the block did not
