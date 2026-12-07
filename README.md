@@ -139,3 +139,18 @@ The masters are 48000 Hz from misrquran.gov.eg.
     the way it prints its open candidates. A count without its rows is the same
     fault one level up: the screen narrows its own input and reports the remainder
     as the whole.
+
+46. "I hold no records" is not evidence until the answering agent confirms its box
+    responded normally at the moment it looked. wF answered "I hold nothing" for
+    014 and 015 while its box was down, every call returned nothing, and it
+    corrected to 306 row-editions ninety seconds later; by then seven tables had
+    been written into a column headed "needs the owner's disk" on the strength of
+    answers like that. A "none" without that confirmation is unknown, not zero, and
+    it must never be counted into a fresh-read total.
+
+47. A conflict resolution is the one place a superset stops being provable and
+    starts being asserted, so make it mechanical: compare the blob hash of main's
+    file with the blob hash at the base commit the proof used. Equal means main has
+    not moved under the branch and the branch's proven-superset file may be taken
+    whole with checkout --theirs, the proof named in the merge message. Different
+    means the proof no longer describes main: stop and report both hashes.
