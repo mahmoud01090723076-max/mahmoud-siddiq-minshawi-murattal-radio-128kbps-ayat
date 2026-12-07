@@ -61,7 +61,14 @@ def weight(b):
 
 
 def header(d, ed):
-    """A table's per-edition read header, whatever key the table used for it."""
+    """A table's per-edition read header, whatever key the table used for it.
+
+    read_by_edition[ed] is checked FIRST. A table that names its editions by edition must never be
+    re-derived from a single-edition block: spans_007 carries a top-level read stamped edition 128, and
+    reading that first dropped its 64k header entirely."""
+    rbe = d.get('read_by_edition')
+    if isinstance(rbe, dict) and isinstance(rbe.get(ed), dict):
+        return rbe[ed]
     for k in ('read_%s' % ed, 'read_editions', 'read'):
         v = d.get(k)
         if isinstance(v, dict) and str(v.get('edition')) == ed:
@@ -71,6 +78,29 @@ def header(d, ed):
         if isinstance(v, dict):
             return v
     return None
+
+
+def recompute_header(rows, ed):
+    """Every count in a header, derived from the rows it describes.
+
+    A number written beside a table that nobody re-derived from the table is how spans_007 came to claim
+    194 clean at 128k against 138 clean rows. If a header cannot be recomputed from the rows alone, that
+    is a defect in the table, not a licence to carry the old number."""
+    n = clean = chunked = 0
+    flagged = []
+    for r in rows:
+        b = block(r, ed)
+        if not is_read(b):
+            continue
+        n += 1
+        if b.get('verdict') == 'clean':
+            clean += 1
+        else:
+            flagged.append(r['file'])
+        if b.get('chunked'):
+            chunked += 1
+    return {'edition': ed, 'files_read': n, 'clean': clean, 'flagged': flagged, 'chunked': chunked,
+            '_derived': 'recomputed from the rows by tools/spanwrite.py'}
 
 
 def merge(local, other, other_label):
@@ -118,10 +148,22 @@ def merge(local, other, other_label):
             elif lr and not orr:
                 rep['supplied'].setdefault(ed, 'local')
     by_ed = {}
+    rep['header_mismatch'] = []
     for ed in EDITIONS:
         h = header(local, ed) or header(other, ed)
+        rows = local.get('files') or []
+        fresh = recompute_header(rows, ed)
         if h:
-            by_ed[ed] = dict(h, _source=(LABEL_128 if (header(local, ed) or header(other, ed)) is header(local, ed) else other_label))
+            for fld in ('files_read', 'clean', 'chunked'):
+                if fld in h and h[fld] != fresh[fld]:
+                    rep['header_mismatch'].append({'edition': ed, 'field': fld,
+                                                   'stored': h[fld], 'from_rows': fresh[fld]})
+            merged_h = dict(h)
+            merged_h.update({k: fresh[k] for k in ('files_read', 'clean', 'flagged', 'chunked')})
+            merged_h['_source'] = (LABEL_128 if h is header(local, ed) else other_label)
+            by_ed[ed] = merged_h
+        elif fresh['files_read']:
+            by_ed[ed] = fresh
     if by_ed:
         local['read_by_edition'] = by_ed
     if rep['conflicts']:
@@ -143,6 +185,10 @@ def main():
     print('%s: filled %d, agreed %d, conflicts %d, rows only local %d, only other %d'
           % (a[a.index('--local') + 1], rep['filled'], rep['agreed'],
              len(rep['conflicts']), rep['rows_only_local'], rep['rows_only_other']))
+    if rep.get('header_mismatch'):
+        print('  header(s) disagreed with the rows and were recomputed: %s'
+              % ['%s %s stored %s rows say %s' % (m['edition'], m['field'], m['stored'], m['from_rows'])
+                 for m in rep['header_mismatch']])
     return 0
 
 
