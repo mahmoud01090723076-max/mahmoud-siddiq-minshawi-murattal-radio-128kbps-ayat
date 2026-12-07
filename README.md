@@ -799,7 +799,7 @@ Read this before writing a table.
     file ends in up to 1.7 s of silence and the test counts it.
 
 110. A whole-file count is a claim by a decoder that can stop without saying so, so a count under the ayah's
-    is read before it is called a deficit. faster-whisper's whole-file pass collapses silently on some files:
+    token count is read before it is called a deficit. faster-whisper's whole-file pass collapses silently on some files:
     it emits a handful of words and ends. That is the shape exit 20 names, and on 2026-12-07 thirty-two of
     those row-editions were read, the deficit-14 group, the 10s, the 13s, the 9s, the 8s and the 7s, over
     twenty-two files. Twenty-one produced the ayah whole on one whole-file re-read; ten needed a named window,
@@ -814,4 +814,28 @@ Read this before writing a table.
     evidence at all, because the evidence made it look audited. And "re-read it" is not the rule either: which
     instrument produced the count is recorded beside it, and a count alone clears nothing, so each row carries
     the transcript of the read that produced its words. The ratio of whole-file to windowed is a finding, not a
-    target, and the claim stays as narrow as the rows actually read.
+    target, and the claim stays as narrow as the rows actually read. The 6s and 5s added twenty-eight
+    row-editions on the same day, over eighteen files: nineteen produced the ayah whole on one whole-file re-read, two needed the 20 s grid (003027 at 128k, and 004023 at 64k, whose four
+    surplus tokens are the reader repeating a phrase), five were a named collapse where the words are in the audio
+    and the reader merged them, and two were 007092 in both editions, where the master holds no complete 7:92 and
+    spans_007 known_gaps already said so - that row is a source gap, not a deficit, and its verdict stands. The
+    five collapses share one cause: each is an ayah that repeats a phrase inside itself, and each shows the
+    collapse in the token durations before any slice is run - one token carrying 8.04 to 11.90 s against the
+    1.508 s median (002113 at 5.88-17.78, 010034 at 10.52-20.14, 020081 at 19.90-27.94), or a hole in the token list
+    where no token covers 13.26 s (009117, the word ending 16.74 and the next starting 30.0). The slice is placed
+    inside that token or that hole, and the placement is recorded on every row, because a window that settles a
+    row is named by where it sits and why, not by the fact that it was windowed.
+
+111. A count is only as current as the tables it runs over, and a disagreement that resolves to a stale checkout is
+    not a disagreement about the rule. On 2026-12-07 the exit-20 reproduction reported 110 row-editions against the
+    population file's 108. The cell table named six row-editions across five files, every one a row whose stored
+    block had been rewritten on main since the branch was cut, and the branch's merge base was 161 commits behind.
+    Run against main's own tables the same predicate reproduced 108 exactly, cell for cell, and the tool printed
+    that the two populations were the same set of row-editions. Nothing was wrong with the predicate and nothing
+    was wrong with either number: one of them was produced by a tree that had stopped moving. That is the fourth
+    instance of one shape today, beside the stale-main push, the clone sha and the same-commit parity condition:
+    all four compare against a reference that moves, and all four pass or fail on timing rather than on content. So
+    when two counts disagree, the first question is which tree each came from and how far behind it is, not which
+    rule is wrong. A row can also leave the population without being cleared: 009117 was in the file at cleared 22
+    of 27 and absent from the branch's reproduction, because the branch's copy of its table had been rewritten to
+    unsettled, and unsettled is not a positive verdict.

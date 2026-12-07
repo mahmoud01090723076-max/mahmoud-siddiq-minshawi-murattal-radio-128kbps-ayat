@@ -1,7 +1,7 @@
 {
  "gate": "exit 20 - a positive verdict with a count at least 3 below the ayah token count",
  "instrument": "the tree own readcheck instrument: whole-file pass first, then transcribe_windowed (20 s windows, 2 s overlap, merged by time) where the whole-file pass did not land",
- "finding": "both groups share one cause, which the tree already documents in readcheck.transcribe_windowed: a whole-file decode collapses silently on some files and emits a handful of words. Every row in these two groups recovers on a re-read, and two of them needed the window because the whole-file pass collapsed again",
+ "finding": "Every group lands on the same cause the tree already documents in readcheck.transcribe_windowed: a whole-file decode collapses silently on some files. In the 6s and 5s the collapses are all ayahs that repeat a phrase inside themselves, and each shows the collapse in the token durations before any slice is run - one token carrying 8.0 to 11.9 s against a 1.508 s median (002113 'شيء', 010034 'يوعيده', 020081 'فقد'), or a hole in the token list where no token covers 13.26 s (009117). The slice is placed inside that token or that hole, which is why the placement column exists. 007092 is not a collapse at all: the master has no complete 7:92 and spans_007 known_gaps already says so",
  "groups": {
   "deficit_14": {
    "rows": 4,
@@ -26,6 +26,14 @@
   "deficit_7": {
    "rows": 6,
    "files": 5
+  },
+  "deficit_6": {
+   "rows": 14,
+   "files": 9
+  },
+  "deficit_5": {
+   "rows": 14,
+   "files": 9
   }
  },
  "rows": [
@@ -42,7 +50,8 @@
    "instrument": "one whole-file pass, faster-whisper small int8, ar, vad_filter=False, word_timestamps",
    "transcript": "وان كنتم علي سفر ولم تجدوا كاتبا فرهان مقبوضه فان امن بعضكم بعضا فليؤد الذئت من امانته ولياتق الله ربه ولا تكتم الشهاده ومن يكتمها فانه اثم قلبه والله بما تعملون عليم",
    "ref": "وان كنتم عليا سفر ولم تجدوا كاتبا فرهان مقبوضه فان امن بعضكم بعضا فليؤد الذي اؤتمن امانته وليتق الله ربه ولا تكتموا الشهاده ومن يكتمها فانه اثم قلبه والله بما تعملون عليم",
-   "stored_note_kept": true
+   "stored_note_kept": true,
+   "placement": "no window: the whole file was read in one pass from 0 to its end, so there was no placement to choose"
   },
   {
    "table": "spans_006.json",
@@ -57,7 +66,8 @@
    "instrument": "transcribe_windowed, 20 s windows, 2 s overlap, merged by time",
    "transcript": "ولا تسب الذين يدعون من دون الله فيسب الله عدوا بغير علم كذلك زينا لكل عدو امه عملهم ثم الي ربهم مرجعهم فينبئهم بما كانوا يعملون",
    "ref": "ولا تسبوا الذين يدعون من دون الله فيسبوا الله عدوا بغير علم كذالك زينا لكل امه عملهم ثم اليا ربهم مرجعهم فينبئهم بما كانوا يعملون",
-   "stored_note_kept": true
+   "stored_note_kept": true,
+   "placement": "no placement chosen: the 20 s grid at 2 s overlap is laid over the whole file from 0.0 s, so every second of the file is inside a window and none was placed"
   },
   {
    "table": "spans_024.json",
@@ -72,7 +82,8 @@
    "instrument": "transcribe_windowed, 20 s windows, 2 s overlap, merged by time",
    "transcript": "وقل للمؤمنات يغضطن من ابصارهن ويحفظن فروجهن ولا يبدين زينتهن الا ما ظهر منها وليضرب نبخمرهن علي جيوبهن ولا يبدين زينتهن الا لبعولتهن او اقل ابائه بعولته او ابنا ابنائهن او ابنائب عولتهن او اخوانهن وانهن او بني اخواتهن او نسائهن او ما ملكت ايمانهن ايمانهن او التابعين غير اولي الاربه من الرجال او الطفل الذين لم يظهروا علي عورات النسا ولا يضربن بارجلهم ليعلم ما يخفين من زينتهن وتوبوا الي الله جدا جميعا ايها المؤمنون لعلكم تفلحون",
    "ref": "وقل للمؤمنات يغضضن من ابصارهن ويحفظن فروجهن ولا يبدين زينتهن الا ما ظهر منها وليضربن بخمرهن عليا جيوبهن ولا يبدين زينتهن الا لبعولتهن او ابائهن او ابا بعولتهن او ابنائهن او ابنا بعولتهن او اخوانهن او بني اخوانهن او بني اخواتهن او نسائهن او ما ملكت ايمانهن او التابعين غير اولي الاربه من الرجال او الطفل الذين لم يظهروا عليا عورات النسا ولا يضربن بارجلهن ليعلم ما يخفين من زينتهن وتوبوا الي الله جميعا ايه المؤمنون لعلكم تفلحون",
-   "stored_note_kept": true
+   "stored_note_kept": true,
+   "placement": "no placement chosen: the 20 s grid at 2 s overlap is laid over the whole file from 0.0 s, so every second of the file is inside a window and none was placed"
   },
   {
    "table": "spans_029.json",
@@ -87,7 +98,8 @@
    "instrument": "one whole-file pass, faster-whisper small int8, ar, vad_filter=False, word_timestamps",
    "transcript": "ائنكم لتاتون الرجال وتقطعون السبيل وتاتون في ناديكم المنكر فما كان جواب قومه الا ان قالوا اتنا بعذاب الله ان كنت من الصادقين",
    "ref": "ائنكم لتاتون الرجال وتقطعون السبيل وتاتون في ناديكم المنكر فما كان جواب قومه الا ان قالوا ائتنا بعذاب الله ان كنت من الصادقين",
-   "stored_note_kept": true
+   "stored_note_kept": true,
+   "placement": "no window: the whole file was read in one pass from 0 to its end, so there was no placement to choose"
   },
   {
    "table": "spans_029.json",
@@ -102,7 +114,8 @@
    "instrument": "one whole-file pass, faster-whisper small int8, ar, vad_filter=False, word_timestamps",
    "transcript": "انكم لتاتون الرجال وتقطعون السبيل وتاتون في ناديكم المنكر فما كان جواب قومه الا ان قالوا اتنا بعذاب الله ان كنت من الصادقين",
    "ref": "ائنكم لتاتون الرجال وتقطعون السبيل وتاتون في ناديكم المنكر فما كان جواب قومه الا ان قالوا ائتنا بعذاب الله ان كنت من الصادقين",
-   "stored_note_kept": true
+   "stored_note_kept": true,
+   "placement": "no window: the whole file was read in one pass from 0 to its end, so there was no placement to choose"
   },
   {
    "table": "spans_029.json",
@@ -117,7 +130,8 @@
    "instrument": "one whole-file pass, faster-whisper small int8, ar, vad_filter=False, word_timestamps",
    "transcript": "وقارون وفرعون وهامان ولقد جاهم موسي بالبينات فاستكبر في الارض وما كانوا سابقين",
    "ref": "وقارون وفرعون وهامان ولقد جاهم موسيا بالبينات فاستكبروا في الارض وما كانوا سابقين",
-   "stored_note_kept": true
+   "stored_note_kept": true,
+   "placement": "no window: the whole file was read in one pass from 0 to its end, so there was no placement to choose"
   },
   {
    "table": "spans_029.json",
@@ -132,7 +146,8 @@
    "instrument": "one whole-file pass, faster-whisper small int8, ar, vad_filter=False, word_timestamps",
    "transcript": "وقارون وفرعون وهامان ولقد جاهم موساب البينات فاستكبر في الارض وما كانوا سابقين",
    "ref": "وقارون وفرعون وهامان ولقد جاهم موسيا بالبينات فاستكبروا في الارض وما كانوا سابقين",
-   "stored_note_kept": true
+   "stored_note_kept": true,
+   "placement": "no window: the whole file was read in one pass from 0 to its end, so there was no placement to choose"
   },
   {
    "table": "spans_033.json",
@@ -147,7 +162,8 @@
    "instrument": "one whole-file pass, faster-whisper small int8, ar, vad_filter=False, word_timestamps",
    "transcript": "واذ قال الطائف منهم يا اهل يثرب لا مقام لكم فرجعوا ويستاذن فريق منهم النبي يقولون ان بيوتنا عوره وما هي بعوره ان يريدون الا فرارا",
    "ref": "واذ قالت طائفه منهم يااهل يثرب لا مقام لكم فارجعوا ويستذن فريق منهم النبي يقولون ان بيوتنا عوره وما هي بعوره ان يريدون الا فرارا",
-   "stored_note_kept": true
+   "stored_note_kept": true,
+   "placement": "no window: the whole file was read in one pass from 0 to its end, so there was no placement to choose"
   },
   {
    "table": "spans_034.json",
@@ -162,7 +178,8 @@
    "instrument": "one whole-file pass, faster-whisper small int8, ar, vad_filter=False, word_timestamps",
    "transcript": "واذا تتسلي عليهم اياتنا بيناه قالوا ما هذا الا رجل يريد ان يصدكم عن ما كان يعبد اباؤكم وقالوا ما هذا الا افكم مفترا وقال الذين كفروا للحق لما جاهم ان هذا الا سحر مبين",
    "ref": "واذا تتليا عليهم اياتنا بينات قالوا ما هاذا الا رجل يريد ان يصدكم عما كان يعبد اباؤكم وقالوا ما هاذا الا افك مفتري وقال الذين كفروا للحق لما جاهم ان هاذا الا سحر مبين",
-   "stored_note_kept": true
+   "stored_note_kept": true,
+   "placement": "no window: the whole file was read in one pass from 0 to its end, so there was no placement to choose"
   },
   {
    "table": "spans_034.json",
@@ -177,7 +194,8 @@
    "instrument": "one whole-file pass, faster-whisper small int8, ar, vad_filter=False, word_timestamps",
    "transcript": "واذا تتسلي عليهم اياتنا بيناه قالوا ما هذا الا رجل يريد ان يصدكم عن ما كان يعبد اباؤكم وقالوا ما هذا الا افكم مفترا وقال الذين كفروا للحق لما جاهم ان هذا الا سحر مبين",
    "ref": "واذا تتليا عليهم اياتنا بينات قالوا ما هاذا الا رجل يريد ان يصدكم عما كان يعبد اباؤكم وقالوا ما هاذا الا افك مفتري وقال الذين كفروا للحق لما جاهم ان هاذا الا سحر مبين",
-   "stored_note_kept": true
+   "stored_note_kept": true,
+   "placement": "no window: the whole file was read in one pass from 0 to its end, so there was no placement to choose"
   },
   {
    "table": "spans_004.json",
@@ -191,7 +209,8 @@
    "over_or_under": 1,
    "instrument": "one whole-file pass, faster-whisper small int8, ar, vad_filter=False, word_timestamps",
    "transcript": "يا ايها الذين امنوا اطيع الله واطيع الرسول واولي الامر منكم فان تنازعتم في شي فردوه الي الله والرسول ان كنتم تؤمنون بالله واليوم الاخر ذلك خير واحسن تاويل",
-   "ref": "ياايها الذين امنوا اطيعوا الله واطيعوا الرسول واولي الامر منكم فان تنازعتم في شي فردوه الي الله والرسول ان كنتم تؤمنون بالله واليوم الاخر ذالك خير واحسن تاويلا"
+   "ref": "ياايها الذين امنوا اطيعوا الله واطيعوا الرسول واولي الامر منكم فان تنازعتم في شي فردوه الي الله والرسول ان كنتم تؤمنون بالله واليوم الاخر ذالك خير واحسن تاويلا",
+   "placement": "no window: the whole file was read in one pass from 0 to its end, so there was no placement to choose"
   },
   {
    "table": "spans_006.json",
@@ -205,7 +224,8 @@
    "over_or_under": 1,
    "instrument": "transcribe_windowed, 20 s windows, 2 s overlap, merged by time",
    "transcript": "ولا تطرد الذين يدعون ربهم بالغدات والعشي يريدون وجهه ما عليك من حسابهم من شي شي وما من حسابك عليهم من شي فتطردهم فتكون من الظالمين",
-   "ref": "ولا تطرد الذين يدعون ربهم بالغدواه والعشي يريدون وجهه ما عليك من حسابهم من شي وما من حسابك عليهم من شي فتطردهم فتكون من الظالمين"
+   "ref": "ولا تطرد الذين يدعون ربهم بالغدواه والعشي يريدون وجهه ما عليك من حسابهم من شي وما من حسابك عليهم من شي فتطردهم فتكون من الظالمين",
+   "placement": "no placement chosen: the 20 s grid at 2 s overlap is laid over the whole file from 0.0 s, so every second of the file is inside a window and none was placed"
   },
   {
    "table": "spans_006.json",
@@ -219,7 +239,8 @@
    "over_or_under": 1,
    "instrument": "transcribe_windowed, 20 s windows, 2 s overlap, merged by time",
    "transcript": "ولا تطرد الذين يدعون ربهم بالغدات والعشي يريدون وجهه ما عليك من حسابهم من شي شي وما من حسابك عليهم من شي فتطردهم فتكون من الظالمين",
-   "ref": "ولا تطرد الذين يدعون ربهم بالغدواه والعشي يريدون وجهه ما عليك من حسابهم من شي وما من حسابك عليهم من شي فتطردهم فتكون من الظالمين"
+   "ref": "ولا تطرد الذين يدعون ربهم بالغدواه والعشي يريدون وجهه ما عليك من حسابهم من شي وما من حسابك عليهم من شي فتطردهم فتكون من الظالمين",
+   "placement": "no placement chosen: the 20 s grid at 2 s overlap is laid over the whole file from 0.0 s, so every second of the file is inside a window and none was placed"
   },
   {
    "table": "spans_033.json",
@@ -233,7 +254,8 @@
    "over_or_under": 0,
    "instrument": "one whole-file pass, faster-whisper small int8, ar, vad_filter=False, word_timestamps",
    "transcript": "قل من ذا الذي يعصمكم من الله ان اراد بكم سوا او اراد بكم رحمه ولا يجدون لهم من دون الله ولي ولا نصيرا",
-   "ref": "قل من ذا الذي يعصمكم من الله ان اراد بكم سوا او اراد بكم رحمه ولا يجدون لهم من دون الله وليا ولا نصيرا"
+   "ref": "قل من ذا الذي يعصمكم من الله ان اراد بكم سوا او اراد بكم رحمه ولا يجدون لهم من دون الله وليا ولا نصيرا",
+   "placement": "no window: the whole file was read in one pass from 0 to its end, so there was no placement to choose"
   },
   {
    "table": "spans_033.json",
@@ -247,7 +269,8 @@
    "over_or_under": 0,
    "instrument": "one whole-file pass, faster-whisper small int8, ar, vad_filter=False, word_timestamps",
    "transcript": "قل من ذا الذي يعصمكم من الله ان اراد بكم سوا او اراد بكم رحمه ولا يجدون لهم من دون الله وليا ولا نصيرا",
-   "ref": "قل من ذا الذي يعصمكم من الله ان اراد بكم سوا او اراد بكم رحمه ولا يجدون لهم من دون الله وليا ولا نصيرا"
+   "ref": "قل من ذا الذي يعصمكم من الله ان اراد بكم سوا او اراد بكم رحمه ولا يجدون لهم من دون الله وليا ولا نصيرا",
+   "placement": "no window: the whole file was read in one pass from 0 to its end, so there was no placement to choose"
   },
   {
    "table": "spans_034.json",
@@ -261,7 +284,8 @@
    "over_or_under": 0,
    "instrument": "one whole-file pass, faster-whisper small int8, ar, vad_filter=False, word_timestamps",
    "transcript": "قل من يرزقكم من السماوات والارض قل الله وان او اياكم لعلا هدا او في ضلال مبين",
-   "ref": "قل من يرزقكم من السماوات والارض قل الله وانا او اياكم لعليا هدي او في ضلال مبين"
+   "ref": "قل من يرزقكم من السماوات والارض قل الله وانا او اياكم لعليا هدي او في ضلال مبين",
+   "placement": "no window: the whole file was read in one pass from 0 to its end, so there was no placement to choose"
   },
   {
    "table": "spans_034.json",
@@ -275,7 +299,8 @@
    "over_or_under": 0,
    "instrument": "one whole-file pass, faster-whisper small int8, ar, vad_filter=False, word_timestamps",
    "transcript": "قل من يرزقكم من السماوات والارض قل الله وان او اياكم لعلا هدا او في ضلال مبين",
-   "ref": "قل من يرزقكم من السماوات والارض قل الله وانا او اياكم لعليا هدي او في ضلال مبين"
+   "ref": "قل من يرزقكم من السماوات والارض قل الله وانا او اياكم لعليا هدي او في ضلال مبين",
+   "placement": "no window: the whole file was read in one pass from 0 to its end, so there was no placement to choose"
   },
   {
    "table": "spans_059.json",
@@ -290,7 +315,8 @@
    "instrument": "the row cites the 128k pass of the same cut, which hears the clause the 64k whole-file pass dropped",
    "transcript": "هو الذي اخرج الذين كفروا من اهل الكتاب من ديارهم لاول الحش ما ظننتم ان يخرجوا وظنوا انهم ما نعتهم حصونهم من الله فاتاهم الله من حيث لم يحتسبوا فاتاهم الله من حيث لم يحتسبوا وقذف في قلوبهم الرعب يخربون بيوتهم بايديهم وايدي المؤمنين فاعتبروا يا اولي الابصار",
    "ref": "هو الذي اخرج الذين كفروا من اهل الكتاب من ديارهم لاول الحشر ما ظننتم ان يخرجوا وظنوا انهم مانعتهم حصونهم من الله فاتياهم الله من حيث لم يحتسبوا وقذف في قلوبهم الرعب يخربون بيوتهم بايديهم وايدي المؤمنين فاعتبروا يااولي الابصار",
-   "note": "the 128k pass of the same cut reads the clause the 64k pass dropped, so the audio holds it. A row that holds the evidence against its own stored count and still shipped the count is worse than a row with no evidence at all, because the evidence made it look audited"
+   "note": "the 128k pass of the same cut reads the clause the 64k pass dropped, so the audio holds it. A row that holds the evidence against its own stored count and still shipped the count is worse than a row with no evidence at all, because the evidence made it look audited",
+   "placement": "no read today: the row already carried the 128k pass of the same cut, which hears the clause the 64k whole-file pass dropped. The placement is the paired edition, not a window"
   },
   {
    "table": "spans_003.json",
@@ -304,7 +330,8 @@
    "over_or_under": 3,
    "instrument": "transcribe_windowed, 20 s windows, 2 s overlap",
    "transcript": "ومن اهل الكتاب من ان تامنه بقنطار يؤديه اليك ومنهم من ان تامنه بدينار لا يؤديه اليك الا ما اردت ما دمت عليه قائما ذلك بانهم قالوا ليس علينا في الاميين سبيل ويقولون علي الله الكذب وهم يعلمون",
-   "ref": "ومن اهل الكتاب من ان تامنه بقنطار يؤده اليك ومنهم من ان تامنه بدينار لا يؤده اليك الا ما دمت عليه قائما ذالك بانهم قالوا ليس علينا في الامين سبيل ويقولون علي الله الكذب وهم يعلمون"
+   "ref": "ومن اهل الكتاب من ان تامنه بقنطار يؤده اليك ومنهم من ان تامنه بدينار لا يؤده اليك الا ما دمت عليه قائما ذالك بانهم قالوا ليس علينا في الامين سبيل ويقولون علي الله الكذب وهم يعلمون",
+   "placement": "no placement chosen: the 20 s grid at 2 s overlap is laid over the whole file from 0.0 s, so every second of the file is inside a window and none was placed"
   },
   {
    "table": "spans_003.json",
@@ -318,7 +345,8 @@
    "over_or_under": 2,
    "instrument": "transcribe_windowed, 20 s windows, 2 s overlap",
    "transcript": "same window, second edition, clause present",
-   "ref": "ومن اهل الكتاب من ان تامنه بقنطار يؤده اليك ومنهم من ان تامنه بدينار لا يؤده اليك الا ما دمت عليه قائما ذالك بانهم قالوا ليس علينا في الامين سبيل ويقولون علي الله الكذب وهم يعلمون"
+   "ref": "ومن اهل الكتاب من ان تامنه بقنطار يؤده اليك ومنهم من ان تامنه بدينار لا يؤده اليك الا ما دمت عليه قائما ذالك بانهم قالوا ليس علينا في الامين سبيل ويقولون علي الله الكذب وهم يعلمون",
+   "placement": "no placement chosen: the 20 s grid at 2 s overlap is laid over the whole file from 0.0 s, so every second of the file is inside a window and none was placed"
   },
   {
    "table": "spans_029.json",
@@ -332,7 +360,8 @@
    "over_or_under": 0,
    "instrument": "one whole-file pass, faster-whisper small int8, ar, vad_filter=False, word_timestamps",
    "transcript": "قل كفي بالله بيني وبينكم شهيده يعلم ما في السماوات والارض والذين امنوا بالباطل وكفروا بالله اولئك هم الخاسرون",
-   "ref": "قل كفيا بالله بيني وبينكم شهيدا يعلم ما في السماوات والارض والذين امنوا بالباطل وكفروا بالله اولائك هم الخاسرون"
+   "ref": "قل كفيا بالله بيني وبينكم شهيدا يعلم ما في السماوات والارض والذين امنوا بالباطل وكفروا بالله اولائك هم الخاسرون",
+   "placement": "no window: the whole file was read in one pass from 0 to its end, so there was no placement to choose"
   },
   {
    "table": "spans_029.json",
@@ -346,7 +375,8 @@
    "over_or_under": 0,
    "instrument": "one whole-file pass, faster-whisper small int8, ar, vad_filter=False, word_timestamps",
    "transcript": "وما هذه الحياه الدنيا الا لهم ولاعب وان الدار الاخره لهي الحيوان لو كانوا يعلمون",
-   "ref": "وما هاذه الحيواه الدنيا الا لهو ولعب وان الدار الاخره لهي الحيوان لو كانوا يعلمون"
+   "ref": "وما هاذه الحيواه الدنيا الا لهو ولعب وان الدار الاخره لهي الحيوان لو كانوا يعلمون",
+   "placement": "no window: the whole file was read in one pass from 0 to its end, so there was no placement to choose"
   },
   {
    "table": "spans_029.json",
@@ -360,7 +390,8 @@
    "over_or_under": 0,
    "instrument": "one whole-file pass, faster-whisper small int8, ar, vad_filter=False, word_timestamps",
    "transcript": "وما هذه الحياه الدنيا الا لهم ولعب وان الدار الاخره لهي الحيوان لو كانوا يعلمون",
-   "ref": "وما هاذه الحيواه الدنيا الا لهو ولعب وان الدار الاخره لهي الحيوان لو كانوا يعلمون"
+   "ref": "وما هاذه الحيواه الدنيا الا لهو ولعب وان الدار الاخره لهي الحيوان لو كانوا يعلمون",
+   "placement": "no window: the whole file was read in one pass from 0 to its end, so there was no placement to choose"
   },
   {
    "table": "spans_033.json",
@@ -374,7 +405,8 @@
    "over_or_under": 1,
    "instrument": "one whole-file pass, faster-whisper small int8, ar, vad_filter=False, word_timestamps",
    "transcript": "ترجي من تشا منهن وتقوي اليك من تشا ومن بتغيط من من عزلت فلا جناح عليك ذلك ادنا ان تقرا عينهن ولا يحزن ويرضين بما اتيتهن كلهن والله يعلم ما في قلوبكم وكان الله عليما حليما",
-   "ref": "ترجي من تشا منهن وتوي اليك من تشا ومن ابتغيت ممن عزلت فلا جناح عليك ذالك ادنيا ان تقر اعينهن ولا يحزن ويرضين بما اتيتهن كلهن والله يعلم ما في قلوبكم وكان الله عليما حليما"
+   "ref": "ترجي من تشا منهن وتوي اليك من تشا ومن ابتغيت ممن عزلت فلا جناح عليك ذالك ادنيا ان تقر اعينهن ولا يحزن ويرضين بما اتيتهن كلهن والله يعلم ما في قلوبكم وكان الله عليما حليما",
+   "placement": "no window: the whole file was read in one pass from 0 to its end, so there was no placement to choose"
   },
   {
    "table": "spans_033.json",
@@ -388,7 +420,8 @@
    "over_or_under": 0,
    "instrument": "one whole-file pass, faster-whisper small int8, ar, vad_filter=False, word_timestamps",
    "transcript": "يصلح لكم اعمالكم ويغفر لكم ذنوبكم ومن يطيئ الاها ورسوله فقد فاز فوزا عظيمه",
-   "ref": "يصلح لكم اعمالكم ويغفر لكم ذنوبكم ومن يطع الله ورسوله فقد فاز فوزا عظيما"
+   "ref": "يصلح لكم اعمالكم ويغفر لكم ذنوبكم ومن يطع الله ورسوله فقد فاز فوزا عظيما",
+   "placement": "no window: the whole file was read in one pass from 0 to its end, so there was no placement to choose"
   },
   {
    "table": "spans_033.json",
@@ -402,7 +435,8 @@
    "over_or_under": 0,
    "instrument": "one whole-file pass, faster-whisper small int8, ar, vad_filter=False, word_timestamps",
    "transcript": "يصلح لكم اعمالكم ويغفر لكم ذنوبكم ومن يطيئ الاها ورسوله فقد فاز فوزا عظيمه",
-   "ref": "يصلح لكم اعمالكم ويغفر لكم ذنوبكم ومن يطع الله ورسوله فقد فاز فوزا عظيما"
+   "ref": "يصلح لكم اعمالكم ويغفر لكم ذنوبكم ومن يطع الله ورسوله فقد فاز فوزا عظيما",
+   "placement": "no window: the whole file was read in one pass from 0 to its end, so there was no placement to choose"
   },
   {
    "table": "spans_024.json",
@@ -416,7 +450,8 @@
    "over_or_under": 0,
    "instrument": "a named slice of the file, 12.0-18.0 s, faster-whisper small int8",
    "transcript": "a 6 s slice at 12.0-18.0 s produces لا ينكحها الا زان او مشرك, the clause every longer pass skipped; 11 heard by the whole-file pass plus those 7 is 18 of 18",
-   "ref": "الزاني لا ينكح الا زانيه او مشركه والزانيه لا ينكحها الا زان او مشرك وحرم ذالك علي المؤمنين"
+   "ref": "الزاني لا ينكح الا زانيه او مشركه والزانيه لا ينكحها الا زان او مشرك وحرم ذالك علي المؤمنين",
+   "placement": "the slice 12.0-18.0 s was placed by the clause's position in the reference ayah, not by a fixed rule: the clause the whole-file pass dropped is the ayah's fifth segment, after the long opening, and lands at 12.0-18.0 s in this file. A 20 s window laid at the head returned nothing past about 11 s, so the window's own span did not settle it"
   },
   {
    "table": "spans_024.json",
@@ -430,7 +465,8 @@
    "over_or_under": 0,
    "instrument": "a named slice of the file, 12.0-18.0 s",
    "transcript": "the same 6 s slice on the second edition produces the same clause, 11 plus 7 is 18 of 18",
-   "ref": "الزاني لا ينكح الا زانيه او مشركه والزانيه لا ينكحها الا زان او مشرك وحرم ذالك علي المؤمنين"
+   "ref": "الزاني لا ينكح الا زانيه او مشركه والزانيه لا ينكحها الا زان او مشرك وحرم ذالك علي المؤمنين",
+   "placement": "the slice 12.0-18.0 s was placed by the clause's position in the reference ayah, not by a fixed rule: the clause the whole-file pass dropped is the ayah's fifth segment, after the long opening, and lands at 12.0-18.0 s in this file. A 20 s window laid at the head returned nothing past about 11 s, so the window's own span did not settle it"
   },
   {
    "table": "spans_029.json",
@@ -444,7 +480,8 @@
    "over_or_under": 5,
    "instrument": "transcribe_windowed, 20 s windows, 2 s overlap",
    "transcript": "ولا تجادل اهل الكتاب ... وقولوا امنا بالذي انزل الينا وانزل اليكم ... with the middle clause present",
-   "ref": "ولا تجادلوا اهل الكتاب الا بالتي هي احسن الا الذين ظلموا منهم وقولوا امنا بالذي انزل الينا وانزل اليكم والاهنا والاهكم واحد ونحن له مسلمون"
+   "ref": "ولا تجادلوا اهل الكتاب الا بالتي هي احسن الا الذين ظلموا منهم وقولوا امنا بالذي انزل الينا وانزل اليكم والاهنا والاهكم واحد ونحن له مسلمون",
+   "placement": "no placement chosen: the 20 s grid at 2 s overlap is laid over the whole file from 0.0 s, so every second of the file is inside a window and none was placed"
   },
   {
    "table": "spans_030.json",
@@ -458,7 +495,8 @@
    "over_or_under": 1,
    "instrument": "one whole-file pass, faster-whisper small int8, ar, vad_filter=False, word_timestamps",
    "transcript": "اولم يسيروا في الارض فينظروا كيف كان عاقبه الذين من قبلهم كانوا اشد منهم قوه واثار الارض وعمروها اكثر من ما عمروها وجاتهم رسلهم بالبينات فما كان الله ليظلمهم ولكن كانوا انفسهم يظلمون",
-   "ref": "اولم يسيروا في الارض فينظروا كيف كان عاقبه الذين من قبلهم كانوا اشد منهم قوه واثاروا الارض وعمروها اكثر مما عمروها وجاتهم رسلهم بالبينات فما كان الله ليظلمهم ولاكن كانوا انفسهم يظلمون"
+   "ref": "اولم يسيروا في الارض فينظروا كيف كان عاقبه الذين من قبلهم كانوا اشد منهم قوه واثاروا الارض وعمروها اكثر مما عمروها وجاتهم رسلهم بالبينات فما كان الله ليظلمهم ولاكن كانوا انفسهم يظلمون",
+   "placement": "no window: the whole file was read in one pass from 0 to its end, so there was no placement to choose"
   },
   {
    "table": "spans_031.json",
@@ -472,7 +510,8 @@
    "over_or_under": 0,
    "instrument": "transcribe_windowed, 20 s windows, 2 s overlap",
    "transcript": "هل لم تري ان الله يولج الليل في النهار ... the clause the whole-file pass dropped is present",
-   "ref": "الم تر ان الله يولج اليل في النهار ويولج النهار في اليل وسخر الشمس والقمر كل يجري اليا اجل مسمي وان الله بما تعملون خبير"
+   "ref": "الم تر ان الله يولج اليل في النهار ويولج النهار في اليل وسخر الشمس والقمر كل يجري اليا اجل مسمي وان الله بما تعملون خبير",
+   "placement": "no placement chosen: the 20 s grid at 2 s overlap is laid over the whole file from 0.0 s, so every second of the file is inside a window and none was placed"
   },
   {
    "table": "spans_033.json",
@@ -486,9 +525,488 @@
    "over_or_under": 1,
    "instrument": "one whole-file pass, faster-whisper small int8, ar, vad_filter=False, word_timestamps",
    "transcript": "لا جناح عليهن في ابائهن ولا ابناهن ولا اخوانهن ولا ابناهن ولا اخوانهن ولا ابناهن اخواتهن ولا نسائهن ولا ما ملكت ايمانهن واتقين الله ان الله كان علي كل شي شهيده",
-   "ref": "لا جناح عليهن في ابائهن ولا ابنائهن ولا اخوانهن ولا ابنا اخوانهن ولا ابنا اخواتهن ولا نسائهن ولا ما ملكت ايمانهن واتقين الله ان الله كان عليا كل شي شهيدا"
+   "ref": "لا جناح عليهن في ابائهن ولا ابنائهن ولا اخوانهن ولا ابنا اخوانهن ولا ابنا اخواتهن ولا نسائهن ولا ما ملكت ايمانهن واتقين الله ان الله كان عليا كل شي شهيدا",
+   "placement": "no window: the whole file was read in one pass from 0 to its end, so there was no placement to choose"
+  },
+  {
+   "table": "spans_002.json",
+   "file": "002113.mp3",
+   "edition": "64",
+   "stored_count": 25,
+   "ref_n": 31,
+   "deficit": 6,
+   "landing": "a named collapse where the words are present and the reader merged them",
+   "produced": 28,
+   "over_or_under": -3,
+   "instrument": "transcribe_windowed, 20 s windows, 2 s overlap, merged by time",
+   "placement": "the slice starts at 10.0 s, inside the single token the whole-file pass gave 5.88-17.78 s - 11.90 s for one word, 7.9x the 1.508 s median. A token that long cannot be one word, so the ayah's second clause is inside it; the slice re-hears it on its own onset at 10.0-24.0 s and renders 'وقالت النصار ليست اليهود علي شي'. The 20 s grid over the whole file still merged it",
+   "transcript": "وقالت اليهود ليس النصار علي شي علي شي وهم يتلون الكتاب كذلك قال الذين لا يعلمون مثل قولهم فالله يحكم بينهم يوم القيام القيامه فيما كانوا فيه يختلفون",
+   "ref": "وقالت اليهود ليست النصاريا عليا شي وقالت النصاريا ليست اليهود عليا شي وهم يتلون الكتاب كذالك قال الذين لا يعلمون مثل قولهم فالله يحكم بينهم يوم القيامه فيما كانوا فيه يختلفون",
+   "stored_verdict": "cleared",
+   "stored_note_kept": true,
+   "stored_note_says": "the stored 64k row is cleared on a note that says a windowed re-read recovered the missing run, but the stored count is still 25 of 31 and the note does not name the run. My windowed pass gives 28 and still merges the second clause; only a slice inside the 11.90 s token hears it. The note claims more than the count took"
+  },
+  {
+   "table": "spans_003.json",
+   "file": "003027.mp3",
+   "edition": "128",
+   "stored_count": 15,
+   "ref_n": 21,
+   "deficit": 6,
+   "landing": "a named window that produces it",
+   "produced": 21,
+   "over_or_under": 0,
+   "instrument": "transcribe_windowed, 20 s windows, 2 s overlap, merged by time",
+   "placement": "no placement chosen: the 20 s grid at 2 s overlap covers the file end to end, so no window was placed. The whole-file pass gave 15 of 21; the grid gave 21",
+   "transcript": "تولج الليل في النهار وتولج النهار في الليل وتخرج الحي من الميت وتخرج الميت من الحي وترزق من تشا بغير حساب",
+   "ref": "تولج اليل في النهار وتولج النهار في اليل وتخرج الحي من الميت وتخرج الميت من الحي وترزق من تشا بغير حساب",
+   "stored_verdict": "cleared",
+   "stored_note_kept": true
+  },
+  {
+   "table": "spans_004.json",
+   "file": "004023.mp3",
+   "edition": "64",
+   "stored_count": 48,
+   "ref_n": 54,
+   "deficit": 6,
+   "landing": "a named window that produces it",
+   "produced": 58,
+   "over_or_under": 4,
+   "instrument": "transcribe_windowed, 20 s windows, 2 s overlap, merged by time",
+   "placement": "no placement chosen: the 20 s grid covers the file end to end. The four surplus tokens are the reader repeating 'بنات الاخ', 'واماتكم' and 'وحلائل ابنائكم' twice each, visible in the transcript; all 54 of the ayah's words are present",
+   "transcript": "حرمت عليكم امهاتكم وبناتكم واخواتكم وعماتكم وخالاتكم وبنات الاخ وبنات الاخ وامهاتكم وامهاتكم التي ارضعنكم واخواتكم من الرضاعه نسائكم وربائبكم اللاتي في حجوركم من نسائكم اللاتي دخلتم به اللات دخلت بهن فان لم تكونوا دخلت بهن فلا جناح عليكم وحلائل ابنائكم وحلائل ابنائكم الذين من اصلابكم وان تجمع بين الاختين الا ما قد سلف الله كان غفور الرحيم",
+   "ref": "حرمت عليكم امهاتكم وبناتكم واخواتكم وعماتكم وخالاتكم وبنات الاخ وبنات الاخت وامهاتكم الاتي ارضعنكم واخواتكم من الرضاعه وامهات نسائكم وربائبكم الاتي في حجوركم من نسائكم الاتي دخلتم بهن فان لم تكونوا دخلتم بهن فلا جناح عليكم وحلائل ابنائكم الذين من اصلابكم وان تجمعوا بين الاختين الا ما قد سلف ان الله كان غفورا رحيما",
+   "stored_verdict": "cleared",
+   "stored_note_kept": true
+  },
+  {
+   "table": "spans_007.json",
+   "file": "007092.mp3",
+   "edition": "128",
+   "stored_count": 7,
+   "ref_n": 13,
+   "deficit": 6,
+   "landing": "the file is right and the table already says why: a source gap in the master",
+   "produced": 7,
+   "over_or_under": 0,
+   "instrument": "one whole-file pass, faster-whisper small int8, ar, vad_filter=False, word_timestamps",
+   "placement": "no window can produce the count, because the words are not in the master. The file is 9.625 s and spans_007 places it at 321.555-331.180, the same 9.625 s. spans_007 known_gaps records the reciter's gap - the first half of 7:92, then the 7:90 close repeated, then 7:93, no complete 7:92 in the master - established by a letter search over p18's block cache, a master probe of 318-345 s in three chunkings, and the count census. My read ends on the ayah's own seventh word at 8.58 s with the rest of the file quiet",
+   "transcript": "الذين كذبوش عيبا كال لم يغنوا فيها",
+   "ref": "الذين كذبوا شعيبا كان لم يغنوا فيها الذين كذبوا شعيبا كانوا هم الخاسرين",
+   "stored_verdict": "stands",
+   "stored_note_kept": true
+  },
+  {
+   "table": "spans_007.json",
+   "file": "007092.mp3",
+   "edition": "64",
+   "stored_count": 7,
+   "ref_n": 13,
+   "deficit": 6,
+   "landing": "the file is right and the table already says why: a source gap in the master",
+   "produced": 7,
+   "over_or_under": 0,
+   "instrument": "one whole-file pass, faster-whisper small int8, ar, vad_filter=False, word_timestamps",
+   "placement": "same as the 128k edition and the same span: the master holds no complete 7:92, so the count cannot be produced by any window. Both editions stop on 'فيها'",
+   "transcript": "الذين كذبوش عيبا كال لم يغنوا فيها",
+   "ref": "الذين كذبوا شعيبا كان لم يغنوا فيها الذين كذبوا شعيبا كانوا هم الخاسرين",
+   "stored_verdict": "stands",
+   "stored_note_kept": true
+  },
+  {
+   "table": "spans_010.json",
+   "file": "010034.mp3",
+   "edition": "128",
+   "stored_count": 11,
+   "ref_n": 17,
+   "deficit": 6,
+   "landing": "a named collapse where the words are present and the reader merged them",
+   "produced": 11,
+   "over_or_under": -6,
+   "instrument": "transcribe_windowed 20 s / 2 s, then a slice of 8.0-18.0 s",
+   "placement": "the slice starts at 8.0 s, inside the token the whole-file pass gave 10.52-20.14 s - 9.62 s for 'يوعيده', 6.4x the 1.508 s median. The ayah repeats 'يبدؤا الخلق ثم يعيده', and the repeat is inside that token; the slice renders it twice, 'بدا الخلق ثم يعيده قل الله يبدا الخلق ثم يعيده'",
+   "transcript": "",
+   "ref": "قل هل من شركائكم من يبدؤا الخلق ثم يعيده قل الله يبدؤا الخلق ثم يعيده فانيا تؤفكون",
+   "stored_verdict": "cleared",
+   "stored_note_kept": true
+  },
+  {
+   "table": "spans_010.json",
+   "file": "010034.mp3",
+   "edition": "64",
+   "stored_count": 11,
+   "ref_n": 17,
+   "deficit": 6,
+   "landing": "a named collapse where the words are present and the reader merged them",
+   "produced": 11,
+   "over_or_under": -6,
+   "instrument": "transcribe_windowed 20 s / 2 s, then a slice of 8.0-18.0 s",
+   "placement": "same placement as the 128k edition, chosen from that edition's token times because the 64k pass collapses identically at the same count: slice 8.0-18.0 s, inside the 9.6 s token, and it renders the repeated clause twice",
+   "transcript": "قل هل من شركائكم من يبدا الخلق ثم يوعيده فانا تقفكون",
+   "ref": "قل هل من شركائكم من يبدؤا الخلق ثم يعيده قل الله يبدؤا الخلق ثم يعيده فانيا تؤفكون",
+   "stored_verdict": "cleared",
+   "stored_note_kept": true
+  },
+  {
+   "table": "spans_029.json",
+   "file": "029024.mp3",
+   "edition": "128",
+   "stored_count": 14,
+   "ref_n": 20,
+   "deficit": 6,
+   "landing": "a read that produces the count",
+   "produced": 20,
+   "over_or_under": 0,
+   "instrument": "one whole-file pass, faster-whisper small int8, ar, vad_filter=False, word_timestamps",
+   "placement": "no window: the whole file was read in one pass from 0 to its end, so there was no placement to choose",
+   "transcript": "فما كان جواب قومه الا ان قال قتلوه او حرقوه فانجاه الله من النار ان في ذلك لايات لقوم يؤمنون",
+   "ref": "فما كان جواب قومه الا ان قالوا اقتلوه او حرقوه فانجياه الله من النار ان في ذالك لايات لقوم يؤمنون",
+   "stored_verdict": "cleared",
+   "stored_note_kept": true
+  },
+  {
+   "table": "spans_029.json",
+   "file": "029024.mp3",
+   "edition": "64",
+   "stored_count": 14,
+   "ref_n": 20,
+   "deficit": 6,
+   "landing": "a read that produces the count",
+   "produced": 20,
+   "over_or_under": 0,
+   "instrument": "one whole-file pass, faster-whisper small int8, ar, vad_filter=False, word_timestamps",
+   "placement": "no window: one whole-file pass from 0 to the end",
+   "transcript": "فما كان جواب قومه الا ان قال قتلوه او حرقوه فانجاه الله من النار ان في ذلك لايات لقوم يؤمنون",
+   "ref": "فما كان جواب قومه الا ان قالوا اقتلوه او حرقوه فانجياه الله من النار ان في ذالك لايات لقوم يؤمنون",
+   "stored_verdict": "cleared",
+   "stored_note_kept": true
+  },
+  {
+   "table": "spans_033.json",
+   "file": "033052.mp3",
+   "edition": "64",
+   "stored_count": 19,
+   "ref_n": 25,
+   "deficit": 6,
+   "landing": "a read that produces the count",
+   "produced": 25,
+   "over_or_under": 0,
+   "instrument": "one whole-file pass, faster-whisper small int8, ar, vad_filter=False, word_timestamps",
+   "placement": "no window: one whole-file pass from 0 to the end",
+   "transcript": "لا يحل لك النسا من بعد ولا ان تبدل بهن من ازواج ولو اعجبك حسنهن الا ما ملكت يمينك وكان الله علي كل شي رقيب",
+   "ref": "لا يحل لك النسا من بعد ولا ان تبدل بهن من ازواج ولو اعجبك حسنهن الا ما ملكت يمينك وكان الله عليا كل شي رقيبا",
+   "stored_verdict": "cleared",
+   "stored_note_kept": true
+  },
+  {
+   "table": "spans_033.json",
+   "file": "033063.mp3",
+   "edition": "128",
+   "stored_count": 9,
+   "ref_n": 15,
+   "deficit": 6,
+   "landing": "a read that produces the count",
+   "produced": 15,
+   "over_or_under": 0,
+   "instrument": "one whole-file pass, faster-whisper small int8, ar, vad_filter=False, word_timestamps",
+   "placement": "no window: one whole-file pass from 0 to the end",
+   "transcript": "يسالك الناس عن الساعه قل انما علمها عند الله وما يدريك لعل الساعه تكون قريبه",
+   "ref": "يسلك الناس عن الساعه قل انما علمها عند الله وما يدريك لعل الساعه تكون قريبا",
+   "stored_verdict": "cleared",
+   "stored_note_kept": true
+  },
+  {
+   "table": "spans_033.json",
+   "file": "033063.mp3",
+   "edition": "64",
+   "stored_count": 9,
+   "ref_n": 15,
+   "deficit": 6,
+   "landing": "a read that produces the count",
+   "produced": 15,
+   "over_or_under": 0,
+   "instrument": "one whole-file pass, faster-whisper small int8, ar, vad_filter=False, word_timestamps",
+   "placement": "no window: one whole-file pass from 0 to the end",
+   "transcript": "يسالك الناس عن الساعه قل انما علمها عند الله وما يدريك لعل الساعه تكون قريبه",
+   "ref": "يسلك الناس عن الساعه قل انما علمها عند الله وما يدريك لعل الساعه تكون قريبا",
+   "stored_verdict": "cleared",
+   "stored_note_kept": true
+  },
+  {
+   "table": "spans_035.json",
+   "file": "035025.mp3",
+   "edition": "128",
+   "stored_count": 7,
+   "ref_n": 13,
+   "deficit": 6,
+   "landing": "a read that produces the count",
+   "produced": 13,
+   "over_or_under": 0,
+   "instrument": "one whole-file pass, faster-whisper small int8, ar, vad_filter=False, word_timestamps",
+   "placement": "no window: one whole-file pass from 0 to the end",
+   "transcript": "وان يكذبوك فقد كذب الذين من قبلهم جاتهم رسلهم بالبينات وبالزبر وبالكتاب المنير",
+   "ref": "وان يكذبوك فقد كذب الذين من قبلهم جاتهم رسلهم بالبينات وبالزبر وبالكتاب المنير",
+   "stored_verdict": "cleared",
+   "stored_note_kept": true
+  },
+  {
+   "table": "spans_035.json",
+   "file": "035025.mp3",
+   "edition": "64",
+   "stored_count": 7,
+   "ref_n": 13,
+   "deficit": 6,
+   "landing": "a read that produces the count",
+   "produced": 13,
+   "over_or_under": 0,
+   "instrument": "one whole-file pass, faster-whisper small int8, ar, vad_filter=False, word_timestamps",
+   "placement": "no window: one whole-file pass from 0 to the end",
+   "transcript": "وان يكذبوك فقد كذب الذين من قبلهم جاتهم رسلهم بالبينات وبالذبر وبالكتاب المنير",
+   "ref": "وان يكذبوك فقد كذب الذين من قبلهم جاتهم رسلهم بالبينات وبالزبر وبالكتاب المنير",
+   "stored_verdict": "cleared",
+   "stored_note_kept": true
+  },
+  {
+   "table": "spans_002.json",
+   "file": "002267.mp3",
+   "edition": "64",
+   "stored_count": 24,
+   "ref_n": 29,
+   "deficit": 5,
+   "landing": "a read that produces the count",
+   "produced": 31,
+   "over_or_under": 2,
+   "instrument": "one whole-file pass, faster-whisper small int8, ar, vad_filter=False, word_timestamps",
+   "placement": "no window: one whole-file pass from 0 to the end. The two surplus tokens are the reader's",
+   "transcript": "يا ايها الذين امنوا انفقوا من طيبات ما كسبتم ومن ما اخرجنا لكم من الارض ولا تامم الخبيث منه تنفقون ولست باخذيه الا ان تغمضوا فيه وعلموا ان الله غني حميد",
+   "ref": "ياايها الذين امنوا انفقوا من طيبات ما كسبتم ومما اخرجنا لكم من الارض ولا تيمموا الخبيث منه تنفقون ولستم باخذيه الا ان تغمضوا فيه واعلموا ان الله غني حميد",
+   "stored_verdict": "cleared",
+   "stored_note_kept": true
+  },
+  {
+   "table": "spans_005.json",
+   "file": "005014.mp3",
+   "edition": "64",
+   "stored_count": 20,
+   "ref_n": 25,
+   "deficit": 5,
+   "landing": "a read that produces the count",
+   "produced": 25,
+   "over_or_under": 0,
+   "instrument": "one whole-file pass, faster-whisper small int8, ar, vad_filter=False, word_timestamps",
+   "placement": "no window: one whole-file pass from 0 to the end",
+   "transcript": "ومن الذين قالوا اننا نصارا اخذنا ميثاقهم فنسو حظا مما ذكروا به فاغرينا بينهم العداوه والبغضا الي يوم القيامه وسوف ينبئهم الله بما كانوا يصنعون",
+   "ref": "ومن الذين قالوا انا نصاريا اخذنا ميثاقهم فنسوا حظا مما ذكروا به فاغرينا بينهم العداوه والبغضا اليا يوم القيامه وسوف ينبئهم الله بما كانوا يصنعون",
+   "stored_verdict": "cleared",
+   "stored_note_kept": true
+  },
+  {
+   "table": "spans_009.json",
+   "file": "009117.mp3",
+   "edition": "64",
+   "stored_count": 22,
+   "ref_n": 27,
+   "deficit": 5,
+   "landing": "a named collapse where the words are present and the reader merged them",
+   "produced": 22,
+   "over_or_under": -5,
+   "instrument": "one whole-file pass, then a slice of 16.0-30.0 s",
+   "placement": "the slice is the hole itself: the whole-file token list ends 'العسرة' at 16.74 s and resumes at 'قلوب' at 30.0 s, 13.26 s with no token, and the missing clause 'من بعد ما كاد يزيغ' sits in that hole. The slice 16.0-30.0 is the hole widened 0.74 s at the head so the decoder has an onset, and it renders the clause",
+   "transcript": "لقد تاب الله علي النبي والمهاجرين والانصار الذين اتبعوه في ساعه العسره قلوب فريق منهم ثم تاب عليهم انه بهم راوف الرحيم",
+   "ref": "لقد تاب الله علي النبي والمهاجرين والانصار الذين اتبعوه في ساعه العسره من بعد ما كاد يزيغ قلوب فريق منهم ثم تاب عليهم انه بهم روف رحيم",
+   "stored_verdict": "cleared",
+   "stored_note_kept": true
+  },
+  {
+   "table": "spans_020.json",
+   "file": "020081.mp3",
+   "edition": "128",
+   "stored_count": 12,
+   "ref_n": 17,
+   "deficit": 5,
+   "landing": "a named collapse where the words are present and the reader merged them",
+   "produced": 12,
+   "over_or_under": -5,
+   "instrument": "one whole-file pass, then a slice of 14.0-28.9 s",
+   "placement": "the token 'فقد' spans 19.90-27.94 s - 8.04 s for one word, 5.3x the 1.508 s median - and the missing clause 'ومن يحلل عليه غضبي' sits inside it. The slice runs from the word before 'فيحل' to the file's end (14.0-28.9 s) so the close is re-heard on a fresh onset, and it renders 'ومن يحل عليه غضبي فقد هوا'",
+   "transcript": "كلوا من طيبات ما رزقناكم ولا تتغوفيه فيحل عليكم غضبي فقد هوا",
+   "ref": "كلوا من طيبات ما رزقناكم ولا تطغوا فيه فيحل عليكم غضبي ومن يحلل عليه غضبي فقد هويا",
+   "stored_verdict": "cleared",
+   "stored_note_kept": true,
+   "already_carried": "the row's own windowed_read already hears the clause: windows at 20.00-25.00 s ('ومن يحل العلق') and 24.05-30.05 s ('حل العليه غضبي فقد هوا'), and its note says the row is settled on that read. The evidence was in the row before today; the count stayed at 12"
+  },
+  {
+   "table": "spans_029.json",
+   "file": "029027.mp3",
+   "edition": "128",
+   "stored_count": 13,
+   "ref_n": 18,
+   "deficit": 5,
+   "landing": "a read that produces the count",
+   "produced": 18,
+   "over_or_under": 0,
+   "instrument": "one whole-file pass, faster-whisper small int8, ar, vad_filter=False, word_timestamps",
+   "placement": "no window: one whole-file pass from 0 to the end",
+   "transcript": "ووهبنا له اسحاق ويعقوب وجعلنا في ذريهه النبوت والكتاب واتيناه اجره في الدنيا وانه في الاخره لمن الصالحين",
+   "ref": "ووهبنا له اسحاق ويعقوب وجعلنا في ذريته النبوه والكتاب واتيناه اجره في الدنيا وانه في الاخره لمن الصالحين",
+   "stored_verdict": "cleared",
+   "stored_note_kept": true
+  },
+  {
+   "table": "spans_029.json",
+   "file": "029027.mp3",
+   "edition": "64",
+   "stored_count": 13,
+   "ref_n": 18,
+   "deficit": 5,
+   "landing": "a read that produces the count",
+   "produced": 18,
+   "over_or_under": 0,
+   "instrument": "one whole-file pass, faster-whisper small int8, ar, vad_filter=False, word_timestamps",
+   "placement": "no window: one whole-file pass from 0 to the end",
+   "transcript": "ووهبنا له اسحاق ويعقوب وجعلنا في ذريهه النبوت والكتاب واتيناه اجره في الدنيا وانه في الاخره لمن الصالحين",
+   "ref": "ووهبنا له اسحاق ويعقوب وجعلنا في ذريته النبوه والكتاب واتيناه اجره في الدنيا وانه في الاخره لمن الصالحين",
+   "stored_verdict": "cleared",
+   "stored_note_kept": true
+  },
+  {
+   "table": "spans_033.json",
+   "file": "033004.mp3",
+   "edition": "128",
+   "stored_count": 23,
+   "ref_n": 28,
+   "deficit": 5,
+   "landing": "a read that produces the count",
+   "produced": 29,
+   "over_or_under": 1,
+   "instrument": "one whole-file pass, faster-whisper small int8, ar, vad_filter=False, word_timestamps",
+   "placement": "no window: one whole-file pass from 0 to the end. One surplus token is the reader's",
+   "transcript": "ما جعل الله لرجل من قلبين في جوفه وما جعل ازواجكم اللائي تظاهرون منه النؤم هاتكم وما جعل ادعياكم ابناكم ذلكم قولكم بافواهكم والله يقول الحق وهو يهد السبيل",
+   "ref": "ما جعل الله لرجل من قلبين في جوفه وما جعل ازواجكم الاي تظاهرون منهن امهاتكم وما جعل ادعياكم ابناكم ذالكم قولكم بافواهكم والله يقول الحق وهو يهدي السبيل",
+   "stored_verdict": "cleared",
+   "stored_note_kept": true
+  },
+  {
+   "table": "spans_033.json",
+   "file": "033004.mp3",
+   "edition": "64",
+   "stored_count": 23,
+   "ref_n": 28,
+   "deficit": 5,
+   "landing": "a read that produces the count",
+   "produced": 29,
+   "over_or_under": 1,
+   "instrument": "one whole-file pass, faster-whisper small int8, ar, vad_filter=False, word_timestamps",
+   "placement": "no window: one whole-file pass from 0 to the end. One surplus token is the reader's",
+   "transcript": "ما جعل الله لرجل من قلبين في جوفه وما جعل ازواجكم اللائي تظاهرون منه النؤم هاتكم وما جعل ادعياكم ابناكم ذلكم قولكم بافواهكم والله يقول الحق وهو يهد السبيل",
+   "ref": "ما جعل الله لرجل من قلبين في جوفه وما جعل ازواجكم الاي تظاهرون منهن امهاتكم وما جعل ادعياكم ابناكم ذالكم قولكم بافواهكم والله يقول الحق وهو يهدي السبيل",
+   "stored_verdict": "cleared",
+   "stored_note_kept": true
+  },
+  {
+   "table": "spans_033.json",
+   "file": "033040.mp3",
+   "edition": "128",
+   "stored_count": 12,
+   "ref_n": 17,
+   "deficit": 5,
+   "landing": "a read that produces the count",
+   "produced": 17,
+   "over_or_under": 0,
+   "instrument": "one whole-file pass, faster-whisper small int8, ar, vad_filter=False, word_timestamps",
+   "placement": "no window: one whole-file pass from 0 to the end",
+   "transcript": "ما كان محمد ابا احد من رجالكم ولاك الرسول الله وخاتم النبيين وكان الله بكل شي عليمه",
+   "ref": "ما كان محمد ابا احد من رجالكم ولاكن رسول الله وخاتم النبين وكان الله بكل شي عليما",
+   "stored_verdict": "cleared",
+   "stored_note_kept": true
+  },
+  {
+   "table": "spans_033.json",
+   "file": "033040.mp3",
+   "edition": "64",
+   "stored_count": 12,
+   "ref_n": 17,
+   "deficit": 5,
+   "landing": "a read that produces the count",
+   "produced": 17,
+   "over_or_under": 0,
+   "instrument": "one whole-file pass, faster-whisper small int8, ar, vad_filter=False, word_timestamps",
+   "placement": "no window: one whole-file pass from 0 to the end",
+   "transcript": "ما كان محمد ابا احد من رجالكم ولكن رسول الله وخاتم النبيين وكان الله بكل شي عليمه",
+   "ref": "ما كان محمد ابا احد من رجالكم ولاكن رسول الله وخاتم النبين وكان الله بكل شي عليما",
+   "stored_verdict": "cleared",
+   "stored_note_kept": true
+  },
+  {
+   "table": "spans_033.json",
+   "file": "033061.mp3",
+   "edition": "128",
+   "stored_count": 1,
+   "ref_n": 6,
+   "deficit": 5,
+   "landing": "a read that produces the count",
+   "produced": 6,
+   "over_or_under": 0,
+   "instrument": "one whole-file pass, faster-whisper small int8, ar, vad_filter=False, word_timestamps",
+   "placement": "no window: one whole-file pass from 0 to the end",
+   "transcript": "ملعونين اينما ثقفوا اخذوا وقتلوا تقتيله",
+   "ref": "ملعونين اينما ثقفوا اخذوا وقتلوا تقتيلا",
+   "stored_verdict": "cleared",
+   "stored_note_kept": true
+  },
+  {
+   "table": "spans_033.json",
+   "file": "033061.mp3",
+   "edition": "64",
+   "stored_count": 1,
+   "ref_n": 6,
+   "deficit": 5,
+   "landing": "a read that produces the count",
+   "produced": 6,
+   "over_or_under": 0,
+   "instrument": "one whole-file pass, faster-whisper small int8, ar, vad_filter=False, word_timestamps",
+   "placement": "no window: one whole-file pass from 0 to the end",
+   "transcript": "ملعونين اينما ثقفوا اخذوا وقتلوا تقتيله",
+   "ref": "ملعونين اينما ثقفوا اخذوا وقتلوا تقتيلا",
+   "stored_verdict": "cleared",
+   "stored_note_kept": true
+  },
+  {
+   "table": "spans_034.json",
+   "file": "034004.mp3",
+   "edition": "128",
+   "stored_count": 5,
+   "ref_n": 10,
+   "deficit": 5,
+   "landing": "a read that produces the count",
+   "produced": 10,
+   "over_or_under": 0,
+   "instrument": "one whole-file pass, faster-whisper small int8, ar, vad_filter=False, word_timestamps",
+   "placement": "no window: one whole-file pass from 0 to the end",
+   "transcript": "ليجزي الذين امنوا وعملوا الصالحات اولئك لهم مغفره ورزق كريم",
+   "ref": "ليجزي الذين امنوا وعملوا الصالحات اولائك لهم مغفره ورزق كريم",
+   "stored_verdict": "cleared",
+   "stored_note_kept": true
+  },
+  {
+   "table": "spans_034.json",
+   "file": "034004.mp3",
+   "edition": "64",
+   "stored_count": 5,
+   "ref_n": 10,
+   "deficit": 5,
+   "landing": "a read that produces the count",
+   "produced": 10,
+   "over_or_under": 0,
+   "instrument": "one whole-file pass, faster-whisper small int8, ar, vad_filter=False, word_timestamps",
+   "placement": "no window: one whole-file pass from 0 to the end",
+   "transcript": "ليجزي الذين امنوا وعملوا الصالحات اولئك لهم مغفره ورزق كريم",
+   "ref": "ليجزي الذين امنوا وعملوا الصالحات اولائك لهم مغفره ورزق كريم",
+   "stored_verdict": "cleared",
+   "stored_note_kept": true
   }
  ],
- "result": "32 row-editions over 22 files: 21 produce the ayah whole on one whole-file re-read, 10 need a named window, 1 already carried its own evidence. None is a defect and none was re-cut. The ratio is a finding, not a target",
+ "result": "60 row-editions over 40 files: 40 produce the ayah whole on one whole-file re-read, 12 need a named window, 5 are a named collapse where the words are present and the reader merged them, 2 are a source gap the table already carries. None is an unexplained deficit and none was re-cut. The ratio is a finding, not a target",
  "rule": "the stored count is replaced by a read whose transcript is in the row, and the instrument that produced it is recorded beside it. A count alone clears nothing"
 }
