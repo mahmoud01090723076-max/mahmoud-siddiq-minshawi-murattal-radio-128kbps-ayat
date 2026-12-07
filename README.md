@@ -709,3 +709,16 @@ Read this before writing a table.
     origin/main, so every "against origin/main" line measured a ref that was not the tip; a reader that
     looked for one read key in tables that carry the other; and a table whose union_conflicts label named
     the other clone, which made two byte-identical tables impossible by construction.
+
+100. Build a half from a table with the other half's records removed. wI's first commit built each half from
+    the table as it stood on main, so the other edition's stamps rode along and the result carried a verdict
+    for every row with a count for half of them; it caught this on exit 13 and rewrote from a base with every
+    read record stripped. A rebuild that starts from a table containing the other edition's stamps inherits
+    them, and the inheritance looks exactly like a read.
+
+101. A neighbour test tells a cut from a reader gap better than any count. Where an edition's read is short,
+    read the rows on either side of it and ask whether the missing words appear in the neighbouring row's own
+    audio as fragments of that row's own words. wI's three edge rows answer it: 051052 ends on او مجنون and
+    carries none of أتواصوا به, 051049 opens on ومن كل شي and carries none of المهدون, and 051008 carries none
+    of يؤفك عنه, with the missing words present in each row's own audio. Not a boundary defect, and not
+    missing from the master. Rule 97 says a gap in the middle is a reader; this is how the gap is located.
