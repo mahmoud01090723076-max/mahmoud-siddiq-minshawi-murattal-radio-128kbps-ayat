@@ -1303,6 +1303,126 @@ def gate(repo):
                   % (len(over), ', '.join('%s [%s] %d/%d' % (x[1], x[2], x[3], x[4]) for x in over[:8])))
 
         rc = rc or 20
+
+    # exit 31: a gate protects the tree; nothing protects the reading. The pre-push hook refuses the unfixed
+    # reference, but a worker can grade a whole surah range against that file and push no rows at all, which
+    # is what happened to 086-114. So a table that names the reference it was graded against must name its
+    # sha256, and that sha must be the committed file's. A table that names a reference file with no sha is
+    # could-not-check, never a pass.
+    import hashlib as _hl
+    _refshas = {}
+    for _p in ('data/quran-uthmani.json', 'tools/text_tokens.json'):
+        _o = subprocess.run(['git', '-C', repo, 'show', '%s:%s' % (ref, _p)], capture_output=True)
+        if _o.returncode == 0:
+            _refshas[_p] = _hl.sha256(_o.stdout).hexdigest()
+    _HEX = __import__('re').compile(r'^[0-9a-f]{64}$')
+    _rec, _bad, _named_nosha = [], [], []
+    for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+        d = json.load(open(tbl))
+        if d.get('retired'):
+            continue
+        _found, _named = [], [False]
+
+        def _scan(node, path=''):
+            if isinstance(node, dict):
+                for k, v in node.items():
+                    _scan(v, '%s.%s' % (path, k) if path else str(k))
+            elif isinstance(node, list):
+                for v in node:
+                    _scan(v, path)
+            elif isinstance(node, str):
+                t = node.strip()
+                # only a REFERENCE sha counts here: a row's own sha256 is the audio file's digest, and
+                # matching those would report 866 audio hashes as reference mismatches - a fault the check
+                # cannot establish, which is the one thing this gate must never print
+                _pth = path.lower()
+                if _HEX.match(t.lower()) and ('ref' in _pth or 'grade' in _pth) and '.files.' not in '.' + _pth.replace('files.', 'files.'):
+                    _found.append((path, t.lower()))
+                elif 'quran-uthmani' in t or 'text_tokens' in t:
+                    _named[0] = True
+
+        _scan(d)
+        for path, val in _found:
+            ( _rec if val in _refshas.values() else _bad ).append((os.path.basename(tbl), path, val[:12]))
+        if _named[0] and not _found:
+            _named_nosha.append(os.path.basename(tbl))
+    if _bad:
+        print('GATE FAIL exit 31: %d recorded reference sha(s) are not the committed reference:' % len(_bad))
+        for x in _bad[:8]:
+            print('   %-24s %s records %s...' % x)
+        rc = rc or 31
+    print('GATE exit 31 reference provenance: %d sha(s) recorded, %d match the committed files (%s); %d table(s) '
+          'name a reference file with no sha256, so what they were graded against cannot be established - '
+          'could-not-check, not a pass%s'
+          % (len(_rec) + len(_bad), len(_rec),
+             ', '.join('%s %s' % (os.path.basename(p), s_[:8]) for p, s_ in _refshas.items()) or 'none readable',
+             len(_named_nosha),
+             (': ' + ', '.join(_named_nosha[:8])) if _named_nosha else ''))
+
+    # exit 32, the owner's seam test (README 129), as three lines and no verdict. The tree stores counts, not
+    # heard words, so this screen cannot prove a defect: it separates the pairs worth a windowed read from the
+    # pairs where the neighbour's own count already answers the question. A could-not-check is not a pass.
+    _cand, _clean, _cnc = [], [], []
+    _SPLIT = ('split', 'fused', 'fusion', 'hamza', 'opening', 'head')
+    for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+        d = json.load(open(tbl))
+        if d.get('retired'):
+            continue
+        rows = sorted(d.get('files') or [], key=lambda r: str(r.get('file') or ''))
+        for i, r in enumerate(rows):
+            f = str(r.get('file') or '')
+            try:
+                k_ = (int(f[:3]), int(f[3:6]))
+            except (ValueError, IndexError):
+                continue
+            ref_n = len(ay.get(k_) or [])
+            if not ref_n:
+                continue
+            nxt = rows[i + 1] if i + 1 < len(rows) else None
+            for ed in ('128', '64'):
+                b = row_block(r, ed)
+                if not isinstance(b, dict) or b.get('verdict') not in GOOD_SET:
+                    continue
+                cnt = b.get('n') if b.get('n') is not None else b.get('heard_words')
+                if not isinstance(cnt, int) or cnt >= ref_n:
+                    continue
+                if nxt is None:
+                    _cnc.append((os.path.basename(tbl), f, ed, 'last row in the table'))
+                    continue
+                if r.get('part') is not None and nxt.get('part') is not None and r.get('part') != nxt.get('part'):
+                    _cnc.append((os.path.basename(tbl), f, ed, 'neighbour sits in another part'))
+                    continue
+                nb = row_block(nxt, ed)
+                nf = str(nxt.get('file') or '')
+                try:
+                    nk = (int(nf[:3]), int(nf[3:6]))
+                except (ValueError, IndexError):
+                    nk = None
+                nref = len(ay.get(nk) or []) if nk else 0
+                ncnt = (nb.get('n') if isinstance(nb, dict) and nb.get('n') is not None
+                        else (nb.get('heard_words') if isinstance(nb, dict) else None))
+                head = ' '.join(str(nxt.get(k) or '') for k in ('head_class', 'class', 'classification')).lower()
+                if not isinstance(ncnt, int) or not nref:
+                    _cnc.append((os.path.basename(tbl), f, ed, 'neighbour has no usable count or reference'))
+                elif ncnt > nref or any(w in head for w in _SPLIT):
+                    _cand.append((os.path.basename(tbl), f, ed,
+                                  '%s counts %d of %d, next %s counts %d of %d%s'
+                                  % (f, cnt, ref_n, nf, ncnt, nref, (' head ' + head.strip()) if head.strip() else '')))
+                else:
+                    _clean.append((os.path.basename(tbl), f, ed,
+                                   '%s counts %d of %d, next %s counts %d of %d' % (f, cnt, ref_n, nf, ncnt, nref)))
+    print('GATE exit 32 seam candidates: %d short row-edition(s) whose next file runs at or above its own '
+          'reference count or carries a split/fusion head, so the missing part may sit at the neighbour head - '
+          'a pair for a windowed read, not a defect' % len(_cand))
+    for x in _cand[:8]:
+        print('   %-24s %s [%s] %s' % x)
+    print('GATE exit 32 clean seams: %d short row-edition(s) whose next file is on-count or short itself, so '
+          'nothing is missing and the finding is the reader' % len(_clean))
+    for x in _clean[:5]:
+        print('   %-24s %s [%s] %s' % x)
+    print('GATE exit 32 could-not-check: %d pair(s) this screen cannot answer' % len(_cnc))
+    for x in _cnc[:8]:
+        print('   %-24s %s [%s] %s' % x)
     # order decides and score only confirms: a matcher that resolves by best score can take a later
     # occurrence of a repeated ayah and jump. This screen reads start_s within one master; it cannot catch
     # a jump whose cuts were re-timed afterwards, which is why it is a screen and not a proof.
