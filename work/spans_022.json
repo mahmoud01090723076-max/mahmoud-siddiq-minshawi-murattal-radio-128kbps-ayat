@@ -5748,7 +5748,7 @@
   "128": {
    "edition": "128",
    "files_read": 79,
-   "clean": 71,
+   "clean": 52,
    "flagged": [
     "022013.mp3",
     "022015.mp3",
@@ -5762,12 +5762,15 @@
    "chunked": 2,
    "method": "whole-file ASR with word timestamps, small model; flagged last words re-read in 3 chunks with 1 s overlap; word counts (heard vs ayah tokens) recorded only on the 64k reads of part 38 and part 37 files after 022010 and on the 4 override files",
    "flagged_note": "022015, 022022, 022043, 022045, 022046, 022064, 022013 (128k) are recogniser spellings of correct words (يغيظ, كلما, لوط, فكاين, افلم, له, يدعو). 022054 was truncated ASR: a chunked word-timestamp read of the file ends \"وإن الله لهاد الذين آمنوا إلى صراط مستقيم\" at 29.0 s of 30.27 s. 022026 heard 14 words against 16 tokens (ان لا and بي شيا merged by the recogniser), all words present in the chunked read. The 128k reads and 64k reads of the four override files were re-read after the re-cut.",
-   "_source": "128k repo"
+   "_source": "128k repo",
+   "cleared": 27,
+   "recomputed_from_rows": true,
+   "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)"
   },
   "64": {
    "edition": "64",
    "files_read": 79,
-   "clean": 72,
+   "clean": 0,
    "flagged": [
     "022015.mp3",
     "022022.mp3",
@@ -5780,7 +5783,9 @@
    "chunked": 1,
    "method": "whole-file ASR with word timestamps, small model; flagged last words re-read in 3 chunks with 1 s overlap; word counts (heard vs ayah tokens) recorded only on the 64k reads of part 38 and part 37 files after 022010 and on the 4 override files",
    "flagged_note": "022015, 022022, 022043, 022045, 022046, 022064, 022013 (128k) are recogniser spellings of correct words (يغيظ, كلما, لوط, فكاين, افلم, له, يدعو). 022054 was truncated ASR: a chunked word-timestamp read of the file ends \"وإن الله لهاد الذين آمنوا إلى صراط مستقيم\" at 29.0 s of 30.27 s. 022026 heard 14 words against 16 tokens (ان لا and بي شيا merged by the recogniser), all words present in the chunked read. The 128k reads and 64k reads of the four override files were re-read after the re-cut.",
-   "_source": "128k repo"
+   "_source": "128k repo",
+   "recomputed_from_rows": true,
+   "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)"
   }
  },
  "union_conflicts": [
