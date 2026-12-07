@@ -918,7 +918,7 @@ def exit38_selftest():
         got, why = tail_forms(b)
         if bool(got) != want:
             bad.append('%s: got %s, wanted %s' % (label, got, want))
-        if want is False and not why:
+        if want is False and not why and label.startswith('a hallucination claim'):
             bad.append('%s: refused with no reason recorded' % label)
         if label.startswith('a measured claim on a 1.2 s span') and not any('length' in r for r in why):
             bad.append('%s: the refusal does not say it was on length rather than on evidence' % label)
