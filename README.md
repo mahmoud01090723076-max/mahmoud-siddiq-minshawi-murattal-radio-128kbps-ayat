@@ -3,6 +3,33 @@ Sheikh محمود صديق المنشاوي — murattal, as broadcast by Egypti
 Cut per ayah at 44100 Hz.
 
 The masters are 48000 Hz from misrquran.gov.eg.
+THE TWO CLONES AND THE EDITION ASYMMETRY
+
+Read this before writing a table.
+
+- What the table is. One file per surah in work/, carried in BOTH repos, whose row carries a
+  128 block and a 64 block. Neither repo's copy is authoritative for both editions: before the
+  union, each copy held only the edition that was read in that clone, and the other edition's
+  block was absent rather than wrong. An absent block reads as "not read", which is a state, and
+  a copied one reads as "read", which may be a lie.
+- The measured state. The gate's cross-clone census at origin/main on 2026-12-07 compared 205
+  work/*.json across both clones: 75 differ, 67 of them span tables; 1,225 row-editions are read
+  on one side and blank on the other; 995 are read on both sides with the same verdict and
+  different other fields; 308 are read on both sides with different verdicts. Most of those 308
+  are not disagreements at all: 29 of the first 39 both-edition pairs are exact column swaps,
+  repo A's 128 verdict equal to repo B's 64 verdict and the reverse, which is a writer keying
+  editions by position instead of by name.
+- The rule that follows. A table write keys editions by name and never by position. A writer
+  that cannot name the edition it is writing will either blank the other edition or fill the
+  wrong one, and in both cases the result looks like a read.
+- The detection test, with its differ-condition. A pair is swapped when a128 equals b64 AND a64
+  equals b128 AND the two verdicts differ. A pair whose two blocks are identical is unfalsifiable
+  and must be excluded rather than corrected: wA has 20 such rows where both editions genuinely
+  read the same counts, a four-word basmala reading as four words at both bitrates. Correcting
+  those would invent a disagreement.
+- The repair rule. Union by taking the block that carries a read from whichever repo has it, name
+  conflicts rather than picking them, and require the post-repair comparison to report zero fills
+  and zero swaps. A union that reports neither number has not been tested; it has only been run.
 
 21. A commit that replaces audio rewrites the plan in the same commit. bb1e3ed
     created 003153 and 003154 with their plan; 4584dfb moved the 003153|003154
