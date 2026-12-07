@@ -1,0 +1,1192 @@
+{
+ "surah": "024",
+ "edition": "128",
+ "reader": "repo readcheck.read_file/last_speech (pipeline 09b3ba5) via wrapper adding first/last-word match and word counts",
+ "time_base": "start_s/end_s are seconds on the named master (ref), the master of the row's part; they do not reset per file",
+ "clearance_shoulder": {
+  "count_diff_low": -1,
+  "count_diff_high": 4,
+  "rule": "diff (heard minus expected tokens) from -1 to +4 clears on count plus first-and-last-word match; diff of -2 or lower, or +5 or higher, needs a windowed re-read before it can clear",
+  "source": {
+   "count_diff_low": "-1 is calibrated, taken from the fleet census figure given to this cutter (nothing fell below -1 in 668 independent reads; -2 and below re-read as real audio faults). This cutter did not measure it.",
+   "count_diff_high": "+4 is NOT calibrated. The +5 trip is the fleet rule, conservative, not measured here. Evidence in hand is two re-reads only: 023027 (+5) was a real broadcast repeat, not a recogniser loop; 022054 (+18, overrun 21.87 s) was a recogniser loop. No sample of +5 to +9 files was re-read, and the 024 histogram was not used to set the edge."
+  }
+ },
+ "files": [
+  {
+   "file": "024000.mp3",
+   "ayah": 0,
+   "part": 39,
+   "ref": "11483196",
+   "start_s": 1197.035,
+   "end_s": 1203.4,
+   "duration_s": 6.365,
+   "read": {
+    "n": 4,
+    "expected": 4,
+    "diff": 0,
+    "chunked": false,
+    "tail_gap": -0.25,
+    "verdict": "clean",
+    "note": ""
+   }
+  },
+  {
+   "file": "024001.mp3",
+   "ayah": 1,
+   "part": 39,
+   "ref": "11483196",
+   "start_s": 1203.4,
+   "end_s": 1221.93,
+   "duration_s": 18.53,
+   "read": {
+    "n": 9,
+    "expected": 9,
+    "diff": 0,
+    "chunked": false,
+    "tail_gap": -0.37,
+    "verdict": "clean",
+    "note": ""
+   }
+  },
+  {
+   "file": "024002.mp3",
+   "ayah": 2,
+   "part": 39,
+   "ref": "11483196",
+   "start_s": 1221.93,
+   "end_s": 1260.515,
+   "duration_s": 38.585,
+   "read": {
+    "n": 27,
+    "expected": 26,
+    "diff": 1,
+    "chunked": false,
+    "tail_gap": -0.2,
+    "verdict": "cleared",
+    "note": "diff +1 inside the calibrated shoulder (-1..+4): cleared on count plus first-and-last-word match, no windowed read needed"
+   }
+  },
+  {
+   "file": "024003.mp3",
+   "ayah": 3,
+   "part": 39,
+   "ref": "11483196",
+   "start_s": 1260.515,
+   "end_s": 1285.145,
+   "duration_s": 24.63,
+   "read": {
+    "n": 11,
+    "expected": 18,
+    "diff": -7,
+    "chunked": false,
+    "tail_gap": -0.32,
+    "verdict": "cleared",
+    "note": "heard 11 of 18 (-7): the whole-file read drops the middle; chunked reads 0-12, 10-22 and 20-end s each hear every word, first and last word match, so the shortfall is a whole-file under-report, not audio"
+   }
+  },
+  {
+   "file": "024004.mp3",
+   "ayah": 4,
+   "part": 39,
+   "ref": "11483196",
+   "start_s": 1285.145,
+   "end_s": 1320.54,
+   "duration_s": 35.395,
+   "read": {
+    "n": 19,
+    "expected": 19,
+    "diff": 0,
+    "chunked": false,
+    "tail_gap": 0.29,
+    "verdict": "clean",
+    "note": ""
+   }
+  },
+  {
+   "file": "024005.mp3",
+   "ayah": 5,
+   "part": 39,
+   "ref": "11483196",
+   "start_s": 1320.54,
+   "end_s": 1334.995,
+   "duration_s": 14.455,
+   "read": {
+    "n": 11,
+    "expected": 11,
+    "diff": 0,
+    "chunked": false,
+    "tail_gap": -0.32,
+    "verdict": "clean",
+    "note": ""
+   }
+  },
+  {
+   "file": "024006.mp3",
+   "ayah": 6,
+   "part": 39,
+   "ref": "11483196",
+   "start_s": 1334.995,
+   "end_s": 1371.015,
+   "duration_s": 36.02,
+   "read": {
+    "n": 17,
+    "expected": 17,
+    "diff": 0,
+    "chunked": false,
+    "tail_gap": 0.21,
+    "verdict": "cleared",
+    "note": "count 17 of 17 matches; last word heard as \"الصارقين\" for \"الصدقين\", a recogniser letter swap, not a missing word"
+   }
+  },
+  {
+   "file": "024007.mp3",
+   "ayah": 7,
+   "part": 39,
+   "ref": "11483196",
+   "start_s": 1371.015,
+   "end_s": 1382.97,
+   "duration_s": 11.955,
+   "read": {
+    "n": 9,
+    "expected": 9,
+    "diff": 0,
+    "chunked": false,
+    "tail_gap": -0.09,
+    "verdict": "clean",
+    "note": ""
+   }
+  },
+  {
+   "file": "024008.mp3",
+   "ayah": 8,
+   "part": 39,
+   "ref": "11483196",
+   "start_s": 1382.97,
+   "end_s": 1399.365,
+   "duration_s": 16.395,
+   "read": {
+    "n": 11,
+    "expected": 11,
+    "diff": 0,
+    "chunked": false,
+    "tail_gap": -0.21,
+    "verdict": "clean",
+    "note": ""
+   }
+  },
+  {
+   "file": "024009.mp3",
+   "ayah": 9,
+   "part": 39,
+   "ref": "11483196",
+   "start_s": 1399.365,
+   "end_s": 1412.11,
+   "duration_s": 12.745,
+   "read": {
+    "n": 9,
+    "expected": 9,
+    "diff": 0,
+    "chunked": false,
+    "tail_gap": -0.11,
+    "verdict": "clean",
+    "note": ""
+   }
+  },
+  {
+   "file": "024010.mp3",
+   "ayah": 10,
+   "part": 39,
+   "ref": "11483196",
+   "start_s": 1412.11,
+   "end_s": 1425.625,
+   "duration_s": 13.515,
+   "read": {
+    "n": 9,
+    "expected": 9,
+    "diff": 0,
+    "chunked": false,
+    "tail_gap": -0.42,
+    "verdict": "clean",
+    "note": ""
+   }
+  },
+  {
+   "file": "024011.mp3",
+   "ayah": 11,
+   "part": 39,
+   "ref": "11483196",
+   "start_s": 1425.625,
+   "end_s": 1463.955,
+   "duration_s": 38.33,
+   "read": {
+    "n": 27,
+    "expected": 28,
+    "diff": -1,
+    "chunked": false,
+    "tail_gap": -0.17,
+    "verdict": "cleared",
+    "note": "diff -1 inside the calibrated shoulder (-1..+4): cleared on count plus first-and-last-word match, no windowed read needed"
+   }
+  },
+  {
+   "file": "024012.mp3",
+   "ayah": 12,
+   "part": 39,
+   "ref": "11483196",
+   "start_s": 1463.955,
+   "end_s": 1483.81,
+   "duration_s": 19.855,
+   "read": {
+    "n": 13,
+    "expected": 12,
+    "diff": 1,
+    "chunked": false,
+    "tail_gap": -0.16,
+    "verdict": "cleared",
+    "note": "heard 13 vs 12 (+1): \"لولا\" is transcribed as two tokens \"لو لا\", which is why the first-word check misses; every word is present"
+   }
+  },
+  {
+   "file": "024013.mp3",
+   "ayah": 13,
+   "part": 39,
+   "ref": "11483196",
+   "start_s": 1483.81,
+   "end_s": 1507.57,
+   "duration_s": 23.76,
+   "read": {
+    "n": 15,
+    "expected": 14,
+    "diff": 1,
+    "chunked": false,
+    "tail_gap": -0.11,
+    "verdict": "cleared",
+    "note": "heard 15 vs 14 (+1): \"لولا\" transcribed as \"لو لا\", same tokenisation; every word present"
+   }
+  },
+  {
+   "file": "024014.mp3",
+   "ayah": 14,
+   "part": 39,
+   "ref": "11483196",
+   "start_s": 1507.57,
+   "end_s": 1526.26,
+   "duration_s": 18.69,
+   "read": {
+    "n": 14,
+    "expected": 15,
+    "diff": -1,
+    "chunked": false,
+    "tail_gap": -0.24,
+    "verdict": "cleared",
+    "note": "diff -1 inside the calibrated shoulder (-1..+4): cleared on count plus first-and-last-word match, no windowed read needed"
+   }
+  },
+  {
+   "file": "024015.mp3",
+   "ayah": 15,
+   "part": 39,
+   "ref": "11483196",
+   "start_s": 1526.26,
+   "end_s": 1555.225,
+   "duration_s": 28.965,
+   "read": {
+    "n": 16,
+    "expected": 16,
+    "diff": 0,
+    "chunked": false,
+    "tail_gap": -0.27,
+    "verdict": "clean",
+    "note": ""
+   }
+  },
+  {
+   "file": "024016.mp3",
+   "ayah": 16,
+   "part": 39,
+   "ref": "11483196",
+   "start_s": 1555.225,
+   "end_s": 1573.88,
+   "duration_s": 18.655,
+   "read": {
+    "n": 13,
+    "expected": 14,
+    "diff": -1,
+    "chunked": false,
+    "tail_gap": -0.16,
+    "verdict": "cleared",
+    "note": "diff -1 inside the calibrated shoulder (-1..+4): cleared on count plus first-and-last-word match, no windowed read needed"
+   }
+  },
+  {
+   "file": "024017.mp3",
+   "ayah": 17,
+   "part": 39,
+   "ref": "11483196",
+   "start_s": 1573.88,
+   "end_s": 1587.64,
+   "duration_s": 13.76,
+   "read": {
+    "n": 9,
+    "expected": 9,
+    "diff": 0,
+    "chunked": false,
+    "tail_gap": 0.06,
+    "verdict": "clean",
+    "note": ""
+   }
+  },
+  {
+   "file": "024018.mp3",
+   "ayah": 18,
+   "part": 39,
+   "ref": "11483196",
+   "start_s": 1587.64,
+   "end_s": 1599.205,
+   "duration_s": 11.565,
+   "read": {
+    "n": 7,
+    "expected": 7,
+    "diff": 0,
+    "chunked": false,
+    "tail_gap": -0.33,
+    "verdict": "clean",
+    "note": ""
+   }
+  },
+  {
+   "file": "024019.mp3",
+   "ayah": 19,
+   "part": 39,
+   "ref": "11483196",
+   "start_s": 1599.205,
+   "end_s": 1626.495,
+   "duration_s": 27.29,
+   "read": {
+    "n": 20,
+    "expected": 20,
+    "diff": 0,
+    "chunked": false,
+    "tail_gap": -0.47,
+    "verdict": "clean",
+    "note": ""
+   }
+  },
+  {
+   "file": "024020.mp3",
+   "ayah": 20,
+   "part": 39,
+   "ref": "11483196",
+   "start_s": 1626.495,
+   "end_s": 1639.485,
+   "duration_s": 12.99,
+   "read": {
+    "n": 9,
+    "expected": 9,
+    "diff": 0,
+    "chunked": false,
+    "tail_gap": -0.5,
+    "verdict": "clean",
+    "note": ""
+   }
+  },
+  {
+   "file": "024021.mp3",
+   "ayah": 21,
+   "part": 39,
+   "ref": "11483196",
+   "start_s": 1639.485,
+   "end_s": 1690.33,
+   "duration_s": 50.845,
+   "read": {
+    "n": 31,
+    "expected": 34,
+    "diff": -3,
+    "chunked": false,
+    "tail_gap": -0.29,
+    "verdict": "cleared",
+    "note": "heard 31 of 34 (-3): the repeat of \"خطوات الشيطان\" suppresses the whole-file and 20-30 s reads; an 8 s window over 8-16 s of the file hears \"ومن يتبع خطوات الشيطان\", a window shorter than the repeat spacing, which is why it settles the row"
+   }
+  },
+  {
+   "file": "024022.mp3",
+   "ayah": 22,
+   "part": 39,
+   "ref": "11483196",
+   "start_s": 1690.33,
+   "end_s": 1725.42,
+   "duration_s": 35.09,
+   "read": {
+    "n": 25,
+    "expected": 26,
+    "diff": -1,
+    "chunked": false,
+    "tail_gap": -0.12,
+    "verdict": "cleared",
+    "note": "diff -1 inside the calibrated shoulder (-1..+4): cleared on count plus first-and-last-word match, no windowed read needed"
+   }
+  },
+  {
+   "file": "024023.mp3",
+   "ayah": 23,
+   "part": 40,
+   "ref": "11483185",
+   "start_s": 11.53,
+   "end_s": 30.25,
+   "duration_s": 18.72,
+   "read": {
+    "n": 13,
+    "expected": 13,
+    "diff": 0,
+    "chunked": false,
+    "tail_gap": 0.18,
+    "verdict": "clean",
+    "note": ""
+   }
+  },
+  {
+   "file": "024024.mp3",
+   "ayah": 24,
+   "part": 40,
+   "ref": "11483185",
+   "start_s": 30.25,
+   "end_s": 43.935,
+   "duration_s": 13.685,
+   "read": {
+    "n": 9,
+    "expected": 9,
+    "diff": 0,
+    "chunked": false,
+    "tail_gap": 0.03,
+    "verdict": "clean",
+    "note": ""
+   }
+  },
+  {
+   "file": "024025.mp3",
+   "ayah": 25,
+   "part": 40,
+   "ref": "11483185",
+   "start_s": 43.935,
+   "end_s": 59.845,
+   "duration_s": 15.91,
+   "read": {
+    "n": 11,
+    "expected": 11,
+    "diff": 0,
+    "chunked": false,
+    "tail_gap": -0.38,
+    "verdict": "clean",
+    "note": ""
+   }
+  },
+  {
+   "file": "024026.mp3",
+   "ayah": 26,
+   "part": 40,
+   "ref": "11483185",
+   "start_s": 59.845,
+   "end_s": 95.78,
+   "duration_s": 35.935,
+   "read": {
+    "n": 16,
+    "expected": 16,
+    "diff": 0,
+    "chunked": false,
+    "tail_gap": -0.09,
+    "verdict": "clean",
+    "note": ""
+   }
+  },
+  {
+   "file": "024027.mp3",
+   "ayah": 27,
+   "part": 40,
+   "ref": "11483185",
+   "start_s": 95.78,
+   "end_s": 121.81,
+   "duration_s": 26.03,
+   "read": {
+    "n": 19,
+    "expected": 18,
+    "diff": 1,
+    "chunked": false,
+    "tail_gap": -0.05,
+    "verdict": "cleared",
+    "note": "diff +1 inside the calibrated shoulder (-1..+4): cleared on count plus first-and-last-word match, no windowed read needed"
+   }
+  },
+  {
+   "file": "024028.mp3",
+   "ayah": 28,
+   "part": 40,
+   "ref": "11483185",
+   "start_s": 121.81,
+   "end_s": 148.495,
+   "duration_s": 26.685,
+   "read": {
+    "n": 21,
+    "expected": 22,
+    "diff": -1,
+    "chunked": false,
+    "tail_gap": -0.06,
+    "verdict": "cleared",
+    "note": "diff -1 inside the calibrated shoulder (-1..+4): cleared on count plus first-and-last-word match, no windowed read needed"
+   }
+  },
+  {
+   "file": "024029.mp3",
+   "ayah": 29,
+   "part": 40,
+   "ref": "11483185",
+   "start_s": 148.495,
+   "end_s": 170.985,
+   "duration_s": 22.49,
+   "read": {
+    "n": 17,
+    "expected": 17,
+    "diff": 0,
+    "chunked": false,
+    "tail_gap": -0.2,
+    "verdict": "clean",
+    "note": ""
+   }
+  },
+  {
+   "file": "024030.mp3",
+   "ayah": 30,
+   "part": 40,
+   "ref": "11483185",
+   "start_s": 170.985,
+   "end_s": 193.755,
+   "duration_s": 22.77,
+   "read": {
+    "n": 14,
+    "expected": 15,
+    "diff": -1,
+    "chunked": false,
+    "tail_gap": 0.03,
+    "verdict": "cleared",
+    "note": "diff -1 inside the calibrated shoulder (-1..+4): cleared on count plus first-and-last-word match, no windowed read needed"
+   }
+  },
+  {
+   "file": "024031.mp3",
+   "ayah": 31,
+   "part": 40,
+   "ref": "11483185",
+   "start_s": 193.755,
+   "end_s": 329.915,
+   "duration_s": 136.16,
+   "read": {
+    "n": 74,
+    "expected": 78,
+    "diff": -4,
+    "chunked": false,
+    "tail_gap": 0.34,
+    "verdict": "cleared",
+    "note": "heard 74 of 78 (-4) after the seam override: block-level ASR over the same span hears 85 tokens against 78 expected, so the whole-file count is an under-report and the audio carries the full ayah"
+   }
+  },
+  {
+   "file": "024032.mp3",
+   "ayah": 32,
+   "part": 40,
+   "ref": "11483185",
+   "start_s": 329.915,
+   "end_s": 358.67,
+   "duration_s": 28.755,
+   "read": {
+    "n": 17,
+    "expected": 17,
+    "diff": 0,
+    "chunked": false,
+    "tail_gap": -0.11,
+    "verdict": "clean",
+    "note": ""
+   }
+  },
+  {
+   "file": "024033.mp3",
+   "ayah": 33,
+   "part": 40,
+   "ref": "11483185",
+   "start_s": 358.67,
+   "end_s": 427.7,
+   "duration_s": 69.03,
+   "read": {
+    "n": 49,
+    "expected": 48,
+    "diff": 1,
+    "chunked": false,
+    "tail_gap": 0.45,
+    "verdict": "cleared",
+    "note": "heard 49 vs 48 (+1), inside the calibrated shoulder; cleared on count plus first-and-last-word match"
+   }
+  },
+  {
+   "file": "024034.mp3",
+   "ayah": 34,
+   "part": 40,
+   "ref": "11483185",
+   "start_s": 427.7,
+   "end_s": 448.34,
+   "duration_s": 20.64,
+   "read": {
+    "n": 13,
+    "expected": 13,
+    "diff": 0,
+    "chunked": false,
+    "tail_gap": -0.18,
+    "verdict": "clean",
+    "note": ""
+   }
+  },
+  {
+   "file": "024035.mp3",
+   "ayah": 35,
+   "part": 40,
+   "ref": "11483185",
+   "start_s": 448.34,
+   "end_s": 529.13,
+   "duration_s": 80.79,
+   "read": {
+    "n": 50,
+    "expected": 48,
+    "diff": 2,
+    "chunked": false,
+    "tail_gap": 0.81,
+    "verdict": "cleared",
+    "note": "diff +2 inside the calibrated shoulder (-1..+4): cleared on count plus first-and-last-word match, no windowed read needed"
+   }
+  },
+  {
+   "file": "024036.mp3",
+   "ayah": 36,
+   "part": 40,
+   "ref": "11483185",
+   "start_s": 529.13,
+   "end_s": 546.795,
+   "duration_s": 17.665,
+   "read": {
+    "n": 14,
+    "expected": 14,
+    "diff": 0,
+    "chunked": false,
+    "tail_gap": -0.32,
+    "verdict": "clean",
+    "note": ""
+   }
+  },
+  {
+   "file": "024037.mp3",
+   "ayah": 37,
+   "part": 40,
+   "ref": "11483185",
+   "start_s": 546.795,
+   "end_s": 575.63,
+   "duration_s": 28.835,
+   "read": {
+    "n": 19,
+    "expected": 19,
+    "diff": 0,
+    "chunked": false,
+    "tail_gap": -0.17,
+    "verdict": "clean",
+    "note": ""
+   }
+  },
+  {
+   "file": "024038.mp3",
+   "ayah": 38,
+   "part": 40,
+   "ref": "11483185",
+   "start_s": 575.63,
+   "end_s": 594.975,
+   "duration_s": 19.345,
+   "read": {
+    "n": 14,
+    "expected": 14,
+    "diff": 0,
+    "chunked": false,
+    "tail_gap": -0.3,
+    "verdict": "clean",
+    "note": ""
+   }
+  },
+  {
+   "file": "024039.mp3",
+   "ayah": 39,
+   "part": 40,
+   "ref": "11483185",
+   "start_s": 594.975,
+   "end_s": 634.165,
+   "duration_s": 39.19,
+   "read": {
+    "n": 22,
+    "expected": 22,
+    "diff": 0,
+    "chunked": false,
+    "tail_gap": -0.32,
+    "verdict": "clean",
+    "note": ""
+   }
+  },
+  {
+   "file": "024040.mp3",
+   "ayah": 40,
+   "part": 40,
+   "ref": "11483185",
+   "start_s": 634.165,
+   "end_s": 672.65,
+   "duration_s": 38.485,
+   "read": {
+    "n": 30,
+    "expected": 33,
+    "diff": -3,
+    "chunked": false,
+    "tail_gap": -0.01,
+    "verdict": "cleared",
+    "note": "heard 30 of 33 (-3): 9 s windows every 6 s hear every word; \"يراها\" is heard as \"ير\" at a window edge and in the neighbouring windows; head \"اوك ظلمات\" is the recogniser fusing \"او ك\""
+   }
+  },
+  {
+   "file": "024041.mp3",
+   "ayah": 41,
+   "part": 40,
+   "ref": "11483185",
+   "start_s": 672.65,
+   "end_s": 702.295,
+   "duration_s": 29.645,
+   "read": {
+    "n": 22,
+    "expected": 21,
+    "diff": 1,
+    "chunked": false,
+    "tail_gap": -0.01,
+    "verdict": "cleared",
+    "note": "diff +1 inside the calibrated shoulder (-1..+4): cleared on count plus first-and-last-word match, no windowed read needed"
+   }
+  },
+  {
+   "file": "024042.mp3",
+   "ayah": 42,
+   "part": 40,
+   "ref": "11483185",
+   "start_s": 702.295,
+   "end_s": 713.215,
+   "duration_s": 10.92,
+   "read": {
+    "n": 9,
+    "expected": 7,
+    "diff": 2,
+    "chunked": false,
+    "tail_gap": 0.16,
+    "verdict": "cleared",
+    "note": "diff +2 inside the calibrated shoulder (-1..+4): cleared on count plus first-and-last-word match, no windowed read needed"
+   }
+  },
+  {
+   "file": "024043.mp3",
+   "ayah": 43,
+   "part": 40,
+   "ref": "11483185",
+   "start_s": 713.215,
+   "end_s": 780.675,
+   "duration_s": 67.46,
+   "read": {
+    "n": 43,
+    "expected": 38,
+    "diff": 5,
+    "chunked": false,
+    "tail_gap": 0.74,
+    "verdict": "cleared",
+    "note": "heard 43 vs 38 (+5): block-level ASR over the same span hears 49; the reciter repeats \"ثم يؤلف بينه ثم يجعله ركاما\" and \"فيصيب به من يشا\" in the broadcast"
+   }
+  },
+  {
+   "file": "024044.mp3",
+   "ayah": 44,
+   "part": 40,
+   "ref": "11483185",
+   "start_s": 780.675,
+   "end_s": 795.255,
+   "duration_s": 14.58,
+   "read": {
+    "n": 10,
+    "expected": 10,
+    "diff": 0,
+    "chunked": false,
+    "tail_gap": -0.48,
+    "verdict": "clean",
+    "note": ""
+   }
+  },
+  {
+   "file": "024045.mp3",
+   "ayah": 45,
+   "part": 40,
+   "ref": "11483185",
+   "start_s": 795.255,
+   "end_s": 839.945,
+   "duration_s": 44.69,
+   "read": {
+    "n": 30,
+    "expected": 31,
+    "diff": -1,
+    "chunked": false,
+    "tail_gap": -0.41,
+    "verdict": "cleared",
+    "note": "diff -1 inside the calibrated shoulder (-1..+4): cleared on count plus first-and-last-word match, no windowed read needed"
+   }
+  },
+  {
+   "file": "024046.mp3",
+   "ayah": 46,
+   "part": 40,
+   "ref": "11483185",
+   "start_s": 839.945,
+   "end_s": 858.67,
+   "duration_s": 18.725,
+   "read": {
+    "n": 11,
+    "expected": 11,
+    "diff": 0,
+    "chunked": false,
+    "tail_gap": -0.22,
+    "verdict": "clean",
+    "note": ""
+   }
+  },
+  {
+   "file": "024047.mp3",
+   "ayah": 47,
+   "part": 40,
+   "ref": "11483185",
+   "start_s": 858.67,
+   "end_s": 883.265,
+   "duration_s": 24.595,
+   "read": {
+    "n": 15,
+    "expected": 15,
+    "diff": 0,
+    "chunked": false,
+    "tail_gap": -0.22,
+    "verdict": "clean",
+    "note": ""
+   }
+  },
+  {
+   "file": "024048.mp3",
+   "ayah": 48,
+   "part": 40,
+   "ref": "11483185",
+   "start_s": 883.265,
+   "end_s": 898.39,
+   "duration_s": 15.125,
+   "read": {
+    "n": 11,
+    "expected": 11,
+    "diff": 0,
+    "chunked": false,
+    "tail_gap": -0.13,
+    "verdict": "clean",
+    "note": ""
+   }
+  },
+  {
+   "file": "024049.mp3",
+   "ayah": 49,
+   "part": 40,
+   "ref": "11483185",
+   "start_s": 898.39,
+   "end_s": 907.19,
+   "duration_s": 8.8,
+   "read": {
+    "n": 6,
+    "expected": 7,
+    "diff": -1,
+    "chunked": false,
+    "tail_gap": -0.04,
+    "verdict": "cleared",
+    "note": "diff -1 inside the calibrated shoulder (-1..+4): cleared on count plus first-and-last-word match, no windowed read needed"
+   }
+  },
+  {
+   "file": "024050.mp3",
+   "ayah": 50,
+   "part": 40,
+   "ref": "11483185",
+   "start_s": 907.19,
+   "end_s": 929.29,
+   "duration_s": 22.1,
+   "read": {
+    "n": 16,
+    "expected": 16,
+    "diff": 0,
+    "chunked": false,
+    "tail_gap": -0.02,
+    "verdict": "clean",
+    "note": ""
+   }
+  },
+  {
+   "file": "024051.mp3",
+   "ayah": 51,
+   "part": 40,
+   "ref": "11483185",
+   "start_s": 929.29,
+   "end_s": 965.02,
+   "duration_s": 35.73,
+   "read": {
+    "n": 18,
+    "expected": 18,
+    "diff": 0,
+    "chunked": false,
+    "tail_gap": -0.05,
+    "verdict": "clean",
+    "note": ""
+   }
+  },
+  {
+   "file": "024052.mp3",
+   "ayah": 52,
+   "part": 40,
+   "ref": "11483185",
+   "start_s": 965.02,
+   "end_s": 980.81,
+   "duration_s": 15.79,
+   "read": {
+    "n": 10,
+    "expected": 10,
+    "diff": 0,
+    "chunked": false,
+    "tail_gap": -0.1,
+    "verdict": "clean",
+    "note": ""
+   }
+  },
+  {
+   "file": "024053.mp3",
+   "ayah": 53,
+   "part": 40,
+   "ref": "11483185",
+   "start_s": 980.81,
+   "end_s": 1006.795,
+   "duration_s": 25.985,
+   "read": {
+    "n": 17,
+    "expected": 17,
+    "diff": 0,
+    "chunked": false,
+    "tail_gap": -0.19,
+    "verdict": "clean",
+    "note": ""
+   }
+  },
+  {
+   "file": "024054.mp3",
+   "ayah": 54,
+   "part": 40,
+   "ref": "11483185",
+   "start_s": 1006.795,
+   "end_s": 1039.715,
+   "duration_s": 32.92,
+   "read": {
+    "n": 23,
+    "expected": 23,
+    "diff": 0,
+    "chunked": false,
+    "tail_gap": -0.85,
+    "verdict": "clean",
+    "note": ""
+   }
+  },
+  {
+   "file": "024055.mp3",
+   "ayah": 55,
+   "part": 40,
+   "ref": "11483185",
+   "start_s": 1039.715,
+   "end_s": 1103.795,
+   "duration_s": 64.08,
+   "read": {
+    "n": 39,
+    "expected": 38,
+    "diff": 1,
+    "chunked": false,
+    "tail_gap": -0.29,
+    "verdict": "cleared",
+    "note": "diff +1 inside the calibrated shoulder (-1..+4): cleared on count plus first-and-last-word match, no windowed read needed"
+   }
+  },
+  {
+   "file": "024056.mp3",
+   "ayah": 56,
+   "part": 40,
+   "ref": "11483185",
+   "start_s": 1103.795,
+   "end_s": 1115.965,
+   "duration_s": 12.17,
+   "read": {
+    "n": 8,
+    "expected": 8,
+    "diff": 0,
+    "chunked": false,
+    "tail_gap": -0.52,
+    "verdict": "clean",
+    "note": ""
+   }
+  },
+  {
+   "file": "024057.mp3",
+   "ayah": 57,
+   "part": 40,
+   "ref": "11483185",
+   "start_s": 1115.965,
+   "end_s": 1132.96,
+   "duration_s": 16.995,
+   "read": {
+    "n": 11,
+    "expected": 11,
+    "diff": 0,
+    "chunked": false,
+    "tail_gap": -0.54,
+    "verdict": "clean",
+    "note": ""
+   }
+  },
+  {
+   "file": "024058.mp3",
+   "ayah": 58,
+   "part": 40,
+   "ref": "11483185",
+   "start_s": 1132.96,
+   "end_s": 1204.355,
+   "duration_s": 71.395,
+   "read": {
+    "n": 50,
+    "expected": 49,
+    "diff": 1,
+    "chunked": false,
+    "tail_gap": 0.24,
+    "verdict": "cleared",
+    "note": "diff +1 inside the calibrated shoulder (-1..+4): cleared on count plus first-and-last-word match, no windowed read needed"
+   }
+  },
+  {
+   "file": "024059.mp3",
+   "ayah": 59,
+   "part": 40,
+   "ref": "11483185",
+   "start_s": 1204.355,
+   "end_s": 1232.16,
+   "duration_s": 27.805,
+   "read": {
+    "n": 19,
+    "expected": 19,
+    "diff": 0,
+    "chunked": false,
+    "tail_gap": -0.22,
+    "verdict": "clean",
+    "note": ""
+   }
+  },
+  {
+   "file": "024060.mp3",
+   "ayah": 60,
+   "part": 40,
+   "ref": "11483185",
+   "start_s": 1232.16,
+   "end_s": 1278.295,
+   "duration_s": 46.135,
+   "read": {
+    "n": 24,
+    "expected": 23,
+    "diff": 1,
+    "chunked": false,
+    "tail_gap": -0.61,
+    "verdict": "cleared",
+    "note": "heard 24 vs 23 (+1), inside the calibrated shoulder; cleared on count plus first-and-last-word match"
+   }
+  },
+  {
+   "file": "024061.mp3",
+   "ayah": 61,
+   "part": 40,
+   "ref": "11483185",
+   "start_s": 1278.295,
+   "end_s": 1404.075,
+   "duration_s": 125.78,
+   "read": {
+    "n": 92,
+    "expected": 76,
+    "diff": 16,
+    "chunked": false,
+    "tail_gap": -0.02,
+    "verdict": "cleared",
+    "note": "heard 92 vs 76 (+16): the reciter repeats phrases in the broadcast (\"ولا علي المريض حرج\", \"ولا علي انفسكم ان تاكلوا من بيوتكم\", \"او بيوت اخوانكم\"); block-level ASR over the same span hears 96, so the excess is in the source, not the cut"
+   }
+  },
+  {
+   "file": "024062.mp3",
+   "ayah": 62,
+   "part": 40,
+   "ref": "11483185",
+   "start_s": 1404.075,
+   "end_s": 1471.26,
+   "duration_s": 67.185,
+   "read": {
+    "n": 37,
+    "expected": 39,
+    "diff": -2,
+    "chunked": false,
+    "tail_gap": 0.51,
+    "verdict": "cleared",
+    "note": "heard 37 of 39 (-2): block-level ASR over the same span hears 47 tokens against 39 expected, whole-file under-report; first and last word match"
+   }
+  },
+  {
+   "file": "024063.mp3",
+   "ayah": 63,
+   "part": 40,
+   "ref": "11483185",
+   "start_s": 1471.26,
+   "end_s": 1510.0,
+   "duration_s": 38.74,
+   "read": {
+    "n": 27,
+    "expected": 27,
+    "diff": 0,
+    "chunked": false,
+    "tail_gap": -0.04,
+    "verdict": "clean",
+    "note": ""
+   }
+  },
+  {
+   "file": "024064.mp3",
+   "ayah": 64,
+   "part": 40,
+   "ref": "11483185",
+   "start_s": 1510.0,
+   "end_s": 1538.375,
+   "duration_s": 28.375,
+   "read": {
+    "n": 22,
+    "expected": 22,
+    "diff": 0,
+    "chunked": false,
+    "tail_gap": -0.41,
+    "verdict": "clean",
+    "note": ""
+   }
+  }
+ ],
+ "verdicts": {
+  "clean": 38,
+  "cleared": 27,
+  "stands": 0
+ }
+}

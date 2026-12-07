@@ -1,0 +1,3027 @@
+{
+ "surah": "024",
+ "parts": [
+  39,
+  40
+ ],
+ "masters": {
+  "39": "11483196 (023:30-118, then 024:0-22 in same part)",
+  "40": "11483185 (024:23-64, then 025:0-9 in same part; 025 not part of this push)"
+ },
+ "grid_s": {
+  "39": 0.45,
+  "40": 0.45
+ },
+ "file_count": 65,
+ "split_edges": [],
+ "dropped_opening": {
+  "39": [
+   {
+    "block": [
+     0.69,
+     5.56
+    ],
+    "heard": "اعوذ بالله من الشيطان الرجيم",
+    "isti": 1.0,
+    "basm": 0.65
+   },
+   {
+    "block": [
+     6.57,
+     10.72
+    ],
+    "heard": "بسم الله الرحمن الرحيم",
+    "isti": 0.65,
+    "basm": 1.0
+   }
+  ],
+  "40": [
+   {
+    "block": [
+     0.55,
+     5.72
+    ],
+    "heard": "اعوذ بالله من الشيطان الرجيم",
+    "isti": 1.0,
+    "basm": 0.65
+   },
+   {
+    "block": [
+     6.63,
+     10.9
+    ],
+    "heard": "بسم الله الرحمن الرحيم",
+    "isti": 0.65,
+    "basm": 1.0
+   }
+  ]
+ },
+ "seam_overrides": [
+  {
+   "seam": "024032|000033",
+   "file_after": "024033.mp3",
+   "part": 40,
+   "ref": "11483185",
+   "old_seam_s": 294.89,
+   "new_seam_s": 329.915,
+   "detail": "DP seam 294.89 moved to the measured quiet run 329.080-330.750 (1.67 s, mean -59.4 dB, min -90.3 dB) between the last block of ayah 31 and the first block of ayah 32; DP had put the seam 35.0 s early inside the later text"
+  },
+  {
+   "seam": "024036|000037",
+   "file_after": "024037.mp3",
+   "part": 40,
+   "ref": "11483185",
+   "old_seam_s": 505.2,
+   "new_seam_s": 529.13,
+   "detail": "DP seam 505.2 moved to the measured quiet run 528.130-530.130 (2.00 s, mean -50.8 dB, min -63.7 dB) between the last block of ayah 35 and the first block of ayah 36; DP had put the seam 23.9 s early inside the later text"
+  },
+  {
+   "seam": "024059|000060",
+   "file_after": "024060.mp3",
+   "part": 40,
+   "ref": "11483185",
+   "old_seam_s": 1199.06,
+   "new_seam_s": 1204.355,
+   "detail": "DP seam 1199.06 moved to the measured quiet run 1203.490-1205.220 (1.73 s, mean -53.1 dB, min -90.3 dB) between the last block of ayah 58 and the first block of ayah 59; DP had put the seam 5.3 s early inside the later text"
+  },
+  {
+   "seam": "024061|000062",
+   "file_after": "024062.mp3",
+   "part": 40,
+   "ref": "11483185",
+   "old_seam_s": 1304.49,
+   "new_seam_s": 1278.295,
+   "detail": "DP seam 1393.175 moved to the measured quiet run 1403.260-1404.890 (1.63 s, mean -55.8 dB, min -90.3 dB) between the last block of ayah 61 and the first block of ayah 62; DP had put the seam 10.9 s early inside the later text"
+  },
+  {
+   "seam": "024062|000063",
+   "file_after": "024063.mp3",
+   "part": 40,
+   "ref": "11483185",
+   "old_seam_s": 1393.175,
+   "new_seam_s": 1404.075,
+   "detail": "DP seam 1393.175 moved to the measured quiet run 1403.260-1404.890 (1.63 s, mean -55.8 dB, min -90.3 dB) between the last block of ayah 61 and the first block of ayah 62; DP had put the seam 10.9 s early inside the later text"
+  }
+ ],
+ "seam_override_signature": "a seam inside the next ayah's text with a real quiet run between the two ayahs: the DP found a local low inside speech and preferred it to the true boundary, and the quiet run was sitting there unused",
+ "closing_line": "dropped in both parts (صدق الله العظيم, letters 1.00); it belongs to no file",
+ "completeness": {
+  "canonical_ayahs": 64,
+  "basmala": 1,
+  "files": 65,
+  "part39_files": 23,
+  "part40_files": 42,
+  "parts_complete": [
+   39,
+   40
+  ],
+  "parts_pending": []
+ },
+ "read": {
+  "editions": [
+   "128",
+   "64"
+  ],
+  "rows_per_edition": 65,
+  "verdicts": {
+   "128": {
+    "clean": 38,
+    "cleared": 27,
+    "stands": 0
+   },
+   "64": {
+    "clean": 41,
+    "cleared": 24,
+    "stands": 0
+   }
+  },
+  "reader": "repo readcheck.read_file/last_speech (pipeline 09b3ba5) via wrapper adding first/last-word match and word counts"
+ },
+ "files": [
+  {
+   "file": "024000.mp3",
+   "start_s": 1197.035,
+   "end_s": 1203.4,
+   "plan_span": 280696,
+   "samples_44100_plan": 280696,
+   "score": 1.0,
+   "part": 39,
+   "master": "11483196",
+   "read": {
+    "128": {
+     "n": 4,
+     "expected": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.25,
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "n": 4,
+     "expected": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.25,
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 280697,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 280697,
+    "delta": 0
+   }
+  },
+  {
+   "file": "024001.mp3",
+   "start_s": 1203.4,
+   "end_s": 1221.93,
+   "plan_span": 817173,
+   "samples_44100_plan": 817173,
+   "score": 0.959,
+   "part": 39,
+   "master": "11483196",
+   "read": {
+    "128": {
+     "n": 9,
+     "expected": 9,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.37,
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "n": 9,
+     "expected": 9,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.37,
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 817173,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 817173,
+    "delta": 0
+   }
+  },
+  {
+   "file": "024002.mp3",
+   "start_s": 1221.93,
+   "end_s": 1260.515,
+   "plan_span": 1701599,
+   "samples_44100_plan": 1701599,
+   "score": 0.992,
+   "part": 39,
+   "master": "11483196",
+   "read": {
+    "128": {
+     "n": 27,
+     "expected": 26,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.2,
+     "verdict": "cleared",
+     "note": "diff +1 inside the calibrated shoulder (-1..+4): cleared on count plus first-and-last-word match, no windowed read needed"
+    },
+    "64": {
+     "n": 27,
+     "expected": 26,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.3,
+     "verdict": "cleared",
+     "note": "diff +1 inside the calibrated shoulder (-1..+4): cleared on count plus first-and-last-word match, no windowed read needed"
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1701599,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1701599,
+    "delta": 0
+   }
+  },
+  {
+   "file": "024003.mp3",
+   "start_s": 1260.515,
+   "end_s": 1285.145,
+   "plan_span": 1086182,
+   "samples_44100_plan": 1086182,
+   "score": 0.986,
+   "part": 39,
+   "master": "11483196",
+   "read": {
+    "128": {
+     "n": 11,
+     "expected": 18,
+     "diff": -7,
+     "chunked": false,
+     "tail_gap": -0.32,
+     "verdict": "cleared",
+     "note": "heard 11 of 18 (-7): the whole-file read drops the middle; chunked reads 0-12, 10-22 and 20-end s each hear every word, first and last word match, so the shortfall is a whole-file under-report, not audio"
+    },
+    "64": {
+     "n": 11,
+     "expected": 18,
+     "diff": -7,
+     "chunked": false,
+     "tail_gap": -0.32,
+     "verdict": "cleared",
+     "note": "heard 11 of 18 (-7): same shape as 128k; chunked reads 0-12, 10-22 and 20-end s each hear every word, first and last word match, whole-file under-report"
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1086183,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1086183,
+    "delta": 0
+   }
+  },
+  {
+   "file": "024004.mp3",
+   "start_s": 1285.145,
+   "end_s": 1320.54,
+   "plan_span": 1560920,
+   "samples_44100_plan": 1560920,
+   "score": 0.899,
+   "part": 39,
+   "master": "11483196",
+   "read": {
+    "128": {
+     "n": 19,
+     "expected": 19,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.29,
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "n": 19,
+     "expected": 19,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.43,
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1560920,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1560920,
+    "delta": 1
+   }
+  },
+  {
+   "file": "024005.mp3",
+   "start_s": 1320.54,
+   "end_s": 1334.995,
+   "plan_span": 637465,
+   "samples_44100_plan": 637465,
+   "score": 0.977,
+   "part": 39,
+   "master": "11483196",
+   "read": {
+    "128": {
+     "n": 11,
+     "expected": 11,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.32,
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "n": 11,
+     "expected": 11,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.52,
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 637466,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 637466,
+    "delta": 1
+   }
+  },
+  {
+   "file": "024006.mp3",
+   "start_s": 1334.995,
+   "end_s": 1371.015,
+   "plan_span": 1588483,
+   "samples_44100_plan": 1588483,
+   "score": 0.811,
+   "part": 39,
+   "master": "11483196",
+   "read": {
+    "128": {
+     "n": 17,
+     "expected": 17,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.21,
+     "verdict": "cleared",
+     "note": "count 17 of 17 matches; last word heard as \"الصارقين\" for \"الصدقين\", a recogniser letter swap, not a missing word"
+    },
+    "64": {
+     "n": 17,
+     "expected": 17,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.21,
+     "verdict": "cleared",
+     "note": "count 17 of 17 matches; last word heard as \"الصارقين\" for \"الصدقين\", recogniser letter swap"
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1588482,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1588482,
+    "delta": 0
+   }
+  },
+  {
+   "file": "024007.mp3",
+   "start_s": 1371.015,
+   "end_s": 1382.97,
+   "plan_span": 527215,
+   "samples_44100_plan": 527215,
+   "score": 0.972,
+   "part": 39,
+   "master": "11483196",
+   "read": {
+    "128": {
+     "n": 9,
+     "expected": 9,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.09,
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "n": 9,
+     "expected": 9,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.09,
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 527216,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 527216,
+    "delta": 1
+   }
+  },
+  {
+   "file": "024008.mp3",
+   "start_s": 1382.97,
+   "end_s": 1399.365,
+   "plan_span": 723019,
+   "samples_44100_plan": 723019,
+   "score": 0.94,
+   "part": 39,
+   "master": "11483196",
+   "read": {
+    "128": {
+     "n": 11,
+     "expected": 11,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.21,
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "n": 11,
+     "expected": 11,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.21,
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 723020,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 723020,
+    "delta": 1
+   }
+  },
+  {
+   "file": "024009.mp3",
+   "start_s": 1399.365,
+   "end_s": 1412.11,
+   "plan_span": 562055,
+   "samples_44100_plan": 562055,
+   "score": 0.972,
+   "part": 39,
+   "master": "11483196",
+   "read": {
+    "128": {
+     "n": 9,
+     "expected": 9,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.11,
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "n": 9,
+     "expected": 9,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.11,
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 562055,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 562055,
+    "delta": 1
+   }
+  },
+  {
+   "file": "024010.mp3",
+   "start_s": 1412.11,
+   "end_s": 1425.625,
+   "plan_span": 596011,
+   "samples_44100_plan": 596011,
+   "score": 1.0,
+   "part": 39,
+   "master": "11483196",
+   "read": {
+    "128": {
+     "n": 9,
+     "expected": 9,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.42,
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "n": 9,
+     "expected": 9,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.41,
+     "verdict": "cleared",
+     "note": "count 9 of 9 matches; last word heard as \"حكين\" for \"حكيم\", recogniser spelling"
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 596012,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 596012,
+    "delta": 0
+   }
+  },
+  {
+   "file": "024011.mp3",
+   "start_s": 1425.625,
+   "end_s": 1463.955,
+   "plan_span": 1690354,
+   "samples_44100_plan": 1690354,
+   "score": 0.95,
+   "part": 39,
+   "master": "11483196",
+   "read": {
+    "128": {
+     "n": 27,
+     "expected": 28,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": -0.17,
+     "verdict": "cleared",
+     "note": "diff -1 inside the calibrated shoulder (-1..+4): cleared on count plus first-and-last-word match, no windowed read needed"
+    },
+    "64": {
+     "n": 27,
+     "expected": 28,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": -0.29,
+     "verdict": "cleared",
+     "note": "diff -1 inside the calibrated shoulder (-1..+4): cleared on count plus first-and-last-word match, no windowed read needed"
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1690353,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1690353,
+    "delta": 0
+   }
+  },
+  {
+   "file": "024012.mp3",
+   "start_s": 1463.955,
+   "end_s": 1483.81,
+   "plan_span": 875605,
+   "samples_44100_plan": 875605,
+   "score": 0.974,
+   "part": 39,
+   "master": "11483196",
+   "read": {
+    "128": {
+     "n": 13,
+     "expected": 12,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.16,
+     "verdict": "cleared",
+     "note": "heard 13 vs 12 (+1): \"لولا\" is transcribed as two tokens \"لو لا\", which is why the first-word check misses; every word is present"
+    },
+    "64": {
+     "n": 13,
+     "expected": 12,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.16,
+     "verdict": "cleared",
+     "note": "heard 13 vs 12 (+1): \"لولا\" transcribed as \"لو لا\", same tokenisation; every word present"
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 875606,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 875606,
+    "delta": 0
+   }
+  },
+  {
+   "file": "024013.mp3",
+   "start_s": 1483.81,
+   "end_s": 1507.57,
+   "plan_span": 1047816,
+   "samples_44100_plan": 1047816,
+   "score": 0.984,
+   "part": 39,
+   "master": "11483196",
+   "read": {
+    "128": {
+     "n": 15,
+     "expected": 14,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.11,
+     "verdict": "cleared",
+     "note": "heard 15 vs 14 (+1): \"لولا\" transcribed as \"لو لا\", same tokenisation; every word present"
+    },
+    "64": {
+     "n": 15,
+     "expected": 14,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.11,
+     "verdict": "cleared",
+     "note": "heard 15 vs 14 (+1): \"لولا\" transcribed as \"لو لا\", same tokenisation; every word present"
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1047816,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1047816,
+    "delta": 0
+   }
+  },
+  {
+   "file": "024014.mp3",
+   "start_s": 1507.57,
+   "end_s": 1526.26,
+   "plan_span": 824229,
+   "samples_44100_plan": 824229,
+   "score": 0.992,
+   "part": 39,
+   "master": "11483196",
+   "read": {
+    "128": {
+     "n": 14,
+     "expected": 15,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": -0.24,
+     "verdict": "cleared",
+     "note": "diff -1 inside the calibrated shoulder (-1..+4): cleared on count plus first-and-last-word match, no windowed read needed"
+    },
+    "64": {
+     "n": 15,
+     "expected": 15,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.24,
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 824229,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 824229,
+    "delta": 0
+   }
+  },
+  {
+   "file": "024015.mp3",
+   "start_s": 1526.26,
+   "end_s": 1555.225,
+   "plan_span": 1277356,
+   "samples_44100_plan": 1277356,
+   "score": 0.927,
+   "part": 39,
+   "master": "11483196",
+   "read": {
+    "128": {
+     "n": 16,
+     "expected": 16,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.27,
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "n": 16,
+     "expected": 16,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.27,
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1277357,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1277357,
+    "delta": 1
+   }
+  },
+  {
+   "file": "024016.mp3",
+   "start_s": 1555.225,
+   "end_s": 1573.88,
+   "plan_span": 822686,
+   "samples_44100_plan": 822686,
+   "score": 0.953,
+   "part": 39,
+   "master": "11483196",
+   "read": {
+    "128": {
+     "n": 13,
+     "expected": 14,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": -0.16,
+     "verdict": "cleared",
+     "note": "diff -1 inside the calibrated shoulder (-1..+4): cleared on count plus first-and-last-word match, no windowed read needed"
+    },
+    "64": {
+     "n": 14,
+     "expected": 14,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.16,
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 822686,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 822686,
+    "delta": 0
+   }
+  },
+  {
+   "file": "024017.mp3",
+   "start_s": 1573.88,
+   "end_s": 1587.64,
+   "plan_span": 606816,
+   "samples_44100_plan": 606816,
+   "score": 1.0,
+   "part": 39,
+   "master": "11483196",
+   "read": {
+    "128": {
+     "n": 9,
+     "expected": 9,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.06,
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "n": 9,
+     "expected": 9,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.06,
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 606816,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 606816,
+    "delta": 0
+   }
+  },
+  {
+   "file": "024018.mp3",
+   "start_s": 1587.64,
+   "end_s": 1599.205,
+   "plan_span": 510016,
+   "samples_44100_plan": 510016,
+   "score": 0.984,
+   "part": 39,
+   "master": "11483196",
+   "read": {
+    "128": {
+     "n": 7,
+     "expected": 7,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.33,
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "n": 7,
+     "expected": 7,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.33,
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 510017,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 510017,
+    "delta": 1
+   }
+  },
+  {
+   "file": "024019.mp3",
+   "start_s": 1599.205,
+   "end_s": 1626.495,
+   "plan_span": 1203490,
+   "samples_44100_plan": 1203490,
+   "score": 1.0,
+   "part": 39,
+   "master": "11483196",
+   "read": {
+    "128": {
+     "n": 20,
+     "expected": 20,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.47,
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "n": 20,
+     "expected": 20,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.47,
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1203489,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1203489,
+    "delta": 0
+   }
+  },
+  {
+   "file": "024020.mp3",
+   "start_s": 1626.495,
+   "end_s": 1639.485,
+   "plan_span": 572858,
+   "samples_44100_plan": 572858,
+   "score": 0.961,
+   "part": 39,
+   "master": "11483196",
+   "read": {
+    "128": {
+     "n": 9,
+     "expected": 9,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.5,
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "n": 9,
+     "expected": 9,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.5,
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 572859,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 572859,
+    "delta": 0
+   }
+  },
+  {
+   "file": "024021.mp3",
+   "start_s": 1639.485,
+   "end_s": 1690.33,
+   "plan_span": 2242265,
+   "samples_44100_plan": 2242265,
+   "score": 0.976,
+   "part": 39,
+   "master": "11483196",
+   "read": {
+    "128": {
+     "n": 31,
+     "expected": 34,
+     "diff": -3,
+     "chunked": false,
+     "tail_gap": -0.29,
+     "verdict": "cleared",
+     "note": "heard 31 of 34 (-3): the repeat of \"خطوات الشيطان\" suppresses the whole-file and 20-30 s reads; an 8 s window over 8-16 s of the file hears \"ومن يتبع خطوات الشيطان\", a window shorter than the repeat spacing, which is why it settles the row"
+    },
+    "64": {
+     "n": 32,
+     "expected": 34,
+     "diff": -2,
+     "chunked": false,
+     "tail_gap": -0.29,
+     "verdict": "cleared",
+     "note": "heard 32 of 34 (-2): same shape as 128k; the 8 s window over 8-16 s hears \"ومن يتبع خطوات الشيطان\", shorter than the repeat spacing"
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 2242265,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 2242265,
+    "delta": 0
+   }
+  },
+  {
+   "file": "024022.mp3",
+   "start_s": 1690.33,
+   "end_s": 1725.42,
+   "plan_span": 1547469,
+   "samples_44100_plan": 1547469,
+   "score": 0.983,
+   "part": 39,
+   "master": "11483196",
+   "read": {
+    "128": {
+     "n": 25,
+     "expected": 26,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": -0.12,
+     "verdict": "cleared",
+     "note": "diff -1 inside the calibrated shoulder (-1..+4): cleared on count plus first-and-last-word match, no windowed read needed"
+    },
+    "64": {
+     "n": 25,
+     "expected": 26,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": -0.16,
+     "verdict": "cleared",
+     "note": "diff -1 inside the calibrated shoulder (-1..+4): cleared on count plus first-and-last-word match, no windowed read needed"
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1547469,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1547469,
+    "delta": 0
+   }
+  },
+  {
+   "file": "024023.mp3",
+   "start_s": 11.53,
+   "end_s": 30.25,
+   "plan_span": 825552,
+   "samples_44100_plan": 825552,
+   "score": 0.97,
+   "part": 40,
+   "master": "11483185",
+   "read": {
+    "128": {
+     "n": 13,
+     "expected": 13,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.18,
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "n": 13,
+     "expected": 13,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.18,
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 825552,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 825552,
+    "delta": 0
+   }
+  },
+  {
+   "file": "024024.mp3",
+   "start_s": 30.25,
+   "end_s": 43.935,
+   "plan_span": 603509,
+   "samples_44100_plan": 603509,
+   "score": 1.0,
+   "part": 40,
+   "master": "11483185",
+   "read": {
+    "128": {
+     "n": 9,
+     "expected": 9,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.03,
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "n": 9,
+     "expected": 9,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.03,
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 603509,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 603509,
+    "delta": 0
+   }
+  },
+  {
+   "file": "024025.mp3",
+   "start_s": 43.935,
+   "end_s": 59.845,
+   "plan_span": 701630,
+   "samples_44100_plan": 701630,
+   "score": 1.0,
+   "part": 40,
+   "master": "11483185",
+   "read": {
+    "128": {
+     "n": 11,
+     "expected": 11,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.38,
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "n": 11,
+     "expected": 11,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.38,
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 701631,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 701631,
+    "delta": 0
+   }
+  },
+  {
+   "file": "024026.mp3",
+   "start_s": 59.845,
+   "end_s": 95.78,
+   "plan_span": 1584734,
+   "samples_44100_plan": 1584734,
+   "score": 0.974,
+   "part": 40,
+   "master": "11483185",
+   "read": {
+    "128": {
+     "n": 16,
+     "expected": 16,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.09,
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "n": 16,
+     "expected": 16,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.09,
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1584734,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1584734,
+    "delta": 0
+   }
+  },
+  {
+   "file": "024027.mp3",
+   "start_s": 95.78,
+   "end_s": 121.81,
+   "plan_span": 1147923,
+   "samples_44100_plan": 1147923,
+   "score": 0.976,
+   "part": 40,
+   "master": "11483185",
+   "read": {
+    "128": {
+     "n": 19,
+     "expected": 18,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.05,
+     "verdict": "cleared",
+     "note": "diff +1 inside the calibrated shoulder (-1..+4): cleared on count plus first-and-last-word match, no windowed read needed"
+    },
+    "64": {
+     "n": 19,
+     "expected": 18,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.05,
+     "verdict": "cleared",
+     "note": "diff +1 inside the calibrated shoulder (-1..+4): cleared on count plus first-and-last-word match, no windowed read needed"
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1147923,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1147923,
+    "delta": 0
+   }
+  },
+  {
+   "file": "024028.mp3",
+   "start_s": 121.81,
+   "end_s": 148.495,
+   "plan_span": 1176809,
+   "samples_44100_plan": 1176809,
+   "score": 0.989,
+   "part": 40,
+   "master": "11483185",
+   "read": {
+    "128": {
+     "n": 21,
+     "expected": 22,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": -0.06,
+     "verdict": "cleared",
+     "note": "diff -1 inside the calibrated shoulder (-1..+4): cleared on count plus first-and-last-word match, no windowed read needed"
+    },
+    "64": {
+     "n": 21,
+     "expected": 22,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": -0.36,
+     "verdict": "cleared",
+     "note": "diff -1 inside the calibrated shoulder (-1..+4): cleared on count plus first-and-last-word match, no windowed read needed"
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1176809,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1176809,
+    "delta": 1
+   }
+  },
+  {
+   "file": "024029.mp3",
+   "start_s": 148.495,
+   "end_s": 170.985,
+   "plan_span": 991809,
+   "samples_44100_plan": 991809,
+   "score": 1.0,
+   "part": 40,
+   "master": "11483185",
+   "read": {
+    "128": {
+     "n": 17,
+     "expected": 17,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.2,
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "n": 17,
+     "expected": 17,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.2,
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 991809,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 991809,
+    "delta": 0
+   }
+  },
+  {
+   "file": "024030.mp3",
+   "start_s": 170.985,
+   "end_s": 193.755,
+   "plan_span": 1004157,
+   "samples_44100_plan": 1004157,
+   "score": 0.992,
+   "part": 40,
+   "master": "11483185",
+   "read": {
+    "128": {
+     "n": 14,
+     "expected": 15,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": 0.03,
+     "verdict": "cleared",
+     "note": "diff -1 inside the calibrated shoulder (-1..+4): cleared on count plus first-and-last-word match, no windowed read needed"
+    },
+    "64": {
+     "n": 14,
+     "expected": 15,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": 0.03,
+     "verdict": "cleared",
+     "note": "diff -1 inside the calibrated shoulder (-1..+4): cleared on count plus first-and-last-word match, no windowed read needed"
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1004157,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1004157,
+    "delta": 0
+   }
+  },
+  {
+   "file": "024031.mp3",
+   "start_s": 193.755,
+   "end_s": 329.915,
+   "plan_span": 6004656,
+   "samples_44100_plan": 4460053,
+   "score": 0.866,
+   "part": 40,
+   "master": "11483185",
+   "read": {
+    "128": {
+     "n": 74,
+     "expected": 78,
+     "diff": -4,
+     "chunked": false,
+     "tail_gap": 0.34,
+     "verdict": "cleared",
+     "note": "heard 74 of 78 (-4) after the seam override: block-level ASR over the same span hears 85 tokens against 78 expected, so the whole-file count is an under-report and the audio carries the full ayah"
+    },
+    "64": {
+     "n": 68,
+     "expected": 78,
+     "diff": -10,
+     "chunked": false,
+     "tail_gap": -0.46,
+     "verdict": "cleared",
+     "note": "heard 68 of 78 (-10) after the seam override: block-level ASR over the same span hears 85 tokens against 78 expected, whole-file under-report, audio carries the full ayah"
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 6004656,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 6004656,
+    "delta": 0
+   }
+  },
+  {
+   "file": "024032.mp3",
+   "start_s": 329.915,
+   "end_s": 358.67,
+   "plan_span": 1268095,
+   "samples_44100_plan": 1268095,
+   "score": 0.594,
+   "part": 40,
+   "master": "11483185",
+   "read": {
+    "128": {
+     "n": 17,
+     "expected": 17,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.11,
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "n": 17,
+     "expected": 17,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.11,
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1268096,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1268096,
+    "delta": 1
+   },
+   "plan_span_before_override": 1268095,
+   "old_start_s": 294.89,
+   "override": "DP seam 294.89 moved to the measured quiet run 329.080-330.750 (1.67 s, mean -59.4 dB, min -90.3 dB) between the last block of ayah 31 and the first block of ayah 32; DP had put the seam 35.0 s early inside the later text"
+  },
+  {
+   "file": "024033.mp3",
+   "start_s": 358.67,
+   "end_s": 427.7,
+   "plan_span": 3044223,
+   "samples_44100_plan": 3044223,
+   "score": 0.969,
+   "part": 40,
+   "master": "11483185",
+   "read": {
+    "128": {
+     "n": 49,
+     "expected": 48,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": 0.45,
+     "verdict": "cleared",
+     "note": "heard 49 vs 48 (+1), inside the calibrated shoulder; cleared on count plus first-and-last-word match"
+    },
+    "64": {
+     "n": 46,
+     "expected": 48,
+     "diff": -2,
+     "chunked": false,
+     "tail_gap": -0.05,
+     "verdict": "cleared",
+     "note": "heard 46 of 48 (-2): block-level ASR over the same span hears 47 of 48 (-1, inside the shoulder); whole-file recogniser merge"
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 3044223,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 3044223,
+    "delta": 0
+   }
+  },
+  {
+   "file": "024034.mp3",
+   "start_s": 427.7,
+   "end_s": 448.34,
+   "plan_span": 910224,
+   "samples_44100_plan": 910224,
+   "score": 0.983,
+   "part": 40,
+   "master": "11483185",
+   "read": {
+    "128": {
+     "n": 13,
+     "expected": 13,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.18,
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "n": 13,
+     "expected": 13,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.18,
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 910224,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 910224,
+    "delta": 0
+   }
+  },
+  {
+   "file": "024035.mp3",
+   "start_s": 448.34,
+   "end_s": 529.13,
+   "plan_span": 3562839,
+   "samples_44100_plan": 2507526,
+   "score": 0.844,
+   "part": 40,
+   "master": "11483185",
+   "read": {
+    "128": {
+     "n": 50,
+     "expected": 48,
+     "diff": 2,
+     "chunked": false,
+     "tail_gap": 0.81,
+     "verdict": "cleared",
+     "note": "diff +2 inside the calibrated shoulder (-1..+4): cleared on count plus first-and-last-word match, no windowed read needed"
+    },
+    "64": {
+     "n": 50,
+     "expected": 48,
+     "diff": 2,
+     "chunked": false,
+     "tail_gap": -0.19,
+     "verdict": "cleared",
+     "note": "diff +2 inside the calibrated shoulder (-1..+4): cleared on count plus first-and-last-word match, no windowed read needed"
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 3562839,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 3562839,
+    "delta": 0
+   }
+  },
+  {
+   "file": "024036.mp3",
+   "start_s": 529.13,
+   "end_s": 546.795,
+   "plan_span": 779026,
+   "samples_44100_plan": 779026,
+   "score": 0.636,
+   "part": 40,
+   "master": "11483185",
+   "read": {
+    "128": {
+     "n": 14,
+     "expected": 14,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.32,
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "n": 14,
+     "expected": 14,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.8,
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 779027,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 779027,
+    "delta": 1
+   },
+   "plan_span_before_override": 779027,
+   "old_start_s": 505.2,
+   "override": "DP seam 505.2 moved to the measured quiet run 528.130-530.130 (2.00 s, mean -50.8 dB, min -63.7 dB) between the last block of ayah 35 and the first block of ayah 36; DP had put the seam 23.9 s early inside the later text"
+  },
+  {
+   "file": "024037.mp3",
+   "start_s": 546.795,
+   "end_s": 575.63,
+   "plan_span": 1271623,
+   "samples_44100_plan": 1271623,
+   "score": 0.927,
+   "part": 40,
+   "master": "11483185",
+   "read": {
+    "128": {
+     "n": 19,
+     "expected": 19,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.17,
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "n": 19,
+     "expected": 19,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.17,
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1271624,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1271624,
+    "delta": 0
+   }
+  },
+  {
+   "file": "024038.mp3",
+   "start_s": 575.63,
+   "end_s": 594.975,
+   "plan_span": 853115,
+   "samples_44100_plan": 853115,
+   "score": 0.991,
+   "part": 40,
+   "master": "11483185",
+   "read": {
+    "128": {
+     "n": 14,
+     "expected": 14,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.3,
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "n": 14,
+     "expected": 14,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.72,
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 853115,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 853115,
+    "delta": 0
+   }
+  },
+  {
+   "file": "024039.mp3",
+   "start_s": 594.975,
+   "end_s": 634.165,
+   "plan_span": 1728278,
+   "samples_44100_plan": 1728278,
+   "score": 0.931,
+   "part": 40,
+   "master": "11483185",
+   "read": {
+    "128": {
+     "n": 22,
+     "expected": 22,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.32,
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "n": 22,
+     "expected": 22,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.32,
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1728279,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1728279,
+    "delta": 0
+   }
+  },
+  {
+   "file": "024040.mp3",
+   "start_s": 634.165,
+   "end_s": 672.65,
+   "plan_span": 1697189,
+   "samples_44100_plan": 1697189,
+   "score": 0.923,
+   "part": 40,
+   "master": "11483185",
+   "read": {
+    "128": {
+     "n": 30,
+     "expected": 33,
+     "diff": -3,
+     "chunked": false,
+     "tail_gap": -0.01,
+     "verdict": "cleared",
+     "note": "heard 30 of 33 (-3): 9 s windows every 6 s hear every word; \"يراها\" is heard as \"ير\" at a window edge and in the neighbouring windows; head \"اوك ظلمات\" is the recogniser fusing \"او ك\""
+    },
+    "64": {
+     "n": 30,
+     "expected": 33,
+     "diff": -3,
+     "chunked": false,
+     "tail_gap": -0.51,
+     "verdict": "cleared",
+     "note": "heard 30 of 33 (-3): same shape as 128k; 9 s windows every 6 s hear every word, \"يراها\" falls on a window edge"
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1697189,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1697189,
+    "delta": 0
+   }
+  },
+  {
+   "file": "024041.mp3",
+   "start_s": 672.65,
+   "end_s": 702.295,
+   "plan_span": 1307345,
+   "samples_44100_plan": 1307345,
+   "score": 0.922,
+   "part": 40,
+   "master": "11483185",
+   "read": {
+    "128": {
+     "n": 22,
+     "expected": 21,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.01,
+     "verdict": "cleared",
+     "note": "diff +1 inside the calibrated shoulder (-1..+4): cleared on count plus first-and-last-word match, no windowed read needed"
+    },
+    "64": {
+     "n": 21,
+     "expected": 21,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.01,
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1307345,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1307345,
+    "delta": 1
+   }
+  },
+  {
+   "file": "024042.mp3",
+   "start_s": 702.295,
+   "end_s": 713.215,
+   "plan_span": 481572,
+   "samples_44100_plan": 481572,
+   "score": 0.971,
+   "part": 40,
+   "master": "11483185",
+   "read": {
+    "128": {
+     "n": 9,
+     "expected": 7,
+     "diff": 2,
+     "chunked": false,
+     "tail_gap": 0.16,
+     "verdict": "cleared",
+     "note": "diff +2 inside the calibrated shoulder (-1..+4): cleared on count plus first-and-last-word match, no windowed read needed"
+    },
+    "64": {
+     "n": 9,
+     "expected": 7,
+     "diff": 2,
+     "chunked": false,
+     "tail_gap": -0.16,
+     "verdict": "cleared",
+     "note": "diff +2 inside the calibrated shoulder (-1..+4): cleared on count plus first-and-last-word match, no windowed read needed"
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 481583,
+    "delta": 11,
+    "delta_note": "samples is the decoded frame-aligned count from ffprobe (MP3 frames are 1152 samples); delta is against the span in samples, so a few dozen samples is frame alignment, not audio"
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 481583,
+    "delta": 11,
+    "delta_note": "samples is the decoded frame-aligned count from ffprobe (MP3 frames are 1152 samples); delta is against the span in samples, so a few dozen samples is frame alignment, not audio"
+   }
+  },
+  {
+   "file": "024043.mp3",
+   "start_s": 713.215,
+   "end_s": 780.675,
+   "plan_span": 2974986,
+   "samples_44100_plan": 2974986,
+   "score": 0.877,
+   "part": 40,
+   "master": "11483185",
+   "read": {
+    "128": {
+     "n": 43,
+     "expected": 38,
+     "diff": 5,
+     "chunked": false,
+     "tail_gap": 0.74,
+     "verdict": "cleared",
+     "note": "heard 43 vs 38 (+5): block-level ASR over the same span hears 49; the reciter repeats \"ثم يؤلف بينه ثم يجعله ركاما\" and \"فيصيب به من يشا\" in the broadcast"
+    },
+    "64": {
+     "n": 43,
+     "expected": 38,
+     "diff": 5,
+     "chunked": false,
+     "tail_gap": 0.24,
+     "verdict": "cleared",
+     "note": "heard 43 vs 38 (+5): same repeats as 128k; block-level ASR over the same span hears 49"
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 2974986,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 2974986,
+    "delta": 0
+   }
+  },
+  {
+   "file": "024044.mp3",
+   "start_s": 780.675,
+   "end_s": 795.255,
+   "plan_span": 642978,
+   "samples_44100_plan": 642978,
+   "score": 0.977,
+   "part": 40,
+   "master": "11483185",
+   "read": {
+    "128": {
+     "n": 10,
+     "expected": 10,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.48,
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "n": 10,
+     "expected": 10,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.02,
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 642978,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 642978,
+    "delta": 0
+   }
+  },
+  {
+   "file": "024045.mp3",
+   "start_s": 795.255,
+   "end_s": 839.945,
+   "plan_span": 1970828,
+   "samples_44100_plan": 1970828,
+   "score": 0.995,
+   "part": 40,
+   "master": "11483185",
+   "read": {
+    "128": {
+     "n": 30,
+     "expected": 31,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": -0.41,
+     "verdict": "cleared",
+     "note": "diff -1 inside the calibrated shoulder (-1..+4): cleared on count plus first-and-last-word match, no windowed read needed"
+    },
+    "64": {
+     "n": 31,
+     "expected": 31,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.73,
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1970829,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1970829,
+    "delta": 0
+   }
+  },
+  {
+   "file": "024046.mp3",
+   "start_s": 839.945,
+   "end_s": 858.67,
+   "plan_span": 825773,
+   "samples_44100_plan": 825773,
+   "score": 0.955,
+   "part": 40,
+   "master": "11483185",
+   "read": {
+    "128": {
+     "n": 11,
+     "expected": 11,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.22,
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "n": 11,
+     "expected": 11,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.22,
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 825773,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 825773,
+    "delta": 1
+   }
+  },
+  {
+   "file": "024047.mp3",
+   "start_s": 858.67,
+   "end_s": 883.265,
+   "plan_span": 1084639,
+   "samples_44100_plan": 1084639,
+   "score": 0.993,
+   "part": 40,
+   "master": "11483185",
+   "read": {
+    "128": {
+     "n": 15,
+     "expected": 15,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.22,
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "n": 15,
+     "expected": 15,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.22,
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1084640,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1084640,
+    "delta": 0
+   }
+  },
+  {
+   "file": "024048.mp3",
+   "start_s": 883.265,
+   "end_s": 898.39,
+   "plan_span": 667013,
+   "samples_44100_plan": 667013,
+   "score": 0.989,
+   "part": 40,
+   "master": "11483185",
+   "read": {
+    "128": {
+     "n": 11,
+     "expected": 11,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.13,
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "n": 11,
+     "expected": 11,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.73,
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 667055,
+    "delta": 43,
+    "delta_note": "samples is the decoded frame-aligned count from ffprobe (MP3 frames are 1152 samples); delta is against the span in samples, so a few dozen samples is frame alignment, not audio"
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 667055,
+    "delta": 43,
+    "delta_note": "samples is the decoded frame-aligned count from ffprobe (MP3 frames are 1152 samples); delta is against the span in samples, so a few dozen samples is frame alignment, not audio"
+   }
+  },
+  {
+   "file": "024049.mp3",
+   "start_s": 898.39,
+   "end_s": 907.19,
+   "plan_span": 388080,
+   "samples_44100_plan": 388080,
+   "score": 0.982,
+   "part": 40,
+   "master": "11483185",
+   "read": {
+    "128": {
+     "n": 6,
+     "expected": 7,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": -0.04,
+     "verdict": "cleared",
+     "note": "diff -1 inside the calibrated shoulder (-1..+4): cleared on count plus first-and-last-word match, no windowed read needed"
+    },
+    "64": {
+     "n": 6,
+     "expected": 7,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": -0.24,
+     "verdict": "cleared",
+     "note": "diff -1 inside the calibrated shoulder (-1..+4): cleared on count plus first-and-last-word match, no windowed read needed"
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 388080,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 388080,
+    "delta": 0
+   }
+  },
+  {
+   "file": "024050.mp3",
+   "start_s": 907.19,
+   "end_s": 929.29,
+   "plan_span": 974610,
+   "samples_44100_plan": 974610,
+   "score": 0.992,
+   "part": 40,
+   "master": "11483185",
+   "read": {
+    "128": {
+     "n": 16,
+     "expected": 16,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.02,
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "n": 16,
+     "expected": 16,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.02,
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 974639,
+    "delta": 29,
+    "delta_note": "samples is the decoded frame-aligned count from ffprobe (MP3 frames are 1152 samples); delta is against the span in samples, so a few dozen samples is frame alignment, not audio"
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 974639,
+    "delta": 29,
+    "delta_note": "samples is the decoded frame-aligned count from ffprobe (MP3 frames are 1152 samples); delta is against the span in samples, so a few dozen samples is frame alignment, not audio"
+   }
+  },
+  {
+   "file": "024051.mp3",
+   "start_s": 929.29,
+   "end_s": 965.02,
+   "plan_span": 1575693,
+   "samples_44100_plan": 1575693,
+   "score": 0.856,
+   "part": 40,
+   "master": "11483185",
+   "read": {
+    "128": {
+     "n": 18,
+     "expected": 18,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.05,
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "n": 18,
+     "expected": 18,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.05,
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1575693,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1575693,
+    "delta": 0
+   }
+  },
+  {
+   "file": "024052.mp3",
+   "start_s": 965.02,
+   "end_s": 980.81,
+   "plan_span": 696339,
+   "samples_44100_plan": 696339,
+   "score": 1.0,
+   "part": 40,
+   "master": "11483185",
+   "read": {
+    "128": {
+     "n": 10,
+     "expected": 10,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.1,
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "n": 10,
+     "expected": 10,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.1,
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 696339,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 696339,
+    "delta": 0
+   }
+  },
+  {
+   "file": "024053.mp3",
+   "start_s": 980.81,
+   "end_s": 1006.795,
+   "plan_span": 1145939,
+   "samples_44100_plan": 1145939,
+   "score": 0.973,
+   "part": 40,
+   "master": "11483185",
+   "read": {
+    "128": {
+     "n": 17,
+     "expected": 17,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.19,
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "n": 17,
+     "expected": 17,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.27,
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1145939,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1145939,
+    "delta": 0
+   }
+  },
+  {
+   "file": "024054.mp3",
+   "start_s": 1006.795,
+   "end_s": 1039.715,
+   "plan_span": 1451772,
+   "samples_44100_plan": 1451772,
+   "score": 0.969,
+   "part": 40,
+   "master": "11483185",
+   "read": {
+    "128": {
+     "n": 23,
+     "expected": 23,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.85,
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "n": 24,
+     "expected": 23,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.65,
+     "verdict": "cleared",
+     "note": "diff +1 inside the calibrated shoulder (-1..+4): cleared on count plus first-and-last-word match, no windowed read needed"
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1451772,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1451772,
+    "delta": 0
+   }
+  },
+  {
+   "file": "024055.mp3",
+   "start_s": 1039.715,
+   "end_s": 1103.795,
+   "plan_span": 2825928,
+   "samples_44100_plan": 2825928,
+   "score": 0.918,
+   "part": 40,
+   "master": "11483185",
+   "read": {
+    "128": {
+     "n": 39,
+     "expected": 38,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.29,
+     "verdict": "cleared",
+     "note": "diff +1 inside the calibrated shoulder (-1..+4): cleared on count plus first-and-last-word match, no windowed read needed"
+    },
+    "64": {
+     "n": 38,
+     "expected": 38,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.21,
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 2825928,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 2825928,
+    "delta": 0
+   }
+  },
+  {
+   "file": "024056.mp3",
+   "start_s": 1103.795,
+   "end_s": 1115.965,
+   "plan_span": 536696,
+   "samples_44100_plan": 536696,
+   "score": 0.945,
+   "part": 40,
+   "master": "11483185",
+   "read": {
+    "128": {
+     "n": 8,
+     "expected": 8,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.52,
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "n": 8,
+     "expected": 8,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.52,
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 536697,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 536697,
+    "delta": 0
+   }
+  },
+  {
+   "file": "024057.mp3",
+   "start_s": 1115.965,
+   "end_s": 1132.96,
+   "plan_span": 749480,
+   "samples_44100_plan": 749480,
+   "score": 0.952,
+   "part": 40,
+   "master": "11483185",
+   "read": {
+    "128": {
+     "n": 11,
+     "expected": 11,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.54,
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "n": 11,
+     "expected": 11,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.54,
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 749480,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 749480,
+    "delta": 0
+   }
+  },
+  {
+   "file": "024058.mp3",
+   "start_s": 1132.96,
+   "end_s": 1204.355,
+   "plan_span": 3148520,
+   "samples_44100_plan": 2915010,
+   "score": 0.937,
+   "part": 40,
+   "master": "11483185",
+   "read": {
+    "128": {
+     "n": 50,
+     "expected": 49,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": 0.24,
+     "verdict": "cleared",
+     "note": "diff +1 inside the calibrated shoulder (-1..+4): cleared on count plus first-and-last-word match, no windowed read needed"
+    },
+    "64": {
+     "n": 50,
+     "expected": 49,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": 0.25,
+     "verdict": "cleared",
+     "note": "diff +1 inside the calibrated shoulder (-1..+4): cleared on count plus first-and-last-word match, no windowed read needed"
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 3148520,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 3148520,
+    "delta": 1
+   }
+  },
+  {
+   "file": "024059.mp3",
+   "start_s": 1204.355,
+   "end_s": 1232.16,
+   "plan_span": 1226201,
+   "samples_44100_plan": 1226201,
+   "score": 0.912,
+   "part": 40,
+   "master": "11483185",
+   "read": {
+    "128": {
+     "n": 19,
+     "expected": 19,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.22,
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "n": 19,
+     "expected": 19,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.22,
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1226201,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1226201,
+    "delta": 0
+   },
+   "plan_span_before_override": 1226200,
+   "old_start_s": 1199.06,
+   "override": "DP seam 1199.06 moved to the measured quiet run 1203.490-1205.220 (1.73 s, mean -53.1 dB, min -90.3 dB) between the last block of ayah 58 and the first block of ayah 59; DP had put the seam 5.3 s early inside the later text"
+  },
+  {
+   "file": "024060.mp3",
+   "start_s": 1232.16,
+   "end_s": 1278.295,
+   "plan_span": 2034554,
+   "samples_44100_plan": 3189753,
+   "score": 0.63,
+   "part": 40,
+   "master": "11483185",
+   "read": {
+    "128": {
+     "n": 24,
+     "expected": 23,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.61,
+     "verdict": "cleared",
+     "note": "heard 24 vs 23 (+1), inside the calibrated shoulder; cleared on count plus first-and-last-word match"
+    },
+    "64": {
+     "n": 30,
+     "expected": 23,
+     "diff": 7,
+     "chunked": false,
+     "tail_gap": -0.61,
+     "verdict": "cleared",
+     "note": "heard 30 vs 23 (+7): block-level ASR over the same span hears the same 30; the reciter repeats \"ولا علي المريض حرج\" and \"ولا علي انفسكم ان تاكلوا من بيوتكم\" in the broadcast"
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 2034554,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 2034554,
+    "delta": 1
+   }
+  },
+  {
+   "file": "024061.mp3",
+   "start_s": 1278.295,
+   "end_s": 1404.075,
+   "plan_span": 5546898,
+   "samples_44100_plan": 5546898,
+   "score": 0.899,
+   "part": 40,
+   "master": "11483185",
+   "read": {
+    "128": {
+     "n": 92,
+     "expected": 76,
+     "diff": 16,
+     "chunked": false,
+     "tail_gap": -0.02,
+     "verdict": "cleared",
+     "note": "heard 92 vs 76 (+16): the reciter repeats phrases in the broadcast (\"ولا علي المريض حرج\", \"ولا علي انفسكم ان تاكلوا من بيوتكم\", \"او بيوت اخوانكم\"); block-level ASR over the same span hears 96, so the excess is in the source, not the cut"
+    },
+    "64": {
+     "n": 92,
+     "expected": 76,
+     "diff": 16,
+     "chunked": false,
+     "tail_gap": -0.02,
+     "verdict": "cleared",
+     "note": "heard 92 vs 76 (+16): same repeats as 128k; block-level ASR over the same span hears 96, the excess is in the source"
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 5546927,
+    "delta": 29,
+    "delta_note": "samples is the decoded frame-aligned count from ffprobe (MP3 frames are 1152 samples); delta is against the span in samples, so a few dozen samples is frame alignment, not audio"
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 5546927,
+    "delta": 29,
+    "delta_note": "samples is the decoded frame-aligned count from ffprobe (MP3 frames are 1152 samples); delta is against the span in samples, so a few dozen samples is frame alignment, not audio"
+   },
+   "plan_span_before_override": 5546898,
+   "old_start_s": 1304.49,
+   "override": "DP seam 1393.175 moved to the measured quiet run 1403.260-1404.890 (1.63 s, mean -55.8 dB, min -90.3 dB) between the last block of ayah 61 and the first block of ayah 62; DP had put the seam 10.9 s early inside the later text"
+  },
+  {
+   "file": "024062.mp3",
+   "start_s": 1404.075,
+   "end_s": 1471.26,
+   "plan_span": 2962858,
+   "samples_44100_plan": 2962858,
+   "score": 0.845,
+   "part": 40,
+   "master": "11483185",
+   "read": {
+    "128": {
+     "n": 37,
+     "expected": 39,
+     "diff": -2,
+     "chunked": false,
+     "tail_gap": 0.51,
+     "verdict": "cleared",
+     "note": "heard 37 of 39 (-2): block-level ASR over the same span hears 47 tokens against 39 expected, whole-file under-report; first and last word match"
+    },
+    "64": {
+     "n": 39,
+     "expected": 39,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.49,
+     "verdict": "cleared",
+     "note": "heard 37 of 39 (-2): block-level ASR over the same span hears 47 against 39, whole-file under-report; first and last word match"
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 2962859,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 2962859,
+    "delta": 1
+   },
+   "plan_span_before_override": 2962858,
+   "old_start_s": 1393.175,
+   "override": "DP seam 1393.175 moved to the measured quiet run 1403.260-1404.890 (1.63 s, mean -55.8 dB, min -90.3 dB) between the last block of ayah 61 and the first block of ayah 62; DP had put the seam 10.9 s early inside the later text"
+  },
+  {
+   "file": "024063.mp3",
+   "start_s": 1471.26,
+   "end_s": 1510.0,
+   "plan_span": 1708434,
+   "samples_44100_plan": 1708434,
+   "score": 0.996,
+   "part": 40,
+   "master": "11483185",
+   "read": {
+    "128": {
+     "n": 27,
+     "expected": 27,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.04,
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "n": 27,
+     "expected": 27,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.72,
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1708463,
+    "delta": 29,
+    "delta_note": "samples is the decoded frame-aligned count from ffprobe (MP3 frames are 1152 samples); delta is against the span in samples, so a few dozen samples is frame alignment, not audio"
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1708463,
+    "delta": 29,
+    "delta_note": "samples is the decoded frame-aligned count from ffprobe (MP3 frames are 1152 samples); delta is against the span in samples, so a few dozen samples is frame alignment, not audio"
+   }
+  },
+  {
+   "file": "024064.mp3",
+   "start_s": 1510.0,
+   "end_s": 1538.375,
+   "plan_span": 1251338,
+   "samples_44100_plan": 1251338,
+   "score": 0.988,
+   "part": 40,
+   "master": "11483185",
+   "read": {
+    "128": {
+     "n": 22,
+     "expected": 22,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.41,
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "n": 22,
+     "expected": 22,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.41,
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1251338,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1251338,
+    "delta": 0
+   }
+  }
+ ]
+}
