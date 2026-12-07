@@ -96,12 +96,12 @@
    {
     "file": "011018.mp3",
     "edition": "128",
-    "note": "128k read: count +6 (n 29 vs expected 23), first and last word both matched so no boundary moved; recogniser loop, the pass repeated \"ويقول الاشهاد هؤلا الذين كذبوا\" inside the ayah; heard من, علي, ويقول, الاشهاد, هؤلا for expected ممن, الاشهد, الا, الظلمين"
+    "note": "128k read: count +6 (n 29 vs expected 23), first and last word both matched so no boundary moved; recogniser loop - the transcript is wrong and the audio is fine: the pass repeated \"ويقول الاشهاد هؤلا الذين كذبوا\" inside the ayah; heard من, علي, ويقول, الاشهاد, هؤلا for expected ممن, الاشهد, الا, الظلمين"
    },
    {
     "file": "011018.mp3",
     "edition": "64",
-    "note": "64k read: count +6 (n 29 vs expected 23), first and last word both matched so no boundary moved; recogniser loop, the pass repeated \"ويقول الاشهاد هؤلا الذين كذبوا\" inside the ayah; heard من, علي, ويقول, الاشهاد, هؤلا for expected ممن, الاشهد, الا, الظلمين"
+    "note": "64k read: count +6 (n 29 vs expected 23), first and last word both matched so no boundary moved; recogniser loop - the transcript is wrong and the audio is fine: the pass repeated \"ويقول الاشهاد هؤلا الذين كذبوا\" inside the ayah; heard من, علي, ويقول, الاشهاد, هؤلا for expected ممن, الاشهد, الا, الظلمين"
    },
    {
     "file": "011027.mp3",
@@ -247,6 +247,16 @@
     "file": "011053.mp3",
     "edition": "64",
     "note": "64k read: count +1 (n 16 vs expected 15), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, هود for expected يهود"
+   },
+   {
+    "file": "011056.mp3",
+    "edition": "128",
+    "note": "128k read: count +6 (n 24 vs expected 18); windowed read of the last 10 s heard \"ان ربي علي صراط مستقيم\" - the ayah's own closing words are in the file; the whole-file pass ended on \"بسيطه\", a mis-recognition at the same place, so the +6 is the pass, not the cut"
+   },
+   {
+    "file": "011056.mp3",
+    "edition": "64",
+    "note": "64k read: count +6 (n 24 vs expected 18); windowed read of the last 10 s heard \"ان ربي علي صراط مستقيم\" - the ayah's own closing words are in the file; the whole-file pass ended on a different word there, so the +6 is the pass, not the cut"
    },
    {
     "file": "011061.mp3",
@@ -474,6 +484,11 @@
     "note": "64k read: count -1 (n 17 vs expected 18), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard خالدين, مادامه, السماوات, عطاا, مجذود for expected خلدين, ما, دامت, السموت, عطا"
    },
    {
+    "file": "011109.mp3",
+    "edition": "128",
+    "note": "128k read: count +1 (n 21 vs expected 20); windowed read of the last 10 s heard \"غير منقوس\" for غير منقوص - the same closing word with ق heard for ص; the ayah ends inside the file, so the +1 is a recogniser form, not a lost tail"
+   },
+   {
     "file": "011111.mp3",
     "edition": "64",
     "note": "64k read: count +1 (n 11 vs expected 10), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge (words measured on the 128k read of the same audio); heard كل, ليوفياهم, اعمالهم for expected كلا, ليوفينهم, اعملهم"
@@ -497,36 +512,21 @@
     "file": "011116.mp3",
     "edition": "64",
     "note": "64k read: count +3 (n 29 vs expected 26), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard فلو, لا, من, الو, ان for expected فلولا, اولوا, ممن, انجينا, واتبع"
-   }
-  ],
-  "unsettled": [
-   {
-    "file": "011056.mp3",
-    "edition": "128",
-    "note": "first word matched; last word heard \"بسيطه\" against \"مستقيم\" and the word count is +0, but the tail was not read separately - not adjudicated"
-   },
-   {
-    "file": "011056.mp3",
-    "edition": "64",
-    "note": "first word matched; last word heard \"بسيطه\" against \"مستقيم\" and the word count is +0, but the tail was not read separately - not adjudicated"
-   },
-   {
-    "file": "011109.mp3",
-    "edition": "128",
-    "note": "first word matched; last word heard \"قوس\" against \"منقوص\", a truncation the recogniser makes, and the count is +0, but the tail was not read separately - not adjudicated"
    },
    {
     "file": "011122.mp3",
     "edition": "128",
-    "note": "first word matched; last word heard \"تظرون\" against \"منتظرون\", a truncated form, count 0, tail not read separately - not adjudicated"
+    "note": "128k read: count +2 (n 5 vs expected 3); windowed read of the last 10 s heard \"وان تظروا اننا من تظرون\" for وانتظروا انا منتظرون - the closing word is in the file, split by the recogniser; the +2 is token splitting, not a boundary"
    },
    {
     "file": "011122.mp3",
     "edition": "64",
-    "note": "first word matched; last word heard \"تظرون\" against \"منتظرون\", a truncated form, count 0, tail not read separately - not adjudicated"
+    "note": "64k read: count +2 (n 5 vs expected 3); windowed read of the last 10 s heard the same split form \"من تظرون\" for منتظرون; the closing word is in the file, so the +2 is token splitting, not a boundary"
    }
   ],
-  "verdict_rule": "clean means the count matched (diff 0) and both edges matched; a moved count is cleared with its reason, or unsettled when it was not adjudicated"
+  "unsettled": [],
+  "verdict_rule": "clean means the count matched (diff 0) and both edges matched; a moved count is cleared with its reason, or unsettled when it was not adjudicated",
+  "unsettled_note": "none: the five that stood at the first push were closed by windowed tail reads"
  },
  "files": [
   {
@@ -1663,7 +1663,7 @@
      "chunked": false,
      "tail_gap": -0.14,
      "verdict": "cleared",
-     "note": "128k read: count +6 (n 29 vs expected 23), first and last word both matched so no boundary moved; recogniser loop, the pass repeated \"ويقول الاشهاد هؤلا الذين كذبوا\" inside the ayah; heard من, علي, ويقول, الاشهاد, هؤلا for expected ممن, الاشهد, الا, الظلمين",
+     "note": "128k read: count +6 (n 29 vs expected 23), first and last word both matched so no boundary moved; recogniser loop - the transcript is wrong and the audio is fine: the pass repeated \"ويقول الاشهاد هؤلا الذين كذبوا\" inside the ayah; heard من, علي, ويقول, الاشهاد, هؤلا for expected ممن, الاشهد, الا, الظلمين",
      "exp_first": "ومن",
      "exp_last": "الظلمين",
      "n": 29,
@@ -1679,7 +1679,7 @@
      "chunked": false,
      "tail_gap": -0.14,
      "verdict": "cleared",
-     "note": "64k read: count +6 (n 29 vs expected 23), first and last word both matched so no boundary moved; recogniser loop, the pass repeated \"ويقول الاشهاد هؤلا الذين كذبوا\" inside the ayah; heard من, علي, ويقول, الاشهاد, هؤلا for expected ممن, الاشهد, الا, الظلمين",
+     "note": "64k read: count +6 (n 29 vs expected 23), first and last word both matched so no boundary moved; recogniser loop - the transcript is wrong and the audio is fine: the pass repeated \"ويقول الاشهاد هؤلا الذين كذبوا\" inside the ayah; heard من, علي, ويقول, الاشهاد, هؤلا for expected ممن, الاشهد, الا, الظلمين",
      "exp_first": "ومن",
      "exp_last": "الظلمين",
      "n": 29,
@@ -3980,8 +3980,8 @@
      "ok_last": false,
      "chunked": false,
      "tail_gap": -21.37,
-     "verdict": "unsettled",
-     "note": "first word matched; last word heard \"بسيطه\" against \"مستقيم\" and the word count is +0, but the tail was not read separately - not adjudicated",
+     "verdict": "cleared",
+     "note": "128k read: count +6 (n 24 vs expected 18); windowed read of the last 10 s heard \"ان ربي علي صراط مستقيم\" - the ayah's own closing words are in the file; the whole-file pass ended on \"بسيطه\", a mis-recognition at the same place, so the +6 is the pass, not the cut",
      "exp_first": "اني",
      "exp_last": "مستقيم",
      "n": 24,
@@ -3996,8 +3996,8 @@
      "ok_last": false,
      "chunked": false,
      "tail_gap": -18.37,
-     "verdict": "unsettled",
-     "note": "first word matched; last word heard \"بسيطه\" against \"مستقيم\" and the word count is +0, but the tail was not read separately - not adjudicated",
+     "verdict": "cleared",
+     "note": "64k read: count +6 (n 24 vs expected 18); windowed read of the last 10 s heard \"ان ربي علي صراط مستقيم\" - the ayah's own closing words are in the file; the whole-file pass ended on a different word there, so the +6 is the pass, not the cut",
      "exp_first": "اني",
      "exp_last": "مستقيم",
      "n": 24,
@@ -7213,8 +7213,8 @@
      "ok_last": false,
      "chunked": false,
      "tail_gap": -0.3,
-     "verdict": "unsettled",
-     "note": "first word matched; last word heard \"قوس\" against \"منقوص\", a truncation the recogniser makes, and the count is +0, but the tail was not read separately - not adjudicated",
+     "verdict": "cleared",
+     "note": "128k read: count +1 (n 21 vs expected 20); windowed read of the last 10 s heard \"غير منقوس\" for غير منقوص - the same closing word with ق heard for ص; the ayah ends inside the file, so the +1 is a recogniser form, not a lost tail",
      "exp_first": "فلا",
      "exp_last": "منقوص",
      "n": 21,
@@ -8006,8 +8006,8 @@
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.3,
-     "verdict": "unsettled",
-     "note": "first word matched; last word heard \"تظرون\" against \"منتظرون\", a truncated form, count 0, tail not read separately - not adjudicated",
+     "verdict": "cleared",
+     "note": "128k read: count +2 (n 5 vs expected 3); windowed read of the last 10 s heard \"وان تظروا اننا من تظرون\" for وانتظروا انا منتظرون - the closing word is in the file, split by the recogniser; the +2 is token splitting, not a boundary",
      "exp_first": "وانتظروا",
      "exp_last": "منتظرون",
      "n": 5,
@@ -8022,8 +8022,8 @@
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.3,
-     "verdict": "unsettled",
-     "note": "first word matched; last word heard \"تظرون\" against \"منتظرون\", a truncated form, count 0, tail not read separately - not adjudicated",
+     "verdict": "cleared",
+     "note": "64k read: count +2 (n 5 vs expected 3); windowed read of the last 10 s heard the same split form \"من تظرون\" for منتظرون; the closing word is in the file, so the +2 is token splitting, not a boundary",
      "exp_first": "وانتظروا",
      "exp_last": "منتظرون",
      "n": 5,
