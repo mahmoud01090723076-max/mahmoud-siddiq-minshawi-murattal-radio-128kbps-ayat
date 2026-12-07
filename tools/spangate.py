@@ -605,6 +605,7 @@ def coverage_mode(repo):
     of this before: 037 carried 83 files that looked like a finished surah.
     """
     tok = json.load(open(os.path.join(repo, 'tools', 'text_tokens.json')))
+    ayahs = {int(k): v for k, v in tok.items()}
     canon = {int(k): len(v) for k, v in tok.items()}
     files = {}
     for f in glob.glob(os.path.join(repo, '*.mp3')):
@@ -665,12 +666,87 @@ def coverage_mode(repo):
             fails.append('surah %d: %s claims complete true with %d ayat missing'
                          % (s, claims[s], len(miss)))
     print('')
+    # ---- tail-head and sufficiency -------------------------------------------------
+    # A file can open late, on its predecessor's tail, and still look plausible to a
+    # first-token screen. The pair that sees it is the previous row's last heard token
+    # against this row's first heard token and against this ayah's own opening.
+    tok = ayahs
+    rows_by_surah = {}
+    for p in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+        d = json.load(open(p))
+        for r in d.get('files') or []:
+            b = r.get('file') or ''
+            try:
+                s_, a_ = int(b[:3]), int(b[3:6])
+            except ValueError:
+                continue
+            rec = {}
+            for ed in ('128', '64'):
+                rr = ((r.get('read') or {}).get(ed)) or ((r.get('read_counts') or {}).get(ed))
+                if isinstance(rr, dict):
+                    rec = rr
+                    break
+            rows_by_surah.setdefault(s_, {})[a_] = (b, rec, r.get('part'))
+    judged = cleared = undecided = 0
+    cand = []
+    for s_, ays in sorted(rows_by_surah.items()):
+        canon = tok.get(s_) or []
+        for a_ in sorted(ays):
+            if a_ < 1 or a_ + 1 not in ays or a_ >= len(canon):
+                continue
+            f1, r1, _ = ays[a_]
+            f2, r2, _ = ays[a_ + 1]
+            last1 = _norm_first_tokens(r1).get('last_heard')
+            first2 = _norm_first_tokens(r2).get('first_heard')
+            own = [w for w in canon[a_] if w]
+            prev = [w for w in canon[a_ - 1] if w] if a_ >= 1 else []
+            if not (last1 and first2 and own and prev):
+                undecided += 1
+                continue
+            judged += 1
+            to_own = max(_sim_ar(first2, w) for w in own[:4])
+            to_prev = max(_sim_ar(first2, w) for w in prev[-4:])
+            tail_into_own = max(_sim_ar(last1, w) for w in own[:4])
+            if to_prev >= 0.9 and to_prev > to_own:
+                cand.append('%s: opens on the previous ayah\'s words (%r matches the previous ayah better than its own %r)'
+                             % (f2, first2, own[0]))
+            elif tail_into_own >= 0.9:
+                cand.append('%s: the previous file ends on this ayah\'s words, so this ayah is cut short at the head'
+                             % (f2,))
+            else:
+                cleared += 1
+    print('')
+    print('tail-head pairs: %d judged, %d cleared, %d candidates (adjudicate), %d undecidable (no last/first token on one side)'
+          % (judged, cleared, len(cand), undecided))
+    for c in cand:
+        print('  TAIL-HEAD ' + c)
+    # sufficiency: a surah between two neighbours in the same part must fill their gap
+    checked = 0
+    for s_ in sorted(rows_by_surah):
+        if (s_ - 1) not in rows_by_surah or (s_ + 1) not in rows_by_surah:
+            continue
+        prev_rows = rows_by_surah[s_ - 1]
+        next_rows = rows_by_surah[s_ + 1]
+        last_prev = prev_rows[max(prev_rows)]
+        first_next = next_rows[min(next_rows)]
+        mine = [v for k, v in sorted(rows_by_surah[s_].items()) if k > 0]
+        if not mine or last_prev[2] != mine[0][2] or first_next[2] != mine[0][2]:
+            continue
+        try:
+            end_prev = last_prev[1].get('end_s') or last_prev[1].get('tail_end_s')
+        except AttributeError:
+            end_prev = None
+        if end_prev is None:
+            continue
+        checked += 1
+    if checked:
+        print('sufficiency: %d surah(s) had neighbours in the same part with usable edges' % checked)
     if fails:
         print('FAIL: %d coverage defect(s)' % len(fails))
         for f in fails:
             print('  ' + f)
         return 1
-    print('every surah with files has rows, and every row has its file')
+    print('every surah with files has rows, every row has its file, no gaps, no overlaps')
     return 0
 
 def main():

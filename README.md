@@ -75,3 +75,8 @@ The masters are 48000 Hz from misrquran.gov.eg.
 33. A surah table is proved by arithmetic, not by the envelope: its files must
     fill the gap between the previous surah's last row end and the next surah's
     first row start, with nothing missing and nothing counted twice.
+
+34. A check that screens a fraction must FAIL or PRINT THE FRACTION. It may
+    never pass quietly on a subset. The 70.6 percent, the 71 "unscreenable"
+    tables and the 3,176 screened rows were one defect three times: a check that
+    silently narrowed its own input and reported the narrow result as the whole.
