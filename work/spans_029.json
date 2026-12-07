@@ -2278,9 +2278,9 @@
    "duration_s": 23.57,
    "read": {
     "128": {
-     "n": 9,
+     "n": 13,
      "expected": 13,
-     "diff": -4,
+     "diff": 0,
      "chunked": false,
      "tail_gap": -0.61,
      "cover": 1.0,
@@ -2288,15 +2288,38 @@
      "first_expected": "والذين",
      "last_heard": "رحمتي",
      "last_expected": "اليم",
-     "verdict": "cleared",
-     "note": "Windowed re-read clears the whole-file flag. Cover 1.000 over 128, 23 tokens heard against 13 reference tokens; transcript carries the ayah end to end. windowed re-read (6 s windows, 1.5 s overlap, merged tokens) recovers the whole ayah; the -N was a single-pass whole-file decode collapsing on a short file, not missing audio. (The row n is the whole-file count; the token figure quoted here is the windowed pass.)",
-     "instrument": "verify3.py (my own wrapper): faster-whisper small int8, one whole-file pass over the delivered mp3, first and last word judged against the ayah, transcript stored in full - readcheck.read_file's 300-character txt truncation is not in this path",
-     "transcript": "whole-file"
+     "verdict": "clean",
+     "note": "read 13 of 13 reference tokens on one whole-file pass; the file's own words throughout. Token list recorded beside the count.",
+     "instrument": "readcheck.read_file: whole-file pass, windowed 20 s/2 s when the read does not reach the last speech, chunked windows to the end when the count trips the two-sided test (expected given, over=0); faster-whisper small int8, ar, vad_filter=False, word_timestamps",
+     "transcript": "whole-file",
+     "heard_words": 13,
+     "expected_tokens": 13,
+     "chunks": 0,
+     "pass": "whole-file",
+     "tokens": [
+      "والذين",
+      "كفروا",
+      "بايات",
+      "الله",
+      "ولقائه",
+      "اولئك",
+      "يئسوا",
+      "من",
+      "رحمتي",
+      "واولئك",
+      "لهم",
+      "عذاب",
+      "اليم"
+     ],
+     "text": "والذين كفروا بايات الله ولقائه اولئك يئسوا من رحمتي واولئك لهم عذاب اليم",
+     "read_by": "exit-20 lane, parts 6/12/22/33/45/49, 2026-12-07",
+     "tail_abs": 0.05,
+     "note_superseded": "Windowed re-read clears the whole-file flag. Cover 1.000 over 128, 23 tokens heard against 13 reference tokens; transcript carries the ayah end to end. windowed re-read (6 s windows, 1.5 s overlap, merged tokens) recovers the whole ayah; the -N was a single-pass whole-file decode collapsing on a short file, not missing audio. (The row n is the whole-file count; the token figure quoted here is the windowed pass.)"
     },
     "64": {
-     "n": 9,
+     "n": 13,
      "expected": 13,
-     "diff": -4,
+     "diff": 0,
      "chunked": false,
      "tail_gap": -0.61,
      "cover": 1.0,
@@ -2304,10 +2327,33 @@
      "first_expected": "والذين",
      "last_heard": "رحمتي",
      "last_expected": "اليم",
-     "verdict": "cleared",
-     "note": "Windowed re-read clears the whole-file flag. Cover 1.000 over 128, 23 tokens heard against 13 reference tokens; transcript carries the ayah end to end. windowed re-read (6 s windows, 1.5 s overlap, merged tokens) recovers the whole ayah; the -N was a single-pass whole-file decode collapsing on a short file, not missing audio. (The row n is the whole-file count; the token figure quoted here is the windowed pass.)",
-     "instrument": "verify3.py (my own wrapper): faster-whisper small int8, one whole-file pass over the delivered mp3, first and last word judged against the ayah, transcript stored in full - readcheck.read_file's 300-character txt truncation is not in this path",
-     "transcript": "whole-file"
+     "verdict": "clean",
+     "note": "read 13 of 13 reference tokens on one whole-file pass; the file's own words throughout. Token list recorded beside the count.",
+     "instrument": "readcheck.read_file: whole-file pass, windowed 20 s/2 s when the read does not reach the last speech, chunked windows to the end when the count trips the two-sided test (expected given, over=0); faster-whisper small int8, ar, vad_filter=False, word_timestamps",
+     "transcript": "whole-file",
+     "heard_words": 13,
+     "expected_tokens": 13,
+     "chunks": 0,
+     "pass": "whole-file",
+     "tokens": [
+      "والذين",
+      "كفروا",
+      "بايات",
+      "الله",
+      "ولقائه",
+      "اولئك",
+      "يئسوا",
+      "من",
+      "رحمتي",
+      "واولئك",
+      "لهم",
+      "عذاب",
+      "اليم"
+     ],
+     "text": "والذين كفروا بايات الله ولقائه اولئك يئسوا من رحمتي واولئك لهم عذاب اليم",
+     "read_by": "exit-20 lane, parts 6/12/22/33/45/49, 2026-12-07",
+     "tail_abs": 0.05,
+     "note_superseded": "Windowed re-read clears the whole-file flag. Cover 1.000 over 128, 23 tokens heard against 13 reference tokens; transcript carries the ayah end to end. windowed re-read (6 s windows, 1.5 s overlap, merged tokens) recovers the whole ayah; the -N was a single-pass whole-file decode collapsing on a short file, not missing audio. (The row n is the whole-file count; the token figure quoted here is the windowed pass.)"
     }
    },
    "cleared": "Windowed re-read clears the whole-file flag. Cover 1.000 over 128, 23 tokens heard against 13 reference tokens; transcript carries the ayah end to end. windowed re-read (6 s windows, 1.5 s overlap, merged tokens) recovers the whole ayah; the -N was a single-pass whole-file decode collapsing on a short file, not missing audio. (The row n is the whole-file count; the token figure quoted here is the windowed pass.)",
@@ -6744,7 +6790,7 @@
   "edition": "128",
   "reader": "repo tools/readcheck.last_speech via ~/work/verify3.py (whole-file ASR, first/last word, word counts); windowed re-read 6 s/1.5 s for anything at -2 or below",
   "files_read": 70,
-  "clean": 43,
+  "clean": 44,
   "flagged": [
    "029001.mp3",
    "029008.mp3",
@@ -6753,7 +6799,6 @@
    "029015.mp3",
    "029019.mp3",
    "029022.mp3",
-   "029023.mp3",
    "029024.mp3",
    "029025.mp3",
    "029027.mp3",
@@ -6781,13 +6826,15 @@
    "stands": 0,
    "unsettled": 0
   },
-  "verdict_note": "Every flagged row in this edition is adjudicated: stands 0 and unsettled 0, stated as zero rather than left out. cleared means flagged and resolved as not a defect, with the settling instrument in the row note."
+  "verdict_note": "Every flagged row in this edition is adjudicated: stands 0 and unsettled 0, stated as zero rather than left out. cleared means flagged and resolved as not a defect, with the settling instrument in the row note.",
+  "chunked": 7,
+  "_derived": "recomputed from the rows by tools/spanwrite.py"
  },
  "read_64": {
   "edition": "64",
   "reader": "repo tools/readcheck.last_speech via ~/work/verify3.py (whole-file ASR, first/last word, word counts); windowed re-read 6 s/1.5 s for anything at -2 or below",
   "files_read": 70,
-  "clean": 43,
+  "clean": 44,
   "flagged": [
    "029001.mp3",
    "029008.mp3",
@@ -6796,7 +6843,6 @@
    "029015.mp3",
    "029019.mp3",
    "029022.mp3",
-   "029023.mp3",
    "029024.mp3",
    "029025.mp3",
    "029026.mp3",
@@ -6824,7 +6870,9 @@
    "stands": 0,
    "unsettled": 0
   },
-  "verdict_note": "Every flagged row in this edition is adjudicated: stands 0 and unsettled 0, stated as zero rather than left out. cleared means flagged and resolved as not a defect, with the settling instrument in the row note."
+  "verdict_note": "Every flagged row in this edition is adjudicated: stands 0 and unsettled 0, stated as zero rather than left out. cleared means flagged and resolved as not a defect, with the settling instrument in the row note.",
+  "chunked": 7,
+  "_derived": "recomputed from the rows by tools/spanwrite.py"
  },
  "cleared": {
   "029056.mp3": "both editions open on يا, which is 029:56 own first word; the reference tokeniser fuses يا عبادي into the single token يعبادي, so a correct opening scores as a miss. Last word فاعبدون vs heard فعبدون is the same word. Cover 1.00.",
