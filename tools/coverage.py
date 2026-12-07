@@ -1784,6 +1784,33 @@ def gate(repo):
               % len(_int_bad))
         print('   first: %s' % '; '.join('%s %s [%s] %d of %d, %d short' % x for x in _int_bad[:8]))
         rc = rc or 39
+    # exit 40: A READ WHOSE METHOD IS NOT RECORDED IS COULD-NOT-CHECK PROVENANCE, NOT A PASS. A block that says
+    # "unknown" in its transcript field has not told the gate what produced the count, so the count cannot be
+    # read as a claim about the audio. The rows are counted and left red; nothing is migrated to satisfy this,
+    # because a row whose method is missing needs its method recorded, not its verdict changed.
+    _meth_unknown, _meth_pos = [], 0
+    for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+        d40 = json.load(open(tbl))
+        if d40.get('retired'):
+            continue
+        for r40 in d40.get('files') or []:
+            for ed in ('128', '64'):
+                b40 = row_block(r40, ed)
+                if not isinstance(b40, dict) or not b40:
+                    continue
+                t40 = b40.get('transcript')
+                if isinstance(t40, str) and t40.strip().lower() == 'unknown':
+                    _meth_unknown.append((os.path.basename(tbl), r40.get('file'), ed, b40.get('verdict')))
+                    if b40.get('verdict') in GOOD_SET:
+                        _meth_pos += 1
+    print('GATE %s exit 40: read method not recorded - %d row-edition(s) name "unknown" as the method that '
+          'produced their count; %d of them carry a positive verdict, %d carry no positive verdict and are '
+          'could-not-check provenance' % ('FAIL' if _meth_unknown else 'ok', len(_meth_unknown), _meth_pos,
+                                          len(_meth_unknown) - _meth_pos))
+    if _meth_unknown:
+        print('   no migration: a row whose method is missing needs the method recorded, not its verdict moved')
+        print('   first: %s' % '; '.join('%s %s [%s] %s' % x for x in _meth_unknown[:8]))
+        rc = rc or 40
     # exit 31: a gate protects the tree; nothing protects the reading. The pre-push hook refuses the unfixed
     # reference, but a worker can grade a whole surah range against that file and push no rows at all, which
     # is what happened to 086-114. So a table that names the reference it was graded against must name its
