@@ -1,0 +1,52 @@
+{
+ "surah": "073",
+ "ayah": "20",
+ "part": 66,
+ "ref": "11483226",
+ "master": "11483226",
+ "grid_s": 0.45,
+ "note": "073:20 was never cut into the delivered mushaf: map.json puts 073:1-19 in part 65 and 073:20-078:40 in part 66, so the 073 branch built from part 65 closed at 073019. The audio is in part 66.",
+ "start_s": 12.175,
+ "end_s": 124.015,
+ "boundary_note": "start 12.175 is the midpoint of the quiet run after the part opening (isti adha 0.7-5.56 and session basmala 7.13-11.14, both dropped); end 124.015 is the midpoint of the quiet run before 074s basmala, and the existing 074000 already starts at 124.015, so it needs no change.",
+ "ayah_tokens": 78,
+ "read": {
+  "edition": "128",
+  "files_read": 1,
+  "method": "whole-file ASR then a forced windowed read (18 s windows, 1 s overlap, longest-overlap merge), coverage judged against the file last speech end",
+  "whole_file": {
+   "words": 82,
+   "diff": 4,
+   "first_ok": true,
+   "last_ok": true,
+   "tail_gap": -0.09
+  },
+  "windowed": {
+   "words": 79,
+   "diff": 1,
+   "windows": 7,
+   "covered_to": 111.0,
+   "last_speech": 110.91
+  },
+  "flagged_note": "the whole-file read runs 4 words long",
+  "verdict": "clean: opens on the ayah first word, ends on its last, windowed count +1 against 78 tokens"
+ },
+ "files": [
+  {
+   "file": "073020.mp3",
+   "start_s": 12.175,
+   "end_s": 124.015,
+   "samples_44100_plan": 4932144,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 4932144,
+    "delta": 0,
+    "heard_words": 79,
+    "want_tokens": 78,
+    "diff": 1
+   }
+  }
+ ]
+}
