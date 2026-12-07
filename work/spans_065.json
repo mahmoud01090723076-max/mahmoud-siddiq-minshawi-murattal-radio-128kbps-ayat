@@ -1,0 +1,542 @@
+{
+ "surah": "065",
+ "part": 64,
+ "ref": "11483221",
+ "master": "11483221",
+ "grid_s": 0.45,
+ "note": "boundaries are midpoints of measured quiet runs; gap_used_s is the quiet-run width the block splitter needed (0.8 is the default, below that the part was split at shorter pauses) | measured head and tail of part 64: isti adha 0.67-5.43, basmala 7.30-11.43, 065:1 at 14.03-27.36 (يا أيها النبي إذا طلقتم النساء فطلقوهن لعدتهن); last speech under the 067 boundary 825.15-837.52 = 066:12 (ومريم ابنت عمران ... وكانت من القانتين), then the 067 basmala at 838.91. Master 1744.909 s against the map's 1744.920 s, 11 ms under. The title-derived range is correct at both ends.",
+ "split_edges": [],
+ "dropped_opening": [
+  {
+   "block": [
+    0.67,
+    5.43
+   ],
+   "heard": "اعوذ بالله من الشيطان الرجيم",
+   "isti": 1.0,
+   "basm": 0.65
+  }
+ ],
+ "files": [
+  {
+   "file": "065000.mp3",
+   "start_s": 6.365,
+   "end_s": 12.73,
+   "plan_span": 280697,
+   "samples_44100_plan": 280697,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 280697,
+    "delta": 0,
+    "heard_words": 4,
+    "want_tokens": 4,
+    "diff": 0
+   },
+   "start_sample_48000": 305520,
+   "end_sample_48000": 611040,
+   "samples_48000": 305520,
+   "read_counts": {
+    "128": {
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.94,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 04:04-04:12); counted from the normalised token list of the whole-file transcript, never from the archived text field",
+     "transcript": "whole-file",
+     "first_heard": "بسم",
+     "first_expected": "بسم",
+     "last_heard": "الرحيم",
+     "last_expected": "الرحيم",
+     "token_source": "tokens taken from the stored whole-file transcript of this row, not from the reference"
+    }
+   }
+  },
+  {
+   "file": "065001.mp3",
+   "start_s": 12.73,
+   "end_s": 74.235,
+   "plan_span": 2712371,
+   "samples_44100_plan": 2712371,
+   "score": 0.994,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 2712371,
+    "delta": 0,
+    "heard_words": 42,
+    "want_tokens": 41,
+    "diff": 1
+   },
+   "start_sample_48000": 611040,
+   "end_sample_48000": 3563280,
+   "samples_48000": 2952240,
+   "read_counts": {
+    "128": {
+     "heard_words": 42,
+     "expected_tokens": 41,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": 0.19,
+     "verdict": "cleared",
+     "note": "يايها heard as يا + أيها; النسا فطلقوهن لعدتهن واحصوا العده heard as النساء فطلقوه لعدته وأحصل عدة; بفحشه heard as بفاحشة",
+     "instrument": "verify5.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 04:04-04:12); counted from the normalised token list of the whole-file transcript, never from the archived text field",
+     "transcript": "whole-file",
+     "first_heard": "يا",
+     "first_expected": "يايها",
+     "last_heard": "أمرأ",
+     "last_expected": "امرا",
+     "token_source": "tokens taken from the stored whole-file transcript of this row, not from the reference"
+    }
+   }
+  },
+  {
+   "file": "065002.mp3",
+   "start_s": 74.235,
+   "end_s": 118.365,
+   "plan_span": 1946132,
+   "samples_44100_plan": 1946132,
+   "score": 0.992,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1946133,
+    "delta": 1,
+    "heard_words": 30,
+    "want_tokens": 30,
+    "diff": 0
+   },
+   "start_sample_48000": 3563280,
+   "end_sample_48000": 5681520,
+   "samples_48000": 2118240,
+   "read_counts": {
+    "128": {
+     "heard_words": 30,
+     "expected_tokens": 30,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.12,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 04:04-04:12); counted from the normalised token list of the whole-file transcript, never from the archived text field",
+     "transcript": "whole-file",
+     "first_heard": "فإذا",
+     "first_expected": "فاذا",
+     "last_heard": "مخرج",
+     "last_expected": "مخرجا",
+     "token_source": "tokens taken from the stored whole-file transcript of this row, not from the reference"
+    }
+   }
+  },
+  {
+   "file": "065003.mp3",
+   "start_s": 118.365,
+   "end_s": 142.735,
+   "plan_span": 1074718,
+   "samples_44100_plan": 1074718,
+   "score": 0.993,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1074717,
+    "delta": -1,
+    "heard_words": 21,
+    "want_tokens": 21,
+    "diff": 0
+   },
+   "start_sample_48000": 5681520,
+   "end_sample_48000": 6851280,
+   "samples_48000": 1169760,
+   "read_counts": {
+    "128": {
+     "heard_words": 21,
+     "expected_tokens": 21,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.19,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 04:04-04:12); counted from the normalised token list of the whole-file transcript, never from the archived text field",
+     "transcript": "whole-file",
+     "first_heard": "ويرزقه",
+     "first_expected": "ويرزقه",
+     "last_heard": "قدر",
+     "last_expected": "قدرا",
+     "token_source": "tokens taken from the stored whole-file transcript of this row, not from the reference"
+    }
+   }
+  },
+  {
+   "file": "065004.mp3",
+   "start_s": 142.735,
+   "end_s": 184.425,
+   "plan_span": 1838529,
+   "samples_44100_plan": 1838529,
+   "score": 0.942,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1838529,
+    "delta": 0,
+    "heard_words": 27,
+    "want_tokens": 28,
+    "diff": -1
+   },
+   "start_sample_48000": 6851280,
+   "end_sample_48000": 8852400,
+   "samples_48000": 2001120,
+   "read_counts": {
+    "128": {
+     "heard_words": 27,
+     "expected_tokens": 28,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": -0.46,
+     "verdict": "cleared",
+     "note": "والي heard as واللائي; المحيض heard as المحيظ; فعدتهن ثلثه heard as فعدتهم ثلاثة; والي heard as واللائي; واولت heard as وأولات; اجلهن heard as أجلهم; حملهن heard as حملهم; يتق heard as يتقي; يجعل+له heard as يجعله",
+     "instrument": "verify5.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 04:04-04:12); counted from the normalised token list of the whole-file transcript, never from the archived text field",
+     "transcript": "whole-file",
+     "first_heard": "واللائي",
+     "first_expected": "والي",
+     "last_heard": "يسرأ",
+     "last_expected": "يسرا",
+     "token_source": "tokens taken from the stored whole-file transcript of this row, not from the reference"
+    }
+   }
+  },
+  {
+   "file": "065005.mp3",
+   "start_s": 184.425,
+   "end_s": 203.86,
+   "plan_span": 857083,
+   "samples_44100_plan": 857083,
+   "score": 0.972,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 857084,
+    "delta": 1,
+    "heard_words": 14,
+    "want_tokens": 14,
+    "diff": 0
+   },
+   "start_sample_48000": 8852400,
+   "end_sample_48000": 9785280,
+   "samples_48000": 932880,
+   "read_counts": {
+    "128": {
+     "heard_words": 14,
+     "expected_tokens": 14,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.37,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 04:04-04:12); counted from the normalised token list of the whole-file transcript, never from the archived text field",
+     "transcript": "whole-file",
+     "first_heard": "ذلك",
+     "first_expected": "ذلك",
+     "last_heard": "أجراء",
+     "last_expected": "اجرا",
+     "token_source": "tokens taken from the stored whole-file transcript of this row, not from the reference"
+    }
+   }
+  },
+  {
+   "file": "065006.mp3",
+   "start_s": 203.86,
+   "end_s": 259.475,
+   "plan_span": 2452622,
+   "samples_44100_plan": 2452622,
+   "score": 0.976,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 2452655,
+    "delta": 33,
+    "heard_words": 34,
+    "want_tokens": 32,
+    "diff": 2
+   },
+   "start_sample_48000": 9785280,
+   "end_sample_48000": 12454800,
+   "samples_48000": 2669520,
+   "read_counts": {
+    "128": {
+     "heard_words": 34,
+     "expected_tokens": 32,
+     "diff": 2,
+     "chunked": false,
+     "tail_gap": 0.9,
+     "verdict": "cleared",
+     "note": "اسكنوهن heard as أسكنوا + هن; سكنتم heard as سكنت; تضاروهن heard as تضاروا + هن; عليهن heard as عليهم; اولت heard as أولات; عليهن heard as عليهم; حملهن heard as حمله; فاتوهن اجورهن واتمروا heard as فآتوه نأجوره وأتمرو",
+     "instrument": "verify5.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 04:04-04:12); counted from the normalised token list of the whole-file transcript, never from the archived text field",
+     "transcript": "whole-file",
+     "first_heard": "أسكنوا",
+     "first_expected": "اسكنوهن",
+     "last_heard": "أخرى",
+     "last_expected": "اخري",
+     "token_source": "tokens taken from the stored whole-file transcript of this row, not from the reference"
+    }
+   }
+  },
+  {
+   "file": "065007.mp3",
+   "start_s": 259.475,
+   "end_s": 292.47,
+   "plan_span": 1455079,
+   "samples_44100_plan": 1455079,
+   "score": 0.933,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1455080,
+    "delta": 1,
+    "heard_words": 25,
+    "want_tokens": 25,
+    "diff": 0
+   },
+   "start_sample_48000": 12454800,
+   "end_sample_48000": 14038560,
+   "samples_48000": 1583760,
+   "read_counts": {
+    "128": {
+     "heard_words": 25,
+     "expected_tokens": 25,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.05,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 04:04-04:12); counted from the normalised token list of the whole-file transcript, never from the archived text field",
+     "transcript": "whole-file",
+     "first_heard": "لينفق",
+     "first_expected": "لينفق",
+     "last_heard": "وسراء",
+     "last_expected": "يسرا",
+     "token_source": "tokens taken from the stored whole-file transcript of this row, not from the reference"
+    }
+   }
+  },
+  {
+   "file": "065008.mp3",
+   "start_s": 292.47,
+   "end_s": 319.915,
+   "plan_span": 1210325,
+   "samples_44100_plan": 1210325,
+   "score": 0.861,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1210325,
+    "delta": 0,
+    "heard_words": 14,
+    "want_tokens": 14,
+    "diff": 0
+   },
+   "start_sample_48000": 14038560,
+   "end_sample_48000": 15355920,
+   "samples_48000": 1317360,
+   "read_counts": {
+    "128": {
+     "heard_words": 14,
+     "expected_tokens": 14,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.52,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 04:04-04:12); counted from the normalised token list of the whole-file transcript, never from the archived text field",
+     "transcript": "whole-file",
+     "first_heard": "وكأي",
+     "first_expected": "وكاين",
+     "last_heard": "نكرة",
+     "last_expected": "نكرا",
+     "token_source": "tokens taken from the stored whole-file transcript of this row, not from the reference"
+    }
+   }
+  },
+  {
+   "file": "065009.mp3",
+   "start_s": 319.915,
+   "end_s": 329.875,
+   "plan_span": 439236,
+   "samples_44100_plan": 439236,
+   "score": 0.984,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 439236,
+    "delta": 0,
+    "heard_words": 7,
+    "want_tokens": 7,
+    "diff": 0
+   },
+   "start_sample_48000": 15355920,
+   "end_sample_48000": 15834000,
+   "samples_48000": 478080,
+   "read_counts": {
+    "128": {
+     "heard_words": 7,
+     "expected_tokens": 7,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.49,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 04:04-04:12); counted from the normalised token list of the whole-file transcript, never from the archived text field",
+     "transcript": "whole-file",
+     "first_heard": "فذاقت",
+     "first_expected": "فذاقت",
+     "last_heard": "خصراء",
+     "last_expected": "خسرا",
+     "token_source": "tokens taken from the stored whole-file transcript of this row, not from the reference"
+    }
+   }
+  },
+  {
+   "file": "065010.mp3",
+   "start_s": 329.875,
+   "end_s": 352.545,
+   "plan_span": 999746,
+   "samples_44100_plan": 999746,
+   "score": 0.965,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 999747,
+    "delta": 1,
+    "heard_words": 17,
+    "want_tokens": 16,
+    "diff": 1
+   },
+   "start_sample_48000": 15834000,
+   "end_sample_48000": 16922160,
+   "samples_48000": 1088160,
+   "read_counts": {
+    "128": {
+     "heard_words": 17,
+     "expected_tokens": 16,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.29,
+     "verdict": "cleared",
+     "note": "شديدا heard as شديد; ياولي الالبب heard as يا + أولي + الألباب; ذكرا heard as ذكراء",
+     "instrument": "verify5.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 04:04-04:12); counted from the normalised token list of the whole-file transcript, never from the archived text field",
+     "transcript": "whole-file",
+     "first_heard": "أعد",
+     "first_expected": "اعد",
+     "last_heard": "ذكراء",
+     "last_expected": "ذكرا",
+     "token_source": "tokens taken from the stored whole-file transcript of this row, not from the reference"
+    }
+   }
+  },
+  {
+   "file": "065011.mp3",
+   "start_s": 352.545,
+   "end_s": 402.18,
+   "plan_span": 2188904,
+   "samples_44100_plan": 2188904,
+   "score": 0.935,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 2188904,
+    "delta": 0,
+    "heard_words": 36,
+    "want_tokens": 34,
+    "diff": 2
+   },
+   "start_sample_48000": 16922160,
+   "end_sample_48000": 19304640,
+   "samples_48000": 2382480,
+   "read_counts": {
+    "128": {
+     "heard_words": 36,
+     "expected_tokens": 34,
+     "diff": 2,
+     "chunked": false,
+     "tail_gap": -0.1,
+     "verdict": "cleared",
+     "note": "يتلوا heard as يتلو; ايت heard as آيات; مبينت heard as مبينات; الصلحت heard as الصالحات; الظلمت heard as الظلمات; صلحا heard as صالح; جنت heard as جنات + يدخله + جنات; الانهر خلدين heard as الأنهار خالدين; رزقا heard as رزقاء",
+     "instrument": "verify5.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 04:04-04:12); counted from the normalised token list of the whole-file transcript, never from the archived text field",
+     "transcript": "whole-file",
+     "first_heard": "رسولا",
+     "first_expected": "رسولا",
+     "last_heard": "رزقاء",
+     "last_expected": "رزقا",
+     "token_source": "tokens taken from the stored whole-file transcript of this row, not from the reference"
+    }
+   }
+  },
+  {
+   "file": "065012.mp3",
+   "start_s": 402.18,
+   "end_s": 436.5,
+   "plan_span": 1513512,
+   "samples_44100_plan": 1513512,
+   "score": 0.92,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1513512,
+    "delta": 0,
+    "heard_words": 25,
+    "want_tokens": 25,
+    "diff": 0
+   },
+   "start_sample_48000": 19304640,
+   "end_sample_48000": 20952000,
+   "samples_48000": 1647360,
+   "read_counts": {
+    "128": {
+     "heard_words": 25,
+     "expected_tokens": 25,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.52,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 04:04-04:12); counted from the normalised token list of the whole-file transcript, never from the archived text field",
+     "transcript": "whole-file",
+     "first_heard": "اللهم",
+     "first_expected": "الله",
+     "last_heard": "علماء",
+     "last_expected": "علما",
+     "token_source": "tokens taken from the stored whole-file transcript of this row, not from the reference"
+    }
+   }
+  }
+ ],
+ "read": {
+  "edition": "128",
+  "files_read": 13,
+  "clean": 11,
+  "flagged": [
+   "065001.mp3",
+   "065004.mp3"
+  ],
+  "chunked": 0,
+  "method": "whole-file ASR via the repo readcheck; coverage judged against the file's last speech end; word count reconciled with tools/wordcount.py against text_tokens.json",
+  "wordcount_histogram": "-1:1 +0:8 +1:2 +2:2",
+  "count_gate": "flag at diff <= -2; nothing in this surah reaches it"
+ }
+}
