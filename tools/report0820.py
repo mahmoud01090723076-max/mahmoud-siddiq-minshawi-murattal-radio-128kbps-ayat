@@ -20,6 +20,11 @@ def sh(cmd):
     return subprocess.run(cmd, shell=True, capture_output=True, text=True).stdout.strip()
 
 
+print('TABLE AT %s Africa/Cairo, tree at HEAD %s.' % (
+    sh('date "+%Y-%m-%d %H:%M"'), sh('git rev-parse HEAD')))
+print('Every section below describes that commit and no other. If a merge landed after that sha was')
+print('read, the numbers in the later sections belong to the newer tree, which is what the sha is for.')
+print()
 print('1. REMOTE MAIN, from git ls-remote (this clone: %s)' % sh('git rev-parse --short HEAD'))
 for name, repo in (('128k', 'mahmoud-siddiq-minshawi-murattal-radio-128kbps-ayat'),
                    ('64k', 'mahmoud-siddiq-minshawi-murattal-radio-64kbps-ayat')):
@@ -259,6 +264,9 @@ for t, f, ed, n, exp, diff, gap, dur, v in tf:
     print('      %-22s %s [%s] %s heard %s expected %s tail_gap %s file %.3f s' % (t, f, ed, v, n, exp, gap, dur))
 cl = [x for x in tf if x[8] == 'cleared']
 print('   of those, marked CLEARED while the read shows the loop fingerprint: %d' % len(cl))
+print('   status of those rows: reopened, not repaired. Each owner is instructed to move the verdict to')
+print('   unsettled, keep the old clearance in its own field with a reason, and settle on a measured')
+print('   energy pass plus one windowed read. A reader should not read a clearance above as standing.')
 for t, f, ed, n, exp, diff, gap, dur, v in cl:
     print('      %-22s %s [%s] %s vs %s tail_gap %s' % (t, f, ed, n, exp, gap))
 to = spangate.tailout_rows(paths)
@@ -276,3 +284,57 @@ for t, c in by.most_common():
     print('      %-22s %d' % (t, c))
 print('   005-style unexamined rows are outside this class by design: a read that ran and kept no'
       ' evidence is a different fault from a verdict that looks decided.')
+print('   005 (242 row-editions, unexamined) and spans_016 (258 row-editions behind one table-level prose')
+print('   sentence) are the same class arriving by two routes: a read that ran and kept no evidence, and a')
+print('   read whose evidence was compressed into a sentence. Same remedy, a re-read with a per-row record;')
+print('   they should not be counted as two separate gaps.')
+
+print()
+print('9. COVERAGE IN THREE STATES, not two (README 52)')
+print('   measured = the row-edition carries the tokens a boundary test can use (first heard and first')
+print('   expected). recorded not measured = a per-row record exists and those fields are empty; the empty')
+print('   field is the evidence. unrecorded = no per-row record at all.')
+print('   Counted through tools/spangate.py rows_of, the same normaliser the pair test uses, so this')
+print('   denominator is the pair test denominator and not a second one.')
+meas = rec = unr = 0
+per = []
+for p_ in paths:
+    d = json.load(open(p_))
+    m = r_ = u = 0
+    seen = set()
+    for fname, ed, b in spangate.rows_of(d):
+        key = (fname, ed)
+        if key in seen:
+            continue
+        seen.add(key)
+        if b.get('first_heard') and b.get('first_expected'):
+            m += 1
+        else:
+            r_ += 1
+    for r in d.get('files') or []:
+        if not (isinstance(r.get('read'), dict) or isinstance(r.get('read_counts'), dict)):
+            u += 1
+    meas += m
+    rec += r_
+    unr += u
+    per.append((os.path.basename(p_), m, r_, u))
+tot_rows = meas + rec + unr
+print('   row-editions: %d. measured %d (%.1f%%), recorded not measured %d (%.1f%%), unrecorded %d (%.1f%%)'
+      % (tot_rows, meas, 100.0 * meas / tot_rows, rec, 100.0 * rec / tot_rows, unr, 100.0 * unr / tot_rows))
+print('   tables with recorded-not-measured rows: %d of %d' % (sum(1 for x in per if x[2]), len(per)))
+print('   A conversion adds recorded-not-measured rows. It does not move one row into measured.')
+print('   The pair test in section 3 prints a smaller screened count on purpose: it also needs a previous')
+print('   ayah and a parseable file name, so it drops rows this census calls measured. Two definitions,')
+print('   not two measurements of the same thing; do not read the smaller one as missing coverage.')
+print()
+print('10. THE TWO CLASSES FROM THE CLEARED-ROW FINDING, tools/spangate.py')
+uc = spangate.unsound_clear_rows(paths)
+print('   cleared on evidence that the read failed (a phrase heard as nothing, plus a tail gap outside the band): %d' % len(uc))
+for t, f, ed, n, exp, tg, note in uc:
+    print('      %-22s %s [%s] %s vs %s tail_gap %s' % (t, f, ed, n, exp, tg))
+sp_ = spangate.edition_split_rows(paths, 'count')
+ns_ = spangate.edition_split_rows(paths, 'note')
+print('   same file, two editions, different heard count: %d file(s)' % len(sp_))
+print('   same file, two editions, different note text: %d file(s)' % len(ns_))
+print('   both counts are files with two numeric editions, not row-editions; 1,834 files in the tree carry'
+      ' a numeric read in both editions.')
