@@ -1726,5 +1726,52 @@
  "master_refs": {
   "61": "12169441"
  },
- "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured."
+ "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured.",
+ "read_by_edition": {
+  "128": {
+   "edition": "128",
+   "files_read": 25,
+   "clean": 24,
+   "flagged": [
+    "057010.mp3"
+   ],
+   "chunked": 0,
+   "method": "whole-file ASR (faster-whisper small) via readcheck.py last-speech-end coverage read, plus strict_edge letter-level read (extra_head, extra_tail, missing_head, missing_tail, tail_gap), plus word count against the ayah's token count; every file in both editions",
+   "verdicts": {
+    "clean": 24,
+    "cleared": 1,
+    "stands": 0,
+    "unsettled": 0
+   },
+   "flagged_note": "057 is part 61's 057:1-24, cut as one window 943.175-1714.050 of the AAC master 12169441 (remuxed -c:a copy), --surahs 57-57, build tools/pipeline 3e6b437e (128k) / 10b294af (64k), byte-identical trees, grid 0.45 s, 63 blocks for 25 segments. 0 dropped opening blocks: part 61's head scan had already dropped the isti'adha and 055's basmala before this window, and this window opens on the 057 basmala block at 943.97-948.81. Reads: every file whole in both editions, 0 chunked, 0 verdict changes. Strict edge flagged 057010 in the 128 edition only (extra_tail 76): the transcript repeats 'اولئك اعظم درجه من الذين انفقوا من بعد وقاتلوا' three times, which is a recogniser repetition loop, not extra audio - the file's last speech is at 57.12 s of 58.54 s, the repeated phrase is 057010's own middle, and 057011 opens 'من ذا الذي يقرض الله قرضا حسنا', its own ayah. Cleared as a repetition artefact. Word count: no file at -2 or lower in either edition, so no windowed re-read was due and none was done; 057010 is +19 and 057016 +5 in both editions, both over-counts from the same repetition behaviour.",
+   "_source": "128k repo"
+  },
+  "64": {
+   "edition": "64",
+   "files_read": 25,
+   "clean": 24,
+   "flagged": [
+    "057010.mp3"
+   ],
+   "chunked": 0,
+   "method": "whole-file ASR (faster-whisper small) via readcheck.py last-speech-end coverage read, plus strict_edge letter-level read (extra_head, extra_tail, missing_head, missing_tail, tail_gap), plus word count against the ayah's token count; every file in both editions",
+   "verdicts": {
+    "clean": 24,
+    "cleared": 1,
+    "stands": 0,
+    "unsettled": 0
+   },
+   "flagged_note": "057 is part 61's 057:1-24, cut as one window 943.175-1714.050 of the AAC master 12169441 (remuxed -c:a copy), --surahs 57-57, build tools/pipeline 3e6b437e (128k) / 10b294af (64k), byte-identical trees, grid 0.45 s, 63 blocks for 25 segments. 0 dropped opening blocks: part 61's head scan had already dropped the isti'adha and 055's basmala before this window, and this window opens on the 057 basmala block at 943.97-948.81. Reads: every file whole in both editions, 0 chunked, 0 verdict changes. Strict edge flagged 057010 in the 128 edition only (extra_tail 76): the transcript repeats 'اولئك اعظم درجه من الذين انفقوا من بعد وقاتلوا' three times, which is a recogniser repetition loop, not extra audio - the file's last speech is at 57.12 s of 58.54 s, the repeated phrase is 057010's own middle, and 057011 opens 'من ذا الذي يقرض الله قرضا حسنا', its own ayah. Cleared as a repetition artefact. Word count: no file at -2 or lower in either edition, so no windowed re-read was due and none was done; 057010 is +19 and 057016 +5 in both editions, both over-counts from the same repetition behaviour.",
+   "_source": "128k repo"
+  }
+ },
+ "union_conflicts": [
+  {
+   "file": "057010.mp3",
+   "edition": "128",
+   "local": "cleared",
+   "other": "stands",
+   "other_label": "64k repo"
+  }
+ ]
 }
