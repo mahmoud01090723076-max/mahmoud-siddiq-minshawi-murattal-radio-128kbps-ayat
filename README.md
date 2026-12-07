@@ -27,3 +27,21 @@ The masters are 48000 Hz from misrquran.gov.eg.
     A table never takes a name that already exists on main; if the name is
     taken, the table is a slice and its name says which part it came from.
     Every row carries its own surah field regardless of the file name.
+
+25. A converter must detect a read record by SHAPE, not by one key name: n or
+    heard_words present with instrument, verdict and transcript. If a record
+    already names its instrument, skip the row. If the shape is right and the
+    key is old, move it rather than rewriting it. Never write a placeholder over
+    a populated record. c6985f9 replaced 48 tables' populated "read" records
+    with anonymous counts because its test asked only for "read_counts".
+
+26. Instrument strings are not standardised and must not be retro-standardised.
+    A table naming "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file
+    pass)" is telling the truth about which reader ran. A mass rewrite of
+    instrument strings across 105 tables is the same operation that destroyed
+    evidence, and tidiness is not worth the risk. The census accepts any
+    non-empty instrument naming a reader and a pass type and counts the rest as
+    anonymous; future rows use a canonical prefix, past rows keep what they said.
+
+27. The template counter skips empty and null notes explicitly. Rows with no
+    note must never be read as a repeat of one another.
