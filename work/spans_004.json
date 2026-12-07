@@ -3706,7 +3706,7 @@
    "read": {
     "128": {
      "expected": 54,
-     "n": 55,
+     "n": 56,
      "diff": 1,
      "chunked": false,
      "tail_gap": 0.36,
@@ -3719,7 +3719,7 @@
      "last_heard": "الرحيم",
      "first_expected": "حرمت",
      "last_expected": "رحيما",
-     "n_tokens": 57,
+     "n_tokens": 56,
      "tokens": [
       "حرمت",
       "عليكم",
@@ -3732,7 +3732,6 @@
       "الاخ",
       "وبنات",
       "الاخ",
-      "وامهاتكم",
       "وامهاتكم",
       "اللاتي",
       "ارضعنكم",
@@ -3798,7 +3797,21 @@
      "seam_continuous": false,
      "seam_tail_voiced_frames": 0,
      "seam_head_voiced_frames": 0,
-     "seam_boundary_s": 561.145
+     "seam_boundary_s": 561.145,
+     "repair_rule188": {
+      "rule": "the reference token sequence per ayah decides which reference token each read token belongs to, applied at the duplicated pair only, the read left as heard everywhere else: reference holds the pair adjacently -> untouched; same length with two different reference forms -> both relabelled from the reference; reference holds the token once -> the second copy deleted; reference holds no such token but a fused word contains it -> the two read tokens merge into that word",
+      "merge": 0,
+      "relabel": 0,
+      "delete": 1,
+      "ops": [
+       [
+        "delete",
+        "وامهاتكم",
+        ""
+       ]
+      ],
+      "reference": "tools/text_tokens.json"
+     }
     },
     "64": {
      "heard_words": 54,
@@ -3829,7 +3842,7 @@
       "وبنات",
       "الاخ",
       "وامهاتكم",
-      "وامهاتكم",
+      "الاتي",
       "التي",
       "ارضعنكم",
       "واخواتكم",
@@ -3872,7 +3885,27 @@
       "غفورا",
       "الرحيم"
      ],
-     "note": "exit-20 re-read: 54 heard against 54 reference tokens (the row carried 48); the count came back on the whole-file pass. Duration 96.610 s equals the plan span to 0.001 s. Edges: first \"حرمت\" against reference \"حرمت\", last \"الرحيم\" against \"رحيما\"."
+     "note": "exit-20 re-read: 54 heard against 54 reference tokens (the row carried 48); the count came back on the whole-file pass. Duration 96.610 s equals the plan span to 0.001 s. Edges: first \"حرمت\" against reference \"حرمت\", last \"الرحيم\" against \"رحيما\".",
+     "n_tokens": 54,
+     "repair_rule188": {
+      "rule": "the reference token sequence per ayah decides which reference token each read token belongs to, applied at the duplicated pair only, the read left as heard everywhere else: reference holds the pair adjacently -> untouched; same length with two different reference forms -> both relabelled from the reference; reference holds the token once -> the second copy deleted; reference holds no such token but a fused word contains it -> the two read tokens merge into that word",
+      "merge": 0,
+      "relabel": 2,
+      "delete": 0,
+      "ops": [
+       [
+        "relabel",
+        "وامهاتكم",
+        "وامهاتكم"
+       ],
+       [
+        "relabel",
+        "وامهاتكم",
+        "الاتي"
+       ]
+      ],
+      "reference": "tools/text_tokens.json"
+     }
     }
    },
    "master": "11483227"
@@ -19238,13 +19271,12 @@
      "last_heard": "خليلا",
      "first_expected": "ومن",
      "last_expected": "خليلا",
-     "n_tokens": 18,
+     "n_tokens": 17,
      "tokens": [
       "ومن",
       "احسن",
       "دينا",
-      "من",
-      "من",
+      "ممن",
       "اسلم",
       "وجهه",
       "لله",
@@ -19278,7 +19310,21 @@
      "seam_continuous": false,
      "seam_tail_voiced_frames": 0,
      "seam_head_voiced_frames": 0,
-     "seam_boundary_s": 237.86
+     "seam_boundary_s": 237.86,
+     "repair_rule188": {
+      "rule": "the reference token sequence per ayah decides which reference token each read token belongs to, applied at the duplicated pair only, the read left as heard everywhere else: reference holds the pair adjacently -> untouched; same length with two different reference forms -> both relabelled from the reference; reference holds the token once -> the second copy deleted; reference holds no such token but a fused word contains it -> the two read tokens merge into that word",
+      "merge": 1,
+      "relabel": 0,
+      "delete": 0,
+      "ops": [
+       [
+        "merge",
+        "من+من",
+        "ممن"
+       ]
+      ],
+      "reference": "tools/text_tokens.json"
+     }
     }
    },
    "master": "11483194"
@@ -19447,7 +19493,7 @@
    "read": {
     "128": {
      "expected": 40,
-     "n": 42,
+     "n": 41,
      "diff": 2,
      "chunked": false,
      "tail_gap": -0.24,
@@ -19460,7 +19506,7 @@
      "last_heard": "عليما",
      "first_expected": "ويستفتونك",
      "last_expected": "عليما",
-     "n_tokens": 42,
+     "n_tokens": 41,
      "tokens": [
       "ويستفتونك",
       "في",
@@ -19484,7 +19530,6 @@
       "ما",
       "كتب",
       "لهن",
-      "وترغبون",
       "وترغبون",
       "ان",
       "تنكحوهن",
@@ -19524,7 +19569,21 @@
      "seam_continuous": false,
      "seam_tail_voiced_frames": 0,
      "seam_head_voiced_frames": 0,
-     "seam_boundary_s": 309.415
+     "seam_boundary_s": 309.415,
+     "repair_rule188": {
+      "rule": "the reference token sequence per ayah decides which reference token each read token belongs to, applied at the duplicated pair only, the read left as heard everywhere else: reference holds the pair adjacently -> untouched; same length with two different reference forms -> both relabelled from the reference; reference holds the token once -> the second copy deleted; reference holds no such token but a fused word contains it -> the two read tokens merge into that word",
+      "merge": 0,
+      "relabel": 0,
+      "delete": 1,
+      "ops": [
+       [
+        "delete",
+        "وترغبون",
+        ""
+       ]
+      ],
+      "reference": "tools/text_tokens.json"
+     }
     },
     "64": {
      "expected": 40,
@@ -19541,7 +19600,7 @@
      "last_heard": "عليما",
      "first_expected": "ويستفتونك",
      "last_expected": "عليما",
-     "n_tokens": 43,
+     "n_tokens": 42,
      "tokens": [
       "ويستفتونك",
       "في",
@@ -19565,7 +19624,6 @@
       "ما",
       "كتب",
       "لهم",
-      "وترغبون",
       "وترغبون",
       "ان",
       "تنكحوهن",
@@ -19606,7 +19664,21 @@
      "seam_continuous": false,
      "seam_tail_voiced_frames": 0,
      "seam_head_voiced_frames": 0,
-     "seam_boundary_s": 309.415
+     "seam_boundary_s": 309.415,
+     "repair_rule188": {
+      "rule": "the reference token sequence per ayah decides which reference token each read token belongs to, applied at the duplicated pair only, the read left as heard everywhere else: reference holds the pair adjacently -> untouched; same length with two different reference forms -> both relabelled from the reference; reference holds the token once -> the second copy deleted; reference holds no such token but a fused word contains it -> the two read tokens merge into that word",
+      "merge": 0,
+      "relabel": 0,
+      "delete": 1,
+      "ops": [
+       [
+        "delete",
+        "وترغبون",
+        ""
+       ]
+      ],
+      "reference": "tools/text_tokens.json"
+     }
     }
    },
    "master": "11483194"
@@ -22881,7 +22953,7 @@
    "read": {
     "128": {
      "expected": 22,
-     "n": 23,
+     "n": 22,
      "diff": 1,
      "chunked": false,
      "tail_gap": 0.11,
@@ -22894,7 +22966,7 @@
      "last_heard": "سبيل",
      "first_expected": "ان",
      "last_expected": "سبيلا",
-     "n_tokens": 23,
+     "n_tokens": 22,
      "tokens": [
       "ان",
       "الذين",
@@ -22907,7 +22979,6 @@
       "بين",
       "الله",
       "ورسله",
-      "ويقولون",
       "ويقولون",
       "نؤمن",
       "ببعض",
@@ -22939,7 +23010,21 @@
      "seam_continuous": false,
      "seam_tail_voiced_frames": 0,
      "seam_head_voiced_frames": 0,
-     "seam_boundary_s": 930.285
+     "seam_boundary_s": 930.285,
+     "repair_rule188": {
+      "rule": "the reference token sequence per ayah decides which reference token each read token belongs to, applied at the duplicated pair only, the read left as heard everywhere else: reference holds the pair adjacently -> untouched; same length with two different reference forms -> both relabelled from the reference; reference holds the token once -> the second copy deleted; reference holds no such token but a fused word contains it -> the two read tokens merge into that word",
+      "merge": 0,
+      "relabel": 0,
+      "delete": 1,
+      "ops": [
+       [
+        "delete",
+        "ويقولون",
+        ""
+       ]
+      ],
+      "reference": "tools/text_tokens.json"
+     }
     },
     "64": {
      "expected": 22,
