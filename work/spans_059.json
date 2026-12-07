@@ -316,7 +316,7 @@
      "dur": 67.165,
      "last_word_end": 66.12,
      "verdict": "cleared",
-     "note": "class still short after the VAD-off re-read: 31 tokens against 40 expected, ends on \"الابصار\" where the ayah ends on \"الابصار\"; the VAD-on read was 31 tokens ending \"الابصار\"",
+     "note": "whole-file read drops the clause between \"لاول الحشر\" and \"فاتاهم الله\" and still ends on الابصار; the windowed re-read recovers it, so the audio holds it and the whole-file count is a reader shortfall, not a cut defect. 059002 at 128k was never short, so the editions disagree by 9 tokens on the same spans: that is a read disagreement, not a difference between the two files.",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap | RE-READ 2026-12-07 with vad_filter=False: the VAD fault (tools/readcheck.py ran vad_filter=True for the whole build) meant this row's stored read had audio deleted before the recogniser saw it. Same model, same int8, cpu_threads=4 pinned, language ar, whole file with the windowed fallback; the VAD-on count is kept in vad_reread.old_n.",
      "transcript": "whole-file",
      "first_heard": "هو",
@@ -324,7 +324,15 @@
      "last_heard": "الابصار",
      "last_expected": "الابصر",
      "counted": "whole",
-     "vad_filter": false
+     "vad_filter": false,
+     "verdict_basis": "windowed re-read recovered the clause \"ما ظننتم ان يخرجوا وظنوا انهم مانعتهم حصونهم من الله\" that the whole-file read dropped, which proves the audio is present; the count stays the whole-file 31 because the windowed read returned 60 tokens by duplicating runs, so its count is unusable as a count and is cited only as evidence that the clause is in the file",
+     "windowed_evidence": {
+      "n": 60,
+      "counted": "windowed",
+      "chunks": 0,
+      "instrument": "tools/readcheck.py read_file with force_windowed=True, vad_filter=False, cpu_threads=4",
+      "why_unusable": "the window merge duplicated runs (فاتاهم الله من حيث appears two to three times), so 60 is an artifact of the merge and not a count of the audio"
+     }
     }
    },
    "part": 62,
