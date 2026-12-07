@@ -150,6 +150,23 @@ def check(path):
     doc = json.load(open(path))
     shape, judge, prov, seen = [], [], [], 0
     cleared_notes = []
+    # A sample-count mismatch larger than the 48-sample tolerance outranks any verdict.
+    # The count is arithmetic; a clearance is a judgement. 003:153|154 carried a delta of
+    # -1,920,776 samples and passed because its read verdict was clean.
+    DELTA_TOL = 48
+    for r in doc.get('files') or []:
+        nm = r.get('file')
+        for ed in ('128', '64'):
+            blocks = []
+            for holder in (r, r.get('read') if isinstance(r.get('read'), dict) else None,
+                           r.get('read_counts') if isinstance(r.get('read_counts'), dict) else None):
+                if isinstance(holder, dict) and isinstance(holder.get(ed), dict):
+                    blocks.append(holder[ed])
+            for b in blocks:
+                d = b.get('delta')
+                if isinstance(d, (int, float)) and abs(d) > DELTA_TOL:
+                    judge.append((nm, ed, 'sample delta %+d exceeds the %d-sample tolerance: '
+                                          'the count wins over the verdict' % (d, DELTA_TOL)))
     for name, ed, rd in rows_of(doc):
         seen += 1
         missing = [f for f in FIELDS if f not in rd]
