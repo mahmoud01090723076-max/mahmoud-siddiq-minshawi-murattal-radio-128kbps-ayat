@@ -1669,3 +1669,33 @@ Read this before writing a table.
     to name its population. The discriminating rows are the 420 where the editions disagree on at least one of those
     fields: those are where a copied block would show, and where the ruling that the 64k is built from the 128k has
     something to say. A parity report that quotes 2,907 and not 420 is quoting the rows that cannot fail.
+
+182. A GATE RECORD BELONGS TO THE TREE IT WAS RUN ON, AND A GATE FILE IS NEVER COPIED BETWEEN CLONES. (the 785-against-784
+    row difference, run down on 8 December 2026.) work/short_unexplained.json is rewritten on every gate run, so a clone
+    that gates before it is fast-forwarded writes the record of the tree it is standing on. The 128k clone gated at HEAD
+    0d3e8b5 while its main was 7183b9a and wrote 785 rows; the 64k clone gated a newer tree and wrote 784; the file was
+    then copied across to make parity pass, which turned a stale count into a parity failure and left the one-row
+    difference looking like a dropped row. The extra row was 005057[64] at count 20, the whole-file floor that the
+    windowed read of 28 had already superseded four commits later. So: fetch, fast-forward, then gate, and never copy a
+    gate record between clones - a record that disagrees is telling you which tree is behind.
+
+183. A COUNT IS NOT A RECORD OF A READ: STORE THE TOKEN LIST. (the interval diff that could not be run, 8 December 2026.)
+    A row that keeps only "20 heard against 23 expected" cannot answer a later question about which words were inside a
+    hole, and cannot be diffed against a repair pass, because the superseded token list is gone. The rows that kept their
+    token list could be checked; the rest are uncheckable, and uncheckable is a different state from clean - it is named
+    as uncheckable with its reason, never reported as a pass. Every read now stores its token list beside its count.
+
+184. AN EMPTY PASS MUST NOT WRITE, AND ONE PREDICATE DECIDES BOTH THE DELETE AND THE INSERT: THE MIDPOINT. (the splice
+    defect, 8 December 2026.) A repair that deletes the words inside a window and then inserts the words it heard turns an
+    empty window into a deletion, and a delete test on a word's start beside an insert test on its midpoint loses every
+    word that straddles the right edge and duplicates every word that straddles the left (033-041 lost seven words at
+    right edges; 074 and 076 gained 8 and 7 adjacent pairs). The window now retries once wide (pad 6 s, beam 5) on an
+    empty result, and if that hears nothing the read is left untouched and the pass is recorded as a log line with its
+    peak rms. work/reread_gaps.py on branch wF-reread-midpoint (128k fba91d59, 64k 3283398c) is the canonical fix and
+    supersedes the guard-only change on wH-x20-note (128k ac2f22c2, 64k 9374eba8), which guards the empty pass but keeps
+    the start test for the delete, so the straddle loss survives it.
+
+185. A TREE CLAIM FROM AN UNFETCHED CLONE IS NOT A TREE CLAIM. (two stale refs and one stale checkout, 8 December 2026.)
+    A ref read in a clone is what that clone last fetched, not what the remote holds. Two lanes made a claim about main
+    off a stale ref tonight and one gated a checkout four commits behind it, which is rule 182's failure arriving by a
+    different door. Fetch first, name the sha you fetched, and say in the report that you fetched.
