@@ -1060,6 +1060,13 @@ Read this before writing a table.
     and the reason is a fact about the tree rather than about the audio: no per-token spans are stored anywhere -
     heard_tokens (16 blocks) and tokens (8) are word lists without times and last_word_end gives only the final token -
     so a collapse can only be named by re-reading the file with word timestamps. The seam screen, not the count, is
+    A short count can also disappear on a re-read, and that is not a correction to the number but a fact about the
+    class: wD re-read two of its one-token rows on 2026-12-07 and 009003 came back 32 of 32 where the stored block said
+    31 of 32, and 009004 came back 22 of 22 where the stored block said 23 of 22 - one row gained the token it was
+    short and the other lost a surplus token that was never in the audio, both at coverage 1.000 and both ends on the
+    ayah's own words, both editions. So a short count is a property of one read, not of a file: the 825 should be read
+    as "825 row-editions where one particular read came up short", not as 825 files with something missing. Two rows
+    are evidence about the class and not a correction to the number; the count stands as counted.
     what decides a defect. Do not invent explanations: a note that says "collapse over 8.76-16.68 s" when nobody
     measured 8.76-16.68 s is a fabricated record, and that is the one thing this build cannot afford. The 88 below
     1.2 s per expected token are listed in /downloads/short-below-band.csv with table, ayah, edition, span, expected
