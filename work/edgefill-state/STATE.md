@@ -2,17 +2,24 @@
 
 Branch wI-edgefill-039-047, both clones (/tmp/out128 = 128k, /tmp/r64 = 64k), working tree clean.
 
+## WARNING - read this before you touch a table
+Do not run write_edges.py for a table until all its rows are read in both editions. The writer fills every
+row it holds a record for, so a half-read table lands with a partial clean count that reads exactly like a
+finished one and survives review. Read the rows, then write.
+
 ## The one thing to know before resuming
 Nothing here is finished and nothing is broken. spans_039, spans_040 and spans_041 are written, gated and
 pushed. spans_042 onward are part-read. Do not run write_edges.py for a table whose rows are not all read
 in both editions: it writes every row it has a record for, and a half-read table would land with a partial
 clean count that reads like a finished one. Read the rows first, then write.
 
-One row is open and it is main's call, not the next reader's: 041025 in both editions is unexamined. Its
-last word is heard as خاصرين against the reference خسرين, which is one substitution plus the dagger alef
-spoken, and the ladder folds neither, so the pair is below every rung and the tail window does not recover
-it either. If main names that class, the row clears on the rule; until then it stays unexamined with the
-window's text recorded.
+041025 in both editions is unexamined and stays that way, decided by main: its last word is heard as
+خاصرين against the reference خسرين, one substitution plus the dagger alef spoken, and the ladder folds
+neither, so the pair sits below every rung and the tail window does not recover it. No class is named for
+it, because a rule that explains a near miss stops being a rule and becomes a licence, and one row is not
+a body of evidence. What would clear it is the same substitution plus spoken dagger alef recurring across
+several rows in several parts and always resolving to the same word - then the class has evidence behind
+it and is worth naming. Two unexamined out of a hundred and ten is a recorded, honest state.
 
 ## Where the reads stand
 128k 272 of 576 with 041 complete (55 rows) and 042 at 15. 64k 266 of 576 with 041 complete. Both readers
