@@ -25,7 +25,27 @@ import sys
 GOOD = ('clean', 'cleared', 'stands')
 
 
+def load_counts(repo):
+    path = os.path.join(repo, 'tools', 'ayah_counts.json')
+    if not os.path.exists(path):
+        raise FileNotFoundError(2, 'No such file', path)
+    return json.load(open(path))['ayah_count']
+
+
+def held_out(repo):
+    """Parts held out of the closed count while a known audio fault stands.
+
+    tools/held_out.json names them with the reason. A part held out is printed as held, not closed and
+    not open, so the count cannot claim a part whose audio is known wrong - the same absence-reads-as-
+    health failure this file exists to prevent."""
+    path = os.path.join(repo, 'tools', 'held_out.json')
+    if not os.path.exists(path):
+        return {}
+    return json.load(open(path)).get('parts') or {}
+
+
 def closed_set(repo, rows, mp, counts):
+    held = held_out(repo)
     out = set()
     for m in mp:
         want = []
@@ -47,7 +67,7 @@ def closed_set(repo, rows, mp, counts):
                     break
             if not ok:
                 break
-        if ok:
+        if ok and str(m['part']) not in held:
             out.add(m['part'])
     return out
 
@@ -60,7 +80,12 @@ def gate(repo):
     transcript or note, 4 when a row disappeared or appeared under an existing part's range."""
     import subprocess
     ref = sys.argv[sys.argv.index('--against') + 1] if '--against' in sys.argv else 'origin/main'
-    counts = json.load(open(os.path.join(repo, 'tools', 'ayah_counts.json')))['ayah_count']
+    try:
+        counts = load_counts(repo)
+    except FileNotFoundError as e:
+        print('GATE cannot judge: %s is missing, so this branch predates the canonical counts and its'
+              ' coverage cannot be computed. Rebase onto current main; this is a stale base, not a bad edit.' % e.filename)
+        return 5
     mp = json.load(open(os.path.join(repo, 'tools', 'map.json')))
     now, _ = load_rows(repo)
     was, _ = load_rows(repo, ref)
@@ -129,10 +154,10 @@ def main():
         repo = sys.argv[sys.argv.index('--repo') + 1]
     if '--gate' in sys.argv:
         return gate(repo)
-    counts = json.load(open(os.path.join(repo, 'tools', 'ayah_counts.json')))['ayah_count']
+    counts = load_counts(repo)
     mp = json.load(open(os.path.join(repo, 'tools', 'map.json')))
     rows, tables = load_rows(repo)
-    good = ('clean', 'cleared', 'stands')
+    good = GOOD
 
     def verdict(name, ed):
         r = rows.get(name)
@@ -143,6 +168,7 @@ def main():
         return blk.get('verdict') if isinstance(blk, dict) else None
 
     closed = []
+    held = held_out(repo)
     print('part rows_expected rows_present no_positive_128 no_positive_64 state')
     tot = collections.Counter()
     for m in mp:
@@ -154,13 +180,16 @@ def main():
         present = [k for k in want if k in rows]
         bad = {ed: sum(1 for k in present if verdict(k, ed) not in good) for ed in ('128', '64')}
         is_closed = len(present) == len(want) and bad['128'] == 0 and bad['64'] == 0
+        state = 'closed' if is_closed else 'open'
+        if str(m['part']) in held:
+            state = 'held: %s' % held[str(m['part'])]
+            is_closed = False
         if is_closed:
             closed.append(m['part'])
         tot['want'] += len(want)
         tot['present'] += len(present)
         print('%4d %13d %12d %16d %16d %s'
-              % (m['part'], len(want), len(present), bad['128'], bad['64'],
-                 'closed' if is_closed else 'open'))
+              % (m['part'], len(want), len(present), bad['128'], bad['64'], state))
     print('')
     print('closed parts: %d of %d' % (len(closed), len(mp)))
     print('closed: %s' % closed)
