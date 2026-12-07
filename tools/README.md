@@ -981,3 +981,19 @@ files carry spans in both editions, the file sets are identical, and there are z
 start or end beyond a sample and zero differences in cut_type. So the divergence cost time and
 provenance, and it did not produce a paired release whose two editions disagree on where ayat
 begin.
+
+## Spans live in the repo, which is why this build can be re-verified
+
+The Mansour repos carry no span tables at all - the README, the exceptions note and the mp3s, and
+nothing that says where each file was cut. The Minshawi repos carry work/spans_XXX.json for every
+surah, plus the plan files they were cut from.
+
+The consequence is not cosmetic. Tonight's Mansour audit could only cover the two ranges whose
+workers still held their spans on their own boxes; everything else in that delivered build cannot
+be re-verified by anyone else, tonight or later, because the provenance never left the machine that
+produced it. A file that cannot be checked against the span it came from is only as good as the
+memory of whoever cut it.
+
+So spans per surah, and the plan a surah was cut from, are part of the deliverable and not working
+files. That is what makes "the two editions agree on where ayat begin" a statement someone else can
+test: 3246 span rows, compared across editions, is a claim anyone with the repos can reproduce.
