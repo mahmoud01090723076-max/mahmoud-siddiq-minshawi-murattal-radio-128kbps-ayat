@@ -703,3 +703,23 @@ print('   between two runs is a difference of audio or of install - never noise.
 print('   refuses a comparison across differing installs (exit 13) and one where either side is')
 print('   unversioned (exit 14). Until records carry the triple, every cross-worker comparison in')
 print('   this tree compares unnamed installs, and the gate says so rather than passing.')
+
+
+print()
+print('23. THE PAIRED-COUNT TEST (tools/paircount.py)')
+import subprocess as _sp
+_r = _sp.run([sys.executable, 'tools/paircount.py'], capture_output=True, text=True)
+for _line in (_r.stdout or '').splitlines():
+    if _line.startswith(('adjacent ayah pairs', 'of those, pairs carrying', 'pairs whose counts move',
+                         'carrying the late-cut fingerprint')):
+        print('   ' + _line)
+print('   Read the zero in the terms it deserves, not as a clean tree: the fingerprint needs first_heard')
+print('   and first_expected on both rows, and it could only be evaluated on the fraction printed above -')
+print('   the rest of the tree records counts and no tokens, so the test cannot fire there whatever the')
+print('   audio says. The one known positive, 002254|002255 in part 5, cannot be tested after the fact:')
+print('   its rows carry counts and no tokens, and the pre-fix state was never committed - the tree holds')
+print('   one version of spans_002.json with those rows and it is the corrected one. After the re-cut the')
+print('   pair reads 22 against 21 and 49 against 50, so it appears among the opposite-moving pairs at')
+print('   k=1 rather than the k=6 the defect produced: the fix left one word crossing and the count test')
+print('   found that residue. So the build-wide zero is not evidence about the tree; it is evidence about')
+print('   where the instrument can see. Quote it with the fraction or not at all.')
