@@ -797,3 +797,16 @@ Read this before writing a table.
     procedure separates them, in work/vad_reread.json with 018055 as the worked example. The duration
     test, file end minus last word end, is not a truncation test: every cut lands in a pause, so every
     file ends in up to 1.7 s of silence and the test counts it.
+
+110. A whole-file count is a claim by a decoder that can stop without saying so, so a count under the ayah's
+    is read before it is called a deficit. faster-whisper's whole-file pass collapses silently on some files:
+    it emits a handful of words and ends. That is the shape exit 20 names, and on 2026-12-07 eighteen of those
+    row-editions were read: the deficit-14 group, the 10s, the 13s and the 9s, over twelve files. Thirteen
+    produced the ayah whole on one whole-file re-read; four needed a named window (20 s windows, 2 s overlap,
+    merged by time) because the whole-file pass collapsed again, 006108 at 128k losing a middle clause, 024031
+    at 64k looping and dropping a middle stretch, and 006052 in both editions stopping before the middle clause;
+    and 059002 at 64k was already carried in its own row, where the 128k pass of the same cut hears the clause
+    the 64k pass dropped. Nothing was re-cut and nothing needed to be. The count that reached the gate was
+    wrong, not the audio, and the repair is to replace the count with the read that produced the words rather
+    than lower a verdict to match the number. The gate line is a screen for the shape; the read is the finding.
+    The claim stays as narrow as the rows actually read: eighteen of them, not the whole list.
