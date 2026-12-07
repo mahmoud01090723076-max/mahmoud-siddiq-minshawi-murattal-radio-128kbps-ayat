@@ -9276,7 +9276,12 @@
   "128": 166,
   "64": 166
  },
- "flagged_by_class": null,
+ "flagged_by_class": {
+  "recogniser": 105,
+  "over_report": 2,
+  "truncated_read": 0,
+  "source_gap": 0
+ },
  "plan_files_note": "plan_11483236.json is 006-only. plan_11483202.json and plan_11483235.json already exist on main for the other surah cut from the same part (005 and 007); 006 did not overwrite them, its cut list sits in their segments_006 key so no other surah's plan is lost.",
  "file_count": 166,
  "flag_rule": "whole-file read flags a file when the first or last two words of the transcript do not both match the ayah's (fuzzy overlap < 2), when the transcript stops more than 0.5 s before the last measured speech, when the sample delta against the plan span exceeds 48, or when the sample rate is not 44100. The count is reported, not gated: over-reporting has its own rule (a second or more past the last speech with extra words) because the flag test only catches a transcript that stops early.",
