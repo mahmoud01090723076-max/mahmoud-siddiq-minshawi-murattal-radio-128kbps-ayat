@@ -3108,5 +3108,16 @@
  "master_refs": {
   "49": "11483200"
  },
- "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured."
+ "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured.",
+ "boundary_repeat_check": {
+  "what": "boundaries in this surah where a repeat left in the previous file could hide: every row-edition whose count is 2 or more above the ayah token count",
+  "measured": "the last 11 s of each candidate file transcribed with word timestamps, then searched for a run of 2 to 6 tokens repeated at the end of the same file",
+  "result": {
+   "candidates": 7,
+   "checked": 7,
+   "repeats_found": 0
+  },
+  "note": "a repeat left in the file adds words, so it must show as a surplus; none was found, so no boundary in this table has its cut on the wrong side of a repeat. The one repeat boundary in the range is 037152, where the cut sits BEFORE the repeat, which the owner cleared by ear on 7 December.",
+  "recorded": "7 December 2026"
+ }
 }
