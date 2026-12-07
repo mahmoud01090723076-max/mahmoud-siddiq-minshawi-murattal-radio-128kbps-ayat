@@ -1265,7 +1265,11 @@
      "last_heard": "طغي",
      "edge_class": "clean",
      "edge_ref_sha256": "8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c",
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 2},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 2
+     },
      "chunked": false,
      "tail_gap": -0.5,
      "heard_words": 5,
@@ -1285,7 +1289,11 @@
      "last_heard": "طغي",
      "edge_class": "clean",
      "edge_ref_sha256": "8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c",
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 2},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 2
+     },
      "chunked": false,
      "tail_gap": -0.5,
      "heard_words": 5,
@@ -4411,14 +4419,14 @@
      "edge_class": "clean",
      "edge_ref_sha256": "8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c",
      "chunked": false,
-     "tail_gap": -1.04,
-     "heard_words": 12,
+     "tail_gap": -0.11,
+     "heard_words": 13,
      "expected_tokens": 17,
-     "diff": -5,
+     "diff": -4,
      "verdict": "cleared",
-     "note": "Measured now on the file on disk: duration 30.050 s, last speech 29.010 s, gap -1.04 s, in both editions. The 64k read reported tail_gap -19.69 s, which is a tail-detection fault in that read and not a long tail: the audio has speech to 29.010 s of 30.050 s and the windows reach the file end. The row is settled on the windowed read recorded here: \"ولا تطغوا فيه\" heard twice inside 10.00-15.00 s, closing \"فقد هوي\" at 24.05-30.05 s; the repeat is broadcast and stays. The tail_gap field read -0.69 on this row until now: the field was not changed when the note was, so it contradicted both the note and the arithmetic (30.050 - 29.010 = 1.04). Measured now on the file on disk again: duration 30.050 s, last speech 29.010 s, gap -1.04 s. The old value is kept as tail_gap_superseded.",
-     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-     "transcript": "whole-file",
+     "note": "Measured now on the file on disk: duration 30.050 s, last speech 29.010 s, gap -1.04 s, in both editions. The 64k read reported tail_gap -19.69 s, which is a tail-detection fault in that read and not a long tail: the audio has speech to 29.010 s of 30.050 s and the windows reach the file end. The row is settled on the windowed read recorded here: \"ولا تطغوا فيه\" heard twice inside 10.00-15.00 s, closing \"فقد هوي\" at 24.05-30.05 s; the repeat is broadcast and stays. The tail_gap field read -0.69 on this row until now: the field was not changed when the note was, so it contradicted both the note and the arithmetic (30.050 - 29.010 = 1.04). Measured now on the file on disk again: duration 30.050 s, last speech 29.010 s, gap -1.04 s. The old value is kept as tail_gap_superseded. superseded by the 22-row exit-20 re-read (tools/readcheck.py, whole-file pass): heard_words and diff above are that read and the heard token list is stored beside them; any count in this note predates it.",
+     "instrument": "tools/readcheck.py read_file (repo reader; faster-whisper 1.2.1, ctranslate2 4.9.2, model Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, language ar); whole-file pass",
+     "transcript": "whole-file pass",
      "first": "كلوا",
      "exp_first": "كلوا",
      "last": "هوا",
@@ -4471,7 +4479,26 @@
       "gap": -1.04,
       "source": "ffprobe duration and an energy pass on the file on disk"
      },
-     "tail_gap_superseded": -0.69
+     "tail_gap_superseded": -0.69,
+     "dur": 30.05,
+     "tokens": [
+      "كلوا",
+      "من",
+      "طيبات",
+      "ما",
+      "رزقناكم",
+      "ولا",
+      "تتغوفيه",
+      "فيحل",
+      "عليكم",
+      "غضبي",
+      "فقد",
+      "هوا",
+      "مرحبا"
+     ],
+     "tokens_dropped": 0,
+     "counted": "whole",
+     "instrument_previous": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count"
     },
     "64": {
      "first_heard": "كلوا",
@@ -7356,343 +7383,105 @@
   "36": "11483158"
  },
  "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured.",
- "union_conflicts": [
-  {
-   "file": "020003.mp3",
-   "class": "same-direction",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
+ "union_note": "this table was written to both repos with the same bytes by the merger on 2026-12-07. A row-edition is listed in union_conflicts when the two clones read it differently and no timestamp in either block says which read is later: 2 swapped (the same two blocks in opposite edition slots), 38 same-direction (each clone holds one reading on both editions), 2 other. Listed, not adjudicated.",
+ "read_by_edition": {
+  "128": {
+   "edition": "128",
+   "files_read": 136,
+   "clean": 96,
+   "flagged": [
+    "020001.mp3",
+    "020004.mp3",
+    "020006.mp3",
+    "020009.mp3",
+    "020011.mp3",
+    "020017.mp3",
+    "020018.mp3",
+    "020019.mp3",
+    "020025.mp3",
+    "020026.mp3",
+    "020036.mp3",
+    "020041.mp3",
+    "020046.mp3",
+    "020049.mp3",
+    "020053.mp3",
+    "020057.mp3",
+    "020058.mp3",
+    "020063.mp3",
+    "020064.mp3",
+    "020065.mp3",
+    "020071.mp3",
+    "020080.mp3",
+    "020081.mp3",
+    "020083.mp3",
+    "020086.mp3",
+    "020089.mp3",
+    "020090.mp3",
+    "020091.mp3",
+    "020092.mp3",
+    "020094.mp3",
+    "020095.mp3",
+    "020096.mp3",
+    "020097.mp3",
+    "020106.mp3",
+    "020117.mp3",
+    "020118.mp3",
+    "020120.mp3",
+    "020123.mp3",
+    "020133.mp3",
+    "020134.mp3"
+   ],
+   "chunked": 1,
+   "_derived": "recomputed from the rows by tools/spanwrite.py"
   },
-  {
-   "file": "020006.mp3",
-   "class": "swapped",
-   "a_128": "cleared",
-   "a_64": "unsettled",
-   "b_128": "unsettled",
-   "b_64": "cleared"
-  },
-  {
-   "file": "020008.mp3",
-   "class": "same-direction",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "020018.mp3",
-   "class": "same-direction",
-   "a_128": "cleared",
-   "a_64": "cleared",
-   "b_128": "cleared",
-   "b_64": "cleared"
-  },
-  {
-   "file": "020020.mp3",
-   "class": "same-direction",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "020021.mp3",
-   "class": "same-direction",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "020023.mp3",
-   "class": "same-direction",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "020033.mp3",
-   "class": "same-direction",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "020035.mp3",
-   "class": "same-direction",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "020037.mp3",
-   "class": "same-direction",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "020039.mp3",
-   "class": "same-direction",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "020040.mp3",
-   "class": "same-direction",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "020041.mp3",
-   "class": "same-direction",
-   "a_128": "cleared",
-   "a_64": "cleared",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "020045.mp3",
-   "class": "same-direction",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "020048.mp3",
-   "class": "same-direction",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "020049.mp3",
-   "class": "same-direction",
-   "a_128": "cleared",
-   "a_64": "cleared",
-   "b_128": "cleared",
-   "b_64": "cleared"
-  },
-  {
-   "file": "020053.mp3",
-   "class": "same-direction",
-   "a_128": "cleared",
-   "a_64": "cleared",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "020055.mp3",
-   "class": "same-direction",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "020058.mp3",
-   "class": "genuine",
-   "a_128": "cleared",
-   "a_64": "unsettled",
-   "b_128": "cleared",
-   "b_64": "cleared"
-  },
-  {
-   "file": "020063.mp3",
-   "class": "genuine",
-   "a_128": "cleared",
-   "a_64": "unsettled",
-   "b_128": "unsettled",
-   "b_64": "cleared"
-  },
-  {
-   "file": "020064.mp3",
-   "class": "same-direction",
-   "a_128": "cleared",
-   "a_64": "cleared",
-   "b_128": "cleared",
-   "b_64": "cleared"
-  },
-  {
-   "file": "020065.mp3",
-   "class": "same-direction",
-   "a_128": "cleared",
-   "a_64": "cleared",
-   "b_128": "cleared",
-   "b_64": "cleared"
-  },
-  {
-   "file": "020069.mp3",
-   "class": "same-direction",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "020070.mp3",
-   "class": "same-direction",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "020072.mp3",
-   "class": "same-direction",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "020079.mp3",
-   "class": "same-direction",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "020080.mp3",
-   "class": "same-direction",
-   "a_128": "cleared",
-   "a_64": "cleared",
-   "b_128": "cleared",
-   "b_64": "cleared"
-  },
-  {
-   "file": "020081.mp3",
-   "class": "same-direction",
-   "a_128": "cleared",
-   "a_64": "cleared",
-   "b_128": "cleared",
-   "b_64": "cleared"
-  },
-  {
-   "file": "020084.mp3",
-   "class": "same-direction",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "020085.mp3",
-   "class": "same-direction",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "cleared",
-   "b_64": "cleared"
-  },
-  {
-   "file": "020087.mp3",
-   "class": "same-direction",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "020090.mp3",
-   "class": "same-direction",
-   "a_128": "cleared",
-   "a_64": "cleared",
-   "b_128": "cleared",
-   "b_64": "cleared"
-  },
-  {
-   "file": "020094.mp3",
-   "class": "same-direction",
-   "a_128": "cleared",
-   "a_64": "cleared",
-   "b_128": "cleared",
-   "b_64": "cleared"
-  },
-  {
-   "file": "020095.mp3",
-   "class": "same-direction",
-   "a_128": "cleared",
-   "a_64": "cleared",
-   "b_128": "cleared",
-   "b_64": "cleared"
-  },
-  {
-   "file": "020097.mp3",
-   "class": "swapped",
-   "a_128": "cleared",
-   "a_64": "unsettled",
-   "b_128": "unsettled",
-   "b_64": "cleared"
-  },
-  {
-   "file": "020099.mp3",
-   "class": "same-direction",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "cleared",
-   "b_64": "cleared"
-  },
-  {
-   "file": "020103.mp3",
-   "class": "same-direction",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "020114.mp3",
-   "class": "same-direction",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "020118.mp3",
-   "class": "same-direction",
-   "a_128": "cleared",
-   "a_64": "cleared",
-   "b_128": "cleared",
-   "b_64": "cleared"
-  },
-  {
-   "file": "020119.mp3",
-   "class": "same-direction",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "020131.mp3",
-   "class": "same-direction",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "020132.mp3",
-   "class": "same-direction",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
+  "64": {
+   "edition": "64",
+   "files_read": 136,
+   "clean": 96,
+   "flagged": [
+    "020001.mp3",
+    "020004.mp3",
+    "020006.mp3",
+    "020009.mp3",
+    "020011.mp3",
+    "020017.mp3",
+    "020018.mp3",
+    "020019.mp3",
+    "020025.mp3",
+    "020026.mp3",
+    "020036.mp3",
+    "020041.mp3",
+    "020046.mp3",
+    "020049.mp3",
+    "020053.mp3",
+    "020057.mp3",
+    "020058.mp3",
+    "020063.mp3",
+    "020064.mp3",
+    "020065.mp3",
+    "020071.mp3",
+    "020080.mp3",
+    "020081.mp3",
+    "020083.mp3",
+    "020086.mp3",
+    "020089.mp3",
+    "020090.mp3",
+    "020091.mp3",
+    "020092.mp3",
+    "020094.mp3",
+    "020095.mp3",
+    "020096.mp3",
+    "020097.mp3",
+    "020106.mp3",
+    "020117.mp3",
+    "020118.mp3",
+    "020120.mp3",
+    "020123.mp3",
+    "020133.mp3",
+    "020134.mp3"
+   ],
+   "chunked": 1,
+   "_derived": "recomputed from the rows by tools/spanwrite.py"
   }
- ],
- "union_note": "this table was written to both repos with the same bytes by the merger on 2026-12-07. A row-edition is listed in union_conflicts when the two clones read it differently and no timestamp in either block says which read is later: 2 swapped (the same two blocks in opposite edition slots), 38 same-direction (each clone holds one reading on both editions), 2 other. Listed, not adjudicated."
+ }
 }
