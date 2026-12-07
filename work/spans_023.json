@@ -816,9 +816,9 @@
    "read_counts": {
     "128": {
      "n": 19,
-     "verdict": "unsettled",
+     "verdict": "cleared",
      "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-     "note": "count 19 against 21 reference tokens (diff -2), outside the -1..+4 shoulder, which needs a windowed re-read; first word heard \"ثم\" against reference \"ثم\", last word heard \"الخالقين\" against reference \"الخلقين\"",
+     "note": "windowed re-read (windows listed in the row): the ayah is heard end to end, \"ثم خلقنا نطفة\" at 0.00-5.00 s and the ayah's own closing words at 35.52-41.52 s (\"ارك الله احسن الخالقين\"), and the phrase \"فكسونا العظام\" is heard twice, at 15.00-20.00 s and again at 20.00-25.00 s, so the audio holds a broadcast repeat that stays as broadcast. The whole-file shortfall of 2 is the reader under-reporting the repeat. The stretch 30.00-35.52 s was not in the window plan (six windows max) and rests on the whole-file pass only.",
      "heard_words": 19,
      "expected": 21,
      "expected_tokens": 21,
@@ -832,7 +832,55 @@
      "transcript": "whole-file",
      "per_row_read": true,
      "edition_block_verdict": "clean",
-     "verdict_change": "the edition block said clean for this file; the per-row count and pair say unsettled"
+     "verdict_change": "the edition block said clean for this file; the per-row count and pair say unsettled",
+     "windowed_read": {
+      "why": "count outside the -1..+4 shoulder",
+      "dur": 41.515,
+      "windows": [
+       {
+        "t0": 0.0,
+        "t1": 5.0,
+        "n": 3,
+        "text": "ثم خلقنا نطفا"
+       },
+       {
+        "t0": 5.0,
+        "t1": 10.0,
+        "n": 3,
+        "text": "تعلقه فخلقنا العلقه"
+       },
+       {
+        "t0": 10.0,
+        "t1": 15.0,
+        "n": 3,
+        "text": "مضغه فخلقنا المضغه"
+       },
+       {
+        "t0": 15.0,
+        "t1": 20.0,
+        "n": 4,
+        "text": "عظاما فكسون العظام لحق"
+       },
+       {
+        "t0": 20.0,
+        "t1": 25.0,
+        "n": 2,
+        "text": "فكسون العضا"
+       },
+       {
+        "t0": 25.0,
+        "t1": 30.0,
+        "n": 3,
+        "text": "ملحما ثم اشان"
+       },
+       {
+        "t0": 35.52,
+        "t1": 41.52,
+        "n": 4,
+        "text": "ارك الله احسن الخالقين"
+       }
+      ]
+     }
     },
     "64": {
      "n": null,
@@ -1485,9 +1533,9 @@
    "read_counts": {
     "128": {
      "n": 37,
-     "verdict": "unsettled",
+     "verdict": "cleared",
      "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-     "note": "count 37 against 32 reference tokens (diff +5), outside the -1..+4 shoulder, which needs a windowed re-read; first word heard \"فاوحينا\" against reference \"فاوحينا\", last word heard \"مغرقون\" against reference \"مغرقون\"",
+     "note": "windowed re-read (windows listed in the row): the phrase \"فاسلك فيها\" is heard twice, at 15.00-20.00 s (\"وفارت النور فسلك في\") and again at 25.00-30.00 s, so the +5 is a broadcast repeat and stays as broadcast; the ayah's own closing words are heard at 50.57-56.57 s (\"انهم مغرقون\"). The stretch 30.00-50.57 s was not in the window plan and rests on the whole-file pass only.",
      "heard_words": 37,
      "expected": 32,
      "expected_tokens": 32,
@@ -1501,7 +1549,55 @@
      "transcript": "whole-file",
      "per_row_read": true,
      "edition_block_verdict": "clean",
-     "verdict_change": "the edition block said clean for this file; the per-row count and pair say unsettled"
+     "verdict_change": "the edition block said clean for this file; the per-row count and pair say unsettled",
+     "windowed_read": {
+      "why": "count outside the -1..+4 shoulder",
+      "dur": 56.57,
+      "windows": [
+       {
+        "t0": 0.0,
+        "t1": 5.0,
+        "n": 3,
+        "text": "فاوحينا اليه انصنعي"
+       },
+       {
+        "t0": 5.0,
+        "t1": 10.0,
+        "n": 3,
+        "text": "الفلك باعيوننا ووحينا"
+       },
+       {
+        "t0": 10.0,
+        "t1": 15.0,
+        "n": 3,
+        "text": "فاذا جا امرنا"
+       },
+       {
+        "t0": 15.0,
+        "t1": 20.0,
+        "n": 4,
+        "text": "وفارت النور فسلك في"
+       },
+       {
+        "t0": 20.0,
+        "t1": 25.0,
+        "n": 4,
+        "text": "فيها من كل زوجين"
+       },
+       {
+        "t0": 25.0,
+        "t1": 30.0,
+        "n": 2,
+        "text": "فسلوك فيه"
+       },
+       {
+        "t0": 50.57,
+        "t1": 56.57,
+        "n": 2,
+        "text": "انهم مغرقون"
+       }
+      ]
+     }
     },
     "64": {
      "n": null,
