@@ -1237,3 +1237,15 @@ Every invocation runs a self-test over four cases (missing file, zero rows, shor
 good table) before it touches any file, and exits 3 if the self-test itself fails. The
 night this gate was vacuous, main() had lost its body and sys.exit(None) is exit 0, so
 every file "passed" because nothing ran. A gate has to prove it can fail.
+
+## Two cleared classes that will recur in most surahs
+
+VOCATIVE CLASS. The tokeniser splits the vocative particle off the following name, so
+one reference token is heard as two - يا هود heard for يهود, يا نوح for ينوح, يا صالح
+for يصلح, يا شعيب for يشعيب, يا لوط for يلوط, يا قوم for يقوم. Net +1 per occurrence,
+both edges matched, no word lost. Cleared with the words named in the note.
+
+A RECOGNISER LOOP is the opposite and must not be confused with it: 011018 repeated a
+whole phrase twice inside the ayah, +6, both edges matched. The transcript is wrong and
+the audio is fine, but a word count alone cannot tell a loop from a dropped run, so a
+loop note has to say the audio was heard intact.
