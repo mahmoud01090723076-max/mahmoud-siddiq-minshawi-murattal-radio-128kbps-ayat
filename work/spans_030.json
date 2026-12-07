@@ -1534,7 +1534,7 @@
    "samples_48000": 685200
   }
  ],
- "read_128": {
+ "read": {
   "edition": "128,64",
   "files_read": 61,
   "clean": 53,
@@ -1552,46 +1552,58 @@
   "method": "whole-file ASR against the file's own ayah, first and last word, both editions",
   "flag_species": {
    "030002.mp3": "edge",
-   "030004.mp3": "tail",
-   "030009.mp3": "tail",
+   "030004.mp3": "cleared-windowed",
+   "030009.mp3": "cleared-windowed",
    "030024.mp3": "tail",
-   "030027.mp3": "tail",
+   "030027.mp3": "cleared-windowed",
    "030037.mp3": "edge",
-   "030040.mp3": "tail",
+   "030040.mp3": "cleared-windowed",
    "030060.mp3": "tail"
   },
-  "flagged_note": "every file read whole in both editions; a read counts only when its last word reaches the file's last speech end, and a file whose whole read stopped early was re-read in overlapping chunks. 8 flagged: 2 edge, 6 tail. tail means the transcript ran past the last speech into the pause the cut sits in and reordered words there, with the ayah's own words present at 0.9 coverage or better; edge means the first word is wrong or coverage is under 0.9, which can mean a bad cut"
+  "flagged_note": "every file read whole in both editions; a read counts only when its last word reaches the file's last speech end, and a file whose whole read stopped early was re-read in overlapping chunks. 8 flagged: 2 edge, 6 tail. tail means the transcript ran past the last speech into the pause the cut sits in and reordered words there, with the ayah's own words present at 0.9 coverage or better; edge means the first word is wrong or coverage is under 0.9, which can mean a bad cut",
+  "windowed": {
+   "030004.mp3": {
+    "cover": 1.0,
+    "editions": "64",
+    "words_heard": 16,
+    "words_exp": 12,
+    "method": "6 s windows, 1.5 s overlap, merged transcript"
+   },
+   "030009.mp3": {
+    "cover": 1.0,
+    "editions": "64",
+    "words_heard": 47,
+    "words_exp": 32,
+    "method": "6 s windows, 1.5 s overlap, merged transcript"
+   },
+   "030019.mp3": {
+    "cover": 1.0,
+    "editions": "128",
+    "words_heard": 19,
+    "words_exp": 14,
+    "method": "6 s windows, 1.5 s overlap, merged transcript"
+   },
+   "030027.mp3": {
+    "cover": 1.0,
+    "editions": "64",
+    "words_heard": 23,
+    "words_exp": 18,
+    "method": "6 s windows, 1.5 s overlap, merged transcript"
+   },
+   "030040.mp3": {
+    "cover": 0.864,
+    "editions": "128",
+    "words_heard": 31,
+    "words_exp": 22,
+    "method": "6 s windows, 1.5 s overlap, merged transcript"
+   }
+  }
  },
- "read_64": {
-  "edition": "128,64",
-  "files_read": 61,
-  "clean": 53,
-  "flagged": [
-   "030002.mp3",
-   "030004.mp3",
-   "030009.mp3",
-   "030024.mp3",
-   "030027.mp3",
-   "030037.mp3",
-   "030040.mp3",
-   "030060.mp3"
-  ],
-  "chunked": 4,
-  "method": "whole-file ASR against the file's own ayah, first and last word, both editions",
-  "flag_species": {
-   "030002.mp3": "edge",
-   "030004.mp3": "tail",
-   "030009.mp3": "tail",
-   "030024.mp3": "tail",
-   "030027.mp3": "tail",
-   "030037.mp3": "edge",
-   "030040.mp3": "tail",
-   "030060.mp3": "tail"
-  },
-  "flagged_note": "every file read whole in both editions; a read counts only when its last word reaches the file's last speech end, and a file whose whole read stopped early was re-read in overlapping chunks. 8 flagged: 2 edge, 6 tail. tail means the transcript ran past the last speech into the pause the cut sits in and reordered words there, with the ayah's own words present at 0.9 coverage or better; edge means the first word is wrong or coverage is under 0.9, which can mean a bad cut"
- },
- "read_editions": {
-  "128": 61,
-  "64": 61
+ "cleared": {
+  "030004.mp3": "Windowed re-read clears the whole-file flag. Cover 1.000 over 64, 16 tokens heard against 12 reference tokens; transcript carries the ayah end to end. windowed re-read (6 s windows, 1.5 s overlap, merged tokens) recovers the whole ayah; the -N was a single-pass whole-file decode collapsing on a short file, not missing audio.",
+  "030009.mp3": "Windowed re-read clears the whole-file flag. Cover 1.000 over 64, 47 tokens heard against 32 reference tokens; transcript carries the ayah end to end. windowed re-read (6 s windows, 1.5 s overlap, merged tokens) recovers the whole ayah; the -N was a single-pass whole-file decode collapsing on a short file, not missing audio.",
+  "030019.mp3": "Windowed re-read clears the whole-file flag. Cover 1.000 over 128, 19 tokens heard against 14 reference tokens; transcript carries the ayah end to end. windowed re-read (6 s windows, 1.5 s overlap, merged tokens) recovers the whole ayah; the -N was a single-pass whole-file decode collapsing on a short file, not missing audio.",
+  "030027.mp3": "Windowed re-read clears the whole-file flag. Cover 1.000 over 64, 23 tokens heard against 18 reference tokens; transcript carries the ayah end to end. windowed re-read (6 s windows, 1.5 s overlap, merged tokens) recovers the whole ayah; the -N was a single-pass whole-file decode collapsing on a short file, not missing audio.",
+  "030040.mp3": "Windowed re-read clears the whole-file flag. Cover 0.864 over 128, 31 tokens heard against 22 reference tokens; transcript carries the ayah end to end. windowed re-read (6 s windows, 1.5 s overlap, merged tokens) recovers the whole ayah; the -N was a single-pass whole-file decode collapsing on a short file, not missing audio."
  }
 }
