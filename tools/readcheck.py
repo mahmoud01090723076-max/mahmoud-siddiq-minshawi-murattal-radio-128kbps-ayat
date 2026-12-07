@@ -27,7 +27,7 @@ def transcribe(model, path, t0=0.0, t1=None):
                     '-t', f'{max(0.2, dur):.3f}', '-ac', '1', '-ar', '16000', wav, '-y'],
                    capture_output=True)
     try:
-        segs, _ = model.transcribe(wav, language='ar', vad_filter=False)
+        segs, _ = model.transcribe(wav, language='ar', vad_filter=False, condition_on_previous_text=False)
         segs = list(segs)
         txt = ' '.join(s.text.strip() for s in segs).strip()
         last = max([s.end for s in segs], default=0.0)
@@ -59,7 +59,7 @@ def transcribe_words(model, path, t0=0.0, t1=None):
                     '-t', f'{max(0.2, dur):.3f}', '-ac', '1', '-ar', '16000', wav, '-y'],
                    capture_output=True)
     try:
-        segs, _ = model.transcribe(wav, language='ar', vad_filter=False, word_timestamps=True)
+        segs, _ = model.transcribe(wav, language='ar', vad_filter=False, word_timestamps=True, condition_on_previous_text=False)
         segs = list(segs)
         words, txts, last = [], [], 0.0
         for s in segs:

@@ -34,7 +34,7 @@ class ASR:
             wav=tempfile.mktemp(suffix='.wav')
             subprocess.run(['ffmpeg','-v','error','-ss',f'{t0:.3f}','-i',P,'-t',f'{max(0.2,t1-t0):.3f}','-ac','1','-ar','16000',wav,'-y'],capture_output=True)
             try:
-                segs,info=self.m.transcribe(wav,language='ar',vad_filter=False)
+                segs,info=self.m.transcribe(wav,language='ar',vad_filter=False, condition_on_previous_text=False)
                 txt=' '.join(s.text.strip() for s in segs).strip()
                 os.unlink(wav)
                 if txt: return norm(txt),txt
