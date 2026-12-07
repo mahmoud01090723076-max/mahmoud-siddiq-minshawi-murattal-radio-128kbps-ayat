@@ -27,7 +27,10 @@ import sys
 GOOD_SET = ('clean', 'cleared', 'stands')
 NO_INSTRUMENT = ('', 'unknown', 'none', 'n/a', 'null')
 MASTER_TOL = 2.0   # seconds, the same guard fetchpart.py and cut_part.py apply to a master
-STAMP_NOTE = _re.compile(r'stamped from the edition block|stamped|copied from the edition block', _re.I)
+# 'stamped' must match as a WORD: a note that says "a word-timestamped read of master 11483230" is a description
+# of the read, not a stamp, and the bare substring convicted it - which opened part 18 and dropped the closed
+# count 44 to 43 on a sentence. The claim being tested is "this block was stamped from the edition block".
+STAMP_NOTE = _re.compile(r'\bstamped\b|copied from the edition block', _re.I)
 
 
 def row_block(r, ed):
