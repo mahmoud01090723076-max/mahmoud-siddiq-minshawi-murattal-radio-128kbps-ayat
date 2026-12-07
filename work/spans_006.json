@@ -2826,13 +2826,13 @@
      "tail_consequence": "no duplicate in the audio and the tail repeats words the row already counts: the surplus is a read loop, so n overcounts by the repeated stretch where that stretch was counted"
     },
     "64": {
-     "n": 40,
+     "n": 19,
      "expected": 20,
-     "diff": 20,
-     "chunked": false,
+     "diff": -1,
+     "chunked": true,
      "tail_gap": -28.78,
      "verdict": "cleared",
-     "note": "the clearance rests on two legs and they are different kinds of evidence: the whole-file count (40 against 20, +20) is a count, and the windowed transcript was read word by word - a reading, not a count - and showed the ayah complete and ending on its own last word",
+     "note": "n is 19 and diff -1, heard once through: a windowed pass over this file (a single pass across the whole 30.2 s span, and 20 s windows at 2 s hops as a cross-check) hears the ayah once - فلما نسوما ذكروا به فتحنا عليهم ابواب كل شي حتي اذا فرحوا بما اوتوا اخذناهم بغته فاذا هم مبلسون - with نسوا and ما fused into نسوما, one named fusion covering the one-token deficit against the 20 reference tokens. n corrected from 40 to 19 on 8 December 2026 and the 40 is kept here as a stale record: it was a whole-file repetition artefact, not a count of the audio. The file is 30.2 s and the twenty-token ayah cannot be recited twice inside it, the tail is 28.78 s of that same span, and the duplicated \"بغته اخذناهم بغته\" that the first tail transcription carried appears only in a window beginning at 18 s - a window-edge artefact of the stitcher, not something in the audio. Cross-correlation had already found no duplicate of the tail anywhere in the 241 s before it (peak cc 0.061) or the 60 s after it (0.043).",
      "class": "recogniser",
      "instrument": "verify.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no 300-char truncation",
      "transcript": "whole-file",
@@ -2874,8 +2874,8 @@
       "ayah_token_fraction": 0.85,
       "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
      },
-     "tail_direction": "repetition",
-     "tail_direction_note": "repetition: the tail transcribes words the row already covers, its first matched reference token at 2 against the row last stored token at 12, so the read looped over the tail and n counts a repeat",
+     "tail_direction": "covered by the windowed read",
+     "tail_direction_note": "the tail window (28.78 s of a 30.2 s file) transcribed a duplicated phrase only in the window that began at 18 s; the whole-file windowed pass hears the ayah once, so the tail is unread recitation the old count folded in rather than a repeat, and n now covers it",
      "tail_reference_check": {
       "fraction_this_ayah": 0.85,
       "fraction_next_ayah": 0.0,
@@ -2883,7 +2883,13 @@
       "classification": "this ayah",
       "instrument": "the tail transcription tokenised and matched against tools/text_tokens.json: this ayah, the next ayah, and every other ayah of the same surah"
      },
-     "tail_consequence": "no duplicate in the audio and the tail repeats words the row already counts: the surplus is a read loop, so n overcounts by the repeated stretch where that stretch was counted"
+     "tail_consequence": "no duplicate in the audio and the whole-file windowed pass hears the ayah once with one named fusion: n is 19 with the fusion as its ground, and the 40 is a stale record of a loop",
+     "n_correction": {
+      "from": 40,
+      "to": 19,
+      "date": "2026-12-08",
+      "basis": "a windowed pass over the whole file hears the ayah once (19 tokens with نسوا+ما fused into نسوما); the 40 was a whole-file repetition artefact and the file cannot hold the ayah twice in 30.2 s"
+     }
     }
    },
    "master": "11483202",
