@@ -112,6 +112,13 @@ def rows_of(doc):
                     'transcript': _first(blk.get('transcript'), blk.get('counted_from'), blk.get('source'),
                                          r.get('transcript'), r.get('counted_from'), r.get('source'),
                                          doc.get('transcript'), doc.get('counted_from')),
+                    # The four token fields must survive this branch too. Dropping them
+                    # here made every table written with read_counts look unscreenable -
+                    # 71 of 105 tables "carrying no tokens" was this fault, not the data.
+                    'first_heard': _first(blk.get('first_heard'), blk.get('first'), blk.get('first_word'), r.get('first_heard')),
+                    'first_expected': _first(blk.get('first_expected'), blk.get('exp_first'), r.get('first_expected')),
+                    'last_heard': _first(blk.get('last_heard'), blk.get('last'), blk.get('last_word'), r.get('last_heard')),
+                    'last_expected': _first(blk.get('last_expected'), blk.get('exp_last'), r.get('last_expected')),
                 }
         else:
             for ed in ('128', '64'):
