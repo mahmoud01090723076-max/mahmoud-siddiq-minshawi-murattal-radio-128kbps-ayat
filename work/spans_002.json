@@ -178,7 +178,11 @@
      "last_expected": "الم"
     },
     "64": {
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 6},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 6
+     },
      "chunked": false,
      "tail_gap": -0.4,
      "heard_words": 2,
@@ -423,7 +427,11 @@
      "last_expected": "المفلحون"
     },
     "64": {
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 2},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 2
+     },
      "chunked": false,
      "tail_gap": -0.7,
      "heard_words": 8,
@@ -2987,7 +2995,11 @@
      "last_expected": "العلمين"
     },
     "64": {
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 2},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 2
+     },
      "chunked": false,
      "tail_gap": 0.08,
      "heard_words": 12,
@@ -7583,7 +7595,11 @@
      "last_expected": "العلمين"
     },
     "64": {
-     "placement": {"decided_by": "order", "occurrence": 2, "candidates": 2},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 2,
+      "candidates": 2
+     },
      "chunked": false,
      "tail_gap": -0.95,
      "heard_words": 12,
@@ -8316,7 +8332,11 @@
      "last_expected": "يعملون"
     },
     "64": {
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 2},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 2
+     },
      "chunked": false,
      "tail_gap": -0.17,
      "heard_words": 23,
@@ -8744,7 +8764,11 @@
      "last_expected": "يعملون"
     },
     "64": {
-     "placement": {"decided_by": "order", "occurrence": 2, "candidates": 2},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 2,
+      "candidates": 2
+     },
      "chunked": false,
      "tail_gap": 0.07,
      "heard_words": 16,
@@ -8980,13 +9004,16 @@
      "dur": 40.865,
      "last_word_end": 39.48,
      "verdict": "cleared",
-     "note": "002145.mp3: -1 against 32 expected, recogniser spelling of a word at the same boundary (first 'ولئن', last 'الظالمين')",
+     "note": "cleared on ear: -1 against 32 expected is the word من, heard by the owner in the delivered 128k file and dropped by every read with no pause, gap or edge mismatch (first ولئن, last الظالمين). A short count defaults to the read until a windowed read also fails, so this row is not a cut defect; the whole-file read is kept as the record of what the reader missed.",
      "instrument": "tools/readcheck.py read_file (repo reader; faster-whisper 1.2.1, ctranslate2 4.9.2, model Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, language ar; whole-file pass, windowed fallback available and not triggered on any of the 246 files); count taken from the whole-file token list",
      "transcript": "whole-file",
      "first_heard": "ولئن",
      "first_expected": "ولئن",
      "last_heard": "الظالمين",
-     "last_expected": "الظلمين"
+     "last_expected": "الظلمين",
+     "cleared_on_ear": true,
+     "ear_evidence": "the owner listened to 002145 in the delivered 128k file and heard من at this boundary; every read we ran dropped it with no pause, no gap and no edge mismatch, so the -1 is the reader and not the cut. The read is kept beside this note as the record of what the reader missed.",
+     "ear_edition": "128k (the delivered file the owner heard)"
     },
     "64": {
      "chunked": false,
@@ -10036,7 +10063,11 @@
      "last_expected": "ينظرون"
     },
     "64": {
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 2},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 2
+     },
      "chunked": false,
      "tail_gap": -0.2,
      "heard_words": 10,

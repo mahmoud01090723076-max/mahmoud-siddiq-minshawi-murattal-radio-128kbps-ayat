@@ -1882,6 +1882,29 @@
       "finding": "the master carries the clause twice: first run approx 317-327 s (317-322 ولا يرتاب الذين أوتوا, 320-325 فالذين أوتوا الكتاب والمؤمنوا), second run approx 327-337 s (326-331 وَلَا يَرْتَابَ الَّذِيْ, 329-334 يرتاب الذين أوتوا الكتاب..., 332-337 تلكتاب والمؤمنون وليقول).",
       "conclusion": "the repeat is in the master, not introduced by the cut"
      }
+    },
+    "64": {
+     "n": 67,
+     "expected": 57,
+     "diff": 10,
+     "chunked": false,
+     "tail_gap": 1.04,
+     "first_ok": true,
+     "last_ok": true,
+     "first": "وما",
+     "exp_first": "وما",
+     "last": "للبشر",
+     "exp_last": "للبشر",
+     "file_dur": 96.52,
+     "last_word_end": 95.48,
+     "instrument": "wF pinned reader readscan.py (faster-whisper small int8, whole-file single pass, count from the token list joined from the model's own segments) ; ctranslate2 cpu_threads=4, PINNED in the reader (WhisperModel(model, device=cpu, compute_type=int8, cpu_threads=4)); comparable to any other read taken at cpu_threads=4 ; host Intel(R) Xeon(R) 6975P-C, 1 core visible",
+     "transcript": "whole-file",
+     "tokens": "وما جعلنا اصحاب النار الا ملائكه وما جعلنا عدههم الا فتنه للذين كفروا ليستيقنا الذين اوتوا الكتاب ليستيقنا الذين اوتوا الكتاب ويزداد الذين امنوا ايمانا ولا يرتاب الذين اوتوا الكتاب والمؤمنون ولا يرتاب الذين اوتوا الكتاب والمؤمنون وليقول الذين في قلوبهم مرض والكافرون ماذا اراد الله بهذا مثلا كذلك يضل الله من يشا ويهدي من يشا وما يعلم جنود ربك الا هو وما هي الا ذكر للبشر",
+     "counted_from": "whole-file token list joined from the model's own segments",
+     "bytes": 772641,
+     "sha256": "733e1b06990adfca0ab4f567e9769d5b6b704f9e7f9a546761eb653bbad013c7",
+     "verdict": "cleared",
+     "note": "cleared: heard 67 against 57 (+10). The ten are two phrases heard twice each - \"ليستيقن الذين اوتوا الكتب\" and \"ولا يرتاب الذين اوتوا الكتب والمؤمنون\" - and each stands once in the ayah, so the repeat proof refutes the second hearing. 2 reference characters unmatched, ratio 0.878."
     }
    },
    "part": 66,
@@ -3353,14 +3376,17 @@
   },
   "64": {
    "edition": "64",
-   "files_read": 56,
+   "files_read": 57,
    "clean": 49,
    "flagged": [
     "074001.mp3",
     "074007.mp3",
+    "074009.mp3",
+    "074012.mp3",
     "074014.mp3",
-    "074019.mp3",
-    "074031.mp3"
+    "074022.mp3",
+    "074031.mp3",
+    "074053.mp3"
    ],
    "chunked": 0,
    "method": "whole-file ASR via the repo readcheck; coverage judged against the file's last speech end; word count reconciled with tools/wordcount.py against text_tokens.json",

@@ -798,17 +798,53 @@ Read this before writing a table.
     test, file end minus last word end, is not a truncation test: every cut lands in a pause, so every
     file ends in up to 1.7 s of silence and the test counts it.
 
-110. Complete means one line: 6,348 (surah, ayah) pairs = 6,236 ayahs + 112 basmala rows, every ayah
+110. Every read block keeps its token list, not only its count. A count without the text cannot be
+    re-derived or screened afterwards: on 7 December 2026 a letter-decode sweep found 11,862 of the
+    tree's 12,695 row-editions carrying a count and an instrument label but no text, so they could not
+    be tested for a decode failure at all, and 833 could. Where the text is missing the count is an
+    assertion by whoever ran the read, and a disputed row must be read again because there is nothing
+    to consult: the tree's verification is real where it has text and an assertion elsewhere. Worked
+    example: a letter-spaced decode on 073020 was caught in a live pass and thrown away before it was
+    written, so the case that prompted the sweep is not in the record.
+
+111. The imla'i last word is not a cut fault. محموده heard for محمودا, كفوره for كفورا, سجده for سجدا,
+    سبيل for سبيلا: the same word with a different orthographic ending, which the recogniser and the
+    written reference disagree about and the audio cannot settle either way. An edge mismatch of this
+    shape alone never opens a row and never needs a re-read; the note says which shape it is.
+112. The opening-word fusion is not a lost word. قلكونوا heard for قل, واتذ for وات: two reference words
+    taken as one token, so the count comes up one short while the audio is continuous and the first
+    word is inside the token. A row short by one whose first heard token contains the ayah's first word
+    is cleared on this shape, and the note says so.
+113. The muqatta'at is heard as letter names. المص comes back as four tokens and الم as three, so the
+    count exceeds the ayah's written form by three and two. That is the recitation spelling the letters
+    out, not a decode fault, and the written form being one word is not the expected count: it is named
+    here so that nobody fixes it again.
+
+114. Recogniser punctuation inside a token is not a word difference. وبنين؟ heard for وبنين, and the same
+    with a comma or a full stop the reference does not carry: the letters are the ayah's, the mark is the
+    recogniser's. Compare the token with its punctuation stripped before an edge mismatch is counted, and
+    a row whose only difference is a mark is not opened.
+
+115. A short count defaults to the read, not to the audio. The owner listened to 002145 (2:145, أهواءهم من
+    بعد) in the delivered 128k file and heard من, and every read we ran dropped it with no pause, no gap
+    and no edge mismatch: the word vanishes from the transcript as though it were never spoken. So a
+    short count is evidence about the reader until a windowed or word-timestamped read also fails, and
+    only a deficit that survives a windowed read is a cut defect; 007092 is the worked example of the
+    other case, a file of 9.6 s for an ayah that needs 19.6 s. An ear on the delivered file outranks
+    every read we have. When the owner settles a row that way it is recorded as cleared-on-ear, with the
+    read kept beside it as the record of what the reader missed.
+
+116. Complete means one line: 6,348 (surah, ayah) pairs = 6,236 ayahs + 112 basmala rows, every ayah
     appears exactly once across every table, and no pair appears twice. A part is closed when every one
     of its ayahs has a row and both editions carry a positive verdict; the tree's closed count is 42.
     Anyone can check the whole of it in one gate run, and that is the point of stating it this way.
-111. After a field-loss hold, rebuild the branch by taking main's copy of each table and re-applying only
+117. After a field-loss hold, rebuild the branch by taking main's copy of each table and re-applying only
     your own rows. Do not rebase: a rebase replays your body over main's and the merge then has to choose
     one, which is how wG's ten part-36 rows were lost and how wF's first branch lost six more. Rebuilding
     your rows onto main's body keeps both sides' evidence and leaves nothing for the merge to decide.
     wF-scan2 is the worked example: spans_018, 020, 023 and 073020 left the branch entirely because main
     already carries verdicts on them.
-112. The reference has one accepted sha, 8a864b98, built by tools/mktext.py --dagger-alif from
+118. The reference has one accepted sha, 8a864b98, built by tools/mktext.py --dagger-alif from
     data/quran-uthmani.json. Both files are byte-identical in the two clones and the gate prints both
     shas (exit 27). The pre-push hook refuses any push that changes tools/text_tokens.json to anything
     else, because a branch carrying a tools tree and an old reference is invisible to a main-to-main
