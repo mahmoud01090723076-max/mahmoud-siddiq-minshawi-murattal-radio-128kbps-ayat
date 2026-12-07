@@ -940,3 +940,16 @@ Read this before writing a table.
     envelope, not by a transcript. These tables are the record of how the audio reads - which rows were
     checked and what the check found - not a repair list.
 
+129. OWNER'S ADJUDICATION RULE, and it settles every edge finding by test instead of by judgement. A REAL DEFECT
+    is a word missing from a file that turns up at the start of the NEXT file: the audio itself lost the word
+    and the neighbour proves it. That is the one case anyone fixes, and it comes to the owner with the two
+    files, the word and both timestamps. NOT A DEFECT: a wrong word heard, or a word not heard, where the next
+    file still opens on its own correct first word - then nothing is missing, the word is there and the reader
+    failed it; record the class and move on. So the test is the seam, not the transcript, and it is cheaper than
+    the envelope test because the neighbour's read already exists in the tree. Stricter than 128 and it is now
+    the only grounds on which a file in this tree is touched. The mechanical form, so the gate can apply it: a
+    short row is a defect candidate only when the row that follows it in the same part carries a count at or
+    above its own ayah count, which is the shape of a word sitting at the neighbour's head; a short row whose
+    neighbour is itself short or on-count, and opens on its own reference first word, has nothing missing and is
+    a reader finding. A pair that crosses a part boundary, or whose neighbour is not readable, is
+    could-not-check, never a fault.
