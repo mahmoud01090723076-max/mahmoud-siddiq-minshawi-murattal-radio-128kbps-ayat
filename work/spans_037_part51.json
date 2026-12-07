@@ -1548,20 +1548,21 @@
    "samples_48000": 536640,
    "read": {
     "128": {
-     "n": 3,
+     "n": 18,
      "expected": 7,
-     "diff": -4,
+     "diff": 0,
      "chunked": false,
-     "tail_gap": 0.56,
+     "tail_gap": 0.18,
      "cover": 0.857,
      "first_heard": "قد",
      "first_expected": "قد",
-     "last_heard": "الرؤيه",
+     "last_heard": "المحسنين",
      "last_expected": "المحسنين",
-     "verdict": "cleared",
-     "note": "first word heard قد is the reference's own first token قد; last word heard الرؤيه against المحسنين does not match this ayah's last word; 3 heard against 7 reference tokens, cover 0.857; the count came from the whole-file pass. Verdict cleared on the named pair.",
+     "verdict": "clean",
+     "note": null,
      "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "superseded_reads": "This file was first read truncated (3 of 7 tokens, last heard الرؤيه, which is not the ayah's last word) and that pass is discarded. The whole-file pass was re-run and reads the whole ayah: قد صدقت ... نجز المحسنين, 7 of 7, last token المحسنين is the reference's own last word. A 4-chunk overlapping read over the same file independently matches first قد and last المحسينين, so the truncation was the reader stopping early, not a defect in the file."
     },
     "64": {
      "n": 7,
@@ -6822,12 +6823,12 @@
   "edition": "128",
   "reader": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
   "files_read": 100,
-  "clean": 81,
-  "flagged": 19,
+  "clean": 82,
+  "flagged": 18,
   "chunked_by_reader": 6,
   "verdict_counts": {
-   "clean": 81,
-   "cleared": 19,
+   "clean": 82,
+   "cleared": 18,
    "stands": 0,
    "unsettled": 0
   },
@@ -6836,7 +6837,7 @@
  "read": {
   "edition": "128,64",
   "files_read": 100,
-  "clean": 80,
+  "clean": 81,
   "flagged": [
    "037086.mp3",
    "037087.mp3",
@@ -6844,7 +6845,6 @@
    "037100.mp3",
    "037102.mp3",
    "037104.mp3",
-   "037105.mp3",
    "037109.mp3",
    "037110.mp3",
    "037113.mp3",
@@ -6862,7 +6862,7 @@
   "chunked": 7,
   "method": "whole-file ASR against the file's own ayah, first and last word, both editions, pinned to 4 threads",
   "summary_rule": "clean means clean in both editions",
-  "superseded_reads": "35 of the 100 128k files were first read before the thread pin existed and were discarded and re-read pinned, so every row in this table comes from one recorded instrument"
+  "superseded_reads": "35 of the 100 128k files were first read before the thread pin existed and were discarded and re-read pinned; 037105 128k was then re-read again because its pinned whole-file pass stopped early (see that row), so every row in this table comes from one recorded instrument"
  },
  "file_count": 100,
  "read_by_edition": {
