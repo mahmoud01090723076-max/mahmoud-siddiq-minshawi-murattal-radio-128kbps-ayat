@@ -167,7 +167,17 @@ def _tail_match(heard_words, ref_words, window=4):
     if r in seg: return True
     return difflib.SequenceMatcher(None,seg,r).ratio()>=0.7
 
+_EDGE_MEMO={}
 def edge_sim(heard_words, ref_words, which):
+    """Memoized: the DP asks the same (words, reference, side) question many times over."""
+    key=(tuple(heard_words or ()), tuple(ref_words or ()), which)
+    v=_EDGE_MEMO.get(key)
+    if v is None:
+        v=_edge_sim_raw(heard_words, ref_words, which)
+        _EDGE_MEMO[key]=v
+    return v
+
+def _edge_sim_raw(heard_words, ref_words, which):
     """Letter similarity between what was heard at a boundary and the words it should carry:
     the ayah's last two words for a tail, the next ayah's first word for a head."""
     refs=[w for w in ref_words if w]
@@ -210,28 +220,79 @@ def unmatched_edges(tokens,segs):
         elif not any(legal_end(t,ref) for t in tokens): out.append({'ayah':seg[0],'missing':'tail'})
     return out
 
-def dp_assign(tokens,segs,maxgroup=6,allow_tail=False,legal=True):
+def dp_assign(tokens,segs,maxgroup=6,allow_tail=False,legal=True,edge_floor=None,banned=None,
+              widths=None,prefer_longest=False):
     """Monotone DP: consecutive blocks -> consecutive segments, every segment non-empty.
     cost(segment i, blocks j..k) = 1 - overlap_ratio + SKIP*(k-j).
     Groups are capped at maxgroup blocks so a long ayah cannot swallow a whole surah."""
     B=len(tokens); M=len(segs)
     if B<M: return None
+    # The cap on how many blocks one ayah may take is a function of the ayah's own length, not
+    # a flat number. A flat 6 could not represent the 78-word opening of Al-Muzzammil at any
+    # grid: 073020 needs 12 blocks at 0.45 s and the search was forbidden to reach them, so
+    # coverage refused a cut that was right. ceil(words/8)+2 is tight where the ayah is short
+    # (3 words -> 3 blocks) and loose where it is long (78 words -> 12).
+    _mg=[max(2, -(-len([w for w in seg[1] if w])//8)+2) for seg in segs]
     INF=1e9
     best=[[INF]*B for _ in range(M)]; back=[[-1]*B for _ in range(M)]
     if legal:
         begl=[[legal_head(tokens[k],segs[i][1]) for k in range(B)] for i in range(M)]
         endl=[[legal_end(tokens[k],segs[i][1]) for k in range(B)] for i in range(M)]
+    # Prefer the longest measured pause at a boundary, structurally. The text score ranks
+    # segments; it does not choose the point between them. Five cases show what happens when it
+    # does: 022004|005 placed a boundary 47.565 s from the ayah end on scores 0.436/0.863,
+    # 022077|078 9.185 s late on 0.832/0.933, wA's cascades 16.70, 18.00, 16.23 and 10.31 s out,
+    # and 6:73|74 chose 1.41 s of silence while 2.32 s sat 9.5 s away. In every one a longer
+    # measured run sat in the same inter-ayah region. PAUSE_REF is the width at which a pause
+    # stops being penalised; PAUSE_W prices each missing second against the score.
+    PAUSE_REF=1.20
+    PAUSE_W=1.0
+    EDGE_COST=0.15
+    # A bad edge must be worth moving a seam for, and must not be worth an ayah. At 1000 the
+    # DP bought four-word edge windows with 48 s of the next ayah (wG part 37: ayah 4 took the
+    # first three blocks of ayah 5 to make its tail window match). At maxgroup*SKIP*2 = 0.24 it
+    # prefers a seam one or two blocks away and cannot justify swallowing a whole neighbour,
+    # because that costs a segment score the 0.24 cannot cover. Coverage, not this number, is
+    # what makes a misjoin impossible.
+    EDGE_BIG=float(maxgroup)*SKIP*2
+    def edge_pen(i,j,k):
+        """A boundary that does not carry the ayah's own tail, or whose segment does not start on
+        its first word, is discouraged rather than forbidden: a hard rule refused good parts, a
+        penalty lets the DP prefer a boundary it can see is bad while still cutting when no better
+        one exists (wC part 12: 8 of 9 misjoins under 0.45, the ninth reuses a tail word)."""
+        pen=0.0
+        if edge_sim(tokens[k][-4:],segs[i][1],'tail')<0.45: pen+=EDGE_COST
+        if edge_sim(tokens[j][:4],segs[i][1],'head')<0.45: pen+=EDGE_COST
+        return pen
     def cost(i,j,k):
+        # Coverage is a wall, not a weight: an assignment whose transcript covers less than
+        # the floor of the ayah's own letters is not a candidate at all. wJ's p52 traded three
+        # blocks across 5|6 to buy one better seam at 6|7; every one of those assignments was
+        # coverage-illegal, and coverage only caught it after the search had committed.
+        if banned and (i,j,k) in banned: return INF
+        pause_pen=0.0
+        if prefer_longest and widths is not None and k < len(widths):
+            pause_pen=PAUSE_W*max(0.0, PAUSE_REF-widths[k])
         # A boundary at a block that does not end the ayah is illegal, not merely expensive:
         # every one of wA's, wB's and wC's misjoins scored well and would have been chosen again.
         if legal and (not begl[i][j] or not endl[i][k]): return INF
-        return (1.0-seg_score(tokens[j:k+1],segs[i][1])) + SKIP*(k-j)
-    for k in range(min(B,maxgroup)):
+        if edge_floor:
+            # Lexicographic, not a constraint: each boundary under the floor costs more than any
+            # score the DP could gain, so the count of bad edges is minimised first and the score
+            # is optimised only among assignments that achieve that minimum. A part with three
+            # unavoidable spelling artifacts keeps them and says 3; a part with eight real
+            # misjoins moves them because alternatives exist. No part is ever refused.
+            bad=0
+            if edge_sim(tokens[k][-4:],segs[i][1],'tail')<edge_floor: bad+=1
+            if edge_sim(tokens[j][:4],segs[i][1],'head')<edge_floor: bad+=1
+            if bad: return (1.0-seg_score(tokens[j:k+1],segs[i][1])) + SKIP*(k-j) + EDGE_BIG*bad
+        return (1.0-seg_score(tokens[j:k+1],segs[i][1])) + SKIP*(k-j) + edge_pen(i,j,k) + pause_pen
+    for k in range(min(B,_mg[0])):
         best[0][k]=cost(0,0,k)
     for i in range(1,M):
         for j in range(B):
             if best[i-1][j]>=INF: continue
-            for k in range(j+1,min(B,j+1+maxgroup)):
+            for k in range(j+1,min(B,j+1+_mg[i])):
                 c=best[i-1][j]+cost(i,j+1,k)
                 if c<best[i][k]: best[i][k]=c; back[i][k]=j
     # With a slice, the part usually continues past the last ayah the slice owns, so the

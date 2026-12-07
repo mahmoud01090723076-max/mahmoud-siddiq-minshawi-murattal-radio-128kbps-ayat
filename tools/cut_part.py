@@ -120,6 +120,9 @@ def main():
                     help='refuse when a segment holds this many consecutive words that sit in a '
                          'neighbouring ayah and nowhere in its own; 4 fires on 43 of 109 segments '
                          'of the known-good part 34 because ayat repeat phrases, so it is off')
+    ap.add_argument('--prefer-longest-pause', dest='prefer_longest', action='store_true',
+                    help='let the longest measured pause at a boundary outrank the text score; the '
+                         'five misjoin cases all chose a shorter run in the same region')
     ap.add_argument('--edge-report', dest='edge_report', action='store_true',
                     help='write edge_report.json: letter similarity at every boundary')
     ap.add_argument('--surahs')
@@ -296,17 +299,83 @@ def main():
     groups, scores = [], []
     body_b, body_t, body_segs = blks2, toks2, segs
     if opening_is_basmala:
-        groups.append((0, 0))
-        scores.append(CS.seg_score([toks2[0]], segs[0][1]))
-        body_b, body_t, body_segs = blks2[1:], toks2[1:], segs[1:]
+        # Pin by TEXT, not by position. The block after the previous ayah's last assigned block
+        # can be a stub that completes that ayah: wJ's 039 part had "وقيل الحمد لله رب العالمين"
+        # pinned as 040000 and the real basmala swallowed by 040001. A pin on the wrong block
+        # ships a file named for the basmala that holds the previous surah's last ayah.
+        pin = None
+        for k in range(min(4, len(toks2))):
+            if letter_f1(toks2[k], BASM_REF) >= 0.6:
+                pin = k
+                break
+        if pin is None:
+            json.dump({'refused': 'no block reads as the basmala where the surah starts',
+                       'grid': gap, 'first_blocks': [{'heard': ' '.join(toks2[k]),
+                                                      'basm': round(letter_f1(toks2[k], BASM_REF), 2)}
+                                                     for k in range(min(4, len(toks2)))]},
+                      open(os.path.join(a.out, 'refuse.json'), 'w'), ensure_ascii=False, indent=1)
+            print('REFUSE no block reads as the basmala where the surah starts')
+            return 2
+        if pin:
+            print(f'  basmala pinned at block {pin} ({blks2[pin][0]:.2f}), not at the region start')
+        groups.append((pin, pin))
+        scores.append(CS.seg_score([toks2[pin]], segs[0][1]))
+        # The body starts after the PINNED block, not after the region's first block: taking
+        # blks2[1:] leaves the pin inside the body, so the first body group starts at the pin
+        # and the join it prints runs backwards (wG, part 36: gap 813.35 to 809.29).
+        body_b, body_t, body_segs = blks2[pin + 1:], toks2[pin + 1:], segs[1:]
         if not body_segs:
             pass
+    def _widths(bl):
+        # The measured quiet run between consecutive blocks, in seconds: the number the boundary
+        # is actually taken from, so the number the search should be ranking.
+        return [max(0.0, bl[k + 1][0] - bl[k][1]) for k in range(len(bl) - 1)]
     if body_segs:
-        r = CS.dp_assign(body_t, body_segs, allow_tail=tail_allowed,
-                            legal=bool(getattr(a, 'strict_edges', False)))
+        # Coverage wall inside the search. The DP is re-run with the offending assignment
+        # banned until the solution it returns is coverage-legal, or until no legal assignment
+        # is left and the part refuses honestly. Banning is a lazy constraint: the search
+        # never visits an assignment it has been told is illegal, and nothing outside the
+        # search changes - the bad-edge count still comes first among legal assignments.
+        banned = set()
+        cov_ban = []
+        for _round in range(40):
+            r = CS.dp_assign(body_t, body_segs, allow_tail=tail_allowed,
+                             legal=bool(getattr(a, 'strict_edges', False)), edge_floor=0.45,
+                             banned=banned, widths=_widths(body_b),
+                             prefer_longest=bool(getattr(a, 'prefer_longest', False)))
+            if r is None:
+                break
+            g2t, s2t = r
+            hit = None
+            for i2, (j2, k2) in enumerate(g2t):
+                ref2 = body_segs[i2][1]
+                if CS.is_muq(ref2):
+                    continue
+                rl2 = CS._letters([w for w in ref2 if w])
+                if len(rl2) < 15:
+                    continue
+                heard2 = [w for b2 in range(j2, k2 + 1) for w in body_t[b2]]
+                cv2 = CS.letter_recall(heard2, ref2)
+                if cv2 < 0.6:
+                    hit = (i2, j2, k2, ref2[0], round(cv2, 3))
+                    break
+            if hit is None:
+                break
+            banned.add((hit[0], hit[1], hit[2]))
+            cov_ban.append({'ayah': hit[3], 'coverage': hit[4], 'blocks': [hit[1], hit[2]]})
+        else:
+            r = None
+        if r is not None and cov_ban:
+            print(f'  coverage wall banned {len(cov_ban)} assignment(s), '
+                  f'first {cov_ban[0]["ayah"]} at {cov_ban[0]["coverage"]}')
         if r is None:
-            # No legal monotone assignment. Say what the unconstrained DP would have done and
-            # which boundaries break the rule, so the refusal is diagnosable rather than a wall.
+            # Two different walls end here and the refusal must say which one. The coverage
+            # wall bans assignments until the search empties; --strict-edges makes the DP
+            # refuse a head/tail break outright. The message used to name the head/tail rule
+            # for both, which cost wC a night of chasing a gate that was off.
+            wall = 'strict_edges' if getattr(a, 'strict_edges', False) else 'coverage_wall'
+            # Say what the unconstrained DP would have done and which boundaries break the rule,
+            # so the refusal is diagnosable rather than a wall.
             loose = CS.dp_assign(body_t, body_segs, allow_tail=tail_allowed, legal=False)
             breaks = []
             if loose:
@@ -323,14 +392,15 @@ def main():
                                        'blocks': [j, k], 'score': round(ls[i], 3),
                                        'tail_heard': ' '.join(body_t[k][-4:]),
                                        'ref_tail': ' '.join(ref[-2:])})
-            json.dump({'refused': 'no legal assignment under the head/tail rule', 'grid': gap,
+            json.dump({'refused': 'no legal assignment', 'wall': wall, 'grid': gap,
                        'blocks': len(body_b), 'segments': len(body_segs),
                        'unconstrained_breaks': breaks[:40], 'break_count': len(breaks)},
                       open(os.path.join(a.out, 'refuse.json'), 'w'), ensure_ascii=False, indent=1)
-            print(f'REFUSE no legal assignment; unconstrained DP breaks {len(breaks)} boundary(ies)')
+            print(f'REFUSE no legal assignment ({wall}); unconstrained DP breaks '
+                  f'{len(breaks)} boundary(ies)')
             return 2
         g2, s2 = r
-        off = 1 if opening_is_basmala else 0
+        off = (pin + 1) if opening_is_basmala else 0
         groups += [(a_ + off, b_ + off) for a_, b_ in g2]
         scores += s2
     # wA's case, part 1 002061: the ASR truncated an 88 s block, the DP called the ayah covered
@@ -355,7 +425,16 @@ def main():
         print(f'  edge report: {len(lo)} of {len(rep)} boundaries under 0.6 '
               f'(min tail {min(r["tail_sim"] for r in rep):.2f})')
 
-    weak_cov = []
+    edge_bad = []
+    for i2, (g0, g1) in enumerate(groups):
+        ref2 = segs[i2][1]
+        ts = round(CS.edge_sim(list(toks2[g1])[-4:], ref2, 'tail'), 3)
+        hs = round(CS.edge_sim(list(toks2[g0])[:4], ref2, 'head'), 3)
+        if ts < 0.45 or hs < 0.45:
+            edge_bad.append({'ayah': segs[i2][0], 'tail': ts, 'head': hs,
+                             'tail_heard': ' '.join(list(toks2[g1])[-4:]),
+                             'ref_tail': ' '.join(ref2[-2:])})
+    weak_cov, short_ends = [], []
     for i, (g0, g1) in enumerate(groups):
         if segs[i][0].endswith('000'):
             continue
@@ -369,6 +448,24 @@ def main():
         # lower it (an ayah's file can hold a stray word), while a truncated transcript shows up
         # as missing letters. تلك heard الك loses letters; a right file keeps them.
         cov = CS.letter_recall(heard, segs[i][1])
+        # A short ayah cannot be judged by a fraction of its letters: 090:13 فك رقبة heard as
+        # "بقو رقب" is a correct cut at 0.5, and 093:1 والضحى heard "وضحا" likewise. Under 15
+        # letters the test becomes the two ends - first letter and last letter must match - and
+        # the letter recall is reported so the read can see what the recogniser did.
+        ref_letters = CS._letters([w for w in segs[i][1] if w])
+        if len(ref_letters) < 15:
+            # Under 15 letters the end test is INFORMATIONAL, not a gate. Ayah-final letters are
+            # where Arabic elongates and the recogniser writes a sound-alike - 089001 والفجو for
+            # والفجر, 103002 لفيخص for لفيخسر - and 18 correct cuts of p68 refused on exactly that.
+            hl = CS._letters(heard)
+            short_ends.append({'ayah': segs[i][0], 'letters': len(ref_letters),
+                               'coverage': round(cov, 3), 'score': round(scores[i], 3),
+                               'first_heard': (heard[0] if heard else ''),
+                               'last_heard': (heard[-1] if heard else ''),
+                               'first_letter_f1': round(CS.edge_sim(heard[:2], segs[i][1], 'head'), 2),
+                               'last_letter_f1': round(CS.edge_sim(heard[-2:], segs[i][1], 'tail'), 2),
+                               'ref_letters': ref_letters, 'blocks': [g0, g1]})
+            continue
         if cov < 0.6:
             weak_cov.append({'ayah': segs[i][0], 'coverage': round(cov, 3), 'score': round(scores[i], 3),
                              'blocks': [g0, g1],
@@ -432,11 +529,33 @@ def main():
         g = (prev_end, blks[0][0])
         pr = joincut.pick(a.part, (g[0] + g[1]) / 2, gap=g)
         bounds = [pr['mid'] if pr else t0]
+    elif opening_is_basmala and pin:
+        # The basmala is pinned ahead of the region start, so the region's t0 is not this
+        # file's boundary - it is wherever the previous surah's last words stopped. Starting
+        # at t0 put 2.09 s of 020's tail at the head of 021000 (wG, part 36) and the whole-file
+        # read could not see it, because a stray opening still transcribes as the basmala.
+        g = (blks[pin - 1][1], blks[pin][0])
+        pr = joincut.pick(a.part, (g[0] + g[1]) / 2, gap=g)
+        if not pr:
+            json.dump({'refused': 'no quiet run before the pinned basmala',
+                       'block': blks[pin], 'gap': g},
+                      open(os.path.join(a.out, 'refuse.json'), 'w'))
+            print('REFUSE no quiet run before the pinned basmala', blks[pin])
+            return 2
+        bounds = [pr['mid']]
     else:
         bounds = [t0]
     edges = []
     for i in range(len(groups) - 1):
         g = (blks[groups[i][1]][1], blks[groups[i + 1][0]][0])
+        # A reversed gap is not a quiet run, it is crossed indices. Refuse it as what it is:
+        # a reversed number in a log is the kind of thing a tired reader takes for a typo.
+        if g[1] < g[0]:
+            json.dump({'refused': 'join indices crossed', 'join': [segs[i][0], segs[i + 1][0]],
+                       'gap': g, 'blocks': [groups[i][1], groups[i + 1][0]]},
+                      open(os.path.join(a.out, 'refuse.json'), 'w'))
+            print('REFUSE join indices crossed', segs[i][0], segs[i + 1][0], g)
+            return 2
         pr = joincut.pick(a.part, (g[0] + g[1]) / 2, gap=g)
         if not pr:
             json.dump({'refused': 'no quiet run at join', 'join': [segs[i][0], segs[i + 1][0]],
@@ -467,6 +586,16 @@ def main():
         bounds.append(pr['mid'] if pr else t1)
     else:
         bounds.append(t1)
+
+    # A first file that begins at the region's own t0 while a basmala is pinned ahead of it is
+    # carrying someone else's audio. Refuse rather than cut: the measured alternative is one
+    # line away, and a silent 2 s of the previous surah is not something a read can catch.
+    if opening_is_basmala and pin and abs(bounds[0] - t0) < 1e-6:
+        json.dump({'refused': 'first file starts at the region t0 with a pinned basmala ahead',
+                   'pin_block': blks[pin], 't0': t0},
+                  open(os.path.join(a.out, 'refuse.json'), 'w'))
+        print('REFUSE first file starts at t0 with a pinned basmala ahead')
+        return 2
 
     wav = os.path.join(a.out, 'master_44100.wav')
     if not a.dry and not os.path.exists(wav):
@@ -502,7 +631,7 @@ def main():
            'grid_s': gap,
            'note': 'boundaries are midpoints of measured quiet runs; gap_used_s is the quiet-run '
                    'width the block splitter needed (0.8 is the default, below that the part was '
-                   'split at shorter pauses)', 'dropped_opening_blocks': accepted['dropped'], 'head_scan': head_scan, 'split_edges': edges, 'files': rows}
+                   'split at shorter pauses)', 'dropped_opening_blocks': accepted['dropped'], 'edge_bad_count': len(edge_bad), 'edge_bad': edge_bad, 'short_ayah_ends': short_ends, 'head_scan': head_scan, 'split_edges': edges, 'files': rows}
     json.dump(doc, open(os.path.join(a.out, f'spans_part{a.part_index:02d}.json'), 'w'),
               ensure_ascii=False, indent=1)
     print(f'wrote {len(rows)} span rows, gap used {gap}s, {len(edges)} reported split edge(s)')
