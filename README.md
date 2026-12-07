@@ -1831,3 +1831,25 @@ Read this before writing a table.
     error runs one way: it undercounts exactly the rows that are stored differently, which are the rows least
     likely to be looked at twice. So a sweep calls the reader's own function, or reimplements its fallback
     deliberately and says which it did.
+
+196. AN AUDIO MEASUREMENT OUTRANKS A COUNT CORRECTION, ALWAYS. (main, 2026-12-08, on 004119[128].) A count
+    correction may never reduce n below the number of words a window has heard, and where the two disagree the
+    disagreement is recorded rather than resolved by lowering the count. 004119[128] is the case: a window at 18-38 s
+    heard the whole ayah in order, the 20 s / 2 s chunked pass stitched 21 of 21 tokens, and the row was closed on
+    that read; a recount then set n to 17 from 20 because the token list and the transcript text agreed at 17 and the
+    old n agreed with neither. The records were right that 17 is what that one pass produced and wrong to prefer it:
+    the words are in the audio, so n is 21 and the re-read stands. The gate refuses a correction that puts n below a
+    windowed count which is itself a clean stitch, where the windowed read heard windowed_n against windowed_expected
+    and the two are equal; where the windowed pass heard a different number from the ayah's own count it is not a
+    number of words heard, and the gate says could-not-check rather than comparing against it. One row is refused on
+    today's tree, and it is that one.
+
+197. A STATEMENT DERIVED FROM A VALUE IS INVALID WHEN THE VALUE CHANGES. (main, 2026-12-08, replacing the weaker
+    "a recompute replaces only the fields it derives and preserves the rest".) The rest is not inert. A note that
+    states diff -1 is derived from n, and when n changes the note is invalid whether or not anything recomputed it.
+    A derived statement left contradicting its row is worse than no recompute at all, because the row then has two
+    answers and a reader will believe whichever one they meet first. The gate refuses a row whose stated diff is not
+    n minus expected, and a row whose stated heard-token count is not n, and the refusal names which statement was
+    derived from what. On today's tree that is 44 statements over 35 row-editions: 7 of them a diff, 37 a count
+    quoted from the pass before a recount, 003079[64] the plainest at a stated diff of -1 beside a count 10 above
+    expected.
