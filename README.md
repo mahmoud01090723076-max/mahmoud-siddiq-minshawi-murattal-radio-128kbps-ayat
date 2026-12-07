@@ -154,3 +154,14 @@ The masters are 48000 Hz from misrquran.gov.eg.
     not moved under the branch and the branch's proven-superset file may be taken
     whole with checkout --theirs, the proof named in the merge message. Different
     means the proof no longer describes main: stop and report both hashes.
+48. Delivered-against-catalogue is a totals test, and it sees only what a short master
+    made short. A master truncated at the head or in the middle whose cuts were
+    re-timed to fit shows a normal total and is invisible to it. Per-file duration
+    taken as size over bitrate is exact for CBR and drifts for VBR, so state which
+    the edition is. What does close the gap in practice: a truncated master
+    misplaces every boundary after the cut, so its reads fail to find their ayat in
+    a contiguous run rather than here and there. A per-row read is still the only
+    instrument that proves a part rather than a total. The 68-part audit of
+    2026-12-07 found no truncation: every gap was 6-14 s of preamble plus closing,
+    or a range never delivered (parts 6, 51, 58, 61), and the two editions agreed
+    within 0.5 s on every part.
