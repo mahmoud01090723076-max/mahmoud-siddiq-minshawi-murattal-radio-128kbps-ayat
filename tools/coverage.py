@@ -841,6 +841,59 @@ def gate(repo):
     else:
         print('GATE ok every ayah appears exactly once across every table, and no pair appears twice')
 
+    # a repeated ayah is a row no text check can place: surah 55's refrain occurs 31 times and 56:74's
+    # فسبح باسم ربك العظيم occurs again at 56:96, so a matcher resolving by best score alone can take the
+    # later occurrence and jump. The gate cannot know how any matcher works, but it can say how much of
+    # the build sits on a non-unique text, because those are exactly the rows where a plausible wrong
+    # assignment hides. Reported as a census, not a failure: the discriminating evidence is the row's
+    # position in its master, and the tables do not store transcript text to check it with.
+    ttok = os.path.join(repo, 'tools', 'text_tokens.json')
+    if os.path.exists(ttok):
+        import re as _re2
+        raw = json.load(open(ttok))
+        ay = {}
+        for s_, v_ in raw.items():
+            if isinstance(v_, dict):
+                for a_, t_ in v_.items():
+                    ay[(int(s_), int(a_))] = t_
+            else:
+                for i_, t_ in enumerate(v_, 1):
+                    ay[(int(s_), i_)] = t_
+
+        def _norm(x):
+            t = ' '.join(x) if isinstance(x, list) else str(x)
+            t = _re2.sub('[\u064B-\u0652\u0670\u0640]', '', t)
+            for a2, b2 in (('أ', 'ا'), ('إ', 'ا'), ('آ', 'ا'), ('ى', 'ي'), ('ة', 'ه')):
+                t = t.replace(a2, b2)
+            return ' '.join(t.split())
+        seen_txt = collections.defaultdict(list)
+        for k_, t_ in ay.items():
+            seen_txt[_norm(t_)].append(k_)
+        rep_txt = {t_: ks for t_, ks in seen_txt.items() if len(ks) > 1}
+        rep_ayahs = {k_ for ks in rep_txt.values() for k_ in ks}
+        on_rep = collections.Counter()
+        n_on = 0
+        for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+            d = json.load(open(tbl))
+            for r in d.get('files') or []:
+                f = str(r.get('file') or '')
+                try:
+                    k_ = (int(f[:3]), int(f[3:6]))
+                except (ValueError, IndexError):
+                    continue
+                if k_ in rep_ayahs:
+                    n_on += 1
+                    on_rep[os.path.basename(tbl)] += 1
+        print('GATE repeated ayahs: %d ayah text(s) occur more than once, covering %d ayahs (the largest '
+              'occurs %d times); %d row(s) sit on a non-unique text, in %d table(s)'
+              % (len(rep_txt), len(rep_ayahs), max(len(v) for v in rep_txt.values()), n_on, len(on_rep)))
+        if on_rep:
+            print('   rows on a repeated ayah by table: %s'
+                  % ', '.join('%s %d' % (t, c) for t, c in on_rep.most_common(12)))
+    else:
+        print('GATE repeated ayahs: tools/text_tokens.json is missing, so the repeated-ayah census could '
+              'not run')
+
     # a table write that drops a read block the ref already had is the hand-written-table hazard:
     # it nulls the other edition or wipes a decision, and no verdict "changed" so the checks above miss it
     lost = []
