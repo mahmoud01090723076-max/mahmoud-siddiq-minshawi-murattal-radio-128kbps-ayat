@@ -1,0 +1,4202 @@
+{
+ "surah": "060-064",
+ "parts": {
+  "63": {
+   "ref": "11483170",
+   "grid_s": 0.45,
+   "split_edges": [],
+   "dropped_opening": [
+    [
+     0.68,
+     5.26
+    ]
+   ],
+   "dropped_opening_detail": [
+    {
+     "block": [
+      0.68,
+      5.26
+     ],
+     "heard": "اعوذ بالله من الشيطان الرجيم"
+    }
+   ],
+   "measured_head": "isti'adha 0.00-5.14 dropped; basmala 6.00-11.14; 60:1 first word 12.92; file 060000 = 6.095-11.900",
+   "measured_tail": "64:18 last word \"الحكيم\" ends 1698.08; closing \"صدق الله العظيم\" 1699.70-1702.54 excluded; file 064018 = 1691.325-1698.530",
+   "master_s": 1703.485,
+   "edge_bad": [
+    {
+     "ayah": "060003",
+     "tail": 0.4,
+     "head": 0.333
+    },
+    {
+     "ayah": "060011",
+     "tail": 1.0,
+     "head": 0.333
+    },
+    {
+     "ayah": "063004",
+     "tail": 0.182,
+     "head": 0.286
+    },
+    {
+     "ayah": "063005",
+     "tail": 0.286,
+     "head": 0.429
+    },
+    {
+     "ayah": "064001",
+     "tail": 0.429,
+     "head": 0.333
+    },
+    {
+     "ayah": "064003",
+     "tail": 0.333,
+     "head": 0.333
+    }
+   ]
+  }
+ },
+ "note": "boundaries are midpoints of measured quiet runs, grid 0.45, no split edges. Two seams were re-cut after the first read: 063004|063005 moved from 1184.695 to 1192.340 and 060010|060011 from 425.665 to 430.490, both because the first cut sat in an internal waqf and the following file opened on the previous ayah's tail. Part 63 yields five whole surahs (060-064), 72 files including one basmala per surah; the isti'adha at the head and the closing sadaqa at the tail are excluded.",
+ "dp_overrides": [
+  {
+   "part": 63,
+   "seam": "063004|063005",
+   "dp_boundary_s": 1184.695,
+   "override_s": 1192.34,
+   "run": "1191.80-1192.88 (1.08 s)",
+   "words": "063004 ends on \"الله ان يؤفقون\" (63:4 last word), 063005 opens on \"واذا قيل لهم\" (63:5 first word)",
+   "reason": "the DP put the seam in a 1.45 s pause at 1184.695, which is the internal waqf after \"فاحذرهم\". Word timings on the master: قاتلهم 1185.16, الله 1186.56-1187.42, silence 1187.63-1189.03 inside \"أنّى\", يؤفكون 1190.18-1191.84, ayah-final silence 1191.80-1192.88. The first read showed it: 063004 18/22 ending \"هم العدو فحذرهم\", 063005 18/14 opening \"قاتلهم الله ان\". After the override both read 22/22 and 14/14."
+  },
+  {
+   "part": 63,
+   "seam": "060010|060011",
+   "dp_boundary_s": 425.665,
+   "override_s": 430.49,
+   "run": "429.44-431.54 (2.10 s)",
+   "words": "060010 ends on \"والله عليم حكيم\", 060011 opens on \"وان فاتكم شي\"",
+   "reason": "the DP used a 1.27 s pause at 425.665; the ayah-final pause is 2.10 s at 429.44-431.54. Word timings: يحكم بينكم 421.32-424.92, والله عليم حكيم 424.92-429.68, وإن فاتكم 431.82. Both editions opened 060011 on \"والله عليم حكيم\" before the override; after it 060010 reads 55/55 and 060011 20/21."
+  }
+ ],
+ "files": [
+  {
+   "file": "060000.mp3",
+   "start_s": 6.095,
+   "end_s": 11.9,
+   "plan_span": 256000,
+   "samples_44100_plan": 256000,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 256001,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 256001,
+    "delta": 1
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 4,
+     "expected": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.2,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "بسم الله الرحمن",
+     "first_expected": "بسم الله الرحمن",
+     "last_heard": "الله الرحمن الرحيم",
+     "last_expected": "الله الرحمن الرحيم",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 4,
+     "expected": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.2,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "بسم الله الرحمن",
+     "first_expected": "بسم الله الرحمن",
+     "last_heard": "الله الرحمن الرحيم",
+     "last_expected": "الله الرحمن الرحيم",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "060001.mp3",
+   "start_s": 11.9,
+   "end_s": 96.185,
+   "plan_span": 3716968,
+   "samples_44100_plan": 3716968,
+   "score": 0.915,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 3716969,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 3716969,
+    "delta": 1
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 55,
+     "expected": 48,
+     "diff": 7,
+     "chunked": false,
+     "tail_gap": -0.03,
+     "verdict": "cleared",
+     "note": "count above the token count (+7: 55 heard against 48 expected) with both edges matching the ayah - an over-count, not clean and not a fault: the transcript repeats \"ان كنتم خرجتم جهادا في سبيل\" once, which no recitation of this ayah does",
+     "class": "over_count",
+     "first_heard": "يا ايها الذين",
+     "first_expected": "يايها الذين امنوا",
+     "last_heard": "ضل سوا السبيل",
+     "last_expected": "ضل سوا السبيل",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 55,
+     "expected": 48,
+     "diff": 7,
+     "chunked": false,
+     "tail_gap": -0.03,
+     "verdict": "cleared",
+     "note": "count above the token count (+7: 55 heard against 48 expected) with both edges matching the ayah - an over-count, not clean and not a fault: the transcript repeats \"ان كنتم خرجتم جهادا في سبيل\" once, which no recitation of this ayah does",
+     "class": "over_count",
+     "first_heard": "يا ايها الذين",
+     "first_expected": "يايها الذين امنوا",
+     "last_heard": "ضل سوا السبيل",
+     "last_expected": "ضل سوا السبيل",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "060002.mp3",
+   "start_s": 96.185,
+   "end_s": 119.37,
+   "plan_span": 1022459,
+   "samples_44100_plan": 1022459,
+   "score": 0.992,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1022459,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1022459,
+    "delta": 0
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 13,
+     "expected": 13,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.68,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "ان يثقفواكم يكونوا",
+     "first_expected": "ان يثقفوكم يكونوا",
+     "last_heard": "وودوا لو تكفرون",
+     "last_expected": "وودوا لو تكفرون",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 13,
+     "expected": 13,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.68,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "ان يثقفواكم يكونوا",
+     "first_expected": "ان يثقفوكم يكونوا",
+     "last_heard": "وودوا لو تكفرون",
+     "last_expected": "وودوا لو تكفرون",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "060003.mp3",
+   "start_s": 119.37,
+   "end_s": 140.97,
+   "plan_span": 952560,
+   "samples_44100_plan": 952560,
+   "score": 0.959,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 952560,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 952560,
+    "delta": 0
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 13,
+     "expected": 13,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.73,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"لا تنفعكم ارحامكم\" vs \"لن تنفعكم ارحامكم\", tail \"بما تعملون بصير\" vs \"بما تعملون بصير\", 13 heard against 13 expected)",
+     "class": "recogniser",
+     "first_heard": "لا تنفعكم ارحامكم",
+     "first_expected": "لن تنفعكم ارحامكم",
+     "last_heard": "بما تعملون بصير",
+     "last_expected": "بما تعملون بصير",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 13,
+     "expected": 13,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.73,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"لا تنفعكم ارحامكم\" vs \"لن تنفعكم ارحامكم\", tail \"بما تعملون بصير\" vs \"بما تعملون بصير\", 13 heard against 13 expected)",
+     "class": "recogniser",
+     "first_heard": "لا تنفعكم ارحامكم",
+     "first_expected": "لن تنفعكم ارحامكم",
+     "last_heard": "بما تعملون بصير",
+     "last_expected": "بما تعملون بصير",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "060004.mp3",
+   "start_s": 140.97,
+   "end_s": 224.785,
+   "plan_span": 3696241,
+   "samples_44100_plan": 3696241,
+   "score": 0.879,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 3696242,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 3696242,
+    "delta": 1
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 52,
+     "expected": 52,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.01,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "قد كانت لكم",
+     "first_expected": "قد كانت لكم",
+     "last_heard": "بنا واليك المصير",
+     "last_expected": "انبنا واليك المصير",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 61,
+     "expected": 52,
+     "diff": 9,
+     "chunked": false,
+     "tail_gap": -0.01,
+     "verdict": "cleared",
+     "note": "count above the token count (+9: 61 heard against 52 expected) with both edges matching the ayah - an over-count, not clean and not a fault: the transcript repeats \"وبدا بيننا وبينكم العداوه\" once, which no recitation of this ayah does",
+     "class": "over_count",
+     "first_heard": "قد كانت لكم",
+     "first_expected": "قد كانت لكم",
+     "last_heard": "انابنا واليك المصير",
+     "last_expected": "انبنا واليك المصير",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "060005.mp3",
+   "start_s": 224.785,
+   "end_s": 243.875,
+   "plan_span": 841870,
+   "samples_44100_plan": 841870,
+   "score": 0.991,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 841869,
+    "delta": -1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 841869,
+    "delta": -1
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 13,
+     "expected": 13,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.02,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "ربنا لا تجعلنا",
+     "first_expected": "ربنا لا تجعلنا",
+     "last_heard": "انت العزيز الحكيم",
+     "last_expected": "انت العزيز الحكيم",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 13,
+     "expected": 13,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.02,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "ربنا لا تجعلنا",
+     "first_expected": "ربنا لا تجعلنا",
+     "last_heard": "انت العزيز الحكيم",
+     "last_expected": "انت العزيز الحكيم",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "060006.mp3",
+   "start_s": 243.875,
+   "end_s": 266.435,
+   "plan_span": 994896,
+   "samples_44100_plan": 994896,
+   "score": 0.993,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 994896,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 994896,
+    "delta": 0
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 19,
+     "expected": 19,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.34,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "لقد كان لكم",
+     "first_expected": "لقد كان لكم",
+     "last_heard": "هو الغني الحميد",
+     "last_expected": "هو الغني الحميد",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 19,
+     "expected": 19,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.36,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "لقد كان لكم",
+     "first_expected": "لقد كان لكم",
+     "last_heard": "هو الغني الحميد",
+     "last_expected": "هو الغني الحميد",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "060007.mp3",
+   "start_s": 266.435,
+   "end_s": 287.455,
+   "plan_span": 926982,
+   "samples_44100_plan": 926982,
+   "score": 0.984,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 926982,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 926982,
+    "delta": 0
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 15,
+     "expected": 15,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.77,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "عسي الله ان",
+     "first_expected": "عسي الله ان",
+     "last_heard": "والله غفور الرحيم",
+     "last_expected": "والله غفور رحيم",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 15,
+     "expected": 15,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.27,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "عسي الله ان",
+     "first_expected": "عسي الله ان",
+     "last_heard": "والله غفور الرحيم",
+     "last_expected": "والله غفور رحيم",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "060008.mp3",
+   "start_s": 287.455,
+   "end_s": 313.625,
+   "plan_span": 1154096,
+   "samples_44100_plan": 1154096,
+   "score": 0.978,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1154097,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1154097,
+    "delta": 1
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 21,
+     "expected": 21,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.47,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "لا ينهاكم الله",
+     "first_expected": "لا ينهيكم الله",
+     "last_heard": "الله يحب المقسطين",
+     "last_expected": "الله يحب المقسطين",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 21,
+     "expected": 21,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.47,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "لا ينهاكم الله",
+     "first_expected": "لا ينهيكم الله",
+     "last_heard": "الله يحب المقسطين",
+     "last_expected": "الله يحب المقسطين",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "060009.mp3",
+   "start_s": 313.625,
+   "end_s": 343.185,
+   "plan_span": 1303596,
+   "samples_44100_plan": 1303596,
+   "score": 0.97,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1303596,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1303596,
+    "delta": 0
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 21,
+     "expected": 21,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.09,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "انما ينهاكم الله",
+     "first_expected": "انما ينهيكم الله",
+     "last_heard": "فاولئك هم الظالمون",
+     "last_expected": "فاولئك هم الظلمون",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 21,
+     "expected": 21,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.09,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "انما ينهاكم الله",
+     "first_expected": "انما ينهيكم الله",
+     "last_heard": "فاولئك هم الظالمون",
+     "last_expected": "فاولئك هم الظلمون",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "060010.mp3",
+   "start_s": 343.185,
+   "end_s": 430.49,
+   "plan_span": 3850151,
+   "samples_44100_plan": 3850151,
+   "score": 0.947,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 3850151,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 3850151,
+    "delta": 0
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 55,
+     "expected": 55,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.46,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"يا ايها الذين\" vs \"يايها الذين امنوا\", tail \"والله عليم حكيم\" vs \"والله عليم حكيم\", 55 heard against 55 expected)",
+     "class": "recogniser",
+     "first_heard": "يا ايها الذين",
+     "first_expected": "يايها الذين امنوا",
+     "last_heard": "والله عليم حكيم",
+     "last_expected": "والله عليم حكيم",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 55,
+     "expected": 55,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.46,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"يا ايها الذين\" vs \"يايها الذين امنوا\", tail \"والله عليم حكيم\" vs \"والله عليم حكيم\", 55 heard against 55 expected)",
+     "class": "recogniser",
+     "first_heard": "يا ايها الذين",
+     "first_expected": "يايها الذين امنوا",
+     "last_heard": "والله عليم حكيم",
+     "last_expected": "والله عليم حكيم",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "060011.mp3",
+   "start_s": 430.49,
+   "end_s": 458.33,
+   "plan_span": 1227744,
+   "samples_44100_plan": 1227744,
+   "score": 0.928,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1227744,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1227744,
+    "delta": 0
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 20,
+     "expected": 21,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": -0.32,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"وان فاتكم شي\" vs \"وان فاتكم شي\", tail \"انتم به مؤمنون\" vs \"انتم به مؤمنون\", 20 heard against 21 expected)",
+     "class": "recogniser",
+     "first_heard": "وان فاتكم شي",
+     "first_expected": "وان فاتكم شي",
+     "last_heard": "انتم به مؤمنون",
+     "last_expected": "انتم به مؤمنون",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 20,
+     "expected": 21,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": -0.32,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"وان فاتكم شي\" vs \"وان فاتكم شي\", tail \"انتم به مؤمنون\" vs \"انتم به مؤمنون\", 20 heard against 21 expected)",
+     "class": "recogniser",
+     "first_heard": "وان فاتكم شي",
+     "first_expected": "وان فاتكم شي",
+     "last_heard": "انتم به مؤمنون",
+     "last_expected": "انتم به مؤمنون",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "060012.mp3",
+   "start_s": 458.33,
+   "end_s": 521.17,
+   "plan_span": 2771244,
+   "samples_44100_plan": 2771244,
+   "score": 0.879,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 2771244,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 2771244,
+    "delta": 0
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 38,
+     "expected": 38,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.32,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"يا ايها النبي\" vs \"يايها النبي اذا\", tail \"الله غفور الرحيم\" vs \"الله غفور رحيم\", 38 heard against 38 expected)",
+     "class": "recogniser",
+     "first_heard": "يا ايها النبي",
+     "first_expected": "يايها النبي اذا",
+     "last_heard": "الله غفور الرحيم",
+     "last_expected": "الله غفور رحيم",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 38,
+     "expected": 38,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.32,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"يا ايها النبي\" vs \"يايها النبي اذا\", tail \"الله غفور الرحيم\" vs \"الله غفور رحيم\", 38 heard against 38 expected)",
+     "class": "recogniser",
+     "first_heard": "يا ايها النبي",
+     "first_expected": "يايها النبي اذا",
+     "last_heard": "الله غفور الرحيم",
+     "last_expected": "الله غفور رحيم",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "060013.mp3",
+   "start_s": 521.17,
+   "end_s": 545.42,
+   "plan_span": 1069425,
+   "samples_44100_plan": 1069425,
+   "score": 0.902,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1069425,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1069425,
+    "delta": 0
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 20,
+     "expected": 19,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.45,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"يا ايها الذين\" vs \"يايها الذين امنوا\", tail \"من اصحاب القبور\" vs \"من اصحب القبور\", 20 heard against 19 expected)",
+     "class": "recogniser",
+     "first_heard": "يا ايها الذين",
+     "first_expected": "يايها الذين امنوا",
+     "last_heard": "من اصحاب القبور",
+     "last_expected": "من اصحب القبور",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 20,
+     "expected": 19,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.45,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"يا ايها الذين\" vs \"يايها الذين امنوا\", tail \"من اصحاب القبور\" vs \"من اصحب القبور\", 20 heard against 19 expected)",
+     "class": "recogniser",
+     "first_heard": "يا ايها الذين",
+     "first_expected": "يايها الذين امنوا",
+     "last_heard": "من اصحاب القبور",
+     "last_expected": "من اصحب القبور",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "061000.mp3",
+   "start_s": 545.42,
+   "end_s": 550.755,
+   "plan_span": 235274,
+   "samples_44100_plan": 235274,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 235274,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 235274,
+    "delta": 0
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 4,
+     "expected": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.23,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "بسم الله الرحمن",
+     "first_expected": "بسم الله الرحمن",
+     "last_heard": "الله الرحمن الرحيم",
+     "last_expected": "الله الرحمن الرحيم",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 4,
+     "expected": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.23,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "بسم الله الرحمن",
+     "first_expected": "بسم الله الرحمن",
+     "last_heard": "الله الرحمن الرحيم",
+     "last_expected": "الله الرحمن الرحيم",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "061001.mp3",
+   "start_s": 550.755,
+   "end_s": 563.215,
+   "plan_span": 549486,
+   "samples_44100_plan": 549486,
+   "score": 0.976,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 549486,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 549486,
+    "delta": 0
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 10,
+     "expected": 11,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": -0.44,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"سبح للهما في\" vs \"سبح لله ما\", tail \"وهو العزيز الحكيم\" vs \"وهو العزيز الحكيم\", 10 heard against 11 expected)",
+     "class": "recogniser",
+     "first_heard": "سبح للهما في",
+     "first_expected": "سبح لله ما",
+     "last_heard": "وهو العزيز الحكيم",
+     "last_expected": "وهو العزيز الحكيم",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 10,
+     "expected": 11,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": -0.44,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"سبح للهما في\" vs \"سبح لله ما\", tail \"وهو العزيز الحكيم\" vs \"وهو العزيز الحكيم\", 10 heard against 11 expected)",
+     "class": "recogniser",
+     "first_heard": "سبح للهما في",
+     "first_expected": "سبح لله ما",
+     "last_heard": "وهو العزيز الحكيم",
+     "last_expected": "وهو العزيز الحكيم",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "061002.mp3",
+   "start_s": 563.215,
+   "end_s": 572.885,
+   "plan_span": 426446,
+   "samples_44100_plan": 426446,
+   "score": 0.985,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 426447,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 426447,
+    "delta": 1
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 9,
+     "expected": 8,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.44,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"يا ايها الذين\" vs \"يايها الذين امنوا\", tail \"ما لا تفعلون\" vs \"ما لا تفعلون\", 9 heard against 8 expected)",
+     "class": "recogniser",
+     "first_heard": "يا ايها الذين",
+     "first_expected": "يايها الذين امنوا",
+     "last_heard": "ما لا تفعلون",
+     "last_expected": "ما لا تفعلون",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 9,
+     "expected": 8,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.44,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"يا ايها الذين\" vs \"يايها الذين امنوا\", tail \"ما لا تفعلون\" vs \"ما لا تفعلون\", 9 heard against 8 expected)",
+     "class": "recogniser",
+     "first_heard": "يا ايها الذين",
+     "first_expected": "يايها الذين امنوا",
+     "last_heard": "ما لا تفعلون",
+     "last_expected": "ما لا تفعلون",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "061003.mp3",
+   "start_s": 572.885,
+   "end_s": 583.195,
+   "plan_span": 454672,
+   "samples_44100_plan": 454672,
+   "score": 0.969,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 454671,
+    "delta": -1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 454671,
+    "delta": -1
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 9,
+     "expected": 9,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.01,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "كبر مقتن عند",
+     "first_expected": "كبر مقتا عند",
+     "last_heard": "ما لا تفعلون",
+     "last_expected": "ما لا تفعلون",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 9,
+     "expected": 9,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.01,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "كبر مقتن عند",
+     "first_expected": "كبر مقتا عند",
+     "last_heard": "ما لا تفعلون",
+     "last_expected": "ما لا تفعلون",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "061004.mp3",
+   "start_s": 583.195,
+   "end_s": 599.91,
+   "plan_span": 737131,
+   "samples_44100_plan": 737131,
+   "score": 0.933,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 737132,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 737132,
+    "delta": 1
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 11,
+     "expected": 11,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.19,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "ان الله يحب",
+     "first_expected": "ان الله يحب",
+     "last_heard": "كانهم بنيان مرصوص",
+     "last_expected": "كانهم بنين مرصوص",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 11,
+     "expected": 11,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.19,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "ان الله يحب",
+     "first_expected": "ان الله يحب",
+     "last_heard": "كانهم بنيان مرصوص",
+     "last_expected": "كانهم بنين مرصوص",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "061005.mp3",
+   "start_s": 599.91,
+   "end_s": 628.42,
+   "plan_span": 1257291,
+   "samples_44100_plan": 1257291,
+   "score": 0.98,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1257291,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1257291,
+    "delta": 0
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 24,
+     "expected": 23,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.24,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"واذ قال موسي\" vs \"واذ قال موسي\", tail \"يهد القوم الفاسقين\" vs \"يهدي القوم الفسقين\", 24 heard against 23 expected)",
+     "class": "recogniser",
+     "first_heard": "واذ قال موسي",
+     "first_expected": "واذ قال موسي",
+     "last_heard": "يهد القوم الفاسقين",
+     "last_expected": "يهدي القوم الفسقين",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 24,
+     "expected": 23,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.24,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"واذ قال موسي\" vs \"واذ قال موسي\", tail \"يهدل قوم الفاسقين\" vs \"يهدي القوم الفسقين\", 24 heard against 23 expected)",
+     "class": "recogniser",
+     "first_heard": "واذ قال موسي",
+     "first_expected": "واذ قال موسي",
+     "last_heard": "يهدل قوم الفاسقين",
+     "last_expected": "يهدي القوم الفسقين",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "061006.mp3",
+   "start_s": 628.42,
+   "end_s": 671.025,
+   "plan_span": 1878880,
+   "samples_44100_plan": 1878880,
+   "score": 0.952,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1878881,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1878881,
+    "delta": 1
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 32,
+     "expected": 31,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.12,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"واذ قال عيس\" vs \"واذ قال عيسي\", tail \"هذا سحر مبين\" vs \"هذا سحر مبين\", 32 heard against 31 expected)",
+     "class": "recogniser",
+     "first_heard": "واذ قال عيس",
+     "first_expected": "واذ قال عيسي",
+     "last_heard": "هذا سحر مبين",
+     "last_expected": "هذا سحر مبين",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 32,
+     "expected": 31,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.12,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"واذ قال عيس\" vs \"واذ قال عيسي\", tail \"هذا سحر مبين\" vs \"هذا سحر مبين\", 32 heard against 31 expected)",
+     "class": "recogniser",
+     "first_heard": "واذ قال عيس",
+     "first_expected": "واذ قال عيسي",
+     "last_heard": "هذا سحر مبين",
+     "last_expected": "هذا سحر مبين",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "061007.mp3",
+   "start_s": 671.025,
+   "end_s": 688.66,
+   "plan_span": 777704,
+   "samples_44100_plan": 777704,
+   "score": 0.977,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 777704,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 777704,
+    "delta": 0
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 17,
+     "expected": 16,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.18,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"ومن اظلم من\" vs \"ومن اظلم ممن\", tail \"يهدل قوم الظالمين\" vs \"يهدي القوم الظلمين\", 17 heard against 16 expected)",
+     "class": "recogniser",
+     "first_heard": "ومن اظلم من",
+     "first_expected": "ومن اظلم ممن",
+     "last_heard": "يهدل قوم الظالمين",
+     "last_expected": "يهدي القوم الظلمين",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 17,
+     "expected": 16,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.18,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"ومن اظلم من\" vs \"ومن اظلم ممن\", tail \"يهد القوم الظالمين\" vs \"يهدي القوم الظلمين\", 17 heard against 16 expected)",
+     "class": "recogniser",
+     "first_heard": "ومن اظلم من",
+     "first_expected": "ومن اظلم ممن",
+     "last_heard": "يهد القوم الظالمين",
+     "last_expected": "يهدي القوم الظلمين",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "061008.mp3",
+   "start_s": 688.66,
+   "end_s": 703.445,
+   "plan_span": 652019,
+   "samples_44100_plan": 652019,
+   "score": 0.942,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 652019,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 652019,
+    "delta": 0
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 11,
+     "expected": 11,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.11,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"يريدون ليطفئ نور\" vs \"يريدون ليطفوا نور\", tail \"ولو كرها الكافرون\" vs \"ولو كره الكفرون\", 11 heard against 11 expected)",
+     "class": "recogniser",
+     "first_heard": "يريدون ليطفئ نور",
+     "first_expected": "يريدون ليطفوا نور",
+     "last_heard": "ولو كرها الكافرون",
+     "last_expected": "ولو كره الكفرون",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 11,
+     "expected": 11,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.11,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"يريدون ليطفئ نور\" vs \"يريدون ليطفوا نور\", tail \"ولو كرها الكافرون\" vs \"ولو كره الكفرون\", 11 heard against 11 expected)",
+     "class": "recogniser",
+     "first_heard": "يريدون ليطفئ نور",
+     "first_expected": "يريدون ليطفوا نور",
+     "last_heard": "ولو كرها الكافرون",
+     "last_expected": "ولو كره الكفرون",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "061009.mp3",
+   "start_s": 703.445,
+   "end_s": 718.95,
+   "plan_span": 683770,
+   "samples_44100_plan": 683770,
+   "score": 0.984,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 683771,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 683771,
+    "delta": 1
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 14,
+     "expected": 14,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.7,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "هو الذي ارسل",
+     "first_expected": "هو الذي ارسل",
+     "last_heard": "ولو كرها المشركون",
+     "last_expected": "ولو كره المشركون",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 14,
+     "expected": 14,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.7,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "هو الذي ارسل",
+     "first_expected": "هو الذي ارسل",
+     "last_heard": "ولو كره المشركون",
+     "last_expected": "ولو كره المشركون",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "061010.mp3",
+   "start_s": 718.95,
+   "end_s": 733.57,
+   "plan_span": 644742,
+   "samples_44100_plan": 644742,
+   "score": 0.978,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 644742,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 644742,
+    "delta": 0
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 12,
+     "expected": 11,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.02,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"يا ايها الذين\" vs \"يايها الذين امنوا\", tail \"من عذاب اليم\" vs \"من عذاب اليم\", 12 heard against 11 expected)",
+     "class": "recogniser",
+     "first_heard": "يا ايها الذين",
+     "first_expected": "يايها الذين امنوا",
+     "last_heard": "من عذاب اليم",
+     "last_expected": "من عذاب اليم",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 12,
+     "expected": 11,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.02,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"يا ايها الذين\" vs \"يايها الذين امنوا\", tail \"من عذاب اليم\" vs \"من عذاب اليم\", 12 heard against 11 expected)",
+     "class": "recogniser",
+     "first_heard": "يا ايها الذين",
+     "first_expected": "يايها الذين امنوا",
+     "last_heard": "من عذاب اليم",
+     "last_expected": "من عذاب اليم",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "061011.mp3",
+   "start_s": 733.57,
+   "end_s": 756.045,
+   "plan_span": 991147,
+   "samples_44100_plan": 991147,
+   "score": 0.986,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 991148,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 991148,
+    "delta": 1
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 15,
+     "expected": 15,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.11,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "تؤمنون بالله ورسوله",
+     "first_expected": "تؤمنون بالله ورسوله",
+     "last_heard": "ان كنتم تعلمون",
+     "last_expected": "ان كنتم تعلمون",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 15,
+     "expected": 15,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.11,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "تؤمنون بالله ورسوله",
+     "first_expected": "تؤمنون بالله ورسوله",
+     "last_heard": "ان كنتم تعلمون",
+     "last_expected": "ان كنتم تعلمون",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "061012.mp3",
+   "start_s": 756.045,
+   "end_s": 783.095,
+   "plan_span": 1192906,
+   "samples_44100_plan": 1192906,
+   "score": 0.91,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1192905,
+    "delta": -1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1192905,
+    "delta": -1
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 17,
+     "expected": 17,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.64,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "يغفر لكم ذنوبكم",
+     "first_expected": "يغفر لكم ذنوبكم",
+     "last_heard": "ذلك الفوز العظيم",
+     "last_expected": "ذلك الفوز العظيم",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 17,
+     "expected": 17,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.64,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "يغفر لكم ذنوبكم",
+     "first_expected": "يغفر لكم ذنوبكم",
+     "last_heard": "ذلك الفوز العظيم",
+     "last_expected": "ذلك الفوز العظيم",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "061013.mp3",
+   "start_s": 783.095,
+   "end_s": 798.29,
+   "plan_span": 670099,
+   "samples_44100_plan": 670099,
+   "score": 0.988,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 670100,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 670100,
+    "delta": 1
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 9,
+     "expected": 9,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.48,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "واخري تحبونها نصر",
+     "first_expected": "واخري تحبونها نصر",
+     "last_heard": "قريب وبشر المؤمنين",
+     "last_expected": "قريب وبشر المؤمنين",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 9,
+     "expected": 9,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.48,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "واخري تحبونها نصر",
+     "first_expected": "واخري تحبونها نصر",
+     "last_heard": "قريب وبشر المؤمنين",
+     "last_expected": "قريب وبشر المؤمنين",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "061014.mp3",
+   "start_s": 798.29,
+   "end_s": 860.68,
+   "plan_span": 2751399,
+   "samples_44100_plan": 2751399,
+   "score": 0.877,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 2751399,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 2751399,
+    "delta": 0
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 48,
+     "expected": 35,
+     "diff": 13,
+     "chunked": false,
+     "tail_gap": -0.28,
+     "verdict": "cleared",
+     "note": "count above the token count (+13: 48 heard against 35 expected) with both edges matching the ayah - an over-count, not clean and not a fault: the transcript repeats \"كما قال عيس بن مريم للحواريين من انصار الي الله\" once, which no recitation of this ayah does",
+     "class": "over_count",
+     "first_heard": "يا ايها الذين",
+     "first_expected": "يايها الذين امنوا",
+     "last_heard": "عدوهم فاصبح ظاهرين",
+     "last_expected": "عدوهم فاصبحوا ظهرين",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 46,
+     "expected": 35,
+     "diff": 11,
+     "chunked": false,
+     "tail_gap": 0.72,
+     "verdict": "cleared",
+     "note": "count above the token count (+11: 46 heard against 35 expected) with both edges matching the ayah - an over-count, not clean and not a fault: the transcript repeats \"كما قال عيس بن مريم للحواريين من انصار الي الله\" once, which no recitation of this ayah does",
+     "class": "over_count",
+     "first_heard": "يا ايها الذين",
+     "first_expected": "يايها الذين امنوا",
+     "last_heard": "عدوهم فاصبح ظاهرين",
+     "last_expected": "عدوهم فاصبحوا ظهرين",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "062000.mp3",
+   "start_s": 860.68,
+   "end_s": 865.82,
+   "plan_span": 226674,
+   "samples_44100_plan": 226674,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 226674,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 226674,
+    "delta": 0
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 4,
+     "expected": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.29,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "بسم الله الرحمن",
+     "first_expected": "بسم الله الرحمن",
+     "last_heard": "الله الرحمن الرحيم",
+     "last_expected": "الله الرحمن الرحيم",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 4,
+     "expected": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.29,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "بسم الله الرحمن",
+     "first_expected": "بسم الله الرحمن",
+     "last_heard": "الله الرحمن الرحيم",
+     "last_expected": "الله الرحمن الرحيم",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "062001.mp3",
+   "start_s": 865.82,
+   "end_s": 878.255,
+   "plan_span": 548384,
+   "samples_44100_plan": 548384,
+   "score": 0.98,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 548399,
+    "delta": 15
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 548399,
+    "delta": 15
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 12,
+     "expected": 12,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.41,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "يسبح لله ما",
+     "first_expected": "يسبح لله ما",
+     "last_heard": "القدوس العزيز الحكيم",
+     "last_expected": "القدوس العزيز الحكيم",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 11,
+     "expected": 12,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": -0.41,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"يسبح للهما في\" vs \"يسبح لله ما\", tail \"القدوس العزيز الحكيم\" vs \"القدوس العزيز الحكيم\", 11 heard against 12 expected)",
+     "class": "recogniser",
+     "first_heard": "يسبح للهما في",
+     "first_expected": "يسبح لله ما",
+     "last_heard": "القدوس العزيز الحكيم",
+     "last_expected": "القدوس العزيز الحكيم",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "062002.mp3",
+   "start_s": 878.255,
+   "end_s": 907.33,
+   "plan_span": 1282207,
+   "samples_44100_plan": 1282207,
+   "score": 0.936,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1282223,
+    "delta": 16
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1282223,
+    "delta": 16
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 21,
+     "expected": 21,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.59,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"هو الذي بعث\" vs \"هو الذي بعث\", tail \"لفي ظلال مبين\" vs \"لفي ضلل مبين\", 21 heard against 21 expected)",
+     "class": "recogniser",
+     "first_heard": "هو الذي بعث",
+     "first_expected": "هو الذي بعث",
+     "last_heard": "لفي ظلال مبين",
+     "last_expected": "لفي ضلل مبين",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 21,
+     "expected": 21,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.09,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"هو الذي بعث\" vs \"هو الذي بعث\", tail \"لفي ظلال مبين\" vs \"لفي ضلل مبين\", 21 heard against 21 expected)",
+     "class": "recogniser",
+     "first_heard": "هو الذي بعث",
+     "first_expected": "هو الذي بعث",
+     "last_heard": "لفي ظلال مبين",
+     "last_expected": "لفي ضلل مبين",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "062003.mp3",
+   "start_s": 907.33,
+   "end_s": 919.03,
+   "plan_span": 515970,
+   "samples_44100_plan": 515970,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 515970,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 515970,
+    "delta": 0
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 8,
+     "expected": 8,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.23,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "واخرين منهم لما",
+     "first_expected": "واخرين منهم لما",
+     "last_heard": "وهو العزيز الحكيم",
+     "last_expected": "وهو العزيز الحكيم",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 8,
+     "expected": 8,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.23,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "واخرين منهم لما",
+     "first_expected": "واخرين منهم لما",
+     "last_heard": "وهو العزيز الحكيم",
+     "last_expected": "وهو العزيز الحكيم",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "062004.mp3",
+   "start_s": 919.03,
+   "end_s": 933.325,
+   "plan_span": 630409,
+   "samples_44100_plan": 630409,
+   "score": 0.987,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 630410,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 630410,
+    "delta": 1
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 10,
+     "expected": 10,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.19,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "ذلك فضل الله",
+     "first_expected": "ذلك فضل الله",
+     "last_heard": "ذل فضل العظيم",
+     "last_expected": "ذو الفضل العظيم",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 10,
+     "expected": 10,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.19,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "ذلك فضل الله",
+     "first_expected": "ذلك فضل الله",
+     "last_heard": "ذو الفضل العظيم",
+     "last_expected": "ذو الفضل العظيم",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "062005.mp3",
+   "start_s": 933.325,
+   "end_s": 960.355,
+   "plan_span": 1192024,
+   "samples_44100_plan": 1192024,
+   "score": 0.967,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1192023,
+    "delta": -1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1192023,
+    "delta": -1
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 23,
+     "expected": 23,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.59,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "مثل الذين حملوا",
+     "first_expected": "مثل الذين حملوا",
+     "last_heard": "يهدل قوم الظالمين",
+     "last_expected": "يهدي القوم الظلمين",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 23,
+     "expected": 23,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.59,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "مثل الذين حملوا",
+     "first_expected": "مثل الذين حملوا",
+     "last_heard": "يهدل قوم الظالمين",
+     "last_expected": "يهدي القوم الظلمين",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "062006.mp3",
+   "start_s": 960.355,
+   "end_s": 983.495,
+   "plan_span": 1020474,
+   "samples_44100_plan": 1020474,
+   "score": 0.986,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1020474,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1020474,
+    "delta": 0
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 18,
+     "expected": 17,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.32,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"قل يا ايها\" vs \"قل يايها الذين\", tail \"ان كنتم صادقين\" vs \"ان كنتم صدقين\", 18 heard against 17 expected)",
+     "class": "recogniser",
+     "first_heard": "قل يا ايها",
+     "first_expected": "قل يايها الذين",
+     "last_heard": "ان كنتم صادقين",
+     "last_expected": "ان كنتم صدقين",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 18,
+     "expected": 17,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.32,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"قل يا ايها\" vs \"قل يايها الذين\", tail \"ان كنتم صادقين\" vs \"ان كنتم صدقين\", 18 heard against 17 expected)",
+     "class": "recogniser",
+     "first_heard": "قل يا ايها",
+     "first_expected": "قل يايها الذين",
+     "last_heard": "ان كنتم صادقين",
+     "last_expected": "ان كنتم صدقين",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "062007.mp3",
+   "start_s": 983.495,
+   "end_s": 999.275,
+   "plan_span": 695898,
+   "samples_44100_plan": 695898,
+   "score": 0.989,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 695898,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 695898,
+    "delta": 0
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 9,
+     "expected": 9,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.02,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "ولا يتمنونه ابدا",
+     "first_expected": "ولا يتمنونه ابدا",
+     "last_heard": "والله عليم بالظالمين",
+     "last_expected": "والله عليم بالظلمين",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 9,
+     "expected": 9,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.32,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "ولا يتمنونه ابدا",
+     "first_expected": "ولا يتمنونه ابدا",
+     "last_heard": "والله عليم بالظالمين",
+     "last_expected": "والله عليم بالظلمين",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "062008.mp3",
+   "start_s": 999.275,
+   "end_s": 1023.745,
+   "plan_span": 1079126,
+   "samples_44100_plan": 1079126,
+   "score": 0.981,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1079127,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1079127,
+    "delta": 1
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 18,
+     "expected": 18,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.58,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "قل ان الموت",
+     "first_expected": "قل ان الموت",
+     "last_heard": "بما كنتم تعملون",
+     "last_expected": "بما كنتم تعملون",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 18,
+     "expected": 18,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.58,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "قل ان الموت",
+     "first_expected": "قل ان الموت",
+     "last_heard": "بما كنتم تعملون",
+     "last_expected": "بما كنتم تعملون",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "062009.mp3",
+   "start_s": 1023.745,
+   "end_s": 1049.505,
+   "plan_span": 1136017,
+   "samples_44100_plan": 1136017,
+   "score": 0.988,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1136016,
+    "delta": -1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1136016,
+    "delta": -1
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 22,
+     "expected": 21,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.29,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"يا ايها الذين\" vs \"يايها الذين امنوا\", tail \"ان كنتم تعلمون\" vs \"ان كنتم تعلمون\", 22 heard against 21 expected)",
+     "class": "recogniser",
+     "first_heard": "يا ايها الذين",
+     "first_expected": "يايها الذين امنوا",
+     "last_heard": "ان كنتم تعلمون",
+     "last_expected": "ان كنتم تعلمون",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 22,
+     "expected": 21,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.29,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"يا ايها الذين\" vs \"يايها الذين امنوا\", tail \"ان كنتم تعلمون\" vs \"ان كنتم تعلمون\", 22 heard against 21 expected)",
+     "class": "recogniser",
+     "first_heard": "يا ايها الذين",
+     "first_expected": "يايها الذين امنوا",
+     "last_heard": "ان كنتم تعلمون",
+     "last_expected": "ان كنتم تعلمون",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "062010.mp3",
+   "start_s": 1049.505,
+   "end_s": 1066.52,
+   "plan_span": 750361,
+   "samples_44100_plan": 750361,
+   "score": 0.957,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 750362,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 750362,
+    "delta": 1
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 15,
+     "expected": 15,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.33,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "فاذا قضيت الصلاه",
+     "first_expected": "فاذا قضيت الصلوه",
+     "last_heard": "كثيرا لعلكم تفلحون",
+     "last_expected": "كثيرا لعلكم تفلحون",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 15,
+     "expected": 15,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.33,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "فاذا قضيت الصلاه",
+     "first_expected": "فاذا قضيت الصلوه",
+     "last_heard": "كثيرا لعلكم تفلحون",
+     "last_expected": "كثيرا لعلكم تفلحون",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "062011.mp3",
+   "start_s": 1066.52,
+   "end_s": 1093.77,
+   "plan_span": 1201725,
+   "samples_44100_plan": 1201725,
+   "score": 0.982,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1201725,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1201725,
+    "delta": 0
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 20,
+     "expected": 21,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": -0.87,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"واذا راوا تجاره\" vs \"واذا راوا تجره\", tail \"والله خير الرازقين\" vs \"والله خير الرزقين\", 20 heard against 21 expected)",
+     "class": "recogniser",
+     "first_heard": "واذا راوا تجاره",
+     "first_expected": "واذا راوا تجره",
+     "last_heard": "والله خير الرازقين",
+     "last_expected": "والله خير الرزقين",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 20,
+     "expected": 21,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": -0.87,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"واذا راوا تجاره\" vs \"واذا راوا تجره\", tail \"والله خير الرازقين\" vs \"والله خير الرزقين\", 20 heard against 21 expected)",
+     "class": "recogniser",
+     "first_heard": "واذا راوا تجاره",
+     "first_expected": "واذا راوا تجره",
+     "last_heard": "والله خير الرازقين",
+     "last_expected": "والله خير الرزقين",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "063000.mp3",
+   "start_s": 1093.77,
+   "end_s": 1099.755,
+   "plan_span": 263939,
+   "samples_44100_plan": 263939,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 263939,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 263939,
+    "delta": 0
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 4,
+     "expected": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.2,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "بسم الله الرحمن",
+     "first_expected": "بسم الله الرحمن",
+     "last_heard": "الله الرحمن الرحيم",
+     "last_expected": "الله الرحمن الرحيم",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 4,
+     "expected": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.2,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "بسم الله الرحمن",
+     "first_expected": "بسم الله الرحمن",
+     "last_heard": "الله الرحمن الرحيم",
+     "last_expected": "الله الرحمن الرحيم",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "063001.mp3",
+   "start_s": 1099.755,
+   "end_s": 1126.385,
+   "plan_span": 1174382,
+   "samples_44100_plan": 1174382,
+   "score": 0.981,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1174383,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1174383,
+    "delta": 1
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 17,
+     "expected": 17,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.09,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "اذا جاك المنافقون",
+     "first_expected": "اذا جاك المنفقون",
+     "last_heard": "ان المنافقين لكاذبون",
+     "last_expected": "ان المنفقين لكذبون",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 17,
+     "expected": 17,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.09,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "اذا جاك المنافقون",
+     "first_expected": "اذا جاك المنفقون",
+     "last_heard": "ان المنافقين لكاذبون",
+     "last_expected": "ان المنفقين لكذبون",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "063002.mp3",
+   "start_s": 1126.385,
+   "end_s": 1144.1,
+   "plan_span": 781232,
+   "samples_44100_plan": 781232,
+   "score": 0.99,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 781232,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 781232,
+    "delta": 0
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 13,
+     "expected": 12,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.21,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"اتخذوا ايما نهم\" vs \"اتخذوا ايمنهم جنه\", tail \"ما كانوا يعملون\" vs \"ما كانوا يعملون\", 13 heard against 12 expected)",
+     "class": "recogniser",
+     "first_heard": "اتخذوا ايما نهم",
+     "first_expected": "اتخذوا ايمنهم جنه",
+     "last_heard": "ما كانوا يعملون",
+     "last_expected": "ما كانوا يعملون",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 13,
+     "expected": 12,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.21,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"اتخذوا ايما نهم\" vs \"اتخذوا ايمنهم جنه\", tail \"ما كانوا يعملون\" vs \"ما كانوا يعملون\", 13 heard against 12 expected)",
+     "class": "recogniser",
+     "first_heard": "اتخذوا ايما نهم",
+     "first_expected": "اتخذوا ايمنهم جنه",
+     "last_heard": "ما كانوا يعملون",
+     "last_expected": "ما كانوا يعملون",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "063003.mp3",
+   "start_s": 1144.1,
+   "end_s": 1156.355,
+   "plan_span": 540446,
+   "samples_44100_plan": 540446,
+   "score": 0.989,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 540446,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 540446,
+    "delta": 0
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 11,
+     "expected": 11,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.16,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "ذلك بانهم امنوا",
+     "first_expected": "ذلك بانهم امنوا",
+     "last_heard": "فهم لا يفقهون",
+     "last_expected": "فهم لا يفقهون",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 11,
+     "expected": 11,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.16,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "ذلك بانهم امنوا",
+     "first_expected": "ذلك بانهم امنوا",
+     "last_heard": "فهم لا يفقهون",
+     "last_expected": "فهم لا يفقهون",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "063004.mp3",
+   "start_s": 1156.355,
+   "end_s": 1192.34,
+   "plan_span": 1586938,
+   "samples_44100_plan": 1586938,
+   "score": 0.88,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1586939,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1586939,
+    "delta": 1
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 22,
+     "expected": 22,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.06,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "واذا رايتهم تعجبك",
+     "first_expected": "واذا رايتهم تعجبك",
+     "last_heard": "الله ان يؤفقون",
+     "last_expected": "الله اني يؤفكون",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 22,
+     "expected": 22,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.56,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "واذا رايتهم تعجبك",
+     "first_expected": "واذا رايتهم تعجبك",
+     "last_heard": "الله ان يؤفقون",
+     "last_expected": "الله اني يؤفكون",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "063005.mp3",
+   "start_s": 1192.34,
+   "end_s": 1209.295,
+   "plan_span": 747716,
+   "samples_44100_plan": 747716,
+   "score": 0.865,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 747716,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 747716,
+    "delta": 0
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 14,
+     "expected": 14,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.13,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "واذا قيل لهم",
+     "first_expected": "واذا قيل لهم",
+     "last_heard": "يصدون وهم مستكبون",
+     "last_expected": "يصدون وهم مستكبرون",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 14,
+     "expected": 14,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.13,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "واذا قيل لهم",
+     "first_expected": "واذا قيل لهم",
+     "last_heard": "يصدون وهم مستكبون",
+     "last_expected": "يصدون وهم مستكبرون",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "063006.mp3",
+   "start_s": 1209.295,
+   "end_s": 1230.405,
+   "plan_span": 930950,
+   "samples_44100_plan": 930950,
+   "score": 0.978,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 930951,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 930951,
+    "delta": 1
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 17,
+     "expected": 18,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": -0.38,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"سوا عليهم استغفرت\" vs \"سوا عليهم استغفرت\", tail \"يهد القوم الفاسقين\" vs \"يهدي القوم الفسقين\", 17 heard against 18 expected)",
+     "class": "recogniser",
+     "first_heard": "سوا عليهم استغفرت",
+     "first_expected": "سوا عليهم استغفرت",
+     "last_heard": "يهد القوم الفاسقين",
+     "last_expected": "يهدي القوم الفسقين",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 17,
+     "expected": 18,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": -0.38,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"سوا عليهم استغفرت\" vs \"سوا عليهم استغفرت\", tail \"يهد القوم الفاسقين\" vs \"يهدي القوم الفسقين\", 17 heard against 18 expected)",
+     "class": "recogniser",
+     "first_heard": "سوا عليهم استغفرت",
+     "first_expected": "سوا عليهم استغفرت",
+     "last_heard": "يهد القوم الفاسقين",
+     "last_expected": "يهدي القوم الفسقين",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "063007.mp3",
+   "start_s": 1230.405,
+   "end_s": 1257.62,
+   "plan_span": 1200182,
+   "samples_44100_plan": 1200182,
+   "score": 0.971,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1200182,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1200182,
+    "delta": 0
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 20,
+     "expected": 20,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.05,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "هم الذين يقولون",
+     "first_expected": "هم الذين يقولون",
+     "last_heard": "المنافقين لا يفقهون",
+     "last_expected": "المنفقين لا يفقهون",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 20,
+     "expected": 20,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.05,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "هم الذين يقولون",
+     "first_expected": "هم الذين يقولون",
+     "last_heard": "المنافقين لا يفقهون",
+     "last_expected": "المنفقين لا يفقهون",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "063008.mp3",
+   "start_s": 1257.62,
+   "end_s": 1282.625,
+   "plan_span": 1102720,
+   "samples_44100_plan": 1102720,
+   "score": 0.972,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1102721,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1102721,
+    "delta": 1
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 16,
+     "expected": 17,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": -0.22,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"يقولون لارجعنا الي\" vs \"يقولون لئن رجعنا\", tail \"المنافقين لا يعلمون\" vs \"المنفقين لا يعلمون\", 16 heard against 17 expected)",
+     "class": "recogniser",
+     "first_heard": "يقولون لارجعنا الي",
+     "first_expected": "يقولون لئن رجعنا",
+     "last_heard": "المنافقين لا يعلمون",
+     "last_expected": "المنفقين لا يعلمون",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 16,
+     "expected": 17,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": -0.22,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"يقولون لارجعنا الي\" vs \"يقولون لئن رجعنا\", tail \"المنافقين لا يعلمون\" vs \"المنفقين لا يعلمون\", 16 heard against 17 expected)",
+     "class": "recogniser",
+     "first_heard": "يقولون لارجعنا الي",
+     "first_expected": "يقولون لئن رجعنا",
+     "last_heard": "المنافقين لا يعلمون",
+     "last_expected": "المنفقين لا يعلمون",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "063009.mp3",
+   "start_s": 1282.625,
+   "end_s": 1304.74,
+   "plan_span": 975272,
+   "samples_44100_plan": 975272,
+   "score": 0.973,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 975272,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 975272,
+    "delta": 0
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 18,
+     "expected": 17,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.57,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"يا ايها الذين\" vs \"يايها الذين امنوا\", tail \"فاولائك هم الخاسرون\" vs \"فاولئك هم الخسرون\", 18 heard against 17 expected)",
+     "class": "recogniser",
+     "first_heard": "يا ايها الذين",
+     "first_expected": "يايها الذين امنوا",
+     "last_heard": "فاولائك هم الخاسرون",
+     "last_expected": "فاولئك هم الخسرون",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 18,
+     "expected": 17,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.57,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"يا ايها الذين\" vs \"يايها الذين امنوا\", tail \"فاولائك هم الخاسرون\" vs \"فاولئك هم الخسرون\", 18 heard against 17 expected)",
+     "class": "recogniser",
+     "first_heard": "يا ايها الذين",
+     "first_expected": "يايها الذين امنوا",
+     "last_heard": "فاولائك هم الخاسرون",
+     "last_expected": "فاولئك هم الخسرون",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "063010.mp3",
+   "start_s": 1304.74,
+   "end_s": 1336.615,
+   "plan_span": 1405688,
+   "samples_44100_plan": 1405688,
+   "score": 0.891,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1405688,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1405688,
+    "delta": 0
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 21,
+     "expected": 21,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.92,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"وانفقوا مما رزقناكم\" vs \"وانفقوا من ما\", tail \"واكم من الصالحين\" vs \"واكن من الصلحين\", 21 heard against 21 expected)",
+     "class": "recogniser",
+     "first_heard": "وانفقوا مما رزقناكم",
+     "first_expected": "وانفقوا من ما",
+     "last_heard": "واكم من الصالحين",
+     "last_expected": "واكن من الصلحين",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 27,
+     "expected": 21,
+     "diff": 6,
+     "chunked": false,
+     "tail_gap": 0.88,
+     "verdict": "cleared",
+     "note": "the whole-file 64k read appended six words of non-Quran text after the ayah's last word (\"سوف نذهب الي اجل قريب فاصدقا\", 30.0-32.0 s of a 32.66 s file); the 128k whole-file read of the same cut is 21/21 and ends on \"واكن من الصلحين\", so the tail is the recogniser on the low-bitrate audio, not extra recitation",
+     "class": "over_report",
+     "first_heard": "وانفقوا مما رزقناكم",
+     "first_expected": "وانفقوا من ما",
+     "last_heard": "واكم من الصالحين",
+     "last_expected": "واكن من الصلحين",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "063011.mp3",
+   "start_s": 1336.615,
+   "end_s": 1352.35,
+   "plan_span": 693913,
+   "samples_44100_plan": 693913,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 693914,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 693914,
+    "delta": 1
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 11,
+     "expected": 11,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.13,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "ولن يؤخر الله",
+     "first_expected": "ولن يؤخر الله",
+     "last_heard": "خبير بما تعملون",
+     "last_expected": "خبير بما تعملون",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 11,
+     "expected": 11,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.17,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "ولن يؤخر الله",
+     "first_expected": "ولن يؤخر الله",
+     "last_heard": "خبير بما تعملون",
+     "last_expected": "خبير بما تعملون",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "064000.mp3",
+   "start_s": 1352.35,
+   "end_s": 1357.335,
+   "plan_span": 219839,
+   "samples_44100_plan": 219839,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 219839,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 219839,
+    "delta": 0
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 4,
+     "expected": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.49,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "بسم الله الرحمن",
+     "first_expected": "بسم الله الرحمن",
+     "last_heard": "الله الرحمن الرحيم",
+     "last_expected": "الله الرحمن الرحيم",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 4,
+     "expected": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.49,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "بسم الله الرحمن",
+     "first_expected": "بسم الله الرحمن",
+     "last_heard": "الله الرحمن الرحيم",
+     "last_expected": "الله الرحمن الرحيم",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "064001.mp3",
+   "start_s": 1357.335,
+   "end_s": 1374.76,
+   "plan_span": 768442,
+   "samples_44100_plan": 768442,
+   "score": 0.965,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 768443,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 768443,
+    "delta": 1
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 17,
+     "expected": 17,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.35,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "يسبح لله ما",
+     "first_expected": "يسبح لله ما",
+     "last_heard": "كل شي قدير",
+     "last_expected": "كل شي قدير",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 17,
+     "expected": 17,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.35,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "يسبح لله ما",
+     "first_expected": "يسبح لله ما",
+     "last_heard": "كل شي قدير",
+     "last_expected": "كل شي قدير",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "064002.mp3",
+   "start_s": 1374.76,
+   "end_s": 1391.65,
+   "plan_span": 744849,
+   "samples_44100_plan": 744849,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 744849,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 744849,
+    "delta": 0
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 11,
+     "expected": 11,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.09,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "هو الذي خلقكم",
+     "first_expected": "هو الذي خلقكم",
+     "last_heard": "بما تعملون بصير",
+     "last_expected": "بما تعملون بصير",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 11,
+     "expected": 11,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.09,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "هو الذي خلقكم",
+     "first_expected": "هو الذي خلقكم",
+     "last_heard": "بما تعملون بصير",
+     "last_expected": "بما تعملون بصير",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "064003.mp3",
+   "start_s": 1391.65,
+   "end_s": 1406.275,
+   "plan_span": 644963,
+   "samples_44100_plan": 644963,
+   "score": 0.958,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 644963,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 644963,
+    "delta": 0
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 9,
+     "expected": 9,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.18,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "خلق السماوات والارض",
+     "first_expected": "خلق السموت والارض",
+     "last_heard": "صوركم واليه المصير",
+     "last_expected": "صوركم واليه المصير",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 9,
+     "expected": 9,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.18,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "خلق السماوات والارض",
+     "first_expected": "خلق السموت والارض",
+     "last_heard": "صوركم واليه المصير",
+     "last_expected": "صوركم واليه المصير",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "064004.mp3",
+   "start_s": 1406.275,
+   "end_s": 1425.02,
+   "plan_span": 826654,
+   "samples_44100_plan": 826654,
+   "score": 0.984,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 826655,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 826655,
+    "delta": 1
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 14,
+     "expected": 14,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.42,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "يعلم ما في",
+     "first_expected": "يعلم ما في",
+     "last_heard": "عليم بذات الصدور",
+     "last_expected": "عليم بذات الصدور",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 14,
+     "expected": 14,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.42,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "يعلم ما في",
+     "first_expected": "يعلم ما في",
+     "last_heard": "عليم بذات الصدور",
+     "last_expected": "عليم بذات الصدور",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "064005.mp3",
+   "start_s": 1425.02,
+   "end_s": 1439.72,
+   "plan_span": 648270,
+   "samples_44100_plan": 648270,
+   "score": 0.981,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 648270,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 648270,
+    "delta": 0
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 12,
+     "expected": 13,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": -0.31,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"الم ياتيكم نبا\" vs \"الم ياتكم نبؤا\", tail \"ولهم عذاب اليم\" vs \"ولهم عذاب اليم\", 12 heard against 13 expected)",
+     "class": "recogniser",
+     "first_heard": "الم ياتيكم نبا",
+     "first_expected": "الم ياتكم نبؤا",
+     "last_heard": "ولهم عذاب اليم",
+     "last_expected": "ولهم عذاب اليم",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 12,
+     "expected": 13,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": -0.51,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"الم ياتيكم نبا\" vs \"الم ياتكم نبؤا\", tail \"ولهم عذاب اليم\" vs \"ولهم عذاب اليم\", 12 heard against 13 expected)",
+     "class": "recogniser",
+     "first_heard": "الم ياتيكم نبا",
+     "first_expected": "الم ياتكم نبؤا",
+     "last_heard": "ولهم عذاب اليم",
+     "last_expected": "ولهم عذاب اليم",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "064006.mp3",
+   "start_s": 1439.72,
+   "end_s": 1465.225,
+   "plan_span": 1124770,
+   "samples_44100_plan": 1124770,
+   "score": 0.988,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1124771,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1124771,
+    "delta": 1
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 16,
+     "expected": 16,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.56,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "ذلك بانه كانت",
+     "first_expected": "ذلك بانه كانت",
+     "last_heard": "والله غني حميد",
+     "last_expected": "والله غني حميد",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 16,
+     "expected": 16,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.36,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "ذلك بانه كانت",
+     "first_expected": "ذلك بانه كانت",
+     "last_heard": "والله غني حميد",
+     "last_expected": "والله غني حميد",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "064007.mp3",
+   "start_s": 1465.225,
+   "end_s": 1489.4,
+   "plan_span": 1066118,
+   "samples_44100_plan": 1066118,
+   "score": 0.943,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1066118,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1066118,
+    "delta": 0
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 18,
+     "expected": 18,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.71,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "زعم الذين كفروا",
+     "first_expected": "زعم الذين كفروا",
+     "last_heard": "علي الله يسير",
+     "last_expected": "علي الله يسير",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 18,
+     "expected": 18,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.71,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "زعم الذين كفروا",
+     "first_expected": "زعم الذين كفروا",
+     "last_heard": "علي الله يسير",
+     "last_expected": "علي الله يسير",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "064008.mp3",
+   "start_s": 1489.4,
+   "end_s": 1506.04,
+   "plan_span": 733824,
+   "samples_44100_plan": 733824,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 733824,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 733824,
+    "delta": 0
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 10,
+     "expected": 10,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.21,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "فامنوا بالله ورسوله",
+     "first_expected": "فامنوا بالله ورسوله",
+     "last_heard": "بما تعملون خبير",
+     "last_expected": "بما تعملون خبير",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 10,
+     "expected": 10,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.21,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "فامنوا بالله ورسوله",
+     "first_expected": "فامنوا بالله ورسوله",
+     "last_heard": "بما تعملون خبير",
+     "last_expected": "بما تعملون خبير",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "064009.mp3",
+   "start_s": 1506.04,
+   "end_s": 1547.125,
+   "plan_span": 1811848,
+   "samples_44100_plan": 1811848,
+   "score": 0.939,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1811849,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1811849,
+    "delta": 1
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 29,
+     "expected": 27,
+     "diff": 2,
+     "chunked": false,
+     "tail_gap": -0.35,
+     "verdict": "cleared",
+     "note": "count above the token count (+2: 29 heard against 27 expected) with both edges matching the ayah - an over-count, not clean and not a fault: the transcript repeats \"ويدخله جنات\" once, which no recitation of this ayah does",
+     "class": "over_count",
+     "first_heard": "يوم يجمعكم ليوم",
+     "first_expected": "يوم يجمعكم ليوم",
+     "last_heard": "ذلك الفوز العظيم",
+     "last_expected": "ذلك الفوز العظيم",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 27,
+     "expected": 27,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.41,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "يوم يجمعكم ليوم",
+     "first_expected": "يوم يجمعكم ليوم",
+     "last_heard": "ذلك الفوز العظيم",
+     "last_expected": "ذلك الفوز العظيم",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "064010.mp3",
+   "start_s": 1547.125,
+   "end_s": 1564.9,
+   "plan_span": 783878,
+   "samples_44100_plan": 783878,
+   "score": 0.957,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 783878,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 783878,
+    "delta": 0
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 11,
+     "expected": 11,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.46,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "والذين كفروا وكذبوا",
+     "first_expected": "والذين كفروا وكذبوا",
+     "last_heard": "فيها وبئس المصير",
+     "last_expected": "فيها وبئس المصير",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 11,
+     "expected": 11,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.46,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "والذين كفروا وكذبوا",
+     "first_expected": "والذين كفروا وكذبوا",
+     "last_heard": "فيها وبئس المصير",
+     "last_expected": "فيها وبئس المصير",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "064011.mp3",
+   "start_s": 1564.9,
+   "end_s": 1584.96,
+   "plan_span": 884646,
+   "samples_44100_plan": 884646,
+   "score": 0.991,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 884646,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 884646,
+    "delta": 0
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 16,
+     "expected": 16,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.63,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "ما اصاب من",
+     "first_expected": "ما اصاب من",
+     "last_heard": "بكل شي عليم",
+     "last_expected": "بكل شي عليم",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 16,
+     "expected": 16,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.63,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "ما اصاب من",
+     "first_expected": "ما اصاب من",
+     "last_heard": "بكل شي عليم",
+     "last_expected": "بكل شي عليم",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "064012.mp3",
+   "start_s": 1584.96,
+   "end_s": 1600.82,
+   "plan_span": 699426,
+   "samples_44100_plan": 699426,
+   "score": 0.973,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 699426,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 699426,
+    "delta": 0
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 11,
+     "expected": 11,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.44,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "واطيع الله واطيع",
+     "first_expected": "واطيعوا الله واطيعوا",
+     "last_heard": "رسولنا البلاغ المبين",
+     "last_expected": "رسولنا البلغ المبين",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 11,
+     "expected": 11,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.44,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "واطيع الله واطيع",
+     "first_expected": "واطيعوا الله واطيعوا",
+     "last_heard": "رسولنا البلاغ المبين",
+     "last_expected": "رسولنا البلغ المبين",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "064013.mp3",
+   "start_s": 1600.82,
+   "end_s": 1613.04,
+   "plan_span": 538902,
+   "samples_44100_plan": 538902,
+   "score": 0.986,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 538902,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 538902,
+    "delta": 0
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 10,
+     "expected": 9,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.72,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"الله لا اله\" vs \"الله لا اله\", tail \"فل يتوكل المؤمنون\" vs \"الله فليتوكل المؤمنون\", 10 heard against 9 expected)",
+     "class": "recogniser",
+     "first_heard": "الله لا اله",
+     "first_expected": "الله لا اله",
+     "last_heard": "فل يتوكل المؤمنون",
+     "last_expected": "الله فليتوكل المؤمنون",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 10,
+     "expected": 9,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.16,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"الله لا اله\" vs \"الله لا اله\", tail \"فل يتوكل المؤمنون\" vs \"الله فليتوكل المؤمنون\", 10 heard against 9 expected)",
+     "class": "recogniser",
+     "first_heard": "الله لا اله",
+     "first_expected": "الله لا اله",
+     "last_heard": "فل يتوكل المؤمنون",
+     "last_expected": "الله فليتوكل المؤمنون",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "064014.mp3",
+   "start_s": 1613.04,
+   "end_s": 1638.24,
+   "plan_span": 1111320,
+   "samples_44100_plan": 1111320,
+   "score": 0.982,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1111320,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1111320,
+    "delta": 0
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 19,
+     "expected": 18,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": 0.16,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"يا ايها الذين\" vs \"يايها الذين امنوا\", tail \"الله غفور الرحيم\" vs \"الله غفور رحيم\", 19 heard against 18 expected)",
+     "class": "recogniser",
+     "first_heard": "يا ايها الذين",
+     "first_expected": "يايها الذين امنوا",
+     "last_heard": "الله غفور الرحيم",
+     "last_expected": "الله غفور رحيم",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 19,
+     "expected": 18,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": 0.16,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"يا ايها الذين\" vs \"يايها الذين امنوا\", tail \"الله غفور الرحيم\" vs \"الله غفور رحيم\", 19 heard against 18 expected)",
+     "class": "recogniser",
+     "first_heard": "يا ايها الذين",
+     "first_expected": "يايها الذين امنوا",
+     "last_heard": "الله غفور الرحيم",
+     "last_expected": "الله غفور رحيم",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "064015.mp3",
+   "start_s": 1638.24,
+   "end_s": 1652.655,
+   "plan_span": 635702,
+   "samples_44100_plan": 635702,
+   "score": 0.974,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 635702,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 635702,
+    "delta": 0
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 8,
+     "expected": 8,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.31,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "انما اموالكم واولادكم",
+     "first_expected": "انما امولكم واولدكم",
+     "last_heard": "عنده اجر عظيم",
+     "last_expected": "عنده اجر عظيم",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 8,
+     "expected": 8,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.31,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "انما اموالكم واولادكم",
+     "first_expected": "انما امولكم واولدكم",
+     "last_heard": "عنده اجر عظيم",
+     "last_expected": "عنده اجر عظيم",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "064016.mp3",
+   "start_s": 1652.655,
+   "end_s": 1675.915,
+   "plan_span": 1025766,
+   "samples_44100_plan": 1025766,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1025766,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1025766,
+    "delta": 0
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 15,
+     "expected": 16,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": -0.26,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"فاتقوا الله ما\" vs \"فاتقوا الله ما\", tail \"فاولئك هم المفلحون\" vs \"فاولئك هم المفلحون\", 15 heard against 16 expected)",
+     "class": "recogniser",
+     "first_heard": "فاتقوا الله ما",
+     "first_expected": "فاتقوا الله ما",
+     "last_heard": "فاولئك هم المفلحون",
+     "last_expected": "فاولئك هم المفلحون",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 15,
+     "expected": 16,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": -0.26,
+     "verdict": "cleared",
+     "note": "boundary in place, transcript differs from the ayah at the edge or by one token (head \"فاتقوا الله ما\" vs \"فاتقوا الله ما\", tail \"فاولئك هم المفلحون\" vs \"فاولئك هم المفلحون\", 15 heard against 16 expected)",
+     "class": "recogniser",
+     "first_heard": "فاتقوا الله ما",
+     "first_expected": "فاتقوا الله ما",
+     "last_heard": "فاولئك هم المفلحون",
+     "last_expected": "فاولئك هم المفلحون",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "064017.mp3",
+   "start_s": 1675.915,
+   "end_s": 1691.325,
+   "plan_span": 679580,
+   "samples_44100_plan": 679580,
+   "score": 0.968,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 679581,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 679581,
+    "delta": 1
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 12,
+     "expected": 12,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.34,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "ان تقرض الله",
+     "first_expected": "ان تقرضوا الله",
+     "last_heard": "والله شكور حليم",
+     "last_expected": "والله شكور حليم",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 12,
+     "expected": 12,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.34,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "ان تقرض الله",
+     "first_expected": "ان تقرضوا الله",
+     "last_heard": "والله شكور حليم",
+     "last_expected": "والله شكور حليم",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "064018.mp3",
+   "start_s": 1691.325,
+   "end_s": 1698.53,
+   "plan_span": 317741,
+   "samples_44100_plan": 317741,
+   "score": 0.964,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 317741,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 317741,
+    "delta": 0
+   },
+   "part": 63,
+   "read": {
+    "128": {
+     "n": 5,
+     "expected": 5,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.21,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "عالم الغيب والشهاده",
+     "first_expected": "علم الغيب والشهده",
+     "last_heard": "والشهاده العزيز الحكيم",
+     "last_expected": "والشهده العزيز الحكيم",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 5,
+     "expected": 5,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.21,
+     "verdict": "clean",
+     "note": "",
+     "class": "clean",
+     "first_heard": "عالم الغيب والشهاده",
+     "first_expected": "علم الغيب والشهده",
+     "last_heard": "والشهاده العزيز الحكيم",
+     "last_expected": "والشهده العزيز الحكيم",
+     "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list",
+     "transcript": "whole-file"
+    }
+   }
+  }
+ ],
+ "read_128": 72,
+ "read_64": 72,
+ "read_editions": {
+  "128": 72,
+  "64": 72
+ },
+ "flagged_by_class": {
+  "clean": 87,
+  "over_count": 6,
+  "recogniser": 50,
+  "over_report": 1
+ },
+ "file_count": 72,
+ "flag_rule": "whole-file read flags a file when the first or last two words of the transcript do not both match the ayah's (fuzzy overlap < 2), when the transcript stops more than 0.5 s before the last measured speech, or when the sample delta against the plan span exceeds 48. The count is reported, not gated; a count above the token count with both edges matching is classed over_count, not clean and not a fault.",
+ "instrument": "verify.py / rd.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count taken from the token list"
+}
