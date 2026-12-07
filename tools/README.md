@@ -1509,6 +1509,17 @@ structural difference", which reads like a finding and is not one.
     workers lost runs to a flag whose failure mode was a plausible answer about the wrong
     input; the fix is two explicit paths and a nonzero exit when the counterpart is absent.
 
+21. (ledger rule 104) **A count that exists only in prose is a count the machine cannot
+    check.** spans_052 carried 92 row-editions whose read was real, complete and on main,
+    with the count written into the note as a sentence - "count 2 against 2 reference
+    tokens" - and `n` left null. The gate saw a verdict with nothing behind it and refused
+    the part, correctly: the machine is what closes a part, and it cannot parse a sentence.
+    Write the count into the field the gate reads. A note may explain a count; it must never
+    be the only place the count lives. The repair needed no new evidence to be believed but
+    it needed a check: 100 fresh reads agreed with the recorded counts on 50 of 50 at 128k
+    and 48 of 50 at 64k, which is what proved the counts were right and only their placement
+    was wrong.
+
 ### Settling a disagreement between two records: the three-input check
 
 Two records that disagree are not evidence about the audio until their inputs have been
