@@ -396,9 +396,36 @@ The masters are 48000 Hz from misrquran.gov.eg.
     13 rows of surah 28 from 11.865 to 419.170, then 58 rows of surah 29 from 419.170 to 1780.550,
     1768.685 s against a catalogue 1786, and the 17.3 s left is the opening isti'adha and basmala,
     which belong to no file. The repair is a field change on twelve rows, not a re-cut.
-71. Three holes, three shapes, three amounts of work. A head hole (part 59: 577.89 s before the
-    first delivered row) is one master fetch or one cut run. A spread hole (part 45 as it first
-    looked: excess across many transitions) is a row-by-row repair. A missing surah (part 61: 717.3 s
-    between 055078 and 057000, and work/spans_056.json does not exist at all) is a cut item that
-    needs a master and an owner before it needs any instrument. Say which shape a number is before
-    proposing work against it.
+71. A part is not a table and a table is not a part. Tables are named by surah; a part spans
+    several of them, so a part's rows cannot be found by grouping a field. Twice tonight that
+    mistake produced a finding: part 45 looked like a 202 s excess and was a twelve-row tagging
+    fault, and part 59 looked like a 578 s head hole and is a complete part. Part 59's rows are
+    46 in spans_050, 61 in spans_051 and 50 in spans_052; with all three, first row 6.40 s,
+    last end 1677.13 s, internal gaps 0.00, head 6.40 plus tail 5.90 plus spans 1670.7 closes
+    to 1683.00 against a catalogue 1683. On main the 46 rows are missing because
+    work/spans_050.json exists only on wE-spans-050, which is based on 38cc2b8 and would revert
+    a hundred tables if merged as it stands; it needs a rebase before it can land. The hole list
+    is two, not three: part 6 (two ayat uncut at the master head) and part 61 (surah 56, no
+    table at all, being cut by wB). A hole shape is a property of a part after its tables are
+    assembled, never of a subset found by a field.
+72. A clone carries the other edition's block inherited, with numbers measured in the tree that
+    delivers that edition. The sample count is identical across editions because it is a function
+    of duration, so agreement between the two blocks is not corroboration. The mirror test does
+    NOT fire on inherited blocks; it fires only where a block's recorded rate contradicts its own
+    edition. 4,919 inherited 128 blocks in the 64k tree and wG's 752 blocks are the same
+    population counted differently, and neither needs an edit.
+73. Every count names the criterion that produced it. "Rows recording 128000 in a 64 block" is
+    not the same set as "rows whose 64 source is the 128 encode" unless the two are shown to be
+    the same set. The definitive test is at the file, not the record: sha256 every delivered file
+    in each clone and intersect. Result on this build: 6,053 pairs compared, 113 identical
+    (surah 012: 69 files, 013: 44), no file present in one clone and missing from the other. So
+    113 files are one encode copied into both trees, and the remaining 5,940 are genuinely two
+    encodes. Of the 120 rows my record-level survey flagged, 113 are those copied files and 7
+    are bitrate-field faults (019015, 019018, 019023, 019067, 019078, 019080, 020077) whose
+    audio differs between editions and whose br field is wrong.
+74. Coverage is a state, not a zero. All 6,007 rows carry a verdict, and all but one name an
+    instrument, but 581 name a null one ("unknown" or "unverified_provenance"), and 436 of those
+    are in four tables where every row is null: spans_005 (121 rows), spans_008 (76), spans_010
+    (110), spans_016 (129). Those four surahs have a verdict and no named reader behind it. The
+    remaining 5,425 rows name a real instrument. A row with a verdict and no named reader is not
+    a read; it is a decision that lost its author.
