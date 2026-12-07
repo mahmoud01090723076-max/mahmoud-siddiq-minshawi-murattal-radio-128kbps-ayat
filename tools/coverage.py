@@ -255,10 +255,14 @@ def count_corrected(b):
     read the corrected number, or the correction is refused and the row keeps whatever other ground it has.
     """
     note = b.get('note') if isinstance(b.get('note'), str) else ''
-    m = _CORR.search(note)
-    if not m:
-        return False, None
-    old, new = int(m.group(1)), int(m.group(2))
+    nc = b.get('n_correction')
+    if isinstance(nc, dict) and isinstance(nc.get('to'), int):
+        old, new = nc.get('from'), nc.get('to')
+    else:
+        m = _CORR.search(note)
+        if not m:
+            return False, None
+        old, new = int(m.group(1)), int(m.group(2))
     n = b.get('n')
     ntok = b.get('n_tokens')
     toks = b.get('tokens')
@@ -278,6 +282,67 @@ def count_corrected(b):
         return False, 'claimed and refused: ' + '; '.join(why)
     return True, ('n corrected from %d to %d, and n_tokens, the token list and the transcript text all read %d'
                   % (old, new, n))
+
+
+_RX_DIFF = _re.compile(r'diff\s*(-?\d+)')
+_RX_OF = _re.compile(r'heard tokens \d+-\d+ of (\d+)')
+
+
+def correction_below_window(b):
+    """(True, reason) when a count correction has put n below a heard count the row itself records.
+
+    Rule 195, the owner's precedence: an audio measurement outranks a count correction, always. Where a row records
+    a windowed read that heard more tokens than its corrected n, the correction has overruled the audio, and the
+    disagreement is recorded rather than resolved by lowering the count.
+    """
+    w = b.get('windowed_n')
+    we = b.get('windowed_expected')
+    n = b.get('n')
+    if not isinstance(w, int) or not isinstance(n, int):
+        return False, None
+    note = b.get('note') if isinstance(b.get('note'), str) else ''
+    has_corr = isinstance(b.get('n_correction'), dict) or bool(_CORR.search(note))
+    if not has_corr:
+        # no correction, so nothing has overruled the audio: a whole-file count below a windowed count is the
+        # ordinary under-hear that exit 34 exists for, not a precedence fault.
+        return False, None
+    if not isinstance(we, int) or we != w:
+        # the windowed pass is not a clean stitch of the ayah (it heard %s against %s expected), so its count is not
+        # a number of words heard and the comparison cannot be made. Could-not-check is its own answer.
+        return False, ('not comparable: the windowed read heard %s against %s expected, so its count is not a count '
+                       'of the ayah words and the correction cannot be tested against it' % (w, we))
+    if n < w:
+        return True, ('n is %d and the row own windowed read heard %d of %d in order, so the correction lowered the '
+                      'count below what a window heard (rule 196: the audio outranks the correction)'
+                      % (n, w, we))
+    return False, None
+
+
+def note_contradictions(b):
+    """Statements in a row's note that its own numbers contradict, with the reason naming what was derived from what.
+
+    Rule 196: a statement derived from a value is invalid when that value changes, whether or not anything
+    recomputed it. A row that states diff -1 beside a count that is 10 above expected gives a reader two answers,
+    and the reader will believe whichever one they meet first.
+    """
+    note = b.get('note') if isinstance(b.get('note'), str) else ''
+    n, e = b.get('n'), b.get('expected')
+    out = []
+    if not note:
+        return out
+    m = _RX_DIFF.search(note)
+    if m and isinstance(n, int) and isinstance(e, int):
+        claimed = int(m.group(1))
+        if claimed != n - e:
+            out.append('the note states diff %d, which is derived from n minus expected, and the row own n minus '
+                       'expected is %d (n %d, expected %d)' % (claimed, n - e, n, e))
+    m2 = _RX_OF.search(note)
+    if m2 and isinstance(n, int):
+        claimed = int(m2.group(1))
+        if claimed != n:
+            out.append('the note states %d heard tokens, which is derived from the count of the pass it describes, '
+                       'and the row own n is %d' % (claimed, n))
+    return out
 
 
 def explained_grounds(b, ref=None, deficit=None):
@@ -2851,6 +2916,7 @@ def gate(repo):
     # false one about the audio, so it is printed here for whoever owns the rows to close.
     _ex, _unex = [], []
     _refused34 = []
+    _closed34, _below34, _notec34, _ncc34 = [], [], [], []
     try:
         _t34 = json.load(open(os.path.join(repo, 'tools', 'text_tokens.json')))
     except Exception:
@@ -2897,6 +2963,19 @@ def gate(repo):
                         _ex.append((os.path.basename(tbl), r.get('file'), ed, n, e, _g34, _d34))
                     else:
                         _unex.append((os.path.basename(tbl), r.get('file'), ed, n, e))
+                # the fourth figure: a row carried out of the short class by a count correction rather than by an
+                # explanation. Without it a falling count cannot be read as records or as audio.
+                if (isinstance(n, int) and isinstance(e, int) and n >= e and isinstance(b.get('n_correction'), dict)
+                        and isinstance(b['n_correction'].get('to'), int)):
+                    _closed34.append((os.path.basename(tbl), r.get('file'), ed, n, e,
+                                      b['n_correction'].get('from'), b['n_correction'].get('to')))
+                _cbw, _cbw_why = correction_below_window(b)
+                if _cbw:
+                    _below34.append((os.path.basename(tbl), r.get('file'), ed, _cbw_why))
+                elif _cbw_why:
+                    _ncc34.append((os.path.basename(tbl), r.get('file'), ed, _cbw_why))
+                for _ncw in note_contradictions(b):
+                    _notec34.append((os.path.basename(tbl), r.get('file'), ed, _ncw))
                     if isinstance(b.get('fusion_pairs'), list) and b.get('fusion_pairs'):
                         _acc34, _why34 = fusion_claims(b, _ref34)
                         if _why34:
@@ -2936,6 +3015,30 @@ def gate(repo):
               % (len(_refused34), '; '.join('%s %s [%s] %s' % x for x in _refused34[:6])))
     else:
         print('GATE note exit 34: 0 row-edition(s) claim a fusion the check refuses')
+    print('GATE note exit 34: %d row-edition(s) carry a count correction and are no longer short (n at or past '
+          'expected), so they left the short class by the records and not by an explanation - a falling count that '
+          'includes these says nothing about the audio: %s'
+          % (len(_closed34),
+             '; '.join('%s %s [%s] n %s/%s corrected %s to %s' % x for x in _closed34[:10]) if _closed34 else 'none'))
+    # These two refuse a row and say why, and they are printed and listed rather than carried by an exit code yet.
+    # Rule 192(a) forbids a branch introducing a failure class main has not been taught, and on the night a check is
+    # born its count is always worse than main's zero; the code and its baseline are the owner's to set.
+    if _ncc34:
+        print('GATE note exit 34 precedence: could not check %d row-edition(s) - a correction on a row whose windowed '
+              'read is not a clean stitch, so its count is not a number of words heard and the comparison cannot be '
+              'made: %s' % (len(_ncc34), '; '.join('%s %s [%s]' % (x[1], x[0], x[2]) for x in _ncc34[:6])))
+    if _below34:
+        print('GATE note exit 34 precedence: REFUSED %d row-edition(s) - a count correction puts n below a heard '
+              'count the row itself records, so the correction has overruled the audio (rule 196): %s'
+              % (len(_below34), '; '.join('%s %s [%s] %s' % x for x in _below34[:6])))
+    else:
+        print('GATE ok exit 34 precedence: 0 row-edition(s) carry a count correction below a heard count')
+    if _notec34:
+        print('GATE note exit 34 note: REFUSED %d statement(s) - a note states a number its own row contradicts '
+              '(rule 197), and a statement derived from a value is invalid when that value changes: %s'
+              % (len(_notec34), '; '.join('%s %s [%s] %s' % x for x in _notec34[:6])))
+    else:
+        print('GATE ok exit 34 note: no note states a number its own row contradicts')
     _st_ok, _st_msg = exit34_selftest()
     print('GATE %s exit 34 self-test: %s' % ('ok' if _st_ok else 'FAIL', _st_msg))
     if not _st_ok:
@@ -3020,6 +3123,27 @@ def gate(repo):
               'each rests on)' % len(_exrows))
     except Exception as _e34x:
         print('GATE exit 34 explained list NOT written: %s' % _e34x)
+
+    # the three new figures are written as records for the same reason the other two are: a count that cannot be
+    # handed to a reader as rows is a count nobody can work through.
+    try:
+        _pg34 = os.path.join(repo, 'build', 'gate', 'exit34_grounds.json')
+        with open(_pg34, 'w') as _f:
+            json.dump({'closed_by_count_correction': [
+                           {'table': x[0], 'file': x[1], 'edition': x[2], 'n': x[3], 'expected': x[4],
+                            'corrected_from': x[5], 'corrected_to': x[6]} for x in _closed34],
+                       'refused_correction_below_heard': [
+                           {'table': x[0], 'file': x[1], 'edition': x[2], 'reason': x[3]} for x in _below34],
+                       'precedence_could_not_check': [
+                           {'table': x[0], 'file': x[1], 'edition': x[2], 'reason': x[3]} for x in _ncc34],
+                       'refused_note_contradictions': [
+                           {'table': x[0], 'file': x[1], 'edition': x[2], 'reason': x[3]} for x in _notec34]},
+                      _f, ensure_ascii=False, indent=1, sort_keys=True)
+        print('GATE exit 34 grounds written: build/gate/exit34_grounds.json (%d closed by correction, %d refused '
+              'below a heard count, %d could not be compared, %d refused note contradictions)'
+              % (len(_closed34), len(_below34), len(_ncc34), len(_notec34)))
+    except Exception as _eg34:
+        print('GATE exit 34 grounds NOT written: %s' % _eg34)
 
     # exit 25: a master that arrived truncated cuts audio that is short at an arbitrary point, and nothing
     # downstream can see it - the cut is legal, the span is legal, only the audio is not the ayah's length.
