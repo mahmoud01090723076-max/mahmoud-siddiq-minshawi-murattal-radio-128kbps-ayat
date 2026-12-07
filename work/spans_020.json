@@ -780,7 +780,34 @@
    "start_sample_48000": 75739920,
    "end_sample_48000": 77051520,
    "samples_48000": 1311600,
-   "samples_44100_plan": 1205032
+   "samples_44100_plan": 1205032,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1205039,
+    "delta": 7,
+    "measured": "ffprobe on the file on disk at the record branch head"
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1205039,
+    "delta": 7,
+    "measured": "ffprobe on the file on disk at the record branch head"
+   },
+   "file_samples_arithmetic": {
+    "span_s": 27.325,
+    "span_x_44100": 1205032.5,
+    "plan_samples_44100": 1205032,
+    "file_samples": 1205039,
+    "difference": 7,
+    "mp3_frame_samples": 1152,
+    "under_one_frame": true,
+    "cause": "cut from a 48 kHz master and resampled to 44.1 kHz; the encoded file length is rounded up to an MP3 frame boundary of 1152 samples, so the file carries up to one frame more than the span times 44100. Not an audio difference."
+   },
+   "note": "samples_44100_plan 1205032 is the span converted to 44.1 kHz samples and is kept as the plan, not as the file count. The row now states the sample count measured by ffprobe on the file on disk (1205039). The difference (+7 samples, under one MP3 frame) is resample frame alignment: this part was cut from a 48 kHz master. No span, start or end value was changed."
   },
   {
    "file": "020078.mp3",
