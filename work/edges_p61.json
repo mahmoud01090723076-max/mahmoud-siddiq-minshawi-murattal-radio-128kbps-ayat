@@ -8,15 +8,11 @@
   "pass": 263,
   "fail": 27,
   "fail_closed_by": {
-   "reader_boundary_proven": {
-    "rows": 2,
-    "files": 1
+   "owner_cleared": {
+    "rows": 4,
+    "files": 2
    },
    "clearance_tail": {
-    "rows": 2,
-    "files": 1
-   },
-   "owner_cleared": {
     "rows": 2,
     "files": 1
    },
@@ -199,9 +195,10 @@
    "last_ok": false,
    "verdict": "FAIL",
    "closure": {
-    "class": "reader_boundary_proven",
-    "reason": "single-word ayah (مُدْهَامَّتَانِ, the word occurs once in the Quran); the read stops at 4.52 s while the file carries speech to 5.477 s, and the master read of the same ayah with no part boundary reproduces مدهامه and then hears 55:65 first word فبأي, so the ayah is in place and the next one follows it",
-    "instrument": "master lead-in read, 12169441, 89.4-99.6 s, condition_on_previous_text=False; silencedetect -40 dB d=0.25 on the part file"
+    "class": "owner_cleared",
+    "reference": "owner voice note, Telegram DM 566993344, message 71476274, 2026-12-07 07:00:30 EET; the file he heard was 055064-64k.mp3, sent 06:59:05 EET in the same DM",
+    "said": "he said the file is completely sound",
+    "corroboration": "the boundary reading kept beside it: the read stops at 4.52 s while the file carries speech to 5.477 s, and the master read of the same ayah with no part boundary reproduces مدهامه and then hears 55:65 first word فبأي"
    },
    "reread": {
     "condition_on_previous_text": false,
@@ -3102,9 +3099,10 @@
    "last_ok": false,
    "verdict": "FAIL",
    "closure": {
-    "class": "reader_boundary_proven",
-    "reason": "single-word ayah (مُدْهَامَّتَانِ, the word occurs once in the Quran); the read stops at 4.52 s while the file carries speech to 5.477 s, and the master read of the same ayah with no part boundary reproduces مدهامه and then hears 55:65 first word فبأي, so the ayah is in place and the next one follows it",
-    "instrument": "master lead-in read, 12169441, 89.4-99.6 s, condition_on_previous_text=False; silencedetect -40 dB d=0.25 on the part file"
+    "class": "owner_cleared",
+    "reference": "owner voice note, Telegram DM 566993344, message 71476274, 2026-12-07 07:00:30 EET; the file he heard was 055064-64k.mp3, sent 06:59:05 EET in the same DM",
+    "said": "he said the file is completely sound",
+    "corroboration": "the boundary reading kept beside it: the read stops at 4.52 s while the file carries speech to 5.477 s, and the master read of the same ayah with no part boundary reproduces مدهامه and then hears 55:65 first word فبأي"
    },
    "reread": {
     "condition_on_previous_text": false,
@@ -5809,5 +5807,11 @@
   "method": "for each failing edge, the heard token scored by letter ratio against the ayah own edge word and against every word of ayahs n-2, n-1, n+1, n+2",
   "answer": "none does. In 25 of 27 rows the ayah own word scores highest. The two exceptions are not climbs: 056043 ties 0.67 against 056044 ولا, and 056064|128 scores 0.67 against 056066 انا while its own انتم scores 0.57, but the heard token اان is the hamza of أأنتم split off, and the transcript continues تم. 057010|128 scores 0.57 against 057009 عبده for a token that comes from inside its own ayah in a repetition loop",
   "covers": "this is the answer for the 13 ladder rows and the 4 surplus rows alike: a surplus row is one where the reader split or doubled a token of its own ayah, and it stays on the same rung"
+ },
+ "classes": {
+  "owner_cleared": "2 files, 4 rows: 056006 and 055064, both editions each. The owner heard the 64k file whole and said it is sound. Nothing re-cut, nothing re-read.",
+  "reader_limit_hapax": "the shape behind 055064, kept apart from the madd case: the audio is complete and the reader refused to produce a word it could not match - مُدْهَامَّتَانِ occurs once in the Quran, so no context helps it. The test for this class is whether speech continues past the read last word to the end of the file, and whether the word is genuinely the ayah own. If both hold it is a read collapse and the file is not at fault. This is a reader limit on a hapax word, not a boundary question, and it is not the madd case.",
+  "clearance_tail": "1 file, 2 rows: 055066, carried by work/clearances_p61.json with vad_off_survived.",
+  "argument": "13 files, 21 rows: the heard token is the ayah own word with one letter or one segment different, or an inserted token that is not the neighbour last word."
  }
 }
