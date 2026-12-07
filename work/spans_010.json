@@ -2980,7 +2980,7 @@
      "transcript": "whole-file pass",
      "source": "/home/sandbox/work/p23/read_64.jsonl",
      "verdict": "cleared",
-     "note": "64k read: count -6 (n 11 vs expected 17); the ayah repeats \"قل الله يبدؤا الخلق ثم يعيده\" and both the whole-file read and a fresh master-window read of the same span collapsed it, so the shortfall is the reader's, not the file's: the file is the master span to within 34 samples and its 24.59 s at this surah's pace holds all seventeen tokens; count -6 is the collapsed repeat; named pair, master window",
+     "note": "64k read: count -6 (n 11 vs expected 17); the ayah repeats \"قل الله يبدؤا الخلق ثم يعيده\" and both the whole-file read and a fresh master-window read of the same span collapsed it, so the shortfall is the reader's, not the file's: the file is the master span to within 34 samples and its 24.59 s at this surah's pace holds all seventeen tokens; count -6 is the collapsed repeat; named pair, master window READ-COVERED: the count is short of the ayah but the audio is read - find_holes over the whole-file read found 0 holes in 3 segments of 2 s or more (the file has 3 segments, longest 11.10 s) and reread_gaps.gaps() also returns 0. The deficit is tokenisation, not missing audio, so no windowed count is recorded.",
      "repeat_phrase": {
       "phrases": [
        "قل الله يبدؤا الخلق ثم يعيده"
@@ -3006,7 +3006,13 @@
      ],
      "tokens_dropped": 0,
      "counted": "whole",
-     "instrument_previous": "whole-file readcheck pass: faster-whisper small (asrblock.ASR), whole-file transcript, token list kept in full; these records were produced in the run that cut surah 010 and were never committed with the table"
+     "instrument_previous": "whole-file readcheck pass: faster-whisper small (asrblock.ASR), whole-file transcript, token list kept in full; these records were produced in the run that cut surah 010 and were never committed with the table",
+     "disposition": "READ-COVERED",
+     "disposition_evidence": "READ-COVERED: the count is short of the ayah but the audio is read - find_holes over the whole-file read found 0 holes in 3 segments of 2 s or more (the file has 3 segments, longest 11.10 s) and reread_gaps.gaps() also returns 0. The deficit is tokenisation, not missing audio, so no windowed count is recorded.",
+     "read_branch": {
+      "branch": "wB-reads-spans_010",
+      "cut_from_main": "a12b5a31"
+     }
     }
    }
   },
