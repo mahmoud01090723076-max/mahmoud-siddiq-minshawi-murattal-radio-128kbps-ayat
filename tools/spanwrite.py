@@ -69,10 +69,19 @@ def header(d, ed):
     rbe = d.get('read_by_edition')
     if isinstance(rbe, dict) and isinstance(rbe.get(ed), dict):
         return rbe[ed]
-    for k in ('read_%s' % ed, 'read_editions', 'read'):
+    for k in ('read_%s' % ed, 'read_editions', 'read', 'read_counts'):
         v = d.get(k)
         if isinstance(v, dict) and str(v.get('edition')) == ed:
             return v
+        # A table may carry its per-edition headers under either read-state key, as a
+        # list of header dicts or as a dict keyed by edition. Both are read here so that
+        # a table whose top-level key is renamed to match its rows cannot lose a header.
+        if isinstance(v, list):
+            for item in v:
+                if isinstance(item, dict) and str(item.get('edition')) == ed:
+                    return item
+        if isinstance(v, dict) and isinstance(v.get(ed), dict) and str(v[ed].get('edition')) == ed:
+            return v[ed]
     if isinstance(d.get('read_editions'), dict):
         v = d['read_editions'].get(ed)
         if isinstance(v, dict):
