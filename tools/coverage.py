@@ -1634,10 +1634,21 @@ def gate(repo):
                             noted.append((name, f, ed, cnt, ref_n, note.strip()[:150]))
                         else:
                             over.append((name, f, ed, cnt, ref_n))
+        try:
+            json.dump({'predicate': 'positive verdict in clean/cleared/stands, count at least 3 under the ayah '
+                                    'token count from tools/text_tokens.json, same tables',
+                       'total': len(short),
+                       'rows': [{'table': a, 'file': b, 'edition': c, 'count': d, 'ayah_tokens': e,
+                                 'deficit': e - d} for a, b, c, d, e in short]},
+                      open(os.path.join(repo, 'work', 'exit20_population.json'), 'w'), ensure_ascii=False, indent=1)
+            print('GATE exit 20 population written: work/exit20_population.json (%d row(s), diffable row by row)'
+                  % len(short))
+        except Exception as _e:
+            print('GATE exit 20 population NOT written: %s' % _e)
         print('GATE FAIL exit 20: %d row-edition(s) with a positive verdict and a count at least 3 below '
               'the ayah token count (the excerpt-count shape wD found - the excerpt field is not in the '
               'tree, so this is the shape, not the field)' % len(short))
-        for x in short[:12]:
+        for x in short:
             print('   %-24s %s [%s] counts %d, the ayah has %d' % x)
         if noted:
             print('GATE noted, not counted, exit 20: %d over-count(s) sit on a row a table master_repeat_note '
