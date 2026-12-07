@@ -1363,3 +1363,30 @@ Read this before writing a table.
     on the noticed list. Third, a writer that extended a list with a string: spans_001's open_items became a
     79-element character list, and no screen read it as wrong because every screen checks a table, never a field's
     type. It is now two verbatim items. A note field is data too.
+
+159. NEVER SUBTRACT ONE TOTAL FROM ANOTHER. EXCLUDE BY IDENTITY, ROW BY ROW. (exit 13, and three other lanes the same
+    day, which is why this is a rule and not a footnote.) exit 13 had a total of stamped row-editions and a total of
+    inherited ones, and it reported the difference. The two numbers were never the same quantity: 12 stamps and 352
+    inherited verdicts, and 12 minus 352 clamped to zero. Twelve rows that say a verdict was copied, with no count of
+    their own, printed as a pass, and the line looked green for as long as nobody compared the two sets. The fix is
+    mechanical and it is the rule: collect the rows that qualify, remove the rows that are covered by an exclusion, and
+    count what is left. Never compute a remainder from two aggregates, because an aggregate has already lost the
+    identity that would have told you whether the subtraction was meaningful. This is the same defect as a recount that
+    computes one field and writes on another, and as a screen that compares counts instead of words: the arithmetic is
+    right and the operands are wrong.
+
+160. A CHECK MUST BE SHOWN TO FAIL ON A BROKEN INPUT BEFORE IT IS ALLOWED TO PASS ON A GOOD ONE. Three gates in this
+    tree were green because they were structurally incapable of being red. exit 13 subtracted two totals that were not
+    the same quantity and clamped the result to zero (159). exit 11 was documented as the parity failure and compared
+    the two clones only when both stood at the same commit, which two separate histories never do, so the check that
+    was supposed to catch the editions diverging could not fire on the day they diverged. And a duration test reported
+    from another lane the same day cannot fail on contiguous timestamps, because contiguity is how those timestamps
+    were built. The general rule, and it is the most common defect in our own instruments rather than three separate
+    incidents: build the broken input, run the check against it, watch it go red, and only then let it pass on the good
+    one. The fixture harness in tools/coverage.py is that discipline for the codes it covers, and the codes it does not
+    cover are listed with what each would need instead of being assumed to work. A green line nobody has seen fail is
+    not evidence; it is the absence of evidence wearing a verdict.
+
+    The queue follows from this: the twelve stub stamps go in front of the exit 20 rows. A short count is a question,
+    and a stamp from a stand-in reader is an answer that cannot be trusted, so the stubs are cleared first and the
+    disposition count for exit 20 does not move until they are.
