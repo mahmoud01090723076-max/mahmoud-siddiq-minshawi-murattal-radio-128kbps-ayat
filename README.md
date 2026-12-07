@@ -1562,3 +1562,14 @@ Read this before writing a table.
     comparison afterwards reports zero differing row-editions across the seven tables the pass touched. A row is not
     merged until both editions carry it, and after this pass that means both clones' copies of the table and not only
     the file the read was made from.
+
+    The whole-corpus check, run the same hour over every spans table in both clones - 117 tables, 6,493 rows,
+    5,814 row-editions carrying a read block - found the divergence in exactly three places, and all three are
+    rows the read pass had touched, sitting in the read_counts block rather than the read block: 002023[64]
+    carried OPEN with its evidence on the 64k side and a cleared verdict with no disposition on the 128k side,
+    while 020081[128] and 039003[128] carried their READ-COVERED disposition on the 128k side only. Every other
+    row-edition in the corpus is identical copy for copy, 114 of the 117 tables byte-identical, so the class is
+    real but rare, and it follows the clone that did the writing rather than the table. The gate moved with the
+    pass and the movement is recorded rather than smoothed: exit 39 went 688 to 687 in both clones when
+    005057[64] began recording a windowed pass instead of a whole-file floor, and 002023[64] went from cleared to
+    open in the 128k clone, which is the honest state for a row whose master check is an unsettled 128k row.
