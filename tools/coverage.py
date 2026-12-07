@@ -26,6 +26,7 @@ import sys
 # ---- one definition of a hollow row-edition and of a stamp, used by the gate and by the report ----
 GOOD_SET = ('clean', 'cleared', 'stands')
 NO_INSTRUMENT = ('', 'unknown', 'none', 'n/a', 'null')
+MASTER_TOL = 2.0   # seconds, the same guard fetchpart.py and cut_part.py apply to a master
 STAMP_NOTE = _re.compile(r'stamped from the edition block|stamped|copied from the edition block', _re.I)
 
 
@@ -1175,6 +1176,85 @@ def gate(repo):
     if resets or gaps or not st_ok:
         rc = rc or 21
 
+    # An edition comparison must compare the CUTS, never the read counts. 059002 is 31 tokens at 64k
+    # against 40 at 128k on the same audio: the 64k reader dropped a clause and still ended on the ayah's
+    # last word, which is reader noise, not the editions diverging. A line that compares counts fails
+    # forever on that noise, gets waived, and then cannot catch a real span divergence. So this compares
+    # spans and sample counts only, and puts read-count differences in a separate non-blocking column.
+    ed_div, ed_compared, ed_var, ed_uncomparable = [], 0, [], []
+    for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+        d = json.load(open(tbl))
+        name = os.path.basename(tbl)
+        for r in d.get('files') or []:
+            a, b = r.get('128'), r.get('64')
+            if not isinstance(a, dict) or not isinstance(b, dict):
+                continue
+            if a.get('samples') is None or b.get('samples') is None:
+                ed_uncomparable.append((name, r.get('file'),
+                                        '128k' if a.get('samples') is None else '64k'))
+                continue
+            ed_compared += 1
+            for key in ('samples', 'start_s', 'end_s', 'plan_span'):
+                va = a.get(key, r.get(key) if key in ('start_s', 'end_s', 'plan_span') else None)
+                vb = b.get(key, r.get(key) if key in ('start_s', 'end_s', 'plan_span') else None)
+                if va != vb:
+                    ed_div.append((name, r.get('file'), key, va, vb))
+            ra, rb = row_block(r, '128'), row_block(r, '64')
+            if isinstance(ra, dict) and isinstance(rb, dict):
+                ca = ra.get('n') if ra.get('n') is not None else ra.get('heard_words')
+                cb = rb.get('n') if rb.get('n') is not None else rb.get('heard_words')
+                if isinstance(ca, int) and isinstance(cb, int) and ca != cb:
+                    ed_var.append((name, r.get('file'), ca, cb))
+    print('GATE %s exit 26: editions_identical compares spans and sample counts only (%d row(s) with both '
+          'edition blocks): %d divergence(s); %d row(s) could-not-check, a block is missing so there is '
+          'nothing to compare. Reader variance is NOT a fault here: %d row(s) carry different read counts '
+          'on the same audio, listed as variance only'
+          % ('FAIL' if ed_div else 'ok', ed_compared, len(ed_div), len(ed_uncomparable), len(ed_var)))
+    if ed_uncomparable:
+        print('   could-not-check exit 26: %s'
+              % ', '.join('%s %s (%s block absent)' % x for x in ed_uncomparable[:8]))
+    for x in ed_div[:10]:
+        print('   divergence %-22s %s %s 128k=%r 64k=%r' % x)
+    if ed_div:
+        rc = rc or 26
+
+    # exit 25: a master that arrived truncated cuts audio that is short at an arbitrary point, and nothing
+    # downstream can see it - the cut is legal, the span is legal, only the audio is not the ayah's length.
+    # The test reads the decoded stream against the catalogue duration; a byte size cannot show this, and a
+    # known-bad list cannot either. A master that is not on disk is could-not-check, which is not cleared.
+    parts_used = set()
+    for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+        for r in json.load(open(tbl)).get('files') or []:
+            p = r.get('part')
+            if isinstance(p, int):
+                parts_used.add(p)
+    ledger_p = os.path.join(repo, 'tools', 'master_check.json')
+    ledger = {}
+    if os.path.exists(ledger_p):
+        try:
+            ledger = (json.load(open(ledger_p)) or {}).get('masters') or {}
+        except Exception:
+            ledger = {}
+    m_pass, m_fail, m_gone = [], [], []
+    for p in sorted(parts_used):
+        e = ledger.get(str(p))
+        if not e or e.get('decoded_s') is None:
+            m_gone.append(p)
+            continue
+        if abs(float(e['decoded_s']) - float(e['catalogue_s'])) <= MASTER_TOL:
+            m_pass.append(p)
+        else:
+            m_fail.append((p, e['decoded_s'], e['catalogue_s']))
+    print('GATE %s exit 25: master integrity, decoded duration against the catalogue duration within %.1f s: '
+          '%d part(s) pass, %d fail, %d could-not-check (no decoded master on disk)%s'
+          % ('FAIL' if m_fail else 'ok', MASTER_TOL, len(m_pass), len(m_fail), len(m_gone),
+             (': %s' % '; '.join('part %d decoded %.1f s, catalogue %.1f s' % x for x in m_fail[:8])) if m_fail else ''))
+    if m_gone:
+        print('   could-not-check part(s) with no master to decode: %s%s'
+              % (', '.join(str(p) for p in m_gone[:20]), ' ...' if len(m_gone) > 20 else ''))
+    if m_fail:
+        rc = rc or 25
+
     # a table write that drops a read block the ref already had is the hand-written-table hazard:
     # it nulls the other edition or wipes a decision, and no verdict "changed" so the checks above miss it
     lost = []
@@ -1250,12 +1330,62 @@ def load_rows(repo, ref=None):
     return rows, tables
 
 
+def measure_masters(repo):
+    """Decode every master a row was cut from and record its decoded duration against the catalogue one.
+    Run this where the masters are; the gate line reads the ledger it writes."""
+    import subprocess as sp
+    cache = os.environ.get('MINSHAWI_CACHE', '/tmp/minshawi-parts')
+    mp = json.load(open(os.path.join(repo, 'tools', 'map.json')))
+    cat = {int(e['part']): (str(e['ref']), float(e.get('sec') or 0)) for e in mp}
+    parts = set()
+    for tbl in glob.glob(os.path.join(repo, 'work', 'spans_*.json')):
+        for r in json.load(open(tbl)).get('files') or []:
+            if isinstance(r.get('part'), int):
+                parts.add(r['part'])
+    out = {'note': 'Decoded duration of every master a row was cut from, against the catalogue duration. '
+                   'A master that is not on disk is absent here, which the gate reports as could-not-check.',
+           'tolerance_s': MASTER_TOL, 'masters': {}}
+    for p in sorted(parts):
+        ref, sec = cat.get(p, (None, 0.0))
+        if not ref:
+            continue
+        cand = [f for f in glob.glob(os.path.join(cache, ref + '.*')) if not f.endswith('.meta.json')]
+        if not cand:
+            continue
+        path = cand[0]
+        try:
+            r1 = sp.run(['ffmpeg', '-v', 'error', '-i', path, '-f', 'null', '-', '-progress', 'pipe:1', '-nostats'],
+                        capture_output=True, text=True, timeout=900)
+            dec = None
+            for line in r1.stdout.splitlines():
+                if line.startswith('out_time_ms='):
+                    dec = int(line.split('=')[1]) / 1e6
+            if dec is None:
+                r2 = sp.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path],
+                            capture_output=True, text=True)
+                dec = float(r2.stdout.strip())
+        except Exception as e:
+            print('  part %d: could not decode %s (%s)' % (p, path, e))
+            continue
+        out['masters'][str(p)] = {'ref': ref, 'file': os.path.basename(path), 'catalogue_s': sec,
+                                  'decoded_s': round(dec, 3), 'delta_s': round(dec - sec, 3),
+                                  'verdict': 'pass' if abs(dec - sec) <= MASTER_TOL else 'fail'}
+        print('  part %-3d decoded %8.3f s, catalogue %8.1f s, delta %+7.3f  %s'
+              % (p, dec, sec, dec - sec, out['masters'][str(p)]['verdict']))
+    json.dump(out, open(os.path.join(repo, 'tools', 'master_check.json'), 'w'), ensure_ascii=False, indent=1)
+    print('wrote %d master measurement(s) to tools/master_check.json; %d part(s) had no master on disk'
+          % (len(out['masters']), len(parts) - len(out['masters'])))
+    return 0
+
+
 def main():
     repo = '.'
     if '--repo' in sys.argv:
         repo = sys.argv[sys.argv.index('--repo') + 1]
     if '--gate' in sys.argv:
         return gate(repo)
+    if '--measure-masters' in sys.argv:
+        return measure_masters(repo)
     counts = load_counts(repo)
     mp = json.load(open(os.path.join(repo, 'tools', 'map.json')))
     rows, tables = load_rows(repo)
