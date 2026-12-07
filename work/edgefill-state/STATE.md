@@ -3,14 +3,20 @@
 Branch wI-edgefill-039-047, both clones (/tmp/out128 = 128k, /tmp/r64 = 64k), working tree clean.
 
 ## The one thing to know before resuming
-Nothing here is finished and nothing is broken. spans_039 and spans_040 are written, gated and pushed;
-spans_041 is NOT written because its rows are only part-read. Do not run write_edges.py for 041: it
-writes every row it has a record for, and a half-read table would land 041 with a partial clean count
-that reads like a finished one. Read the rows first, then write.
+Nothing here is finished and nothing is broken. spans_039, spans_040 and spans_041 are written, gated and
+pushed. spans_042 onward are part-read. Do not run write_edges.py for a table whose rows are not all read
+in both editions: it writes every row it has a record for, and a half-read table would land with a partial
+clean count that reads like a finished one. Read the rows first, then write.
+
+One row is open and it is main's call, not the next reader's: 041025 in both editions is unexamined. Its
+last word is heard as خاصرين against the reference خسرين, which is one substitution plus the dagger alef
+spoken, and the ladder folds neither, so the pair is below every rung and the tail window does not recover
+it either. If main names that class, the row clears on the rule; until then it stays unexamined with the
+window's text recorded.
 
 ## Where the reads stand
-128k 255 of 576, 041 at 49 of 86. 64k 242 of 576, 041 at 45 of 86. The reader was stopped cleanly and is
-resumable by key, so nothing already read is lost.
+128k 272 of 576 with 041 complete (55 rows) and 042 at 15. 64k 266 of 576 with 041 complete. Both readers
+were stopped cleanly and are resumable by key, so nothing already read is lost.
 
 ## Resume, in order
 1. One ASR process only (2 GB box): python3 /tmp/vo/vadoff.py /tmp/vo/phase_128.json /tmp/vo/out_128.json 2
