@@ -42,7 +42,7 @@ per-row read record is also a failure (exit 2): a gate must not pass a file it n
 An exit 2 names what it found, not only what it wanted - "read recorded as a boolean on
 121 rows" and "no per-row read record" are different facts about different work.
 """
-import json, sys, os, hashlib, subprocess, glob
+import json, sys, os, re, hashlib, subprocess, glob
 
 VERDICTS = {'clean', 'cleared', 'stands', 'unsettled', 'unexamined'}
 # 'unexamined' says nobody looked. It is a true answer and it never satisfies a
@@ -53,6 +53,12 @@ LEDGER_FIELDS = ['surah', 'edition', 'tree_sha', 'span_sha', 'instrument', 'join
                  'joins_measured', 'part_boundaries_excluded', 'hard', 'thin', 'nearby',
                  'adjudicated', 'verdict', 'measured_at', 'measured_by']
 FIELDS = ['n', 'expected', 'diff', 'chunked', 'tail_gap', 'verdict', 'note']
+
+# A transcript field that carries a READER FAILURE is not a transcript. One table stored
+# "FAILED:empty" as the text of a windowed read and then carried a count against it; a
+# transcript that exists is not the same as a transcript that says something. The row is
+# refused, not cleared, because there is nothing to count and nothing to compare.
+TRANSCRIPT_FAILURE = re.compile(r'FAILED|Traceback|\bempty\b|^none$|^null$|^0 ?bytes?$', re.I)
 
 
 def rows_of(doc):
@@ -137,6 +143,11 @@ def check(path):
                 judge.append((name, ed, 'non-zero diff %s with verdict clean' % diff))
             if not (rd.get('note') or '').strip():
                 judge.append((name, ed, 'non-zero diff %s with no note' % diff))
+        tr_raw = rd.get('transcript') or rd.get('counted_from') or rd.get('source')
+        if (isinstance(tr_raw, str) and tr_raw.strip() and v != 'unexamined'
+                and TRANSCRIPT_FAILURE.search(tr_raw.strip())):
+            judge.append((name, ed, 'transcript is a reader failure, not text (%r): the row is unsettled, '
+                                     'not cleared - re-read the file' % tr_raw.strip()[:60]))
         if v == 'clean':
             tr = str(rd.get('transcript') or rd.get('counted_from') or rd.get('source') or '').lower()
             inst = str(rd.get('instrument') or rd.get('counted_by') or '').strip()
@@ -189,8 +200,14 @@ def _bool_reads(doc):
     return n
 
 
-def _classify(path, require):
-    """Return (status, seen, shape, judge, why). status: pass/fail/noread/error."""
+def _classify(path, require, count_backfill=True):
+    """Return (status, seen, shape, judge, prov, why). status: pass/fail/noread/error.
+
+    count_backfill=False for the self-test. The self-test used to increment the same
+    counter the real run reports, so every invocation printed four phantom backfill rows
+    and --require-first-token failed a perfect table. An instrument that writes to the
+    state it measures is measuring itself.
+    """
     try:
         doc = json.load(open(path))
     except FileNotFoundError:
@@ -209,7 +226,7 @@ def _classify(path, require):
             for ed, b in rd.items():
                 if isinstance(b, dict) and (b.get('n') is not None) and not b.get('first_heard'):
                     notok += 1
-        if notok:
+        if notok and count_backfill:
             BACKFILL[0] += notok
     if seen and not prov and not any(isinstance(r.get('instrument'), str) for r in (doc.get('files') or [])):
         pass
@@ -232,12 +249,13 @@ def _selftest():
     d = tempfile.mkdtemp()
     good_row = {'file': '000000.mp3', 'read': {'128': dict(n=4, expected=4, diff=0, chunked=False,
                 tail_gap=0.1, verdict='clean', note='', transcript='whole-file',
-                instrument='readcheck-wholefile')}}
+                instrument='readcheck-wholefile', first_heard='قل', first_expected='قل',
+                last_heard='الله', last_expected='الله')}}
     cases = []
     cases.append(('missing file', os.path.join(d, 'nope.json'), 'error'))
     cases.append(('zero rows', os.path.join(d, 'zero.json'), 'noread'))
     short = os.path.join(d, 'short.json')
-    json.dump({'files': [good_row, {'file': '000001.mp3', 'read': {'128': {'expected': 4, 'verdict': 'clean'}}}]},
+    json.dump({'files': [good_row, {'file': '000001.mp3', 'read': {'128': {'n': 3, 'expected': 4, 'verdict': 'clean'}}}]},
               open(short, 'w'))
     cases.append(('short rows', short, 'fail'))
     good = os.path.join(d, 'good.json')
@@ -265,15 +283,32 @@ def _selftest():
         n=None, expected=4, diff=None, chunked=False, tail_gap=None, verdict='unexamined',
         note='nobody looked', transcript='none', instrument='none')}}]}, open(unex, 'w'))
     cases.append(('unexamined verdict is legal', unex, 'pass'))
+    failtr = os.path.join(d, 'failed_transcript.json')
+    json.dump({'file_count': 1, 'files': [{'file': '000000.mp3', 'read': {'128': dict(
+        n=15, expected=15, diff=0, chunked=True, tail_gap=0.1, verdict='clean', note='',
+        transcript='FAILED:empty', instrument='readcheck')}}]}, open(failtr, 'w'))
+    cases.append(('transcript that says FAILED is refused', failtr, 'fail'))
     bad = []
     for label, path, want in cases:
-        got = _classify(path, True)[0]
+        got = _classify(path, True, count_backfill=False)[0]
         if got != want:
             bad.append('%s: wanted %s got %s' % (label, want, got))
+    # the self-test must prove the instrument reports ZERO on a clean table, and that it
+    # still counts a real backfill row. Both directions, or the number it prints is faith.
+    BACKFILL[0] = 0
+    _classify(good, True)
+    if BACKFILL[0] != 0:
+        bad.append('backfill counter reports %d on a table whose rows all carry a first token' % BACKFILL[0])
+    BACKFILL[0] = 0
+    _classify(short, True)
+    if BACKFILL[0] != 1:
+        bad.append('backfill counter reports %d where exactly one row-edition carries a count with no first token'
+                   % BACKFILL[0])
+    BACKFILL[0] = 0
     if bad:
         print('SELF-TEST FAILED - the gate cannot be trusted: ' + '; '.join(bad))
         return False
-    print('SELF-TEST ok (8 cases: missing file, zero rows, short rows, boolean read, good table, template-cleared fails, windowed-clean fails, unexamined legal)')
+    print('SELF-TEST ok (9 cases: missing file, zero rows, short rows, boolean read, good table, template-cleared fails, windowed-clean fails, unexamined legal, FAILED transcript fails; backfill counter reports 0 on a clean table and 1 on a real gap)')
     return True
 
 
@@ -391,6 +426,60 @@ def files_mode(paths, repo, tol=1):
         return 0
     return 1 if (unexplained or missing) else 0
 
+# ---------------------------------------------------------------- cross-edition check
+# The two editions are different audio, so their read data is SUPPOSED to differ. What must
+# not differ is the table's structure: the same files, in the same order, cut at the same
+# boundaries in the same masters. A byte comparison of the two repos refuses 60 correct
+# tables because 25 of them differ only in the edition label; this compares the facts.
+
+EDITION_TOP = ('surah', 'ayahs', 'parts', 'refs', 'grid_s', 'boundaries', 'split_edges')
+EDITION_ROW = ('start_s', 'end_s', 'duration_s', 'start_sample_48000', 'end_sample_48000',
+               'samples_44100_plan')
+
+
+def editions_mode(repo, other, pattern='work/spans_*.json'):
+    if not other:
+        print('FAIL: --editions needs --other PATH to the other edition checkout')
+        return 3
+    tables = sorted(glob.glob(os.path.join(repo, pattern)))
+    bad = 0
+    for p in tables:
+        name = os.path.basename(p)
+        q = os.path.join(other, os.path.relpath(p, repo))
+        if not os.path.exists(q):
+            print('MISSING   %s is in %s and not in %s' % (name, repo, other))
+            bad += 1
+            continue
+        try:
+            A, B = json.load(open(p)), json.load(open(q))
+        except Exception as e:
+            print('UNREADABLE %s: %s' % (name, e))
+            bad += 1
+            continue
+        diffs = ['top:' + k for k in EDITION_TOP
+                 if json.dumps(A.get(k), sort_keys=True) != json.dumps(B.get(k), sort_keys=True)]
+        ra, rb = A.get('files') or [], B.get('files') or []
+        if len(ra) != len(rb):
+            diffs.append('rows %d vs %d' % (len(ra), len(rb)))
+        for i, (x, y) in enumerate(zip(ra, rb)):
+            if x.get('file') != y.get('file'):
+                diffs.append('row[%d].file' % i)
+                break
+            for k in EDITION_ROW:
+                if (k in x or k in y) and x.get(k) != y.get(k):
+                    diffs.append('row[%d].%s' % (i, k))
+                    break
+        if diffs:
+            bad += 1
+            print('DIFF      %s  %s' % (name, ', '.join(diffs[:6])))
+    print('')
+    print('%d table(s) compared, %d with a structural difference between editions' % (len(tables), bad))
+    print('compared: file list and order, start_s, end_s, duration_s, the 48000 sample start and end,')
+    print('          planned 44100 samples, surah, ayahs, parts, refs, grid_s, boundaries, split_edges.')
+    print('excluded by design: per-edition read data and the edition label.')
+    return 1 if bad else 0
+
+
 def main():
     av = sys.argv[1:]
     if not _selftest():
@@ -417,6 +506,13 @@ def main():
         else:
             paths = [a for a in av if a.endswith('.json')]
         return pair_mode(paths, opt('--repo', '.'))
+    if '--editions' in av:
+        def opt(name, default=None):
+            if name not in av:
+                return default
+            k = av.index(name) + 1
+            return av[k] if k < len(av) else default
+        return editions_mode(opt('--repo', '.'), opt('--other'))
     if '--merge-check' in av:
         def opt(name, default=None):
             if name not in av:

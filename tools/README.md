@@ -1364,3 +1364,70 @@ A later pause will often score better than the first. That is why the DP prefers
 why no score floor can catch it, however the floor is tuned. A scorer that maximises will
 walk past the correct boundary to a better-scoring wrong one. The constraint is not a
 threshold, it is an ordering: first, not best.
+
+## Gate rules, each from a failure on the night of 6-7 December 2026
+
+These are rules, not advice. Each one cost a published file, a lost pass, or a wrong
+number in a report. A rule that lives in a message is a rule somebody has to remember
+at 04:00; the ones below live in `tools/spangate.py` or in the shell line that pushes.
+
+1. **The gate's exit code gates the push in the same shell line.** Printing the gate
+   above the push and pushing anyway is not a gate.
+2. **Any branch diff with a non-zero D line is refused, on any file**, including files
+   the branch was not supposed to touch. Three stale span tables would have removed 97
+   lines from main and the old gate passed them.
+3. **A duplicated read record with divergent values is refused.** One table carried a
+   top-level copy and a per-edition block, six rows disagreed, and the gate read the
+   non-authoritative one.
+4. **A count that lands short of its reference triggers a windowed read as a matter of
+   course**, not only when the tail test trips. A row is settled when the two passes
+   agree, or when the disagreement is explained by naming which pass was right and why.
+   Whole-file passes silently dropped interior runs (029029, 029039, 006052, 004059,
+   003075, 024003, 030019) and windowed stitches inflated by 2 to 5 tokens. Neither
+   pass is evidence alone, in either direction.
+5. **`first_heard` and `first_expected` are required on every row that carries a count.**
+   The boundary pair test can only read the rows that carry them: 764 of 2,958
+   row-editions today. A count with no first token is a row outside the screen.
+6. **`--merge-check` resolves its own base, fetches `origin/main` itself, and prints the
+   sha it compared against.** A stale base is informational; a deletion is a refusal.
+7. **A cleared note repeated on 10 or more rows in one table is a template**, whatever it
+   says, and is not a clearance.
+8. **A transcript that contains a reader failure is not a transcript.** `FAILED`, `empty`,
+   `Traceback`, `None` and a bare 0-byte string are refused, and the row is unsettled.
+   One table stored `FAILED:empty` as the text of a windowed read and carried a count
+   against it. A transcript that exists is not a transcript that says something.
+9. **A cached intermediate is not evidence of anything until its own duration is checked
+   against its source.** `master_44100.wav` is reused if it exists; a killed ffmpeg left
+   one at 1261.117 s of a 1823.928 s part and every later run cut from it, publishing
+   files with 39 s of digital silence that passed every check the tool made.
+10. **The gate checked the shape of the thing and not the thing.** Three defects of one
+    family, none of which any earlier check could see: silent audio at the right length
+    from a truncated cached master; a reader failure cached as a transcript; 128 kbps
+    audio pushed into the 64 kbps repo. Every mp3 in the 128k repo must probe within
+    128000 +/- 10 percent and every mp3 in the 64k repo within 64000 +/- 10 percent.
+11. **A chunked read may not support `clean`, but it may be the sole evidence for
+    `cleared`** when it covers the whole ayah and names its first and last pair, with the
+    failed whole-file attempt recorded. `unsettled` is for a claim that cannot be
+    certified, not for a claim whose alternative instrument broke.
+12. **A rebase is a code change.** Re-run the tests after one; a rebase can quietly change
+    which side of a conflict won.
+13. **A cutter whose command line lacks `--tokens` will redo two and a half hours of work
+    on the next interruption**, silently.
+14. **Two adjacent parts cut by different workers have a seam neither table covers.** It is
+    its own named check: the earlier worker's last word end and last speech end against the
+    later worker's opening token and file start.
+15. **A self-test must prove the instrument reports zero on a clean input**, not only that
+    it catches the cases it was written for. The gate's own self-test used to increment the
+    backfill counter it reports, so every run printed four phantom rows and the number in
+    the report was 2,198 instead of 2,194.
+16. **A cache is keyed by block edges and stamped by grid.** Moving the grid, or moving
+    t0/t1 so the block edges shift, invalidates every key and everything decodes again; the
+    only warning is one printed line that reads like routine. An old flat-shape cache is
+    announced and discarded, not silently reused, so the fault there is a warning nobody
+    notices rather than wrong audio. Fix the grid and the slice before the first block, not
+    after: wE's 013 cut survived six 100-second chunks because 161 of 162 blocks were still
+    there when the last one started.
+17. **`--editions --other PATH` compares the two checkouts' tables on the facts that must be
+    identical**: file list and order, boundaries, durations, sample plans, parts and refs.
+    Per-edition read data and the edition label are excluded by design. A byte comparison is
+    not this check and refuses 60 correct tables.

@@ -597,10 +597,49 @@ def main():
         print('REFUSE first file starts at t0 with a pinned basmala ahead')
         return 2
 
+    # A CACHED INTERMEDIATE IS NOT EVIDENCE OF ANYTHING until its own duration is checked
+    # against its source. wK's part 62 was cut from a master_44100.wav that a killed ffmpeg
+    # left at 1261.117 s of a 1823.928 s part: every later run reused it, cut to completion,
+    # and wrote files carrying 39 s of digital silence that passed every check the tool makes.
+    # The source probe above cannot catch this, because the source was never the problem.
     wav = os.path.join(a.out, 'master_44100.wav')
-    if not a.dry and not os.path.exists(wav):
-        subprocess.run(['ffmpeg', '-v', 'error', '-i', a.part, '-ar', '44100', '-ac', '2',
-                        '-c:a', 'pcm_s16le', wav, '-y'], check=True)
+
+    def _probe_dur(path):
+        r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration',
+                            '-of', 'default=nw=1:nk=1', path], capture_output=True, text=True)
+        try:
+            return float(r.stdout.strip())
+        except ValueError:
+            return None
+
+    def _refuse_cached(why, got):
+        json.dump({'refused': why, 'cached': os.path.basename(wav),
+                   'cached_s': None if got is None else round(got, 3),
+                   'source_s': round(dur, 3)},
+                  open(os.path.join(a.out, 'refuse.json'), 'w'))
+        print('REFUSE %s: cached %s s against %.3f s source'
+              % (why, 'unreadable' if got is None else '%.3f' % got, dur))
+        return 2
+
+    if not a.dry:
+        if os.path.exists(wav):
+            cached = _probe_dur(wav)
+            if cached is None or abs(cached - dur) > 0.5:
+                print('rebuild cached master: %s s cached against %.3f s source'
+                      % ('unreadable' if cached is None else '%.3f' % cached, dur))
+                os.remove(wav)
+        if not os.path.exists(wav):
+            r = subprocess.run(['ffmpeg', '-v', 'error', '-i', a.part, '-ar', '44100', '-ac', '2',
+                                '-c:a', 'pcm_s16le', wav, '-y'], capture_output=True, text=True)
+            if r.returncode != 0:
+                json.dump({'refused': 'decoding the master failed', 'master': os.path.basename(a.part),
+                           'stderr': (r.stderr or '')[-2000:]},
+                          open(os.path.join(a.out, 'refuse.json'), 'w'))
+                print('REFUSE decoding the master failed; not cutting from a partial wav')
+                return 2
+            cached = _probe_dur(wav)
+            if cached is None or abs(cached - dur) > 0.5:
+                return _refuse_cached('cached master does not match its source', cached)
     src = wav if not a.dry else a.part
 
     rows = []
