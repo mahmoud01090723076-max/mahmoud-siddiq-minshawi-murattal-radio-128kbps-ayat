@@ -341,44 +341,66 @@
    "master": "11483196",
    "read": {
     "128": {
-     "deficit_read": {"canonical_tokens": 18, "vad_on": {"n": 11, "coverage": 0.6111, "first": true, "last": true, "tail_gap": 1.05}, "vad_off": {"n": 11, "coverage": 0.6111, "first": true, "last": true, "tail_gap": 1.03}, "winner": "vad_on", "best_coverage": 0.6111, "instrument": "faster-whisper small int8, sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671", "reference": "tools/text_tokens.json sha256 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c"},
-     "first_heard": "الزاني",
-     "last_heard": "المؤمنين",
-     "edge_class": "clean",
-     "edge_ref_sha256": "8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c",
-     "n": 11,
-     "expected": 18,
+     "heard_words": 11,
+     "expected_tokens": 18,
      "diff": -7,
      "chunked": false,
-     "tail_gap": -0.32,
-     "verdict": "cleared",
-     "note": "heard 11 of 18 (-7): the whole-file read drops the middle; chunked reads 0-12, 10-22 and 20-end s each hear every word, first and last word match, so the shortfall is a whole-file under-report, not audio Named pair: first word heard \"الزاني\" against reference \"الزاني\", last word heard \"المؤمنين\" against reference \"المؤمنين\"; whole-file pass.",
-     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "counted": "whole",
+     "tail_gap": 0.08,
+     "first_heard": "الزاني",
+     "last_heard": "المؤمنين",
+     "first_expected": "الزاني",
+     "last_expected": "المؤمنين",
+     "dur_s": 24.63,
+     "last_word_end_s": 23.6,
+     "instrument": "exit-20 re-read: tools/readcheck.py read_file (faster-whisper 1.2.1, ctranslate2 4.9.2, model Systran/faster-whisper-small int8 cpu, cpu_threads 4 pinned in tools/asrblock.py, language ar, vad_filter False); whole-file pass with the tail test and the count guard, windowed and then chunked when either trips",
      "transcript": "whole-file",
-     "first": "الزاني",
-     "exp_first": "الزاني",
-     "last": "المؤمنين",
-     "exp_last": "المؤمنين"
+     "verdict": "cleared",
+     "tokens": [
+      "الزاني",
+      "لا",
+      "ينكح",
+      "الا",
+      "زانيه",
+      "او",
+      "مشركه",
+      "وحرم",
+      "ذلك",
+      "علي",
+      "المؤمنين"
+     ],
+     "note": "exit-20 re-read: 11 heard against 18 reference tokens (the row carried 11). Both long passes agree on the short count - whole-file 11 and a 30 s windowed pass 11 - and both stop after the run \"والزانية لا ينكحها إلا زان أو مشرك\", which the reference has: the long-window reader drops it. A narrow window over that stretch hears 6-16 s: والزانية لا ينكحها إلا زاني. Duration 24.630 s equals the plan span to 0.001 s, first word \"الزاني\" and last word \"المؤمنين\" are the ayah's own, so the audio holds the ayah and the shortfall is the reader."
     },
     "64": {
-     "deficit_read": {"canonical_tokens": 18, "vad_on": {"n": 11, "coverage": 0.6111, "first": true, "last": true, "tail_gap": 1.05}, "vad_off": {"n": 11, "coverage": 0.6111, "first": true, "last": true, "tail_gap": 1.03}, "winner": "vad_on", "best_coverage": 0.6111, "instrument": "faster-whisper small int8, sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671", "reference": "tools/text_tokens.json sha256 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c"},
-     "first_heard": "الزاني",
-     "last_heard": "المؤمنين",
-     "edge_class": "clean",
-     "edge_ref_sha256": "8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c",
-     "n": 11,
-     "expected": 18,
+     "heard_words": 11,
+     "expected_tokens": 18,
      "diff": -7,
      "chunked": false,
-     "tail_gap": -0.32,
-     "verdict": "cleared",
-     "note": "heard 11 of 18 (-7): same shape as 128k; chunked reads 0-12, 10-22 and 20-end s each hear every word, first and last word match, whole-file under-report Named pair: first word heard \"الزاني\" against reference \"الزاني\", last word heard \"المؤمنين\" against reference \"المؤمنين\"; whole-file pass.",
-     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "counted": "whole",
+     "tail_gap": 0.08,
+     "first_heard": "الزاني",
+     "last_heard": "المؤمنين",
+     "first_expected": "الزاني",
+     "last_expected": "المؤمنين",
+     "dur_s": 24.63,
+     "last_word_end_s": 23.6,
+     "instrument": "exit-20 re-read: tools/readcheck.py read_file (faster-whisper 1.2.1, ctranslate2 4.9.2, model Systran/faster-whisper-small int8 cpu, cpu_threads 4 pinned in tools/asrblock.py, language ar, vad_filter False); whole-file pass with the tail test and the count guard, windowed and then chunked when either trips",
      "transcript": "whole-file",
-     "first": "الزاني",
-     "exp_first": "الزاني",
-     "last": "المؤمنين",
-     "exp_last": "المؤمنين"
+     "verdict": "cleared",
+     "tokens": [
+      "الزاني",
+      "لا",
+      "ينكح",
+      "الا",
+      "زانيه",
+      "او",
+      "مشركه",
+      "وحرم",
+      "ذلك",
+      "علي",
+      "المؤمنين"
+     ],
+     "note": "exit-20 re-read: 11 heard against 18 reference tokens (the row carried 11). Both long passes agree on the short count - whole-file 11 and a 30 s windowed pass 11 - and both stop after the run \"والزانية لا ينكحها إلا زان أو مشرك\", which the reference has: the long-window reader drops it. A narrow window over that stretch hears 6-16 s: والزانية لا ينكحها إلا زاني. Duration 24.630 s equals the plan span to 0.001 s, first word \"الزاني\" and last word \"المؤمنين\" are the ayah's own, so the audio holds the ayah and the shortfall is the reader."
     }
    },
    "128": {
@@ -475,7 +497,11 @@
      "last_heard": "الرحيم",
      "edge_class": "clean",
      "edge_ref_sha256": "8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c",
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 2},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 2
+     },
      "n": 11,
      "expected": 11,
      "diff": 0,
@@ -488,19 +514,18 @@
      "first": "الا",
      "exp_first": "الا",
      "last": "الرحيم",
-     "exp_last": "رحيم",
-     "placement": {
-      "decided_by": "order",
-      "occurrence": 1,
-      "candidates": 2
-     }
+     "exp_last": "رحيم"
     },
     "64": {
      "first_heard": "الا",
      "last_heard": "الرحيم",
      "edge_class": "clean",
      "edge_ref_sha256": "8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c",
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 2},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 2
+     },
      "n": 11,
      "expected": 11,
      "diff": 0,
@@ -513,12 +538,7 @@
      "first": "الا",
      "exp_first": "الا",
      "last": "الرحيم",
-     "exp_last": "رحيم",
-     "placement": {
-      "decided_by": "order",
-      "occurrence": 1,
-      "candidates": 2
-     }
+     "exp_last": "رحيم"
     }
    },
    "128": {
@@ -867,7 +887,27 @@
    "master": "11483196",
    "read": {
     "128": {
-     "deficit_read": {"canonical_tokens": 28, "vad_on": {"n": 27, "coverage": 0.8571, "first": true, "last": true, "tail_gap": 1.03}, "vad_off": {"n": 27, "coverage": 0.8571, "first": true, "last": true, "tail_gap": 1.05}, "winner": "vad_on", "best_coverage": 0.8571, "instrument": "faster-whisper small int8, sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671", "reference": "tools/text_tokens.json sha256 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c"},
+     "deficit_read": {
+      "canonical_tokens": 28,
+      "vad_on": {
+       "n": 27,
+       "coverage": 0.8571,
+       "first": true,
+       "last": true,
+       "tail_gap": 1.03
+      },
+      "vad_off": {
+       "n": 27,
+       "coverage": 0.8571,
+       "first": true,
+       "last": true,
+       "tail_gap": 1.05
+      },
+      "winner": "vad_on",
+      "best_coverage": 0.8571,
+      "instrument": "faster-whisper small int8, sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",
+      "reference": "tools/text_tokens.json sha256 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c"
+     },
      "first_heard": "ان",
      "last_heard": "عظيم",
      "edge_class": "clean",
@@ -887,7 +927,27 @@
      "exp_last": "عظيم"
     },
     "64": {
-     "deficit_read": {"canonical_tokens": 28, "vad_on": {"n": 27, "coverage": 0.8571, "first": true, "last": true, "tail_gap": 1.05}, "vad_off": {"n": 27, "coverage": 0.8571, "first": true, "last": true, "tail_gap": 1.05}, "winner": "vad_on", "best_coverage": 0.8571, "instrument": "faster-whisper small int8, sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671", "reference": "tools/text_tokens.json sha256 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c"},
+     "deficit_read": {
+      "canonical_tokens": 28,
+      "vad_on": {
+       "n": 27,
+       "coverage": 0.8571,
+       "first": true,
+       "last": true,
+       "tail_gap": 1.05
+      },
+      "vad_off": {
+       "n": 27,
+       "coverage": 0.8571,
+       "first": true,
+       "last": true,
+       "tail_gap": 1.05
+      },
+      "winner": "vad_on",
+      "best_coverage": 0.8571,
+      "instrument": "faster-whisper small int8, sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",
+      "reference": "tools/text_tokens.json sha256 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c"
+     },
      "first_heard": "ان",
      "last_heard": "عظيم",
      "edge_class": "clean",
@@ -1061,7 +1121,27 @@
    "master": "11483196",
    "read": {
     "128": {
-     "deficit_read": {"canonical_tokens": 15, "vad_on": {"n": 14, "coverage": 0.8667, "first": true, "last": true, "tail_gap": 1.05}, "vad_off": {"n": 14, "coverage": 0.8667, "first": true, "last": true, "tail_gap": 1.03}, "winner": "vad_on", "best_coverage": 0.8667, "instrument": "faster-whisper small int8, sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671", "reference": "tools/text_tokens.json sha256 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c"},
+     "deficit_read": {
+      "canonical_tokens": 15,
+      "vad_on": {
+       "n": 14,
+       "coverage": 0.8667,
+       "first": true,
+       "last": true,
+       "tail_gap": 1.05
+      },
+      "vad_off": {
+       "n": 14,
+       "coverage": 0.8667,
+       "first": true,
+       "last": true,
+       "tail_gap": 1.03
+      },
+      "winner": "vad_on",
+      "best_coverage": 0.8667,
+      "instrument": "faster-whisper small int8, sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",
+      "reference": "tools/text_tokens.json sha256 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c"
+     },
      "first_heard": "ولولا",
      "last_heard": "عظيم",
      "edge_class": "clean",
@@ -1190,7 +1270,33 @@
    "master": "11483196",
    "read": {
     "128": {
-     "deficit_read": {"canonical_tokens": 14, "vad_on": {"n": 13, "coverage": 0.8571, "first": true, "last": true, "tail_gap": 0.895}, "vad_off": {"n": 13, "coverage": 0.8571, "first": true, "last": true, "tail_gap": 0.915}, "winner": "window", "best_coverage": 0.8571, "instrument": "faster-whisper small int8, sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671", "reference": "tools/text_tokens.json sha256 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c", "window": {"n": 18, "coverage": 0.9286, "windows": "0.00-7.22 | 5.22-13.44 | 11.44-18.66", "rule": "three overlapping windows, tokens concatenated, coverage scored on the whole ayah"}},
+     "deficit_read": {
+      "canonical_tokens": 14,
+      "vad_on": {
+       "n": 13,
+       "coverage": 0.8571,
+       "first": true,
+       "last": true,
+       "tail_gap": 0.895
+      },
+      "vad_off": {
+       "n": 13,
+       "coverage": 0.8571,
+       "first": true,
+       "last": true,
+       "tail_gap": 0.915
+      },
+      "winner": "window",
+      "best_coverage": 0.8571,
+      "instrument": "faster-whisper small int8, sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",
+      "reference": "tools/text_tokens.json sha256 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c",
+      "window": {
+       "n": 18,
+       "coverage": 0.9286,
+       "windows": "0.00-7.22 | 5.22-13.44 | 11.44-18.66",
+       "rule": "three overlapping windows, tokens concatenated, coverage scored on the whole ayah"
+      }
+     },
      "first_heard": "ولولا",
      "last_heard": "عظيم",
      "edge_class": "clean",
@@ -1511,27 +1617,84 @@
    "master": "11483196",
    "read": {
     "128": {
-     "deficit_read": {"canonical_tokens": 34, "vad_on": {"n": 31, "coverage": 0.8529, "first": true, "last": true, "tail_gap": 0.645}, "vad_off": {"n": 31, "coverage": 0.8529, "first": true, "last": true, "tail_gap": 0.525}, "winner": "window", "best_coverage": 0.8529, "instrument": "faster-whisper small int8, sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671", "reference": "tools/text_tokens.json sha256 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c", "window": {"n": 38, "coverage": 0.9706, "windows": "0.00-17.95 | 15.95-34.90 | 32.90-50.85", "rule": "three overlapping windows, tokens concatenated, coverage scored on the whole ayah"}},
-     "first_heard": "يا",
-     "last_heard": "عليم",
-     "edge_class": "clean",
-     "edge_ref_sha256": "8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c",
-     "n": 31,
-     "expected": 34,
+     "heard_words": 31,
+     "expected_tokens": 34,
      "diff": -3,
      "chunked": false,
-     "tail_gap": -0.29,
-     "verdict": "cleared",
-     "note": "heard 31 of 34 (-3): the repeat of \"خطوات الشيطان\" suppresses the whole-file and 20-30 s reads; an 8 s window over 8-16 s of the file hears \"ومن يتبع خطوات الشيطان\", a window shorter than the repeat spacing, which is why it settles the row Named pair: first word heard \"يا\" against reference \"يايها\", last word heard \"عليم\" against reference \"عليم\"; whole-file pass.",
-     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "counted": "whole",
+     "tail_gap": 0.15,
+     "first_heard": "يا",
+     "last_heard": "عليم",
+     "first_expected": "ياايها",
+     "last_expected": "عليم",
+     "dur_s": 50.845,
+     "last_word_end_s": 50.2,
+     "instrument": "exit-20 re-read: tools/readcheck.py read_file (faster-whisper 1.2.1, ctranslate2 4.9.2, model Systran/faster-whisper-small int8 cpu, cpu_threads 4 pinned in tools/asrblock.py, language ar, vad_filter False); whole-file pass with the tail test and the count guard, windowed and then chunked when either trips",
      "transcript": "whole-file",
-     "first": "يا",
-     "exp_first": "يايها",
-     "last": "عليم",
-     "exp_last": "عليم"
+     "verdict": "cleared",
+     "tokens": [
+      "يا",
+      "ايها",
+      "الذين",
+      "امنوا",
+      "لا",
+      "تتبعوا",
+      "خطوات",
+      "الشيطان",
+      "فانه",
+      "يامر",
+      "بالفحشا",
+      "والمكر",
+      "ولولا",
+      "فضل",
+      "الله",
+      "عليكم",
+      "ورحمته",
+      "ما",
+      "زكي",
+      "منكم",
+      "من",
+      "احد",
+      "ابدا",
+      "ولكن",
+      "الله",
+      "يزكي",
+      "من",
+      "يشا",
+      "والله",
+      "سميع",
+      "عليم"
+     ],
+     "note": "exit-20 re-read: 31 heard against 34 reference tokens (the row carried 31). Both long passes agree on the short count - whole-file 31 and a 30 s windowed pass 31 - and both stop after the run \"ومن يتبع خطوات الشيطان\", which the reference has: the long-window reader drops it. A narrow window over that stretch hears 6-18 s ومن يتبع خطوات الشيطان فإنه. Duration 50.845 s equals the plan span to 0.001 s, first word \"يا\" and last word \"عليم\" are the ayah's own, so the audio holds the ayah and the shortfall is the reader."
     },
     "64": {
-     "deficit_read": {"canonical_tokens": 34, "vad_on": {"n": 31, "coverage": 0.8529, "first": true, "last": true, "tail_gap": 0.545}, "vad_off": {"n": 31, "coverage": 0.8529, "first": true, "last": true, "tail_gap": 0.525}, "winner": "window", "best_coverage": 0.8529, "instrument": "faster-whisper small int8, sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671", "reference": "tools/text_tokens.json sha256 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c", "window": {"n": 38, "coverage": 0.9706, "windows": "0.00-17.95 | 15.95-34.90 | 32.90-50.85", "rule": "three overlapping windows, tokens concatenated, coverage scored on the whole ayah"}},
+     "deficit_read": {
+      "canonical_tokens": 34,
+      "vad_on": {
+       "n": 31,
+       "coverage": 0.8529,
+       "first": true,
+       "last": true,
+       "tail_gap": 0.545
+      },
+      "vad_off": {
+       "n": 31,
+       "coverage": 0.8529,
+       "first": true,
+       "last": true,
+       "tail_gap": 0.525
+      },
+      "winner": "window",
+      "best_coverage": 0.8529,
+      "instrument": "faster-whisper small int8, sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",
+      "reference": "tools/text_tokens.json sha256 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c",
+      "window": {
+       "n": 38,
+       "coverage": 0.9706,
+       "windows": "0.00-17.95 | 15.95-34.90 | 32.90-50.85",
+       "rule": "three overlapping windows, tokens concatenated, coverage scored on the whole ayah"
+      }
+     },
      "first_heard": "يا",
      "last_heard": "عليم",
      "edge_class": "clean",
@@ -1577,7 +1740,33 @@
    "master": "11483196",
    "read": {
     "128": {
-     "deficit_read": {"canonical_tokens": 26, "vad_on": {"n": 25, "coverage": 0.8077, "first": true, "last": true, "tail_gap": 0.78}, "vad_off": {"n": 25, "coverage": 0.8077, "first": true, "last": true, "tail_gap": 0.77}, "winner": "vad_on", "best_coverage": 0.8077, "instrument": "faster-whisper small int8, sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671", "reference": "tools/text_tokens.json sha256 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c", "window": {"n": 29, "coverage": 0.8077, "windows": "0.00-12.70 | 10.70-24.39 | 22.39-35.09", "rule": "three overlapping windows, tokens concatenated, coverage scored on the whole ayah"}},
+     "deficit_read": {
+      "canonical_tokens": 26,
+      "vad_on": {
+       "n": 25,
+       "coverage": 0.8077,
+       "first": true,
+       "last": true,
+       "tail_gap": 0.78
+      },
+      "vad_off": {
+       "n": 25,
+       "coverage": 0.8077,
+       "first": true,
+       "last": true,
+       "tail_gap": 0.77
+      },
+      "winner": "vad_on",
+      "best_coverage": 0.8077,
+      "instrument": "faster-whisper small int8, sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",
+      "reference": "tools/text_tokens.json sha256 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c",
+      "window": {
+       "n": 29,
+       "coverage": 0.8077,
+       "windows": "0.00-12.70 | 10.70-24.39 | 22.39-35.09",
+       "rule": "three overlapping windows, tokens concatenated, coverage scored on the whole ayah"
+      }
+     },
      "first_heard": "ولا",
      "last_heard": "الرحيم",
      "edge_class": "clean",
@@ -1597,7 +1786,33 @@
      "exp_last": "رحيم"
     },
     "64": {
-     "deficit_read": {"canonical_tokens": 26, "vad_on": {"n": 25, "coverage": 0.8077, "first": true, "last": true, "tail_gap": 0.78}, "vad_off": {"n": 25, "coverage": 0.8077, "first": true, "last": true, "tail_gap": 0.77}, "winner": "vad_on", "best_coverage": 0.8077, "instrument": "faster-whisper small int8, sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671", "reference": "tools/text_tokens.json sha256 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c", "window": {"n": 29, "coverage": 0.8077, "windows": "0.00-12.70 | 10.70-24.39 | 22.39-35.09", "rule": "three overlapping windows, tokens concatenated, coverage scored on the whole ayah"}},
+     "deficit_read": {
+      "canonical_tokens": 26,
+      "vad_on": {
+       "n": 25,
+       "coverage": 0.8077,
+       "first": true,
+       "last": true,
+       "tail_gap": 0.78
+      },
+      "vad_off": {
+       "n": 25,
+       "coverage": 0.8077,
+       "first": true,
+       "last": true,
+       "tail_gap": 0.77
+      },
+      "winner": "vad_on",
+      "best_coverage": 0.8077,
+      "instrument": "faster-whisper small int8, sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",
+      "reference": "tools/text_tokens.json sha256 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c",
+      "window": {
+       "n": 29,
+       "coverage": 0.8077,
+       "windows": "0.00-12.70 | 10.70-24.39 | 22.39-35.09",
+       "rule": "three overlapping windows, tokens concatenated, coverage scored on the whole ayah"
+      }
+     },
      "first_heard": "ولا",
      "last_heard": "الرحيم",
      "edge_class": "clean",
@@ -1963,7 +2178,33 @@
    "master": "11483185",
    "read": {
     "128": {
-     "deficit_read": {"canonical_tokens": 22, "vad_on": {"n": 21, "coverage": 0.9091, "first": true, "last": true, "tail_gap": 0.605}, "vad_off": {"n": 21, "coverage": 0.9091, "first": true, "last": true, "tail_gap": 0.685}, "winner": "vad_on", "best_coverage": 0.9091, "instrument": "faster-whisper small int8, sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671", "reference": "tools/text_tokens.json sha256 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c", "window": {"n": 25, "coverage": 0.9091, "windows": "0.00-9.90 | 7.90-18.79 | 16.79-26.69", "rule": "three overlapping windows, tokens concatenated, coverage scored on the whole ayah"}},
+     "deficit_read": {
+      "canonical_tokens": 22,
+      "vad_on": {
+       "n": 21,
+       "coverage": 0.9091,
+       "first": true,
+       "last": true,
+       "tail_gap": 0.605
+      },
+      "vad_off": {
+       "n": 21,
+       "coverage": 0.9091,
+       "first": true,
+       "last": true,
+       "tail_gap": 0.685
+      },
+      "winner": "vad_on",
+      "best_coverage": 0.9091,
+      "instrument": "faster-whisper small int8, sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",
+      "reference": "tools/text_tokens.json sha256 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c",
+      "window": {
+       "n": 25,
+       "coverage": 0.9091,
+       "windows": "0.00-9.90 | 7.90-18.79 | 16.79-26.69",
+       "rule": "three overlapping windows, tokens concatenated, coverage scored on the whole ayah"
+      }
+     },
      "first_heard": "فان",
      "last_heard": "عليم",
      "edge_class": "clean",
@@ -1983,7 +2224,33 @@
      "exp_last": "عليم"
     },
     "64": {
-     "deficit_read": {"canonical_tokens": 22, "vad_on": {"n": 21, "coverage": 0.9091, "first": true, "last": true, "tail_gap": 0.585}, "vad_off": {"n": 21, "coverage": 0.9091, "first": true, "last": true, "tail_gap": 0.605}, "winner": "vad_on", "best_coverage": 0.9091, "instrument": "faster-whisper small int8, sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671", "reference": "tools/text_tokens.json sha256 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c", "window": {"n": 25, "coverage": 0.9091, "windows": "0.00-9.90 | 7.90-18.79 | 16.79-26.69", "rule": "three overlapping windows, tokens concatenated, coverage scored on the whole ayah"}},
+     "deficit_read": {
+      "canonical_tokens": 22,
+      "vad_on": {
+       "n": 21,
+       "coverage": 0.9091,
+       "first": true,
+       "last": true,
+       "tail_gap": 0.585
+      },
+      "vad_off": {
+       "n": 21,
+       "coverage": 0.9091,
+       "first": true,
+       "last": true,
+       "tail_gap": 0.605
+      },
+      "winner": "vad_on",
+      "best_coverage": 0.9091,
+      "instrument": "faster-whisper small int8, sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",
+      "reference": "tools/text_tokens.json sha256 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c",
+      "window": {
+       "n": 25,
+       "coverage": 0.9091,
+       "windows": "0.00-9.90 | 7.90-18.79 | 16.79-26.69",
+       "rule": "three overlapping windows, tokens concatenated, coverage scored on the whole ayah"
+      }
+     },
      "first_heard": "فان",
      "last_heard": "عليم",
      "edge_class": "clean",
@@ -2093,7 +2360,33 @@
    "master": "11483185",
    "read": {
     "128": {
-     "deficit_read": {"canonical_tokens": 15, "vad_on": {"n": 14, "coverage": 0.8667, "first": true, "last": true, "tail_gap": 0.73}, "vad_off": {"n": 14, "coverage": 0.8, "first": true, "last": true, "tail_gap": 0.73}, "winner": "window", "best_coverage": 0.8667, "instrument": "faster-whisper small int8, sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671", "reference": "tools/text_tokens.json sha256 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c", "window": {"n": 16, "coverage": 0.9333, "windows": "0.00-8.59 | 6.59-16.18 | 14.18-22.77", "rule": "three overlapping windows, tokens concatenated, coverage scored on the whole ayah"}},
+     "deficit_read": {
+      "canonical_tokens": 15,
+      "vad_on": {
+       "n": 14,
+       "coverage": 0.8667,
+       "first": true,
+       "last": true,
+       "tail_gap": 0.73
+      },
+      "vad_off": {
+       "n": 14,
+       "coverage": 0.8,
+       "first": true,
+       "last": true,
+       "tail_gap": 0.73
+      },
+      "winner": "window",
+      "best_coverage": 0.8667,
+      "instrument": "faster-whisper small int8, sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",
+      "reference": "tools/text_tokens.json sha256 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c",
+      "window": {
+       "n": 16,
+       "coverage": 0.9333,
+       "windows": "0.00-8.59 | 6.59-16.18 | 14.18-22.77",
+       "rule": "three overlapping windows, tokens concatenated, coverage scored on the whole ayah"
+      }
+     },
      "first_heard": "قل",
      "last_heard": "يصنعون",
      "edge_class": "clean",
@@ -2113,7 +2406,33 @@
      "exp_last": "يصنعون"
     },
     "64": {
-     "deficit_read": {"canonical_tokens": 15, "vad_on": {"n": 14, "coverage": 0.8667, "first": true, "last": true, "tail_gap": 0.73}, "vad_off": {"n": 14, "coverage": 0.8, "first": true, "last": true, "tail_gap": 0.73}, "winner": "window", "best_coverage": 0.8667, "instrument": "faster-whisper small int8, sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671", "reference": "tools/text_tokens.json sha256 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c", "window": {"n": 16, "coverage": 1.0, "windows": "0.00-8.59 | 6.59-16.18 | 14.18-22.77", "rule": "three overlapping windows, tokens concatenated, coverage scored on the whole ayah"}},
+     "deficit_read": {
+      "canonical_tokens": 15,
+      "vad_on": {
+       "n": 14,
+       "coverage": 0.8667,
+       "first": true,
+       "last": true,
+       "tail_gap": 0.73
+      },
+      "vad_off": {
+       "n": 14,
+       "coverage": 0.8,
+       "first": true,
+       "last": true,
+       "tail_gap": 0.73
+      },
+      "winner": "window",
+      "best_coverage": 0.8667,
+      "instrument": "faster-whisper small int8, sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",
+      "reference": "tools/text_tokens.json sha256 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c",
+      "window": {
+       "n": 16,
+       "coverage": 1.0,
+       "windows": "0.00-8.59 | 6.59-16.18 | 14.18-22.77",
+       "rule": "three overlapping windows, tokens concatenated, coverage scored on the whole ayah"
+      }
+     },
      "first_heard": "قل",
      "last_heard": "يصنعون",
      "edge_class": "clean",
@@ -2159,7 +2478,33 @@
    "master": "11483185",
    "read": {
     "128": {
-     "deficit_read": {"canonical_tokens": 78, "vad_on": {"n": 78, "coverage": 0.9231, "first": true, "last": true, "tail_gap": 0.86}, "vad_off": {"n": 73, "coverage": 0.8333, "first": true, "last": true, "tail_gap": 0.86}, "winner": "vad_on", "best_coverage": 0.9231, "instrument": "faster-whisper small int8, sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671", "reference": "tools/text_tokens.json sha256 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c", "window": {"n": 80, "coverage": 0.8077, "windows": "0.00-46.39 | 44.39-91.77 | 89.77-136.16", "rule": "three overlapping windows, tokens concatenated, coverage scored on the whole ayah"}},
+     "deficit_read": {
+      "canonical_tokens": 78,
+      "vad_on": {
+       "n": 78,
+       "coverage": 0.9231,
+       "first": true,
+       "last": true,
+       "tail_gap": 0.86
+      },
+      "vad_off": {
+       "n": 73,
+       "coverage": 0.8333,
+       "first": true,
+       "last": true,
+       "tail_gap": 0.86
+      },
+      "winner": "vad_on",
+      "best_coverage": 0.9231,
+      "instrument": "faster-whisper small int8, sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",
+      "reference": "tools/text_tokens.json sha256 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c",
+      "window": {
+       "n": 80,
+       "coverage": 0.8077,
+       "windows": "0.00-46.39 | 44.39-91.77 | 89.77-136.16",
+       "rule": "three overlapping windows, tokens concatenated, coverage scored on the whole ayah"
+      }
+     },
      "first_heard": "وقل",
      "last_heard": "تفلحون",
      "edge_class": "clean",
@@ -2179,7 +2524,33 @@
      "exp_last": "تفلحون"
     },
     "64": {
-     "deficit_read": {"canonical_tokens": 78, "vad_on": {"n": 76, "coverage": 0.8205, "first": true, "last": true, "tail_gap": 1.24}, "vad_off": {"n": 72, "coverage": 0.8205, "first": true, "last": true, "tail_gap": 0.86}, "winner": "vad_on", "best_coverage": 0.8205, "instrument": "faster-whisper small int8, sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671", "reference": "tools/text_tokens.json sha256 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c", "window": {"n": 82, "coverage": 0.7692, "windows": "0.00-46.39 | 44.39-91.77 | 89.77-136.16", "rule": "three overlapping windows, tokens concatenated, coverage scored on the whole ayah"}},
+     "deficit_read": {
+      "canonical_tokens": 78,
+      "vad_on": {
+       "n": 76,
+       "coverage": 0.8205,
+       "first": true,
+       "last": true,
+       "tail_gap": 1.24
+      },
+      "vad_off": {
+       "n": 72,
+       "coverage": 0.8205,
+       "first": true,
+       "last": true,
+       "tail_gap": 0.86
+      },
+      "winner": "vad_on",
+      "best_coverage": 0.8205,
+      "instrument": "faster-whisper small int8, sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",
+      "reference": "tools/text_tokens.json sha256 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c",
+      "window": {
+       "n": 82,
+       "coverage": 0.7692,
+       "windows": "0.00-46.39 | 44.39-91.77 | 89.77-136.16",
+       "rule": "three overlapping windows, tokens concatenated, coverage scored on the whole ayah"
+      }
+     },
      "first_heard": "وقل",
      "last_heard": "تفلحون",
      "edge_class": "clean",
@@ -2314,7 +2685,33 @@
      "exp_last": "رحيم"
     },
     "64": {
-     "deficit_read": {"canonical_tokens": 48, "vad_on": {"n": 46, "coverage": 0.8542, "first": true, "last": true, "tail_gap": 1.03}, "vad_off": {"n": 46, "coverage": 0.8542, "first": true, "last": true, "tail_gap": 0.99}, "winner": "window", "best_coverage": 0.8542, "instrument": "faster-whisper small int8, sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671", "reference": "tools/text_tokens.json sha256 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c", "window": {"n": 51, "coverage": 0.9167, "windows": "0.00-24.01 | 22.01-47.02 | 45.02-69.03", "rule": "three overlapping windows, tokens concatenated, coverage scored on the whole ayah"}},
+     "deficit_read": {
+      "canonical_tokens": 48,
+      "vad_on": {
+       "n": 46,
+       "coverage": 0.8542,
+       "first": true,
+       "last": true,
+       "tail_gap": 1.03
+      },
+      "vad_off": {
+       "n": 46,
+       "coverage": 0.8542,
+       "first": true,
+       "last": true,
+       "tail_gap": 0.99
+      },
+      "winner": "window",
+      "best_coverage": 0.8542,
+      "instrument": "faster-whisper small int8, sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",
+      "reference": "tools/text_tokens.json sha256 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c",
+      "window": {
+       "n": 51,
+       "coverage": 0.9167,
+       "windows": "0.00-24.01 | 22.01-47.02 | 45.02-69.03",
+       "rule": "three overlapping windows, tokens concatenated, coverage scored on the whole ayah"
+      }
+     },
      "first_heard": "واليستعفف",
      "last_heard": "الرحيم",
      "edge_class": "clean",
@@ -2750,7 +3147,33 @@
    "master": "11483185",
    "read": {
     "128": {
-     "deficit_read": {"canonical_tokens": 33, "vad_on": {"n": 29, "coverage": 0.7576, "first": false, "last": false, "tail_gap": 2.185}, "vad_off": {"n": 30, "coverage": 0.7879, "first": false, "last": true, "tail_gap": 0.705}, "winner": "vad_off", "best_coverage": 0.7879, "instrument": "faster-whisper small int8, sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671", "reference": "tools/text_tokens.json sha256 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c", "window": {"n": 33, "coverage": 0.7576, "windows": "0.00-13.83 | 11.83-26.66 | 24.66-38.49", "rule": "three overlapping windows, tokens concatenated, coverage scored on the whole ayah"}},
+     "deficit_read": {
+      "canonical_tokens": 33,
+      "vad_on": {
+       "n": 29,
+       "coverage": 0.7576,
+       "first": false,
+       "last": false,
+       "tail_gap": 2.185
+      },
+      "vad_off": {
+       "n": 30,
+       "coverage": 0.7879,
+       "first": false,
+       "last": true,
+       "tail_gap": 0.705
+      },
+      "winner": "vad_off",
+      "best_coverage": 0.7879,
+      "instrument": "faster-whisper small int8, sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",
+      "reference": "tools/text_tokens.json sha256 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c",
+      "window": {
+       "n": 33,
+       "coverage": 0.7576,
+       "windows": "0.00-13.83 | 11.83-26.66 | 24.66-38.49",
+       "rule": "three overlapping windows, tokens concatenated, coverage scored on the whole ayah"
+      }
+     },
      "first_heard": "اوك",
      "last_heard": "نور",
      "edge_class": "reader_split_112",
@@ -2770,7 +3193,33 @@
      "exp_last": "نور"
     },
     "64": {
-     "deficit_read": {"canonical_tokens": 33, "vad_on": {"n": 29, "coverage": 0.7576, "first": false, "last": false, "tail_gap": 2.185}, "vad_off": {"n": 30, "coverage": 0.7879, "first": false, "last": true, "tail_gap": 0.705}, "winner": "vad_off", "best_coverage": 0.7879, "instrument": "faster-whisper small int8, sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671", "reference": "tools/text_tokens.json sha256 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c", "window": {"n": 33, "coverage": 0.7576, "windows": "0.00-13.83 | 11.83-26.66 | 24.66-38.49", "rule": "three overlapping windows, tokens concatenated, coverage scored on the whole ayah"}},
+     "deficit_read": {
+      "canonical_tokens": 33,
+      "vad_on": {
+       "n": 29,
+       "coverage": 0.7576,
+       "first": false,
+       "last": false,
+       "tail_gap": 2.185
+      },
+      "vad_off": {
+       "n": 30,
+       "coverage": 0.7879,
+       "first": false,
+       "last": true,
+       "tail_gap": 0.705
+      },
+      "winner": "vad_off",
+      "best_coverage": 0.7879,
+      "instrument": "faster-whisper small int8, sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",
+      "reference": "tools/text_tokens.json sha256 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c",
+      "window": {
+       "n": 33,
+       "coverage": 0.7576,
+       "windows": "0.00-13.83 | 11.83-26.66 | 24.66-38.49",
+       "rule": "three overlapping windows, tokens concatenated, coverage scored on the whole ayah"
+      }
+     },
      "first_heard": "اوك",
      "last_heard": "نور",
      "edge_class": "reader_split_112",
@@ -3074,7 +3523,33 @@
    "master": "11483185",
    "read": {
     "128": {
-     "deficit_read": {"canonical_tokens": 31, "vad_on": {"n": 29, "coverage": 0.871, "first": true, "last": true, "tail_gap": 0.58}, "vad_off": {"n": 30, "coverage": 0.9355, "first": true, "last": true, "tail_gap": 0.59}, "winner": "vad_off", "best_coverage": 0.9355, "instrument": "faster-whisper small int8, sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671", "reference": "tools/text_tokens.json sha256 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c", "window": {"n": 35, "coverage": 0.9355, "windows": "0.00-15.90 | 13.90-30.79 | 28.79-44.69", "rule": "three overlapping windows, tokens concatenated, coverage scored on the whole ayah"}},
+     "deficit_read": {
+      "canonical_tokens": 31,
+      "vad_on": {
+       "n": 29,
+       "coverage": 0.871,
+       "first": true,
+       "last": true,
+       "tail_gap": 0.58
+      },
+      "vad_off": {
+       "n": 30,
+       "coverage": 0.9355,
+       "first": true,
+       "last": true,
+       "tail_gap": 0.59
+      },
+      "winner": "vad_off",
+      "best_coverage": 0.9355,
+      "instrument": "faster-whisper small int8, sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",
+      "reference": "tools/text_tokens.json sha256 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c",
+      "window": {
+       "n": 35,
+       "coverage": 0.9355,
+       "windows": "0.00-15.90 | 13.90-30.79 | 28.79-44.69",
+       "rule": "three overlapping windows, tokens concatenated, coverage scored on the whole ayah"
+      }
+     },
      "first_heard": "والله",
      "last_heard": "قدير",
      "edge_class": "clean",
@@ -3333,7 +3808,33 @@
    "master": "11483185",
    "read": {
     "128": {
-     "deficit_read": {"canonical_tokens": 7, "vad_on": {"n": 6, "coverage": 0.7143, "first": true, "last": true, "tail_gap": 0.94}, "vad_off": {"n": 6, "coverage": 0.7143, "first": true, "last": true, "tail_gap": 0.72}, "winner": "window", "best_coverage": 0.7143, "instrument": "faster-whisper small int8, sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671", "reference": "tools/text_tokens.json sha256 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c", "window": {"n": 12, "coverage": 1.0, "windows": "0.00-3.93 | 1.93-6.87 | 4.87-8.80", "rule": "three overlapping windows, tokens concatenated, coverage scored on the whole ayah"}},
+     "deficit_read": {
+      "canonical_tokens": 7,
+      "vad_on": {
+       "n": 6,
+       "coverage": 0.7143,
+       "first": true,
+       "last": true,
+       "tail_gap": 0.94
+      },
+      "vad_off": {
+       "n": 6,
+       "coverage": 0.7143,
+       "first": true,
+       "last": true,
+       "tail_gap": 0.72
+      },
+      "winner": "window",
+      "best_coverage": 0.7143,
+      "instrument": "faster-whisper small int8, sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",
+      "reference": "tools/text_tokens.json sha256 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c",
+      "window": {
+       "n": 12,
+       "coverage": 1.0,
+       "windows": "0.00-3.93 | 1.93-6.87 | 4.87-8.80",
+       "rule": "three overlapping windows, tokens concatenated, coverage scored on the whole ayah"
+      }
+     },
      "first_heard": "وان",
      "last_heard": "مذعنين",
      "edge_class": "clean",
@@ -3353,7 +3854,33 @@
      "exp_last": "مذعنين"
     },
     "64": {
-     "deficit_read": {"canonical_tokens": 7, "vad_on": {"n": 6, "coverage": 0.7143, "first": true, "last": true, "tail_gap": 0.94}, "vad_off": {"n": 6, "coverage": 0.7143, "first": true, "last": true, "tail_gap": 0.74}, "winner": "window", "best_coverage": 0.7143, "instrument": "faster-whisper small int8, sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671", "reference": "tools/text_tokens.json sha256 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c", "window": {"n": 12, "coverage": 1.0, "windows": "0.00-3.93 | 1.93-6.87 | 4.87-8.80", "rule": "three overlapping windows, tokens concatenated, coverage scored on the whole ayah"}},
+     "deficit_read": {
+      "canonical_tokens": 7,
+      "vad_on": {
+       "n": 6,
+       "coverage": 0.7143,
+       "first": true,
+       "last": true,
+       "tail_gap": 0.94
+      },
+      "vad_off": {
+       "n": 6,
+       "coverage": 0.7143,
+       "first": true,
+       "last": true,
+       "tail_gap": 0.74
+      },
+      "winner": "window",
+      "best_coverage": 0.7143,
+      "instrument": "faster-whisper small int8, sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",
+      "reference": "tools/text_tokens.json sha256 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c",
+      "window": {
+       "n": 12,
+       "coverage": 1.0,
+       "windows": "0.00-3.93 | 1.93-6.87 | 4.87-8.80",
+       "rule": "three overlapping windows, tokens concatenated, coverage scored on the whole ayah"
+      }
+     },
      "first_heard": "وان",
      "last_heard": "مذعنين",
      "edge_class": "clean",
@@ -4183,7 +4710,33 @@
    "master": "11483185",
    "read": {
     "128": {
-     "deficit_read": {"canonical_tokens": 39, "vad_on": {"n": 39, "coverage": 0.9231, "first": true, "last": true, "tail_gap": 0.805}, "vad_off": {"n": 37, "coverage": 0.8205, "first": true, "last": true, "tail_gap": 1.105}, "winner": "vad_on", "best_coverage": 0.9231, "instrument": "faster-whisper small int8, sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671", "reference": "tools/text_tokens.json sha256 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c", "window": {"n": 51, "coverage": 0.9231, "windows": "0.00-23.40 | 21.40-45.79 | 43.79-67.19", "rule": "three overlapping windows, tokens concatenated, coverage scored on the whole ayah"}},
+     "deficit_read": {
+      "canonical_tokens": 39,
+      "vad_on": {
+       "n": 39,
+       "coverage": 0.9231,
+       "first": true,
+       "last": true,
+       "tail_gap": 0.805
+      },
+      "vad_off": {
+       "n": 37,
+       "coverage": 0.8205,
+       "first": true,
+       "last": true,
+       "tail_gap": 1.105
+      },
+      "winner": "vad_on",
+      "best_coverage": 0.9231,
+      "instrument": "faster-whisper small int8, sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",
+      "reference": "tools/text_tokens.json sha256 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c",
+      "window": {
+       "n": 51,
+       "coverage": 0.9231,
+       "windows": "0.00-23.40 | 21.40-45.79 | 43.79-67.19",
+       "rule": "three overlapping windows, tokens concatenated, coverage scored on the whole ayah"
+      }
+     },
      "first_heard": "انما",
      "last_heard": "الرحيم",
      "edge_class": "clean",
@@ -4411,8 +4964,7 @@
     "024062.mp3"
    ],
    "chunked": 0,
-   "_derived": "recomputed from the rows by tools/spanwrite.py",
-   "_source": "128k repo"
+   "_derived": "recomputed from the rows by tools/spanwrite.py"
   },
   "64": {
    "edition": "64",
@@ -4445,8 +4997,7 @@
     "024062.mp3"
    ],
    "chunked": 0,
-   "_derived": "recomputed from the rows by tools/spanwrite.py",
-   "_source": "128k repo"
+   "_derived": "recomputed from the rows by tools/spanwrite.py"
   }
  }
 }
