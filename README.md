@@ -1213,3 +1213,29 @@ Read this before writing a table.
     re-cut authority anyway. Only a word missing from a file that turns up at the head of the next one is, and that
     one goes to the owner.
 
+149. READER-SURPLUS IS A GRADING CLASS, AND IT IS THE FLEET'S CLASS, NOT A LANE'S. (wI wrote it; the conditions below
+    are the tree owner's, and they supersede any lane's local form.) A row whose last heard token is not the ayah's
+    last word is not thereby failed. The grader asks whether the ayah's last word appears among the last four heard
+    tokens; if it does, the surplus is the reader's, the row passes, and the note names the surplus with its evidence -
+    004090's سبيلا heard as سبيل plus شكرا لكم is the worked case. A surplus that opens on the next ayah's first word
+    is the same class, not a late cut, unless a tail window from the start of the suspect audio returns voiced words.
+    Three conditions tighten it. One: the four-token window is a screen, never a verdict - a row where the word is not
+    in the last four is UNEXAMINED, not failed, and it must be written down as unexamined so nobody reads a miss as a
+    fault. Two: a pass on this class requires the window read that names whose words they are; a surplus with no window
+    is a note without a measurement. Three: nothing in this class authorises a re-cut - a window that returns the next
+    ayah's first word over voiced audio is a late cut and goes to the owner, and the grader still does not cut. Every
+    lane grades with this class or says in its report that it did not, because a pass rate computed across lanes using
+    different classes is not a pass rate.
+
+150. A SCREEN THAT LOOKS FOR A FIELD WHERE THE ROW STATES THE SAME FACT IN A SENTENCE IS THE SAME DEFECT AS A SUBSTRING
+    MATCH. FOUR INSTANCES IN ONE NIGHT, ONE CAUSE: the check reads the SHAPE of a value instead of the fact it carries.
+    (1) The stamp test matched "stamped" inside "word-timestamped" and reported 352 hollow rows that were stamped.
+    (2) The audio-sha check took the first 64-hex string on a row and compared 1,208 mp3s against the reference text's
+    digest. (3) Exit 31 looked for a bare 64-hex field and skipped anything under a row, so spans_023 and spans_024 -
+    which record the reference sha inside the row's own sentence - were reported as naming a reference with no sha256.
+    (4) A census keyed on the field names first_heard and last_heard reported 1,212 unread row-editions where 1,076 of
+    them carried the same words under first and last. The rule for anyone writing the next screen: name the field you
+    mean and read that; if the fact can also be recorded in prose, read the prose too; and when the screen cannot tell,
+    print could-not-check rather than a count, because every one of these four printed a number that was wrong in the
+    direction of work.
+

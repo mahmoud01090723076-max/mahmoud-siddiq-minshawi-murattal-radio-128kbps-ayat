@@ -637,7 +637,12 @@ print('21. THE DURATION SCREEN')
 _rates = json.load(open('tools/rates.json'))
 _rate_by_s = {}
 for t, d, f in ROWS:
-    s = str(d['surah']).split('-')[0]
+    # a table without a top-level surah key is not a table without a surah: take it from the row's own file name
+    # rather than crashing the report at section 21, which is what it did at 06:33 today.
+    _raw = d.get('surah') if isinstance(d, dict) else None
+    if not _raw:
+        _raw = (f.get('file') or '')[:3] if isinstance(f, dict) else ''
+    s = str(_raw).split('-')[0]
     s = '%03d' % int(s) if s.isdigit() else s
     if s in _rate_by_s:
         continue
@@ -653,7 +658,12 @@ _calc = []; _neg = 0; _band = 0; _cited = 0; _thin = 0
 _DUR = re.compile(r'words per second|tail[_ ]gap|duration|needs?\b|would need|implies', re.I)
 _REP = re.compile(r'stands once|occurs once|twice in the transcript|repetition|repeat|reader loop|cannot be in the file|duplicat', re.I)
 for t, d, f in ROWS:
-    s = str(d['surah']).split('-')[0]
+    # a table without a top-level surah key is not a table without a surah: take it from the row's own file name
+    # rather than crashing the report at section 21, which is what it did at 06:33 today.
+    _raw = d.get('surah') if isinstance(d, dict) else None
+    if not _raw:
+        _raw = (f.get('file') or '')[:3] if isinstance(f, dict) else ''
+    s = str(_raw).split('-')[0]
     s = '%03d' % int(s) if s.isdigit() else s
     rate = _rate_by_s.get(s)
     for ed in ('128', '64'):
