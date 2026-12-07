@@ -1064,15 +1064,30 @@ Named against this spec, as written:
   64k carry a non-zero diff with nothing said about them.
 - 017 has no per-row read at all; its read block is one object at the top of the file.
 
-## start_s and end_s are master seconds
+## start_s and end_s are seconds on the row's own ref
 
-Hard requirement. 017's table resets to zero at the first delivered file of each part, because the
-cut run did not persist its cut points; its own timeline_note says so. The boundaries may well be
-right, but a table that cannot be placed in the master cannot be checked against the master, and
-being checkable against the master is the only reason the table is in the repo. A spans file whose
-seconds are part-local is a record of a cut, not of a cut point.
+The correct form, and 023 is the reference: `start_s` and `end_s` are seconds on the named master,
+the master of the row's own part, and `ref` names it. They do not reset per file, and they do not
+pretend to a continuous timeline across parts. A part-local clock stitched into one timeline would
+be a fiction; each part is a separate master and the table says which one.
+
+The failure that looks like it and is not: 017's table resets to zero at the first delivered file of
+each part, because its cut run did not persist its cut points. Those are file-relative seconds
+wearing a master's label. The two forms look alike in a table and only one of them can be checked
+against the master, which is the only reason the table is in the repo.
 
 017 is the one that needs its cut points recovered.
+
+## A diff inside the shoulder clears on count, and the shoulder is a number
+
+A count difference inside the calibrated shoulder clears on the count plus a first-and-last-word
+match, and the note names that rule. A difference outside the shoulder needs a windowed read. Do not
+require a windowed read for an in-shoulder row: the count is the instrument that catches interior
+omission, and a shoulder-sized difference is tokenisation, not audio.
+
+The shoulder is declared as a number in the file, in a header field, not inferred from which notes
+happen to mention windows. If a reader has to read 21 notes to learn where the shoulder is, the
+shoulder is not documented.
 
 ## A flag cleared by the instrument that raised it
 
