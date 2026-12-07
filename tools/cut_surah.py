@@ -165,7 +165,15 @@ def _tail_match(heard_words, ref_words, window=4):
     n=len(r)
     seg=h[-max(n+4,6):]
     if r in seg: return True
-    return difflib.SequenceMatcher(None,seg,r).ratio()>=0.7
+    # The same defect legal_head had: comparing a window longer than the reference caps the
+    # achievable ratio at 2r/(w+r), so a short final word passed only when the recogniser
+    # spelled it letter for letter. 4,921 of the mushaf's 6,236 ayat end on a word of six
+    # letters or fewer and 1,484 of those were unpassable at their own length. Compare the
+    # reference against the best len(r)-letter window of the heard letters instead.
+    if len(h)<=n:
+        return difflib.SequenceMatcher(None,h,r).ratio()>=0.7
+    return max(difflib.SequenceMatcher(None,h[i:i+n],r).ratio()
+               for i in range(len(h)-n+1))>=0.7
 
 _EDGE_MEMO={}
 def edge_sim(heard_words, ref_words, which):

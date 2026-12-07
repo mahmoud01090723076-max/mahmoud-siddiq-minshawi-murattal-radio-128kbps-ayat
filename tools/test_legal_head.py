@@ -27,6 +27,20 @@ NEGATIVE = [
     ('056:016 body against 056:005 head', CS.TEXT['56'][15][1:5], CS.TEXT['56'][4]),
 ]
 
+
+TAIL_POSITIVE = [
+    ("056:010", ["و", "السابقون", "السابقون"], CS.TEXT["56"][9]),
+    ("056:033", ["لا", "مقطوعه", "ولا", "منوع"], CS.TEXT["56"][32]),
+    ("056:046", ["يصرون", "علي", "الحيف", "العظيم"], CS.TEXT["56"][45]),
+    ("056:047", ["ترابا", "وعظاما", "اانا", "لمبعوس"], CS.TEXT["56"][46]),
+    ("056:066", ["اننا", "لمغرمون"], CS.TEXT["56"][65]),
+]
+TAIL_NEGATIVE = [
+    ("049:012 opening against 049:011 tail", CS.TEXT["49"][11][:4], CS.TEXT["49"][10]),
+    ("056:041 opening against 056:040 tail", CS.TEXT["56"][40][:4], CS.TEXT["56"][39]),
+    ("056:016 opening against 056:015 tail", CS.TEXT["56"][15][:4], CS.TEXT["56"][14]),
+]
+
 def main():
     bad = []
     for name, blk, ref in POSITIVE:
@@ -37,6 +51,14 @@ def main():
         ok = CS.legal_head(blk, ref)
         print(f'NEGATIVE {name} {"legal" if ok else "illegal"}   heard "{" ".join(blk)}" ref_first "{ref[0]}"')
         if ok: bad.append(('negative', name))
+    for name, blk, ref in TAIL_POSITIVE:
+        ok = CS.legal_end(blk, ref)
+        print(f'POSITIVE tail {name} {"legal" if ok else "ILLEGAL"}   heard "{" ".join(blk)}" ref_last "{ref[-1]}"')
+        if not ok: bad.append(('positive-tail', name))
+    for name, blk, ref in TAIL_NEGATIVE:
+        ok = CS.legal_end(blk, ref)
+        print(f'NEGATIVE tail {name} {"LEGAL (BAD)" if ok else "illegal"}   heard "{" ".join(blk)}" ref_last "{ref[-1]}"')
+        if ok: bad.append(('negative-tail', name))
     print('SELF-TEST', 'ok' if not bad else f'FAILED {bad}')
     return 0 if not bad else 1
 
