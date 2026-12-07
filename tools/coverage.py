@@ -933,6 +933,7 @@ def gate(repo):
     aud_bad = []
     aud_smell = []
     aud_absent = []
+    aud_declared = []
     changed_audio = subprocess.run(['git', '-C', repo, 'diff', '--name-only', ref, '--', '*.mp3'],
                                    capture_output=True, text=True).stdout.split()
     rows_now, _ = load_rows(repo)
@@ -953,7 +954,16 @@ def gate(repo):
         except (TypeError, ValueError):
             continue
         # the file must last the span its own row records, and it must last the span the REF row records:
-        # a branch that re-cut a file and moved its own offsets to match is invisible to the first test
+        # a branch that re-cut a file and moved its own offsets to match is invisible to the first test.
+        #
+        # A DECLARED re-cut is the honest version of that and must be able to pass: a row carrying
+        # declared_recut states the old span, the new end and the reason, so the second test is replaced by
+        # a test against the declared new end. Without the field the second test stays exactly as it was, and
+        # a declared re-cut whose file does not last its own row's span is still a red line. A check that
+        # cannot pass the honest version of the thing it watches will be routed around, and the first person
+        # to route around it will be someone in a hurry at four in the morning.
+        dr = (r or {}).get('declared_recut')
+        declared = isinstance(dr, dict) and dr.get('new_end_s') is not None and dr.get('reason')
         for src, row in (('its own row', r), ('the ref row', rr)):
             if not row:
                 continue
@@ -961,6 +971,15 @@ def gate(repo):
                 want = float(row.get('end_s')) - float(row.get('start_s'))
             except (TypeError, ValueError):
                 continue
+            if declared and src == 'the ref row':
+                try:
+                    want = float(dr['new_end_s']) - float(dr.get('old_start_s', row.get('start_s')))
+                except (TypeError, ValueError):
+                    pass
+                if abs(dur - want) <= 0.02:
+                    aud_declared.append((os.path.basename(name), dr.get('old_start_s'),
+                                         dr.get('old_end_s'), dr.get('new_end_s'), dr.get('reason')))
+                    continue
             if abs(dur - want) > 0.02:
                 aud_bad.append((os.path.basename(name), round(dur, 3), round(want, 3), src))
         words = (r or rr or {}).get('expected_tokens') or (r or rr or {}).get('read_words')
@@ -974,6 +993,9 @@ def gate(repo):
         for k, got, want, src in aud_bad[:20]:
             print('   %s lasts %.3f s, %s spans %.3f s' % (k, got, src, want))
         rc = rc or 17
+    for k, o0, o1, n1, why in aud_declared:
+        print('GATE note exit 17: %s is a declared re-cut - span %s -> %s became %s -> %s, and the file lasts '
+              'the declared span. Reason given: %s' % (k, o0, o1, o0, n1, why[:160]))
     if aud_absent:
         print('GATE cannot check %d changed audio file(s): not present in this clone (%s)'
               % (len(aud_absent), ', '.join(aud_absent[:6])))
