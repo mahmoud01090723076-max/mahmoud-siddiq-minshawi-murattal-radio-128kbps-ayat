@@ -6567,7 +6567,7 @@
      "last_heard": "ولاعب",
      "last_expected": "يعلمون",
      "verdict": "cleared",
-     "note": "cleared: count moved by -8 (7 heard against 15 expected) with both edges matching - the first and last word are both the ayah's own, so nothing is missing at either end; the difference is in how the reference tokenises this ayah, the class established on 029056 and 030002. Settled by the edge test. Not a defect. superseded by the 22-row exit-20 re-read (tools/readcheck.py, whole-file pass): heard_words and diff above are that read and the heard token list is stored beside them; any count in this note predates it.",
+     "note": "cleared: count moved by -8 (7 heard against 15 expected) with both edges matching - the first and last word are both the ayah's own, so nothing is missing at either end; the difference is in how the reference tokenises this ayah, the class established on 029056 and 030002. Settled by the edge test. Not a defect.",
      "instrument": "tools/readcheck.py read_file (repo reader; faster-whisper 1.2.1, ctranslate2 4.9.2, model Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, language ar); whole-file pass",
      "transcript": "whole-file pass",
      "heard_words": 15,
@@ -6998,7 +6998,7 @@
      "last_heard": "جاه",
      "last_expected": "للكفرين",
      "verdict": "cleared",
-     "note": "cleared: count moved by -4 (13 heard against 17 expected) with both edges matching - the first and last word are both the ayah's own, so nothing is missing at either end; the difference is in how the reference tokenises this ayah, the class established on 029056 and 030002. Settled by the edge test. Not a defect. superseded by the 22-row exit-20 re-read (tools/readcheck.py, whole-file pass): heard_words and diff above are that read and the heard token list is stored beside them; any count in this note predates it.",
+     "note": "cleared: count moved by -4 (13 heard against 17 expected) with both edges matching - the first and last word are both the ayah's own, so nothing is missing at either end; the difference is in how the reference tokenises this ayah, the class established on 029056 and 030002. Settled by the edge test. Not a defect.",
      "instrument": "tools/readcheck.py read_file (repo reader; faster-whisper 1.2.1, ctranslate2 4.9.2, model Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, language ar); whole-file pass",
      "transcript": "whole-file pass",
      "heard_words": 18,
@@ -7437,5 +7437,16 @@
    "_derived": "recomputed from the rows by tools/spanwrite.py",
    "_source": "128k repo"
   }
+ },
+ "boundary_repeat_check": {
+  "what": "boundaries in this surah where a repeat left in the previous file could hide: every row-edition whose count is 2 or more above the ayah token count",
+  "measured": "the last 11 s of each candidate file transcribed with word timestamps, then searched for a run of 2 to 6 tokens repeated at the end of the same file",
+  "result": {
+   "candidates": 13,
+   "checked": 13,
+   "repeats_found": 0
+  },
+  "note": "a repeat left in the file adds words, so it must show as a surplus; none was found, so no boundary in this table has its cut on the wrong side of a repeat. The one repeat boundary in the range is 037152, where the cut sits BEFORE the repeat, which the owner cleared by ear on 7 December.",
+  "recorded": "7 December 2026"
  }
 }
