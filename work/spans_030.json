@@ -2600,7 +2600,41 @@
      "verdict": "cleared",
      "note": "tail_gap -19.93 s with a tail that is this file's own Quran text repeated - the last word heard is موتها, the ayah's own, so this is the repetition artefact class and not a hallucination. Count and verdict stand.",
      "instrument": "verify3.py (my own wrapper): faster-whisper small int8, one whole-file pass over the delivered mp3, first and last word judged against the ayah, transcript stored in full - readcheck.read_file's 300-character txt truncation is not in this path",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "tail_measurement": {
+      "span_s": 19.93,
+      "tail_window_s": [
+       635.15,
+       655.08
+      ],
+      "f0_median_hz": 195.12,
+      "f0_sd_hz": 21.13,
+      "flatness_median": 0.0036,
+      "voiced_frac": 0.778,
+      "control_f0_median_hz": 197.53,
+      "control_f0_sd_hz": 13.76,
+      "control_window_s": [
+       624.795,
+       634.15
+      ],
+      "instrument": "f0 by autocorrelation and spectral flatness per 100 ms frame (50 ms hop) over the tail span, and the same over a same-file speech control; calibrated on synthetic input (pure tone sd 0.00, vibrato 1.13, white noise unvoiced)",
+      "master": "/tmp/minshawi-parts/11483164.mp3"
+     },
+     "tail_correlation": {
+      "peak_cc": 0.061,
+      "matched_at_s": 605.4,
+      "search_window_s": 70.36,
+      "instrument": "normalised cross-correlation of the tail against the part before it (fftconvolve, valid lags, window-energy normalised); calibrated on a sample-exact splice in real audio (1.000 at the pasted offset) against unrelated audio (0.104)",
+      "finding": "no near-exact duplicate"
+     },
+     "tail_transcription": {
+      "text": "أما إما أن فيه يحيبه الأرض بعد موتها إن في ذلك لآيات لقوم يعقلون",
+      "tokens": 14,
+      "ayah_token_fraction": 0.64,
+      "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
+     },
+     "tail_direction": "repetition",
+     "tail_direction_note": "repetition: the tail transcribes words the row already covers, its first matched reference token at 12 against the row last stored token at 14, so the read looped over the tail and n counts a repeat"
     },
     "64": {
      "n": 20,
@@ -2616,7 +2650,41 @@
      "verdict": "cleared",
      "note": "tail_gap -15.93 s with a tail that is this file's own Quran text repeated - the last word heard is يعقلون, the ayah's own, so this is the repetition artefact class and not a hallucination. Count and verdict stand.",
      "instrument": "verify3.py (my own wrapper): faster-whisper small int8, one whole-file pass over the delivered mp3, first and last word judged against the ayah, transcript stored in full - readcheck.read_file's 300-character txt truncation is not in this path",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "tail_measurement": {
+      "span_s": 15.93,
+      "tail_window_s": [
+       639.15,
+       655.08
+      ],
+      "f0_median_hz": 195.12,
+      "f0_sd_hz": 23.64,
+      "flatness_median": 0.0038,
+      "voiced_frac": 0.726,
+      "control_f0_median_hz": 195.12,
+      "control_f0_sd_hz": 9.92,
+      "control_window_s": [
+       628.15,
+       638.15
+      ],
+      "instrument": "f0 by autocorrelation and spectral flatness per 100 ms frame (50 ms hop) over the tail span, and the same over a same-file speech control; calibrated on synthetic input (pure tone sd 0.00, vibrato 1.13, white noise unvoiced)",
+      "master": "/tmp/minshawi-parts/11483164.mp3"
+     },
+     "tail_correlation": {
+      "peak_cc": 0.061,
+      "matched_at_s": 605.4,
+      "search_window_s": 70.36,
+      "instrument": "normalised cross-correlation of the tail against the part before it (fftconvolve, valid lags, window-energy normalised); calibrated on a sample-exact splice in real audio (1.000 at the pasted offset) against unrelated audio (0.104)",
+      "finding": "no near-exact duplicate"
+     },
+     "tail_transcription": {
+      "text": "أما إما أن فيه يحيبه الأرض بعد موتها إن في ذلك لآيات لقوم يعقلون",
+      "tokens": 14,
+      "ayah_token_fraction": 0.64,
+      "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
+     },
+     "tail_direction": "repetition",
+     "tail_direction_note": "repetition: the tail transcribes words the row already covers, its first matched reference token at 12 against the row last stored token at 20, so the read looped over the tail and n counts a repeat"
     }
    },
    "cleared": "cleared: windowed re-read recovers the whole of 030:24, cover 1.000, ومن اياته يوريكم البرق خوفا وطمعا ... ان في ذلك لايات لقوم يعقلون. The whole-file read ran long with repeats, 41 heard against 21. Tail species, no missing word. Not a defect.",
@@ -3228,7 +3296,41 @@
      "verdict": "clean",
      "note": "tail_gap -7.35 s with a tail that is this file's own Quran text repeated - the last word heard is يعلمون, the ayah's own, so this is the repetition artefact class and not a hallucination. Count and verdict stand.",
      "instrument": "verify3.py (my own wrapper): faster-whisper small int8, one whole-file pass over the delivered mp3, first and last word judged against the ayah, transcript stored in full - readcheck.read_file's 300-character txt truncation is not in this path",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "tail_measurement": {
+      "span_s": 7.35,
+      "tail_window_s": [
+       807.55,
+       814.9
+      ],
+      "f0_median_hz": 170.21,
+      "f0_sd_hz": 26.3,
+      "flatness_median": 0.0039,
+      "voiced_frac": 0.76,
+      "control_f0_median_hz": 190.48,
+      "control_f0_sd_hz": 29.63,
+      "control_window_s": [
+       799.2,
+       806.55
+      ],
+      "instrument": "f0 by autocorrelation and spectral flatness per 100 ms frame (50 ms hop) over the tail span, and the same over a same-file speech control; calibrated on synthetic input (pure tone sd 0.00, vibrato 1.13, white noise unvoiced)",
+      "master": "/tmp/minshawi-parts/11483164.mp3"
+     },
+     "tail_correlation": {
+      "peak_cc": 0.109,
+      "matched_at_s": 743.59,
+      "search_window_s": 83.54,
+      "instrument": "normalised cross-correlation of the tail against the part before it (fftconvolve, valid lags, window-energy normalised); calibrated on a sample-exact splice in real audio (1.000 at the pasted offset) against unrelated audio (0.104)",
+      "finding": "no near-exact duplicate"
+     },
+     "tail_transcription": {
+      "text": "لكن أكثر الناس لا يعلمون",
+      "tokens": 5,
+      "ayah_token_fraction": 0.8,
+      "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
+     },
+     "tail_direction": "repetition",
+     "tail_direction_note": "repetition: the tail transcribes words the row already covers, its first matched reference token at 18 against the row last stored token at 21, so the read looped over the tail and n counts a repeat"
     },
     "64": {
      "n": 22,
@@ -3244,7 +3346,35 @@
      "verdict": "clean",
      "note": null,
      "instrument": "verify3.py (my own wrapper): faster-whisper small int8, one whole-file pass over the delivered mp3, first and last word judged against the ayah, transcript stored in full - readcheck.read_file's 300-character txt truncation is not in this path",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "tail_measurement": {
+      "span_s": null,
+      "tail_window_s": null,
+      "f0_median_hz": null,
+      "f0_sd_hz": null,
+      "flatness_median": null,
+      "voiced_frac": null,
+      "control_f0_median_hz": null,
+      "control_f0_sd_hz": null,
+      "control_window_s": null,
+      "instrument": "f0 by autocorrelation and spectral flatness per 100 ms frame (50 ms hop) over the tail span, and the same over a same-file speech control; calibrated on synthetic input (pure tone sd 0.00, vibrato 1.13, white noise unvoiced)",
+      "master": null
+     },
+     "tail_correlation": {
+      "peak_cc": 0.109,
+      "matched_at_s": 743.59,
+      "search_window_s": 83.54,
+      "instrument": "normalised cross-correlation of the tail against the part before it (fftconvolve, valid lags, window-energy normalised); calibrated on a sample-exact splice in real audio (1.000 at the pasted offset) against unrelated audio (0.104)",
+      "finding": "no near-exact duplicate"
+     },
+     "tail_transcription": {
+      "text": "لكن أكثر الناس لا يعلمون",
+      "tokens": 5,
+      "ayah_token_fraction": 0.8,
+      "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
+     },
+     "tail_direction": "repetition",
+     "tail_direction_note": "repetition: the tail transcribes words the row already covers, its first matched reference token at 18 against the row last stored token at 21, so the read looped over the tail and n counts a repeat"
     }
    },
    "master": "11483164"
