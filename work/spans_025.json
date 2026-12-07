@@ -1495,7 +1495,15 @@
       "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
      },
      "tail_direction": "repetition",
-     "tail_direction_note": "repetition: the tail transcribes words the row already covers, its first matched reference token at 16 against the row last stored token at 20, so the read looped over the tail and n counts a repeat"
+     "tail_direction_note": "repetition: the tail transcribes words the row already covers, its first matched reference token at 16 against the row last stored token at 20, so the read looped over the tail and n counts a repeat",
+     "tail_reference_check": {
+      "fraction_this_ayah": 0.62,
+      "fraction_next_ayah": 0.0,
+      "fraction_best_other_ayah_in_surah": 0.12,
+      "classification": "this ayah",
+      "instrument": "the tail transcription tokenised and matched against tools/text_tokens.json: this ayah, the next ayah, and every other ayah of the same surah"
+     },
+     "tail_consequence": "no duplicate in the audio and the tail repeats words the row already counts: the surplus is a read loop, so n overcounts by the repeated stretch where that stretch was counted"
     },
     "64": {
      "heard_words": 33,
@@ -1559,7 +1567,15 @@
       "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
      },
      "tail_direction": "repetition",
-     "tail_direction_note": "repetition: the tail transcribes words the row already covers, its first matched reference token at 16 against the row last stored token at 20, so the read looped over the tail and n counts a repeat"
+     "tail_direction_note": "repetition: the tail transcribes words the row already covers, its first matched reference token at 16 against the row last stored token at 20, so the read looped over the tail and n counts a repeat",
+     "tail_reference_check": {
+      "fraction_this_ayah": 0.62,
+      "fraction_next_ayah": 0.0,
+      "fraction_best_other_ayah_in_surah": 0.12,
+      "classification": "this ayah",
+      "instrument": "the tail transcription tokenised and matched against tools/text_tokens.json: this ayah, the next ayah, and every other ayah of the same surah"
+     },
+     "tail_consequence": "no duplicate in the audio and the tail repeats words the row already counts: the surplus is a read loop, so n overcounts by the repeated stretch where that stretch was counted"
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately.",
@@ -1746,7 +1762,15 @@
       "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
      },
      "tail_direction": "undetermined",
-     "tail_direction_note": "undetermined: the tail transcription could not be placed against the reference, or the row records no last stored token"
+     "tail_direction_note": "undetermined: the tail transcription could not be placed against the reference, or the row records no last stored token",
+     "tail_reference_check": {
+      "fraction_this_ayah": 0.0,
+      "fraction_next_ayah": 0.0,
+      "fraction_best_other_ayah_in_surah": 0.0,
+      "classification": "nothing in the reference",
+      "instrument": "the tail transcription tokenised and matched against tools/text_tokens.json: this ayah, the next ayah, and every other ayah of the same surah"
+     },
+     "tail_consequence": "the reader produced text that is in no ayah: a hallucination, so n rests on invented text and the row goes on the queue as such"
     },
     "64": {
      "heard_words": 29,
