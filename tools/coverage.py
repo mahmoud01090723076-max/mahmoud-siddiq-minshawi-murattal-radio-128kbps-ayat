@@ -1359,11 +1359,38 @@ def gate(repo):
              len(_named_nosha),
              (': ' + ', '.join(_named_nosha[:8])) if _named_nosha else ''))
 
-    # exit 32, the owner's seam test (README 129), as three lines and no verdict. The tree stores counts, not
-    # heard words, so this screen cannot prove a defect: it separates the pairs worth a windowed read from the
-    # pairs where the neighbour's own count already answers the question. A could-not-check is not a pass.
-    _cand, _clean, _cnc = [], [], []
-    _SPLIT = ('split', 'fused', 'fusion', 'hamza', 'opening', 'head')
+    # exit 32, the owner's seam test (README 129), as three lines and no verdict. The first version of this
+    # screen asked only whether the next file's count ran at or above its own reference, which is a count
+    # screen and not the test: a seam test that matches substrings convicts the corpus for containing the
+    # letters it is looking for - wG's first pass found الم inside المصير at the end of 024042 and called it a
+    # defect, and المصير is that file's own last word. So a candidate here needs the MISSING WORD at the
+    # neighbour's head as a whole token, or a consonant-skeleton prefix of three letters or more, and nothing
+    # shorter. Everything else with a readable neighbour is a clean seam; no neighbour edge read is
+    # could-not-check, and a could-not-check is not a pass.
+    import re as _rx2
+
+    def _skel(w):
+        t = _rx2.sub('[\u0610-\u061A\u064B-\u065F\u06D6-\u06ED\u0640]', '', str(w or ''))
+        for a_, b_ in (('\u0623', '\u0627'), ('\u0625', '\u0627'), ('\u0622', '\u0627'),
+                       ('\u0671', '\u0627'), ('\u0649', '\u064A'), ('\u0629', '\u0647'),
+                       ('\u0621', '')):
+            t = t.replace(a_, b_)
+        return t
+
+    def _head_matches(missing, head):
+        """Whole token first, then a shared consonant skeleton of three letters or more. Never a substring."""
+        m, h = _skel(missing), _skel(head)
+        if not m or not h:
+            return False
+        if m == h:
+            return True
+        # a word split by the seam leaves a FRAGMENT of itself at the head of the next file, so the head must
+        # be a proper prefix of the missing word. The other direction is the trap wG hit: a three-letter
+        # definite article would convict every word that begins with it - الم against المصير is not a defect,
+        # المصير with only الم at the next file's head is.
+        return len(h) >= 3 and len(h) < len(m) and m.startswith(h)
+
+    _cand, _clean, _cnc, _count_screen = [], [], [], 0
     for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
         d = json.load(open(tbl))
         if d.get('retired'):
@@ -1375,7 +1402,8 @@ def gate(repo):
                 k_ = (int(f[:3]), int(f[3:6]))
             except (ValueError, IndexError):
                 continue
-            ref_n = len(ay.get(k_) or [])
+            toks = ay.get(k_) or []
+            ref_n = len(toks)
             if not ref_n:
                 continue
             nxt = rows[i + 1] if i + 1 < len(rows) else None
@@ -1394,35 +1422,57 @@ def gate(repo):
                     continue
                 nb = row_block(nxt, ed)
                 nf = str(nxt.get('file') or '')
-                try:
-                    nk = (int(nf[:3]), int(nf[3:6]))
-                except (ValueError, IndexError):
-                    nk = None
-                nref = len(ay.get(nk) or []) if nk else 0
-                ncnt = (nb.get('n') if isinstance(nb, dict) and nb.get('n') is not None
-                        else (nb.get('heard_words') if isinstance(nb, dict) else None))
-                head = ' '.join(str(nxt.get(k) or '') for k in ('head_class', 'class', 'classification')).lower()
-                if not isinstance(ncnt, int) or not nref:
-                    _cnc.append((os.path.basename(tbl), f, ed, 'neighbour has no usable count or reference'))
-                elif ncnt > nref or any(w in head for w in _SPLIT):
+                if not isinstance(nb, dict):
+                    _cnc.append((os.path.basename(tbl), f, ed, 'neighbour has no %s block' % ed))
+                    continue
+                head = nb.get('first_heard')
+                head_ref = nb.get('first_expected')
+                missing = toks[-1] if isinstance(toks, list) and toks else None
+                if not head:
+                    _cnc.append((os.path.basename(tbl), f, ed,
+                                 'neighbour %s has no first heard word, so there is no head to test' % nf))
+                    continue
+                ncnt = nb.get('n') if nb.get('n') is not None else nb.get('heard_words')
+                nref_n = len(ay.get((int(nf[:3]), int(nf[3:6]))) or []) if nf[:6].isdigit() else 0
+                if isinstance(ncnt, int) and nref_n and ncnt > nref_n:
+                    _count_screen += 1
+                if missing and _head_matches(missing, head):
                     _cand.append((os.path.basename(tbl), f, ed,
-                                  '%s counts %d of %d, next %s counts %d of %d%s'
-                                  % (f, cnt, ref_n, nf, ncnt, nref, (' head ' + head.strip()) if head.strip() else '')))
-                else:
+                                  'missing %s sits at the head of %s as %s' % (missing, nf, head)))
+                elif head_ref and _head_matches(head_ref, head):
                     _clean.append((os.path.basename(tbl), f, ed,
-                                   '%s counts %d of %d, next %s counts %d of %d' % (f, cnt, ref_n, nf, ncnt, nref)))
-    print('GATE exit 32 seam candidates: %d short row-edition(s) whose next file runs at or above its own '
-          'reference count or carries a split/fusion head, so the missing part may sit at the neighbour head - '
-          'a pair for a windowed read, not a defect' % len(_cand))
+                                   'next %s opens on its own first word %s (heard %s)' % (nf, head_ref, head)))
+                else:
+                    _cnc.append((os.path.basename(tbl), f, ed,
+                                 'next %s opens on %s where its reference opens on %s - neither the missing word nor its own'
+                                 % (nf, head, head_ref)))
+    print('GATE exit 32 seam candidates: %d short row-edition(s) where the missing word sits at the neighbour head as a '
+          'whole token, or where the head is a proper prefix of the missing word of 3+ letters - a pair for a '
+          'windowed read, not a defect' % len(_cand))
     for x in _cand[:8]:
         print('   %-24s %s [%s] %s' % x)
-    print('GATE exit 32 clean seams: %d short row-edition(s) whose next file is on-count or short itself, so '
+    print('GATE exit 32 clean seams: %d short row-edition(s) whose next file opens on its own reference first word, so '
           'nothing is missing and the finding is the reader' % len(_clean))
     for x in _clean[:5]:
         print('   %-24s %s [%s] %s' % x)
     print('GATE exit 32 could-not-check: %d pair(s) this screen cannot answer' % len(_cnc))
     for x in _cnc[:8]:
         print('   %-24s %s [%s] %s' % x)
+    # a check that cannot fire is not a check: wG's substring case must come out FALSE, a word genuinely at the
+    # neighbour's head must come out TRUE, and a two-letter overlap must not count as a match.
+    _st = [('\u0627\u0644\u0645\u0635\u064A\u0631', '\u0627\u0644\u0645', True),
+           ('\u0627\u0644\u0645', '\u0627\u0644\u0645\u0635\u064A\u0631', False),
+           ('\u0627\u0644\u0645', '\u0627\u0644\u0645', True),
+           ('\u0642\u0627\u0644\u0648\u0627', '\u0642\u0627\u0644', True),
+           ('\u0645\u0646', '\u0645\u0646\u0627', False)]
+    _bad = [w for w, h, want in _st if _head_matches(w, h) != want]
+    if _bad:
+        print('GATE FAIL exit 32 self-test: %d case(s) wrong, so the whole-token rule is not what this line says '
+              'it is: %s' % (len(_bad), ', '.join(_bad)))
+        rc = rc or 32
+    else:
+        print('GATE ok exit 32 self-test: a substring is not a head match (wG case), a word at the head is, a '
+              'three-letter prefix is, and a two-letter overlap is not (%d case(s))' % len(_st))
     # order decides and score only confirms: a matcher that resolves by best score can take a later
     # occurrence of a repeated ayah and jump. This screen reads start_s within one master; it cannot catch
     # a jump whose cuts were re-timed afterwards, which is why it is a screen and not a proof.
