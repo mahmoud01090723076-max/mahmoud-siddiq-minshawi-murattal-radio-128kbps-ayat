@@ -294,3 +294,28 @@ The masters are 48000 Hz from misrquran.gov.eg.
     legal_head are not in question, because their heads were confirmed by the thing that would have
     caught a fragment; rows that failed it before the change are a candidate class of false failures,
     with 012 and 049 as the first two members. Do not re-read the build on this.
+
+61. A repeated phrase in a transcript is not by itself a fault. The Egyptian Quran Radio broadcast
+    repeats phrases as part of the recitation: 022005 carries "فانا خلقناكم" at 10 s and 15 s and
+    "ثم نخرجكم طفلا" at 60 s and 65 s, 022025 carries one phrase three times at 5, 15 and 30 s,
+    022015 ends on the broadcast's own "ايه ايه ايه". Those rows stay and their counts are correct.
+    Duplication is evidence of a loop only when the file's audio cannot hold the repeat, and that is
+    established by the energy pass or by arithmetic, never by the duplicate alone. wH's 025018,
+    025020 and 027007 still clear as read faults, but on the arithmetic - a recorded -11.78 on a
+    31.475 s file implies a word at 43.26 s - not on the duplication. The natural reading of a
+    doubled phrase is the wrong one in this corpus.
+62. A download that completes with exit status 0 is not a complete download. The check is a
+    fingerprint of the failure: a size or duration that recurs across different items is a transfer
+    cap, not a glitch, and it belongs at the point of fetch, before any work is done from the file.
+    w13's audit of 12 Mansour masters found three truncated, two of them landing at 22,544,384 bytes
+    and 1409.0 s on different parts, and every one of them decoded fine and yielded rows that looked
+    perfect: "any worker cutting from ungated downloads is running roughly a one in four chance per
+    part, and the rows look perfect." So a master without a recorded verification against its
+    catalogue duration and byte size is unverified provenance, however clean the rows cut from it
+    look - the screenable-versus-measured distinction applied one layer down.
+63. Staleness is a merge hazard the gate cannot see. On 2026-12-07 wG's five branches were between
+    48 and 143 commits behind current main after one night of work, and a stale branch merged
+    cleanly can restore an older value of a row another worker has since corrected: the merge
+    succeeds, the gate passes, and the correction is gone. Rebase before merge, oldest first, and
+    diff the rebased branch against main on the corrected rows specifically rather than only on the
+    branch's own delta.
