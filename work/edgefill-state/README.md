@@ -199,3 +199,33 @@ README about the regrade can be reproduced from the transcripts without dependin
 field. The per-row grade fields the first version of the reader wrote are stripped from the spot files
 for exactly that reason: a field that its own transcript does not reproduce looks like evidence and is
 not, and a field nobody should read is better absent than labelled.
+
+## The rule-151 regrade of the seven other-lane tables, closed
+All 153 cleared row-editions read from the delivered files, both ladders applied to the same transcript,
+so the only difference between them is the form and never the read. Per table - rows read, edge grades
+moved, pass-line crossings, verdict movements:
+
+  spans_022            52   13   1   0
+  spans_043_part56     24   10   3   2
+  spans_044            16    6   2   2
+  spans_045             6    0   0   0
+  spans_045_part56     18    2   2   2
+  spans_046            25    6   2   0
+  spans_047            12    3   0   0
+  total               153   40  10   6
+
+Six verdict movements, three files, two classes and nothing new: 043087 in both editions on the split
+with the hamza seat written as an alef (the 039038 case), and 044001 and 045001 in both editions on the
+muqatta'at letter names of حم (rule 152 in its two-condition form). Zero downward, which as stated above
+is a guard on the implementation and not a measurement.
+
+Two cautions this regrade earned, both of which will recur. First, the vowel test has to read the raw
+reference word before normalisation: our normaliser strips every mark, so a normalised word looks valid
+and has silently destroyed the evidence. Any class that needs to know what marks a word carried hits
+this, and hits it silently. Second, a decision made in two places will disagree: the rule-152 fix went
+into the writer first and the aggregator kept its own copy, so the aggregate was wrong until both were
+passed the rule. One rule, one implementation, and the aggregator calls it rather than re-deriving it.
+
+The spot files hold the transcript and the table's own verdict, nothing else. Every number above comes
+from spotagg.py recomputing both ladders from those transcripts on each run, so the regrade is
+reproducible from the transcripts alone and depends on no stored grade field.
