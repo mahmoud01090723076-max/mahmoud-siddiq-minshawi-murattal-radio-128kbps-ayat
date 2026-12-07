@@ -433,6 +433,7 @@ def citation_in_fields(b):
 _BL = {}
 _GATE_DONE = False
 _ACCOUNTED = set()
+_EVAL = {}
 _OUT = None
 
 
@@ -1055,6 +1056,54 @@ def edition_digest_read(repo):
         if line.startswith('sha256 '):
             return line.split()[1]
     return None
+
+
+def edition_digest_shape(repo):
+    """Which shape the committed digest has, read from the history rather than taken on a lane's word.
+
+    A wide change cannot put the digest in the same commit as every table it touched without breaking
+    one-path-per-commit, so two shapes are allowed: the digest in the commit that changed the shared field, or a
+    digest-only commit that is its immediate child. A digest two or more commits later is a lag, because between the
+    change and the digest the tree says one thing and the record another. A digest that did not exist before its own
+    commit cannot lag anything, and is recorded as introduced.
+    """
+    import subprocess
+
+    def git(*a):
+        r = subprocess.run(['git', '-C', repo] + list(a), capture_output=True, text=True)
+        return r.stdout.strip() if r.returncode == 0 else None
+
+    dig_path = 'work/.edition-shared.sha256'
+    d = git('log', '-1', '--format=%H', '--', dig_path)
+    if not d:
+        return 'could-not-check', 'could-not-check: no commit in this history touches %s' % dig_path
+    parent = git('rev-parse', '%s^' % d)
+    if not parent:
+        return 'could-not-check', 'could-not-check: %s has no parent in this history' % d[:12]
+    had = git('ls-tree', '--name-only', parent, dig_path)
+
+    def shared_in(a, b):
+        out = []
+        for f in (git('diff', '--name-only', a, b) or '').splitlines():
+            f = f.strip()
+            name = os.path.basename(f)
+            if f.startswith('work/') and not name.startswith('.') and not name.startswith(PER_EDITION_FILES):
+                out.append(f)
+        return out
+
+    if not had:
+        return 'introduced', 'introduced at %s, the first commit to carry it' % d[:12]
+    in_d = shared_in(parent, d)
+    if in_d:
+        return 'same commit', '%s carries the digest and the shared change together (%d path(s))' % (
+            d[:12], len(in_d))
+    prev = git('rev-parse', '%s^' % parent)
+    in_parent = shared_in(prev, parent) if prev else []
+    if in_parent:
+        return 'child commit', '%s is the immediate child of %s, which changed %d shared path(s)' % (
+            d[:12], parent[:12], len(in_parent))
+    return 'lag', ('%s carries the digest, its parent %s changed no shared field, and neither did the commit '
+                   'before it, so the digest answers a change two or more commits back' % (d[:12], parent[:12]))
 
 
 def edition_digest_write(repo):
@@ -2736,6 +2785,7 @@ def gate(repo):
           'more than 1.5 s before the end of the audio with no windowed recovery recorded; %d close within '
           '1.5 s; %d record no tail_gap at all (could-not-check, not a pass)'
           % (_baseline_word(38, len(_tail_bad))[0], len(_tail_bad), _tail_ok, _tail_nogap))
+    _EVAL[38] = len(_tail_bad) + _tail_ok + _tail_nogap
     if _tail_bad:
         print('   migration: %d row-edition(s) would move from a positive verdict to unexamined until a pass '
               'that reaches the end gives them a count' % len(_tail_bad))
@@ -2754,6 +2804,7 @@ def gate(repo):
           'the ayah with a whole-file pass only, so words were missed mid-file and the count is a floor; %d '
           'short rows record a chunked or windowed pass; %d are not short'
           % (_baseline_word(39, len(_int_bad))[0], len(_int_bad), _int_ok, _int_noread))
+    _EVAL[39] = len(_int_bad) + _int_ok + _int_noread
     if _int_bad:
         print('   migration: %d row-edition(s) would move to unexamined until a chunked pass covers the middle'
               % len(_int_bad))
@@ -2765,7 +2816,7 @@ def gate(repo):
     # "unknown" in its transcript field has not told the gate what produced the count, so the count cannot be
     # read as a claim about the audio. The rows are counted and left red; nothing is migrated to satisfy this,
     # because a row whose method is missing needs its method recorded, not its verdict changed.
-    _meth_unknown, _meth_pos = [], 0
+    _meth_unknown, _meth_pos, _meth_seen = [], 0, 0
     for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
         d40 = json.load(open(tbl))
         if d40.get('retired'):
@@ -2775,11 +2826,13 @@ def gate(repo):
                 b40 = row_block(r40, ed)
                 if not isinstance(b40, dict) or not b40:
                     continue
+                _meth_seen += 1
                 t40 = b40.get('transcript')
                 if isinstance(t40, str) and t40.strip().lower() == 'unknown':
                     _meth_unknown.append((os.path.basename(tbl), r40.get('file'), ed, b40.get('verdict')))
                     if b40.get('verdict') in GOOD_SET:
                         _meth_pos += 1
+    _EVAL[40] = _meth_seen
     print('GATE %s exit 40: read method not recorded - %d row-edition(s) name "unknown" as the method that '
           'produced their count; %d of them carry a positive verdict, %d carry no positive verdict and are '
           'could-not-check provenance' % (_baseline_word(40, len(_meth_unknown))[0], len(_meth_unknown), _meth_pos,
@@ -2822,6 +2875,7 @@ def gate(repo):
                     if _n47['128'][1] != _n47['64'][1]:
                         _dis47.append((os.path.basename(_t47), _r47.get('file'),
                                        _n47['128'][1], _n47['64'][1]))
+    _EVAL[47] = _both47 + len(_mix47)
     _w47, _det47 = _baseline_word(47, len(_dis47))
     print('GATE %s exit 47: %d row(s) where the two editions read the same audio and disagree on n, of %d row(s) '
           'carrying a count in both editions (%.1f per cent) - a work queue, not a defect: %s'
@@ -3666,6 +3720,7 @@ def gate(repo):
     else:
         print('GATE ok no verdict changed without a new read')
     _dig, _ndig = edition_shared_digest(repo)
+    _shape, _shdetail = edition_digest_shape(repo)
     _committed = edition_digest_read(repo)
     if _committed is None:
         print('GATE FAIL exit 46: work/.edition-shared.sha256 is missing or carries no sha256 line, so a change to a '
@@ -3677,9 +3732,14 @@ def gate(repo):
               'rewrite the digest in the same commit, so a one-edition change cannot be committed quietly'
               % (_dig[:16], _committed[:16]))
         rc = _fail(46, rc)
+    elif _shape == 'lag':
+        print('GATE FAIL exit 46: the committed digest lags the tree - %s. A digest belongs in the commit that '
+              'changed the shared field, or in a digest-only commit that is its immediate child; anything later '
+              'leaves a window in which the tree says one thing and the record another' % _shdetail)
+        rc = _fail(46, rc)
     else:
-        print('GATE ok exit 46: the shared fields of %d work file(s) match the committed digest %s'
-              % (_ndig, _dig[:16]))
+        print('GATE ok exit 46: the shared fields of %d work file(s) match the committed digest %s, shape: %s'
+              % (_ndig, _dig[:16], _shdetail))
     _rat = baseline_ratchet(_BL)
     if _rat:
         print('GATE FAIL exit 44: %d baseline(s) are not a ratchet - %s'
@@ -3693,14 +3753,25 @@ def gate(repo):
     _baselined = set(int(k) for k in (_BL or {}) if str(k).isdigit())
     _announced = _announced_set()
     _missing = sorted(c for c in _baselined if c not in _announced)
+    _shrunk = []
+    for _c45 in sorted(_baselined):
+        _fl = ((_BL or {}).get(str(_c45)) or {}).get('evaluated')
+        if isinstance(_fl, int) and _c45 in _EVAL and _EVAL[_c45] < _fl:
+            _shrunk.append('%d ran over %d row-edition(s) against a floor of %d' % (_c45, _EVAL[_c45], _fl))
+    if _shrunk:
+        print('GATE FAIL exit 45: %d baselined block(s) stopped early - fewer rows than the floor recorded with '
+              'their baseline, which reads as clean from outside: %s' % (len(_shrunk), '; '.join(_shrunk)))
+        rc = _fail(45, rc)
     _silent = sorted(_known - _announced)
     if _missing:
         print('GATE FAIL exit 45: %d code(s) carry a baseline and reported no verdict this run (%s) - a block that '
               'stopped running leaves its baseline silently unenforced' % (len(_missing), ', '.join(map(str, _missing))))
         rc = _fail(45, rc)
-    else:
+    elif not _shrunk:
         print('GATE ok exit 45: every one of the %d baselined code(s) reported a verdict this run, fired or '
-              'satisfied at its baseline' % len(_baselined))
+              'satisfied at its baseline, and none ran over fewer rows than the floor recorded with it: %s'
+              % (len(_baselined),
+                 ', '.join('%d %d' % (c, _EVAL[c]) for c in sorted(_EVAL)) or 'no population recorded'))
     _ran(45)
     print('GATE ok exit 43: the gate function reached its end, so no code is unknown for having been skipped')
     _ran(43)
