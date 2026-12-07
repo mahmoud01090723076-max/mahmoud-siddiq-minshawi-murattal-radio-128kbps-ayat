@@ -2331,7 +2331,15 @@
       "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
      },
      "tail_direction": "undetermined",
-     "tail_direction_note": "undetermined: the tail transcription could not be placed against the reference, or the row records no last stored token"
+     "tail_direction_note": "undetermined: the tail transcription could not be placed against the reference, or the row records no last stored token",
+     "tail_reference_check": {
+      "fraction_this_ayah": 0.8,
+      "fraction_next_ayah": 0.0,
+      "fraction_best_other_ayah_in_surah": 0.6,
+      "classification": "this ayah",
+      "instrument": "the tail transcription tokenised and matched against tools/text_tokens.json: this ayah, the next ayah, and every other ayah of the same surah"
+     },
+     "tail_consequence": "undetermined: neither the direction nor the reference check places this tail"
     },
     "64": {
      "read": true,
@@ -2383,7 +2391,15 @@
       "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
      },
      "tail_direction": "undetermined",
-     "tail_direction_note": "undetermined: the tail transcription could not be placed against the reference, or the row records no last stored token"
+     "tail_direction_note": "undetermined: the tail transcription could not be placed against the reference, or the row records no last stored token",
+     "tail_reference_check": {
+      "fraction_this_ayah": 0.8,
+      "fraction_next_ayah": 0.0,
+      "fraction_best_other_ayah_in_surah": 0.6,
+      "classification": "this ayah",
+      "instrument": "the tail transcription tokenised and matched against tools/text_tokens.json: this ayah, the next ayah, and every other ayah of the same surah"
+     },
+     "tail_consequence": "undetermined: neither the direction nor the reference check places this tail"
     }
    }
   },
