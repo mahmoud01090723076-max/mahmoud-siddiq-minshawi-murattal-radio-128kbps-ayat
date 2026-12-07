@@ -1187,3 +1187,41 @@ The 10 ms junction sweep, the sweeper's own join measurement at 10 ms across all
 joins, 27 part boundaries verified individually, 0 defects), and the per-surah gate runs agree
 number for number on 003 and 023. Different code, different authors, same answer. That agreement,
 not the sweep's own green line, is why a clean seam run is taken as evidence.
+
+## Failure modes that must be loud
+
+A script that cannot find its input fails loudly, or writes a value that cannot be
+mistaken for a measurement. Null with no note is the one thing it must never write
+quietly. wB's 003 record carried `tail_gap: null` on all 402 reads while the report
+said measured, because the script opened its read files by relative path from inside
+the clone, found nothing, and said nothing. `--require-reads` and the ledger's exit 2
+exist for the same reason: an instrument that cannot fail is not an instrument.
+
+A record branch states the base sha it was cut from in its first line, and the gate
+checks that base against main before reading the diff. A branch built on a stale base
+can be schema-correct and still wrong for the tree it lands on.
+
+## The sweep ledger
+
+`work/sweep_ledger.json` records every join sweep as a fact in the tree instead of a
+claim in a message. One entry per surah per edition, appended, never rewritten; a
+re-sweep is a new entry, because a ledger that overwrites cannot show a regression.
+
+Required fields: `surah, edition, tree_sha, span_sha, instrument, joins_total,
+joins_measured, part_boundaries_excluded, hard, thin, nearby, adjudicated[],
+verdict, measured_at, measured_by`.
+
+- `tree_sha` is the commit whose audio was measured, not a branch tip and not main.
+- `span_sha` is sha256 of the span file at that tree. A span file that changed makes
+  the entry stale by definition and the surah reads unswept. This is the rule that
+  distinguishes "the audio moved" from "the record moved", which no message can.
+- `joins_measured` must equal `joins_total - part_boundaries_excluded`, or the entry
+  is refused. A seam skipped without saying so is the failure this project is about.
+- `nearby` entries need `adjudicated[]` with the numbers that decided them: cut gap
+  and level, better gap and offset, speech between, verdict, and one line why.
+- `verdict` is `swept`, `partial` or `failed`. There is no `ok`.
+
+Read it with `spangate.py --ledger work/sweep_ledger.json --repo . --tree <sha>`.
+It prints SWEPT / STALE / UNSWEPT per surah, exits 1 if any surah on that tree is
+unswept or stale or any entry is malformed, and exits 2 when the ledger is missing
+or unreadable - a missing ledger can never read as swept.
