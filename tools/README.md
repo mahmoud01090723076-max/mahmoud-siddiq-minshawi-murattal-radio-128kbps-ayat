@@ -1267,3 +1267,18 @@ REFUSED with exit 1 - but every git command in this environment runs with
 can fire for anyone. Do not spend an hour installing it. The rule lives in the merger's
 lane instead: run spangate yourself on every work/spans_*.json in the branch's diff
 against main, before the merge, and refuse anything but exit 0 with the self-test line.
+
+## The seam inside the next ayah's text
+
+The most dangerous defect of the night, because no instrument in this repo can see it.
+Five seams in surah 024 were placed inside the next ayah's text, all on the 0.45 grid,
+all clearing the score floor, every one with a measured quiet run sitting unused between
+the last block of one ayah and the first of the next. 024031 was cut 35 s short and ayah
+32 carried 35 s of ayah 31. The span table was well-formed, the shoulder header was
+clean, the score floor was satisfied, and the audio was wrong by half a minute.
+
+Signature: a seam inside the next ayah's text WITH a real quiet run between the two
+ayahs means the DP found a local low inside speech and preferred it to the true boundary.
+The score floor cannot catch it, the grid cannot catch it, spangate cannot catch it. Only
+a whole-file read of the assembled surah can. That is the argument for reading every file
+whole rather than sampling, and it belongs beside the shoulder rule.
