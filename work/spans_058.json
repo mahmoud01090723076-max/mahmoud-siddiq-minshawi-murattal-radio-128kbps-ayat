@@ -1057,7 +1057,8 @@
      "verdict": "cleared",
      "note": "058008.mp3 at 64k: whole-file count 42 against 38 expected, +4; the recogniser repeats \"ويتناجون بالاثم والعدوان\" twice. Last speech 65.68 s of 66.52 s.",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "count_basis": "the master repeats the phrase and the file carries both runs at the same offsets; the 5-token surplus is the repeat. This is a fact about the recording, not about the cut."
     }
    },
    "read_counts": {
@@ -2471,5 +2472,6 @@
    "flagged_note": "every flagged row carries its heard text and cause in read.64.note",
    "_source": "128k repo"
   }
- }
+ },
+ "master_repeat_note": "058008 at 64k carries a 5-token surplus over its 38-token ayah, and the surplus is a repeat the reciter made, not a reader fault and not an over-count of the cut: master 11483228 reads \"ويتناجون بالاثم والعدوان\" twice, 535.20-540.70 and 543.80-548.46, with 3.1 s of silence between the two runs, and the delivered file carries both runs at the same offsets. A screen that flags this row as an over-count must carry that sentence with it, or someone will re-cut a file that is correct. 053026 in spans_053 is the same shape: a phrase the master holds twice, faithfully cut, read as a surplus."
 }
