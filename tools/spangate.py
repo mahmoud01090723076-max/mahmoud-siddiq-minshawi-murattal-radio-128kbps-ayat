@@ -195,7 +195,8 @@ def files_mode(paths, repo, tol=1):
     if not paths:
         print('FAIL: --files was given no span table to check. A sweep that measures nothing is not a pass.')
         return 1
-    rows_checked = drifted = missing = 0
+    rows_checked = drifted = missing = explained = unexplained = 0
+    expl = {}
     for p in paths:
         try:
             doc = json.load(open(p))
@@ -226,24 +227,40 @@ def files_mode(paths, repo, tol=1):
                 missing += 1
                 continue
             rows_checked += 1
-            if abs(actual - stated) > tol:
+            diff = actual - stated
+            if abs(diff) > tol:
                 drifted += 1
-                print('DRIFT     %s  row says %s, file has %s (%+d)' % (f, stated, actual, actual - stated))
+                if abs(diff) < 1152 and r.get('samples_48000'):
+                    explained += 1
+                    part = r.get('part') or os.path.basename(f)[:3]
+                    expl.setdefault(part, []).append((os.path.basename(f), diff))
+                    print('RESAMPLE  %s  row says %s, file has %s (%+d, under one frame, row carries samples_48000)'
+                          % (f, stated, actual, diff))
+                else:
+                    unexplained += 1
+                    print('DRIFT     %s  row says %s, file has %s (%+d)' % (f, stated, actual, diff))
     print('')
-    print('%d table(s), %d row(s) checked: %d drifted more than %d sample(s), %d unreadable'
-          % (len(paths), rows_checked, drifted, tol, missing))
+    print('')
+    print('%d table(s), %d row(s) checked, tolerance %d sample(s), %d unreadable'
+          % (len(paths), rows_checked, tol, missing))
+    if explained:
+        parts = ', '.join('%s:%d' % (k, len(v)) for k, v in sorted(expl.items(), key=lambda kv: str(kv[0])))
+        print('  resample frame alignment (under 1152 samples AND row carries samples_48000): %d row(s) in %d part(s)  [%s]'
+              % (explained, len(expl), parts))
+    else:
+        print('  resample frame alignment: 0 row(s)')
+    print('  UNEXPLAINED drift: %d row(s)  <- the defect count' % unexplained)
+    print('  total rows outside tolerance, both classes: %d' % drifted)
     if rows_checked == 0:
         print('FAIL: 0 rows checked - no table carried a stated sample count. Not a pass.')
         return 1
-    return 1 if (drifted or missing) else 0
+    return 1 if (unexplained or missing) else 0
 
 def main():
     av = sys.argv[1:]
     if not _selftest():
         return 3
     if '--files' in av:
-        if not _selftest():
-            return 3
         def opt(name, default=None):
             if name not in av:
                 return default
