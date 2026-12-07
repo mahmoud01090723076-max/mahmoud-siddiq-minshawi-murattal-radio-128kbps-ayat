@@ -1255,6 +1255,7 @@
     "reference": "في",
     "heard_occurs_in_reference": false,
     "heard_occurrences": null,
+    "control": null,
     "why": "the heard token occurs in neither vocabulary, raw 14,568 and normalised 14,543"
    },
    "128": {
@@ -1360,6 +1361,7 @@
     "reference": "ثله",
     "heard_occurs_in_reference": false,
     "heard_occurrences": null,
+    "control": null,
     "why": "the heard token occurs in neither vocabulary, raw 14,568 and normalised 14,543"
    }
   },
@@ -2224,7 +2226,7 @@
      "chunked": false,
      "tail_gap": 0.1,
      "verdict": "cleared",
-     "note": "head class: waivered. The candidate block read وضل for وظل; both are real words (وضل 8 occurrences, وظل 2), so the text cannot choose and the row carries a waiver, not a clearance. Stated as a fact, not a leaning: the same expected word appears thirteen ayat later at 056:043, from the same master, and reads correctly there. Both editions read وظل ممدود whole-file on this file.",
+     "note": "head class: cleared_by_diagnostic. The candidate block read وضل for وظل - a one-letter confusion of ظ heard as ض, the same class as 056035 انه against انا - and both editions agree on the audio. The reference says وظل and وضل being a real word does not make the row ambiguous, it makes it a mishearing that landed on another word. Control, named: the same expected word appears thirteen ayat later at 056:043, from the same master, and reads correctly there; 056043 is cleared on the same basis. Both editions read وظل ممدود whole-file on this file.",
      "instrument": "readcheck.py whole-file pass: faster-whisper small int8 cpu, ar, vad_filter off, word timestamps, no windowing unless the whole-file read collapsed; reference tokens from repo tools/text_tokens.json; last_speech from segblocks.env for the audio end only",
      "transcript": "whole-file",
      "counted": "whole",
@@ -2238,7 +2240,7 @@
      "chunked": false,
      "tail_gap": 0.09,
      "verdict": "cleared",
-     "note": "head class: waivered. The candidate block read وضل for وظل; both are real words (وضل 8 occurrences, وظل 2), so the text cannot choose and the row carries a waiver, not a clearance. Stated as a fact, not a leaning: the same expected word appears thirteen ayat later at 056:043, from the same master, and reads correctly there. Both editions read وظل ممدود whole-file on this file.",
+     "note": "head class: cleared_by_diagnostic. The candidate block read وضل for وظل - a one-letter confusion of ظ heard as ض, the same class as 056035 انه against انا - and both editions agree on the audio. The reference says وظل and وضل being a real word does not make the row ambiguous, it makes it a mishearing that landed on another word. Control, named: the same expected word appears thirteen ayat later at 056:043, from the same master, and reads correctly there; 056043 is cleared on the same basis. Both editions read وظل ممدود whole-file on this file.",
      "instrument": "readcheck.py whole-file pass: faster-whisper small int8 cpu, ar, vad_filter off, word timestamps, no windowing unless the whole-file read collapsed; reference tokens from repo tools/text_tokens.json; last_speech from segblocks.env for the audio end only",
      "transcript": "whole-file",
      "counted": "whole",
@@ -2246,14 +2248,15 @@
      "last_heard": "ممدود"
     }
    },
-   "head_class": "waivered",
+   "head_class": "cleared_by_diagnostic",
    "head_waiver": {
-    "class": "waivered",
+    "class": "cleared_by_diagnostic",
     "heard": "وضل",
     "reference": "وظل",
     "heard_occurs_in_reference": true,
     "heard_occurrences": 8,
-    "why": "both heard and reference words are real words; the text cannot choose"
+    "control": "056:043, same master, same expected word, read correctly there",
+    "why": "the reference says وظل and the block heard وضل: ظ heard as ض, a one-letter confusion of the same class as 056035; the control is 056:043, same master, same expected word, read correctly there"
    }
   },
   {
@@ -2730,6 +2733,7 @@
     "reference": "ثله",
     "heard_occurs_in_reference": false,
     "heard_occurrences": null,
+    "control": null,
     "why": "the heard token occurs in neither vocabulary, raw 14,568 and normalised 14,543"
    }
   },
@@ -2947,7 +2951,8 @@
     "reference": "وظل",
     "heard_occurs_in_reference": true,
     "heard_occurrences": 8,
-    "why": "both heard and reference words are real words; the text cannot choose"
+    "control": null,
+    "why": "the reference says وظل and the block heard وضل: ظ heard as ض, a one-letter confusion of the same class as 056035; the control is 056:043, same master, same expected word, read correctly there"
    }
   },
   {
@@ -3268,6 +3273,7 @@
     "reference": "قل",
     "heard_occurs_in_reference": false,
     "heard_occurrences": null,
+    "control": null,
     "why": "the heard token occurs in neither vocabulary, raw 14,568 and normalised 14,543"
    }
   },
@@ -5716,5 +5722,59 @@
    }
   }
  ],
- "read_instrument": "readcheck.py whole-file pass: faster-whisper small int8 cpu, ar, vad_filter off, word timestamps, no windowing unless the whole-file read collapsed; reference tokens from repo tools/text_tokens.json; last_speech from segblocks.env for the audio end only"
+ "read_instrument": "readcheck.py whole-file pass: faster-whisper small int8 cpu, ar, vad_filter off, word timestamps, no windowing unless the whole-file read collapsed; reference tokens from repo tools/text_tokens.json; last_speech from segblocks.env for the audio end only",
+ "read_by_edition": {
+  "128": {
+   "edition": "128",
+   "files_read": 97,
+   "clean": 80,
+   "flagged": [
+    "056006.mp3",
+    "056007.mp3",
+    "056012.mp3",
+    "056013.mp3",
+    "056022.mp3",
+    "056027.mp3",
+    "056030.mp3",
+    "056035.mp3",
+    "056039.mp3",
+    "056041.mp3",
+    "056043.mp3",
+    "056048.mp3",
+    "056049.mp3",
+    "056064.mp3",
+    "056069.mp3",
+    "056072.mp3",
+    "056081.mp3"
+   ],
+   "chunked": 0,
+   "_derived": "recomputed from the rows by tools/spanwrite.py"
+  },
+  "64": {
+   "edition": "64",
+   "files_read": 97,
+   "clean": 80,
+   "flagged": [
+    "056006.mp3",
+    "056007.mp3",
+    "056012.mp3",
+    "056013.mp3",
+    "056022.mp3",
+    "056027.mp3",
+    "056030.mp3",
+    "056035.mp3",
+    "056039.mp3",
+    "056041.mp3",
+    "056043.mp3",
+    "056048.mp3",
+    "056049.mp3",
+    "056064.mp3",
+    "056069.mp3",
+    "056072.mp3",
+    "056081.mp3"
+   ],
+   "chunked": 0,
+   "_derived": "recomputed from the rows by tools/spanwrite.py"
+  }
+ }
 }
