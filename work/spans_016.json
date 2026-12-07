@@ -2143,14 +2143,52 @@
     "ch": 2,
     "br": "128000",
     "samples": 2006550,
-    "delta": 0
+    "delta": 0,
+    "read": {
+     "n": 28,
+     "expected": 32,
+     "diff": -4,
+     "chunked": false,
+     "chunks": 0,
+     "tail_gap": 0.15,
+     "cover": 0.875,
+     "first_heard": "وقال",
+     "first_expected": "وقال",
+     "last_heard": "المبين",
+     "last_expected": "المبين",
+     "verdict": "cleared",
+     "note": "cleared: count 28 against 32 reference tokens (diff -4); first heard 'وقال' against 'وقال' (rung exact), last heard 'المبين' against 'المبين' (rung exact); pass: whole; candidate omitted word(s), spelling-normalised alignment, to be confirmed by tools/fusioncheck.py: اباؤنا من دونه من شي كذالك.",
+     "counted": "whole",
+     "tokens": ["وقال", "الذين", "اشركوا", "لو", "شا", "الله", "ما", "عبدنا", "من", "دونه", "من", "شي", "نحن", "ولا", "ابانا", "ولا", "حرمنا", "كذلك", "فعل", "الذين", "من", "قبلهم", "فهل", "علي", "الرسول", "الا", "البلاغ", "المبين"],
+     "dropped_tokens": 0,
+     "instrument": "tools/readcheck.py (chunked reader with the coverage guard) via write_exit20.py: faster-whisper small int8, whole-file pass first, then 30 s windows with 5 s overlap when the transcript stops more than 1.5 s before the end; tokens are coverage.py letter-filtered (two or more Arabic letters); expected count from tools/text_tokens.json[surah][ayah-1]"
+    }
    },
    "64": {
     "sr": "44100",
     "ch": 2,
     "br": "64000",
     "samples": 2006550,
-    "delta": 0
+    "delta": 0,
+    "read": {
+     "n": 28,
+     "expected": 32,
+     "diff": -4,
+     "chunked": false,
+     "chunks": 0,
+     "tail_gap": 0.15,
+     "cover": 0.875,
+     "first_heard": "وقال",
+     "first_expected": "وقال",
+     "last_heard": "المبين",
+     "last_expected": "المبين",
+     "verdict": "cleared",
+     "note": "cleared: count 28 against 32 reference tokens (diff -4); first heard 'وقال' against 'وقال' (rung exact), last heard 'المبين' against 'المبين' (rung exact); pass: whole; candidate omitted word(s), spelling-normalised alignment, to be confirmed by tools/fusioncheck.py: اباؤنا من دونه من شي كذالك.",
+     "counted": "whole",
+     "tokens": ["وقال", "الذين", "اشركوا", "لو", "شا", "الله", "ما", "عبدنا", "من", "دونه", "من", "شي", "نحن", "ولا", "ابانا", "ولا", "حرمنا", "كذلك", "فعل", "الذين", "من", "قبلهم", "فهل", "علي", "الرسول", "الا", "البلاغ", "المبين"],
+     "dropped_tokens": 0,
+     "instrument": "tools/readcheck.py (chunked reader with the coverage guard) via write_exit20.py: faster-whisper small int8, whole-file pass first, then 30 s windows with 5 s overlap when the transcript stops more than 1.5 s before the end; tokens are coverage.py letter-filtered (two or more Arabic letters); expected count from tools/text_tokens.json[surah][ayah-1]"
+    }
    },
    "read_counts": {
     "128": {
@@ -2189,7 +2227,47 @@
     }
    },
    "part": 30,
-   "master": "12169443"
+   "master": "12169443",
+   "read": {
+    "128": {
+     "n": 28,
+     "expected": 32,
+     "diff": -4,
+     "chunked": false,
+     "chunks": 0,
+     "tail_gap": 0.15,
+     "cover": 0.875,
+     "first_heard": "وقال",
+     "first_expected": "وقال",
+     "last_heard": "المبين",
+     "last_expected": "المبين",
+     "verdict": "cleared",
+     "note": "cleared: count 28 against 32 reference tokens (diff -4); first heard 'وقال' against 'وقال' (rung exact), last heard 'المبين' against 'المبين' (rung exact); pass: whole; candidate omitted word(s), spelling-normalised alignment, to be confirmed by tools/fusioncheck.py: اباؤنا من دونه من شي كذالك.",
+     "counted": "whole",
+     "tokens": ["وقال", "الذين", "اشركوا", "لو", "شا", "الله", "ما", "عبدنا", "من", "دونه", "من", "شي", "نحن", "ولا", "ابانا", "ولا", "حرمنا", "كذلك", "فعل", "الذين", "من", "قبلهم", "فهل", "علي", "الرسول", "الا", "البلاغ", "المبين"],
+     "dropped_tokens": 0,
+     "instrument": "tools/readcheck.py (chunked reader with the coverage guard) via write_exit20.py: faster-whisper small int8, whole-file pass first, then 30 s windows with 5 s overlap when the transcript stops more than 1.5 s before the end; tokens are coverage.py letter-filtered (two or more Arabic letters); expected count from tools/text_tokens.json[surah][ayah-1]"
+    },
+    "64": {
+     "n": 28,
+     "expected": 32,
+     "diff": -4,
+     "chunked": false,
+     "chunks": 0,
+     "tail_gap": 0.15,
+     "cover": 0.875,
+     "first_heard": "وقال",
+     "first_expected": "وقال",
+     "last_heard": "المبين",
+     "last_expected": "المبين",
+     "verdict": "cleared",
+     "note": "cleared: count 28 against 32 reference tokens (diff -4); first heard 'وقال' against 'وقال' (rung exact), last heard 'المبين' against 'المبين' (rung exact); pass: whole; candidate omitted word(s), spelling-normalised alignment, to be confirmed by tools/fusioncheck.py: اباؤنا من دونه من شي كذالك.",
+     "counted": "whole",
+     "tokens": ["وقال", "الذين", "اشركوا", "لو", "شا", "الله", "ما", "عبدنا", "من", "دونه", "من", "شي", "نحن", "ولا", "ابانا", "ولا", "حرمنا", "كذلك", "فعل", "الذين", "من", "قبلهم", "فهل", "علي", "الرسول", "الا", "البلاغ", "المبين"],
+     "dropped_tokens": 0,
+     "instrument": "tools/readcheck.py (chunked reader with the coverage guard) via write_exit20.py: faster-whisper small int8, whole-file pass first, then 30 s windows with 5 s overlap when the transcript stops more than 1.5 s before the end; tokens are coverage.py letter-filtered (two or more Arabic letters); expected count from tools/text_tokens.json[surah][ayah-1]"
+    }
+   }
   },
   {
    "file": "016036.mp3",
@@ -3583,14 +3661,52 @@
     "ch": 2,
     "br": "128000",
     "samples": 1068102,
-    "delta": 0
+    "delta": 0,
+    "read": {
+     "n": 15,
+     "expected": 19,
+     "diff": -4,
+     "chunked": false,
+     "chunks": 0,
+     "tail_gap": 0.11,
+     "cover": 0.789,
+     "first_heard": "يتواري",
+     "first_expected": "يتواريا",
+     "last_heard": "يحكمون",
+     "last_expected": "يحكمون",
+     "verdict": "cleared",
+     "note": "cleared: count 15 against 19 reference tokens (diff -4); first heard 'يتواري' against 'يتواريا' (rung skeleton), last heard 'يحكمون' against 'يحكمون' (rung exact); pass: whole; candidate fused pair(s), spelling-normalised alignment: سا+ما inside 'ساما'; candidate omitted word(s), spelling-normalised alignment, to be confirmed by tools/fusioncheck.py: يتواريا سو بشر عليا هون.",
+     "counted": "whole",
+     "tokens": ["يتواري", "من", "القوم", "من", "سؤماب", "الشربه", "ايمسكه", "عليهن", "ام", "يدسه", "في", "التراب", "الا", "ساما", "يحكمون"],
+     "dropped_tokens": 0,
+     "instrument": "tools/readcheck.py (chunked reader with the coverage guard) via write_exit20.py: faster-whisper small int8, whole-file pass first, then 30 s windows with 5 s overlap when the transcript stops more than 1.5 s before the end; tokens are coverage.py letter-filtered (two or more Arabic letters); expected count from tools/text_tokens.json[surah][ayah-1]"
+    }
    },
    "64": {
     "sr": "44100",
     "ch": 2,
     "br": "64000",
     "samples": 1068102,
-    "delta": 0
+    "delta": 0,
+    "read": {
+     "n": 15,
+     "expected": 19,
+     "diff": -4,
+     "chunked": false,
+     "chunks": 0,
+     "tail_gap": 0.09,
+     "cover": 0.789,
+     "first_heard": "يتواري",
+     "first_expected": "يتواريا",
+     "last_heard": "يحكمون",
+     "last_expected": "يحكمون",
+     "verdict": "cleared",
+     "note": "cleared: count 15 against 19 reference tokens (diff -4); first heard 'يتواري' against 'يتواريا' (rung skeleton), last heard 'يحكمون' against 'يحكمون' (rung exact); pass: whole; candidate fused pair(s), spelling-normalised alignment: سا+ما inside 'ساما'; candidate omitted word(s), spelling-normalised alignment, to be confirmed by tools/fusioncheck.py: يتواريا سو بشر عليا هون.",
+     "counted": "whole",
+     "tokens": ["يتواري", "من", "القوم", "من", "سؤماب", "الشربه", "ايمسكه", "عليهن", "ام", "يدسه", "في", "التراب", "الا", "ساما", "يحكمون"],
+     "dropped_tokens": 0,
+     "instrument": "tools/readcheck.py (chunked reader with the coverage guard) via write_exit20.py: faster-whisper small int8, whole-file pass first, then 30 s windows with 5 s overlap when the transcript stops more than 1.5 s before the end; tokens are coverage.py letter-filtered (two or more Arabic letters); expected count from tools/text_tokens.json[surah][ayah-1]"
+    }
    },
    "read_counts": {
     "128": {
@@ -3629,7 +3745,47 @@
     }
    },
    "part": 30,
-   "master": "12169443"
+   "master": "12169443",
+   "read": {
+    "128": {
+     "n": 15,
+     "expected": 19,
+     "diff": -4,
+     "chunked": false,
+     "chunks": 0,
+     "tail_gap": 0.11,
+     "cover": 0.789,
+     "first_heard": "يتواري",
+     "first_expected": "يتواريا",
+     "last_heard": "يحكمون",
+     "last_expected": "يحكمون",
+     "verdict": "cleared",
+     "note": "cleared: count 15 against 19 reference tokens (diff -4); first heard 'يتواري' against 'يتواريا' (rung skeleton), last heard 'يحكمون' against 'يحكمون' (rung exact); pass: whole; candidate fused pair(s), spelling-normalised alignment: سا+ما inside 'ساما'; candidate omitted word(s), spelling-normalised alignment, to be confirmed by tools/fusioncheck.py: يتواريا سو بشر عليا هون.",
+     "counted": "whole",
+     "tokens": ["يتواري", "من", "القوم", "من", "سؤماب", "الشربه", "ايمسكه", "عليهن", "ام", "يدسه", "في", "التراب", "الا", "ساما", "يحكمون"],
+     "dropped_tokens": 0,
+     "instrument": "tools/readcheck.py (chunked reader with the coverage guard) via write_exit20.py: faster-whisper small int8, whole-file pass first, then 30 s windows with 5 s overlap when the transcript stops more than 1.5 s before the end; tokens are coverage.py letter-filtered (two or more Arabic letters); expected count from tools/text_tokens.json[surah][ayah-1]"
+    },
+    "64": {
+     "n": 15,
+     "expected": 19,
+     "diff": -4,
+     "chunked": false,
+     "chunks": 0,
+     "tail_gap": 0.09,
+     "cover": 0.789,
+     "first_heard": "يتواري",
+     "first_expected": "يتواريا",
+     "last_heard": "يحكمون",
+     "last_expected": "يحكمون",
+     "verdict": "cleared",
+     "note": "cleared: count 15 against 19 reference tokens (diff -4); first heard 'يتواري' against 'يتواريا' (rung skeleton), last heard 'يحكمون' against 'يحكمون' (rung exact); pass: whole; candidate fused pair(s), spelling-normalised alignment: سا+ما inside 'ساما'; candidate omitted word(s), spelling-normalised alignment, to be confirmed by tools/fusioncheck.py: يتواريا سو بشر عليا هون.",
+     "counted": "whole",
+     "tokens": ["يتواري", "من", "القوم", "من", "سؤماب", "الشربه", "ايمسكه", "عليهن", "ام", "يدسه", "في", "التراب", "الا", "ساما", "يحكمون"],
+     "dropped_tokens": 0,
+     "instrument": "tools/readcheck.py (chunked reader with the coverage guard) via write_exit20.py: faster-whisper small int8, whole-file pass first, then 30 s windows with 5 s overlap when the transcript stops more than 1.5 s before the end; tokens are coverage.py letter-filtered (two or more Arabic letters); expected count from tools/text_tokens.json[surah][ayah-1]"
+    }
+   }
   },
   {
    "file": "016060.mp3",
