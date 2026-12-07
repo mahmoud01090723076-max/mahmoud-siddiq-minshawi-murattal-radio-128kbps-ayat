@@ -472,6 +472,18 @@ def baseline_ratchet(baselines):
     return bad
 
 
+def _announced_set():
+    """Codes that reported a verdict this run: a baseline word, a _ran call, a failure, or a line naming them."""
+    got = set(_ACCOUNTED) | set(_FAILED)
+    if _OUT is not None:
+        for _ln in _OUT.getvalue().splitlines():
+            _tk = _ln.split()
+            for _i in range(len(_tk) - 1):
+                if _tk[_i] == 'exit' and _tk[_i + 1].strip(':').isdigit():
+                    got.add(int(_tk[_i + 1].strip(':')))
+    return got
+
+
 def _ran(code):
     """Record that a block reached its verdict, whether or not the verdict was a failure."""
     _ACCOUNTED.add(code)
@@ -1423,11 +1435,13 @@ def gate(repo):
         print('GATE cannot compare clones: %s' % '; '.join(_parked))
     elif '--other' in sys.argv:
         other = sys.argv[sys.argv.index('--other') + 1]
+        _ran(5)
         try:
             o_counts = load_counts(other)
             o_rows, _ = load_rows(other)
             o_mp = json.load(open(os.path.join(other, 'tools', 'map.json')))
             c_other = closed_set(other, o_rows, o_mp, o_counts)
+            _ran(6)
             if c_other != c_now:
                 print('GATE FAIL the two clones disagree on the closed count: this repo %d, %s %d'
                       % (len(c_now), other, len(c_other)))
@@ -1686,6 +1700,7 @@ def gate(repo):
                     h = hashlib.sha256(open(path, 'rb').read()).hexdigest()
                     if h != want_sha:
                         bad_hash.append((r['file'], ed, 'sha ' + h[:16], want_sha[:16]))
+    _ran(8)
     if bad_hash:
         print('GATE FAIL %d file(s) do not match the sha256/size their row records (%d row-editions could not be checked: %d record no sha, %d name an edition this clone does not hold):' % (len(bad_hash), unchecked_nosha + unchecked_noed, unchecked_nosha, unchecked_noed))
         for k, ed, got, want in bad_hash[:20]:
@@ -1758,6 +1773,7 @@ def gate(repo):
             ni_lines.append('   %-24s [%s] %3d row-edition(s), block counts %s' % (name, ed, ni[ed], shape))
             ni_tot[ed] += ni[ed]
     n_ni = ni_tot['128'] + ni_tot['64']
+    _ran(18)
     if n_ni:
         print('GATE FAIL exit 18: %d row-edition(s) carry a per-row count but no named instrument '
               '(%d at 128 + %d at 64); a count is evidence a read happened, an instrument is metadata:'
@@ -1770,6 +1786,7 @@ def gate(repo):
     # measured is not making a false claim. The marker is refused where a token list exists, and the counts
     # print on every run, green included, so the number can never read as a pass.
     n_inh = vs['inherited']
+    _ran(13)
     if vs['refused_inherited']:
         print('GATE FAIL exit 13b: %d row-edition(s) marked inherited while carrying a token list - they could '
               'have been measured, so the marker is refused:' % len(vs['refused_inherited']))
@@ -1828,12 +1845,14 @@ def gate(repo):
           '(%d at 128 + %d at 64), all counted in the hollow class above; %d more carry a stamp and no '
           'count under a verdict that asserts nothing (unexamined)'
           % (sum(no_n.values()), no_n['128'], no_n['64'], sum(no_n_unexam.values())))
+    _ran(22)
     if sum(no_n.values()) != n_h:
         print('GATE FAIL internal: %d stamp-with-no-count row-edition(s) are not in the hollow class - the '
               'gate disagrees with itself; this is not a fact about the tree'
               % (sum(no_n.values()) - n_h))
         rc = _fail(22, rc)
     both, mixed = key_defects(repo)
+    _ran(14)
     if both or mixed:
         print('GATE FAIL exit 14: %d row(s) carry both read keys and %d table(s) mix them '
               '(one of the two records is stale by construction):' % (len(both), len(mixed)))
@@ -1875,6 +1894,7 @@ def gate(repo):
             main_key = 'read_counts' if row_keys['read_counts'] >= row_keys['read'] else 'read'
             if top != main_key:
                 key_split.append((name, top, main_key, dict(row_keys)))
+    _ran(19)
     if key_split:
         print('GATE FAIL exit 19: %d table(s) name one read-state key at the top and use the other in their '
               'rows. This is one convention inconsistency, not %d faults: the fix is a single normalisation '
@@ -1962,6 +1982,7 @@ def gate(repo):
     if hdr_unverifiable:
         print('GATE %d header slot(s) could not be verified at all: %s'
               % (len(hdr_unverifiable), ', '.join('%s [%s] %s' % x for x in hdr_unverifiable[:6])))
+    _ran(12)
     if hdr_bad:
         print('GATE FAIL exit 12: %d stored header count(s) do not match the rows (a header that carries '
               'its own verdict breakdown is compared verdict by verdict; otherwise clean-only or '
@@ -1993,6 +2014,7 @@ def gate(repo):
                     continue
                 if str(got) != want:
                     br_bad.append((r['file'], ed, str(got), want))
+    _ran(10)
     if br_bad:
         print('GATE FAIL %d block(s) record a bitrate that belongs to the other edition:' % len(br_bad))
         for k, ed, got, want in br_bad[:20]:
@@ -2022,6 +2044,7 @@ def gate(repo):
                 bad = sorted(w for w in words if w.lower() in NEG)
                 if bad:
                     contra.append((r['file'], ed, blk.get('verdict'), ','.join(bad)))
+    _ran(9)
     if contra:
         print('GATE FAIL %d row-edition(s) carry a positive verdict beside a contradicting classification:' % len(contra))
         for k, ed, v, w in contra[:20]:
@@ -2126,6 +2149,7 @@ def gate(repo):
             ratio = dur / words
             if not (1.2 <= ratio <= 1.5):
                 aud_smell.append((os.path.basename(name), round(ratio, 2), words))
+    _ran(17)
     if aud_bad:
         print('GATE FAIL exit 17: %d changed file(s) whose duration is not the row own end_s minus start_s:'
               % len(aud_bad))
@@ -2185,6 +2209,7 @@ def gate(repo):
     if multi:
         print('GATE note %d table(s) hold more than one surah (a part is not a surah): %s'
               % (len(multi), '; '.join('%s %s' % (n, sorted(c)) for n, c in multi[:6])))
+    _ran(16)
     if dups or miss:
         print('GATE FAIL exit 16: %d pair(s) appear twice and %d ayah(s) appear nowhere:' % (len(dups), len(miss)))
         for k, v in list(dups.items())[:20]:
@@ -2282,6 +2307,7 @@ def gate(repo):
                         bad = sorted(set(v[ed]) & AUDIO_KEYS)
                         if bad:
                             wrong.append((nm, r.get('file'), ed, 'read block holds audio key(s) %s' % ', '.join(bad)))
+    _ran(24)
     if wrong:
         print('GATE FAIL exit 24: %d row-edition(s) carry a key in the wrong block (the name is right, the '
               'block is not, so a reader of the right block sees nothing):' % len(wrong))
@@ -2353,6 +2379,7 @@ def gate(repo):
         print('GATE exit 36 could-not-check: %d row-edition(s) name condition_on_previous_text in their instrument '
               'and %d do not, so on those the loop question is unrecorded - could-not-check, not a pass'
               % (named, unnamed))
+        _ran(23)
         if len(vals) > 1:
             print('GATE FAIL exit 23: the tree transcribes with %d different vad_filter settings: %s. Two '
                   'readers that disagree produce reads that are not comparable, and no other line here '
@@ -3484,6 +3511,7 @@ def gate(repo):
             if pr and not nr:
                 lost.append((k, ed, pblk.get('verdict') if isinstance(pblk, dict) else None,
                              nblk.get('verdict') if isinstance(nblk, dict) else None))
+    _ran(4)
     if lost:
         print('GATE FAIL %d row-edition(s) lost a read the ref already had:' % len(lost))
         for k, ed, a, b in lost[:20]:
@@ -3505,6 +3533,7 @@ def gate(repo):
                 evid = ('instrument', 'transcript', 'note', 'counted_from', 'counted_by', 'reader')
                 if all(n.get(e) == p.get(e) for e in evid):
                     unread.append((k, ed, p.get('verdict'), n.get('verdict')))
+    _ran(3)
     if unread:
         print('GATE FAIL %d row-edition(s) changed verdict with no new read behind it:' % len(unread))
         for k, ed, a, b in unread[:40]:
@@ -3523,13 +3552,7 @@ def gate(repo):
               'baseline has risen without a stated reason' % _n_bl)
     _known = set(k for k in CODES if isinstance(k, int))
     _baselined = set(int(k) for k in (_BL or {}) if str(k).isdigit())
-    _announced = set(_ACCOUNTED) | set(_FAILED)
-    if _OUT is not None:
-        for _ln in _OUT.getvalue().splitlines():
-            _tk = _ln.split()
-            for _i in range(len(_tk) - 1):
-                if _tk[_i] == 'exit' and _tk[_i + 1].strip(':').isdigit():
-                    _announced.add(int(_tk[_i + 1].strip(':')))
+    _announced = _announced_set()
     _missing = sorted(c for c in _baselined if c not in _announced)
     _silent = sorted(_known - _announced)
     if _missing:
@@ -3539,11 +3562,19 @@ def gate(repo):
     else:
         print('GATE ok exit 45: every one of the %d baselined code(s) reported a verdict this run, fired or '
               'satisfied at its baseline' % len(_baselined))
+    _ran(45)
+    print('GATE ok exit 43: the gate function reached its end, so no code is unknown for having been skipped')
+    _ran(43)
+    _announced = _announced_set()
+    _silent = sorted(_known - _announced)
     print('GATE account: %d code(s) in the table - %d fired, %d announced a verdict, %d carry a baseline and met '
           'it, %d announced nothing this run%s'
           % (len(_known), len(set(_FAILED) & _known), len(_announced - _baselined - set(_FAILED)),
              len(_baselined & _announced), len(_silent),
              (': ' + ', '.join(map(str, _silent))) if _silent else ''))
+    if 5 in _silent or 6 in _silent:
+        print('   codes 5 and 6 belong to the comparison between two clones of the same repo; a run that compares '
+              'two editions does not take that path, so they were not reached rather than passed')
     if _silent:
         print('   a code that announced nothing either ran clean without naming itself or never ran; this line '
               'cannot tell those apart, so it names them instead of calling them passed. The fix when a block is '
