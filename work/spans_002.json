@@ -1,7 +1,7 @@
 {
  "surah": "002",
  "grid_s": 0.45,
- "note": "COUNTS REPLACED at 128k. The table previously carried counts written at 759efaa (04:17) by wA's run; a second independent read of the same 246 delivered files, with the identical reader, model and weights, agreed on 167 rows and disagreed on 79 by a word or more. The audio is provably unchanged: every one of the 79 files has the same blob id at the commit that added it and at the tip, across all four commits that cut 002 (40482b4, 67a6d5c, b3ada87, 759efaa). The reader is deterministic: 41 of the 246 rows were re-read with the identical config and came back identical 41 of 41, worst delta 0. What differed between the two runs is therefore not yet explained; the older counts remain in git history and are not deleted. The counts now in this table are whole-file passes from an instrument that reproduces itself, and each carries its versions and weights. 22 rows at |diff|>=2 are marked unsettled, not cleared: three of them (002022, 002083, 002158) were settled by tail-head reads as read faults and are cleared with that evidence; the rest have reproducible counts but no adjudicated cause. 64k rows are untouched by this commit.",
+ "note": "COUNTS REPLACED at 128k. The table previously carried counts written at 759efaa (04:17) by wA's run; a second independent read of the same 246 delivered files, with the identical reader, model and weights, agreed on 167 rows and disagreed on 79 by a word or more. The audio is provably unchanged: every one of the 79 files has the same blob id at the commit that added it and at the tip, across all four commits that cut 002 (40482b4, 67a6d5c, b3ada87, 759efaa). The reader is deterministic: 41 of the 246 rows were re-read with the identical config and came back identical 41 of 41, worst delta 0. What differed between the two runs is therefore not yet explained; the older counts remain in git history and are not deleted. The counts now in this table are whole-file passes from an instrument that reproduces itself, and each carries its versions and weights. 22 rows at |diff|>=2 are marked unsettled, not cleared: three of them (002022, 002083, 002158) were settled by tail-head reads as read faults and are cleared with that evidence; the rest have reproducible counts but no adjudicated cause. 64k rows are untouched by this commit. | 002285 and 002286 were never cut: part 6's master 12022668 holds them in its first 112.12 s, before the first delivered file 003000. That head decomposes completely - isti'adha 0.00-5.80, basmala 5.80-11.80, 002:285 11.71-50.56, 002:286 50.56-112.12 - with the last boundary the point where 003000 starts, so no audio is unaccounted for. Boundaries are midpoints of measured quiet runs in the master's 10 ms RMS envelope (silence -73 dB against speech -23 dB).",
  "parts": [
   {
    "part": 1,
@@ -15155,7 +15155,9 @@
      "verdict": "cleared",
      "note": "over-count 56 against 54: whole-file read; the windowed read (62 tokens) contains the ayah's own last words (بالظلمين) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
      "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "الم",
+     "last_heard": "بالظالمين"
     },
     "64": {
      "chunked": false,
@@ -15166,7 +15168,9 @@
      "verdict": "cleared",
      "note": "over-count 57 against 54: whole-file read; the windowed read (55 tokens) contains the ayah's own last words (بالظلمين) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
      "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "هل",
+     "last_heard": "بالظالمين"
     }
    }
   },
@@ -15206,7 +15210,9 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "وقال",
+     "last_heard": "وعليم"
     },
     "64": {
      "chunked": false,
@@ -15217,7 +15223,9 @@
      "verdict": "cleared",
      "note": "over-count 42 against 43: whole-file read; the windowed read (44 tokens) contains the ayah's own last words (عليم) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
      "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "وقال",
+     "last_heard": "وعليم"
     }
    }
   },
@@ -15257,7 +15265,9 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "وقال",
+     "last_heard": "مؤمنين"
     },
     "64": {
      "chunked": false,
@@ -15268,7 +15278,9 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "وقال",
+     "last_heard": "مؤمنين"
     }
    }
   },
@@ -15308,7 +15320,9 @@
      "verdict": "cleared",
      "note": "over-count 65 against 60: whole-file read; the windowed read (78 tokens) contains the ayah's own last words (الصبرين) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
      "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "فلما",
+     "last_heard": "الصابرين"
     },
     "64": {
      "chunked": false,
@@ -15319,7 +15333,9 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "فلما",
+     "last_heard": "الصابرين"
     }
    }
   },
@@ -15359,7 +15375,9 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "ولما",
+     "last_heard": "الكافرين"
     },
     "64": {
      "chunked": false,
@@ -15370,7 +15388,9 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "ولما",
+     "last_heard": "الكافرين"
     }
    }
   },
@@ -15410,7 +15430,9 @@
      "verdict": "cleared",
      "note": "over-count 28 against 27: whole-file read; the windowed read (32 tokens) contains the ayah's own last words (العلمين) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
      "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "فهزموهم",
+     "last_heard": "العالمين"
     },
     "64": {
      "chunked": false,
@@ -15421,7 +15443,9 @@
      "verdict": "cleared",
      "note": "over-count 28 against 27: whole-file read; the windowed read (29 tokens) contains the ayah's own last words (العلمين) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
      "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "فهزموهم",
+     "last_heard": "العالمين"
     }
    }
   },
@@ -15461,7 +15485,9 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "تلك",
+     "last_heard": "المرسلين"
     },
     "64": {
      "chunked": false,
@@ -15472,7 +15498,9 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "تلك",
+     "last_heard": "المرسلين"
     }
    }
   },
@@ -15512,7 +15540,9 @@
      "verdict": "cleared",
      "note": "over-count 49 against 52: whole-file read; the windowed read (59 tokens) contains the ayah's own last words (يريد) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
      "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "تلك",
+     "last_heard": "يريد"
     },
     "64": {
      "chunked": false,
@@ -15523,7 +15553,9 @@
      "verdict": "cleared",
      "note": "over-count 50 against 52: whole-file read; the windowed read (50 tokens) contains the ayah's own last words (يريد) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
      "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "تلك",
+     "last_heard": "يريد"
     }
    }
   },
@@ -15563,7 +15595,9 @@
      "verdict": "cleared",
      "note": "RE-CUT at 05:03 after the read found the boundary about four words into 002:255: the old 002254 ended ...الظالمون and then continued الله لا إله إلا هو, and the old 002255 began at الحي القيوم, missing its own first four words. The two counts were a matched pair (002254 over by exactly what 002255 was under by) and each row kept its own last words, which is why no count test saw it. Boundary moved to the midpoint of the measured quiet run 27.2-29.2 s inside the old 002254 (master 416.495 s), both files re-cut from part005.mp3, and this row re-read whole-file after the cut",
      "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "يا",
+     "last_heard": "الظالمون"
     },
     "64": {
      "chunked": false,
@@ -15574,7 +15608,9 @@
      "verdict": "cleared",
      "note": "RE-CUT at 05:03 after the read found the boundary about four words into 002:255: the old 002254 ended ...الظالمون and then continued الله لا إله إلا هو, and the old 002255 began at الحي القيوم, missing its own first four words. The two counts were a matched pair (002254 over by exactly what 002255 was under by) and each row kept its own last words, which is why no count test saw it. Boundary moved to the midpoint of the measured quiet run 27.2-29.2 s inside the old 002254 (master 416.495 s), both files re-cut from part005.mp3, and this row re-read whole-file after the cut",
      "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "يا",
+     "last_heard": "الظالمون"
     }
    }
   },
@@ -15614,7 +15650,9 @@
      "verdict": "cleared",
      "note": "RE-CUT at 05:03 after the read found the boundary about four words into 002:255: the old 002254 ended ...الظالمون and then continued الله لا إله إلا هو, and the old 002255 began at الحي القيوم, missing its own first four words. The two counts were a matched pair (002254 over by exactly what 002255 was under by) and each row kept its own last words, which is why no count test saw it. Boundary moved to the midpoint of the measured quiet run 27.2-29.2 s inside the old 002254 (master 416.495 s), both files re-cut from part005.mp3, and this row re-read whole-file after the cut",
      "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "الله",
+     "last_heard": "العظيم"
     },
     "64": {
      "chunked": false,
@@ -15625,7 +15663,9 @@
      "verdict": "cleared",
      "note": "over-count 49 against 50: whole-file read; the windowed read (45 tokens) contains the ayah's own last words (العظيم) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
      "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "الله",
+     "last_heard": "العظيم"
     }
    }
   },
@@ -15665,7 +15705,9 @@
      "verdict": "cleared",
      "note": "over-count 23 against 24: whole-file read; the windowed read (29 tokens) contains the ayah's own last words (عليم) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
      "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "لا",
+     "last_heard": "اعليم"
     },
     "64": {
      "chunked": false,
@@ -15676,7 +15718,9 @@
      "verdict": "cleared",
      "note": "over-count 23 against 24: whole-file read; the windowed read (24 tokens) contains the ayah's own last words (عليم) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
      "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "لا",
+     "last_heard": "نعليم"
     }
    }
   },
@@ -15716,7 +15760,9 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "الله",
+     "last_heard": "خالدون"
     },
     "64": {
      "chunked": false,
@@ -15727,7 +15773,9 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "الله",
+     "last_heard": "خالدون"
     }
    }
   },
@@ -15767,7 +15815,9 @@
      "verdict": "cleared",
      "note": "over-count 44 against 43: whole-file read; the windowed read (50 tokens) contains the ayah's own last words (الظلمين) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
      "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "هل",
+     "last_heard": "الظالمين"
     },
     "64": {
      "chunked": false,
@@ -15778,7 +15828,9 @@
      "verdict": "cleared",
      "note": "over-count 44 against 43: whole-file read; the windowed read (45 tokens) contains the ayah's own last words (الظلمين) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
      "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "هل",
+     "last_heard": "الظالمين"
     }
    }
   },
@@ -15818,7 +15870,9 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "اوك",
+     "last_heard": "قدير"
     },
     "64": {
      "chunked": false,
@@ -15829,7 +15883,9 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "اوك",
+     "last_heard": "قدير"
     }
    }
   },
@@ -15869,7 +15925,9 @@
      "verdict": "cleared",
      "note": "over-count 40 against 39: whole-file read; the windowed read (47 tokens) contains the ayah's own last words (حكيم) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
      "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "واذ",
+     "last_heard": "حكيم"
     },
     "64": {
      "chunked": false,
@@ -15880,7 +15938,9 @@
      "verdict": "cleared",
      "note": "over-count 40 against 39: whole-file read; the windowed read (40 tokens) contains the ayah's own last words (حكيم) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
      "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "واذ",
+     "last_heard": "حكيم"
     }
    }
   },
@@ -15920,7 +15980,9 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "مثل",
+     "last_heard": "عليم"
     },
     "64": {
      "chunked": false,
@@ -15931,7 +15993,9 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "مثل",
+     "last_heard": "عليم"
     }
    }
   },
@@ -15971,7 +16035,9 @@
      "verdict": "cleared",
      "note": "over-count 34 against 24: whole-file read; the windowed read (38 tokens) contains the ayah's own last words (يحزنون) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
      "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "الذين",
+     "last_heard": "يحزنون"
     },
     "64": {
      "chunked": false,
@@ -15982,7 +16048,9 @@
      "verdict": "cleared",
      "note": "over-count 22 against 24: whole-file read; the windowed read (30 tokens) contains the ayah's own last words (يحزنون) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
      "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "الذين",
+     "last_heard": "يحزنون"
     }
    }
   },
@@ -16022,7 +16090,9 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "قول",
+     "last_heard": "حليم"
     },
     "64": {
      "chunked": false,
@@ -16033,7 +16103,9 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "قول",
+     "last_heard": "حليم"
     }
    }
   },
@@ -16073,7 +16145,9 @@
      "verdict": "cleared",
      "note": "over-count 40 against 38: whole-file read; the windowed read (51 tokens) contains the ayah's own last words (الكفرين) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
      "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "يا",
+     "last_heard": "الكافرين"
     },
     "64": {
      "chunked": false,
@@ -16084,7 +16158,9 @@
      "verdict": "cleared",
      "note": "over-count 41 against 38: whole-file read; the windowed read (42 tokens) contains the ayah's own last words (الكفرين) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
      "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "يا",
+     "last_heard": "الكافرين"
     }
    }
   },
@@ -16124,7 +16200,9 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "ومثل",
+     "last_heard": "بصير"
     },
     "64": {
      "chunked": false,
@@ -16135,7 +16213,9 @@
      "verdict": "cleared",
      "note": "over-count 29 against 27: whole-file read; the windowed read (32 tokens) contains the ayah's own last words (بصير) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
      "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "ومثل",
+     "last_heard": "بصير"
     }
    }
   },
@@ -16175,7 +16255,9 @@
      "verdict": "cleared",
      "note": "over-count 38 against 35: whole-file read; the windowed read (47 tokens) contains the ayah's own last words (تتفكرون) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
      "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "ايود",
+     "last_heard": "تتفكرون"
     },
     "64": {
      "chunked": false,
@@ -16186,7 +16268,9 @@
      "verdict": "cleared",
      "note": "over-count 38 against 35: whole-file read; the windowed read (37 tokens) contains the ayah's own last words (تتفكرون) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
      "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "ايود",
+     "last_heard": "تتفكرون"
     }
    }
   },
@@ -16226,7 +16310,9 @@
      "verdict": "cleared",
      "note": "over-count 31 against 29: whole-file read; the windowed read (38 tokens) contains the ayah's own last words (حميد) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
      "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "يا",
+     "last_heard": "حميد"
     },
     "64": {
      "chunked": false,
@@ -16237,7 +16323,9 @@
      "verdict": "cleared",
      "note": "over-count 24 against 29: whole-file read; the windowed read (31 tokens) contains the ayah's own last words (حميد) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
      "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "يا",
+     "last_heard": "حميد"
     }
    }
   },
@@ -16277,7 +16365,9 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "الشيطان",
+     "last_heard": "عليم"
     },
     "64": {
      "chunked": false,
@@ -16288,7 +16378,9 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "الشيطان",
+     "last_heard": "اليم"
     }
    }
   },
@@ -16328,7 +16420,9 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "يؤت",
+     "last_heard": "الالباب"
     },
     "64": {
      "chunked": false,
@@ -16339,7 +16433,9 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "يؤت",
+     "last_heard": "الالباب"
     }
    }
   },
@@ -16379,7 +16475,9 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "وما",
+     "last_heard": "انصار"
     },
     "64": {
      "chunked": false,
@@ -16390,7 +16488,9 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "وما",
+     "last_heard": "انصار"
     }
    }
   },
@@ -16430,7 +16530,9 @@
      "verdict": "cleared",
      "note": "19 against 20: the whole-file read ends on the ayah's own last word; the windowed read ends on \"مرحبا\" instead, a trailing hallucination in that pass only, with the ayah's last three words present before it",
      "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "ان",
+     "last_heard": "خبير"
     },
     "64": {
      "chunked": false,
@@ -16441,7 +16543,9 @@
      "verdict": "cleared",
      "note": "over-count 19 against 20: whole-file read; the windowed read (19 tokens) contains the ayah's own last words (خبير) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
      "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "ان",
+     "last_heard": "خبير"
     }
    }
   },
@@ -16481,7 +16585,9 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "ليس",
+     "last_heard": "تظلمون"
     },
     "64": {
      "chunked": false,
@@ -16492,7 +16598,9 @@
      "verdict": "cleared",
      "note": "over-count 27 against 28: whole-file read; the windowed read (28 tokens) contains the ayah's own last words (تظلمون) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
      "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "ليس",
+     "last_heard": "تظلمون"
     }
    }
   },
@@ -16532,7 +16640,9 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "للفقرا",
+     "last_heard": "عليم"
     },
     "64": {
      "chunked": false,
@@ -16543,7 +16653,9 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "للفقرا",
+     "last_heard": "عليم"
     }
    }
   },
@@ -16583,7 +16695,9 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "الذين",
+     "last_heard": "يحزنون"
     },
     "64": {
      "chunked": false,
@@ -16594,7 +16708,9 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "الذين",
+     "last_heard": "يحزنون"
     }
    }
   },
@@ -16634,7 +16750,9 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "الذين",
+     "last_heard": "خالدون"
     },
     "64": {
      "chunked": false,
@@ -16645,7 +16763,9 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "الذين",
+     "last_heard": "خالدون"
     }
    }
   },
@@ -16685,7 +16805,9 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "يمحق",
+     "last_heard": "اثين"
     },
     "64": {
      "chunked": false,
@@ -16696,7 +16818,9 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "يمحق",
+     "last_heard": "اثيم"
     }
    }
   },
@@ -16736,7 +16860,9 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "ان",
+     "last_heard": "يحزنون"
     },
     "64": {
      "chunked": false,
@@ -16747,7 +16873,9 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "ان",
+     "last_heard": "يحزنون"
     }
    }
   },
@@ -16787,7 +16915,9 @@
      "verdict": "cleared",
      "note": "over-count 14 against 13: whole-file read; the windowed read (17 tokens) contains the ayah's own last words (مؤمنين) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
      "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "يا",
+     "last_heard": "مؤمنين"
     },
     "64": {
      "chunked": false,
@@ -16798,7 +16928,9 @@
      "verdict": "cleared",
      "note": "over-count 14 against 13: whole-file read; the windowed read (14 tokens) contains the ayah's own last words (مؤمنين) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
      "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "يا",
+     "last_heard": "مؤمنين"
     }
    }
   },
@@ -16838,7 +16970,9 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "فان",
+     "last_heard": "تظلمون"
     },
     "64": {
      "chunked": false,
@@ -16849,7 +16983,9 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "فان",
+     "last_heard": "تظلمون"
     }
    }
   },
@@ -16889,7 +17025,9 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "وان",
+     "last_heard": "تعلمون"
     },
     "64": {
      "chunked": false,
@@ -16900,7 +17038,9 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "وان",
+     "last_heard": "تعلمون"
     }
    }
   },
@@ -16940,7 +17080,9 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "واتقوا",
+     "last_heard": "يظلمون"
     },
     "64": {
      "chunked": false,
@@ -16951,7 +17093,9 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "واتقوا",
+     "last_heard": "يظلمون"
     }
    }
   },
@@ -16991,7 +17135,9 @@
      "verdict": "cleared",
      "note": "over-count 131 against 128: whole-file read; the windowed read (139 tokens) contains the ayah's own last words (عليم) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
      "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 20 s windows, 2 s overlap; 12 s windows did not complete on this file after three attempts of ~110 s)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "يا",
+     "last_heard": "عليم"
     },
     "64": {
      "chunked": false,
@@ -17002,7 +17148,9 @@
      "verdict": "cleared",
      "note": "over-count 132 against 128: whole-file read; the windowed read (138 tokens) contains the ayah's own last words (عليم) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
      "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 20 s windows, 2 s overlap; 12 s windows did not complete on this file after three attempts of ~110 s)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "يا",
+     "last_heard": "عليم"
     }
    }
   },
@@ -17042,7 +17190,9 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 20 s windows, 2 s overlap; 12 s windows did not complete on this file after three attempts of ~110 s)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "وان",
+     "last_heard": "عليم"
     },
     "64": {
      "chunked": false,
@@ -17053,7 +17203,9 @@
      "verdict": "cleared",
      "note": "over-count 18 against 32: whole-file read; the windowed read (35 tokens) contains the ayah's own last words (عليم) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
      "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 20 s windows, 2 s overlap; 12 s windows did not complete on this file after three attempts of ~110 s)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "وان",
+     "last_heard": "عليم"
     }
    }
   },
@@ -17093,7 +17245,9 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "لله",
+     "last_heard": "قدير"
     },
     "64": {
      "chunked": false,
@@ -17105,6 +17259,116 @@
      "note": "0 against 28: windowed read tail present=None, last word heard \"None\" against expected \"None\"",
      "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
      "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "002285.mp3",
+   "start_s": 11.71,
+   "end_s": 50.56,
+   "plan_span": 1713285,
+   "samples_44100_plan": 1713285,
+   "score": null,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1713285,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1713285,
+    "delta": 0
+   },
+   "part": 6,
+   "ref": "12022668",
+   "start_sample_48000": 562080,
+   "end_sample_48000": 2426880,
+   "samples_48000": 1864800,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": 0.04,
+     "heard_words": 27,
+     "expected_tokens": 27,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, cpu_threads derived=0 unpinned, whole-file pass)",
+     "transcript": "whole-file",
+     "first_heard": "امن",
+     "last_heard": "المصير"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": 0.1,
+     "heard_words": 27,
+     "expected_tokens": 27,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, cpu_threads derived=0 unpinned, whole-file pass)",
+     "transcript": "whole-file",
+     "first_heard": "امن",
+     "last_heard": "المصير"
+    }
+   }
+  },
+  {
+   "file": "002286.mp3",
+   "start_s": 50.56,
+   "end_s": 112.12,
+   "plan_span": 2714796,
+   "samples_44100_plan": 2714796,
+   "score": null,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 2714796,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 2714796,
+    "delta": 0
+   },
+   "part": 6,
+   "ref": "12022668",
+   "start_sample_48000": 2426880,
+   "end_sample_48000": 5381760,
+   "samples_48000": 2954880,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": 0.13,
+     "heard_words": 48,
+     "expected_tokens": 49,
+     "diff": -1,
+     "verdict": "cleared",
+     "note": "48 heard against 49 expected; the ayah's own first and last words are present (لا ... الكافرين) and the single missing token is an internal merge, not a missing word at either end",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, cpu_threads derived=0 unpinned, whole-file pass)",
+     "transcript": "whole-file",
+     "first_heard": "لا",
+     "last_heard": "الكافرين"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": 0.13,
+     "heard_words": 48,
+     "expected_tokens": 49,
+     "diff": -1,
+     "verdict": "cleared",
+     "note": "48 heard against 49 expected; the ayah's own first and last words are present (لا ... الكافرين) and the single missing token is an internal merge, not a missing word at either end",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, cpu_threads derived=0 unpinned, whole-file pass)",
+     "transcript": "whole-file",
+     "first_heard": "لا",
+     "last_heard": "الكافرين"
     }
    }
   }
@@ -17297,8 +17561,8 @@
   "flagged_note": "same classes as 128k; 002023 short by 3 in the transcript only and verified complete by window"
  },
  "read_editions": {
-  "128": 285,
-  "64": 285
+  "128": 287,
+  "64": 287
  },
  "wordcount": {
   "tool": "wordcount.py --flag -2 (calibrated shoulder: nothing in the verified range below -1)",
@@ -17334,11 +17598,10 @@
   2,
   3,
   4,
-  5
- ],
- "parts_pending": [
+  5,
   6
  ],
+ "parts_pending": [],
  "master_refs": {
   "1": "11483193",
   "2": "11483217",
