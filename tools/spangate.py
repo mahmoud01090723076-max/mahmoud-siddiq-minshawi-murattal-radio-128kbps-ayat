@@ -125,8 +125,11 @@ def check(path):
         if v == 'clean':
             tr = str(rd.get('transcript') or rd.get('counted_from') or rd.get('source') or '').lower()
             inst = str(rd.get('instrument') or rd.get('counted_by') or '').strip()
+            PLACEHOLDERS = {'unknown', 'unverified_provenance', 'unverified', 'n/a', 'na', 'none', '-', '?'}
             if not inst:
                 prov.append((name, ed, 'clean with no count instrument named (readcheck, wD reader, wF reader, faster-whisper, ...)'))
+            elif inst.lower() in PLACEHOLDERS:
+                prov.append((name, ed, 'clean with instrument %r - a placeholder, not a named instrument' % inst))
             if not tr:
                 prov.append((name, ed, 'clean with no transcript provenance: say whole-file or windowed'))
             elif 'window' in tr or 'truncat' in tr or 'chunk' in tr:
@@ -140,8 +143,13 @@ def check(path):
             cleared_notes.append((name, ed, note))
             if low in generic:
                 judge.append((name, ed, 'cleared on a template note with no named evidence (note %r)' % note[:70]))
-        if v == 'stands' and not (rd.get('note') or '').strip():
-            judge.append((name, ed, 'verdict stands with no note saying what stands'))
+        if v == 'stands':
+            note_s = (rd.get('note') or '').strip()
+            cls = str(rd.get('class') or rd.get('reason') or '').lower()
+            if not note_s:
+                judge.append((name, ed, 'verdict stands with no note saying what stands'))
+            elif 'unverified_provenance' in cls or 'unverified_provenance' in note_s.lower():
+                judge.append((name, ed, 'verdict stands used for an absence of evidence: use unsettled or unexamined'))
         if v == 'unexamined' and not (rd.get('note') or '').strip():
             judge.append((name, ed, 'unexamined with no reason recorded'))
     # a note identical on many cleared rows is a template whatever it says; a note that
