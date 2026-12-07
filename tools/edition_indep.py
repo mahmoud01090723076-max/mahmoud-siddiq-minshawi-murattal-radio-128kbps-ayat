@@ -57,7 +57,11 @@ def main():
                                                            bit_rate(os.path.join(B, f))))
     print('   edition independence is unavailable on the parts named above; any claim resting on the')
     print('   editions agreeing does not hold there. Duration agreeing to the millisecond is expected')
-    print('   either way, because duration comes from the cut plan and both editions share it.')
+    print('   either way, because duration comes from the cut plan and both editions share it; that is')
+    print('   why duration agreement is not the test and byte size is.')
+    print('   The copied files are being re-encoded and re-read, so this condition is temporary: surahs')
+    print('   012 and 013 carry provisional 64k verdicts until those reads are redone. When the byte sizes')
+    print('   separate, this section says so and the independence argument becomes available again.')
 
 
 if __name__ == '__main__':
