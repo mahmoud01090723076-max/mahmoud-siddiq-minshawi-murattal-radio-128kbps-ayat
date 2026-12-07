@@ -152,6 +152,9 @@ def is_muq(ref):
 _NORM=re.compile(r'[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]')
 def _letters(words):
     t=''.join(words)
+    # the dagger alif is a long alif, not a mark: resolve it before _NORM strips the marks, or the
+    # comparison loses a letter the recogniser writes (فاصحاب heard, فاصحب in the reference)
+    t=t.replace('\u0670','\u0627')
     t=_NORM.sub('',t).replace('\u0621','').replace('\u0649','\u064A')
     return t
 

@@ -775,3 +775,14 @@ Read this before writing a table.
     15.0 s returns 21 of 21 with every token, and the whole-file pass returns 39 because the decoder loops the last
     clause twice. So before a windowed count is allowed to settle a row, move the boundary and read again: a boundary
     that falls inside a word pair manufactures the same minus one as a fusion and looks identical in the total.
+108. The reference is a comparison key, not a copy of the mushaf, and its normalisation must match what
+    the RECOGNISER writes, not how the Uthmani text is spelled. tools/mktext.py is the builder of record:
+    run on data/quran-uthmani.json with the old conventions it reproduces the previous reference byte for
+    byte at sha256 051867f19c18f5d7070cc9ef941a99f7a19ebf763060845569261c1d3987de00, and with
+    --dagger-alif it produces the current one at 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c.
+    The worked case is the hamza: the Uthmani text writes جزاء and the recogniser writes الجزا, so a
+    reference that keeps the hamza is more faithful to the mushaf and less faithful to the thing it is
+    compared against - restoring it would have turned the thirty-one-times refrain of surah 55 into a
+    mismatch in a part that currently passes. Anything that looks like a missing letter here is checked
+    against stored heard text before it is "fixed", and the dagger alif is the one case where the
+    recogniser writes the letter and the old reference did not.
