@@ -375,7 +375,13 @@
     "128": 56,
     "64": 38
    },
-   "windowed_reread": false
+   "windowed_reread": false,
+   "verdict": "cleared",
+   "note": "Cleared on the audio, not on a count. The strict-edge read flagged extra_tail 76 in the 128 edition; the transcript repeats this file's own middle phrase 'اولئك اعظم درجه من الذين انفقوا من بعد وقاتلوا' three times, the file's last speech is at 57.12 s of 58.54 s, and 057011 opens 'من ذا الذي يقرض الله قرضا حسنا', its own ayah. The +19 at 128k against +1 at 64k is the same audio counted twice differently; the two editions are not made to agree.",
+   "diff": {
+    "128": 19,
+    "64": 1
+   }
   },
   {
    "file": "057011.mp3",
@@ -543,7 +549,13 @@
     "128": 33,
     "64": 33
    },
-   "windowed_reread": false
+   "windowed_reread": false,
+   "verdict": "open",
+   "note": "Opened on the whole-file count: ref 28 tokens, whole-file transcript 33 tokens in both editions, +5. The earlier statement that this row carried no boundary defect was computed from the same stored token lists, so it cannot now be certified; the row is open rather than settled. Audio not re-cut.",
+   "diff": {
+    "128": 5,
+    "64": 5
+   }
   },
   {
    "file": "057017.mp3",
@@ -768,6 +780,18 @@
     "64": 12
    },
    "windowed_reread": false
+  }
+ ],
+ "corrections": [
+  {
+   "row": "057010.mp3",
+   "change": "cleared, note rewritten",
+   "reason": "clearance rests on strict-edge tail and audio, not on a count"
+  },
+  {
+   "row": "057016.mp3",
+   "change": "standing -> open",
+   "reason": "whole-file count +5 both editions; boundary statement cannot be certified"
   }
  ]
 }

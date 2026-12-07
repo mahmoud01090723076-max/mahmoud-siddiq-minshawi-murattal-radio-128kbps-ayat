@@ -809,7 +809,13 @@
     "128": 16,
     "64": 16
    },
-   "windowed_reread": true
+   "windowed_reread": true,
+   "verdict": "open",
+   "note": "Opened on the whole-file count: ref 18 tokens, whole-file transcript 16 tokens in both editions, -2. Cleared earlier on a windowed re-read; that clearance is withdrawn because the count behind it came from the windowed pass, which stitches overlapping windows and keeps the repeated run when the re-transcription does not match character for character. Audio not re-cut.",
+   "diff": {
+    "128": -2,
+    "64": -2
+   }
   },
   {
    "file": "053027.mp3",
@@ -949,7 +955,13 @@
     "128": 21,
     "64": 21
    },
-   "windowed_reread": false
+   "windowed_reread": false,
+   "verdict": "open",
+   "note": "Opened on the whole-file count: ref 16 tokens, whole-file transcript 21 tokens in both editions, +5. The earlier statement that this row carried no boundary defect was computed from the same stored token lists, so it cannot now be certified; the row is open rather than settled. Audio not re-cut.",
+   "diff": {
+    "128": 5,
+    "64": 5
+   }
   },
   {
    "file": "053032.mp3",
@@ -1924,5 +1936,17 @@
     "decision": "kept"
    }
   ]
- }
+ },
+ "corrections": [
+  {
+   "row": "053026.mp3",
+   "change": "cleared -> open",
+   "reason": "whole-file count -2 both editions"
+  },
+  {
+   "row": "053031.mp3",
+   "change": "standing -> open",
+   "reason": "whole-file count +5 both editions; boundary statement cannot be certified"
+  }
+ ]
 }
