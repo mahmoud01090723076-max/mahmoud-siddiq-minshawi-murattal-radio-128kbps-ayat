@@ -1401,6 +1401,7 @@ def gate(repo):
         if _o.returncode == 0:
             _refshas[_p] = _hl.sha256(_o.stdout).hexdigest()
     _HEX = __import__('re').compile(r'^[0-9a-f]{64}$')
+    _HEXIN = __import__('re').compile(r'(?<![0-9a-f])[0-9a-f]{64}(?![0-9a-f])')
     _rec, _bad, _named_nosha = [], [], []
     for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
         d = json.load(open(tbl))
@@ -1421,8 +1422,13 @@ def gate(repo):
                 # matching those would report 866 audio hashes as reference mismatches - a fault the check
                 # cannot establish, which is the one thing this gate must never print
                 _pth = path.lower()
-                if _HEX.match(t.lower()) and ('ref' in _pth or 'grade' in _pth) and '.files.' not in '.' + _pth.replace('files.', 'files.'):
-                    _found.append((path, t.lower()))
+                # a sha can be recorded two ways and both are records: as its own field, and inside the reference
+                # sentence ("tools/text_tokens.json sha256 8a864b98..."), which is how spans_023 and spans_024 carry
+                # it. Reading only the field shape reported those two as "a reference file with no sha256" - the same
+                # disease as the audio check, one layer out: a value's shape read instead of its content.
+                _m = _HEXIN.search(t.lower())
+                if _m and ('ref' in _pth or 'grade' in _pth) and '.files.' not in '.' + _pth.replace('files.', 'files.'):
+                    _found.append((path, _m.group(0)))
                 elif 'quran-uthmani' in t or 'text_tokens' in t:
                     _named[0] = True
 
