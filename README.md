@@ -1809,3 +1809,15 @@ Read this before writing a table.
     has - and a refused correction is reported, not folded into silence. This is the same rule as the not-measured
     third state and the same rule as unknown-versus-clean: two facts that produce the same count must produce
     different buckets.
+
+194. A GATE'S OWN OUTPUTS ARE NEVER TRACKED FILES. (main, 2026-12-08, after the exit 20 population record made
+    the second clone fail exit 11 on it.) The gate writes records as it runs: the exit 34 lists, the exit 20
+    population. A record written into a tracked path is a file the gate itself rewrites, so whichever clone gates
+    first makes the other clone fail the parity check on the first one's output. That is the gate failing on
+    itself, the least useful kind of failure there is, because it looks exactly like a real divergence and it
+    teaches a reader to skip the line that catches one. The exit 34 list moved to build/gate/ when it did this;
+    the exit 20 population moved there too, and work/exit20_population.json is deleted rather than left as a stale
+    record, because a tracked copy that no longer updates is worse than none. build/ is gitignored. The fix must
+    not make the gate blind to a real divergence, so the parity comparison still compares every tracked work file
+    and the self-test asserts both halves: two trees differing only in a build/gate/ record pass, and two trees
+    differing in a work file still fail naming the path.
