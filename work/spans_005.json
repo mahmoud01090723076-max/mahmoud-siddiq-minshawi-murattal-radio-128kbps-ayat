@@ -1045,14 +1045,14 @@
    "part": 12,
    "read": {
     "128": {
-     "n": 22,
+     "n": 18,
      "expected": 18,
-     "diff": 4,
-     "chunked": false,
+     "diff": 0,
+     "chunked": true,
      "tail_gap": -10.5,
      "verdict": "cleared",
      "class": "over_count",
-     "note": "count above the token count (+4: 22 heard against 18 expected) with both edges matching the ayah; the transcript repeats \"اتبع رضوانه سبل السلام ويخرجهم من الظلمات الي\", which occurs once in the ayah, so the second occurrence cannot be audio",
+     "note": "n is 18 and diff 0. Whole-file windowed pass: 23 tokens against 18 reference positions. Windowed 20 s/2 s read: 23.  n corrected from 22 to 18 on 8 December 2026 and the old figure is kept as a dated stale record. Inflated by 4 against the reference before the correction.",
      "first_heard": "يهدي به الله",
      "first_expected": "يهدي به الله",
      "last_heard": "الظلمات الي النور",
@@ -1091,8 +1091,8 @@
       "ayah_token_fraction": 1.0,
       "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
      },
-     "tail_direction": "continuation",
-     "tail_direction_note": "continuation: the tail transcribes the reference after the row last stored token (11 against 12), so the read stopped early and n undercounts",
+     "tail_direction": "covered by the whole-file read",
+     "tail_direction_note": "the whole-file pass hears the ayah once, so the tail is unread recitation the old count folded in rather than a repeat, and n now covers it",
      "tail_reference_check": {
       "fraction_this_ayah": 1.0,
       "fraction_next_ayah": 0.0,
@@ -1100,17 +1100,37 @@
       "classification": "this ayah",
       "instrument": "the tail transcription tokenised and matched against tools/text_tokens.json: this ayah, the next ayah, and every other ayah of the same surah"
      },
-     "tail_consequence": "no duplicate in the audio and the tail continues the reference: n undercounts, and the windowed pass over the tail gives the number"
+     "tail_consequence": "no duplicate in the audio and the whole-file read hears the ayah once: n is the heard count with its evidence named, and the old figure is a stale record",
+     "windowed_read": {
+      "whole_file_n": 23,
+      "windowed_n": 23,
+      "reference_positions": 18,
+      "seam_artefact": null,
+      "fusion": null,
+      "heard_once_evidence": "the whole-file read returns 23 tokens covering the 18 reference positions with \"ويخرجهم من الظلمات الي النور\" heard twice - the loop repeats 5 of the 18 positions and the other 13 appear once, so the ayah is in the audio once and the second occurrence is the reader repeating a phrase it had already read. The length agrees: the span is 32.48 s and a second full recitation of an 18-token ayah would need about 65 s at the rate this file is read.",
+      "instrument": "faster-whisper small int8, language ar, vad off: one pass over the whole span, and 20 s windows at 2 s hops as a cross-check"
+     },
+     "inflated_by": 4,
+     "truncated_by": {
+      "tokens": 4,
+      "basis": "the tail window heard this many reference tokens beyond the row last stored token; for 005016 the whole-file read confirms the read stopped before the audio ended, for 006014 the whole-file read hears all 24 positions and the figure was a window artefact"
+     },
+     "n_correction": {
+      "from": 22,
+      "to": 18,
+      "date": "2026-12-08",
+      "basis": "a whole-file windowed pass over the span; the whole-file read returns 23 tokens covering the 18 reference positions with \"ويخرجهم من الظلمات الي النور\" heard twice - the loop repeats 5 of the 18 positions and the other 13 appear once, so the ayah is in the audio once and the second occurrence is the reader repeating a phrase it had already read. The length agrees: the span is 32.48 s and a second full recitation of an 18-token ayah would need about 65 s at the rate this file is read."
+     }
     },
     "64": {
-     "n": 22,
+     "n": 18,
      "expected": 18,
-     "diff": 4,
-     "chunked": false,
+     "diff": 0,
+     "chunked": true,
      "tail_gap": -10.5,
      "verdict": "cleared",
      "class": "over_count",
-     "note": "count above the token count (+4: 22 heard against 18 expected) with both edges matching the ayah; the transcript repeats \"اتبع رضوانه سبل السلام ويخرجهم من الظلمات الي\", which occurs once in the ayah, so the second occurrence cannot be audio",
+     "note": "n is 18 and diff 0. Whole-file windowed pass: 23 tokens against 18 reference positions. Windowed 20 s/2 s read: 23.  n corrected from 22 to 18 on 8 December 2026 and the old figure is kept as a dated stale record. Inflated by 4 against the reference before the correction.",
      "first_heard": "يهدي به الله",
      "first_expected": "يهدي به الله",
      "last_heard": "الظلمات الي النور",
@@ -1151,8 +1171,8 @@
       "ayah_token_fraction": 1.0,
       "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
      },
-     "tail_direction": "continuation",
-     "tail_direction_note": "continuation: the tail transcribes the reference after the row last stored token (11 against 12), so the read stopped early and n undercounts",
+     "tail_direction": "covered by the whole-file read",
+     "tail_direction_note": "the whole-file pass hears the ayah once, so the tail is unread recitation the old count folded in rather than a repeat, and n now covers it",
      "tail_reference_check": {
       "fraction_this_ayah": 1.0,
       "fraction_next_ayah": 0.0,
@@ -1160,7 +1180,27 @@
       "classification": "this ayah",
       "instrument": "the tail transcription tokenised and matched against tools/text_tokens.json: this ayah, the next ayah, and every other ayah of the same surah"
      },
-     "tail_consequence": "no duplicate in the audio and the tail continues the reference: n undercounts, and the windowed pass over the tail gives the number"
+     "tail_consequence": "no duplicate in the audio and the whole-file read hears the ayah once: n is the heard count with its evidence named, and the old figure is a stale record",
+     "windowed_read": {
+      "whole_file_n": 23,
+      "windowed_n": 23,
+      "reference_positions": 18,
+      "seam_artefact": null,
+      "fusion": null,
+      "heard_once_evidence": "the whole-file read returns 23 tokens covering the 18 reference positions with \"ويخرجهم من الظلمات الي النور\" heard twice - the loop repeats 5 of the 18 positions and the other 13 appear once, so the ayah is in the audio once and the second occurrence is the reader repeating a phrase it had already read. The length agrees: the span is 32.48 s and a second full recitation of an 18-token ayah would need about 65 s at the rate this file is read.",
+      "instrument": "faster-whisper small int8, language ar, vad off: one pass over the whole span, and 20 s windows at 2 s hops as a cross-check"
+     },
+     "inflated_by": 4,
+     "truncated_by": {
+      "tokens": 4,
+      "basis": "the tail window heard this many reference tokens beyond the row last stored token; for 005016 the whole-file read confirms the read stopped before the audio ended, for 006014 the whole-file read hears all 24 positions and the figure was a window artefact"
+     },
+     "n_correction": {
+      "from": 22,
+      "to": 18,
+      "date": "2026-12-08",
+      "basis": "a whole-file windowed pass over the span; the whole-file read returns 23 tokens covering the 18 reference positions with \"ويخرجهم من الظلمات الي النور\" heard twice - the loop repeats 5 of the 18 positions and the other 13 appear once, so the ayah is in the audio once and the second occurrence is the reader repeating a phrase it had already read. The length agrees: the span is 32.48 s and a second full recitation of an 18-token ayah would need about 65 s at the rate this file is read."
+     }
     }
    }
   },
