@@ -1815,28 +1815,25 @@
    },
    "ref_tokens": 18,
    "read_words": {
-    "128": 16,
-    "64": 16
+    "128": 24,
+    "64": 24
    },
    "windowed_reread": true,
-   "verdict": "stands",
-   "note": "Stands on the whole-file count: ref 18 tokens, whole-file transcript 16 tokens in both editions, -2. The clearance this row carried rested on a windowed re-read and is withdrawn, because the count behind it came from the windowed pass, which stitches overlapping windows and keeps the repeated run when the re-transcription does not match character for character. The flag stands: the discrepancy is real and unresolved. Audio not re-cut.",
-   "diff": {
-    "128": -2,
-    "64": -2
-   },
+   "verdict": "cleared",
+   "note": "The flag is withdrawn: the count is 24, not 16, and the surplus is the reciter's repeat, which the master holds twice and the cut kept at the same offsets. The 16 came from a whole-file read that skipped 11.8 s (18.20-30.00 on this edition), so it under-reported rather than measured a short file: the file carries its whole ayah plus the repeat. Evidence: windowed read 15.50-32.50 in both editions, 12 tokens at identical timestamps; whole-file 64k read 24; cross-correlation between the two runs 0.075 (self 1.000, control -0.022). Audio not re-cut.",
+   "diff": 6,
    "read": {
     "128": {
-     "n": 16,
+     "n": 24,
      "expected": 18,
-     "diff": -2,
+     "diff": 6,
      "chunked": false,
      "tail_gap": 0.7,
      "dur": 32.505,
      "last_word_end": 31.0,
-     "verdict": "stands",
-     "note": "Stands on the whole-file count: ref 18 tokens, whole-file transcript 16 tokens in both editions, -2. The clearance this row carried rested on a windowed re-read and is withdrawn, because the count behind it came from the windowed pass, which stitches overlapping windows and keeps the repeated run when the re-transcription does not match character for character. The flag stands: the discrepancy is real and unresolved. Audio not re-cut.",
-     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list; no row in these tables reaches the cap - longest stored transcript is 283 chars) + whole-file pass only, no windowed read used for the count",
+     "verdict": "cleared",
+     "note": "The 128k whole-file read read 17 tokens and skipped 11.8 s: after الله at 17.26-18.20 it transcribes nothing until 30.00, then hears هوا يارضا. That hole is the under-read. The count is 24 = ref 18 + the reciter's repeat of إلا من بعد أن يأذن الله (6 tokens) at 12.16-18.20 and 19.66-25.72. Not a duplication: normalised cross-correlation between the two runs 0.075 against 1.000 self and -0.022 control, identical in both editions.",
+     "instrument": "faster-whisper 1.2.1, small, int8, cpu_threads=4, language ar, beam 1, word_timestamps on, vad_filter=False, unpadded. The whole-file pass under-reported on this edition; the count 24 is the audio's, established by the windowed read 15.50-32.50 (12 tokens: إن يأذن الله | إلا من بعد أن يأذن الله | لمن يشاء ويرضى, identical timestamps in both editions) together with the first pass to 18.20, and by the whole-file read of the same audio at the other edition. Reference tools/text_tokens.json 8a864b98.",
      "transcript": "whole-file",
      "first_heard": "وكم",
      "first_expected": "وكم",
@@ -1844,16 +1841,16 @@
      "last_expected": "ويرضي"
     },
     "64": {
-     "n": 16,
+     "n": 24,
      "expected": 18,
-     "diff": -2,
+     "diff": 6,
      "chunked": false,
      "tail_gap": -0.3,
      "dur": 32.505,
      "last_word_end": 32.0,
-     "verdict": "stands",
-     "note": "Stands on the whole-file count: ref 18 tokens, whole-file transcript 16 tokens in both editions, -2. The clearance this row carried rested on a windowed re-read and is withdrawn, because the count behind it came from the windowed pass, which stitches overlapping windows and keeps the repeated run when the re-transcription does not match character for character. The flag stands: the discrepancy is real and unresolved. Audio not re-cut.",
-     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list; no row in these tables reaches the cap - longest stored transcript is 283 chars) + whole-file pass only, no windowed read used for the count",
+     "verdict": "cleared",
+     "note": "The 64k whole-file read read 24 tokens, exactly ref 18 + the repeated إلا من بعد أن يأذن الله, the second run at 19.66-25.72. Same cross-correlation result as the 128k block: the repeat is the reciter's, not the cutter's.",
+     "instrument": "faster-whisper 1.2.1, small, int8, cpu_threads=4, language ar, beam 1, word_timestamps on, vad_filter=False, unpadded. The whole-file pass under-reported on this edition; the count 24 is the audio's, established by the windowed read 15.50-32.50 (12 tokens: إن يأذن الله | إلا من بعد أن يأذن الله | لمن يشاء ويرضى, identical timestamps in both editions) together with the first pass to 18.20, and by the whole-file read of the same audio at the other edition. Reference tools/text_tokens.json 8a864b98.",
      "transcript": "whole-file",
      "first_heard": "وكم",
      "first_expected": "وكم",
@@ -4368,5 +4365,7 @@
   "60": "11483192"
  },
  "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured.",
- "master_repeat_note": "053026 reads 24 tokens against an 18-token ayah, and the surplus is a repeat the reciter made, not a reader fault and not an over-count of the cut: master 11483192 reads \"الا من بعد ان ياذن الله\" twice, 229.24-235.48 and 237.18-243.22, with 1.7 s of silence between the two runs, and the delivered file carries both runs at the same offsets. Any screen that flags this row as an over-count must carry that sentence with it, or someone will re-cut a file that is correct. 058008 at 64k in spans_058 is the second case of the same shape."
+ "master_repeat_note": "053026 reads 24 tokens against an 18-token ayah, and the surplus is a repeat the reciter made, not a reader fault and not an over-count of the cut: master 11483192 reads \"الا من بعد ان ياذن الله\" twice, 229.24-235.48 and 237.18-243.22, with 1.7 s of silence between the two runs, and the delivered file carries both runs at the same offsets. Any screen that flags this row as an over-count must carry that sentence with it, or someone will re-cut a file that is correct. 058008 at 64k in spans_058 is the second case of the same shape.",
+ "reference_file": "tools/text_tokens.json",
+ "reference_sha256": "8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c"
 }
