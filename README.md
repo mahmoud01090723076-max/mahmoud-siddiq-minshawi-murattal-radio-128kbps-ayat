@@ -1424,3 +1424,19 @@ Read this before writing a table.
     absent; a later read made it cleared at 22 of 27, so it entered at deficit 5. The population is a function of the
     tree it is computed on, which is why the file now carries the rows and the diff tool compares trees rather than
     arguments.
+
+164. NO BRANCH MERGES BECAUSE IT EXISTS. (policy, after 38 unnamed branches were counted in the 128k repo.) A branch
+    merges into main when someone names it and can say what it changes and what it costs. Age is not a reason, an
+    author is not a reason, and being green on its own gate is not a reason either, because a worker's gate report is
+    that worker's measurement on that worker's tree. The count of unmerged branches is therefore not a backlog to be
+    worked down; it is a list of claims nobody has made yet. Two corollaries from the same morning: a superseded branch
+    is left in place rather than deleted, because it records what the work looked like before the thing that superseded
+    it joined (wB-read-sha, after wB-seam-004 added the seam scan to the same provenance), and an edition is not merged
+    until both editions carry the change, because a change that exists in one edition only is the divergence exit 11
+    was built to catch.
+
+    Related, and not yet true here: wordowner.py on the Mansour side is the only screen in either tree that can see a
+    per-ayah file missing its own opening, which is what a late cut delivers - a file that is incomplete and that no
+    gate in this tree would flag. On Minshawi the row's own edge words are the nearest thing (first_heard against
+    first_expected under the normaliser ladder), so a file cut past its first word should show as a cleared or
+    unsettled row rather than as a silent pass, but that is an argument and not a measurement until someone runs it.
