@@ -1,6 +1,4 @@
 {
-  "parts": {
-    "27": "64k edition holds 69 files byte-identical to the 128k repo (012043-012111), so it is 128k audio labelled 64k; rebuild by wE pending"
-  },
-  "note": "A part listed here is neither closed nor open: its rows are read, but its audio or its own metadata is known wrong, so counting it closed would claim a part that is not deliverable. Remove an entry only when the rebuild passes the hash test and the bitrate census. Part 28 was removed when wE's 113 rebuilt files landed, probed 64000 and hashed differently from their 128k namesakes; part 27 stays until its 69 [64] blocks stop recording br 128000."
+  "parts": {},
+  "note": "A part listed here is neither closed nor open: its rows are read, but its audio or its own metadata is known wrong, so counting it closed would claim a part that is not deliverable. Remove an entry only when the rebuild passes the hash test and the bitrate census. Part 28 was removed when wE's 113 rebuilt files landed. Part 27 was removed on 2026-12-07 after verifying its rebuild on main: the 69 files 012043-012111 probe bit_rate 64000, 44100 Hz, 2 channels on all 69; 0 of 69 are byte-identical to their 128k namesakes; the decoded duration matches the 128k source to 0.000 ms on all 69; and the encoder tag (Lavf62.12.103) matches a known-good file outside the range. The same commit rebuilt 013000-013043 the same way. The entry that stood here was the 128k audio labelled 64k, and that is gone."
 }
