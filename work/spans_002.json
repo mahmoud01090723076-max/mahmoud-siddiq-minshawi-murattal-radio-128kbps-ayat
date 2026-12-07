@@ -1536,8 +1536,8 @@
      "heard_words": 23,
      "expected_tokens": 20,
      "diff": 3,
-     "verdict": "cleared",
-     "note": "short of 17 against 20 ayah tokens: a windowed re-read recovered the missing run; the whole-file pass stopped at \"شهداكم كنتم صادقين\" superseded by the 22-row exit-20 re-read (tools/readcheck.py, whole-file pass): heard_words and diff above are that read and the heard token list is stored beside them; any count in this note predates it.",
+     "verdict": "open",
+     "note": "short of 17 against 20 ayah tokens: a windowed re-read recovered the missing run; the whole-file pass stopped at \"شهداكم كنتم صادقين\" superseded by the 22-row exit-20 re-read (tools/readcheck.py, whole-file pass): heard_words and diff above are that read and the heard token list is stored beside them; any count in this note predates it. OPEN: edition parity holds - the 128k and 64k files are the same cut (start 477.405, end 512.100, start_sample_48000 22915440, end_sample_48000 24580800, samples 1665360, both 34.695 s) and agree frame for frame at zero lag (correlation 0.9980 over 34.70 s). The 64k row master check is the 128k row and that row carries none: verdict unsettled, note says the cause is not adjudicated yet and it is not cleared. So this row stays open on the 128k row being unchecked, not on the missing master id 11483193.",
      "instrument": "tools/readcheck.py read_file (repo reader; faster-whisper 1.2.1, ctranslate2 4.9.2, model Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, language ar); whole-file pass",
      "transcript": "whole-file pass",
      "dur": 34.695,
@@ -1568,7 +1568,13 @@
      ],
      "tokens_dropped": 0,
      "counted": "whole",
-     "instrument_previous": "readcheck.read_file (tools/ main, windowed fallback; tokens from the windowed transcript)"
+     "instrument_previous": "readcheck.read_file (tools/ main, windowed fallback; tokens from the windowed transcript)",
+     "disposition": "OPEN",
+     "disposition_evidence": "OPEN: edition parity holds - the 128k and 64k files are the same cut (start 477.405, end 512.100, start_sample_48000 22915440, end_sample_48000 24580800, samples 1665360, both 34.695 s) and agree frame for frame at zero lag (correlation 0.9980 over 34.70 s). The 64k row master check is the 128k row and that row carries none: verdict unsettled, note says the cause is not adjudicated yet and it is not cleared. So this row stays open on the 128k row being unchecked, not on the missing master id 11483193.",
+     "read_branch": {
+      "branch": "wB-reads-spans_002",
+      "cut_from_main": "92950630"
+     }
     }
    },
    "master": "11483193"
