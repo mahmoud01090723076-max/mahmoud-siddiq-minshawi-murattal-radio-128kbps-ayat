@@ -5520,7 +5520,41 @@
      "verdict": "clean",
      "note": "tail_gap -9.15 s with a tail that is this file's own Quran text repeated - the last word heard is رقيب, the ayah's own, so this is the repetition artefact class and not a hallucination. Count and verdict stand.",
      "instrument": "verify3.py (my own wrapper): faster-whisper small int8, one whole-file pass over the delivered mp3, first and last word judged against the ayah, transcript stored in full - readcheck.read_file's 300-character txt truncation is not in this path",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "tail_measurement": {
+      "span_s": 9.15,
+      "tail_window_s": [
+       868.545,
+       877.695
+      ],
+      "f0_median_hz": 163.27,
+      "f0_sd_hz": 16.72,
+      "flatness_median": 0.0042,
+      "voiced_frac": 0.604,
+      "control_f0_median_hz": 166.67,
+      "control_f0_sd_hz": 23.77,
+      "control_window_s": [
+       858.395,
+       867.545
+      ],
+      "instrument": "f0 by autocorrelation and spectral flatness per 100 ms frame (50 ms hop) over the tail span, and the same over a same-file speech control; calibrated on synthetic input (pure tone sd 0.00, vibrato 1.13, white noise unvoiced)",
+      "master": "/tmp/minshawi-parts/11483206.mp3"
+     },
+     "tail_correlation": {
+      "peak_cc": 0.129,
+      "matched_at_s": 840.24,
+      "search_window_s": 80.52,
+      "instrument": "normalised cross-correlation of the tail against the part before it (fftconvolve, valid lags, window-energy normalised); calibrated on a sample-exact splice in real audio (1.000 at the pasted offset) against unrelated audio (0.104)",
+      "finding": "no near-exact duplicate"
+     },
+     "tail_transcription": {
+      "text": "وكان الله على كل شيء رقيبا",
+      "tokens": 6,
+      "ayah_token_fraction": 0.67,
+      "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
+     },
+     "tail_direction": "undetermined",
+     "tail_direction_note": "undetermined: the tail transcription could not be placed against the reference, or the row records no last stored token"
     },
     "64": {
      "n": 19,
@@ -5553,7 +5587,35 @@
       "counts_agree": false,
       "class": "whole-file transcript reaches the end but its count is a floor; the pass note records a windowed re-read recovering the whole ayah",
       "reading": "a fact about two measurements, not a verdict on either"
-     }
+     },
+     "tail_measurement": {
+      "span_s": null,
+      "tail_window_s": null,
+      "f0_median_hz": null,
+      "f0_sd_hz": null,
+      "flatness_median": null,
+      "voiced_frac": null,
+      "control_f0_median_hz": null,
+      "control_f0_sd_hz": null,
+      "control_window_s": null,
+      "instrument": "f0 by autocorrelation and spectral flatness per 100 ms frame (50 ms hop) over the tail span, and the same over a same-file speech control; calibrated on synthetic input (pure tone sd 0.00, vibrato 1.13, white noise unvoiced)",
+      "master": null
+     },
+     "tail_correlation": {
+      "peak_cc": 0.129,
+      "matched_at_s": 840.24,
+      "search_window_s": 80.52,
+      "instrument": "normalised cross-correlation of the tail against the part before it (fftconvolve, valid lags, window-energy normalised); calibrated on a sample-exact splice in real audio (1.000 at the pasted offset) against unrelated audio (0.104)",
+      "finding": "no near-exact duplicate"
+     },
+     "tail_transcription": {
+      "text": "وكان الله على كل شيء رقيبا",
+      "tokens": 6,
+      "ayah_token_fraction": 0.67,
+      "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
+     },
+     "tail_direction": "continuation",
+     "tail_direction_note": "continuation: the tail transcribes the reference after the row last stored token (19 against 18), so the read stopped early and n undercounts"
     }
    },
    "cleared": "cleared: windowed re-read recovers the whole of 033:52, cover 1.000, لا يحل لك النساء من بعد ولا ان تبدل بهن من ازواج ... وكان الله على كل شيء رقيبا. Not a defect. (The row n is the whole-file count; the token figure in this note is the windowed pass.)",
