@@ -633,7 +633,11 @@
     }
    },
    "part": 6,
-   "flag": "tail adjudicated: whole-file read lost its last word, a 4 s tail read hears عذاب النار (its own last word) and 003017 opens الصابرين; not a boundary fault."
+   "flag": "tail adjudicated: whole-file read lost its last word, a 4 s tail read hears عذاب النار (its own last word) and 003017 opens الصابرين; not a boundary fault.",
+   "flag_notes": {
+    "128": "heard عذاب النار as \"عذابنا وقنا عذابنا\" at the tail (extra_tail 10); a 4 s tail read of the file hears عذاب النار, its own last word. Settled by readcheck.last_speech plus a tail re-read: the file ends on its own last word.",
+    "64": "heard عذاب النار as one token \"عذابنار\" (10 words against 11); strict_edge letter flags empty. Settled by strict_edge on the transcript letters."
+   }
   },
   {
    "file": "003017.mp3",
@@ -1283,7 +1287,11 @@
      "verdict": "clean"
     }
    },
-   "part": 6
+   "part": 6,
+   "flag_notes": {
+    "128": "heard عليم as \"ناليم\" (7 words, 7 expected); strict_edge letter flags empty, tail_gap 0. Settled by strict_edge on the transcript letters.",
+    "64": "heard عليم as \"نعليم\" (7 words, 7 expected); strict_edge letter flags empty. Settled by strict_edge."
+   }
   },
   {
    "file": "003035.mp3",
@@ -1607,7 +1615,11 @@
      "verdict": "flag"
     }
    },
-   "part": 6
+   "part": 6,
+   "flag_notes": {
+    "128": "heard يمريم اقنتي as \"يا مر يمقنتي\" and واسجدي as \"وسجد\" (8 words, 7 expected); strict_edge letter flags empty. Settled by strict_edge.",
+    "64": "heard يمريم اقنتي as \"يا مر يمقنتي\" and واسجدي as \"وسجدي\" (8 words, 7 expected); strict_edge letter flags empty. Settled by strict_edge."
+   }
   },
   {
    "file": "003044.mp3",
@@ -2549,7 +2561,11 @@
      "verdict": "flag"
     }
    },
-   "part": 7
+   "part": 7,
+   "flag_notes": {
+    "128": "heard ودت طائفة as \"ودي الطائفة\" (13 words, 13 expected); strict_edge letter flags empty. Settled by strict_edge.",
+    "64": "heard ودت طائفة as \"ودي الطائفة\" (13 words, 13 expected); strict_edge letter flags empty. Settled by strict_edge."
+   }
   },
   {
    "file": "003070.mp3",
@@ -4627,7 +4643,11 @@
      "verdict": "flag"
     }
    },
-   "part": 7
+   "part": 7,
+   "flag_notes": {
+    "128": "heard بلى as \"بلا\" and تصبروا وتتقوا as \"تصبر وتتقوي\" (15 words, 15 expected); strict_edge letter flags empty. Settled by strict_edge and the word count.",
+    "64": "heard بلى as \"بلا\" and تصبروا وتتقوا as \"تصبر وتتقوي\" (15 words, 15 expected); strict_edge letter flags empty. Settled by strict_edge and the word count."
+   }
   },
   {
    "file": "003126.mp3",
@@ -4775,7 +4795,11 @@
      "verdict": "clean"
     }
    },
-   "part": 7
+   "part": 7,
+   "flag_notes": {
+    "128": "heard ولله ما as one token \"وللاهما\" (15 words, 16 expected); strict_edge letter flags empty. Settled by strict_edge: the words are all there, fused.",
+    "64": "heard ولله as \"وللله\" (16 words, 16 expected); strict_edge letter flags empty. Settled by strict_edge."
+   }
   },
   {
    "file": "003130.mp3",
@@ -4849,7 +4873,11 @@
      "verdict": "flag"
     }
    },
-   "part": 7
+   "part": 7,
+   "flag_notes": {
+    "128": "heard واتقوا النار as one garbled token \"والتقنر\" (4 words, 5 expected); strict_edge letter flags empty and the file ends on للكافرين, its own last word. Settled by strict_edge.",
+    "64": "heard واتقوا النار as one garbled token \"والتقنار\" (4 words, 5 expected); strict_edge letter flags empty. Settled by strict_edge."
+   }
   },
   {
    "file": "003132.mp3",
@@ -5850,7 +5878,11 @@
      "verdict": "flag"
     }
    },
-   "part": 8
+   "part": 8,
+   "flag_notes": {
+    "128": "heard ولئن متم أو قتلتم as \"ولام مدتم اوقتلتم\" (6 words, 7 expected); strict_edge letter flags empty. Settled by strict_edge.",
+    "64": "heard ولئن متم أو قتلتم as \"ولام مدتم اوقتلتم\" (6 words, 7 expected); strict_edge letter flags empty. Settled by strict_edge."
+   }
   },
   {
    "file": "003159.mp3",
@@ -6442,7 +6474,10 @@
      "verdict": "flag"
     }
    },
-   "part": 8
+   "part": 8,
+   "flag_notes": {
+    "64": "heard رضوان as \"رضوان\" and عظيم as \"النعظيم\" (15 words, 15 expected); strict_edge letter flags empty. Settled by strict_edge."
+   }
   },
   {
    "file": "003175.mp3",
@@ -6869,7 +6904,8 @@
      "words": 32,
      "delta": 8,
      "chunked": false,
-     "verdict": "flag"
+     "verdict": "clean",
+     "note": "FLAG CLEARED. The whole-file pass was the cause, not the audio: it stopped at 20.0 s, 10.54 s short, and its tail repeated a clause (extra_tail 65, count +8). readcheck on the file chunks that pass, and the chunk reads 24 tokens in ayah order ending عزم الأمور against 24 expected. No repeat in the audio. This is the chunking class already in the gate doc, raised by the instrument that could not see the file."
     }
    },
    "64": {
@@ -6886,7 +6922,10 @@
      "verdict": "clean"
     }
    },
-   "part": 8
+   "part": 8,
+   "flag_notes": {
+    "128": "FLAG CLEARED. The whole-file pass was the cause, not the audio: it stopped at 20.0 s, 10.54 s short, and its tail repeated a clause (extra_tail 65, count +8). readcheck on the file chunks that pass, and the chunk reads 24 tokens in ayah order ending عزم الأمور against 24 expected. No repeat in the audio. This is the chunking class already in the gate doc, raised by the instrument that could not see the file."
+   }
   },
   {
    "file": "003187.mp3",
@@ -7410,7 +7449,7 @@
  "read_128": {
   "edition": "128",
   "files_read": 201,
-  "clean": 189,
+  "clean": 190,
   "flagged": [
    "003016.mp3",
    "003034.mp3",
@@ -7422,8 +7461,7 @@
    "003129.mp3",
    "003131.mp3",
    "003144.mp3",
-   "003158.mp3",
-   "003186.mp3"
+   "003158.mp3"
   ],
   "short": [],
   "chunked": 0,
