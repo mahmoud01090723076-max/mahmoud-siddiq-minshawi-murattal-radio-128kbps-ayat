@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Union-preserving writer for work/spans_*.json.
+
+The two repos hold the same tables but each clone's copy carries the read done
+in that clone: the 128k repo's copy has the 128k read block and an empty 64k
+block, the 64k repo's copy the reverse. Writing a table from one clone without
+reading the other clone's copy therefore nulls the other edition's read. This
+module is the one place that decides what a table write is allowed to contain:
+
+  merge(local, other, other_label) -> (merged, report)
+
+Rules, in order:
+  1. A row-edition read on one side and no block on the other: the read wins.
+     The union fills it, and the table records which repo supplied it.
+  2. Both sides read, same verdict, different other fields: one block is kept
+     in BOTH repos, chosen deterministically (more non-empty fields wins; a tie
+     goes to the 128k repo's copy) so the two copies converge.
+  3. Both sides read, different verdicts: that is two judgements on the same
+     file and neither is picked. Each repo keeps its own block and the table
+     carries a union_conflicts entry naming the row, the edition and both
+     verdicts.
+  4. A row present on one side only is kept.
+  5. Top-level keys are kept as the local copy has them; per-edition read
+     headers are collected into read_by_edition, computed identically on both
+     sides, so the header is not lost when a table is written from the other
+     clone.
+
+Nothing here decides what a verdict means. It decides what survives a write.
+"""
+import json
+import sys
+
+EDITIONS = ('128', '64')
+LABEL_128 = '128k repo'
+
+
+def holder(row):
+    for k in ('read_counts', 'read'):
+        if isinstance(row.get(k), dict):
+            return row[k]
+    return {}
+
+
+def block(row, ed):
+    b = holder(row).get(ed)
+    return b if isinstance(b, dict) else None
+
+
+def is_read(b):
+    if not b:
+        return False
+    v = b.get('verdict')
+    if v and v != 'unexamined':
+        return True
+    i = b.get('instrument')
+    return bool(i and i != 'unknown')
+
+
+def weight(b):
+    return sum(1 for v in b.values() if v not in (None, '', [], {}))
+
+
+def header(d, ed):
+    """A table's per-edition read header, whatever key the table used for it."""
+    for k in ('read_%s' % ed, 'read_editions', 'read'):
+        v = d.get(k)
+        if isinstance(v, dict) and str(v.get('edition')) == ed:
+            return v
+    if isinstance(d.get('read_editions'), dict):
+        v = d['read_editions'].get(ed)
+        if isinstance(v, dict):
+            return v
+    return None
+
+
+def merge(local, other, other_label):
+    rep = {'filled': 0, 'agreed': 0, 'conflicts': [], 'rows_only_local': 0,
+           'rows_only_other': 0, 'supplied': {}}
+    lrows = {f['file']: f for f in local.get('files') or []}
+    orows = {f['file']: f for f in other.get('files') or []}
+    for name in set(lrows) - set(orows):
+        rep['rows_only_local'] += 1
+    for name in set(orows) - set(lrows):
+        rep['rows_only_other'] += 1
+    for name in sorted(set(orows) - set(lrows)):
+        local.setdefault('files', []).append(orows[name])
+    for name, lrow in lrows.items():
+        orow = orows.get(name)
+        if orow is None:
+            continue
+        lh, oh = holder(lrow), holder(orow)
+        for ed in EDITIONS:
+            lb, ob = block(lrow, ed), block(orow, ed)
+            lr, orr = is_read(lb), is_read(ob)
+            if lr and orr:
+                if lb.get('verdict') == ob.get('verdict'):
+                    rep['agreed'] += 1
+                    if json.dumps(lb, sort_keys=True) != json.dumps(ob, sort_keys=True):
+                        # same verdict, different fields: keep one copy in both
+                        # repos. Deterministic on both sides: heavier block,
+                        # tie to the 128k repo.
+                        take = lb
+                        if weight(ob) > weight(lb):
+                            take = ob
+                        elif weight(ob) == weight(lb) and other_label == LABEL_128:
+                            take = ob
+                        lh[ed] = take
+                        rep['supplied'].setdefault(ed, other_label if take is ob else 'local')
+                else:
+                    rep['conflicts'].append({'file': name, 'edition': ed,
+                                             'local': lb.get('verdict'),
+                                             'other': ob.get('verdict'),
+                                             'other_label': other_label})
+            elif orr and not lr:
+                lh[ed] = ob
+                rep['filled'] += 1
+                rep['supplied'][ed] = other_label
+            elif lr and not orr:
+                rep['supplied'].setdefault(ed, 'local')
+    by_ed = {}
+    for ed in EDITIONS:
+        h = header(local, ed) or header(other, ed)
+        if h:
+            by_ed[ed] = dict(h, _source=(LABEL_128 if (header(local, ed) or header(other, ed)) is header(local, ed) else other_label))
+    if by_ed:
+        local['read_by_edition'] = by_ed
+    if rep['conflicts']:
+        local['union_conflicts'] = rep['conflicts']
+    elif 'union_conflicts' in local:
+        del local['union_conflicts']
+    return local, rep
+
+
+def main():
+    a = sys.argv
+    local = json.load(open(a[a.index('--local') + 1]))
+    other = json.load(open(a[a.index('--other') + 1]))
+    label = a[a.index('--other-label') + 1] if '--other-label' in a else 'other'
+    merged, rep = merge(local, other, label)
+    if '--write' in a:
+        json.dump(merged, open(a[a.index('--local') + 1], 'w'), indent=1, ensure_ascii=False)
+        open(a[a.index('--local') + 1], 'a').write('\n')
+    print('%s: filled %d, agreed %d, conflicts %d, rows only local %d, only other %d'
+          % (a[a.index('--local') + 1], rep['filled'], rep['agreed'],
+             len(rep['conflicts']), rep['rows_only_local'], rep['rows_only_other']))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
