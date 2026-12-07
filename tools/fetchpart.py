@@ -19,6 +19,11 @@ the catalogue duration from tools/map.json before it is cached:
     fetch fails with both numbers and nothing is cached;
   * a cache hit is validated the same way before it is returned, so a file cached by an
     older version of this module cannot be handed to a cut.
+
+Two refs were found truncated on this box and deleted rather than kept: 12169445 (part 22)
+and 11483228 (part 62). Those parts therefore re-fetch when they are next cut, and the guard
+checks the new copy - a repeat of the short transfer fails loudly with both numbers instead
+of reaching a cut.
 """
 import json,os,re,subprocess,urllib.request
 API='https://api.misrquran.gov.eg/api/MediaService/GetVideoHlsUrl?videoRefno='
