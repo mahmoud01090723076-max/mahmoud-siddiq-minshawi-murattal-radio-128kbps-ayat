@@ -1911,61 +1911,14 @@ Read this before writing a table.
     manufactures findings three times in one night is a window to check before a row is written, and that is what the rule
     above now requires.
 
-    A CORRECTION TO THE TEMPLATE READING (main, 2026-12-08, same night). It was reported that the ident template «اشتركوا في
-    القناة» was absent from all 25 measured tails and that the hypothesis was dead. Half of that stands and half does not.
-    Absent from those 25 tails: true. But 011056[64]'s stored window read ends on "القناه", the template word, in one edition
-    and on "بسيطه" in the other, and the tail of that file was then measured: 21.37 s from 752.69 s, 74 per cent of frames
-    voiced, a 3.85 s continuous voiced run, rms 0.0484 against a control of 0.0117 (4.1x), harmonicity 0.883. So there is
-    voiced harmonic speech after the ayah's last stored word and the tail is a content defect whichever word the recogniser
-    chose - but that window transcribes as the ayah's own text, not the ident, so the ident is unconfirmed in the audio and
-    the template is neither established nor excluded. The state to carry: absent from the 25 tails measured, present as a
-    stored window read in one edition, and the tail voicing measured at 4.1x the control level.
-200. THE BASELINE RATCHETS DOWN, AND LOWERING IT IS THE WORK. (main, 2026-12-08, for exits 38, 39, 40, 47, 48 and
-    49, and named in tools/baselines.json as the rule the file keeps.) A baseline is a count as of the commit it
-    names, and the gate fails only when a count EXCEEDS it, never when it equals it, so a check passes on the day it
-    is born. That alone would make every baseline a ceiling somebody raised once and forgot. The ratchet is the other
-    half: every time a lane closes rows under a baselined code, the baseline drops in that same commit and the commit
-    names the rows it closed. Raising a baseline needs a stated reason inside the entry, so a reviewer meets the
-    justification beside the number rather than in a message nobody will read again. Exit 44 enforces the shape on
-    every run - a count, the commit it was set in, a history, and no rise without its reason - and exit 45 makes a
-    baseline unsafe to fake from the other side, because a baselined block that stops running would otherwise look
-    exactly like one that found nothing. The working numbers tonight, with every step in the file: 20 at 24 units
-    (unsettled, named as an open question where it lives), 38 at 25, 39 at 686, 40 at 308, 42 at 0, 47 from 478 to
-    391 to 390 to 387, 48 at 161, 49 at 0.
-
-201. A CLEARANCE THAT EXPLAINS A DISCREPANCY FROM THE EDGES OF THE ARTEFACT RATHER THAN FROM THE THING THAT PRODUCED
-    IT CAN NEVER FAIL. (main, 2026-12-08, on Minshawi's 87 files, Khosht's ten voiced-cut rows and the stitcher's
-    window edge.) Three cases in one night, and they are one defect. 87 files were cleared as "split or fused" by a
-    rule that reads the file's own boundaries: the audio starts late or ends early relative to the plan, so the count
-    deficit is explained as a cut at a word edge. Khosht's ten rows were cleared the same way, from a voiced cut at
-    the head. And the tail duplicate on 006044[64] was explained by the stitcher's overlap at the window seam. In all
-    three the explanation is derived from the artefact's edge, and the artefact's edge is exactly what the
-    discrepancy is about, so there is no observation left that could contradict the clearance: it is true by
-    construction and can never fail. A rule that cannot fail is not a check, it is a verdict with a reason attached.
-    The fix is to the rule, not to the row: a clearance must be measured on the stretch that produced the
-    discrepancy, and where that measurement does not exist the row says so. Exit 48 counts the population rather
-    than trusting it - 161 row-editions over 87 files cleared by an edge rule with no measurement named anywhere in
-    the note, kept on a line of their own and apart from the 12137 positively-verdicted row-editions that carry no
-    non-recitation screen at all. The first number is a queue of rules to replace; the second is a gap in the
-    screening, and one number for both would hide whichever is larger.
-
-202. THE IDENT CLAIM IS WITHDRAWN, AND THE WAY IT FAILED IS THE FINDING. (main, 2026-12-08.) In the owner's words:
-    the ident claim rested on tail reads, tail audio lies outside the cut, the published files were then measured at
-    four offsets and contain no instance, and the claim is withdrawn. What happened, in order: two files were read
-    by their tails and the tail text carried a phrase that is not the ayah; the phrase was taken as an ident emitted
-    by the source; and it was on the wrong side of the cut, so it was never in the published audio at all. The
-    published files were then measured rather than argued with - 003026.mp3 and 003119.mp3 are single commits
-    (128k bb1e3ed, 64k d1a1247) and were never re-cut, and four whisper passes at 0.0, 0.4, 0.8 and 1.2 s offsets
-    transcribe the whole ayah at 98 to 100 per cent coverage with no ident in either file; 003026 at 16.9 to 18.5 s
-    is rms 0.0004, which is silence. So no ident code, no template, no negative control and no threshold was built,
-    and none is to be built: a matcher fitted to a phrase that does not exist would have been a measurement of the
-    author's belief. The tail is not evidence about the published file, and a read that starts before the cut is
-    measuring the master, not the artefact. Two questions survive the retraction because they were never about the
-    tail: whether 003027[64] and 031020[128] begin with the ident, which is a head measurement, and whether idents
-    sit at part joins at all - 68 parts make 67 joins, and the question is how many of those joins carry the ident
-    and how many carry any non-recitation audio whatsoever. "Non-recitation" remains the correct name for the class.
-    One pointer, so this rule is not read as closing more than it closes: the template correction above, from
-    the same night, is the state of the template question and this retraction does not withdraw it. The ident is
-    absent from the 25 measured tails, present as a stored window read in one edition, and the tail of 011056[64]
-    carries voiced harmonic speech at 4.1x the control level after the ayah last stored word. Unconfirmed is the
-    word for the template, and unconfirmed is where it stays: no matcher, no template cut, no threshold.
+    A CORRECTION, TWICE OVER (main, 2026-12-08, same night). It was reported that the ident template «اشتركوا في القناة» was absent
+    from all 25 measured tails and that the hypothesis was dead, and then that 011056's 21.37 s tail was a content defect because 74 per
+    cent of it is voiced. Both readings needed the audio read whole. The span 744.32 to 774.06 of part 25, read whole in both editions,
+    carries the ayah's 18 tokens once - اني توكلت على الله ربي وربكم 0.00-8.18, ما من دابة إلا هو آخذ بناصيتها 9.00-20.34, ان ربي علي
+    صراط مستقيم 21.00-28.54 - and then 1.2 s of silence to the file's end at 29.74 s. The stored last token, «بسيطه» in one edition and
+    «القناه» in the other, sits at 8.37 s inside a 0.82 s silence where nothing is spoken, so tail_gap -21.37 is the timestamp of a
+    hallucinated word and not the end of heard speech. The 21.37 s window is the ayah's own second half and the 74 per cent voiced is the
+    ayah's speech, so the ident is absent from this audio too and the boundary is clean. THE RULE: a tail is measured from the last word
+    the AUDIO carries, checked against level, never from the last token the read happened to emit; a token sitting inside digital silence
+    is a phantom and no boundary question may be built on it. The 64 edition's count of 24 is corrected to 18 on the same pass, the six
+    extra tokens being a repeated station line hallucinated past the ayah's last word.
