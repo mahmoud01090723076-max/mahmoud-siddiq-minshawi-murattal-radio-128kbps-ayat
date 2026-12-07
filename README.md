@@ -797,3 +797,17 @@ Read this before writing a table.
     procedure separates them, in work/vad_reread.json with 018055 as the worked example. The duration
     test, file end minus last word end, is not a truncation test: every cut lands in a pause, so every
     file ends in up to 1.7 s of silence and the test counts it.
+
+110. A token with an implausible duration is a collapsed passage, not a word. Where a read stores per-token
+    timings, any single token longer than about 3 s is a suspected collapse and the row is read windowed before
+    any verdict. 002113's whole-file read gave the token شيء a single 11.90 s span (5.88-17.78) and 002101's
+    gave الكتاب 8.4 s (16.06-24.44); under both spans the audio carries the text and the transcript does not,
+    and a window found it - 002113 at 7.34-13.92 s reads وقالت النصري ليست اليهود علي شي, the parallel second
+    half the model heard once, and 002101 at 20.20-26.20 s reads من الذين اوتوا الكتاب كتاب الله, the reciter's
+    repeat. Two readings agreeing exactly is what hides this class from a twin comparison: both editions and
+    both vad_filter settings returned the same collapsed transcript, which looks like audio that is missing a
+    clause and was reported as a cut defect until a window spoke. Where timings are not stored the rule cannot
+    apply and the count screen carries it, and neither closes the other's class: 002113 is 44.26 s for 31
+    tokens, 1.43 s per token against the reciter's 1.49 s median, so a collapse inside a correctly sized file
+    never flags on duration. A duration screen catches short files, a count screen catches collapsed reads, and
+    a window settles the rows where both readings agree.
