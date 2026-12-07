@@ -947,12 +947,17 @@ Read this before writing a table.
     file still opens on its own correct first word - then nothing is missing, the word is there and the reader
     failed it; record the class and move on. So the test is the seam, not the transcript, and it is cheaper than
     the envelope test because the neighbour's read already exists in the tree. Stricter than 128 and it is now
-    the only grounds on which a file in this tree is touched. The mechanical form, so the gate can apply it: a
-    short row is a defect candidate only when the row that follows it in the same part carries a count at or
-    above its own ayah count, which is the shape of a word sitting at the neighbour's head; a short row whose
-    neighbour is itself short or on-count, and opens on its own reference first word, has nothing missing and is
-    a reader finding. A pair that crosses a part boundary, or whose neighbour is not readable, is
-    could-not-check, never a fault.
+    the only grounds on which a file in this tree is touched. The mechanical form, so the gate can apply it: the
+    question is whether the part missing from this file appears at the head of the NEXT file, allowing that head
+    to be a recognised split or fusion of its own reference word (rules 112 and 113). A next file opening يا for
+    ياايها, or هل for الم, is a reader shape and proves nothing is missing - it must not be recorded as a defect.
+    A short row whose neighbour is itself short or on-count, and whose head is its own word, has nothing missing
+    and is a reader finding. A count at or above the neighbour's own ayah count is a screen that makes a pair
+    worth looking at, not a verdict. A pair that crosses a part boundary, or whose neighbour has no edge read,
+    is could-not-check, never a fault. The 019-024 worker measured the difference on 109 failures: 91 pass
+    cleanly, 17 are rule 112/113 shapes that the naive version of this test would have called defects, and 1 is
+    unknown because its neighbour has no edge read yet. Seventeen false defects avoided by asking the question
+    properly.
 
 130. GRADING BUG, and it invalidates any rate computed without the fix: the Uthmani reference writes ٱلْعَٰلَمِينَ and
     ٱلرَّٰكِعينَ with a superscript (dagger) alef, U+0670. A normaliser that treats it as a diacritic DELETES a letter
