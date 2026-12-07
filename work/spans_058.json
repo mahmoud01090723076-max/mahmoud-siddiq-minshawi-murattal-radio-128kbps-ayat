@@ -163,7 +163,22 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "بسم",
+     "last_heard": "الرحيم",
+     "first_expected": "بسم",
+     "last_expected": "الرحيم",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 4,
+      "expected": 4,
+      "tail_gap": 0.15,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "n": 4,
@@ -176,7 +191,22 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "بسم",
+     "last_heard": "الرحيم",
+     "first_expected": "بسم",
+     "last_expected": "الرحيم",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 4,
+      "expected": 4,
+      "tail_gap": 0.17,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    },
    "read_counts": {
@@ -259,7 +289,22 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "قر",
+     "last_heard": "بصير",
+     "first_expected": "قد",
+     "last_expected": "بصير",
+     "first_ok": false,
+     "last_ok": true,
+     "edge_class": "fail head-wrong-word",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 18,
+      "expected": 18,
+      "tail_gap": -0.08,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "n": 18,
@@ -272,7 +317,22 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "قر",
+     "last_heard": "بصير",
+     "first_expected": "قد",
+     "last_expected": "بصير",
+     "first_ok": false,
+     "last_ok": true,
+     "edge_class": "fail head-wrong-word",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 18,
+      "expected": 18,
+      "tail_gap": -0.08,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    },
    "read_counts": {
@@ -364,7 +424,22 @@
      "verdict": "cleared",
      "note": "058002.mp3 at 128k: whole-file count 22 against 23 expected, -1; orthographic merge (\"ما هن\" heard as \"ماهن\", \"منكرا\" as \"مكرم\"), count unaffected in substance. Last speech 43.49 s of 44.28 s.",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "الذين",
+     "last_heard": "غفور",
+     "first_expected": "الذين",
+     "last_expected": "غفور",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 22,
+      "expected": 23,
+      "tail_gap": 0.09,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "n": 22,
@@ -377,7 +452,22 @@
      "verdict": "cleared",
      "note": "058002.mp3 at 64k: whole-file count 22 against 23 expected, -1; orthographic merge (\"ما هن\" heard as \"ماهن\", \"منكرا\" as \"مكرم\"), count unaffected in substance. Last speech 43.48 s of 44.28 s.",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "الذين",
+     "last_heard": "غفور",
+     "first_expected": "الذين",
+     "last_expected": "غفور",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 22,
+      "expected": 23,
+      "tail_gap": 0.08,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    },
    "read_counts": {
@@ -460,7 +550,22 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "والذين",
+     "last_heard": "خبير",
+     "first_expected": "والذين",
+     "last_expected": "خبير",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 21,
+      "expected": 21,
+      "tail_gap": -0.1,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "n": 21,
@@ -473,7 +578,22 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "والذين",
+     "last_heard": "خبير",
+     "first_expected": "والذين",
+     "last_expected": "خبير",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 21,
+      "expected": 21,
+      "tail_gap": -0.08,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    },
    "read_counts": {
@@ -556,7 +676,22 @@
      "verdict": "cleared",
      "note": "058004.mp3 at 128k: whole-file count 27 against 26 expected, +1; the recogniser splits one word (\"وان الله\" heard as \"و ان الله\"). Last speech 41.78 s of 42.51 s.",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "فمن",
+     "last_heard": "اليم",
+     "first_expected": "فمن",
+     "last_expected": "اليم",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 26,
+      "expected": 26,
+      "tail_gap": 0.02,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "n": 27,
@@ -569,7 +704,22 @@
      "verdict": "cleared",
      "note": "058004.mp3 at 64k: whole-file count 27 against 26 expected, +1; the recogniser splits one word (\"وان الله\" heard as \"و ان الله\"). Last speech 41.78 s of 42.51 s.",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "فمن",
+     "last_heard": "اليم",
+     "first_expected": "فمن",
+     "last_expected": "اليم",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 27,
+      "expected": 26,
+      "tail_gap": 0.02,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    },
    "read_counts": {
@@ -652,7 +802,22 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "ان",
+     "last_heard": "مهين",
+     "first_expected": "ان",
+     "last_expected": "مهين",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 18,
+      "expected": 18,
+      "tail_gap": 0.05,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "n": 18,
@@ -665,7 +830,22 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "ان",
+     "last_heard": "مهين",
+     "first_expected": "ان",
+     "last_expected": "مهين",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 18,
+      "expected": 18,
+      "tail_gap": 0.05,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    },
    "read_counts": {
@@ -748,7 +928,22 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "يوم",
+     "last_heard": "شهيد",
+     "first_expected": "يوم",
+     "last_expected": "شهيد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 15,
+      "expected": 15,
+      "tail_gap": 0.08,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "n": 15,
@@ -761,7 +956,22 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "يوم",
+     "last_heard": "شهيد",
+     "first_expected": "يوم",
+     "last_expected": "شهيد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 15,
+      "expected": 15,
+      "tail_gap": 0.08,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    },
    "read_counts": {
@@ -844,7 +1054,22 @@
      "verdict": "cleared",
      "note": "058007.mp3 at 128k: whole-file count 52 against 47 expected, +5; the recogniser repeats \"ولا خمسه الا هو سادسهم\" twice. Last speech 63.06 s of 63.7 s.",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "الم",
+     "last_heard": "عليم",
+     "first_expected": "الم",
+     "last_expected": "عليم",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 52,
+      "expected": 47,
+      "tail_gap": 0.04,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "n": 52,
@@ -857,7 +1082,22 @@
      "verdict": "cleared",
      "note": "058007.mp3 at 64k: whole-file count 52 against 47 expected, +5; the recogniser repeats \"ولا خمسه الا هو سادسهم\" twice. Last speech 63.06 s of 63.7 s.",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "الم",
+     "last_heard": "عليم",
+     "first_expected": "الم",
+     "last_expected": "عليم",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 52,
+      "expected": 47,
+      "tail_gap": 0.06,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    },
    "read_counts": {
@@ -1044,7 +1284,22 @@
      "verdict": "cleared",
      "note": "058008.mp3 at 128k: whole-file count 42 against 38 expected, +4; the recogniser repeats \"ويتناجون بالاثم والعدوان\" twice. Last speech 65.68 s of 66.52 s.",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "الم",
+     "last_heard": "المصير",
+     "first_expected": "الم",
+     "last_expected": "المصير",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 42,
+      "expected": 38,
+      "tail_gap": -0.08,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "n": 42,
@@ -1057,7 +1312,22 @@
      "verdict": "cleared",
      "note": "058008.mp3 at 64k: whole-file count 42 against 38 expected, +4; the recogniser repeats \"ويتناجون بالاثم والعدوان\" twice. Last speech 65.68 s of 66.52 s.",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "هل",
+     "last_heard": "المصير",
+     "first_expected": "الم",
+     "last_expected": "المصير",
+     "first_ok": false,
+     "last_ok": true,
+     "edge_class": "fail head-wrong-word",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 43,
+      "expected": 38,
+      "tail_gap": -0.08,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    },
    "read_counts": {
@@ -1140,7 +1410,22 @@
      "verdict": "cleared",
      "note": "058009.mp3 at 128k: whole-file count 26 against 19 expected, +7; 128k repeats \"فلا تتناجوا بالاثم والعدوان ومعصيه الرسول\"; 64k merges \"وتناجوا بالبر والتقوي\" into \"واتقوا\" in the whole-file pass, and the windowed re-read hears \"وتناجع بالبر والتقوى والتقوا الله\" at 25.5-39.8 s, so the words are in the audio and only the whole-file pass lost them. Last speech 39.17 s of 39.8 s.",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "يا",
+     "last_heard": "تحشرون",
+     "first_expected": "ياايها",
+     "last_expected": "تحشرون",
+     "first_ok": false,
+     "last_ok": true,
+     "edge_class": "fail head-wrong-word",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 26,
+      "expected": 19,
+      "tail_gap": 0.07,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "n": 18,
@@ -1153,7 +1438,22 @@
      "verdict": "cleared",
      "note": "058009.mp3 at 64k: whole-file count 18 against 19 expected, -1; 128k repeats \"فلا تتناجوا بالاثم والعدوان ومعصيه الرسول\"; 64k merges \"وتناجوا بالبر والتقوي\" into \"واتقوا\" in the whole-file pass, and the windowed re-read hears \"وتناجع بالبر والتقوى والتقوا الله\" at 25.5-39.8 s, so the words are in the audio and only the whole-file pass lost them. Last speech 39.17 s of 39.8 s.",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "يا",
+     "last_heard": "تحشرون",
+     "first_expected": "ياايها",
+     "last_expected": "تحشرون",
+     "first_ok": false,
+     "last_ok": true,
+     "edge_class": "fail head-wrong-word",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 26,
+      "expected": 19,
+      "tail_gap": 0.07,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    },
    "read_counts": {
@@ -1236,7 +1536,22 @@
      "verdict": "cleared",
      "note": "058010.mp3 at 128k: whole-file count 21 against 17 expected, +4; 128k repeats \"وليس بضارهم شيئا\"; 64k splits \"فليتوكل\" into \"فليه وكل\". Last speech 34.22 s of 34.95 s.",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "انما",
+     "last_heard": "المؤمنون",
+     "first_expected": "انما",
+     "last_expected": "المؤمنون",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 21,
+      "expected": 17,
+      "tail_gap": 0.26,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "n": 18,
@@ -1249,7 +1564,22 @@
      "verdict": "cleared",
      "note": "058010.mp3 at 64k: whole-file count 18 against 17 expected, +1; 128k repeats \"وليس بضارهم شيئا\"; 64k splits \"فليتوكل\" into \"فليه وكل\". Last speech 34.22 s of 34.95 s.",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "انما",
+     "last_heard": "المؤمنون",
+     "first_expected": "انما",
+     "last_expected": "المؤمنون",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 18,
+      "expected": 17,
+      "tail_gap": 0.28,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    },
    "read_counts": {
@@ -1332,7 +1662,22 @@
      "verdict": "cleared",
      "note": "058011.mp3 at 128k: whole-file count 31 against 30 expected, +1; the recogniser splits one word. Last speech 40.2 s of 41.49 s.",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "يا",
+     "last_heard": "خبير",
+     "first_expected": "ياايها",
+     "last_expected": "خبير",
+     "first_ok": false,
+     "last_ok": true,
+     "edge_class": "fail head-wrong-word",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 31,
+      "expected": 30,
+      "tail_gap": -0.06,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "n": 31,
@@ -1345,7 +1690,22 @@
      "verdict": "cleared",
      "note": "058011.mp3 at 64k: whole-file count 31 against 30 expected, +1; the recogniser splits one word. Last speech 40.2 s of 41.49 s.",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "يا",
+     "last_heard": "خبير",
+     "first_expected": "ياايها",
+     "last_expected": "خبير",
+     "first_ok": false,
+     "last_ok": true,
+     "edge_class": "fail head-wrong-word",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 31,
+      "expected": 30,
+      "tail_gap": -0.06,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    },
    "read_counts": {
@@ -1428,7 +1788,22 @@
      "verdict": "cleared",
      "note": "058012.mp3 at 128k: whole-file count 23 against 22 expected, +1; the recogniser splits one word. Last speech 31.42 s of 32.68 s.",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "يا",
+     "last_heard": "الرحيم",
+     "first_expected": "ياايها",
+     "last_expected": "رحيم",
+     "first_ok": false,
+     "last_ok": true,
+     "edge_class": "fail head-wrong-word",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 23,
+      "expected": 22,
+      "tail_gap": 0.18,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "n": 23,
@@ -1441,7 +1816,22 @@
      "verdict": "cleared",
      "note": "058012.mp3 at 64k: whole-file count 23 against 22 expected, +1; the recogniser splits one word. Last speech 31.42 s of 32.68 s.",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "يا",
+     "last_heard": "الرحيم",
+     "first_expected": "ياايها",
+     "last_expected": "رحيم",
+     "first_ok": false,
+     "last_ok": true,
+     "edge_class": "fail head-wrong-word",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 23,
+      "expected": 22,
+      "tail_gap": 0.16,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    },
    "read_counts": {
@@ -1524,7 +1914,22 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "ااشفقتم",
+     "last_heard": "تعملون",
+     "first_expected": "اشفقتم",
+     "last_expected": "تعملون",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 24,
+      "expected": 24,
+      "tail_gap": 0.07,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "n": 24,
@@ -1537,7 +1942,22 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "اشفقتم",
+     "last_heard": "تعملون",
+     "first_expected": "اشفقتم",
+     "last_expected": "تعملون",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 24,
+      "expected": 24,
+      "tail_gap": 0.07,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    },
    "read_counts": {
@@ -1620,7 +2040,22 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "الم",
+     "last_heard": "يعلمون",
+     "first_expected": "الم",
+     "last_expected": "يعلمون",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 19,
+      "expected": 19,
+      "tail_gap": 0.18,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "n": 19,
@@ -1633,7 +2068,22 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "الم",
+     "last_heard": "يعلمون",
+     "first_expected": "الم",
+     "last_expected": "يعلمون",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 18,
+      "expected": 19,
+      "tail_gap": 0.18,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    },
    "read_counts": {
@@ -1716,7 +2166,22 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "اعد",
+     "last_heard": "يعملون",
+     "first_expected": "اعد",
+     "last_expected": "يعملون",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 10,
+      "expected": 10,
+      "tail_gap": 0.06,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "n": 10,
@@ -1729,7 +2194,22 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "اعد",
+     "last_heard": "يعملون",
+     "first_expected": "اعد",
+     "last_expected": "يعملون",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 10,
+      "expected": 10,
+      "tail_gap": 0.36,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    },
    "read_counts": {
@@ -1812,7 +2292,22 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "اتخذوا",
+     "last_heard": "مهين",
+     "first_expected": "اتخذوا",
+     "last_expected": "مهين",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 10,
+      "expected": 10,
+      "tail_gap": 0.1,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "n": 10,
@@ -1825,7 +2320,22 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "اتخذوا",
+     "last_heard": "مهين",
+     "first_expected": "اتخذوا",
+     "last_expected": "مهين",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 10,
+      "expected": 10,
+      "tail_gap": 0.1,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    },
    "read_counts": {
@@ -1908,7 +2418,22 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "لا",
+     "last_heard": "خالدون",
+     "first_expected": "لن",
+     "last_expected": "خالدون",
+     "first_ok": false,
+     "last_ok": true,
+     "edge_class": "fail head-wrong-word",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 15,
+      "expected": 15,
+      "tail_gap": 0.09,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "n": 15,
@@ -1921,7 +2446,22 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "لا",
+     "last_heard": "خالدون",
+     "first_expected": "لن",
+     "last_expected": "خالدون",
+     "first_ok": false,
+     "last_ok": true,
+     "edge_class": "fail head-wrong-word",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 15,
+      "expected": 15,
+      "tail_gap": 0.09,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    },
    "read_counts": {
@@ -2004,7 +2544,22 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "يوم",
+     "last_heard": "الكاذبون",
+     "first_expected": "يوم",
+     "last_expected": "الكاذبون",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 17,
+      "expected": 17,
+      "tail_gap": 0.08,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "n": 17,
@@ -2017,7 +2572,22 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "يوم",
+     "last_heard": "الكاذبون",
+     "first_expected": "يوم",
+     "last_expected": "الكاذبون",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 17,
+      "expected": 17,
+      "tail_gap": 0.08,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    },
    "read_counts": {
@@ -2100,7 +2670,22 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "استحوذ",
+     "last_heard": "الخاسرون",
+     "first_expected": "استحوذ",
+     "last_expected": "الخاسرون",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 15,
+      "expected": 15,
+      "tail_gap": 0.02,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "n": 15,
@@ -2113,7 +2698,22 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "استحوذ",
+     "last_heard": "الخاسرون",
+     "first_expected": "استحوذ",
+     "last_expected": "الخاسرون",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 15,
+      "expected": 15,
+      "tail_gap": 0.04,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    },
    "read_counts": {
@@ -2196,7 +2796,22 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "ان",
+     "last_heard": "الاذلين",
+     "first_expected": "ان",
+     "last_expected": "الاذلين",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 8,
+      "expected": 8,
+      "tail_gap": 0.13,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "n": 8,
@@ -2209,7 +2824,22 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "ان",
+     "last_heard": "الاذلين",
+     "first_expected": "ان",
+     "last_expected": "الاذلين",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 8,
+      "expected": 8,
+      "tail_gap": 0.15,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    },
    "read_counts": {
@@ -2292,7 +2922,22 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "كتب",
+     "last_heard": "عزيز",
+     "first_expected": "كتب",
+     "last_expected": "عزيز",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 9,
+      "expected": 9,
+      "tail_gap": -0.06,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "n": 9,
@@ -2305,7 +2950,22 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "كتب",
+     "last_heard": "عزيز",
+     "first_expected": "كتب",
+     "last_expected": "عزيز",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 9,
+      "expected": 9,
+      "tail_gap": -0.08,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    },
    "read_counts": {
@@ -2388,7 +3048,22 @@
      "verdict": "cleared",
      "note": "058022.mp3 at 128k: whole-file count 53 against 51 expected, +2; the recogniser repeats \"ولو كانوا\" twice. Last speech 89.74 s of 91.02 s.",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "لا",
+     "last_heard": "المفلحون",
+     "first_expected": "لا",
+     "last_expected": "المفلحون",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 53,
+      "expected": 51,
+      "tail_gap": 0.06,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "n": 53,
@@ -2401,7 +3076,22 @@
      "verdict": "cleared",
      "note": "058022.mp3 at 64k: whole-file count 53 against 51 expected, +2; the recogniser repeats \"ولو كانوا\" twice. Last speech 89.74 s of 91.02 s.",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "first_heard": "لا",
+     "last_heard": "المفلحون",
+     "first_expected": "لا",
+     "last_expected": "المفلحون",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 53,
+      "expected": 51,
+      "tail_gap": 0.08,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    },
    "read_counts": {
@@ -2455,7 +3145,17 @@
    "edition": "128",
    "files_read": 23,
    "clean": 14,
-   "flagged": 9,
+   "flagged": [
+    "058002.mp3",
+    "058004.mp3",
+    "058007.mp3",
+    "058008.mp3",
+    "058009.mp3",
+    "058010.mp3",
+    "058011.mp3",
+    "058012.mp3",
+    "058022.mp3"
+   ],
    "chunked": 0,
    "method": "whole-file pass, readcheck.py read_file",
    "flagged_note": "every flagged row carries its heard text and cause in read.128.note",
@@ -2465,11 +3165,22 @@
    "edition": "64",
    "files_read": 23,
    "clean": 14,
-   "flagged": 9,
+   "flagged": [
+    "058002.mp3",
+    "058004.mp3",
+    "058007.mp3",
+    "058008.mp3",
+    "058009.mp3",
+    "058010.mp3",
+    "058011.mp3",
+    "058012.mp3",
+    "058022.mp3"
+   ],
    "chunked": 0,
    "method": "whole-file pass, readcheck.py read_file; 058009 windowed re-read",
    "flagged_note": "every flagged row carries its heard text and cause in read.64.note",
    "_source": "128k repo"
   }
- }
+ },
+ "edge_note": "Every row in this table now carries first_heard, last_heard, first_expected, last_expected, first_ok, last_ok and edge_class. edge_class pass means both edges match the ayah after asrblock.norm; a fail is labelled by kind, because a read that stopped early is a read fault and a file that opens or closes on the wrong word is a cut fault. Rows that already carried both edges were not re-read."
 }
