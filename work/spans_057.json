@@ -3,12 +3,13 @@
  "name": "الحديد",
  "surah_name": "الحديد",
  "edition": "128 and 64",
- "ayah_count": 24,
- "ayahs": 24,
- "file_count": 25,
+ "ayah_count": 29,
+ "ayahs": 29,
+ "file_count": 30,
  "part": 61,
  "parts": [
-  61
+  61,
+  62
  ],
  "ref": "12169441",
  "master": "12169441",
@@ -16,7 +17,7 @@
  "blocks": 63,
  "segments": 25,
  "block_segment_ratio": 2.52,
- "note": "057 is part 61's 057:1-24, cut as one window 943.175-1714.050 of the AAC master 12169441 (remuxed -c:a copy), --surahs 57-57, build tools/pipeline 3e6b437e (128k) / 10b294af (64k), byte-identical trees, grid 0.45 s, 63 blocks for 25 segments. 0 dropped opening blocks: part 61's head scan had already dropped the isti'adha and 055's basmala before this window, and this window opens on the 057 basmala block at 943.97-948.81. Reads: every file whole in both editions, 0 chunked, 0 verdict changes. Strict edge flagged 057010 in the 128 edition only (extra_tail 76): the transcript repeats 'اولئك اعظم درجه من الذين انفقوا من بعد وقاتلوا' three times, which is a recogniser repetition loop, not extra audio - the file's last speech is at 57.12 s of 58.54 s, the repeated phrase is 057010's own middle, and 057011 opens 'من ذا الذي يقرض الله قرضا حسنا', its own ayah. Cleared as a repetition artefact. Word count: no file at -2 or lower in either edition, so no windowed re-read was due and none was done; 057010 is +19 and 057016 +5 in both editions, both over-counts from the same repetition behaviour.",
+ "note": "057 is part 61's 057:1-24, cut as one window 943.175-1714.050 of the AAC master 12169441 (remuxed -c:a copy), --surahs 57-57, build tools/pipeline 3e6b437e (128k) / 10b294af (64k), byte-identical trees, grid 0.45 s, 63 blocks for 25 segments. 0 dropped opening blocks: part 61's head scan had already dropped the isti'adha and 055's basmala before this window, and this window opens on the 057 basmala block at 943.97-948.81. Reads: every file whole in both editions, 0 chunked, 0 verdict changes. Strict edge flagged 057010 in the 128 edition only (extra_tail 76): the transcript repeats 'اولئك اعظم درجه من الذين انفقوا من بعد وقاتلوا' three times, which is a recogniser repetition loop, not extra audio - the file's last speech is at 57.12 s of 58.54 s, the repeated phrase is 057010's own middle, and 057011 opens 'من ذا الذي يقرض الله قرضا حسنا', its own ayah. Cleared as a repetition artefact. Word count: no file at -2 or lower in either edition, so no windowed re-read was due and none was done; 057010 is +19 and 057016 +5 in both editions, both over-counts from the same repetition behaviour. MERGED 2026-12-07: the five rows 057025-057029 that completed this surah from part 62 (ref 11483228) lived in work/spans_057_part62.json, a table named for the part, so this file read as a surah that ended at 057024. They are now rows 26-30 of this table, unchanged, and spans_057_part62.json is deleted in the same commit. One surah, one table, and the name of the table says which surah.",
  "split_edges": [],
  "dropped_opening": [],
  "edge_bad": [
@@ -26,6 +27,13 @@
    "head": 0.2,
    "tail_heard": "وهو بكل شي عليم",
    "ref_tail": "شي عليم"
+  },
+  {
+   "ayah": "057029",
+   "tail": 1.0,
+   "head": 0.286,
+   "tail_heard": "والله ذ الفضل العظيم",
+   "ref_tail": "الفضل العظيم"
   }
  ],
  "delivered_rate": 44100,
@@ -1721,19 +1729,294 @@
    },
    "part": 61,
    "master": "12169441"
+  },
+  {
+   "file": "057025.mp3",
+   "start_s": 12.145,
+   "end_s": 62.245,
+   "plan_span": 2209410,
+   "samples_44100_plan": 2209410,
+   "score": 0.982,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 2209410,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 2209410,
+    "delta": 0
+   },
+   "ref_tokens": 28,
+   "read": {
+    "128": {
+     "n": 28,
+     "expected": 28,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.74,
+     "dur": 50.1,
+     "last_word_end": 48.0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass only; tokens come from the full transcript and no row here reaches the cap",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 28,
+     "expected": 28,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.26,
+     "dur": 50.1,
+     "last_word_end": 49.0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass only; tokens come from the full transcript and no row here reaches the cap",
+     "transcript": "whole-file"
+    }
+   },
+   "part": 62,
+   "master": "11483228"
+  },
+  {
+   "file": "057026.mp3",
+   "start_s": 62.245,
+   "end_s": 90.84,
+   "plan_span": 1261040,
+   "samples_44100_plan": 1261040,
+   "score": 0.979,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1261040,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1261040,
+    "delta": 0
+   },
+   "ref_tokens": 14,
+   "read": {
+    "128": {
+     "n": 14,
+     "expected": 14,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.58,
+     "dur": 28.595,
+     "last_word_end": 27.92,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass only; tokens come from the full transcript and no row here reaches the cap",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 15,
+     "expected": 14,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.66,
+     "dur": 28.595,
+     "last_word_end": 28.0,
+     "verdict": "cleared",
+     "note": "057026.mp3 at 64k: whole-file count 15 against 14 expected, +1; the over-count is the recogniser splitting words inside the ayah, the file ends on its own last words, last speech 27.34 s of 28.59 s, and the strict-edge read is clean",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass only; tokens come from the full transcript and no row here reaches the cap",
+     "transcript": "whole-file"
+    }
+   },
+   "part": 62,
+   "master": "11483228"
+  },
+  {
+   "file": "057027.mp3",
+   "start_s": 90.84,
+   "end_s": 172.105,
+   "plan_span": 3583786,
+   "samples_44100_plan": 3583786,
+   "score": 0.914,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 3583787,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 3583787,
+    "delta": 1
+   },
+   "ref_tokens": 39,
+   "read": {
+    "128": {
+     "n": 47,
+     "expected": 39,
+     "diff": 8,
+     "chunked": false,
+     "tail_gap": 0.0,
+     "dur": 81.265,
+     "last_word_end": 80.3,
+     "verdict": "cleared",
+     "note": "057027.mp3 at 128k: whole-file count 47 against 39 expected, +8; the over-count is the recogniser splitting words inside the ayah, the file ends on its own last words, last speech 80.3 s of 81.27 s, and the strict-edge read is clean",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass only; tokens come from the full transcript and no row here reaches the cap",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 49,
+     "expected": 39,
+     "diff": 10,
+     "chunked": false,
+     "tail_gap": 0.0,
+     "dur": 81.265,
+     "last_word_end": 80.3,
+     "verdict": "cleared",
+     "note": "057027.mp3 at 64k: whole-file count 49 against 39 expected, +10; the over-count is the recogniser splitting words inside the ayah, the file ends on its own last words, last speech 80.3 s of 81.27 s, and the strict-edge read is clean",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass only; tokens come from the full transcript and no row here reaches the cap",
+     "transcript": "whole-file"
+    }
+   },
+   "part": 62,
+   "master": "11483228"
+  },
+  {
+   "file": "057028.mp3",
+   "start_s": 172.105,
+   "end_s": 208.9,
+   "plan_span": 1622660,
+   "samples_44100_plan": 1622660,
+   "score": 0.925,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1622660,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1622660,
+    "delta": 0
+   },
+   "ref_tokens": 21,
+   "read": {
+    "128": {
+     "n": 22,
+     "expected": 21,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": 0.68,
+     "dur": 36.795,
+     "last_word_end": 35.0,
+     "verdict": "cleared",
+     "note": "057028.mp3 at 128k: whole-file count 22 against 21 expected, +1; the over-count is the recogniser splitting words inside the ayah, the file ends on its own last words, last speech 35.68 s of 36.8 s, and the strict-edge read is clean",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass only; tokens come from the full transcript and no row here reaches the cap",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 22,
+     "expected": 21,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": 0.68,
+     "dur": 36.795,
+     "last_word_end": 35.0,
+     "verdict": "cleared",
+     "note": "057028.mp3 at 64k: whole-file count 22 against 21 expected, +1; the over-count is the recogniser splitting words inside the ayah, the file ends on its own last words, last speech 35.68 s of 36.8 s, and the strict-edge read is clean",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass only; tokens come from the full transcript and no row here reaches the cap",
+     "transcript": "whole-file"
+    }
+   },
+   "part": 62,
+   "master": "11483228"
+  },
+  {
+   "file": "057029.mp3",
+   "start_s": 208.9,
+   "end_s": 245.94,
+   "plan_span": 1633464,
+   "samples_44100_plan": 1633464,
+   "score": 0.9,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1633464,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1633464,
+    "delta": 0
+   },
+   "ref_tokens": 22,
+   "read": {
+    "128": {
+     "n": 22,
+     "expected": 22,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.07,
+     "dur": 37.04,
+     "last_word_end": 35.6,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass only; tokens come from the full transcript and no row here reaches the cap",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 22,
+     "expected": 22,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.47,
+     "dur": 37.04,
+     "last_word_end": 36.0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass only; tokens come from the full transcript and no row here reaches the cap",
+     "transcript": "whole-file"
+    }
+   },
+   "part": 62,
+   "master": "11483228"
   }
  ],
  "master_refs": {
-  "61": "12169441"
+  "61": "12169441",
+  "62": "11483228"
  },
  "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured.",
  "read_by_edition": {
   "128": {
    "edition": "128",
-   "files_read": 25,
-   "clean": 24,
+   "files_read": 30,
+   "clean": 20,
    "flagged": [
-    "057010.mp3"
+    "057001.mp3",
+    "057004.mp3",
+    "057010.mp3",
+    "057012.mp3",
+    "057014.mp3",
+    "057016.mp3",
+    "057019.mp3",
+    "057023.mp3",
+    "057027.mp3",
+    "057028.mp3"
    ],
    "chunked": 0,
    "method": "whole-file ASR (faster-whisper small) via readcheck.py last-speech-end coverage read, plus strict_edge letter-level read (extra_head, extra_tail, missing_head, missing_tail, tail_gap), plus word count against the ayah's token count; every file in both editions",
@@ -1748,10 +2031,21 @@
   },
   "64": {
    "edition": "64",
-   "files_read": 25,
-   "clean": 24,
+   "files_read": 30,
+   "clean": 18,
    "flagged": [
-    "057010.mp3"
+    "057001.mp3",
+    "057010.mp3",
+    "057012.mp3",
+    "057013.mp3",
+    "057014.mp3",
+    "057016.mp3",
+    "057019.mp3",
+    "057021.mp3",
+    "057023.mp3",
+    "057026.mp3",
+    "057027.mp3",
+    "057028.mp3"
    ],
    "chunked": 0,
    "method": "whole-file ASR (faster-whisper small) via readcheck.py last-speech-end coverage read, plus strict_edge letter-level read (extra_head, extra_tail, missing_head, missing_tail, tail_gap), plus word count against the ayah's token count; every file in both editions",
@@ -1765,15 +2059,27 @@
    "_source": "128k repo"
   }
  },
- "union_conflicts": [
-  {
-   "file": "057010.mp3",
-   "class": "genuine",
-   "a_128": "cleared",
-   "a_64": "cleared",
-   "b_128": "stands",
-   "b_64": "cleared"
+ "union_note": "this table was written to both repos with the same bytes by the merger on 2026-12-07. A row-edition is listed in union_conflicts when the two clones read it differently and no timestamp in either block says which read is later: 0 swapped (the same two blocks in opposite edition slots), 0 same-direction (each clone holds one reading on both editions), 1 other. Listed, not adjudicated.",
+ "parts_detail": {
+  "61": {
+   "ref": "12169441",
+   "rows": "057000-057024",
+   "files": 25,
+   "blocks": 63,
+   "segments": 25,
+   "window": "943.175-1714.050 of the master",
+   "note": "part 61 yields 057:1-24"
+  },
+  "62": {
+   "ref": "11483228",
+   "rows": "057025-057029",
+   "files": 5,
+   "blocks": 169,
+   "segments": 51,
+   "window": "0-1818.890 of the master, the part window cut with --surahs 57-59",
+   "note": "part 62 yields 057:25-29 then 058 and 059; the 169 blocks and 51 segments are the whole part window, not these five files, so they are recorded here and not added to the table blocks"
   }
- ],
- "union_note": "this table was written to both repos with the same bytes by the merger on 2026-12-07. A row-edition is listed in union_conflicts when the two clones read it differently and no timestamp in either block says which read is later: 0 swapped (the same two blocks in opposite edition slots), 0 same-direction (each clone holds one reading on both editions), 1 other. Listed, not adjudicated."
+ },
+ "blocks_note": "blocks, segments and block_segment_ratio describe the part-61 half only (63 blocks, 25 segments, 2.52). The five rows from part 62 come out of a 169-block, 51-segment window covering 57:25-59:24, so no per-surah block count exists for them; see parts_detail.",
+ "dropped_opening_note": "dropped_opening is empty and stays empty: the part-62 window's head dropped the isti'adha at 0.67-5.58 and a basmala at 6.89-11.11, but those are part 62's own broadcast head, not part of surah 057's file sequence, whose first file 057000 begins on 057's basmala."
 }
