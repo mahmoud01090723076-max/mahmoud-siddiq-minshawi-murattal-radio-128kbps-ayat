@@ -118,3 +118,24 @@ The masters are 48000 Hz from misrquran.gov.eg.
     opening on 049:011's tail must still fail, because its tokens after the
     first cannot match. A waiver that fires without the three conditions printed
     is a gate failure.
+
+40. A no-overlap probe proves a repeat ABSENT only when it comes in at or below the
+    reference count. A seam with no overlap can also DROP words, so a probe that
+    reads short is not a clean row. wL cleared 058007 at 128k on 47 words against
+    47 tokens and refused to clear the same row at 64k on 51 against 47, on the
+    other edition's evidence: that asymmetry is the rule working, not a puzzle.
+
+43. A branch tip whose tree is identical to main is not a branch. A reader cannot
+    tell whether it carried work or was empty, and anything reading it in that
+    minute sees main's tables and would report them as the branch's work. The gate
+    FAILS on it.
+
+44. A two-repo operation must verify each repo separately, and a call that timed out
+    is not a call that completed. One push command covering both repos can finish
+    the first and never start the second; the result looks like a decision. After
+    every push, ls-remote each repo in its own call.
+
+45. A screen that drops rows must print them by file and edition with the reason,
+    the way it prints its open candidates. A count without its rows is the same
+    fault one level up: the screen narrows its own input and reports the remainder
+    as the whole.

@@ -801,6 +801,20 @@ def main():
         else:
             paths = [a for a in av if a.endswith('.json')]
         return files_mode(paths, opt('--repo', '.'), int(opt('--tol', '1')))
+    if '--shapes' in av:
+        def opt(name, default=None):
+            if name not in av:
+                return default
+            k = av.index(name) + 1
+            return av[k] if k < len(av) else default
+        if '--sweep' in av:
+            paths = sorted(glob.glob(os.path.join(opt('--repo', '.'), 'work', 'spans_*.json')))
+        else:
+            paths = [a for a in av if a.endswith('.json')]
+        if not paths:
+            print('FAIL: --shapes was given no table. A classifier that reads nothing is not a pass.')
+            return 1
+        return shapes_mode(paths)
     if '--pair' in av:
         def opt(name, default=None):
             if name not in av:
@@ -940,6 +954,60 @@ def main():
     return 1 if (files_shape or files_judge or files_both) else 0
 
 
+# ---------------------------------------------------------------- read-block shape
+# A table whose read block sits one level away from where the instrument looks reads
+# as 0.0 percent coverage, which is indistinguishable from a table with no reads. The
+# shape is a fact about the table, so classify it and FAIL on the shapes no instrument
+# can mean, rather than printing a percentage that cannot be about anything.
+def read_shape(doc):
+    files = doc.get('files') or []
+    if not files:
+        return 'E', 0, 'no rows'
+    r0 = files[0]
+    if isinstance(r0.get('read'), dict) and r0['read']:
+        k = next(iter(r0['read']))
+        if isinstance(r0['read'].get(k), dict):
+            return 'A', len(files), "row['read'][ed]"
+        if 'verdict' in r0['read']:
+            return 'A', len(files), "row['read'] flat with a verdict"
+    if isinstance(r0.get('read_counts'), dict):
+        return 'B', len(files), "row['read_counts'][ed]"
+    for key, val in r0.items():
+        if isinstance(val, dict) and isinstance(val.get('read'), dict):
+            return 'C', len(files), "row[%r]['read'] - one level deeper than the instrument looks" % key
+    for key, val in r0.items():
+        if isinstance(val, dict) and ('n' in val or 'verdict' in val):
+            return 'D', len(files), 'flat row[%r] with n or verdict' % key
+    return 'E', len(files), 'no per-row read block'
+
+
+def shapes_mode(paths):
+    """Print each table's read-block class. C, D and E fail, and E is its own failure:
+    a table with no read block has no evidence, which is not the same as having evidence
+    with no tokens."""
+    import json as _json
+    counts = {}
+    bad = []
+    for path in paths:
+        try:
+            doc = _json.load(open(path))
+        except Exception as e:
+            print('FAIL: cannot read %s (%s)' % (path, e))
+            return 1
+        cls, n, where = read_shape(doc)
+        counts[cls] = counts.get(cls, 0) + 1
+        print('  %-28s class %s  rows %4d  %s' % (os.path.basename(path), cls, n, where))
+        if cls in ('C', 'D', 'E'):
+            bad.append((os.path.basename(path), cls, n, where))
+    print('  classes: ' + ', '.join('%s %d' % (k, counts[k]) for k in sorted(counts)) + ' over %d table(s)' % len(paths))
+    if bad:
+        print('FAIL: %d table(s) in a shape no instrument can read:' % len(bad))
+        for name, cls, n, where in bad:
+            print('   %s class %s, %d rows, %s' % (name, cls, n, where))
+        return 1
+    return 0
+
+
 # ---------------------------------------------------------------- boundary pair test
 import difflib
 
@@ -975,6 +1043,7 @@ def pair_mode(paths, repo):
         return 1
     tables = screened = total = ortho = 0
     defects, opens, unattributed = [], [], []
+    skipped = []   # (table, file, edition, reason) - a screen that drops rows must name them
     for path in paths:
         try:
             doc = json.load(open(path))
@@ -1009,12 +1078,18 @@ def pair_mode(paths, repo):
             for ed, b in eds.items():
                 b = _norm_first_tokens(b)
                 if not isinstance(b, dict) or not b.get('first_heard'):
+                    skipped.append((os.path.basename(path), fname, ed, 'no first heard token in the row'))
                     continue
-                if ay < 2 or ay > len(ayahs):
+                if ay < 2:
+                    skipped.append((os.path.basename(path), fname, ed, 'ayah 1 - no previous ayah, so no boundary to test'))
+                    continue
+                if ay > len(ayahs):
+                    skipped.append((os.path.basename(path), fname, ed, 'ayah number past the surah count in the reference'))
                     continue
                 prev = [w for w in ayahs[ay - 2] if w]
                 cur = [w for w in ayahs[ay - 1] if w]
                 if not prev or not cur:
+                    skipped.append((os.path.basename(path), fname, ed, 'previous or current ayah has no tokens in the reference'))
                     continue
                 screened += 1
                 fh = b['first_heard']
@@ -1042,6 +1117,11 @@ def pair_mode(paths, repo):
         print('    %s %s [%s] first heard %r against its own %r; matched %r in the previous ayah (%.2f vs %.2f), diff %s: %s'
               % (d[0], d[1], d[2], d[3], d[4], d[5], d[6], d[7], d[8], d[9]))
     print('  excluded as recogniser orthography or a fused clitic: %d' % ortho)
+    print('  ROWS SCREENED OUT: %d, named below with their reason' % len(skipped))
+    for t, f, ed, why in skipped[:60]:
+        print('    %s %s [%s] %s' % (t, f, ed, why))
+    if len(skipped) > 60:
+        print('    ... and %d more' % (len(skipped) - 60))
     if unattributed:
         print('FAIL: %d table(s) could not be attributed to a surah and were NOT screened: %s'
               % (len(unattributed), ', '.join(unattributed)))
@@ -1095,6 +1175,13 @@ def mergecheck_mode(repo, tip, scope):
           % (behind, 'current base' if behind == 0 else 'behind main - informational only, --no-ff merge carries it'))
     # a stale base is not a defect by itself; it is how a bad tip hides deletions.
     # The refusals below are the real test, and they read the diff against CURRENT main.
+    # A branch whose tree is identical to main is not a branch: a reader cannot tell
+    # whether it carried work or was empty, and anything reading it that minute sees
+    # main's tables and reports them as the branch's. (wL, 04:34.)
+    same = subprocess.run(['git', '-C', repo, 'diff', '--quiet', 'origin/main', tip])
+    if same.returncode == 0:
+        print('FAIL: the tip %s has a tree identical to origin/main - the branch proves nothing' % tip[:12])
+        return 1
     mb = subprocess.run(['git', '-C', repo, 'merge-base', 'origin/main', tip],
                         capture_output=True, text=True).stdout.strip()
     out = subprocess.run(['git', '-C', repo, 'diff', '--name-status', mb, tip],
