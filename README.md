@@ -722,3 +722,14 @@ Read this before writing a table.
     carries none of أتواصوا به, 051049 opens on ومن كل شي and carries none of المهدون, and 051008 carries none
     of يؤفك عنه, with the missing words present in each row's own audio. Not a boundary defect, and not
     missing from the master. Rule 97 says a gap in the middle is a reader; this is how the gap is located.
+102. A rewrite drops every field its writer does not know about, and it drops it silently. The span tables
+    carry fields that belong to no canonical body - a tail_note on a part-final row, a master_ref_note, an
+    edition_note - and a rebuild that starts from a base without them produces a table that is correct by
+    its own schema and has lost them. 052049 is the worked case: the note was on that row when
+    wJ-tailnote merged, the rewrite that rebuilt spans_052 started from a base without it, and main then
+    carried 4 of the 5 notes with nothing anywhere saying one was gone. It was found by counting 4 where 5
+    were expected; nobody reads the diff of a hundred-row table field by field, and a missing field does
+    not appear in the diff at all when the whole file is rewritten. So after any rewrite of a table,
+    compare the count of every non-canonical field across the tables that carry one - tail_note here, and
+    whatever else a writer does not know about - and treat a count that fell as a loss until the base the
+    rewrite started from accounts for it. A writer's schema says what it writes, never what it erased.
