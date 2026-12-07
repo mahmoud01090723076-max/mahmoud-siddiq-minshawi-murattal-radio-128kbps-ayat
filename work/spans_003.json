@@ -8019,13 +8019,13 @@
     "delta": 1,
     "read": {
      "expected": 24,
-     "chunked": false,
+     "chunked": true,
      "verdict": "cleared",
-     "note": "FLAG CLEARED. The whole-file pass was the cause, not the audio: it stopped at 20.0 s, 10.54 s short, and its tail repeated a clause (extra_tail 65, count +8). readcheck on the file chunks that pass, and the chunk reads 24 tokens in ayah order ending عزم الأمور against 24 expected. No repeat in the audio. This is the chunking class already in the gate doc, raised by the instrument that could not see the file.",
-     "n": 32,
-     "diff": 8,
-     "tail_gap": -12.46,
-     "tail_gap_note": "readcheck.last_speech minus the last transcribed word end, measured on this file"
+     "note": "The whole-file pass stopped at 20.0 s, 10.54 s short, and repeated a clause: that pass gave 32 words, diff +8, extra_tail 65. readcheck chunks that pass, and the chunked re-read reads 24 tokens in ayah order ending عزم الأمور against 24 expected. The numbers on this row are the chunked re-read's, not the whole-file pass's.",
+     "n": 24,
+     "diff": 0,
+     "tail_gap": null,
+     "tail_gap_note": "null: the whole-file pass ended 10.54 s short of the last speech and its ends do not describe the read that cleared this file; the clearing read was the chunked one, which reached the last speech and read 24 words"
     }
    },
    "64": {
@@ -8727,7 +8727,8 @@
   ],
   "stands": [],
   "unsettled": [],
-  "verdicts": "clean never flagged; cleared flagged then resolved as not a defect, settling instrument in the note; stands flagged and confirmed a real defect; unsettled flagged and not yet adjudicated"
+  "verdicts": "clean never flagged; cleared flagged then resolved as not a defect, settling instrument in the note; stands flagged and confirmed a real defect; unsettled flagged and not yet adjudicated",
+  "flagged": []
  },
  "read_64": {
   "edition": "64",
