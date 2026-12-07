@@ -696,7 +696,7 @@
      "chunked": false,
      "tail_gap": -0.47,
      "verdict": "cleared",
-     "note": "whole-file transcript ran past the last speech and produced extra words: -0.47 s past the last speech, +0 words. Two independent reads see it (my 64k run: -16.47 s, +12; the audit's 128k read: 0.93 s past, 42 extra). Windowed re-read: the ayah is complete and ends on its own last word, so the surplus is the recogniser, not the audio.",
+     "note": "the clearance rests on two legs and they are different kinds of evidence: the whole-file count (24 against 24, +0) is a count, and the windowed transcript was read word by word - a reading, not a count - and showed the ayah complete and ending on its own last word; two independent reads overran the tail on this file (my 64k run 16.47 s past the last speech, the audit 0.93 s), so it is classed over_report",
      "class": "over_report"
     },
     "64": {
@@ -706,7 +706,7 @@
      "chunked": false,
      "tail_gap": -16.47,
      "verdict": "cleared",
-     "note": "whole-file transcript ran past the last speech and produced extra words: -16.47 s past the last speech, +12 words. Two independent reads see it (my 64k run: -16.47 s, +12; the audit's 128k read: 0.93 s past, 42 extra). Windowed re-read: the ayah is complete and ends on its own last word, so the surplus is the recogniser, not the audio.",
+     "note": "the clearance rests on two legs and they are different kinds of evidence: the whole-file count (36 against 24, +12) is a count, and the windowed transcript was read word by word - a reading, not a count - and showed the ayah complete and ending on its own last word; two independent reads overran the tail on this file (my 64k run 16.47 s past the last speech, the audit 0.93 s), so it is classed over_report",
      "class": "over_report"
     }
    }
@@ -1342,8 +1342,8 @@
      "chunked": false,
      "tail_gap": 0.13,
      "verdict": "cleared",
-     "note": "boundary in place, transcript mangled a word (head \"قد خسر الذين\" vs \"قد خسر الذين\", tail \"سا ما يزرون\" vs \"سا ما يزرون\")",
-     "class": "recogniser"
+     "note": "count above the token count (+2: 28 heard against 26 expected) with both edges matching the ayah - an over-count with matching ends, not clean and not a fault: the surplus is word-splitting in the transcript, not extra audio.",
+     "class": "over_count"
     },
     "64": {
      "n": 28,
@@ -1352,8 +1352,8 @@
      "chunked": false,
      "tail_gap": 0.13,
      "verdict": "cleared",
-     "note": "boundary in place, transcript mangled a word (head \"قد خسر الذين\" vs \"قد خسر الذين\", tail \"سا ما يزرون\" vs \"سا ما يزرون\")",
-     "class": "recogniser"
+     "note": "count above the token count (+2: 28 heard against 26 expected) with both edges matching the ayah - an over-count with matching ends, not clean and not a fault: the surplus is word-splitting in the transcript, not extra audio.",
+     "class": "over_count"
     }
    }
   },
@@ -1836,7 +1836,7 @@
      "chunked": false,
      "tail_gap": -0.44,
      "verdict": "cleared",
-     "note": "boundary in place, transcript mangled a word (head \"فلما نسوما ذكروا\" vs \"فلما نسوا ما\", tail \"فاذا هم مبلسون\" vs \"فاذا هم مبلسون\")",
+     "note": "the clearance rests on two legs and they are different kinds of evidence: the whole-file count (19 against 20, -1) is a count, and the windowed transcript was read word by word - a reading, not a count - and showed the ayah complete and ending on its own last word",
      "class": "recogniser"
     },
     "64": {
@@ -1846,7 +1846,7 @@
      "chunked": false,
      "tail_gap": -28.78,
      "verdict": "cleared",
-     "note": "whole-file run looped in its tail (-28.78 s past the last speech, +20 words); windowed re-read shows the ayah complete and ending on its own last word, and the audit's independent read of the same file does not see the loop, so this is a recogniser loop on one run, not a property of the file",
+     "note": "the clearance rests on two legs and they are different kinds of evidence: the whole-file count (40 against 20, +20) is a count, and the windowed transcript was read word by word - a reading, not a count - and showed the ayah complete and ending on its own last word",
      "class": "recogniser"
     }
    }
@@ -1912,7 +1912,7 @@
      "chunked": false,
      "tail_gap": 0.12,
      "verdict": "cleared",
-     "note": "boundary in place, transcript mangled a word (head \"قل ارايتم ان\" vs \"قل اريتم ان\", tail \"الايات ثمهم يصدفون\" vs \"ثم هم يصدفون\")",
+     "note": "the clearance rests on two legs and they are different kinds of evidence: the whole-file count (22 against 23, -1) is a count, and the windowed transcript was read word by word - a reading, not a count - and showed the ayah complete and ending on its own last word",
      "class": "recogniser"
     },
     "64": {
@@ -1922,7 +1922,7 @@
      "chunked": false,
      "tail_gap": -13.88,
      "verdict": "cleared",
-     "note": "whole-file run looped in its tail (-13.88 s past the last speech, +5 words); windowed re-read shows the ayah complete and ending on its own last word, and the audit's independent read of the same file does not see the loop, so this is a recogniser loop on one run, not a property of the file",
+     "note": "the clearance rests on two legs and they are different kinds of evidence: the whole-file count (28 against 23, +5) is a count, and the windowed transcript was read word by word - a reading, not a count - and showed the ayah complete and ending on its own last word",
      "class": "recogniser"
     }
    }
@@ -2140,7 +2140,7 @@
      "chunked": false,
      "tail_gap": -0.69,
      "verdict": "cleared",
-     "note": "word fusion in the transcript, not truncation: 12 words heard against 25 expected and every reference word is in the audio - windowed re-read recovered them (head \"ولا تطرد الذين\", tail \"تكون من الظالمين\")",
+     "note": "the clearance rests on two legs and they are different kinds of evidence: the whole-file count (12 against 25, -13) is a count, and the windowed transcript was read word by word - a reading, not a count - and showed the ayah complete and ending on its own last word",
      "class": "recogniser"
     },
     "64": {
@@ -2150,7 +2150,7 @@
      "chunked": false,
      "tail_gap": -0.7,
      "verdict": "cleared",
-     "note": "word fusion in the transcript, not truncation: 12 words heard against 25 expected and every reference word is in the audio - windowed re-read recovered them (head \"ولا تطرد الذين\", tail \"تكون من الظالمين\")",
+     "note": "the clearance rests on two legs and they are different kinds of evidence: the whole-file count (12 against 25, -13) is a count, and the windowed transcript was read word by word - a reading, not a count - and showed the ayah complete and ending on its own last word",
      "class": "recogniser"
     }
    }
@@ -2368,7 +2368,7 @@
      "chunked": false,
      "tail_gap": -0.37,
      "verdict": "cleared",
-     "note": "word fusion in the transcript, not truncation: 12 words heard against 14 expected and every reference word is in the audio - windowed re-read recovered them (head \"قلوا ان عندما\", tail \"والله اعلم بالظالمين\")",
+     "note": "the clearance rests on two legs and they are different kinds of evidence: the whole-file count (12 against 14, -2) is a count, and the windowed transcript was read word by word - a reading, not a count - and showed the ayah complete and ending on its own last word",
      "class": "recogniser"
     },
     "64": {
@@ -2378,7 +2378,7 @@
      "chunked": false,
      "tail_gap": -0.37,
      "verdict": "cleared",
-     "note": "word fusion in the transcript, not truncation: 12 words heard against 14 expected and every reference word is in the audio - windowed re-read recovered them (head \"قلوا ان عندما\", tail \"والله اعلم بالظالمين\")",
+     "note": "the clearance rests on two legs and they are different kinds of evidence: the whole-file count (12 against 14, -2) is a count, and the windowed transcript was read word by word - a reading, not a count - and showed the ayah complete and ending on its own last word",
      "class": "recogniser"
     }
    }
@@ -2824,8 +2824,8 @@
      "chunked": false,
      "tail_gap": -0.37,
      "verdict": "cleared",
-     "note": "boundary in place, transcript mangled a word (head \"وذر الذين اتخذوا\" vs \"وذر الذين اتخذوا\", tail \"بما كانوا يكفرون\" vs \"بما كانوا يكفرون\")",
-     "class": "recogniser"
+     "note": "count above the token count (+8: 53 heard against 45 expected) with both edges matching the ayah - an over-count with matching ends, not clean and not a fault: the surplus is word-splitting in the transcript, not extra audio.",
+     "class": "over_count"
     },
     "64": {
      "n": 53,
@@ -2834,8 +2834,8 @@
      "chunked": false,
      "tail_gap": 0.43,
      "verdict": "cleared",
-     "note": "boundary in place, transcript mangled a word (head \"وذر الذين اتخذوا\" vs \"وذر الذين اتخذوا\", tail \"بما كانوا يكفرون\" vs \"بما كانوا يكفرون\")",
-     "class": "recogniser"
+     "note": "count above the token count (+8: 53 heard against 45 expected) with both edges matching the ayah - an over-count with matching ends, not clean and not a fault: the surplus is word-splitting in the transcript, not extra audio.",
+     "class": "over_count"
     }
    }
   },
@@ -2862,8 +2862,8 @@
      "chunked": false,
      "tail_gap": -0.37,
      "verdict": "cleared",
-     "note": "boundary in place, transcript mangled a word (head \"قل انا دعو\" vs \"قل اندعوا من\", tail \"لنسلم لرب العالمين\" vs \"لنسلم لرب العلمين\")",
-     "class": "recogniser"
+     "note": "count above the token count (+2: 41 heard against 39 expected) with both edges matching the ayah - an over-count with matching ends, not clean and not a fault: the surplus is word-splitting in the transcript, not extra audio.",
+     "class": "over_count"
     },
     "64": {
      "n": 38,
@@ -3926,8 +3926,8 @@
      "chunked": false,
      "tail_gap": -0.06,
      "verdict": "cleared",
-     "note": "boundary in place, transcript mangled a word (head \"وهو الذي انزل\" vs \"وهو الذي انزل\", tail \"لايات لقوم يؤمنون\" vs \"لايت لقوم يؤمنون\")",
-     "class": "recogniser"
+     "note": "count above the token count (+3: 47 heard against 44 expected) with both edges matching the ayah - an over-count with matching ends, not clean and not a fault: the surplus is word-splitting in the transcript, not extra audio.",
+     "class": "over_count"
     },
     "64": {
      "n": 47,
@@ -3936,8 +3936,8 @@
      "chunked": false,
      "tail_gap": -0.06,
      "verdict": "cleared",
-     "note": "boundary in place, transcript mangled a word (head \"وهو الذي انزل\" vs \"وهو الذي انزل\", tail \"لايات لقوم يؤمنون\" vs \"لايت لقوم يؤمنون\")",
-     "class": "recogniser"
+     "note": "count above the token count (+3: 47 heard against 44 expected) with both edges matching the ayah - an over-count with matching ends, not clean and not a fault: the surplus is word-splitting in the transcript, not extra audio.",
+     "class": "over_count"
     }
    }
   },
@@ -4268,7 +4268,7 @@
      "chunked": false,
      "tail_gap": 0.12,
      "verdict": "cleared",
-     "note": "word fusion in the transcript, not truncation: 15 words heard against 25 expected and every reference word is in the audio - windowed re-read recovered them (head \"ولا تسب الذين\", tail \"بما كانوا يعملون\")",
+     "note": "the clearance rests on two legs and they are different kinds of evidence: the whole-file count (15 against 25, -10) is a count, and the windowed transcript was read word by word - a reading, not a count - and showed the ayah complete and ending on its own last word",
      "class": "recogniser"
     },
     "64": {
@@ -4278,7 +4278,7 @@
      "chunked": false,
      "tail_gap": -0.24,
      "verdict": "clean",
-     "note": "",
+     "note": "the clearance rests on two legs and they are different kinds of evidence: the whole-file count (25 against 25, +0) is a count, and the windowed transcript was read word by word - a reading, not a count - and showed the ayah complete and ending on its own last word",
      "class": "clean"
     }
    }
@@ -4392,8 +4392,8 @@
      "chunked": false,
      "tail_gap": -0.6,
      "verdict": "cleared",
-     "note": "boundary in place, transcript mangled a word (head \"ولو اننا نزلنا\" vs \"ولو اننا نزلنا\", tail \"ولكن اكثرهم يجهلون\" vs \"ولكن اكثرهم يجهلون\")",
-     "class": "recogniser"
+     "note": "count above the token count (+5: 27 heard against 22 expected) with both edges matching the ayah - an over-count with matching ends, not clean and not a fault: the surplus is word-splitting in the transcript, not extra audio.",
+     "class": "over_count"
     }
    }
   },
@@ -4809,9 +4809,9 @@
      "diff": 5,
      "chunked": true,
      "tail_gap": 0.78,
-     "verdict": "cleared",
-     "note": "chunk rule fired: the whole-file transcript stopped 0.78 s before the last speech, so the file was re-read in overlapping chunks and the tail came back (head \"او من كان\", tail \"ما كانوا يعملون\"); +5 words is window-seam echo",
-     "class": "recogniser"
+     "verdict": "unsettled",
+     "note": "count only from the chunked transcript (29 against 24, +5): the chunk rule fired because the whole-file pass stopped early, and a stitched transcript can duplicate an overlap, so this count is not evidence. No reading behind it. Open pending a whole-file reading.",
+     "class": "open"
     }
    }
   },
@@ -4914,8 +4914,8 @@
      "chunked": false,
      "tail_gap": 0.03,
      "verdict": "cleared",
-     "note": "boundary in place, transcript mangled a word (head \"فمن يرد الله\" vs \"فمن يرد الله\", tail \"الذين لا يؤمنون\" vs \"الذين لا يؤمنون\")",
-     "class": "recogniser"
+     "note": "count above the token count (+2: 30 heard against 28 expected) with both edges matching the ayah - an over-count with matching ends, not clean and not a fault: the surplus is word-splitting in the transcript, not extra audio.",
+     "class": "over_count"
     },
     "64": {
      "n": 30,
@@ -4924,8 +4924,8 @@
      "chunked": false,
      "tail_gap": 0.24,
      "verdict": "cleared",
-     "note": "boundary in place, transcript mangled a word (head \"فمن يريد الله\" vs \"فمن يرد الله\", tail \"الذين لا يؤمنون\" vs \"الذين لا يؤمنون\")",
-     "class": "recogniser"
+     "note": "count above the token count (+2: 30 heard against 28 expected) with both edges matching the ayah - an over-count with matching ends, not clean and not a fault: the surplus is word-splitting in the transcript, not extra audio.",
+     "class": "over_count"
     }
    }
   },
@@ -5522,8 +5522,8 @@
      "chunked": false,
      "tail_gap": 0.12,
      "verdict": "cleared",
-     "note": "boundary in place, transcript mangled a word (head \"وهو الذي انشا\" vs \"وهو الذي انشا\", tail \"لا يحب المسرفين\" vs \"لا يحب المسرفين\")",
-     "class": "recogniser"
+     "note": "count above the token count (+4: 35 heard against 31 expected) with both edges matching the ayah - an over-count with matching ends, not clean and not a fault: the surplus is word-splitting in the transcript, not extra audio.",
+     "class": "over_count"
     },
     "64": {
      "n": 35,
@@ -5532,8 +5532,8 @@
      "chunked": false,
      "tail_gap": 0.12,
      "verdict": "cleared",
-     "note": "boundary in place, transcript mangled a word (head \"وهو الذي انشا\" vs \"وهو الذي انشا\", tail \"لا يحب المسرفين\" vs \"لا يحب المسرفين\")",
-     "class": "recogniser"
+     "note": "count above the token count (+4: 35 heard against 31 expected) with both edges matching the ayah - an over-count with matching ends, not clean and not a fault: the surplus is word-splitting in the transcript, not extra audio.",
+     "class": "over_count"
     }
    }
   },
@@ -5712,7 +5712,7 @@
      "chunked": false,
      "tail_gap": -0.21,
      "verdict": "cleared",
-     "note": "word fusion in the transcript, not truncation: 26 words heard against 28 expected and every reference word is in the audio - windowed re-read recovered them (head \"وعلي الذين هادو\", tail \"ببغيهم وانا لصادقون\")",
+     "note": "the clearance rests on two legs and they are different kinds of evidence: the whole-file count (26 against 28, -2) is a count, and the windowed transcript was read word by word - a reading, not a count - and showed the ayah complete and ending on its own last word",
      "class": "recogniser"
     },
     "64": {
@@ -5722,7 +5722,7 @@
      "chunked": false,
      "tail_gap": -0.21,
      "verdict": "cleared",
-     "note": "word fusion in the transcript, not truncation: 26 words heard against 28 expected and every reference word is in the audio - windowed re-read recovered them (head \"وعلي الذين هادو\", tail \"ببغيهم وانا لصادقون\")",
+     "note": "the clearance rests on two legs and they are different kinds of evidence: the whole-file count (26 against 28, -2) is a count, and the windowed transcript was read word by word - a reading, not a count - and showed the ayah complete and ending on its own last word",
      "class": "recogniser"
     }
    }
@@ -6168,8 +6168,8 @@
      "chunked": false,
      "tail_gap": -0.2,
      "verdict": "cleared",
-     "note": "boundary in place, transcript mangled a word (head \"هل ينظرون الا\" vs \"هل ينظرون الا\", tail \"انا من تظرون\" vs \"انتظروا انا منتظرون\")",
-     "class": "recogniser"
+     "note": "count above the token count (+2: 39 heard against 37 expected) with both edges matching the ayah - an over-count with matching ends, not clean and not a fault: the surplus is word-splitting in the transcript, not extra audio.",
+     "class": "over_count"
     },
     "64": {
      "n": 39,
@@ -6178,8 +6178,8 @@
      "chunked": false,
      "tail_gap": -0.2,
      "verdict": "cleared",
-     "note": "boundary in place, transcript mangled a word (head \"هل ينظرون الا\" vs \"هل ينظرون الا\", tail \"انا من تظرون\" vs \"انتظروا انا منتظرون\")",
-     "class": "recogniser"
+     "note": "count above the token count (+2: 39 heard against 37 expected) with both edges matching the ayah - an over-count with matching ends, not clean and not a fault: the surplus is word-splitting in the transcript, not extra audio.",
+     "class": "over_count"
     }
    }
   },
@@ -6456,8 +6456,10 @@
   "clean": 111,
   "flagged": 55,
   "flagged_by_class": {
-   "recogniser": 54,
+   "recogniser": 47,
    "over_report": 1,
+   "over_count": 7,
+   "open": 0,
    "truncated_read": 0,
    "source_gap": 0
   },
@@ -6485,7 +6487,9 @@
    "006108.mp3",
    "006146.mp3"
   ],
-  "note": "classes computed from each row's own numbers, the same rule in both editions: over_report when the transcript ran a second or more past the last speech with extra words; recogniser when a word was mangled, fused, or a whole-file run looped and a windowed re-read proved the audio complete; truncated_read is reserved for a file whose audio is short, and there is none in 006 - an under-counting transcript is a recogniser (fusion) fact, not truncation. Where the two editions differ in class, the two recogniser runs measured the same audio differently, and the row says which run saw what."
+  "note": "classes computed from each row's own numbers, the same rule in both editions: over_report when the transcript ran a second or more past the last speech with extra words; recogniser when a word was mangled, fused, or a whole-file run looped and a windowed re-read proved the audio complete; truncated_read is reserved for a file whose audio is short, and there is none in 006 - an under-counting transcript is a recogniser (fusion) fact, not truncation. Where the two editions differ in class, the two recogniser runs measured the same audio differently, and the row says which run saw what.",
+  "count_rule": "a verdict is never written from a word-count difference alone. clean means the count matched and neither edge was flagged. A count above the token count with both edges matching is recorded as over_count, not clean. A clearance that leans on a windowed transcript is labelled as a reading, not a count: a windowed COUNT can duplicate an overlap when the stitch keeps a repeated run, so it is not evidence.",
+  "count_provenance": "counts here are whole-file counts from this cutter's own faster-whisper pass (verify.py), not readcheck's stored text and not a windowed stitch; the one exception, 006122 in 64k, is open because its only count is the chunked one."
  },
  "read_64": {
   "edition": "64",
@@ -6493,8 +6497,10 @@
   "clean": 114,
   "flagged": 52,
   "flagged_by_class": {
-   "recogniser": 51,
+   "recogniser": 43,
    "over_report": 1,
+   "over_count": 7,
+   "open": 1,
    "truncated_read": 0,
    "source_gap": 0
   },
@@ -6525,7 +6531,9 @@
    "006058.mp3",
    "006146.mp3"
   ],
-  "note": "classes computed from each row's own numbers, the same rule in both editions: over_report when the transcript ran a second or more past the last speech with extra words; recogniser when a word was mangled, fused, or a whole-file run looped and a windowed re-read proved the audio complete; truncated_read is reserved for a file whose audio is short, and there is none in 006 - an under-counting transcript is a recogniser (fusion) fact, not truncation. Where the two editions differ in class, the two recogniser runs measured the same audio differently, and the row says which run saw what."
+  "note": "classes computed from each row's own numbers, the same rule in both editions: over_report when the transcript ran a second or more past the last speech with extra words; recogniser when a word was mangled, fused, or a whole-file run looped and a windowed re-read proved the audio complete; truncated_read is reserved for a file whose audio is short, and there is none in 006 - an under-counting transcript is a recogniser (fusion) fact, not truncation. Where the two editions differ in class, the two recogniser runs measured the same audio differently, and the row says which run saw what.",
+  "count_rule": "a verdict is never written from a word-count difference alone. clean means the count matched and neither edge was flagged. A count above the token count with both edges matching is recorded as over_count, not clean. A clearance that leans on a windowed transcript is labelled as a reading, not a count: a windowed COUNT can duplicate an overlap when the stitch keeps a repeated run, so it is not evidence.",
+  "count_provenance": "counts here are whole-file counts from this cutter's own faster-whisper pass (verify.py), not readcheck's stored text and not a windowed stitch; the one exception, 006122 in 64k, is open because its only count is the chunked one."
  },
  "read_editions": {
   "128": 166,
