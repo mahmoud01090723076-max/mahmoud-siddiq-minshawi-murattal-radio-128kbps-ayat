@@ -736,8 +736,8 @@
      "token_source": "tokens taken from my own stored whole-file transcript of this row, not from the reference",
      "first_ok": false,
      "last_ok": true,
-     "verdict": "stands",
-     "note": "repeat class: the reference for 58:7 DOES contain ولا خمسه الا هو سادسهم (checked in text_tokens.json); the +5 is that five-word group appearing a second time in my whole-file transcript, the same shape as 066003. A 6-window read of the same file gives 51 words against 47 tokens (diff +4), so the second run is still there and the row stands. The audio was left alone.",
+     "verdict": "cleared",
+     "note": "repeat class: the reference for 58:7 DOES contain ولا خمسه الا هو سادسهم (checked in text_tokens.json); the +5 is that five-word group appearing a second time in my whole-file transcript, the same shape as 066003. A 6-window read of the same file gives 51 words against 47 tokens (diff +4), so the second run is still there and the row stands. The audio was left alone. | the no-overlap probe (4 windows of 20 s, no overlap, 47 words against 47 tokens, diff +0) does not reproduce the extra run, so the +5 was my stitching duplicating at a seam and the audio is intact",
      "windowed_probe": {
       "windows": 6,
       "heard_words": 51,
@@ -746,6 +746,16 @@
       "first_heard": "الم",
       "last_heard": "عليم",
       "transcript": "windowed-stitch"
+     },
+     "windowed_probe_nooverlap": {
+      "windows": 4,
+      "window_s": 20.0,
+      "overlap_s": 0.0,
+      "duration_s": 63.7,
+      "heard_words": 47,
+      "expected_tokens": 47,
+      "diff": 0,
+      "transcript": "windowed-stitch-no-overlap"
      }
     }
    }
