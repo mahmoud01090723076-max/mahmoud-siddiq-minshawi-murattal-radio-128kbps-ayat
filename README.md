@@ -1778,11 +1778,34 @@ Read this before writing a table.
     indentation of everything after it and a comma can read as a deletion (the c6985f92 rewrite that nulled 380 rows).
     The same proof is what lets a note ride a branch without a row being re-graded.
 
-192. THE PUSH TEST IS A SUBSET OF MAIN'S GATE CODES, NOT A GREEN GATE. (owner's correction, 2026-12-08, replacing the
-    earlier "the gate's exit code is the condition of the push".) That rule was written when main was green. Main is
-    not green and has not been for a while - 24 deficit units, 573 clearances resting on an assertion, 688 rows
-    positive on a count below the ayah, 308 rows naming an unknown read method - so under the rule as written nothing
-    could move again until the whole backlog cleared, which is a stop, not a gate. The test is now: run the gate on
-    the branch and on main, both editions, collect the code sets, and push when the branch's set is a subset of
-    main's. A new code, or a number moved in the wrong direction, stops the push. The gate's job is to stop the tree
-    getting worse; it is not a claim that the tree is already right.
+192. THE PUSH TEST IS A SUBSET OF MAIN'S GATE CODES AND NO COUNT WORSE THAN MAIN'S. (main, 2026-12-08, replacing
+    the earlier "the gate's exit code is the condition of the push", and narrowing the subset-only wording that
+    briefly stood in its place.) The old rule was written when main was green. Main is not green and has not been
+    for a while - 24 deficit units, 573 clearances resting on an assertion, 686 rows positive on a count below the
+    ayah, 3212 cleared rows in the citation class - so under the old rule nothing could move again until the whole
+    backlog cleared, which is a stop, not a gate. A subset test alone is no better, and it fails in the direction
+    that matters: it makes every defect main already has into a licence to push another instance of it, because a
+    branch that emits exit 37 where main emits 0 passes as long as main emits 37 somewhere, and that is how a known
+    defect gets promoted into the corpus while the gate reports success. The test is both halves, and neither alone.
+    Run the gate on the branch and on main, both editions, and collect the code sets and the counts. Push only when
+    (a) the branch's exit code set is a subset of main's, so no branch invents a failure class the gate has never
+    been taught, and (b) for every code the branch does emit, its count is no worse than main's count for that same
+    code. Subset alone permits a new instance of an old defect; non-regression alone permits a new class of defect
+    that happens not to have occurred yet. A new code, or a number moved the wrong way, stops the push. The gate's
+    job is to stop the tree getting worse; it is not a claim that the tree is already right.
+
+193. TWO FACTS THAT PRODUCE THE SAME COUNT GET DIFFERENT BUCKETS. (main, 2026-12-08, on 004040[64].) A short row can
+    be explained because a named fusion covers its deficit, which is a statement about the audio, or because its n
+    was brought into agreement with its own records and the deficit left over is covered, which is a statement
+    about the records and says nothing about whether the read is complete. Exit 34 printed one explained number,
+    and a number that adds the two says the audio closed rows it never touched. The gate now prints the grounds
+    apart - fusion arithmetic, count correction, named collapse - counts a row under each ground it rests on, and
+    names the overlap so the parts never silently exceed the whole; the explained rows are written to
+    build/gate/short_explained.json with the ground and the detail behind each. 004040[64] is the example, because
+    it is the case easiest to miss and the row is otherwise entirely correct: its n was the outlier against its own
+    n_tokens, token list and transcript text, all three of which said 14, so n is 14, the deficit is 1, and one
+    fusion at reference 8-9 covers it. The correction is verified rather than believed - if any of the three
+    records disagrees with the corrected n, the correction is refused and the row keeps whatever other ground it
+    has - and a refused correction is reported, not folded into silence. This is the same rule as the not-measured
+    third state and the same rule as unknown-versus-clean: two facts that produce the same count must produce
+    different buckets.
