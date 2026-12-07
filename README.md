@@ -1853,3 +1853,24 @@ Read this before writing a table.
     derived from what. On today's tree that is 44 statements over 35 row-editions: 7 of them a diff, 37 a count
     quoted from the pass before a recount, 003079[64] the plainest at a stated diff of -1 beside a count 10 above
     expected.
+
+198. A CHECK BORN TONIGHT CARRIES A BASELINE, AND THE BASELINE IS A FILE. (main, 2026-12-08, for exit 41 and 42.) A
+    new check's count on the night it is born is always worse than main's zero, so a zero floor would stop every push
+    on the day the check is written, and a check held to nothing is not a check. Each new check records its count as
+    of the commit that introduces it in tools/baselines.json, with the unit, the commit and the reason it stands
+    where it stands. The gate fails when a count exceeds its baseline and never when it equals it, so the day-one
+    state passes and every fixed row lowers the working number; a count below the baseline is printed with how far
+    below it is, and the baseline comes down in its own commit naming the rows that closed. A baseline may change
+    only in its own commit with a reason in the message, so raising one to make a build pass is visible in the
+    history as exactly that and a reviewer can refuse it. This is rule 192's two halves extended to checks that are
+    born rather than inherited: no new failure class without being taught it, and no count worse than the one you
+    were given. It is a file in tools/ and not a number in prose here, because a number in prose gets edited with
+    the prose. Exit 41 is a count correction that puts n below a heard count the row itself records (rule 196), one
+    row at birth; exit 42 is a statement in a note that its own row contradicts (rule 197), 44 statements over 35
+    row-editions at birth.
+    Two things about how those counts reach a reader. The process exit code carries the first failure code the run
+    set, so a run that fires 20 and 42 reports 20; every code fired is now printed once at the end, because a check
+    that fails while the run looks the same is the failure the gate exists to prevent. And the fourth exit-34 figure
+    is named for what it measures rather than for what happened: the gate cannot know a row left anything without
+    memory of the previous state, so it counts rows that carry a count correction and are not short, which is the
+    same population as the rows that left the short class seen from the tree instead of from history.
