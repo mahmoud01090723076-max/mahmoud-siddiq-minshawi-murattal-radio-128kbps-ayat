@@ -1034,3 +1034,20 @@ Read this before writing a table.
     every one of them was replaced with the canonical file and its old bytes kept beside it as
     .BAD-051867f1-DO-NOT-USE. Run the hash check when you clone, before you have graded anything, so the discovery
     costs a second instead of a whole block.
+
+137. THE SEAM TEST MATCHES WHOLE TOKENS, NEVER SUBSTRINGS. (wG, and it corrects the first coding of 129's test.) wG's
+    first pass matched substrings, so it found الم inside المصير at the end of 024042 and reported a defect - but
+    المصير is that file's own last word. Two of its flags were that shape. The test has to match a whole token, or
+    a head that is a PROPER PREFIX of the missing word on a consonant skeleton of three letters or more, and
+    nothing shorter; the other direction is the trap, because a three-letter definite article would convict every
+    word that begins with it. المصير with only الم at the next file's head is a defect shape; الم at the end of a
+    file whose neighbour opens on المصير is not. A seam test that matches substrings convicts the corpus for
+    containing the letters it is looking for. Applied to this tree, the count screen's 150 candidates all vanish
+    under the word test: exit 32 prints 0 candidates, 426 clean seams and 405 could-not-check.
+    wG's numbers for the record, all against the committed reference: spans_019-024, 1,222 row-editions, 1,118
+    pass the two-word edge test at 91.5 percent, 104 fail at 8.5 percent and every one is classified, 0 rows are
+    left without an edge word, and 104 of 104 are cleared by the seam test with zero defects. It corrected its own
+    102 to 104 after counting, which is the behaviour worth recording.
+    The contamination size on that block: 439 of 1,222 rows, 35.9 percent, were graded against 051867f1. No verdict
+    could flip, because the edge matcher strips the alef, so the damage was nil - but that is a property of the
+    matcher and not luck, and the distinction is the whole point of 133.
