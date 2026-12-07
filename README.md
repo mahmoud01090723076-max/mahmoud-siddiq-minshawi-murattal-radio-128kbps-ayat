@@ -664,3 +664,18 @@ Read this before writing a table.
     input, a window, or a different model on different hardware. The second was not available here:
     faster-whisper medium in int8 was killed at exit 137 before it transcribed anything, and that
     failure is recorded on the row so nobody later assumes the stronger reader was never tried.
+
+95. After a merge, compare the table bytes, not the commit shas. The same branch merged into the two
+    repos produced clean commits in both and different files: work/spans_part61.json was written twice
+    from the same branch tip and the two results differed, so the two repos carried one commit history
+    and two tables. A matching commit graph says the merges succeeded, not that the trees agree, and
+    the only check that sees the difference is a byte comparison of work/spans_*.json across the two
+    clones. tools/coverage.py --gate --other <clone> does it on every gate and names the tables that
+    differ; it caught spans_part61.json and, earlier, five tables that diverged while both clones
+    reported the same closed count.
+96. A matching closed count is not evidence of matching trees. The five-table divergence was found at
+    33 closed in both clones: spans_022, spans_072, spans_073020, spans_074 and spans_077 differed
+    while the number that summarises them did not. A count is a projection of the tables, and two
+    different tables can project to the same number, so a gate that compares only the count can pass a
+    tree that has diverged. The count is checked against the ref, the tables are checked against the
+    other clone, and a green count never stands in for a green tree.
