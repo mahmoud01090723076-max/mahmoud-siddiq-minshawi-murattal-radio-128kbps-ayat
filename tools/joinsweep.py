@@ -15,13 +15,28 @@ from concurrent.futures import ThreadPoolExecutor
 WIN=0.01; TH=-45.0; SR=48000; S=480; SIDE=6.0
 HERE=os.path.dirname(os.path.abspath(__file__))
 MAP=None            # set from --map in main(); tools/map.json by default
-def part_of(S_,A):
-    A2=1 if A==0 else A
+_TT=None
+_PM=None
+def part_map():
+    """Exact (surah,ayah) -> part map, from map.json plus text_tokens.json.
+
+    A range test is wrong for a part that carries a single surah: the s1 test then swallows the
+    following parts' ayat of the same surah (parts 2-5, 7, 9, 10, 12, 13, 15, 17, 18, 21-23, 25,
+    27, 32, 44 in map.json). Three seams were misclassified by it: 028088 to 029000 was excluded
+    as a part boundary when both files are in part 45 and contiguous, and two real part boundaries
+    were measured as if contiguous."""
+    global _PM
+    if _PM is not None: return _PM
+    m={}
     for p in MAP:
-        if p['s1']<S_<p['s2']: return p['part']
-        if S_==p['s1'] and A2>=p['a1']: return p['part']
-        if S_==p['s2'] and A2<=p['a2']: return p['part']
-    return None
+        for S_ in range(p['s1'], p['s2']+1):
+            lo = p['a1'] if S_==p['s1'] else 1
+            hi = p['a2'] if S_==p['s2'] else (len(_TT[str(S_)]) if _TT else p['a2'])
+            for A_ in range(lo, hi+1): m[(S_,A_)]=p['part']
+    _PM=m
+    return m
+def part_of(S_,A):
+    return part_map().get((S_, 1 if A==0 else A))
 def env(path):
     r=subprocess.run(['ffmpeg','-v','error','-i',path,'-ac','1','-ar',str(SR),'-f','s16le','-'],capture_output=True)
     a=np.frombuffer(r.stdout[:len(r.stdout)//2*2],dtype='<i2').astype(np.float32)
@@ -73,9 +88,13 @@ def main():
     ap.add_argument('--repo',required=True); ap.add_argument('--surahs'); ap.add_argument('--json')
     ap.add_argument('--workers',type=int,default=8)
     ap.add_argument('--map',help='map.json for part boundaries; defaults to the one beside this script')
+    ap.add_argument('--tokens',help='text_tokens.json for exact ayah ranges; defaults to the one beside this script')
     a=ap.parse_args()
     global MAP
     MAP=json.load(open(a.map or os.path.join(HERE,'map.json')))
+    global _TT
+    tp=a.tokens or os.path.join(HERE,'text_tokens.json')
+    if os.path.exists(tp): _TT=json.load(open(tp))
     lo,hi=(1,114)
     if a.surahs:
         x=a.surahs.split('-'); lo,hi=int(x[0]),int(x[-1])

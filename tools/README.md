@@ -666,3 +666,31 @@ Measured on part 34 (109 rows, 0 split edges, edge_bad 3) with and without the f
 boundaries moved. The rule is therefore not a re-cut of anything already merged; it can only
 change a cut where the text score and the longest quiet run disagree inside one gap, and part
 34 has no such gap.
+
+## An addition is a repair whose count changes
+
+The repair path says a repair replaces a file, so a surah's count never changes. That was
+written before a missing ayah turned up. 073 was delivered as 073000 to 073019: basmala and
+ayat 1 to 19, with 073:20 never cut, in both editions and in the source branch. The cause is
+the part division - map.json puts 073:1-19 in part 65 and 073:20-078:40 in part 66, the cutter
+cut 073 from part 65 and closed the surah there - and nothing caught it because the surah's
+header said 19 files and 19 ayat and the gate checked the header against the rows. A header
+that is wrong agrees with itself.
+
+So an addition is a repair with a count that changes, and its authority is not the header:
+
+- The canonical Hafs ayah count is the authority. It comes from a fixed 114-entry table in
+  tools/canon_count.py, not from the repo and not from the surah header.
+- The evidence is the same as any repair: the read of the added file, the measured quiet runs
+  on both sides, and the ayah's text against the reference.
+- The surah's header is corrected in the same commit, so the count and the rows agree after it.
+  A repair that adds a file and leaves the header at the old number has moved the fault, not
+  fixed it.
+
+`canon_count.py --repo <clone> --ref origin/main` checks every surah's file count against the
+table, subtracting the basmala file (001 is the exception: its seven files include the isti'adha
+and basmala in the first, so file count equals ayah count). Run over both editions on the night
+073 was found, the answer was the same in each: 56 surahs, 2336 files, two disagreements -
+073 at 19 of 20, and 002 at 71 of 286 because only part 1 is merged. Every other merged surah
+agreed with the canon. The check cannot agree with a wrong header, which is the whole point of
+it, and it costs one table.
