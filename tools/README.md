@@ -997,3 +997,22 @@ memory of whoever cut it.
 So spans per surah, and the plan a surah was cut from, are part of the deliverable and not working
 files. That is what makes "the two editions agree on where ayat begin" a statement someone else can
 test: 3246 span rows, compared across editions, is a claim anyone with the repos can reproduce.
+
+## A clean tip on a stale base is not a merge candidate, and audio-free is not additive
+
+Two tests that get confused under time pressure.
+
+The first: a branch whose tip commit is clean can still be unmergeable because its merge-base is a
+hundred commits back. wH's metadata commit was five work files and nothing else - no audio, no
+tools - and the branch still carried 025's old audio and nine tools paths from before the reset
+rule. Gate the commit, then gate the branch: if the merge-base is not main's tip, the answer is a
+rebase, not a merge, whatever the tip looks like.
+
+The second: "audio-free and tools-free" is not the same test as "additive". The same commit removed
+78 per-file "edition": "128" keys from spans_025 and put one at the top level, which is a schema
+change to a file already on main. A table that can describe a single edition only at its top level
+cannot describe a mixed one, and these tables exist to record which edition a measurement came
+from.
+
+The acceptance test: every deleted line in the diff must be a line the branch itself added. A
+deleted line older than the branch means a file was regenerated rather than amended.
