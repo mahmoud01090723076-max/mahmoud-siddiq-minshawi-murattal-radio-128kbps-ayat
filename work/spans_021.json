@@ -3593,23 +3593,28 @@
      "verdict_change": "the edition block said clean for this file; the per-row count and pair say cleared"
     },
     "64": {
-     "n": null,
+     "n": 12,
      "verdict": "cleared",
-     "instrument": "readstub.py: faster-whisper small int8, cpu_threads=4, whole-file through readcheck.transcribe; counted from the normalised token list of the transcript, never from an archived text field",
-     "note": "count 12 against 13 reference tokens (diff -1); named pairs: بل+ربكم heard as بربكم; السموت heard as السماوات; ذلكم heard as ذلك; الشهدين heard as الشاهدين",
-     "edition_block": true,
+     "instrument": "rc14.py whole-file pass (faster-whisper small int8, Systran snapshot 536b066, model.bin 483,546,902 bytes sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671; vad_filter=True, word_timestamps=True, one single pass per file, this clone's 64k files; count = len(tokens) from asrblock.norm over the full transcript); run rc021_64_vad completed 2026-12-07T05:31:25+0200",
+     "note": "count 12 against 13 reference tokens (diff -1), inside the -1..+4 shoulder; named pair: first word heard \"قال\" against reference \"قال\", last word heard \"الشاهدين\" against reference \"الشهدين\"; one word of segmentation, both ends on the right word; whole-file pass, VAD on",
      "heard_words": 12,
+     "expected": 13,
      "expected_tokens": 13,
      "diff": -1,
+     "chunked": false,
+     "tail_gap": 0.74,
+     "first": "قال",
+     "exp_first": "قال",
+     "last": "الشاهدين",
+     "exp_last": "الشهدين",
      "transcript": "whole-file",
-     "first_heard": "قال",
-     "first_expected": "قال",
-     "last_heard": "الشاهدين",
-     "last_expected": "الشهدين",
-     "token_source": "tokens taken from my own stored whole-file transcript of this row, not from the reference",
+     "per_row_read": true,
+     "vad_filter": true,
+     "read_run": "rc021_64_vad",
+     "sha256": "155fcb281389bcb771f1649565ff777fceee20eb7d3436567289d2ade46ce9ca",
+     "bytes": 140478,
      "dur": 17.49,
-     "last_speech": 16.85,
-     "tail_gap": -0.15
+     "supersedes": "the edition-block stamp (verdict with no count behind it, instrument readstub.py)"
     }
    }
   },
@@ -3970,23 +3975,28 @@
      "verdict_change": "the edition block said clean for this file; the per-row count and pair say cleared"
     },
     "64": {
-     "n": null,
+     "n": 7,
      "verdict": "cleared",
-     "instrument": "readstub.py: faster-whisper small int8, cpu_threads=4, whole-file through readcheck.transcribe; counted from the normalised token list of the transcript, never from an archived text field",
-     "note": "count 7 against 6 reference tokens (diff +1); named pairs: انت فعلت heard as ان تفعلت; يابرهيم heard as يا + ابراهيم",
-     "edition_block": true,
+     "instrument": "rc14.py whole-file pass (faster-whisper small int8, Systran snapshot 536b066, model.bin 483,546,902 bytes sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671; vad_filter=True, word_timestamps=True, one single pass per file, this clone's 64k files; count = len(tokens) from asrblock.norm over the full transcript); run rc021_64_vad completed 2026-12-07T05:31:25+0200",
+     "note": "count 7 against 6 reference tokens (diff +1), inside the -1..+4 shoulder; named pair: first word heard \"قالوا\" against reference \"قالوا\", last word heard \"ابراهيم\" against reference \"يابرهيم\"; one word of segmentation, both ends on the right word; whole-file pass, VAD on",
      "heard_words": 7,
+     "expected": 6,
      "expected_tokens": 6,
      "diff": 1,
+     "chunked": false,
+     "tail_gap": 0.735,
+     "first": "قالوا",
+     "exp_first": "قالوا",
+     "last": "ابراهيم",
+     "exp_last": "يابرهيم",
      "transcript": "whole-file",
-     "first_heard": "قالوا",
-     "first_expected": "قالوا",
-     "last_heard": "ابراهيم",
-     "last_expected": "يابرهيم",
-     "token_source": "tokens taken from my own stored whole-file transcript of this row, not from the reference",
-     "dur": 11.47,
-     "last_speech": 10.76,
-     "tail_gap": -0.24
+     "per_row_read": true,
+     "vad_filter": true,
+     "read_run": "rc021_64_vad",
+     "sha256": "5ac6214663d469ba6835a1dbbde1715623e319ee72056ff791bdaec6aff68a57",
+     "bytes": 92204,
+     "dur": 11.465,
+     "supersedes": "the edition-block stamp (verdict with no count behind it, instrument readstub.py)"
     }
    }
   },
@@ -4411,23 +4421,28 @@
      "verdict_change": "the edition block said clean for this file; the per-row count and pair say cleared"
     },
     "64": {
-     "n": null,
+     "n": 8,
      "verdict": "cleared",
-     "instrument": "readstub.py: faster-whisper small int8, cpu_threads=4, whole-file through readcheck.transcribe; counted from the normalised token list of the transcript, never from an archived text field",
-     "note": "count 8 against 7 reference tokens (diff +1); named pairs: ينار heard as يا + نار; وسلما heard as وسلاما; ابرهيم heard as ابراهيم",
-     "edition_block": true,
+     "instrument": "rc14.py whole-file pass (faster-whisper small int8, Systran snapshot 536b066, model.bin 483,546,902 bytes sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671; vad_filter=True, word_timestamps=True, one single pass per file, this clone's 64k files; count = len(tokens) from asrblock.norm over the full transcript); run rc021_64_vad completed 2026-12-07T05:31:25+0200",
+     "note": "count 8 against 7 reference tokens (diff +1), inside the -1..+4 shoulder; named pair: first word heard \"قلنا\" against reference \"قلنا\", last word heard \"ابراهيم\" against reference \"ابرهيم\"; one word of segmentation, both ends on the right word; whole-file pass, VAD on",
      "heard_words": 8,
+     "expected": 7,
      "expected_tokens": 7,
      "diff": 1,
+     "chunked": false,
+     "tail_gap": 0.585,
+     "first": "قلنا",
+     "exp_first": "قلنا",
+     "last": "ابراهيم",
+     "exp_last": "ابرهيم",
      "transcript": "whole-file",
-     "first_heard": "قلنا",
-     "first_expected": "قلنا",
-     "last_heard": "ابراهيم",
-     "last_expected": "ابرهيم",
-     "token_source": "tokens taken from my own stored whole-file transcript of this row, not from the reference",
-     "dur": 11.15,
-     "last_speech": 10.57,
-     "tail_gap": -0.23
+     "per_row_read": true,
+     "vad_filter": true,
+     "read_run": "rc021_64_vad",
+     "sha256": "9e033bee3c778e62c94c802e0298e433215249ef33c5f2227a67b0ecceb81391",
+     "bytes": 89696,
+     "dur": 11.145,
+     "supersedes": "the edition-block stamp (verdict with no count behind it, instrument readstub.py)"
     }
    }
   },
@@ -4600,23 +4615,28 @@
      "verdict_change": "the edition block said clean for this file; the per-row count and pair say cleared"
     },
     "64": {
-     "n": null,
+     "n": 9,
      "verdict": "cleared",
-     "instrument": "readstub.py: faster-whisper small int8, cpu_threads=4, whole-file through readcheck.transcribe; counted from the normalised token list of the transcript, never from an archived text field",
-     "note": "count 9 against 8 reference tokens (diff +1); named pairs: اسحق ويعقوب نافله heard as اسحاق + ويعقوبنا + في + له; صلحين heard as صالحين",
-     "edition_block": true,
+     "instrument": "rc14.py whole-file pass (faster-whisper small int8, Systran snapshot 536b066, model.bin 483,546,902 bytes sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671; vad_filter=True, word_timestamps=True, one single pass per file, this clone's 64k files; count = len(tokens) from asrblock.norm over the full transcript); run rc021_64_vad completed 2026-12-07T05:31:25+0200",
+     "note": "count 9 against 8 reference tokens (diff +1), inside the -1..+4 shoulder; named pair: first word heard \"ووهبنا\" against reference \"ووهبنا\", last word heard \"صالحين\" against reference \"صلحين\"; one word of segmentation, both ends on the right word; whole-file pass, VAD on",
      "heard_words": 9,
+     "expected": 8,
      "expected_tokens": 8,
      "diff": 1,
+     "chunked": false,
+     "tail_gap": 0.985,
+     "first": "ووهبنا",
+     "exp_first": "ووهبنا",
+     "last": "صالحين",
+     "exp_last": "صلحين",
      "transcript": "whole-file",
-     "first_heard": "ووهبنا",
-     "first_expected": "ووهبنا",
-     "last_heard": "صالحين",
-     "last_expected": "صلحين",
-     "token_source": "tokens taken from my own stored whole-file transcript of this row, not from the reference",
-     "dur": 14.79,
-     "last_speech": 13.86,
-     "tail_gap": -0.14
+     "per_row_read": true,
+     "vad_filter": true,
+     "read_run": "rc021_64_vad",
+     "sha256": "369359af0dfcf8a0b0fdeab96ee3c0e8a7c315feff02c6b1375143d6b66df77f",
+     "bytes": 118744,
+     "dur": 14.785,
+     "supersedes": "the edition-block stamp (verdict with no count behind it, instrument readstub.py)"
     }
    }
   },
@@ -4849,23 +4869,28 @@
      "per_row_read": true
     },
     "64": {
-     "n": null,
-     "verdict": "cleared",
-     "instrument": "readstub.py: faster-whisper small int8, cpu_threads=4, whole-file through readcheck.transcribe; counted from the normalised token list of the transcript, never from an archived text field",
-     "note": "count 13 against 12 reference tokens (diff +1); named pairs: فنجينه واهله heard as فنجينا + هو + اهله",
-     "edition_block": true,
-     "heard_words": 13,
+     "n": 12,
+     "verdict": "clean",
+     "instrument": "rc14.py whole-file pass (faster-whisper small int8, Systran snapshot 536b066, model.bin 483,546,902 bytes sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671; vad_filter=True, word_timestamps=True, one single pass per file, this clone's 64k files; count = len(tokens) from asrblock.norm over the full transcript); run rc021_64_vad completed 2026-12-07T05:31:25+0200",
+     "note": "count 12 against 12 reference tokens (diff +0); named pair: first word heard \"ونوحا\" against reference \"ونوحا\", last word heard \"العظيم\" against reference \"العظيم\"; named pair, same spelling; whole-file pass, VAD on",
+     "heard_words": 12,
+     "expected": 12,
      "expected_tokens": 12,
-     "diff": 1,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.82,
+     "first": "ونوحا",
+     "exp_first": "ونوحا",
+     "last": "العظيم",
+     "exp_last": "العظيم",
      "transcript": "whole-file",
-     "first_heard": "ونوحا",
-     "first_expected": "ونوحا",
-     "last_heard": "العظيم",
-     "last_expected": "العظيم",
-     "token_source": "tokens taken from my own stored whole-file transcript of this row, not from the reference",
+     "per_row_read": true,
+     "vad_filter": true,
+     "read_run": "rc021_64_vad",
+     "sha256": "c3b24a0687db0bc6424770ae0ef2b6c434ca5bb0dc5c84259f2d1a9fd2320ae3",
+     "bytes": 128984,
      "dur": 16.05,
-     "last_speech": 15.51,
-     "tail_gap": -0.49
+     "supersedes": "the edition-block stamp (verdict with no count behind it, instrument readstub.py)"
     }
    }
   },
@@ -5348,23 +5373,28 @@
      "verdict_change": "the edition block said clean for this file; the per-row count and pair say cleared"
     },
     "64": {
-     "n": null,
-     "verdict": "cleared",
-     "instrument": "readstub.py: faster-whisper small int8, cpu_threads=4, whole-file through readcheck.transcribe; counted from the normalised token list of the transcript, never from an archived text field",
-     "note": "count 15 against 16 reference tokens (diff -1); named pairs: من+ضر+واتينه heard as منظر واتيناه; ومثلهم heard as ومثله; للعبدين heard as للعابدين",
-     "edition_block": true,
-     "heard_words": 15,
+     "n": 16,
+     "verdict": "clean",
+     "instrument": "rc14.py whole-file pass (faster-whisper small int8, Systran snapshot 536b066, model.bin 483,546,902 bytes sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671; vad_filter=True, word_timestamps=True, one single pass per file, this clone's 64k files; count = len(tokens) from asrblock.norm over the full transcript); run rc021_64_vad completed 2026-12-07T05:31:25+0200",
+     "note": "count 16 against 16 reference tokens (diff +0); named pair: first word heard \"فاستجبنا\" against reference \"فاستجبنا\", last word heard \"للعابدين\" against reference \"للعبدين\"; named pair, same spelling; whole-file pass, VAD on",
+     "heard_words": 16,
+     "expected": 16,
      "expected_tokens": 16,
-     "diff": -1,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.71,
+     "first": "فاستجبنا",
+     "exp_first": "فاستجبنا",
+     "last": "للعابدين",
+     "exp_last": "للعبدين",
      "transcript": "whole-file",
-     "first_heard": "فاستجبنا",
-     "first_expected": "فاستجبنا",
-     "last_heard": "للعابدين",
-     "last_expected": "للعبدين",
-     "token_source": "tokens taken from my own stored whole-file transcript of this row, not from the reference",
+     "per_row_read": true,
+     "vad_filter": true,
+     "read_run": "rc021_64_vad",
+     "sha256": "5e665bfcce4c2cb8cbb2040bc5faff65d3aeafd3a44679a273aa1f49eda6f128",
+     "bytes": 201918,
      "dur": 25.17,
-     "last_speech": 24.55,
-     "tail_gap": -0.45
+     "supersedes": "the edition-block stamp (verdict with no count behind it, instrument readstub.py)"
     }
    }
   },
@@ -5413,23 +5443,28 @@
      "verdict_change": "the edition block said clean for this file; the per-row count and pair say cleared"
     },
     "64": {
-     "n": null,
+     "n": 6,
      "verdict": "cleared",
-     "instrument": "readstub.py: faster-whisper small int8, cpu_threads=4, whole-file through readcheck.transcribe; counted from the normalised token list of the transcript, never from an archived text field",
-     "note": "count 6 against 7 reference tokens (diff -1); named pairs: واسمعيل heard as واسماعيل; وذا+الكفل heard as وذلكفل; الصبرين heard as الصابرين",
-     "edition_block": true,
+     "instrument": "rc14.py whole-file pass (faster-whisper small int8, Systran snapshot 536b066, model.bin 483,546,902 bytes sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671; vad_filter=True, word_timestamps=True, one single pass per file, this clone's 64k files; count = len(tokens) from asrblock.norm over the full transcript); run rc021_64_vad completed 2026-12-07T05:31:25+0200",
+     "note": "count 6 against 7 reference tokens (diff -1), inside the -1..+4 shoulder; named pair: first word heard \"واسماعيل\" against reference \"واسمعيل\", last word heard \"الصابرين\" against reference \"الصبرين\"; one word of segmentation, both ends on the right word; whole-file pass, VAD on",
      "heard_words": 6,
+     "expected": 7,
      "expected_tokens": 7,
      "diff": -1,
+     "chunked": false,
+     "tail_gap": 0.51,
+     "first": "واسماعيل",
+     "exp_first": "واسمعيل",
+     "last": "الصابرين",
+     "exp_last": "الصبرين",
      "transcript": "whole-file",
-     "first_heard": "واسماعيل",
-     "first_expected": "واسمعيل",
-     "last_heard": "الصابرين",
-     "last_expected": "الصبرين",
-     "token_source": "tokens taken from my own stored whole-file transcript of this row, not from the reference",
+     "per_row_read": true,
+     "vad_filter": true,
+     "read_run": "rc021_64_vad",
+     "sha256": "c7aba14bddda632a343b580fd7d9e0f0dc1dfbddbb74bfeb5d874ff9281a293e",
+     "bytes": 93666,
      "dur": 11.65,
-     "last_speech": 11.17,
-     "tail_gap": -0.23
+     "supersedes": "the edition-block stamp (verdict with no count behind it, instrument readstub.py)"
     }
    }
   },
@@ -5540,23 +5575,28 @@
      "verdict_change": "the edition block said clean for this file; the per-row count and pair say cleared"
     },
     "64": {
-     "n": null,
+     "n": 22,
      "verdict": "cleared",
-     "instrument": "readstub.py: faster-whisper small int8, cpu_threads=4, whole-file through readcheck.transcribe; counted from the normalised token list of the transcript, never from an archived text field",
-     "note": "count 22 against 23 reference tokens (diff -1); named pairs: وذا+النون heard as وذنون; مغضبا heard as مغاضبا; فنادي heard as فنادا; الظلمت heard as الظلمات; انت سبحنك heard as ان تسبحانك; الظلمين heard as الظالمين",
-     "edition_block": true,
+     "instrument": "rc14.py whole-file pass (faster-whisper small int8, Systran snapshot 536b066, model.bin 483,546,902 bytes sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671; vad_filter=True, word_timestamps=True, one single pass per file, this clone's 64k files; count = len(tokens) from asrblock.norm over the full transcript); run rc021_64_vad completed 2026-12-07T05:31:25+0200",
+     "note": "count 22 against 23 reference tokens (diff -1), inside the -1..+4 shoulder; named pair: first word heard \"وذنون\" against reference \"وذا\", last word heard \"الظالمين\" against reference \"الظلمين\"; one word of segmentation, both ends on the right word; whole-file pass, VAD on",
      "heard_words": 22,
+     "expected": 23,
      "expected_tokens": 23,
      "diff": -1,
+     "chunked": false,
+     "tail_gap": 0.805,
+     "first": "وذنون",
+     "exp_first": "وذا",
+     "last": "الظالمين",
+     "exp_last": "الظلمين",
      "transcript": "whole-file",
-     "first_heard": "وذنون",
-     "first_expected": "وذا",
-     "last_heard": "الظالمين",
-     "last_expected": "الظلمين",
-     "token_source": "tokens taken from my own stored whole-file transcript of this row, not from the reference",
-     "dur": 30.5,
-     "last_speech": 29.77,
-     "tail_gap": -0.03
+     "per_row_read": true,
+     "vad_filter": true,
+     "read_run": "rc021_64_vad",
+     "sha256": "3bf4ac7eb4b2bf8737bcd33908f70fe5fb4aec80610fce57b948c126374f0919",
+     "bytes": 244550,
+     "dur": 30.495,
+     "supersedes": "the edition-block stamp (verdict with no count behind it, instrument readstub.py)"
     }
    }
   },
@@ -6163,23 +6203,28 @@
      "verdict_change": "the edition block said clean for this file; the per-row count and pair say cleared"
     },
     "64": {
-     "n": null,
+     "n": 20,
      "verdict": "cleared",
-     "instrument": "readstub.py: faster-whisper small int8, cpu_threads=4, whole-file through readcheck.transcribe; counted from the normalised token list of the transcript, never from an archived text field",
-     "note": "count 20 against 19 reference tokens (diff +1); named pairs: واقترب heard as وقترب; شخصه ابصر heard as شاخصه ابصار; يويلنا heard as يا + ويلنا; ظلمين heard as ظالمين",
-     "edition_block": true,
+     "instrument": "rc14.py whole-file pass (faster-whisper small int8, Systran snapshot 536b066, model.bin 483,546,902 bytes sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671; vad_filter=True, word_timestamps=True, one single pass per file, this clone's 64k files; count = len(tokens) from asrblock.norm over the full transcript); run rc021_64_vad completed 2026-12-07T05:31:25+0200",
+     "note": "count 20 against 19 reference tokens (diff +1), inside the -1..+4 shoulder; named pair: first word heard \"وقترب\" against reference \"واقترب\", last word heard \"ظالمين\" against reference \"ظلمين\"; one word of segmentation, both ends on the right word; whole-file pass, VAD on",
      "heard_words": 20,
+     "expected": 19,
      "expected_tokens": 19,
      "diff": 1,
+     "chunked": false,
+     "tail_gap": 0.765,
+     "first": "وقترب",
+     "exp_first": "واقترب",
+     "last": "ظالمين",
+     "exp_last": "ظلمين",
      "transcript": "whole-file",
-     "first_heard": "وقترب",
-     "first_expected": "واقترب",
-     "last_heard": "ظالمين",
-     "last_expected": "ظلمين",
-     "token_source": "tokens taken from my own stored whole-file transcript of this row, not from the reference",
-     "dur": 25.16,
-     "last_speech": 24.54,
-     "tail_gap": -0.26
+     "per_row_read": true,
+     "vad_filter": true,
+     "read_run": "rc021_64_vad",
+     "sha256": "217b943153d72b0774f4436d446c74a42c816e8c6c96300fd908ccd8cfa80711",
+     "bytes": 201709,
+     "dur": 25.155,
+     "supersedes": "the edition-block stamp (verdict with no count behind it, instrument readstub.py)"
     }
    }
   },
@@ -6290,23 +6335,28 @@
      "verdict_change": "the edition block said clean for this file; the per-row count and pair say cleared"
     },
     "64": {
-     "n": null,
+     "n": 10,
      "verdict": "cleared",
-     "instrument": "readstub.py: faster-whisper small int8, cpu_threads=4, whole-file through readcheck.transcribe; counted from the normalised token list of the transcript, never from an archived text field",
-     "note": "count 8 against 9 reference tokens (diff -1); named pairs: الهه+ما heard as الههما; خلدون heard as خالدون",
-     "edition_block": true,
-     "heard_words": 8,
+     "instrument": "rc14.py whole-file pass (faster-whisper small int8, Systran snapshot 536b066, model.bin 483,546,902 bytes sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671; vad_filter=True, word_timestamps=True, one single pass per file, this clone's 64k files; count = len(tokens) from asrblock.norm over the full transcript); run rc021_64_vad completed 2026-12-07T05:31:25+0200",
+     "note": "count 10 against 9 reference tokens (diff +1), inside the -1..+4 shoulder; named pair: first word heard \"لو\" against reference \"لو\", last word heard \"خالدون\" against reference \"خلدون\"; one word of segmentation, both ends on the right word; whole-file pass, VAD on",
+     "heard_words": 10,
+     "expected": 9,
      "expected_tokens": 9,
-     "diff": -1,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": 0.9,
+     "first": "لو",
+     "exp_first": "لو",
+     "last": "خالدون",
+     "exp_last": "خلدون",
      "transcript": "whole-file",
-     "first_heard": "لو",
-     "first_expected": "لو",
-     "last_heard": "خالدون",
-     "last_expected": "خلدون",
-     "token_source": "tokens taken from my own stored whole-file transcript of this row, not from the reference",
+     "per_row_read": true,
+     "vad_filter": true,
+     "read_run": "rc021_64_vad",
+     "sha256": "0f3e8b02d446b03e1f898ab7226b8bbb9610aba2a1035ed416f279e98f41f10e",
+     "bytes": 123968,
      "dur": 15.42,
-     "last_speech": 15.02,
-     "tail_gap": 0.02
+     "supersedes": "the edition-block stamp (verdict with no count behind it, instrument readstub.py)"
     }
    }
   },
@@ -6479,23 +6529,28 @@
      "verdict_change": "the edition block said clean for this file; the per-row count and pair say cleared"
     },
     "64": {
-     "n": null,
+     "n": 8,
      "verdict": "cleared",
-     "instrument": "readstub.py: faster-whisper small int8, cpu_threads=4, whole-file through readcheck.transcribe; counted from the normalised token list of the transcript, never from an archived text field",
-     "note": "count 8 against 9 reference tokens (diff -1); named pairs: ما+اشتهت heard as مشتهت; خلدون heard as خالدون",
-     "edition_block": true,
+     "instrument": "rc14.py whole-file pass (faster-whisper small int8, Systran snapshot 536b066, model.bin 483,546,902 bytes sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671; vad_filter=True, word_timestamps=True, one single pass per file, this clone's 64k files; count = len(tokens) from asrblock.norm over the full transcript); run rc021_64_vad completed 2026-12-07T05:31:25+0200",
+     "note": "count 8 against 9 reference tokens (diff -1), inside the -1..+4 shoulder; named pair: first word heard \"لا\" against reference \"لا\", last word heard \"خالدون\" against reference \"خلدون\"; one word of segmentation, both ends on the right word; whole-file pass, VAD on",
      "heard_words": 8,
+     "expected": 9,
      "expected_tokens": 9,
      "diff": -1,
+     "chunked": false,
+     "tail_gap": 0.6,
+     "first": "لا",
+     "exp_first": "لا",
+     "last": "خالدون",
+     "exp_last": "خلدون",
      "transcript": "whole-file",
-     "first_heard": "لا",
-     "first_expected": "لا",
-     "last_heard": "خالدون",
-     "last_expected": "خلدون",
-     "token_source": "tokens taken from my own stored whole-file transcript of this row, not from the reference",
+     "per_row_read": true,
+     "vad_filter": true,
+     "read_run": "rc021_64_vad",
+     "sha256": "93d0a34a7f0e5d49aa7074a2aa2da2bde386314fc0b39b10fcc16cabff899407",
+     "bytes": 102026,
      "dur": 12.68,
-     "last_speech": 12.2,
-     "tail_gap": -0.8
+     "supersedes": "the edition-block stamp (verdict with no count behind it, instrument readstub.py)"
     }
    }
   },
@@ -6730,23 +6785,28 @@
      "verdict_change": "the edition block said clean for this file; the per-row count and pair say cleared"
     },
     "64": {
-     "n": null,
-     "verdict": "cleared",
-     "instrument": "readstub.py: faster-whisper small int8, cpu_threads=4, whole-file through readcheck.transcribe; counted from the normalised token list of the transcript, never from an archived text field",
-     "note": "count 7 against 6 reference tokens (diff +1); named pairs: لبلغا لقوم عبدين heard as لبلا + غل + قوم + عابدين",
-     "edition_block": true,
-     "heard_words": 7,
+     "n": 6,
+     "verdict": "clean",
+     "instrument": "rc14.py whole-file pass (faster-whisper small int8, Systran snapshot 536b066, model.bin 483,546,902 bytes sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671; vad_filter=True, word_timestamps=True, one single pass per file, this clone's 64k files; count = len(tokens) from asrblock.norm over the full transcript); run rc021_64_vad completed 2026-12-07T05:31:25+0200",
+     "note": "count 6 against 6 reference tokens (diff +0); named pair: first word heard \"ان\" against reference \"ان\", last word heard \"عابدين\" against reference \"عبدين\"; named pair, same spelling; whole-file pass, VAD on",
+     "heard_words": 6,
+     "expected": 6,
      "expected_tokens": 6,
-     "diff": 1,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.56,
+     "first": "ان",
+     "exp_first": "ان",
+     "last": "عابدين",
+     "exp_last": "عبدين",
      "transcript": "whole-file",
-     "first_heard": "ان",
-     "first_expected": "ان",
-     "last_heard": "عابدين",
-     "last_expected": "عبدين",
-     "token_source": "tokens taken from my own stored whole-file transcript of this row, not from the reference",
+     "per_row_read": true,
+     "vad_filter": true,
+     "read_run": "rc021_64_vad",
+     "sha256": "690da6b8f219808776409a2cf78546c509b7bf59beb0648fdbee3d5b4090a1dd",
+     "bytes": 72977,
      "dur": 9.06,
-     "last_speech": 8.57,
-     "tail_gap": -0.43
+     "supersedes": "the edition-block stamp (verdict with no count behind it, instrument readstub.py)"
     }
    }
   },
@@ -7043,23 +7103,28 @@
      "verdict_change": "the edition block said clean for this file; the per-row count and pair say cleared"
     },
     "64": {
-     "n": null,
+     "n": 9,
      "verdict": "cleared",
-     "instrument": "readstub.py: faster-whisper small int8, cpu_threads=4, whole-file through readcheck.transcribe; counted from the normalised token list of the transcript, never from an archived text field",
-     "note": "count 9 against 8 reference tokens (diff +1); named pairs: لعله heard as لعن + له; ومتع heard as ومتاع",
-     "edition_block": true,
+     "instrument": "rc14.py whole-file pass (faster-whisper small int8, Systran snapshot 536b066, model.bin 483,546,902 bytes sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671; vad_filter=True, word_timestamps=True, one single pass per file, this clone's 64k files; count = len(tokens) from asrblock.norm over the full transcript); run rc021_64_vad completed 2026-12-07T05:31:25+0200",
+     "note": "count 9 against 8 reference tokens (diff +1), inside the -1..+4 shoulder; named pair: first word heard \"وان\" against reference \"وان\", last word heard \"حين\" against reference \"حين\"; one word of segmentation, both ends on the right word; whole-file pass, VAD on",
      "heard_words": 9,
+     "expected": 8,
      "expected_tokens": 8,
      "diff": 1,
+     "chunked": false,
+     "tail_gap": 0.785,
+     "first": "وان",
+     "exp_first": "وان",
+     "last": "حين",
+     "exp_last": "حين",
      "transcript": "whole-file",
-     "first_heard": "وان",
-     "first_expected": "وان",
-     "last_heard": "حين",
-     "last_expected": "حين",
-     "token_source": "tokens taken from my own stored whole-file transcript of this row, not from the reference",
-     "dur": 11.62,
-     "last_speech": 10.88,
-     "tail_gap": -0.16
+     "per_row_read": true,
+     "vad_filter": true,
+     "read_run": "rc021_64_vad",
+     "sha256": "2d3168343f554bd6c960250ad973b3f24613d07b6bf98282ed12b96ff0e27eaf",
+     "bytes": 93457,
+     "dur": 11.615,
+     "supersedes": "the edition-block stamp (verdict with no count behind it, instrument readstub.py)"
     }
    }
   },
@@ -7108,23 +7173,28 @@
      "verdict_change": "the edition block said clean for this file; the per-row count and pair say cleared"
     },
     "64": {
-     "n": null,
+     "n": 9,
      "verdict": "cleared",
-     "instrument": "readstub.py: faster-whisper small int8, cpu_threads=4, whole-file through readcheck.transcribe; counted from the normalised token list of the transcript, never from an archived text field",
-     "note": "count 9 against 10 reference tokens (diff -1); named pairs: قل+رب+احكم heard as قال ربحكم",
-     "edition_block": true,
+     "instrument": "rc14.py whole-file pass (faster-whisper small int8, Systran snapshot 536b066, model.bin 483,546,902 bytes sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671; vad_filter=True, word_timestamps=True, one single pass per file, this clone's 64k files; count = len(tokens) from asrblock.norm over the full transcript); run rc021_64_vad completed 2026-12-07T05:31:25+0200",
+     "note": "count 9 against 10 reference tokens (diff -1), inside the -1..+4 shoulder; named pair: first word heard \"قال\" against reference \"قل\", last word heard \"تصفون\" against reference \"تصفون\"; one word of segmentation, both ends on the right word; whole-file pass, VAD on",
      "heard_words": 9,
+     "expected": 10,
      "expected_tokens": 10,
      "diff": -1,
+     "chunked": false,
+     "tail_gap": 0.635,
+     "first": "قال",
+     "exp_first": "قل",
+     "last": "تصفون",
+     "exp_last": "تصفون",
      "transcript": "whole-file",
-     "first_heard": "قال",
-     "first_expected": "قل",
-     "last_heard": "تصفون",
-     "last_expected": "تصفون",
-     "token_source": "tokens taken from my own stored whole-file transcript of this row, not from the reference",
-     "dur": 15.5,
-     "last_speech": 14.9,
-     "tail_gap": -0.1
+     "per_row_read": true,
+     "vad_filter": true,
+     "read_run": "rc021_64_vad",
+     "sha256": "9aaee6b2a18565e2127fc077fd2716e19ee452292f0a5429eab5d53497f60f39",
+     "bytes": 124595,
+     "dur": 15.495,
+     "supersedes": "the edition-block stamp (verdict with no count behind it, instrument readstub.py)"
     }
    }
   }
@@ -7168,10 +7238,35 @@
    "files_read": 113,
    "clean": 86,
    "flagged": [
+    "021003.mp3",
+    "021014.mp3",
+    "021017.mp3",
+    "021022.mp3",
+    "021023.mp3",
+    "021026.mp3",
+    "021028.mp3",
+    "021030.mp3",
+    "021034.mp3",
+    "021036.mp3",
+    "021039.mp3",
+    "021044.mp3",
     "021046.mp3",
-    "021067.mp3"
+    "021056.mp3",
+    "021061.mp3",
+    "021062.mp3",
+    "021069.mp3",
+    "021072.mp3",
+    "021084.mp3",
+    "021085.mp3",
+    "021087.mp3",
+    "021097.mp3",
+    "021099.mp3",
+    "021102.mp3",
+    "021106.mp3",
+    "021111.mp3",
+    "021112.mp3"
    ],
-   "chunked": 1,
+   "chunked": 0,
    "method": "whole-file ASR with word timestamps; coverage judged against the file's last speech end, not its duration; chunked in 3 with 1 s overlap only if the transcript stopped before last speech; 021000 re-read after the t0 change",
    "flagged_note": "021046 (heard \"ولئم ستهم نفحه\" for \"ولئن مستهم نفحة\") and 021067 (heard \"افل لكم\" for \"أف لكم\") are recogniser misspellings of the correct first word; head and tail words otherwise match their own ayah",
    "_source": "128k repo",
@@ -7182,12 +7277,33 @@
   "64": {
    "edition": "64",
    "files_read": 113,
-   "clean": 87,
+   "clean": 90,
    "flagged": [
+    "021003.mp3",
+    "021014.mp3",
+    "021017.mp3",
+    "021022.mp3",
+    "021023.mp3",
+    "021028.mp3",
+    "021030.mp3",
+    "021034.mp3",
+    "021036.mp3",
+    "021039.mp3",
     "021046.mp3",
-    "021067.mp3"
+    "021056.mp3",
+    "021062.mp3",
+    "021067.mp3",
+    "021069.mp3",
+    "021072.mp3",
+    "021085.mp3",
+    "021087.mp3",
+    "021097.mp3",
+    "021099.mp3",
+    "021102.mp3",
+    "021111.mp3",
+    "021112.mp3"
    ],
-   "chunked": 1,
+   "chunked": 0,
    "method": "whole-file ASR with word timestamps; coverage judged against the file's last speech end, not its duration; chunked in 3 with 1 s overlap only if the transcript stopped before last speech; 021000 re-read after the t0 change",
    "flagged_note": "021046 (heard \"ولئم ستهم نفحه\" for \"ولئن مستهم نفحة\") and 021067 (heard \"افل لكم\" for \"أف لكم\") are recogniser misspellings of the correct first word; head and tail words otherwise match their own ayah",
    "_source": "128k repo",
@@ -7198,892 +7314,74 @@
  },
  "union_conflicts": [
   {
-   "file": "021000.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021001.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021002.mp3",
-   "class": "genuine",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
    "file": "021003.mp3",
-   "class": "swapped",
-   "a_128": "cleared",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "cleared"
-  },
-  {
-   "file": "021004.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021005.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021006.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021007.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021008.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021009.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021010.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021011.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021012.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021013.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
+   "edition": "64",
+   "local": "cleared",
+   "other": "clean",
+   "other_label": "128k repo"
   },
   {
    "file": "021014.mp3",
-   "class": "swapped",
-   "a_128": "cleared",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "cleared"
-  },
-  {
-   "file": "021015.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021016.mp3",
-   "class": "genuine",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
+   "edition": "64",
+   "local": "cleared",
+   "other": "clean",
+   "other_label": "128k repo"
   },
   {
    "file": "021017.mp3",
-   "class": "genuine",
-   "a_128": "cleared",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "cleared"
-  },
-  {
-   "file": "021018.mp3",
-   "class": "genuine",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021019.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021020.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021021.mp3",
-   "class": "genuine",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
+   "edition": "64",
+   "local": "cleared",
+   "other": "clean",
+   "other_label": "128k repo"
   },
   {
    "file": "021022.mp3",
-   "class": "genuine",
-   "a_128": "cleared",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "cleared"
+   "edition": "64",
+   "local": "cleared",
+   "other": "clean",
+   "other_label": "128k repo"
   },
   {
    "file": "021023.mp3",
-   "class": "swapped",
-   "a_128": "cleared",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "cleared"
-  },
-  {
-   "file": "021024.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021025.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021026.mp3",
-   "class": "genuine",
-   "a_128": "cleared",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021027.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
+   "edition": "64",
+   "local": "cleared",
+   "other": "clean",
+   "other_label": "128k repo"
   },
   {
    "file": "021028.mp3",
-   "class": "swapped",
-   "a_128": "cleared",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "cleared"
-  },
-  {
-   "file": "021029.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
+   "edition": "64",
+   "local": "cleared",
+   "other": "clean",
+   "other_label": "128k repo"
   },
   {
    "file": "021030.mp3",
-   "class": "swapped",
-   "a_128": "cleared",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "cleared"
-  },
-  {
-   "file": "021031.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021032.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021033.mp3",
-   "class": "genuine",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
+   "edition": "64",
+   "local": "cleared",
+   "other": "clean",
+   "other_label": "128k repo"
   },
   {
    "file": "021034.mp3",
-   "class": "swapped",
-   "a_128": "cleared",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "cleared"
-  },
-  {
-   "file": "021035.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
+   "edition": "64",
+   "local": "cleared",
+   "other": "clean",
+   "other_label": "128k repo"
   },
   {
    "file": "021036.mp3",
-   "class": "swapped",
-   "a_128": "cleared",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "cleared"
-  },
-  {
-   "file": "021037.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021038.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
+   "edition": "64",
+   "local": "cleared",
+   "other": "clean",
+   "other_label": "128k repo"
   },
   {
    "file": "021039.mp3",
-   "class": "swapped",
-   "a_128": "cleared",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "cleared"
-  },
-  {
-   "file": "021040.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021041.mp3",
-   "class": "genuine",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021042.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021043.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021044.mp3",
-   "class": "genuine",
-   "a_128": "cleared",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021045.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021047.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021048.mp3",
-   "class": "genuine",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021049.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021050.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021051.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021052.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021053.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021054.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021055.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021056.mp3",
-   "class": "swapped",
-   "a_128": "cleared",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "cleared"
-  },
-  {
-   "file": "021057.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021058.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021059.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021060.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021061.mp3",
-   "class": "genuine",
-   "a_128": "cleared",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021062.mp3",
-   "class": "swapped",
-   "a_128": "cleared",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "cleared"
-  },
-  {
-   "file": "021063.mp3",
-   "class": "genuine",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021064.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021065.mp3",
-   "class": "genuine",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021066.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021068.mp3",
-   "class": "genuine",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021069.mp3",
-   "class": "swapped",
-   "a_128": "cleared",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "cleared"
-  },
-  {
-   "file": "021070.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021071.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021072.mp3",
-   "class": "swapped",
-   "a_128": "cleared",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "cleared"
-  },
-  {
-   "file": "021073.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021074.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021075.mp3",
-   "class": "genuine",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021076.mp3",
-   "class": "genuine",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "cleared"
-  },
-  {
-   "file": "021077.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021078.mp3",
-   "class": "genuine",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021079.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021080.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021081.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021082.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021083.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021084.mp3",
-   "class": "swapped",
-   "a_128": "cleared",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "cleared"
-  },
-  {
-   "file": "021085.mp3",
-   "class": "genuine",
-   "a_128": "cleared",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "cleared"
-  },
-  {
-   "file": "021086.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021087.mp3",
-   "class": "swapped",
-   "a_128": "cleared",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "cleared"
-  },
-  {
-   "file": "021088.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021089.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021090.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021091.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021092.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021093.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021094.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021095.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021096.mp3",
-   "class": "genuine",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021097.mp3",
-   "class": "swapped",
-   "a_128": "cleared",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "cleared"
-  },
-  {
-   "file": "021098.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021099.mp3",
-   "class": "genuine",
-   "a_128": "cleared",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "cleared"
-  },
-  {
-   "file": "021100.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021101.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021102.mp3",
-   "class": "swapped",
-   "a_128": "cleared",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "cleared"
-  },
-  {
-   "file": "021103.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021104.mp3",
-   "class": "genuine",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021105.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021106.mp3",
-   "class": "genuine",
-   "a_128": "cleared",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "cleared"
-  },
-  {
-   "file": "021107.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021108.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021109.mp3",
-   "class": "swapped",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021110.mp3",
-   "class": "genuine",
-   "a_128": "clean",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "clean"
-  },
-  {
-   "file": "021111.mp3",
-   "class": "swapped",
-   "a_128": "cleared",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "cleared"
-  },
-  {
-   "file": "021112.mp3",
-   "class": "swapped",
-   "a_128": "cleared",
-   "a_64": "clean",
-   "b_128": "clean",
-   "b_64": "cleared"
+   "edition": "64",
+   "local": "cleared",
+   "other": "clean",
+   "other_label": "128k repo"
   }
  ],
  "union_note": "this table was written to both repos with the same bytes by the merger on 2026-12-07. A row-edition is listed in union_conflicts when the two clones read it differently and no timestamp in either block says which read is later: 87 swapped (the same two blocks in opposite edition slots), 0 same-direction (each clone holds one reading on both editions), 24 other. Listed, not adjudicated."
