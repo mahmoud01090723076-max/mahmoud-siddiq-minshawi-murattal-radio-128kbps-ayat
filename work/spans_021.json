@@ -7243,26 +7243,74 @@
  "read_128": {
   "edition": "128",
   "files_read": 113,
-  "clean": 111,
+  "clean": 86,
   "flagged": [
+   "021003.mp3",
+   "021014.mp3",
+   "021017.mp3",
+   "021022.mp3",
+   "021023.mp3",
+   "021026.mp3",
+   "021028.mp3",
+   "021030.mp3",
+   "021034.mp3",
+   "021036.mp3",
+   "021039.mp3",
+   "021044.mp3",
    "021046.mp3",
-   "021067.mp3"
+   "021056.mp3",
+   "021061.mp3",
+   "021062.mp3",
+   "021069.mp3",
+   "021072.mp3",
+   "021084.mp3",
+   "021085.mp3",
+   "021087.mp3",
+   "021097.mp3",
+   "021099.mp3",
+   "021102.mp3",
+   "021106.mp3",
+   "021111.mp3",
+   "021112.mp3"
   ],
-  "chunked": 1,
+  "chunked": 0,
   "method": "whole-file ASR with word timestamps; coverage judged against the file's last speech end, not its duration; chunked in 3 with 1 s overlap only if the transcript stopped before last speech; 021000 re-read after the t0 change",
-  "flagged_note": "021046 (heard \"ولئم ستهم نفحه\" for \"ولئن مستهم نفحة\") and 021067 (heard \"افل لكم\" for \"أف لكم\") are recogniser misspellings of the correct first word; head and tail words otherwise match their own ayah"
+  "flagged_note": "021046 (heard \"ولئم ستهم نفحه\" for \"ولئن مستهم نفحة\") and 021067 (heard \"افل لكم\" for \"أف لكم\") are recogniser misspellings of the correct first word; head and tail words otherwise match their own ayah",
+  "_derived": "recomputed from the rows by tools/spanwrite.py"
  },
  "read_64": {
   "edition": "64",
   "files_read": 113,
-  "clean": 111,
+  "clean": 90,
   "flagged": [
+   "021003.mp3",
+   "021014.mp3",
+   "021017.mp3",
+   "021022.mp3",
+   "021023.mp3",
+   "021028.mp3",
+   "021030.mp3",
+   "021034.mp3",
+   "021036.mp3",
+   "021039.mp3",
    "021046.mp3",
-   "021067.mp3"
+   "021056.mp3",
+   "021062.mp3",
+   "021067.mp3",
+   "021069.mp3",
+   "021072.mp3",
+   "021085.mp3",
+   "021087.mp3",
+   "021097.mp3",
+   "021099.mp3",
+   "021102.mp3",
+   "021111.mp3",
+   "021112.mp3"
   ],
-  "chunked": 1,
+  "chunked": 0,
   "method": "whole-file ASR with word timestamps; coverage judged against the file's last speech end, not its duration; chunked in 3 with 1 s overlap only if the transcript stopped before last speech; 021000 re-read after the t0 change",
-  "flagged_note": "021046 (heard \"ولئم ستهم نفحه\" for \"ولئن مستهم نفحة\") and 021067 (heard \"افل لكم\" for \"أف لكم\") are recogniser misspellings of the correct first word; head and tail words otherwise match their own ayah"
+  "flagged_note": "021046 (heard \"ولئم ستهم نفحه\" for \"ولئن مستهم نفحة\") and 021067 (heard \"افل لكم\" for \"أف لكم\") are recogniser misspellings of the correct first word; head and tail words otherwise match their own ayah",
+  "_derived": "recomputed from the rows by tools/spanwrite.py"
  },
  "read_editions": {
   "128": 113,
@@ -7313,7 +7361,8 @@
    "_source": "128k repo",
    "cleared": 27,
    "recomputed_from_rows": true,
-   "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)"
+   "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)",
+   "_derived": "recomputed from the rows by tools/spanwrite.py"
   },
   "64": {
    "edition": "64",
@@ -7350,7 +7399,8 @@
    "_source": "128k repo",
    "cleared": 26,
    "recomputed_from_rows": true,
-   "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)"
+   "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)",
+   "_derived": "recomputed from the rows by tools/spanwrite.py"
   }
  },
  "union_conflicts": [

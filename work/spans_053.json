@@ -33,7 +33,13 @@
   "files_read": 63,
   "clean": 56,
   "flagged": [
-   "053026.mp3"
+   "053012.mp3",
+   "053026.mp3",
+   "053031.mp3",
+   "053032.mp3",
+   "053038.mp3",
+   "053054.mp3",
+   "053059.mp3"
   ],
   "chunked": 0,
   "method": "whole-file ASR (faster-whisper small) via readcheck.py last-speech-end coverage read, plus strict_edge letter-level read (extra_head, extra_tail, missing_head, missing_tail, tail_gap as separate numbers), plus word count against the ayah's token count (-2 or lower gets a windowed re-read); every file in both editions",
@@ -41,14 +47,22 @@
   "cleared": 5,
   "stands": 2,
   "recomputed_from_rows": true,
-  "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)"
+  "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)",
+  "_derived": "recomputed from the rows by tools/spanwrite.py"
  },
  "read_64": {
   "edition": "64",
   "files_read": 63,
   "clean": 55,
   "flagged": [
-   "053026.mp3"
+   "053012.mp3",
+   "053026.mp3",
+   "053030.mp3",
+   "053031.mp3",
+   "053032.mp3",
+   "053038.mp3",
+   "053054.mp3",
+   "053059.mp3"
   ],
   "chunked": 0,
   "method": "whole-file ASR (faster-whisper small) via readcheck.py last-speech-end coverage read, plus strict_edge letter-level read (extra_head, extra_tail, missing_head, missing_tail, tail_gap as separate numbers), plus word count against the ayah's token count (-2 or lower gets a windowed re-read); every file in both editions",
@@ -56,7 +70,8 @@
   "cleared": 6,
   "stands": 2,
   "recomputed_from_rows": true,
-  "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)"
+  "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)",
+  "_derived": "recomputed from the rows by tools/spanwrite.py"
  },
  "read_editions": {
   "128": 63,

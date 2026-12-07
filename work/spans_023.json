@@ -7689,13 +7689,26 @@
   "edition": "128",
   "reader": "repo readcheck.read_file/last_speech (pipeline 09b3ba5) via wrapper adding first/last-word match and word counts",
   "files_read": 119,
-  "clean": 114,
+  "clean": 101,
   "flagged": [
+   "023007.mp3",
    "023012.mp3",
-   "023029.mp3",
+   "023014.mp3",
+   "023021.mp3",
+   "023023.mp3",
+   "023027.mp3",
+   "023044.mp3",
+   "023047.mp3",
+   "023051.mp3",
+   "023055.mp3",
    "023068.mp3",
-   "023091.mp3",
-   "023097.mp3"
+   "023081.mp3",
+   "023086.mp3",
+   "023100.mp3",
+   "023101.mp3",
+   "023104.mp3",
+   "023110.mp3",
+   "023116.mp3"
   ],
   "chunked_by_reader": 0,
   "verdict_changed": 0,
@@ -7718,7 +7731,9 @@
    "023014": "heard 19 of 21 (fused words عظاما/فكسون); windowed reads 0-9, 6-15, 10-18 s hear every word including \"فخلقنا المضغة\": clean",
    "023027": "heard 37 vs 32: the reciter repeats \"فاسلك فيها من كل زوجين اثنين\"; 8-10 s windows over 20-30 and 28-38 s each hear it, so it is a broadcast repeat and stays"
   },
-  "flagged_note": "all flags are recogniser spellings of correct words (023012 طين, 023029 وقل, 023068 افلم, 023091, 023097, others): first and last word match by skeleton"
+  "flagged_note": "all flags are recogniser spellings of correct words (023012 طين, 023029 وقل, 023068 افلم, 023091, 023097, others): first and last word match by skeleton",
+  "chunked": 0,
+  "_derived": "recomputed from the rows by tools/spanwrite.py"
  },
  "read_64": {
   "edition": "64",
@@ -7765,7 +7780,9 @@
    "023014": "heard 19 of 21 (fused words عظاما/فكسون); windowed reads 0-9, 6-15, 10-18 s hear every word including \"فخلقنا المضغة\": clean",
    "023027": "heard 37 vs 32: the reciter repeats \"فاسلك فيها من كل زوجين اثنين\"; 8-10 s windows over 20-30 and 28-38 s each hear it, so it is a broadcast repeat and stays"
   },
-  "flagged_note": "all flags are recogniser spellings of correct words (023012 طين, 023029 وقل, 023068 افلم, 023091, 023097, others): first and last word match by skeleton"
+  "flagged_note": "all flags are recogniser spellings of correct words (023012 طين, 023029 وقل, 023068 افلم, 023091, 023097, others): first and last word match by skeleton",
+  "chunked": 0,
+  "_derived": "recomputed from the rows by tools/spanwrite.py"
  },
  "read_editions": {
   "128": {
@@ -7863,11 +7880,24 @@
    "files_read": 119,
    "clean": 101,
    "flagged": [
+    "023007.mp3",
     "023012.mp3",
-    "023029.mp3",
+    "023014.mp3",
+    "023021.mp3",
+    "023023.mp3",
+    "023027.mp3",
+    "023044.mp3",
+    "023047.mp3",
+    "023051.mp3",
+    "023055.mp3",
     "023068.mp3",
-    "023091.mp3",
-    "023097.mp3"
+    "023081.mp3",
+    "023086.mp3",
+    "023100.mp3",
+    "023101.mp3",
+    "023104.mp3",
+    "023110.mp3",
+    "023116.mp3"
    ],
    "chunked_by_reader": 0,
    "verdict_changed": 0,
@@ -7894,7 +7924,9 @@
    "_source": "128k repo",
    "cleared": 18,
    "recomputed_from_rows": true,
-   "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)"
+   "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)",
+   "chunked": 0,
+   "_derived": "recomputed from the rows by tools/spanwrite.py"
   },
   "64": {
    "edition": "64",
@@ -7945,7 +7977,9 @@
    "_source": "128k repo",
    "cleared": 3,
    "recomputed_from_rows": true,
-   "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)"
+   "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)",
+   "chunked": 0,
+   "_derived": "recomputed from the rows by tools/spanwrite.py"
   }
  },
  "union_conflicts": [

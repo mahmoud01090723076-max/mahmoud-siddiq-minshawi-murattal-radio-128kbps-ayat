@@ -21,20 +21,35 @@
  "read_128": {
   "edition": "128",
   "files_read": 56,
-  "clean": 56,
-  "flagged": [],
+  "clean": 52,
+  "flagged": [
+   "054007.mp3",
+   "054010.mp3",
+   "054019.mp3",
+   "054034.mp3"
+  ],
   "chunked": 0,
   "method": "whole-file ASR (faster-whisper small) via readcheck.py last-speech-end coverage read, plus strict_edge letter-level read (extra_head, extra_tail, missing_head, missing_tail, tail_gap), plus word count against the ayah's token count; every file in both editions",
-  "flagged_note": "No file flagged by readcheck coverage (0 chunked), by the strict edge read, or by the word count (no file at -2 or lower, no file at +4 or higher, so no boundary pair defect). The build's edge_bad ayat 054007, 054015, 054020 read clean: heard text matches each ayah, flags were letter noise at short tails."
+  "flagged_note": "No file flagged by readcheck coverage (0 chunked), by the strict edge read, or by the word count (no file at -2 or lower, no file at +4 or higher, so no boundary pair defect). The build's edge_bad ayat 054007, 054015, 054020 read clean: heard text matches each ayah, flags were letter noise at short tails.",
+  "_derived": "recomputed from the rows by tools/spanwrite.py"
  },
  "read_64": {
   "edition": "64",
   "files_read": 56,
-  "clean": 56,
-  "flagged": [],
+  "clean": 49,
+  "flagged": [
+   "054007.mp3",
+   "054010.mp3",
+   "054011.mp3",
+   "054019.mp3",
+   "054020.mp3",
+   "054034.mp3",
+   "054051.mp3"
+  ],
   "chunked": 0,
   "method": "whole-file ASR (faster-whisper small) via readcheck.py last-speech-end coverage read, plus strict_edge letter-level read (extra_head, extra_tail, missing_head, missing_tail, tail_gap), plus word count against the ayah's token count; every file in both editions",
-  "flagged_note": "No file flagged by readcheck coverage (0 chunked), by the strict edge read, or by the word count (no file at -2 or lower, no file at +4 or higher, so no boundary pair defect). The build's edge_bad ayat 054007, 054015, 054020 read clean: heard text matches each ayah, flags were letter noise at short tails."
+  "flagged_note": "No file flagged by readcheck coverage (0 chunked), by the strict edge read, or by the word count (no file at -2 or lower, no file at +4 or higher, so no boundary pair defect). The build's edge_bad ayat 054007, 054015, 054020 read clean: heard text matches each ayah, flags were letter noise at short tails.",
+  "_derived": "recomputed from the rows by tools/spanwrite.py"
  },
  "read_editions": {
   "128": 56,

@@ -242,7 +242,11 @@
    },
    "read_counts": {
     "128": {
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 3},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 3
+     },
      "heard_words": 6,
      "expected_tokens": 6,
      "diff": 0,
@@ -251,15 +255,14 @@
      "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "",
-     "placement": {
-      "decided_by": "order",
-      "occurrence": 1,
-      "candidates": 3
-     }
+     "note": ""
     },
     "64": {
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 3},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 3
+     },
      "heard_words": 6,
      "expected_tokens": 6,
      "diff": 0,
@@ -268,12 +271,7 @@
      "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "",
-     "placement": {
-      "decided_by": "order",
-      "occurrence": 1,
-      "candidates": 3
-     }
+     "note": ""
     }
    },
    "part": 52,
@@ -896,7 +894,11 @@
    },
    "read_counts": {
     "128": {
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 2},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 2
+     },
      "heard_words": 9,
      "expected_tokens": 9,
      "diff": 0,
@@ -905,15 +907,14 @@
      "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "",
-     "placement": {
-      "decided_by": "order",
-      "occurrence": 1,
-      "candidates": 2
-     }
+     "note": ""
     },
     "64": {
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 2},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 2
+     },
      "heard_words": 9,
      "expected_tokens": 9,
      "diff": 0,
@@ -922,12 +923,7 @@
      "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "",
-     "placement": {
-      "decided_by": "order",
-      "occurrence": 1,
-      "candidates": 2
-     }
+     "note": ""
     }
    },
    "part": 52,
@@ -4172,11 +4168,36 @@
  "read_64": {
   "edition": "64",
   "files_read": 76,
-  "clean": 76,
-  "flagged": [],
+  "clean": 53,
+  "flagged": [
+   "039003.mp3",
+   "039006.mp3",
+   "039008.mp3",
+   "039010.mp3",
+   "039016.mp3",
+   "039019.mp3",
+   "039021.mp3",
+   "039022.mp3",
+   "039023.mp3",
+   "039024.mp3",
+   "039027.mp3",
+   "039032.mp3",
+   "039037.mp3",
+   "039038.mp3",
+   "039039.mp3",
+   "039043.mp3",
+   "039046.mp3",
+   "039048.mp3",
+   "039051.mp3",
+   "039053.mp3",
+   "039056.mp3",
+   "039067.mp3",
+   "039073.mp3"
+  ],
   "chunked": 0,
   "method": "whole-file ASR (faster-whisper small), first/last two tokens vs own ayah and neighbours; word count per file vs ayah tokens (calibrated wordcount tool, flag -2). No last-speech-end check in the edge read.",
-  "flagged_note": ""
+  "flagged_note": "",
+  "_derived": "recomputed from the rows by tools/spanwrite.py"
  },
  "master_refs": {
   "52": "11483197",
@@ -4217,7 +4238,8 @@
    "chunked": 0,
    "method": "whole-file ASR (faster-whisper small), first/last two tokens vs own ayah and neighbours; word count per file vs ayah tokens (calibrated wordcount tool, flag -2). No last-speech-end check in the edge read.",
    "flagged_note": "039052 head 0.57: ASR heard \"أو لم\" for \"أولم\" (word split), first word is right, 039051 tail clean",
-   "_source": "128k repo"
+   "_source": "128k repo",
+   "_derived": "recomputed from the rows by tools/spanwrite.py"
   },
   "64": {
    "edition": "64",
@@ -4251,7 +4273,8 @@
    "chunked": 0,
    "method": "whole-file ASR (faster-whisper small), first/last two tokens vs own ayah and neighbours; word count per file vs ayah tokens (calibrated wordcount tool, flag -2). No last-speech-end check in the edge read.",
    "flagged_note": "",
-   "_source": "128k repo"
+   "_source": "128k repo",
+   "_derived": "recomputed from the rows by tools/spanwrite.py"
   }
  }
 }

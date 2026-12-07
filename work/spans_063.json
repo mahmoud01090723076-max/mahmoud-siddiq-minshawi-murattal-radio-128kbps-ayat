@@ -4264,10 +4264,12 @@
   "64": 72
  },
  "flagged_by_class": {
-  "clean": 87,
+  "open": 0,
   "over_count": 6,
+  "over_report": 1,
   "recogniser": 50,
-  "over_report": 1
+  "source_gap": 0,
+  "truncated_read": 0
  },
  "file_count": 72,
  "flag_rule": "whole-file read flags a file when the first or last two words of the transcript do not both match the ayah's (fuzzy overlap < 2), when the transcript stops more than 0.5 s before the last measured speech, or when the sample delta against the plan span exceeds 48. The count is reported, not gated; a count above the token count with both edges matching is classed over_count, not clean and not a fault.",

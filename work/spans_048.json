@@ -2332,7 +2332,8 @@
    "cleared": 8,
    "recomputed_from_rows": true,
    "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)",
-   "_source": "128k repo"
+   "_source": "128k repo",
+   "_derived": "recomputed from the rows by tools/spanwrite.py"
   },
   "64": {
    "edition": "64",
@@ -2352,12 +2353,13 @@
    "cleared": 7,
    "recomputed_from_rows": true,
    "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)",
-   "_source": "128k repo"
+   "_source": "128k repo",
+   "_derived": "recomputed from the rows by tools/spanwrite.py"
   }
  },
  "read": {
   "edition": "128",
-  "files_read": 57,
+  "files_read": 30,
   "clean": 22,
   "flagged": [
    "048004.mp3",
@@ -2370,7 +2372,8 @@
    "048027.mp3"
   ],
   "chunked": 0,
-  "method": "whole-file ASR with coverage control; every file checked against its own ayah first and last word"
+  "method": "whole-file ASR with coverage control; every file checked against its own ayah first and last word",
+  "_derived": "recomputed from the rows by tools/spanwrite.py"
  },
  "master_files": {
   "source": "part 58, ref 11483201; the fetched source mp3 is NOT kept on the build box",

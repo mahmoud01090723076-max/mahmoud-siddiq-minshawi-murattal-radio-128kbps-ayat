@@ -199,7 +199,11 @@
    },
    "read_counts": {
     "128": {
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 7},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 7
+     },
      "heard_words": 1,
      "expected_tokens": 1,
      "diff": 0,
@@ -208,15 +212,14 @@
      "instrument": "readall.py own reader, whole-file pass for every file: faster-whisper small int8, transcript stored in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "",
-     "placement": {
-      "decided_by": "order",
-      "occurrence": 1,
-      "candidates": 7
-     }
+     "note": ""
     },
     "64": {
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 7},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 7
+     },
      "heard_words": 1,
      "expected_tokens": 1,
      "diff": 0,
@@ -225,12 +228,7 @@
      "instrument": "readall.py own reader, whole-file pass for every file: faster-whisper small int8, transcript stored in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "",
-     "placement": {
-      "decided_by": "order",
-      "occurrence": 1,
-      "candidates": 7
-     }
+     "note": ""
     }
    },
    "part": 54,
@@ -2499,7 +2497,11 @@
    },
    "read_counts": {
     "128": {
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 2},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 2
+     },
      "heard_words": 18,
      "expected_tokens": 18,
      "diff": 0,
@@ -2508,15 +2510,14 @@
      "instrument": "readall.py own reader, whole-file pass (single block): faster-whisper small int8; windowed pass not used for this count",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "",
+     "note": ""
+    },
+    "64": {
      "placement": {
       "decided_by": "order",
       "occurrence": 1,
       "candidates": 2
-     }
-    },
-    "64": {
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 2},
+     },
      "heard_words": 19,
      "expected_tokens": 18,
      "diff": 1,
@@ -2525,12 +2526,7 @@
      "instrument": "readall.py own reader, whole-file pass for every file: faster-whisper small int8, transcript stored in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "named pair: word 2 heard 'آتينا' against reference 'اتينا'; last word 'ريب' against reference 'مريب'",
-     "placement": {
-      "decided_by": "order",
-      "occurrence": 1,
-      "candidates": 2
-     }
+     "note": "named pair: word 2 heard 'آتينا' against reference 'اتينا'; last word 'ريب' against reference 'مريب'"
     }
    },
    "part": 54,
@@ -3087,9 +3083,22 @@
  "read_64": {
   "edition": "64",
   "files_read": 55,
-  "clean": 54,
+  "clean": 41,
   "flagged": [
-   "041001.mp3"
+   "041010.mp3",
+   "041012.mp3",
+   "041013.mp3",
+   "041014.mp3",
+   "041022.mp3",
+   "041025.mp3",
+   "041026.mp3",
+   "041030.mp3",
+   "041033.mp3",
+   "041040.mp3",
+   "041044.mp3",
+   "041045.mp3",
+   "041046.mp3",
+   "041049.mp3"
   ],
   "chunked": 0,
   "method": "same",
@@ -3097,7 +3106,8 @@
   "decode": {
    "method": "whole-file decode for every file",
    "windowed_files": []
-  }
+  },
+  "_derived": "recomputed from the rows by tools/spanwrite.py"
  },
  "file_count": {
   "canonical_ayat": 54,
@@ -3198,7 +3208,8 @@
    "cleared": 11,
    "recomputed_from_rows": true,
    "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)",
-   "_source": "128k repo"
+   "_source": "128k repo",
+   "_derived": "recomputed from the rows by tools/spanwrite.py"
   },
   "64": {
    "edition": "64",
@@ -3227,7 +3238,8 @@
     "method": "whole-file decode for every file",
     "windowed_files": []
    },
-   "_source": "128k repo"
+   "_source": "128k repo",
+   "_derived": "recomputed from the rows by tools/spanwrite.py"
   }
  }
 }
