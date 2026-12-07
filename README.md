@@ -1071,6 +1071,10 @@ Read this before writing a table.
     headers already agree with the rows" for ten tables whose headers disagreed, and would have gone on doing it
     forever. It now reports and writes both. That is the fourth screen tonight that reported a fact it had not
     measured, and the shape is worth naming: the computation and the write condition were about different fields.
+    The fifth false positive of the night is the same shape and the funniest: the stamp test matched the bare
+    substring "stamped" inside a note that said "a word-timestamped read of master 11483230", convicted a block
+    that was describing its own read, and dropped the closed count 44 to 43 on a sentence. The pattern now matches
+    the word. Every screen that failed tonight failed by reading a string instead of a quantity.
 
 140. SELECT ROWS BY NAME, NOT BY A FLAG SOMEONE ELSE SET. wF's first pass selected rows by per_row_read, which was set on
     all 119 rows of the merged table, so it rewrote the instrument on 103 rows belonging to other workers before
@@ -1114,3 +1118,29 @@ Read this before writing a table.
     read.files_read of 220, 248, 224, 88, 35, 31, 74, 55 while their rows carry no readable blocks in that shape - the
     sweep NAMES it and leaves it alone. A recompute that writes 0 over a real 248 is a content loss dressed as a fix,
     and inventing a value is worse than carrying a stale one that a reader can see is stale.
+
+145. A LEGACY HEADER RECOUNT CANNOT DERIVE FROM THE ROWS IS NAMED AND LEFT ALONE - NEVER ZEROED AND NEVER INVENTED. The
+    first sweep of the tree wrote 0 over real numbers on ten tables: spans_010 220, spans_011 248, spans_012 224,
+    spans_013 88, spans_031 35, spans_032 31, spans_033 74, spans_034 55 and three more, because those tables carry
+    a legacy read header describing reads their rows do not hold in that shape. That would have erased the only
+    record those tables ever had reads, and it would have looked like a clean sweep. The whole tree was reverted, a
+    guard was added, and the re-sweep names each of the eleven and leaves it: 106 of 117 tables now have every
+    derivable header key agreeing with their rows, and the eleven are listed in the sweep report by name. A
+    recompute that cannot derive a value does not have one, and inventing it is worse than a stale number a reader
+    can see is stale.
+
+146. COUNT EDGE WORK BY WHAT A ROW STORES, NEVER BY THE NAME IT STORES IT UNDER, AND USE THE OTHER EDITION AS THE CHEAP
+    SECOND INSTRUMENT. (wG.) A census keyed on the field names first_heard and last_heard said 1,212 of 1,222
+    row-editions in spans_019-024 had no edge words and needed reading; keyed on whether the block holds a heard
+    first token and a heard last token under ANY name it was 136. The other 1,076 already carried them as first and
+    last, and 136 were genuinely unread. A field-name census measures a renaming, not a read, and it reports the whole
+    tree as unread on the night somebody standardises a name. The second instrument is the same row in the other
+    edition, and it costs nothing because the read already exists: 019023 at 64k heard سيا for منسيا - the reader
+    clipped the word's head - while 128k read the same span clean on the same ayah, so the file is not the fault and
+    the reader is what varies between two editions of one cut. When both editions hear the same wrong edge the file is
+    the suspect; when they differ the reader is. The write that followed put first_heard, last_heard, edge_class and
+    edge_ref_sha256 on all 1,222 row-editions - 4,888 keys into 1,222 blocks, inserted textually at each block head and
+    proved by parsing rather than by eye: the stamped object equals main's body plus exactly those keys, 4,888
+    insertions and 0 deletions. A stamp write does not need a re-serialisation, and a re-serialisation is what makes a
+    diff unreadable; a locator that walks the text must track brace depth and array indices, because a row's audio
+    blocks also carry 128 and 64 keys and a name match without depth lands the stamp in the table's own header.
