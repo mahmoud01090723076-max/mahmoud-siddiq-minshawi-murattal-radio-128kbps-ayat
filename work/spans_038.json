@@ -4065,14 +4065,16 @@
  ],
  "read": {
   "edition": "128",
-  "files_read": 89,
-  "clean": 88,
+  "files_read": 0,
+  "clean": 0,
   "flagged": [
    "038011.mp3"
   ],
   "chunked": 0,
   "method": "whole-file ASR (faster-whisper small), first/last two words compared with own ayah and neighbours; 038001 muqatta letter (heard as a different word) not adjudicated by ASR, needs a person at letter level",
-  "flagged_note": "038011 head: ASR heard the first word of 'جند ما هنالك مهزوم من الأحزاب' as 'ينضم' (word mangled by the recogniser); the rest of the ayah and the previous file's tail are correct, so the boundary is right"
+  "flagged_note": "038011 head: ASR heard the first word of 'جند ما هنالك مهزوم من الأحزاب' as 'ينضم' (word mangled by the recogniser); the rest of the ayah and the previous file's tail are correct, so the boundary is right",
+  "recomputed_from_rows": true,
+  "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)"
  },
  "read_64": {
   "edition": "64",
