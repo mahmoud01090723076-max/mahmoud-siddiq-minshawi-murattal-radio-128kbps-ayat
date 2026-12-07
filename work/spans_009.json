@@ -6335,7 +6335,7 @@
      "last_word_end": 37.04
     },
     "64": {
-     "n": 26,
+     "n": 25,
      "expected": 25,
      "diff": 1,
      "chunked": false,
@@ -6354,7 +6354,7 @@
      "transcript": "windowed",
      "tail_class": "normal",
      "last_word_end": 37.0,
-     "heard_words": 26,
+     "heard_words": 25,
      "expected_tokens": 25,
      "chunks": 0,
      "pass": "windowed",
@@ -6374,7 +6374,6 @@
       "ابدا",
       "ولا",
       "تقاتلوا",
-      "تقاتلوا",
       "معي",
       "عدوه",
       "انكم",
@@ -6388,7 +6387,22 @@
      ],
      "text": "فان رجعك الله الي طائف منهم فاستاذنوك للخروج فقل لن تخرجوا معي ابدا ولا تقاتلوا تقاتلوا معي عدوه انكم رضيتم بالقعود اول مره فقعودوا مع الخالفين",
      "read_by": "exit-20 lane, parts 6/12/22/33/45/49, 2026-12-07",
-     "note_superseded": "whole-file re-read: coverage 0.84 only; read is 9:83 to الخالفين"
+     "note_superseded": "whole-file re-read: coverage 0.84 only; read is 9:83 to الخالفين",
+     "n_tokens": 25,
+     "repair_rule188": {
+      "rule": "the reference token sequence per ayah decides which reference token each read token belongs to, applied at the duplicated pair only, the read left as heard everywhere else: reference holds the pair adjacently -> untouched; same length with two different reference forms -> both relabelled from the reference; reference holds the token once -> the second copy deleted; reference holds no such token but a fused word contains it -> the two read tokens merge into that word",
+      "merge": 0,
+      "relabel": 0,
+      "delete": 1,
+      "ops": [
+       [
+        "delete",
+        "تقاتلوا",
+        ""
+       ]
+      ],
+      "reference": "tools/text_tokens.json"
+     }
     }
    },
    "cache_tokens": 25,
