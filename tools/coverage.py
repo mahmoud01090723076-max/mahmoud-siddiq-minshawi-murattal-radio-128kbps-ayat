@@ -373,6 +373,10 @@ def note_contradictions(b):
     out = []
     if not note:
         return out
+    # A note that corrects a stale figure has to quote it to say what it replaced, and a quoted old figure is not a
+    # statement about this row. Strip quoted spans before reading, or the check reports the correction as the fault:
+    # 003079[64]'s note opens "diff +10" and then quotes its own former "diff -1" in the sentence that explains it.
+    note = _re.sub(r'"[^"]*"|\u201c[^\u201d]*\u201d|\u00ab[^\u00bb]*\u00bb', ' ', note)
     m = _RX_DIFF.search(note)
     if m and isinstance(n, int) and isinstance(e, int):
         claimed = int(m.group(1))
