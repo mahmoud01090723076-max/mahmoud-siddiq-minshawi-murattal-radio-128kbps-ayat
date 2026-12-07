@@ -43,9 +43,11 @@ to re-derive how much of the clean total rests on the loose end: 039002 (both), 
 039071 (64 only), 039072 (both), 039074 (both), 039075 (both).
 
 Cleared, split by what cleared it: 4 row-editions cleared on an edge - 039009 in both editions (first
-word heard اما against امن, below every rung) and 039038 in both editions (ولان against ولئن, ratio
-0.750, below the 0.8 edit-distance rung). The other 45 are cleared on the count alone, both edges
-passing a rung. That split is the answer to "how much of this is an edge problem": four, and two files.
+word heard اما against امن, below every rung, and the head window recovers the word at the containment
+rung on امنه) and 039038 in both editions (ولان against ولئن, which is the ayah's own word split into
+ولا ان with the hamza seat written as an alef: skeleton rung under rule 151, not below every rung).
+The other 45 are cleared on the count alone, both edges passing a rung. That split is the answer to
+"how much of this is an edge problem": four, and two files.
 
 ## Parameter evidence: condition_on_previous_text
 vadoff.py passes condition_on_previous_text=False explicitly. Before that it inherited the library
@@ -87,7 +89,31 @@ heard the word, heard something else, heard nothing - and the record must not le
 another.
 
 Applied to every row whose first edge was not exact, not only to the rows it was expected to rescue:
-27 row-editions, 23 recovered the word (7 at the exact rung, 7 skeleton, 9 containment), 4 did not
-(039022 and 039038, both editions). The strict head-edge set - first edge below every rung - is 4
-row-editions over 2 files: 039009, recovered by the window on the text امنه at the containment rung,
-and 039038, which the window did not recover.
+27 row-editions, and every one of them recovers the word: 7 at the exact rung, 5 light-normaliser,
+12 skeleton, 3 containment. Nothing was left unrecovered once the ladder was applied to a joined run
+(rule 151) - before that, 4 rows read as misses, and all 4 were splits the token-by-token ladder could
+not see. The strict head-edge set - first edge below every rung - is now 2 row-editions over 1 file:
+039009 in both editions, and the window recovers both, on امنه at the containment rung.
+
+## Rule 151: the ladder is applied to a joined run, not to one heard token
+The ladder in the token-by-token form can only compare one heard token with one reference word. A split
+turns one reference word into several heard tokens - اف من for افمن, ولا ان for ولئن - so no single
+heard token ever matches and the row reads as below every rung however plainly the word is there. That
+is a defect of the instrument, not a fact about the audio, and it hid two head-edge rows.
+
+The fix: grade every contiguous run of heard tokens up to four against the single reference word, join
+the run, and take the best rung; on a tie take the shortest run, so a single exact token is never
+reported as a long run that merely contains it. Anchoring matters - a first edge only tries runs that
+start at the first heard token, a last edge only runs that end at the last one, otherwise a word from
+the middle of the transcript gets credited as the edge.
+
+The hamza seat is folded the way the rest of the pipeline folds it (ئ to ي, ؤ to و, as in
+tools/spangate.py and tools/nonword.py), and the skeleton then drops the glide. That is what closes
+ولئن against ولا ان: w-l-a-n against w-l-'-n is the same skeleton once the seat is folded.
+
+Measured on part 39, every row-edition where the transcripts are held (152): 11 edge grades move, all
+upward, none downward, and 0 verdicts move. 039019, 039022, 039024 and 039052 at both editions move
+from containment to light-normaliser because اف من is the split of افمن; 039038 at both editions moves
+from below every rung to skeleton; 039048 at both editions moves from edit-distance to skeleton on
+يستهزيون against يستهزون. The form is a strict relaxation - every token-level match is still a run of
+length one, and the seat fold is applied to both sides - so it can promote a rung and cannot demote one.
