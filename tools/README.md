@@ -1016,3 +1016,21 @@ from.
 
 The acceptance test: every deleted line in the diff must be a line the branch itself added. A
 deleted line older than the branch means a file was regenerated rather than amended.
+
+## A line diff reports a comma as a deletion
+
+The acceptance test above counts lines, and a line count cannot tell a rewritten table from a
+regenerated one when the only thing that moved is punctuation. wH's rebuilt spans_025 through
+spans_028 showed 491 deleted lines. Eight of the ten distinct deleted lines were the per-row
+"edition" line gaining a comma because new keys now follow it, and the other two were the closing
+brace of a file that lost its trailing newline. Nothing was removed: parsed as JSON, every table
+had the same rows in the same order, no key missing from any row, no value changed on any key the
+two revisions share, and the only additions were read_expected_tokens, read_counts, read_note and,
+on two tables, adjudication.
+
+So the gate is: compare parsed structure, not lines, whenever a table is rewritten rather than
+appended to. Load both revisions, compare row count and row order, diff the key set per row, and
+compare the values on the keys the two share. Report the added keys as a set, because an added key
+is a measurement and a missing key is a defect. The line test still stands for audio and for a file
+that is only appended to; it is the wrong instrument for a rewritten table, and it has now produced
+a false alarm twice in one night.
