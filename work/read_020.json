@@ -1583,7 +1583,7 @@
     "expected_tokens": 14,
     "diff": 3,
     "verdict": "cleared",
-    "note": "windowed re-read (window shorter than the repeat spacing, windows listed in the row): the whole-file pass had to be chunked, so it never covered the file in one read. The windows cover 0.00-31.20 s: \"يا بني اسرائيل\" at 0.00-5.00 s, \"ووعدناكم\" twice at 10.00-15.00 s and 15.00-20.00 s, and the ayah's own closing words \"المن والسلوى\" at 25.20-31.20 s (\"ايكم المن والسلوي\"). The repeat is broadcast and stays.",
+    "note": "windowed re-read (window shorter than the repeat spacing, windows listed in the row): the whole-file pass had to be chunked, so it never covered the file in one read. The windows cover 0.00-31.20 s: \"يا بني اسرائيل\" at 0.00-5.00 s, \"ووعدناكم\" twice at 10.00-15.00 s and 15.00-20.00 s, and the ayah's own closing words \"المن والسلوى\" at 25.20-31.20 s (\"ايكم المن والسلوي\"). The repeat is broadcast and stays. Measured now on the file on disk: duration 31.195 s, last speech 30.100 s, gap -1.10 s, so the stored tail_gap of +3.92 s is the reader end-of-speech estimate overshooting by nearly four seconds, the same phenomenon as the 0.06 to 0.63 s overshoot seen on clean rows in this range but at an unusual magnitude, and not a silent tail inside the file and not a cut that runs long.",
     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
     "transcript": "whole-file",
     "first": "يا",
