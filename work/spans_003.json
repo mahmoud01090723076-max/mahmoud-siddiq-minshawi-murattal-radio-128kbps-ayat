@@ -10953,10 +10953,10 @@
      "note": "whole-file read dropped 8 interior words (ومنهم من إن تأمنه بدينار); a read from 14.0 s hears them to the end of the file, so the audio holds the whole ayah and the file ends on وهم يعلمون",
      "n": 28,
      "diff": -8,
-     "tail_gap": 0.15,
+     "tail_gap": 0.11,
      "tail_gap_note": "readcheck.last_speech minus the last transcribed word end, measured on this file",
-     "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap (longest stored transcript 390 chars, so readcheck.read_file's 300-char archive cap never applied and that reader was not used); reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
-     "transcript": "whole-file",
+     "instrument": "tools/readcheck.py read_file (repo reader; faster-whisper 1.2.1, ctranslate2 4.9.2, model Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, language ar); whole-file pass",
+     "transcript": "whole-file pass",
      "first_heard": "ومن",
      "last_heard": "يعلمون",
      "n_tokens": 28,
@@ -11015,7 +11015,13 @@
      "seam_head_voiced_frames": 0,
      "seam_boundary_s": 41.76,
      "edge_verdict": "pass",
-     "edge_note": ""
+     "edge_note": "",
+     "heard_words": 28,
+     "expected_tokens": 36,
+     "dur": 41.76,
+     "tokens_dropped": 0,
+     "counted": "whole",
+     "instrument_previous": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap (longest stored transcript 390 chars, so readcheck.read_file's 300-char archive cap never applied and that reader was not used); reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only"
     },
     "64": {
      "expected": 36,
@@ -11024,10 +11030,10 @@
      "note": "whole-file read dropped 8 interior words (ومنهم من إن تأمنه بدينار); a read from 14.0 s of the 128k file hears them to the end of the file, so the audio holds the whole ayah",
      "n": 28,
      "diff": -8,
-     "tail_gap": 0.15,
+     "tail_gap": 0.11,
      "tail_gap_note": "readcheck.last_speech minus the last transcribed word end, measured on this file",
-     "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap (longest stored transcript 390 chars, so readcheck.read_file's 300-char archive cap never applied and that reader was not used); reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
-     "transcript": "whole-file",
+     "instrument": "tools/readcheck.py read_file (repo reader; faster-whisper 1.2.1, ctranslate2 4.9.2, model Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, language ar); whole-file pass",
+     "transcript": "whole-file pass",
      "first_heard": "ومن",
      "last_heard": "يعلمون",
      "n_tokens": 28,
@@ -11086,7 +11092,13 @@
      "seam_head_voiced_frames": 0,
      "seam_boundary_s": 41.76,
      "edge_verdict": "pass",
-     "edge_note": ""
+     "edge_note": "",
+     "heard_words": 28,
+     "expected_tokens": 36,
+     "dur": 41.76,
+     "tokens_dropped": 0,
+     "counted": "whole",
+     "instrument_previous": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap (longest stored transcript 390 chars, so readcheck.read_file's 300-char archive cap never applied and that reader was not used); reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only"
     }
    },
    "master": "11483213"
