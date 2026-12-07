@@ -1,0 +1,19 @@
+{
+ "41": {
+  "as_of": "9a7843fc6ffe4adc5b1c8920d5b76615f7b03c52",
+  "code": 41,
+  "count": 1,
+  "reason": "introduced with the check: one row, 004119[128], n 17 against a window that heard 21 of 21. The row is wB's and the fix is wB's; the baseline holds the count at one until the row is written.",
+  "unit": "row-edition",
+  "what": "a count correction that puts n below a heard count the row itself records (rule 196)"
+ },
+ "42": {
+  "as_of": "9a7843fc6ffe4adc5b1c8920d5b76615f7b03c52",
+  "code": 42,
+  "count": 44,
+  "reason": "introduced with the check: 44 statements over 35 row-editions, 7 a stated diff and 37 a heard-token count quoted from before a recount. All are wB's recount leaving prose behind; the baseline holds the count at 44 until the notes are rewritten.",
+  "unit": "statement",
+  "what": "a statement in a note that the row own numbers contradict (rule 197)"
+ },
+ "_how": "A baseline is the count of a code as of the commit that introduced its check. The gate fails when a count EXCEEDS its baseline and never when it equals it, so a check passes on the day it is born and every fixed row lowers the working number. A baseline may change only in its own commit with a reason in the message, so raising one to make a build pass is visible in the history as exactly that."
+}

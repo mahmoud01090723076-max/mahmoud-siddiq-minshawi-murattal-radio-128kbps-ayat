@@ -68,6 +68,10 @@ Codes:
   32  CANDIDATE       seam candidates: a short row-edition whose missing word sits at the neighbour head. A CANDIDATE is a pair for a windowed read, NOT a defect
   33  NOTE            a note that calls a block stamped while the block carries its own read
   34  NOTE            short counts without an explanation: a reader finding, closes no part and opens none
+  41  HARD            a count correction that puts n below a heard count the row itself records (rule 196).
+                    Carries a baseline: fails only above it, so the check passes on the day it is born
+  42  HARD            a statement in a note that the row own numbers contradict (rule 197). Carries a
+                    baseline, same rule
   35  HARD            a header whose clean count and flagged list do not add up to files_read
   36  COULD-NOT-CHECK condition_on_previous_text is not recorded, or differs between call sites
   37  HARD            a cleared row-edition cites neither a number nor an owner message id, so the
@@ -130,6 +134,20 @@ def stamp_reason(b):
 
 _TOKSPAN = _re.compile(r'[\u0600-\u06FF]{2,}')
 _RANGE = _re.compile(r'(\d+(?:\.\d+)?)\s*(?:-|to|\u2013)\s*(\d+(?:\.\d+)?)\s*s\b')
+
+
+_FAILED = []
+
+
+def _fail(code, rc):
+    """Record a failure code and keep the first one as the process code.
+
+    The exit code can only carry one number, so a run that fires 20 and 42 reports 20. Every code fired is collected
+    here and printed once at the end, because a check that fails without the run looking different is the failure
+    mode the gate exists to prevent: a code above the first one set was invisible in the exit status before this.
+    """
+    _FAILED.append(code)
+    return rc or code
 
 
 def explained_short(r, b, deficit=None, ref=None):
@@ -343,6 +361,46 @@ def note_contradictions(b):
             out.append('the note states %d heard tokens, which is derived from the count of the pass it describes, '
                        'and the row own n is %d' % (claimed, n))
     return out
+
+
+def baseline_verdict(code, got, baselines):
+    """('fail'|'ok'|'below'|'unchecked', baseline, delta) for a check that carries a baseline.
+
+    A check born tonight cannot be held to zero without stopping every push on the day it is written, and a check
+    held to nothing is not a check. The baseline is the count as of the commit that introduced it: the gate fails
+    only above it, so the day-one state passes and every fixed row lowers the working number. A missing baseline is
+    its own answer and not a pass, because a count with nothing to compare against has not been checked.
+    """
+    b = (baselines or {}).get(str(code))
+    if not isinstance(b, dict) or not isinstance(b.get('count'), int):
+        return 'unchecked', None, None
+    base = b['count']
+    if got > base:
+        return 'fail', base, got - base
+    if got < base:
+        return 'below', base, base - got
+    return 'ok', base, 0
+
+
+BASELINE_SELFTEST = [
+    ('a count equal to the baseline passes', 41, 1, {'41': {'count': 1}}, 'ok'),
+    ('a count above the baseline fails', 41, 2, {'41': {'count': 1}}, 'fail'),
+    ('a count below the baseline passes and asks for the baseline to be lowered', 41, 0, {'41': {'count': 1}}, 'below'),
+    ('a code with no baseline is not checked, which is not a pass', 41, 0, {'42': {'count': 44}}, 'unchecked'),
+]
+
+
+def baseline_selftest():
+    bad = []
+    for label, code, got, bl, want in BASELINE_SELFTEST:
+        state = baseline_verdict(code, got, bl)[0]
+        if state != want:
+            bad.append('%s: got %s, wanted %s' % (label, state, want))
+    if bad:
+        return False, '%d of %d case(s) wrong: %s' % (len(bad), len(BASELINE_SELFTEST), '; '.join(bad))
+    return True, ('%d of %d cases matched: at the baseline passes, above it fails, below it passes and asks for the '
+                  'baseline to come down, and a code with no baseline is not checked rather than passed'
+                  % (len(BASELINE_SELFTEST), len(BASELINE_SELFTEST)))
 
 
 def explained_grounds(b, ref=None, deficit=None):
@@ -1098,7 +1156,7 @@ def gate(repo):
         print('GATE FAIL exit 35: %d header(s) state a clean count and a flagged list that do not add up to files_read:' % len(_hb))
         for _k, _ed, _fr, _cl, _nf in _hb[:20]:
             print('   %s %s: files_read %d, clean %d, flagged %d' % (_k, _ed, _fr, _cl, _nf))
-        rc = rc or 35
+        rc = _fail(35, rc)
     else:
         print('GATE ok exit 35: every header that states clean and flagged adds up to files_read (%d header(s))' % _hn)
 
@@ -1209,7 +1267,7 @@ def gate(repo):
         _st11_ok, _st11_msg = exit11_selftest()
         print('GATE %s exit 11 self-test: %s' % ('ok' if _st11_ok else 'FAIL', _st11_msg))
         if not _st11_ok:
-            rc = rc or 11
+            rc = _fail(11, rc)
         rc = edition_parity(repo, _others[0]) or rc
     elif _others and _h_other and _h1 != _h_other:
         print('GATE clones at different positions, byte-identity could not be checked: this repo %s, %s %s. '
@@ -1229,7 +1287,7 @@ def gate(repo):
                       % (len(c_now), other, len(c_other)))
                 print('   only here: %s | only there: %s'
                       % (sorted(c_now - c_other), sorted(c_other - c_now)))
-                rc = rc or 6
+                rc = _fail(6, rc)
             else:
                 print('GATE ok both clones agree on the closed count: %d' % len(c_now))
             # the closed count agreeing is not the trees agreeing: compare every table byte for byte
@@ -1243,12 +1301,12 @@ def gate(repo):
             diff_t = sorted(k for k in set(mine) | set(theirs) if mine.get(k) != theirs.get(k))
             if diff_t:
                 print('GATE FAIL %d table(s) differ between the clones: %s' % (len(diff_t), diff_t))
-                rc = rc or 11
+                rc = _fail(11, rc)
             else:
                 print('GATE ok every span table is byte-identical in both clones (%d tables)' % len(mine))
         except FileNotFoundError as e:
             print('GATE cannot compare clones: %s is missing in %s' % (e.filename, other))
-            rc = rc or 5
+            rc = _fail(5, rc)
     # a note that describes work the tree does not contain is worse than no note
     bad_audio = []
     no_owner = []
@@ -1486,7 +1544,7 @@ def gate(repo):
         print('GATE FAIL %d file(s) do not match the sha256/size their row records (%d row-editions could not be checked: %d record no sha, %d name an edition this clone does not hold):' % (len(bad_hash), unchecked_nosha + unchecked_noed, unchecked_nosha, unchecked_noed))
         for k, ed, got, want in bad_hash[:20]:
             print('   %s [%s] file has %s, row records %s' % (k, ed, got, want))
-        rc = rc or 8
+        rc = _fail(8, rc)
     else:
         print('GATE ok every row that records a sha256 or a size matches its file')
         print('GATE not checked %d row-edition(s): %d record no sha and no size, %d name an edition this '
@@ -1560,7 +1618,7 @@ def gate(repo):
               % (n_ni, ni_tot['128'], ni_tot['64']))
         for line in ni_lines:
             print(line)
-        rc = rc or 18
+        rc = _fail(18, rc)
     vs = verdict_sources(repo)
     # inheritance is not the defect, concealment is: a row that says inherited and says why it could not be
     # measured is not making a false claim. The marker is refused where a token list exists, and the counts
@@ -1571,7 +1629,7 @@ def gate(repo):
               'have been measured, so the marker is refused:' % len(vs['refused_inherited']))
         for t, f, ed in vs['refused_inherited'][:10]:
             print('   %s %s [%s]' % (t, f, ed))
-        rc = rc or 13
+        rc = _fail(13, rc)
     print('GATE verdict sources: measured %d / inherited %d / unmarked %d%s'
           % (vs['measured'], n_inh, vs['unmarked'],
              '' if not n_inh else ' - inherited verdicts are carried, not counted as passes'))
@@ -1592,7 +1650,7 @@ def gate(repo):
               % (n_h, h_tot['128'], h_tot['64'], n_s, s_tot['128'], s_tot['64']))
         print('   re-derive one table by hand: python3 tools/coverage.py --gate --dump13 %s'
               % (sorted(scan)[0] if not lines else lines[0].split()[0]))
-        rc = rc or 13
+        rc = _fail(13, rc)
     else:
         print('GATE ok every positive verdict carries a per-row count and a named instrument')
 
@@ -1628,7 +1686,7 @@ def gate(repo):
         print('GATE FAIL internal: %d stamp-with-no-count row-edition(s) are not in the hollow class - the '
               'gate disagrees with itself; this is not a fact about the tree'
               % (sum(no_n.values()) - n_h))
-        rc = rc or 22
+        rc = _fail(22, rc)
     both, mixed = key_defects(repo)
     if both or mixed:
         print('GATE FAIL exit 14: %d row(s) carry both read keys and %d table(s) mix them '
@@ -1637,7 +1695,7 @@ def gate(repo):
             print('   %s %s' % (t, k))
         for t, f in both[:10]:
             print('   both keys on %s %s' % (t, f))
-        rc = rc or 14
+        rc = _fail(14, rc)
     else:
         print('GATE ok every row carries its read state under exactly one key')
 
@@ -1684,7 +1742,7 @@ def gate(repo):
             else:
                 print('   %-26s top %s, rows %s (%s)' % (name, top, main_key,
                       ', '.join('%d %s' % (v, k) for k, v in sorted(rk.items()) if k != 'none')))
-        rc = rc or 19
+        rc = _fail(19, rc)
         _nokey = len([1 for t in glob.glob(os.path.join(repo, 'work', 'spans_*.json'))
                       if 'read_counts' not in json.load(open(t)) and 'read' not in json.load(open(t))])
         _agree = len([1 for t in glob.glob(os.path.join(repo, 'work', 'spans_*.json'))]) - len(key_split) - _nokey
@@ -1765,7 +1823,7 @@ def gate(repo):
         for t, ed, fld, stored, got, alt in hdr_bad[:20]:
             print('   %s [%s] %s stored %s, rows say %s (or %s under the other convention)'
                   % (t, ed, fld, stored, got, alt))
-        rc = rc or 12
+        rc = _fail(12, rc)
     else:
         print('GATE ok every stored header count that exists is reproducible from its rows '
               '(%d headers use clean-only, %d use clean+cleared)' % (hdr_conv['clean-only'], hdr_conv['clean+cleared']))
@@ -1793,7 +1851,7 @@ def gate(repo):
         print('GATE FAIL %d block(s) record a bitrate that belongs to the other edition:' % len(br_bad))
         for k, ed, got, want in br_bad[:20]:
             print('   %s [%s] records br %s, the edition is %s' % (k, ed, got, want))
-        rc = rc or 10
+        rc = _fail(10, rc)
     # a classification field that contradicts a positive verdict fails the row: the waiver lived in a
     # different field from the verdict, so the verdict check never saw it
     NEG = NEG_WORDS
@@ -1822,7 +1880,7 @@ def gate(repo):
         print('GATE FAIL %d row-edition(s) carry a positive verdict beside a contradicting classification:' % len(contra))
         for k, ed, v, w in contra[:20]:
             print('   %s [%s] verdict %s beside %s' % (k, ed, v, w))
-        rc = rc or 9
+        rc = _fail(9, rc)
     if not bad_audio and not no_owner and (note_files - len(note_unverified)):
         print('GATE ok every re-encode note matches the file in the edition own clone (%d note(s) checked)'
               % (note_files - len(note_unverified)))
@@ -1836,7 +1894,7 @@ def gate(repo):
         print('GATE FAIL %d file(s) carry a re-encode note but the file is not that encode:' % len(bad_audio))
         for k, ed, got, want in bad_audio[:20]:
             print('   %s [%s] probes %s bps, the note says %s' % (k, ed, got, want))
-        rc = rc or 8
+        rc = _fail(8, rc)
     if note_unverified:
         print('GATE cannot check %d re-encode note(s): the edition they name is not in this clone and no '
               '--other was given (%s)' % (len(note_unverified),
@@ -1927,7 +1985,7 @@ def gate(repo):
               % len(aud_bad))
         for k, got, want, src in aud_bad[:20]:
             print('   %s lasts %.3f s, %s spans %.3f s' % (k, got, src, want))
-        rc = rc or 17
+        rc = _fail(17, rc)
     for k, o0, o1, n1, why in aud_declared:
         print('GATE note exit 17: %s is a declared re-cut - span %s -> %s became %s -> %s, and the file lasts '
               'the declared span. Reason given: %s' % (k, o0, o1, o0, n1, why[:160]))
@@ -1987,7 +2045,7 @@ def gate(repo):
             print('   %03d%03d appears in %s' % (k[0], k[1], ', '.join(v)))
         for k in miss[:20]:
             print('   %s appears in no table' % k)
-        rc = rc or 16
+        rc = _fail(16, rc)
     else:
         print('GATE ok every ayah appears exactly once across every table, and no pair appears twice')
 
@@ -2083,7 +2141,7 @@ def gate(repo):
               'block is not, so a reader of the right block sees nothing):' % len(wrong))
         for x in wrong[:10]:
             print('   %-24s %s [%s] %s' % x)
-        rc = rc or 24
+        rc = _fail(24, rc)
     else:
         print('GATE ok no read key sits in an audio block and no audio key in a read block')
 
@@ -2142,7 +2200,7 @@ def gate(repo):
             print('GATE FAIL exit 36: the tree transcribes with %d different condition_on_previous_text settings: '
                   '%s. A read that loops and a read that does not are not the same instrument, and a row '
                   'labelled whole_file_asr cannot tell them apart' % (len(copts), ' / '.join(sorted(copts))))
-            rc = rc or 36
+            rc = _fail(36, rc)
         else:
             print('GATE ok exit 36: every transcribe call site passes the same condition_on_previous_text (%s)'
                   % list(copts)[0])
@@ -2153,7 +2211,7 @@ def gate(repo):
             print('GATE FAIL exit 23: the tree transcribes with %d different vad_filter settings: %s. Two '
                   'readers that disagree produce reads that are not comparable, and no other line here '
                   'would see it' % (len(vals), ' / '.join(sorted(vals))))
-            rc = rc or 23
+            rc = _fail(23, rc)
 
     # wD found a count taken from a 160-character excerpt: 009040 read 33 where the ayah has 43, because
     # the excerpt stopped mid-ayah. The excerpt field itself is not in the tree, so the check cannot look
@@ -2328,7 +2386,7 @@ def gate(repo):
                   % (len(over), ', '.join('%s [%s] %d/%d' % (x[1], x[2], x[3], x[4]) for x in over[:8])))
 
         if _units or _open:
-            rc = rc or 20
+            rc = _fail(20, rc)
 
     # exit 37: NO CLEARANCE WITHOUT A CITATION. A row may be cleared only if it names the evidence that
     # cleared it - a window with its range and what it returned, a word-list measurement with its numbers,
@@ -2370,7 +2428,7 @@ def gate(repo):
     if nocite:
         print('   first rows with no citation: %s'
               % '; '.join('%s %s @%s %r' % (a, b, c, dt[:90]) for a, b, c, dt, _ok in nocite[:8]))
-        rc = rc or 37
+        rc = _fail(37, rc)
 
     # exit 38: TAIL COVERAGE IS A PRECONDITION, NOT A NOTE BESIDE THE COUNT. A pass that stops before the end
     # of the audio has heard less than the file holds, so its count is a floor. The floor is not wrong about
@@ -2420,14 +2478,14 @@ def gate(repo):
         print('   migration: %d row-edition(s) would move from a positive verdict to unexamined until a pass '
               'that reaches the end gives them a count' % len(_tail_bad))
         print('   first: %s' % '; '.join('%s %s [%s] tail_gap %.2f s, %s of %s' % x for x in _tail_bad[:8]))
-        rc = rc or 38
+        rc = _fail(38, rc)
     if _tail_refused:
         print('GATE note exit 38: %d row-edition(s) claim a tail form the check refuses, and each stays on the list: '
               '%s' % (len(_tail_refused), '; '.join('%s %s [%s] %s' % x for x in _tail_refused[:6])))
     _st38_ok, _st38_msg = exit38_selftest()
     print('GATE %s exit 38 self-test: %s' % ('ok' if _st38_ok else 'FAIL', _st38_msg))
     if not _st38_ok:
-        rc = rc or 38
+        rc = _fail(38, rc)
     print('GATE %s exit 39: interior coverage - %d row-edition(s) carry a positive verdict and a count BELOW '
           'the ayah with a whole-file pass only, so words were missed mid-file and the count is a floor; %d '
           'short rows record a chunked or windowed pass; %d are not short'
@@ -2436,7 +2494,7 @@ def gate(repo):
         print('   migration: %d row-edition(s) would move to unexamined until a chunked pass covers the middle'
               % len(_int_bad))
         print('   first: %s' % '; '.join('%s %s [%s] %d of %d, %d short' % x for x in _int_bad[:8]))
-        rc = rc or 39
+        rc = _fail(39, rc)
     # exit 40: A READ WHOSE METHOD IS NOT RECORDED IS COULD-NOT-CHECK PROVENANCE, NOT A PASS. A block that says
     # "unknown" in its transcript field has not told the gate what produced the count, so the count cannot be
     # read as a claim about the audio. The rows are counted and left red; nothing is migrated to satisfy this,
@@ -2463,7 +2521,7 @@ def gate(repo):
     if _meth_unknown:
         print('   no migration: a row whose method is missing needs the method recorded, not its verdict moved')
         print('   first: %s' % '; '.join('%s %s [%s] %s' % x for x in _meth_unknown[:8]))
-        rc = rc or 40
+        rc = _fail(40, rc)
     # exit 31: a gate protects the tree; nothing protects the reading. The pre-push hook refuses the unfixed
     # reference, but a worker can grade a whole surah range against that file and push no rows at all, which
     # is what happened to 086-114. So a table that names the reference it was graded against must name its
@@ -2519,7 +2577,7 @@ def gate(repo):
         print('GATE FAIL exit 31: %d recorded reference sha(s) are not the committed reference:' % len(_bad))
         for x in _bad[:8]:
             print('   %-24s %s records %s...' % x)
-        rc = rc or 31
+        rc = _fail(31, rc)
     print('GATE exit 31 reference provenance: %d sha(s) recorded, %d match the committed files (%s); %d table(s) '
           'name a reference file with no sha256, so what they were graded against cannot be established - '
           'could-not-check, not a pass%s'
@@ -2661,7 +2719,7 @@ def gate(repo):
     if _bad:
         print('GATE FAIL exit 32 self-test: %d case(s) wrong, so the whole-token rule is not what this line says '
               'it is: %s' % (len(_bad), ', '.join(_bad)))
-        rc = rc or 32
+        rc = _fail(32, rc)
     else:
         print('GATE ok exit 32 self-test: a substring is not a head match (wG case), a word at the head is, a '
               'three-letter prefix is, and a two-letter overlap is not (%d case(s))' % len(_st))
@@ -2711,7 +2769,7 @@ def gate(repo):
     st_ok, st_msg = exit21_selftest()
     print('GATE %s exit 21 self-test: %s' % ('ok' if st_ok else 'FAIL', st_msg))
     if resets or gaps or not st_ok:
-        rc = rc or 21
+        rc = _fail(21, rc)
 
     # An edition comparison must compare the CUTS, never the read counts. 059002 is 31 tokens at 64k
     # against 40 at 128k on the same audio: the 64k reader dropped a clause and still ended on the ayah's
@@ -2775,7 +2833,7 @@ def gate(repo):
     for x in ed_div[:10]:
         print('   divergence %-22s %s %s 128k=%r 64k=%r' % x)
     if ed_div:
-        rc = rc or 26
+        rc = _fail(26, rc)
 
     # exit 28: a block measured in the other clone is a record of someone else's measurement, and a record
     # is only evidence if it can be checked. It must name where it was measured and carry the sha256 of the
@@ -2813,7 +2871,7 @@ def gate(repo):
         print('GATE FAIL exit 28: %d audio block(s) record a measurement that cannot be verified:' % len(prov_bad))
         for x in prov_bad[:8]:
             print('   %-24s %s [%s] %s' % x)
-        rc = rc or 28
+        rc = _fail(28, rc)
     else:
         print('GATE ok exit 28: every audio block that names where it was measured carries a sha256 that '
               'resolves to the file in one of the clones (%d block(s)); %d could-not-check, the file is in '
@@ -2845,11 +2903,11 @@ def gate(repo):
         print('GATE could-not-check exit 27: reference identity needs --other; this run compared nothing')
     elif ref_missing:
         print('GATE FAIL exit 27: reference file(s) missing from this clone: %s' % ', '.join(ref_missing))
-        rc = rc or 27
+        rc = _fail(27, rc)
     elif ref_bad:
         print('GATE FAIL exit 27: reference differs between the clones: %s'
               % '; '.join('%s %s vs %s' % x for x in ref_bad))
-        rc = rc or 27
+        rc = _fail(27, rc)
     else:
         print('GATE ok exit 27: reference byte-identical in both clones: %s'
               % ', '.join('%s %s' % (k, v[:16]) for k, v in sorted(ref_shas.items())))
@@ -2877,7 +2935,7 @@ def gate(repo):
         print('GATE FAIL exit 27: %d reference file(s) are not the canonical reference:' % len(ref_wrong))
         for rel, got, why in ref_wrong:
             print('   %s sha256 %s%s' % (rel, got, (' - ' + why) if why else ''))
-        rc = rc or 27
+        rc = _fail(27, rc)
 
     # exit 33: a note that says a row is NOT a per-row read while the block carries per_row_read, a count and
     # both edge words is a contradiction, and it is worse than a plain stamp - a stamp is visibly a stamp, and a
@@ -3027,26 +3085,50 @@ def gate(repo):
         print('GATE note exit 34 precedence: could not check %d row-edition(s) - a correction on a row whose windowed '
               'read is not a clean stitch, so its count is not a number of words heard and the comparison cannot be '
               'made: %s' % (len(_ncc34), '; '.join('%s %s [%s]' % (x[1], x[0], x[2]) for x in _ncc34[:6])))
-    if _below34:
-        print('GATE note exit 34 precedence: REFUSED %d row-edition(s) - a count correction puts n below a heard '
-              'count the row itself records, so the correction has overruled the audio (rule 196): %s'
-              % (len(_below34), '; '.join('%s %s [%s] %s' % x for x in _below34[:6])))
-    else:
-        print('GATE ok exit 34 precedence: 0 row-edition(s) carry a count correction below a heard count')
-    if _notec34:
-        print('GATE note exit 34 note: REFUSED %d statement(s) - a note states a number its own row contradicts '
-              '(rule 197), and a statement derived from a value is invalid when that value changes: %s'
-              % (len(_notec34), '; '.join('%s %s [%s] %s' % x for x in _notec34[:6])))
-    else:
-        print('GATE ok exit 34 note: no note states a number its own row contradicts')
+    # exit 41 and exit 42, the two checks born tonight, carry baselines instead of a zero floor: the gate fails when
+    # a count EXCEEDS its baseline and never when it equals it, so a check passes on the day it is born and every
+    # fixed row lowers the working number. A baseline may change only in its own commit with a reason, so raising
+    # one to make a build pass is visible in the history as exactly that.
+    _bl34 = None
+    try:
+        _bl34 = json.load(open(os.path.join(repo, 'tools', 'baselines.json')))
+    except Exception:
+        _bl34 = None
+    for _code, _got, _unit, _rows, _what in (
+            (41, len(_below34), 'row-edition(s)', _below34,
+             'a count correction puts n below a heard count the row itself records (rule 196)'),
+            (42, len(_notec34), 'statement(s)', _notec34,
+             'a note states a number its own row contradicts (rule 197)')):
+        _state, _base, _delta = baseline_verdict(_code, _got, _bl34)
+        _b = (_bl34 or {}).get(str(_code)) or {}
+        if _state == 'unchecked':
+            print('GATE not checked exit %d: %s - %d %s found and no baseline in tools/baselines.json, so the count '
+                  'cannot be compared against anything' % (_code, _what, _got, _unit))
+            continue
+        _det = '; '.join('%s %s [%s]%s' % (x[1], x[0], x[2], (' ' + x[3]) if len(x) > 3 else '') for x in _rows[:6])
+        if _state == 'fail':
+            print('GATE FAIL exit %d: %s - %d %s against a baseline of %d, so %d beyond what this check was born '
+                  'with: %s' % (_code, _what, _got, _unit, _base, _delta, _det))
+            rc = _fail(_code, rc)
+        elif _state == 'below':
+            print('GATE ok exit %d: %s - %d %s, %d BELOW the baseline of %d. Lower the baseline in its own commit '
+                  'with the rows that closed, so the working number follows the tree: %s'
+                  % (_code, _what, _got, _unit, _delta, _base, _det or 'none'))
+        else:
+            print('GATE ok exit %d: %s - %d %s, at the baseline this check was born with (as of %s)%s'
+                  % (_code, _what, _got, _unit, str(_b.get('as_of'))[:12], (': ' + _det) if _det else ''))
     _st_ok, _st_msg = exit34_selftest()
     print('GATE %s exit 34 self-test: %s' % ('ok' if _st_ok else 'FAIL', _st_msg))
     if not _st_ok:
-        rc = rc or 34
+        rc = _fail(34, rc)
+    _bl_ok, _bl_msg = baseline_selftest()
+    print('GATE %s baseline self-test: %s' % ('ok' if _bl_ok else 'FAIL', _bl_msg))
+    if not _bl_ok:
+        rc = _fail(42, rc)
     _gr_ok, _gr_msg = exit34_grounds_selftest()
     print('GATE %s exit 34 grounds self-test: %s' % ('ok' if _gr_ok else 'FAIL', _gr_msg))
     if not _gr_ok:
-        rc = rc or 34
+        rc = _fail(34, rc)
 
     # the unexplained list is written as a record, the same way the exit 20 population is: a count in a gate
     # line cannot be handed to a reader, and a list that lives only in a scrollback is a list nobody works
@@ -3191,7 +3273,7 @@ def gate(repo):
         print('   could-not-check part(s) with no master to decode: %s%s'
               % (', '.join(str(p) for p in m_gone[:20]), ' ...' if len(m_gone) > 20 else ''))
     if m_fail:
-        rc = rc or 25
+        rc = _fail(25, rc)
 
     # exit 25 covers the master; this line covers the SCREEN that stands in for it, and says where the
     # screen's per-part view has nothing to stand on. The screen's median is what every row is measured
@@ -3243,7 +3325,7 @@ def gate(repo):
         print('GATE FAIL %d row-edition(s) lost a read the ref already had:' % len(lost))
         for k, ed, a, b in lost[:20]:
             print('   %s [%s] was %s, now %s' % (k, ed, a, b))
-        rc = rc or 4
+        rc = _fail(4, rc)
     else:
         print('GATE ok no read lost against the ref')
     unread = []
@@ -3264,10 +3346,16 @@ def gate(repo):
         print('GATE FAIL %d row-edition(s) changed verdict with no new read behind it:' % len(unread))
         for k, ed, a, b in unread[:40]:
             print('   %s [%s] %s -> %s' % (k, ed, a, b))
-        rc = rc or 3
+        rc = _fail(3, rc)
     else:
         print('GATE ok no verdict changed without a new read')
     print('EXIT %d' % rc)
+    if _FAILED:
+        _codes = sorted(set(_FAILED))
+        print('GATE result: exit %d is the first failure code this run set; %d failure code(s) fired: %s%s'
+              % (rc, len(_codes), ', '.join(str(c) for c in _codes),
+                 ' - every code above the first is carried only by this line, not by the exit status'
+                 if len(_codes) > 1 else ''))
     return rc
 
 
