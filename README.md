@@ -1877,3 +1877,16 @@ Read this before writing a table.
     is named for what it measures rather than for what happened: the gate cannot know a row left anything without
     memory of the previous state, so it counts rows that carry a count correction and are not short, which is the
     same population as the rows that left the short class seen from the tree instead of from history.
+
+199. A CHECK THAT READS PROSE IS TESTING THE AUTHOR, NOT THE ARTIFACT. (main, 2026-12-08, on exit 37 - the sixth of
+    the family, after the word-edge rule, the three-condition rule, the 0.003 s silence floor, the 6 Hz f0 bound and
+    the 1 s gap cut.) Every one of those looked like a measurement and was a threshold, and every one would have
+    moved correct work to satisfy itself. Exit 37 is the clearest case because it was the whole predicate: a cleared
+    row passed if its note contained a digit and failed if it did not. All 573 rows it failed carried the
+    instrument, the tail gap, the counts and the edge words in their fields, and failed because somebody had written
+    the sentence in words. That is a test of the author, not of the artifact. The gate reads fields first and prose
+    only where no field can carry the fact, and a prose test may never be the thing that sets a status. Repaired,
+    exit 37 fails only a row that cites nothing anywhere - a window range, a windowed read with its counts, an
+    instrument naming its method and its numbers, a tail gap with its measurement, the edge words it compared, a
+    level or a per-token measurement, or an owner message id - and on today's tree it fails 0 of 3212 cleared
+    row-editions: 2639 cite in the note, 573 in a field.
