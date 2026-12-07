@@ -803,3 +803,25 @@ boundary error. A boundary error shows on both sides of a join - the file that l
 and the file that gained it - so a single high file with quiet neighbours on both sides cannot be
 one. Read the whole ayah in the transcript before calling it a fault; if the closing words are
 there and the neighbours are clean, the file is long and correct.
+
+## A single short file is not evidence of a bad cut
+
+wI adjudicated every file at -2 or below across its whole range: 21 distinct files, 33 reads out
+of 452. Not one was missing audio. Every one was an ASR under-report cleared by a windowed read,
+with the cover and the heard/expected counts in the span table and the species moved from tail to
+cleared-windowed. The three lowest covers were still whole ayat end to end.
+
+So, in the shortfall direction, 33 adjudications produced zero true positives. The cause is
+always the recogniser dropping words and the adjudication is always a windowed re-read, never a
+re-cut. What is evidence is a short file with a long neighbour. 003153|003154 is the one real
+boundary fault of the night and it announced itself as +29/-26, not as a lone -26.
+
+The asymmetry runs the other way at the top too: 008070 at +8 with neighbours at -1 and 0 is
+over-production, and wB's +8 and +6 files had quiet neighbours and were repeats. A boundary error
+is the only fault that shows on both sides of a join, which is what makes the pair the instrument
+and the single file the noise.
+
+Rule: lone shortfall, re-read; paired shortfall with a long neighbour, re-cut; lone surplus,
+check the transcript for a repeat before anything else. This is the same failure as a flat
+threshold on a length-dependent quantity, in the opposite direction - treating a one-sided
+number as if it were structural.
