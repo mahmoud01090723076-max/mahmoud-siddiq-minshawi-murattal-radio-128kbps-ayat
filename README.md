@@ -1504,6 +1504,13 @@ Read this before writing a table.
     have closed as a madd, which is the general form: an uncovered window is not silence until something measures
     it as silence.
 
+    Superseded on the row itself, the same night, and by the measurement rule 169 asks for: the window at
+    25.020-30.000 is the ayah's own closing words, واتقوا الله ان كنتم, which the whole-file pass jumped over -
+    اوليا at 22.64 straight to مؤمنين at 30.00 - and a read of 23.000-31.500 hears five of five in order at
+    reference positions 19 to 23 of 5:57, with none of 5:58's twelve opening words. So it is neither the next
+    ayah's opening nor a repeat on air: the cut is unchanged, and the row records the windowed count of 28
+    against 23 with the hole named.
+
 170. A REPEATED PHRASE BELONGS TO THE START OF THE NEXT AYAH, SO A HEAD-OF-FILE FLAG NEEDS TWO TESTS, NOT ONE.
     (owner's rule, applied to 037152 the same hour it was cleared.) On that boundary the reciter says «من إفكهم
     ليقولون» as 151's own ending, pauses, then says it again before «ولد الله». The published 037152 begins inside
@@ -1531,3 +1538,27 @@ Read this before writing a table.
     produce the population of files whose head token also occurs at the previous ayah's tail; whether that token is the
     previous ayah's original occurrence or the repetition of it is a separate question, answered by the pause between
     them (rule 170), and only that answer turns a candidate into a defect.
+
+173. WHEN TWO LANES HOLD THE SAME ROW, THE WINNER IS THE READ THAT IS STORED, INTERNALLY CONSISTENT, AND TRACEABLE TO
+    THE MASTER. (owner's rule, after 004075 held 38 on main and 36 on a branch the same night.) The three are separate
+    tests and each can fail alone: the read is stored on the row with its token list and its instrument, so the count
+    can be re-derived by someone who was not there; the row's own fields agree with one another and with the count (n
+    against diff against expected, verdict against instrument); and the read can be followed back to the broadcast
+    master, so the words it claims are words the audio has. Merge order is not a fourth test and neither is recency: a
+    later branch is not a better read, and the first merge is not a verdict. On 004075 the 38 was the read that went to
+    the master - reference 11483218, part 10, the repetition found there, 38 words in the same order - while the 36
+    came from a token list that had since been replaced, which means it was never a competing measurement of the same
+    thing. The 36's branch was dropped and deleted rather than merged on top. When neither side can show all three, the
+    row goes back to OPEN and someone reads it again deliberately: a tie is not settled by whichever block reads better
+    in the diff, and it is not settled by keeping both, because two blocks on one row is the stale-record state exit 14
+    was built to catch.
+
+    The same pass measured the two clones' copies of each table against each other, and that is the other half of the
+    rule. A disposition written into one clone's copy of a table leaves the other clone's copy holding the read without
+    it, so the two copies disagree on a row that neither lane would call disputed - the swap shape of rule 164's union
+    note, arriving by a different route. On the read pass, 003075, 010034 and 030019 each carried the disposition on the
+    edition the writing clone held files for, and 005057[64] carried the resolved windowed count in one clone and the
+    superseded whole-file count in the other. Both copies were brought to one content, one commit per table, and the
+    comparison afterwards reports zero differing row-editions across the seven tables the pass touched. A row is not
+    merged until both editions carry it, and after this pass that means both clones' copies of the table and not only
+    the file the read was made from.
