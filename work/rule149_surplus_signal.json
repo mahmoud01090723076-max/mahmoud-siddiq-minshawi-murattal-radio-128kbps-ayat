@@ -1,0 +1,874 @@
+{
+ "_note": "Signal re-check of the surplus region on the 67 rows whose tail was read before the stop order. The region measured is from the last expected-word hit to the end of the file. Method: f0 per 40 ms frame by autocorrelation with an octave guard, a 5-frame median filter, a 20 percent rejection band, and the recitation band taken as p5-p95 of the file own voiced frames. A region whose pitch moves more than 12 Hz is recitation_like; a region stable inside the file band is madd_in_range_unclassified, because a held madd and a spliced tone at the reciter own pitch are the same acoustic object and the method cannot separate them; a stable region outside the band is FOREIGN_pitch. This is a candidate generator, never a verdict, and it is tested only on constructed controls: a 195 Hz splice in a 195 Hz file is not flagged, 150 Hz and 300 Hz splices are flagged down to 0.6 s, and 0.4 s is below the tracker resolution.",
+ "spans_003.json|003001.mp3|128": {
+  "class": "recitation_like",
+  "f0": 195.1219512195122,
+  "spread": 15.712682379349047,
+  "range": [
+   181.8,
+   197.5
+  ],
+  "region": [
+   6.7,
+   8.695
+  ]
+ },
+ "spans_003.json|003001.mp3|64": {
+  "class": "recitation_like",
+  "f0": 195.1219512195122,
+  "spread": 15.712682379349047,
+  "range": [
+   181.8,
+   197.5
+  ],
+  "region": [
+   6.7,
+   8.695
+  ]
+ },
+ "spans_003.json|003013.mp3|64": {
+  "class": "recitation_like",
+  "f0": 163.26530612244898,
+  "spread": 25.396825396825392,
+  "range": [
+   163.3,
+   225.4
+  ],
+  "region": [
+   38.54,
+   40.995
+  ]
+ },
+ "spans_003.json|003015.mp3|128": {
+  "class": "recitation_like",
+  "f0": 197.53086419753086,
+  "spread": 42.26884226884226,
+  "range": [
+   177.8,
+   242.4
+  ],
+  "region": [
+   42.02,
+   44.02
+  ]
+ },
+ "spans_003.json|003015.mp3|64": {
+  "class": "recitation_like",
+  "f0": 201.03563813585134,
+  "spread": 41.27510595172288,
+  "range": [
+   177.4,
+   242.4
+  ],
+  "region": [
+   40.52,
+   44.02
+  ]
+ },
+ "spans_003.json|003021.mp3|64": {
+  "class": "recitation_like",
+  "f0": 200.0,
+  "spread": 40.172166427546614,
+  "range": [
+   179.8,
+   262.3
+  ],
+  "region": [
+   34.89,
+   37.47
+  ]
+ },
+ "spans_003.json|003026.mp3|128": {
+  "class": "recitation_like",
+  "f0": 203.8299253489127,
+  "spread": 19.178082191780817,
+  "range": [
+   187.0,
+   250.0
+  ],
+  "region": [
+   35.91,
+   38.965
+  ]
+ },
+ "spans_003.json|003026.mp3|64": {
+  "class": "unmeasurable",
+  "f0": null,
+  "spread": null,
+  "range": [
+   190.5,
+   250.0
+  ],
+  "region": [
+   37.75,
+   38.965
+  ]
+ },
+ "spans_003.json|003032.mp3|128": {
+  "class": "recitation_like",
+  "f0": 200.0,
+  "spread": 13.333333333333343,
+  "range": [
+   186.2,
+   242.4
+  ],
+  "region": [
+   12.63,
+   14.625
+  ]
+ },
+ "spans_003.json|003032.mp3|64": {
+  "class": "recitation_like",
+  "f0": 200.0,
+  "spread": 13.333333333333343,
+  "range": [
+   186.0,
+   242.4
+  ],
+  "region": [
+   12.63,
+   14.625
+  ]
+ },
+ "spans_003.json|003037.mp3|128": {
+  "class": "recitation_like",
+  "f0": 197.53086419753086,
+  "spread": 63.25110689437065,
+  "range": [
+   173.9,
+   262.3
+  ],
+  "region": [
+   49.51,
+   52.325
+  ]
+ },
+ "spans_003.json|003037.mp3|64": {
+  "class": "recitation_like",
+  "f0": 197.53086419753086,
+  "spread": 63.25110689437065,
+  "range": [
+   173.9,
+   262.3
+  ],
+  "region": [
+   49.51,
+   52.325
+  ]
+ },
+ "spans_003.json|003038.mp3|128": {
+  "class": "recitation_like",
+  "f0": 197.53086419753086,
+  "spread": 22.22222222222223,
+  "range": [
+   173.9,
+   258.1
+  ],
+  "region": [
+   18.41,
+   21.91
+  ]
+ },
+ "spans_003.json|003038.mp3|64": {
+  "class": "recitation_like",
+  "f0": 197.53086419753086,
+  "spread": 22.22222222222223,
+  "range": [
+   174.9,
+   258.1
+  ],
+  "region": [
+   18.41,
+   21.91
+  ]
+ },
+ "spans_003.json|003039.mp3|128": {
+  "class": "recitation_like",
+  "f0": 179.77528089887642,
+  "spread": 16.50997477642744,
+  "range": [
+   174.5,
+   261.0
+  ],
+  "region": [
+   38.42,
+   40.42
+  ]
+ },
+ "spans_003.json|003039.mp3|64": {
+  "class": "recitation_like",
+  "f0": 179.77528089887642,
+  "spread": 18.159119282714812,
+  "range": [
+   173.9,
+   261.0
+  ],
+  "region": [
+   38.42,
+   40.42
+  ]
+ },
+ "spans_003.json|003042.mp3|128": {
+  "class": "recitation_like",
+  "f0": 197.53086419753086,
+  "spread": 34.702139965297846,
+  "range": [
+   164.7,
+   246.2
+  ],
+  "region": [
+   16.05,
+   19.545
+  ]
+ },
+ "spans_003.json|003042.mp3|64": {
+  "class": "recitation_like",
+  "f0": 200.0,
+  "spread": 22.756364670743835,
+  "range": [
+   164.6,
+   246.2
+  ],
+  "region": [
+   17.55,
+   19.545
+  ]
+ },
+ "spans_003.json|003043.mp3|128": {
+  "class": "recitation_like",
+  "f0": 200.0,
+  "spread": 22.756364670743835,
+  "range": [
+   179.8,
+   238.8
+  ],
+  "region": [
+   8.44,
+   10.44
+  ]
+ },
+ "spans_003.json|003043.mp3|64": {
+  "class": "recitation_like",
+  "f0": 200.0,
+  "spread": 22.756364670743835,
+  "range": [
+   179.8,
+   238.8
+  ],
+  "region": [
+   8.44,
+   10.44
+  ]
+ },
+ "spans_003.json|003045.mp3|128": {
+  "class": "madd_in_range_unclassified",
+  "f0": 200.0,
+  "spread": 5.000781372089392,
+  "range": [
+   192.8,
+   242.4
+  ],
+  "region": [
+   31.25,
+   33.25
+  ]
+ },
+ "spans_003.json|003045.mp3|64": {
+  "class": "recitation_like",
+  "f0": 207.7922077922078,
+  "spread": 44.893378226711576,
+  "range": [
+   191.2,
+   242.4
+  ],
+  "region": [
+   29.75,
+   33.25
+  ]
+ },
+ "spans_003.json|003055.mp3|128": {
+  "class": "madd_in_range_unclassified",
+  "f0": 197.53086419753086,
+  "spread": 2.4691358024691397,
+  "range": [
+   192.8,
+   258.1
+  ],
+  "region": [
+   46.4,
+   48.4
+  ]
+ },
+ "spans_003.json|003055.mp3|64": {
+  "class": "recitation_like",
+  "f0": 197.53086419753086,
+  "spread": 40.223062840621935,
+  "range": [
+   192.8,
+   258.1
+  ],
+  "region": [
+   45.08,
+   48.4
+  ]
+ },
+ "spans_003.json|003064.mp3|128": {
+  "class": "recitation_like",
+  "f0": 172.9780271154745,
+  "spread": 23.443223443223445,
+  "range": [
+   150.9,
+   219.2
+  ],
+  "region": [
+   33.05,
+   35.045
+  ]
+ },
+ "spans_003.json|003064.mp3|64": {
+  "class": "recitation_like",
+  "f0": 173.91304347826087,
+  "spread": 23.443223443223445,
+  "range": [
+   150.9,
+   219.2
+  ],
+  "region": [
+   33.05,
+   35.045
+  ]
+ },
+ "spans_003.json|003065.mp3|128": {
+  "class": "recitation_like",
+  "f0": 160.0,
+  "spread": 35.75989782886333,
+  "range": [
+   158.4,
+   222.2
+  ],
+  "region": [
+   17.02,
+   19.595
+  ]
+ },
+ "spans_003.json|003065.mp3|64": {
+  "class": "recitation_like",
+  "f0": 160.0,
+  "spread": 25.27391389216575,
+  "range": [
+   158.4,
+   222.2
+  ],
+  "region": [
+   17.02,
+   19.595
+  ]
+ },
+ "spans_003.json|003070.mp3|128": {
+  "class": "recitation_like",
+  "f0": 173.91304347826087,
+  "spread": 29.62962962962962,
+  "range": [
+   158.4,
+   225.4
+  ],
+  "region": [
+   8.44,
+   10.44
+  ]
+ },
+ "spans_003.json|003070.mp3|64": {
+  "class": "recitation_like",
+  "f0": 173.91304347826087,
+  "spread": 29.62962962962962,
+  "range": [
+   158.4,
+   225.4
+  ],
+  "region": [
+   8.44,
+   10.44
+  ]
+ },
+ "spans_003.json|003071.mp3|128": {
+  "class": "recitation_like",
+  "f0": 175.82417582417582,
+  "spread": 24.43035001174536,
+  "range": [
+   160.0,
+   225.4
+  ],
+  "region": [
+   9.6,
+   12.495
+  ]
+ },
+ "spans_003.json|003071.mp3|64": {
+  "class": "recitation_like",
+  "f0": 175.82417582417582,
+  "spread": 24.43035001174536,
+  "range": [
+   160.0,
+   225.4
+  ],
+  "region": [
+   9.6,
+   12.495
+  ]
+ },
+ "spans_003.json|003084.mp3|128": {
+  "class": "recitation_like",
+  "f0": 161.6161616161616,
+  "spread": 12.321909896033873,
+  "range": [
+   160.0,
+   232.4
+  ],
+  "region": [
+   32.85,
+   34.845
+  ]
+ },
+ "spans_003.json|003084.mp3|64": {
+  "class": "recitation_like",
+  "f0": 161.6161616161616,
+  "spread": 12.321909896033873,
+  "range": [
+   160.0,
+   235.3
+  ],
+  "region": [
+   32.85,
+   34.845
+  ]
+ },
+ "spans_003.json|003098.mp3|128": {
+  "class": "recitation_like",
+  "f0": 183.90804597701148,
+  "spread": 27.63067004374855,
+  "range": [
+   160.6,
+   225.4
+  ],
+  "region": [
+   9.5,
+   12.7
+  ]
+ },
+ "spans_003.json|003098.mp3|64": {
+  "class": "recitation_like",
+  "f0": 183.90804597701148,
+  "spread": 29.819452533488658,
+  "range": [
+   160.6,
+   225.4
+  ],
+  "region": [
+   9.52,
+   12.7
+  ]
+ },
+ "spans_003.json|003099.mp3|128": {
+  "class": "recitation_like",
+  "f0": 197.53086419753086,
+  "spread": 15.712682379349047,
+  "range": [
+   173.0,
+   225.4
+  ],
+  "region": [
+   20.28,
+   23.355
+  ]
+ },
+ "spans_003.json|003099.mp3|64": {
+  "class": "recitation_like",
+  "f0": 195.1219512195122,
+  "spread": 15.712682379349047,
+  "range": [
+   172.0,
+   225.4
+  ],
+  "region": [
+   21.36,
+   23.355
+  ]
+ },
+ "spans_003.json|003100.mp3|128": {
+  "class": "recitation_like",
+  "f0": 186.04651162790697,
+  "spread": 35.05154639175257,
+  "range": [
+   172.0,
+   225.4
+  ],
+  "region": [
+   14.26,
+   17.76
+  ]
+ },
+ "spans_003.json|003100.mp3|64": {
+  "class": "recitation_like",
+  "f0": 186.04651162790697,
+  "spread": 35.05154639175257,
+  "range": [
+   172.0,
+   227.8
+  ],
+  "region": [
+   14.26,
+   17.76
+  ]
+ },
+ "spans_003.json|003102.mp3|128": {
+  "class": "recitation_like",
+  "f0": 186.04651162790697,
+  "spread": 43.13725490196077,
+  "range": [
+   163.3,
+   225.4
+  ],
+  "region": [
+   11.68,
+   15.18
+  ]
+ },
+ "spans_003.json|003102.mp3|64": {
+  "class": "recitation_like",
+  "f0": 186.04651162790697,
+  "spread": 43.13725490196077,
+  "range": [
+   163.3,
+   226.8
+  ],
+  "region": [
+   11.68,
+   15.18
+  ]
+ },
+ "spans_003.json|003109.mp3|64": {
+  "class": "recitation_like",
+  "f0": 148.14814814814815,
+  "spread": 13.939489941390775,
+  "range": [
+   142.6,
+   313.7
+  ],
+  "region": [
+   9.67,
+   11.665
+  ]
+ },
+ "spans_003.json|003118.mp3|128": {
+  "class": "madd_in_range_unclassified",
+  "f0": 149.53271028037383,
+  "spread": 3.514026155535589,
+  "range": [
+   148.1,
+   201.0
+  ],
+  "region": [
+   38.36,
+   40.355
+  ]
+ },
+ "spans_003.json|003118.mp3|64": {
+  "class": "madd_in_range_unclassified",
+  "f0": 149.53271028037383,
+  "spread": 3.514026155535589,
+  "range": [
+   148.1,
+   200.0
+  ],
+  "region": [
+   38.36,
+   40.355
+  ]
+ },
+ "spans_003.json|003119.mp3|128": {
+  "class": "madd_in_range_unclassified",
+  "f0": 148.49428868120458,
+  "spread": 1.3845621322256818,
+  "range": [
+   141.4,
+   208.9
+  ],
+  "region": [
+   35.63,
+   36.845
+  ]
+ },
+ "spans_003.json|003119.mp3|64": {
+  "class": "recitation_like",
+  "f0": 146.78899082568807,
+  "spread": 17.301305321696162,
+  "range": [
+   141.2,
+   209.0
+  ],
+  "region": [
+   34.85,
+   36.845
+  ]
+ },
+ "spans_003.json|003122.mp3|128": {
+  "class": "recitation_like",
+  "f0": 183.90804597701148,
+  "spread": 29.839637913082584,
+  "range": [
+   160.0,
+   213.3
+  ],
+  "region": [
+   17.3,
+   19.295
+  ]
+ },
+ "spans_003.json|003122.mp3|64": {
+  "class": "recitation_like",
+  "f0": 183.90804597701148,
+  "spread": 29.839637913082584,
+  "range": [
+   160.0,
+   213.3
+  ],
+  "region": [
+   17.3,
+   19.295
+  ]
+ },
+ "spans_003.json|003130.mp3|128": {
+  "class": "recitation_like",
+  "f0": 186.04651162790697,
+  "spread": 40.0,
+  "range": [
+   162.5,
+   228.6
+  ],
+  "region": [
+   13.05,
+   16.07
+  ]
+ },
+ "spans_003.json|003130.mp3|64": {
+  "class": "recitation_like",
+  "f0": 186.04651162790697,
+  "spread": 37.53086419753086,
+  "range": [
+   162.8,
+   228.6
+  ],
+  "region": [
+   13.05,
+   16.07
+  ]
+ },
+ "spans_003.json|003140.mp3|128": {
+  "class": "madd_in_range_unclassified",
+  "f0": 200.0,
+  "spread": 3.7662134708548365,
+  "range": [
+   188.2,
+   262.3
+  ],
+  "region": [
+   30.47,
+   32.47
+  ]
+ },
+ "spans_003.json|003149.mp3|128": {
+  "class": "recitation_like",
+  "f0": 176.81159420289856,
+  "spread": 21.818181818181813,
+  "range": [
+   172.0,
+   238.8
+  ],
+  "region": [
+   13.06,
+   15.055
+  ]
+ },
+ "spans_003.json|003149.mp3|64": {
+  "class": "recitation_like",
+  "f0": 177.77777777777777,
+  "spread": 21.818181818181813,
+  "range": [
+   172.0,
+   238.8
+  ],
+  "region": [
+   13.06,
+   15.055
+  ]
+ },
+ "spans_003.json|003153.mp3|128": {
+  "class": "recitation_like",
+  "f0": 186.04651162790697,
+  "spread": 35.90833923931018,
+  "range": [
+   164.4,
+   222.2
+  ],
+  "region": [
+   28.27,
+   30.27
+  ]
+ },
+ "spans_003.json|003153.mp3|64": {
+  "class": "recitation_like",
+  "f0": 186.04651162790697,
+  "spread": 35.90833923931018,
+  "range": [
+   164.3,
+   222.2
+  ],
+  "region": [
+   28.27,
+   30.27
+  ]
+ },
+ "spans_003.json|003154.mp3|128": {
+  "class": "recitation_like",
+  "f0": 149.53271028037383,
+  "spread": 45.32149938627137,
+  "range": [
+   161.6,
+   231.9
+  ],
+  "region": [
+   95.27,
+   98.03
+  ]
+ },
+ "spans_003.json|003156.mp3|128": {
+  "class": "recitation_like",
+  "f0": 163.26530612244898,
+  "spread": 26.29146554380199,
+  "range": [
+   161.6,
+   242.4
+  ],
+  "region": [
+   44.52,
+   47.255
+  ]
+ },
+ "spans_003.json|003156.mp3|64": {
+  "class": "recitation_like",
+  "f0": 163.26530612244898,
+  "spread": 26.29146554380199,
+  "range": [
+   160.2,
+   246.2
+  ],
+  "region": [
+   44.52,
+   47.255
+  ]
+ },
+ "spans_003.json|003157.mp3|128": {
+  "class": "recitation_like",
+  "f0": 182.86311389759663,
+  "spread": 27.63067004374855,
+  "range": [
+   162.6,
+   219.2
+  ],
+  "region": [
+   14.68,
+   16.68
+  ]
+ },
+ "spans_003.json|003157.mp3|64": {
+  "class": "recitation_like",
+  "f0": 182.86311389759663,
+  "spread": 27.63067004374855,
+  "range": [
+   161.6,
+   219.2
+  ],
+  "region": [
+   14.68,
+   16.68
+  ]
+ },
+ "spans_003.json|003159.mp3|128": {
+  "class": "recitation_like",
+  "f0": 149.53271028037383,
+  "spread": 19.047619047619037,
+  "range": [
+   150.9,
+   231.9
+  ],
+  "region": [
+   34.5,
+   36.5
+  ]
+ },
+ "spans_003.json|003159.mp3|64": {
+  "class": "recitation_like",
+  "f0": 149.53271028037383,
+  "spread": 19.047619047619037,
+  "range": [
+   150.9,
+   231.9
+  ],
+  "region": [
+   34.5,
+   36.5
+  ]
+ },
+ "spans_003.json|003165.mp3|128": {
+  "class": "recitation_like",
+  "f0": 161.6161616161616,
+  "spread": 21.21212121212119,
+  "range": [
+   160.0,
+   225.4
+  ],
+  "region": [
+   26.54,
+   28.54
+  ]
+ },
+ "spans_003.json|003165.mp3|64": {
+  "class": "recitation_like",
+  "f0": 161.6161616161616,
+  "spread": 21.21212121212119,
+  "range": [
+   160.0,
+   225.4
+  ],
+  "region": [
+   26.54,
+   28.54
+  ]
+ },
+ "spans_003.json|003176.mp3|128": {
+  "class": "recitation_like",
+  "f0": 200.0,
+  "spread": 30.48863481693209,
+  "range": [
+   164.9,
+   246.2
+  ],
+  "region": [
+   25.19,
+   27.19
+  ]
+ },
+ "spans_003.json|003176.mp3|64": {
+  "class": "recitation_like",
+  "f0": 200.0,
+  "spread": 28.618602091359378,
+  "range": [
+   165.5,
+   246.2
+  ],
+  "region": [
+   25.19,
+   27.19
+  ]
+ }
+}
