@@ -23,9 +23,13 @@ Usage: python3 tools/coverage.py --gate [--against origin/main] [--other PATH] [
        python3 tools/coverage.py --gate-codes         print this table and stop
        python3 tools/coverage.py --gate-codes-check   fail if this table and the codes in the source drift apart
 
-Every line the gate prints starts with GATE and carries one code. The process exit code is the first
-failure code it set (rc = rc or N), so the lowest-numbered failure wins and one run reports one code
-even when several lines failed. Notes and could-not-check lines never set the code.
+Every line the gate prints starts with GATE and carries one code. The process exit code is the MOST SEVERE
+failure code the run fired, by the class order in the table below - HARD, then COULD-NOT-CHECK, then CANDIDATE,
+then NOTE - with ties broken by the lowest number. It used to be the first code set, which meant the lowest
+number, and that hid every code above the first: exit 20 fires on every run because the population write always
+happens, so a baseline breach on 41 or 42 printed FAIL and left the status reading 20. The run also prints one
+line at the end naming every code it fired, because the status carries one and a reader needs all of them.
+Notes and could-not-check lines never set the code.
 
 Three classes, and the distinction is the point:
 
@@ -67,6 +71,12 @@ Codes:
   31  COULD-NOT-CHECK reference provenance: a recorded sha that is not the committed reference
   32  CANDIDATE       seam candidates: a short row-edition whose missing word sits at the neighbour head. A CANDIDATE is a pair for a windowed read, NOT a defect
   33  NOTE            a note that calls a block stamped while the block carries its own read
+  20  NOTE            a count at least 3 below the ayah token count. OPEN QUESTION, written down 8 December
+                    2026 and not acted on: this code fires on EVERY run, because the population write always
+                    happens. A code that is always on is not a condition but a standing fact, and a failure
+                    code everyone learns to ignore is the same mechanism as a permanent COVER failure. Either
+                    the 25 units are a permanent state of the corpus and 20 should not be a code at all, or the
+                    write belongs outside the code space. Not changed tonight.
   34  NOTE            short counts without an explanation: a reader finding, closes no part and opens none
   41  HARD            a count correction that puts n below a heard count the row itself records (rule 196).
                     Carries a baseline: fails only above it, so the check passes on the day it is born
@@ -137,6 +147,21 @@ _RANGE = _re.compile(r'(\d+(?:\.\d+)?)\s*(?:-|to|\u2013)\s*(\d+(?:\.\d+)?)\s*s\b
 
 
 _FAILED = []
+
+
+_SEVERITY = {'HARD': 0, 'COULD-NOT-CHECK': 1, 'CANDIDATE': 2, 'NOTE': 3}
+
+
+def _severity_code(codes):
+    """The most severe code among those a run fired, ties broken by the lowest number.
+
+    The process exit status can carry one number, and a script reads the status while a person reads the output. The
+    status therefore carries the worst thing that happened, not the first: exit 20 fires on every run because the
+    population write always happens, and under first-wins it hid every code above it, so a baseline breach on 41 or
+    42 printed FAIL and left the status reading 20. Severity is the class order the codes table already uses - HARD,
+    then COULD-NOT-CHECK, then CANDIDATE, then NOTE.
+    """
+    return sorted(set(codes), key=lambda c: (_SEVERITY.get(_code_class(c), 9), c))[0]
 
 
 def _fail(code, rc):
@@ -3352,10 +3377,9 @@ def gate(repo):
     print('EXIT %d' % rc)
     if _FAILED:
         _codes = sorted(set(_FAILED))
-        print('GATE result: exit %d is the first failure code this run set; %d failure code(s) fired: %s%s'
-              % (rc, len(_codes), ', '.join(str(c) for c in _codes),
-                 ' - every code above the first is carried only by this line, not by the exit status'
-                 if len(_codes) > 1 else ''))
+        rc = _severity_code(_FAILED)
+        print('GATE result: exit %d is the most severe code this run fired (%s class); %d code(s) fired: %s'
+              % (rc, _code_class(rc), len(_codes), ', '.join(str(c) for c in _codes)))
     return rc
 
 
@@ -3473,10 +3497,13 @@ CODES = {
         'assertion; boilerplate notes reused across rows are reported as a group',
     40: 'a row-edition whose read method is recorded as unknown, so the count it carries has no provenance; '
         'none of these carry a positive verdict, which makes this a could-not-check class and not a fault list',
+    41: 'a count correction that puts n below a heard count the row itself records (rule 196). Carries a baseline '
+        'in tools/baselines.json: fails only above it, so the check passes on the day it is born',
+    42: 'a statement in a note that the row own numbers contradict (rule 197). Carries a baseline, same rule',
 }
 
 def _code_class(c):
-    if c in [3, 4, 8, 9, 10, 11, 12, 13, 14, 16, 18, 19, 21, 22, 23, 24, 28, 29, 30, 35]:
+    if c in [3, 4, 8, 9, 10, 11, 12, 13, 14, 16, 18, 19, 21, 22, 23, 24, 28, 29, 30, 35, 37, 41, 42]:
         return 'HARD'
     if c in [32]:
         return 'CANDIDATE'
@@ -3497,6 +3524,9 @@ def codes_check(path=None):
     src = open(path or __file__, encoding='utf-8').read()
     found = set(int(x) for x in _r.findall(r'exit (\d+)', src)) - set([0])
     found |= set(int(x) for x in _r.findall(r'rc = rc or (\d+)', src))
+    # the emitters now go through _fail(N, rc) so that the severity can be decided at the end; the detector has to
+    # follow the code it is checking, or a table check passes by losing sight of half the codes.
+    found |= set(int(x) for x in _r.findall(r'_fail\((\d+), rc\)', src))
     missing = sorted(found - set(CODES))
     extra = sorted(set(CODES) - found)
     print('codes in source:', sorted(found))
