@@ -685,7 +685,15 @@
       "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
      },
      "tail_direction": "undetermined",
-     "tail_direction_note": "undetermined: the tail transcription could not be placed against the reference, or the row records no last stored token"
+     "tail_direction_note": "undetermined: the tail transcription could not be placed against the reference, or the row records no last stored token",
+     "tail_reference_check": {
+      "fraction_this_ayah": 0.0,
+      "fraction_next_ayah": 0.0,
+      "fraction_best_other_ayah_in_surah": 0.0,
+      "classification": "nothing in the reference",
+      "instrument": "the tail transcription tokenised and matched against tools/text_tokens.json: this ayah, the next ayah, and every other ayah of the same surah"
+     },
+     "tail_consequence": "a duplicate candidate in the audio (cc 0.790), so neither the direction nor n is settled and the row stays unexamined"
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately.",
