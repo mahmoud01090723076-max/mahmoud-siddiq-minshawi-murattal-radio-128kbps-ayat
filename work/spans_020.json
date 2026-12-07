@@ -4424,7 +4424,7 @@
      "expected_tokens": 17,
      "diff": -4,
      "verdict": "cleared",
-     "note": "Measured now on the file on disk: duration 30.050 s, last speech 29.010 s, gap -1.04 s, in both editions. The 64k read reported tail_gap -19.69 s, which is a tail-detection fault in that read and not a long tail: the audio has speech to 29.010 s of 30.050 s and the windows reach the file end. The row is settled on the windowed read recorded here: \"ولا تطغوا فيه\" heard twice inside 10.00-15.00 s, closing \"فقد هوي\" at 24.05-30.05 s; the repeat is broadcast and stays. The tail_gap field read -0.69 on this row until now: the field was not changed when the note was, so it contradicted both the note and the arithmetic (30.050 - 29.010 = 1.04). Measured now on the file on disk again: duration 30.050 s, last speech 29.010 s, gap -1.04 s. The old value is kept as tail_gap_superseded. superseded by the 22-row exit-20 re-read (tools/readcheck.py, whole-file pass): heard_words and diff above are that read and the heard token list is stored beside them; any count in this note predates it.",
+     "note": "Measured now on the file on disk: duration 30.050 s, last speech 29.010 s, gap -1.04 s, in both editions. The 64k read reported tail_gap -19.69 s, which is a tail-detection fault in that read and not a long tail: the audio has speech to 29.010 s of 30.050 s and the windows reach the file end. The row is settled on the windowed read recorded here: \"ولا تطغوا فيه\" heard twice inside 10.00-15.00 s, closing \"فقد هوي\" at 24.05-30.05 s; the repeat is broadcast and stays. The tail_gap field read -0.69 on this row until now: the field was not changed when the note was, so it contradicted both the note and the arithmetic (30.050 - 29.010 = 1.04). Measured now on the file on disk again: duration 30.050 s, last speech 29.010 s, gap -1.04 s. The old value is kept as tail_gap_superseded. superseded by the 22-row exit-20 re-read (tools/readcheck.py, whole-file pass): heard_words and diff above are that read and the heard token list is stored beside them; any count in this note predates it. READ-COVERED: the count is short of the ayah but the audio is read - find_holes over the whole-file read found 0 holes in 3 segments of 2 s or more (the file has 3 segments, longest 9.82 s) and reread_gaps.gaps() also returns 0. The deficit is tokenisation, not missing audio, so no windowed count is recorded.",
      "instrument": "tools/readcheck.py read_file (repo reader; faster-whisper 1.2.1, ctranslate2 4.9.2, model Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, language ar); whole-file pass",
      "transcript": "whole-file pass",
      "first": "كلوا",
@@ -4498,7 +4498,13 @@
      ],
      "tokens_dropped": 0,
      "counted": "whole",
-     "instrument_previous": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count"
+     "instrument_previous": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "disposition": "READ-COVERED",
+     "disposition_evidence": "READ-COVERED: the count is short of the ayah but the audio is read - find_holes over the whole-file read found 0 holes in 3 segments of 2 s or more (the file has 3 segments, longest 9.82 s) and reread_gaps.gaps() also returns 0. The deficit is tokenisation, not missing audio, so no windowed count is recorded.",
+     "read_branch": {
+      "branch": "wB-reads-spans_020",
+      "cut_from_main": "499b7884"
+     }
     },
     "64": {
      "first_heard": "كلوا",
