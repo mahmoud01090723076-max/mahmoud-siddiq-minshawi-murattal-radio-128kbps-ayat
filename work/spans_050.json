@@ -171,7 +171,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 4/4, first word \"بسم\" and last word \"الرحيم\" both matched"
+     "note": "whole-file 4/4, first word \"بسم\" and last word \"الرحيم\" both matched",
+     "first_heard": "بسم",
+     "last_heard": "الرحيم",
+     "first_expected": "بسم",
+     "last_expected": "الرحيم",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 4,
+      "expected": 4,
+      "tail_gap": 0.41,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -192,7 +207,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 4/4, first word \"بسم\" and last word \"الرحيم\" both matched"
+     "note": "whole-file 4/4, first word \"بسم\" and last word \"الرحيم\" both matched",
+     "first_heard": "بسم",
+     "last_heard": "الرحيم",
+     "first_expected": "بسم",
+     "last_expected": "الرحيم",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 4,
+      "expected": 4,
+      "tail_gap": 0.35,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    },
    "samples_44100_plan_superseded": 252252,
@@ -242,7 +272,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +0 (n 3 vs expected 3); phonetic near-miss on a hard word: the isolated ق at the head of the file is heard as \"قاف\", the letter's name - the reader naming the letter it heard, not a phrase repeated; rest of the file والقران المجيد exact; count +0; named pair; heard in full: قاف والقران المجيد"
+     "note": "128k read: count +0 (n 3 vs expected 3); phonetic near-miss on a hard word: the isolated ق at the head of the file is heard as \"قاف\", the letter's name - the reader naming the letter it heard, not a phrase repeated; rest of the file والقران المجيد exact; count +0; named pair; heard in full: قاف والقران المجيد",
+     "first_heard": "قاف",
+     "last_heard": "المجيد",
+     "first_expected": "ق",
+     "last_expected": "المجيد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 3,
+      "expected": 3,
+      "tail_gap": 0.09,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -263,7 +308,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +0 (n 3 vs expected 3); phonetic near-miss on a hard word: the isolated ق at the head of the file is heard as \"قاف\", the letter's name - the reader naming the letter it heard, not a phrase repeated; rest of the file والقران المجيد exact; count +0; named pair; heard in full: قاف والقران المجيد"
+     "note": "64k read: count +0 (n 3 vs expected 3); phonetic near-miss on a hard word: the isolated ق at the head of the file is heard as \"قاف\", the letter's name - the reader naming the letter it heard, not a phrase repeated; rest of the file والقران المجيد exact; count +0; named pair; heard in full: قاف والقران المجيد",
+     "first_heard": "قاف",
+     "last_heard": "المجيد",
+     "first_expected": "ق",
+     "last_expected": "المجيد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 3,
+      "expected": 3,
+      "tail_gap": 0.09,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    }
   },
@@ -311,7 +371,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 11/11, first word \"بل\" and last word \"عجيب\" both matched"
+     "note": "whole-file 11/11, first word \"بل\" and last word \"عجيب\" both matched",
+     "first_heard": "بل",
+     "last_heard": "عجيب",
+     "first_expected": "بل",
+     "last_expected": "عجيب",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 11,
+      "expected": 11,
+      "tail_gap": 0.03,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -332,7 +407,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 11/11, first word \"بل\" and last word \"عجيب\" both matched"
+     "note": "whole-file 11/11, first word \"بل\" and last word \"عجيب\" both matched",
+     "first_heard": "بل",
+     "last_heard": "عجيب",
+     "first_expected": "بل",
+     "last_expected": "عجيب",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 11,
+      "expected": 11,
+      "tail_gap": 0.03,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    }
   },
@@ -380,7 +470,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 7/7, first word \"ائذا\" and last word \"بعيد\" both matched"
+     "note": "whole-file 7/7, first word \"ائذا\" and last word \"بعيد\" both matched",
+     "first_heard": "ائذا",
+     "last_heard": "بعيد",
+     "first_expected": "اذا",
+     "last_expected": "بعيد",
+     "first_ok": false,
+     "last_ok": true,
+     "edge_class": "fail head-wrong-word",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 7,
+      "expected": 7,
+      "tail_gap": 0.07,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -401,7 +506,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 7/7, first word \"ائذا\" and last word \"بعيد\" both matched"
+     "note": "whole-file 7/7, first word \"ائذا\" and last word \"بعيد\" both matched",
+     "first_heard": "ائذا",
+     "last_heard": "بعيد",
+     "first_expected": "اذا",
+     "last_expected": "بعيد",
+     "first_ok": false,
+     "last_ok": true,
+     "edge_class": "fail head-wrong-word",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 7,
+      "expected": 7,
+      "tail_gap": 0.07,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    }
   },
@@ -449,7 +569,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 9/9, first word \"قد\" and last word \"حفيظ\" both matched"
+     "note": "whole-file 9/9, first word \"قد\" and last word \"حفيظ\" both matched",
+     "first_heard": "قد",
+     "last_heard": "حفيظ",
+     "first_expected": "قد",
+     "last_expected": "حفيظ",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 9,
+      "expected": 9,
+      "tail_gap": -0.06,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -470,7 +605,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 9/9, first word \"قد\" and last word \"حفيظ\" both matched"
+     "note": "whole-file 9/9, first word \"قد\" and last word \"حفيظ\" both matched",
+     "first_heard": "قد",
+     "last_heard": "حفيظ",
+     "first_expected": "قد",
+     "last_expected": "حفيظ",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 9,
+      "expected": 9,
+      "tail_gap": -0.08,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    }
   },
@@ -518,7 +668,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 9/9, first word \"بل\" and last word \"مريج\" both matched"
+     "note": "whole-file 9/9, first word \"بل\" and last word \"مريج\" both matched",
+     "first_heard": "بل",
+     "last_heard": "مريج",
+     "first_expected": "بل",
+     "last_expected": "مريج",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 9,
+      "expected": 9,
+      "tail_gap": 0.02,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -539,7 +704,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 9/9, first word \"بل\" and last word \"مريج\" both matched"
+     "note": "whole-file 9/9, first word \"بل\" and last word \"مريج\" both matched",
+     "first_heard": "بل",
+     "last_heard": "مريج",
+     "first_expected": "بل",
+     "last_expected": "مريج",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 9,
+      "expected": 9,
+      "tail_gap": 0.02,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    }
   },
@@ -587,7 +767,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count -1 (n 11 vs expected 12); phonetic near-miss at a fused word space: \"وما لها\" is heard as the single token \"ومالها\", the same letters run together; both edges matched; count -1; named pair; heard in full: افلم ينظروا الي السما فوقهم كيف بنيناها وزيناها ومالها من فروج"
+     "note": "128k read: count -1 (n 11 vs expected 12); phonetic near-miss at a fused word space: \"وما لها\" is heard as the single token \"ومالها\", the same letters run together; both edges matched; count -1; named pair; heard in full: افلم ينظروا الي السما فوقهم كيف بنيناها وزيناها ومالها من فروج",
+     "first_heard": "افلم",
+     "last_heard": "فروج",
+     "first_expected": "افلم",
+     "last_expected": "فروج",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 11,
+      "expected": 12,
+      "tail_gap": 0.11,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -608,7 +803,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count -1 (n 11 vs expected 12); phonetic near-miss at a fused word space: \"وما لها\" is heard as the single token \"ومالها\", the same letters run together; both edges matched; count -1; named pair; heard in full: افلم ينظروا الي السما فوقهم كيف بنيناها وزيناها ومالها من فروج"
+     "note": "64k read: count -1 (n 11 vs expected 12); phonetic near-miss at a fused word space: \"وما لها\" is heard as the single token \"ومالها\", the same letters run together; both edges matched; count -1; named pair; heard in full: افلم ينظروا الي السما فوقهم كيف بنيناها وزيناها ومالها من فروج",
+     "first_heard": "افلم",
+     "last_heard": "فروج",
+     "first_expected": "افلم",
+     "last_expected": "فروج",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 11,
+      "expected": 12,
+      "tail_gap": 0.11,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    }
   },
@@ -656,7 +866,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 11/11, first word \"والارض\" and last word \"بهيج\" both matched"
+     "note": "whole-file 11/11, first word \"والارض\" and last word \"بهيج\" both matched",
+     "first_heard": "والارض",
+     "last_heard": "بهيج",
+     "first_expected": "والارض",
+     "last_expected": "بهيج",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 11,
+      "expected": 11,
+      "tail_gap": 0.02,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -677,7 +902,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 11/11, first word \"والارض\" and last word \"بهيج\" both matched"
+     "note": "whole-file 11/11, first word \"والارض\" and last word \"بهيج\" both matched",
+     "first_heard": "والارض",
+     "last_heard": "بهيج",
+     "first_expected": "والارض",
+     "last_expected": "بهيج",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 11,
+      "expected": 11,
+      "tail_gap": 0.02,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    }
   },
@@ -725,7 +965,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 5/5, first word \"تبصيره\" and last word \"منيب\" both matched"
+     "note": "whole-file 5/5, first word \"تبصيره\" and last word \"منيب\" both matched",
+     "first_heard": "تبصيره",
+     "last_heard": "منيب",
+     "first_expected": "تبصره",
+     "last_expected": "منيب",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 5,
+      "expected": 5,
+      "tail_gap": 0.01,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -746,7 +1001,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 5/5, first word \"تبصيره\" and last word \"منيب\" both matched"
+     "note": "whole-file 5/5, first word \"تبصيره\" and last word \"منيب\" both matched",
+     "first_heard": "تبصيره",
+     "last_heard": "منيب",
+     "first_expected": "تبصره",
+     "last_expected": "منيب",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 5,
+      "expected": 5,
+      "tail_gap": 0.01,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    }
   },
@@ -794,7 +1064,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 10/10, first word \"ونزلنا\" and last word \"الحصيد\" both matched"
+     "note": "whole-file 10/10, first word \"ونزلنا\" and last word \"الحصيد\" both matched",
+     "first_heard": "ونزلنا",
+     "last_heard": "الحصيد",
+     "first_expected": "ونزلنا",
+     "last_expected": "الحصيد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 10,
+      "expected": 10,
+      "tail_gap": 0.07,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -815,7 +1100,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 10/10, first word \"ونزلنا\" and last word \"الحصيد\" both matched"
+     "note": "whole-file 10/10, first word \"ونزلنا\" and last word \"الحصيد\" both matched",
+     "first_heard": "ونزلنا",
+     "last_heard": "الحصيد",
+     "first_expected": "ونزلنا",
+     "last_expected": "الحصيد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 10,
+      "expected": 10,
+      "tail_gap": 0.07,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    }
   },
@@ -863,7 +1163,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 5/5, first word \"ونخل\" and last word \"نضيد\" both matched"
+     "note": "whole-file 5/5, first word \"ونخل\" and last word \"نضيد\" both matched",
+     "first_heard": "والنخل",
+     "last_heard": "نضيد",
+     "first_expected": "والنخل",
+     "last_expected": "نضيد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 5,
+      "expected": 5,
+      "tail_gap": 0.07,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -884,7 +1199,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 5/5, first word \"والنخل\" and last word \"نضيد\" both matched"
+     "note": "whole-file 5/5, first word \"والنخل\" and last word \"نضيد\" both matched",
+     "first_heard": "والنخل",
+     "last_heard": "نضيد",
+     "first_expected": "والنخل",
+     "last_expected": "نضيد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 5,
+      "expected": 5,
+      "tail_gap": 0.07,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    }
   },
@@ -932,7 +1262,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 8/8, first word \"رزق\" and last word \"الخروج\" both matched"
+     "note": "whole-file 8/8, first word \"رزق\" and last word \"الخروج\" both matched",
+     "first_heard": "رزق",
+     "last_heard": "الخروج",
+     "first_expected": "رزقا",
+     "last_expected": "الخروج",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 8,
+      "expected": 8,
+      "tail_gap": 0.08,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -953,7 +1298,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 8/8, first word \"رزق\" and last word \"الخروج\" both matched"
+     "note": "whole-file 8/8, first word \"رزق\" and last word \"الخروج\" both matched",
+     "first_heard": "رزق",
+     "last_heard": "الخروج",
+     "first_expected": "رزقا",
+     "last_expected": "الخروج",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 8,
+      "expected": 8,
+      "tail_gap": 0.08,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    }
   },
@@ -1001,7 +1361,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 7/7, first word \"كذبت\" and last word \"وثمود\" both matched"
+     "note": "whole-file 7/7, first word \"كذبت\" and last word \"وثمود\" both matched",
+     "first_heard": "كذبت",
+     "last_heard": "وثمود",
+     "first_expected": "كذبت",
+     "last_expected": "وثمود",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 7,
+      "expected": 7,
+      "tail_gap": 0.07,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -1022,7 +1397,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 7/7, first word \"كذبت\" and last word \"وثمود\" both matched"
+     "note": "whole-file 7/7, first word \"كذبت\" and last word \"وثمود\" both matched",
+     "first_heard": "كذبت",
+     "last_heard": "وثمود",
+     "first_expected": "كذبت",
+     "last_expected": "وثمود",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 7,
+      "expected": 7,
+      "tail_gap": 0.07,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    }
   },
@@ -1070,7 +1460,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 4/4, first word \"وعاد\" and last word \"لط\" both matched"
+     "note": "whole-file 4/4, first word \"وعاد\" and last word \"لط\" both matched",
+     "first_heard": "وعاد",
+     "last_heard": "لطا",
+     "first_expected": "وعاد",
+     "last_expected": "لوط",
+     "first_ok": true,
+     "last_ok": false,
+     "edge_class": "fail cut-tail-wrong-word",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 4,
+      "expected": 4,
+      "tail_gap": -0.18,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -1091,7 +1496,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 4/4, first word \"وعاد\" and last word \"لط\" both matched"
+     "note": "whole-file 4/4, first word \"وعاد\" and last word \"لط\" both matched",
+     "first_heard": "وعاد",
+     "last_heard": "لط",
+     "first_expected": "وعاد",
+     "last_expected": "لوط",
+     "first_ok": true,
+     "last_ok": false,
+     "edge_class": "fail cut-tail-wrong-word",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 4,
+      "expected": 4,
+      "tail_gap": 0.04,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    }
   },
@@ -1139,7 +1559,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 9/9, first word \"واصحاب\" and last word \"وعيد\" both matched"
+     "note": "whole-file 9/9, first word \"واصحاب\" and last word \"وعيد\" both matched",
+     "first_heard": "واصحاب",
+     "last_heard": "وعيد",
+     "first_expected": "واصحاب",
+     "last_expected": "وعيد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 9,
+      "expected": 9,
+      "tail_gap": 0.04,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -1160,7 +1595,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 9/9, first word \"واصحاب\" and last word \"وعيد\" both matched"
+     "note": "whole-file 9/9, first word \"واصحاب\" and last word \"وعيد\" both matched",
+     "first_heard": "واصحاب",
+     "last_heard": "وعيد",
+     "first_expected": "واصحاب",
+     "last_expected": "وعيد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 9,
+      "expected": 9,
+      "tail_gap": 0.04,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    }
   },
@@ -1208,7 +1658,24 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +0 (n 10 vs expected 10); two near-misses that offset: افييينا is heard as two tokens \"هل فعينا\" (the hamza and the ع collapsed) and \"لبس من\" is heard as \"لبسم\", so the count is unchanged; the ayah's own first word is present, split, not missing; count +0; named pair; heard in full: هل فعينا بالخلق الاول؟ بل هم في لبسم خلق جديد"
+     "note": "128k read: count +0 (n 10 vs expected 10); two near-misses that offset: افييينا is heard as two tokens \"هل فعينا\" (the hamza and the ع collapsed) and \"لبس من\" is heard as \"لبسم\", so the count is unchanged; the ayah's own first word is present, split, not missing; count +0; named pair; heard in full: هل فعينا بالخلق الاول؟ بل هم في لبسم خلق جديد | head confirmed by a window: 0-6 s of the file reads \"افعينا بالخلق الاول\", the ayah opening word افعينيا and the words after it in order, so the audio opens correctly and the whole-file \"هل\" was the model splitting the opening word. Window placed from 0, not from a fraction of the file.",
+     "first_heard": "افعينا",
+     "last_heard": "جديد",
+     "first_expected": "افعيينا",
+     "last_expected": "جديد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 10,
+      "expected": 10,
+      "tail_gap": 0.03,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     },
+     "head_window": "head confirmed by a window: 0-6 s of the file reads \"افعينا بالخلق الاول\", the ayah opening word افعينيا and the words after it in order, so the audio opens correctly and the whole-file \"هل\" was the model splitting the opening word. Window placed from 0, not from a fraction of the file.",
+     "first_heard_whole_file": "هل"
     },
     "64": {
      "read": true,
@@ -1229,7 +1696,24 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +0 (n 10 vs expected 10); two near-misses that offset: افييينا is heard as two tokens \"هل فعينا\" (the hamza and the ع collapsed) and \"لبس من\" is heard as \"لبسم\", so the count is unchanged; the ayah's own first word is present, split, not missing; count +0; named pair; heard in full: هل فعينا بالخلق الاول؟ بل هم في لبسم خلق جديد"
+     "note": "64k read: count +0 (n 10 vs expected 10); two near-misses that offset: افييينا is heard as two tokens \"هل فعينا\" (the hamza and the ع collapsed) and \"لبس من\" is heard as \"لبسم\", so the count is unchanged; the ayah's own first word is present, split, not missing; count +0; named pair; heard in full: هل فعينا بالخلق الاول؟ بل هم في لبسم خلق جديد | head confirmed by a window: 0-6 s of the file reads \"افعينا بالخلق الاول\", the ayah opening word افعينيا and the words after it in order, so the audio opens correctly and the whole-file \"هل\" was the model splitting the opening word. Window placed from 0, not from a fraction of the file.",
+     "first_heard": "افعينا",
+     "last_heard": "جديد",
+     "first_expected": "افعيينا",
+     "last_expected": "جديد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 10,
+      "expected": 10,
+      "tail_gap": 0.03,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     },
+     "head_window": "head confirmed by a window: 0-6 s of the file reads \"افعينا بالخلق الاول\", the ayah opening word افعينيا and the words after it in order, so the audio opens correctly and the whole-file \"هل\" was the model splitting the opening word. Window placed from 0, not from a fraction of the file.",
+     "first_heard_whole_file": "افعينا"
     }
    }
   },
@@ -1277,7 +1761,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 14/14, first word \"ولقد\" and last word \"الوريد\" both matched"
+     "note": "whole-file 14/14, first word \"ولقد\" and last word \"الوريد\" both matched",
+     "first_heard": "ولقد",
+     "last_heard": "الوريد",
+     "first_expected": "ولقد",
+     "last_expected": "الوريد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 14,
+      "expected": 14,
+      "tail_gap": 0.1,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -1298,7 +1797,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 14/14, first word \"ولقد\" and last word \"الوريد\" both matched"
+     "note": "whole-file 14/14, first word \"ولقد\" and last word \"الوريد\" both matched",
+     "first_heard": "ولقد",
+     "last_heard": "الوريد",
+     "first_expected": "ولقد",
+     "last_expected": "الوريد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 14,
+      "expected": 14,
+      "tail_gap": 0.1,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    }
   },
@@ -1346,7 +1860,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 8/8, first word \"اذ\" and last word \"قعيد\" both matched"
+     "note": "whole-file 8/8, first word \"اذ\" and last word \"قعيد\" both matched",
+     "first_heard": "اذ",
+     "last_heard": "قعيد",
+     "first_expected": "اذ",
+     "last_expected": "قعيد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 8,
+      "expected": 8,
+      "tail_gap": 0.07,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -1367,7 +1896,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 8/8, first word \"اذ\" and last word \"قعيد\" both matched"
+     "note": "whole-file 8/8, first word \"اذ\" and last word \"قعيد\" both matched",
+     "first_heard": "اذ",
+     "last_heard": "قعيد",
+     "first_expected": "اذ",
+     "last_expected": "قعيد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 8,
+      "expected": 8,
+      "tail_gap": 0.07,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    }
   },
@@ -1415,7 +1959,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 8/8, first word \"ما\" and last word \"عديد\" both matched"
+     "note": "whole-file 8/8, first word \"ما\" and last word \"عديد\" both matched",
+     "first_heard": "ما",
+     "last_heard": "عتيد",
+     "first_expected": "ما",
+     "last_expected": "عتيد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 8,
+      "expected": 8,
+      "tail_gap": 0.09,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -1436,7 +1995,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 8/8, first word \"ما\" and last word \"عديد\" both matched"
+     "note": "whole-file 8/8, first word \"ما\" and last word \"عديد\" both matched",
+     "first_heard": "ما",
+     "last_heard": "عديد",
+     "first_expected": "ما",
+     "last_expected": "عتيد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 8,
+      "expected": 8,
+      "tail_gap": 0.01,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    }
   },
@@ -1484,7 +2058,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 9/9, first word \"وجات\" and last word \"تحيد\" both matched"
+     "note": "whole-file 9/9, first word \"وجات\" and last word \"تحيد\" both matched",
+     "first_heard": "وجات",
+     "last_heard": "تحيد",
+     "first_expected": "وجات",
+     "last_expected": "تحيد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 9,
+      "expected": 9,
+      "tail_gap": 0.09,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -1505,7 +2094,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 9/9, first word \"وجات\" and last word \"تحيد\" both matched"
+     "note": "whole-file 9/9, first word \"وجات\" and last word \"تحيد\" both matched",
+     "first_heard": "وجات",
+     "last_heard": "تحيد",
+     "first_expected": "وجات",
+     "last_expected": "تحيد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 9,
+      "expected": 9,
+      "tail_gap": 0.09,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    }
   },
@@ -1553,7 +2157,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count -1 (n 5 vs expected 6); phonetic near-miss at a fused word space: \"ونفخ في\" is heard as \"ونفخف\", the ف of the next word closing the first; both edges matched; count -1; named pair; heard in full: ونفخف الصور ذلك يوم الوعيد"
+     "note": "128k read: count -1 (n 5 vs expected 6); phonetic near-miss at a fused word space: \"ونفخ في\" is heard as \"ونفخف\", the ف of the next word closing the first; both edges matched; count -1; named pair; heard in full: ونفخف الصور ذلك يوم الوعيد",
+     "first_heard": "ونفخف",
+     "last_heard": "الوعيد",
+     "first_expected": "ونفخ",
+     "last_expected": "الوعيد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 5,
+      "expected": 6,
+      "tail_gap": 0.09,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -1574,7 +2193,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count -1 (n 5 vs expected 6); phonetic near-miss at a fused word space: \"ونفخ في\" is heard as \"ونفخف\", the ف of the next word closing the first; both edges matched; count -1; named pair; heard in full: ونفخف الصور ذلك يوم الوعيد"
+     "note": "64k read: count -1 (n 5 vs expected 6); phonetic near-miss at a fused word space: \"ونفخ في\" is heard as \"ونفخف\", the ف of the next word closing the first; both edges matched; count -1; named pair; heard in full: ونفخف الصور ذلك يوم الوعيد",
+     "first_heard": "ونفخف",
+     "last_heard": "الوعيد",
+     "first_expected": "ونفخ",
+     "last_expected": "الوعيد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 5,
+      "expected": 6,
+      "tail_gap": 0.09,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    }
   },
@@ -1622,7 +2256,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 6/6, first word \"وجات\" and last word \"وشهيد\" both matched"
+     "note": "whole-file 6/6, first word \"وجات\" and last word \"وشهيد\" both matched",
+     "first_heard": "وجات",
+     "last_heard": "وشهيد",
+     "first_expected": "وجات",
+     "last_expected": "وشهيد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 6,
+      "expected": 6,
+      "tail_gap": 0.08,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -1643,7 +2292,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 6/6, first word \"وجات\" and last word \"وشهيد\" both matched"
+     "note": "whole-file 6/6, first word \"وجات\" and last word \"وشهيد\" both matched",
+     "first_heard": "وجات",
+     "last_heard": "وشهيد",
+     "first_expected": "وجات",
+     "last_expected": "وشهيد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 6,
+      "expected": 6,
+      "tail_gap": 0.08,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    }
   },
@@ -1691,7 +2355,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 12/12, first word \"لقد\" and last word \"حديد\" both matched"
+     "note": "whole-file 12/12, first word \"لقد\" and last word \"حديد\" both matched",
+     "first_heard": "لقد",
+     "last_heard": "حديد",
+     "first_expected": "لقد",
+     "last_expected": "حديد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 12,
+      "expected": 12,
+      "tail_gap": 0.03,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -1712,7 +2391,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 12/12, first word \"لقد\" and last word \"حديد\" both matched"
+     "note": "whole-file 12/12, first word \"لقد\" and last word \"حديد\" both matched",
+     "first_heard": "لقد",
+     "last_heard": "حديد",
+     "first_expected": "لقد",
+     "last_expected": "حديد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 12,
+      "expected": 12,
+      "tail_gap": 0.05,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    }
   },
@@ -1760,7 +2454,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 6/6, first word \"وقال\" and last word \"عتيد\" both matched"
+     "note": "whole-file 6/6, first word \"وقال\" and last word \"عتيد\" both matched",
+     "first_heard": "وقال",
+     "last_heard": "عتيد",
+     "first_expected": "وقال",
+     "last_expected": "عتيد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 6,
+      "expected": 6,
+      "tail_gap": 0.1,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -1781,7 +2490,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 6/6, first word \"وقال\" and last word \"عتيد\" both matched"
+     "note": "whole-file 6/6, first word \"وقال\" and last word \"عتيد\" both matched",
+     "first_heard": "وقال",
+     "last_heard": "عتيد",
+     "first_expected": "وقال",
+     "last_expected": "عتيد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 6,
+      "expected": 6,
+      "tail_gap": 0.12,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    }
   },
@@ -1829,7 +2553,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 6/6, first word \"القيها\" and last word \"عنيد\" both matched"
+     "note": "whole-file 6/6, first word \"القيها\" and last word \"عنيد\" both matched",
+     "first_heard": "القيها",
+     "last_heard": "عنيد",
+     "first_expected": "القيا",
+     "last_expected": "عنيد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 6,
+      "expected": 6,
+      "tail_gap": 0.03,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -1850,7 +2589,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 6/6, first word \"القيها\" and last word \"عنيد\" both matched"
+     "note": "whole-file 6/6, first word \"القيها\" and last word \"عنيد\" both matched",
+     "first_heard": "القيها",
+     "last_heard": "عنيد",
+     "first_expected": "القيا",
+     "last_expected": "عنيد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 6,
+      "expected": 6,
+      "tail_gap": 0.03,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    }
   },
@@ -1898,7 +2652,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +1 (n 5 vs expected 4); phonetic near-miss on a doubled letter: مناع is heard as two tokens \"من ناع\", and للخير as \"ل الخير\"; count +1; named pair; heard in full: من ناعل الخير معتد مريب"
+     "note": "128k read: count +1 (n 5 vs expected 4); phonetic near-miss on a doubled letter: مناع is heard as two tokens \"من ناع\", and للخير as \"ل الخير\"; count +1; named pair; heard in full: من ناعل الخير معتد مريب",
+     "first_heard": "من",
+     "last_heard": "مريب",
+     "first_expected": "مناع",
+     "last_expected": "مريب",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 5,
+      "expected": 4,
+      "tail_gap": 0.04,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -1919,7 +2688,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +1 (n 5 vs expected 4); phonetic near-miss on a doubled letter: مناع is heard as two tokens \"من ناع\", and للخير as \"ل الخير\"; count +1; named pair; heard in full: من ناعل الخير معتد مريب"
+     "note": "64k read: count +1 (n 5 vs expected 4); phonetic near-miss on a doubled letter: مناع is heard as two tokens \"من ناع\", and للخير as \"ل الخير\"; count +1; named pair; heard in full: من ناعل الخير معتد مريب",
+     "first_heard": "من",
+     "last_heard": "مريب",
+     "first_expected": "مناع",
+     "last_expected": "مريب",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 5,
+      "expected": 4,
+      "tail_gap": 0.05,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    }
   },
@@ -1967,7 +2751,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 10/10, first word \"الذي\" and last word \"الشديد\" both matched"
+     "note": "whole-file 10/10, first word \"الذي\" and last word \"الشديد\" both matched",
+     "first_heard": "الذي",
+     "last_heard": "الشديد",
+     "first_expected": "الذي",
+     "last_expected": "الشديد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 10,
+      "expected": 10,
+      "tail_gap": 0.05,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -1988,7 +2787,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 10/10, first word \"الذي\" and last word \"الشديد\" both matched"
+     "note": "whole-file 10/10, first word \"الذي\" and last word \"الشديد\" both matched",
+     "first_heard": "الذي",
+     "last_heard": "الشديد",
+     "first_expected": "الذي",
+     "last_expected": "الشديد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 10,
+      "expected": 10,
+      "tail_gap": 0.05,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    }
   },
@@ -2036,7 +2850,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 10/10, first word \"قال\" and last word \"بعيد\" both matched"
+     "note": "whole-file 10/10, first word \"قال\" and last word \"بعيد\" both matched",
+     "first_heard": "قال",
+     "last_heard": "بعيد",
+     "first_expected": "قال",
+     "last_expected": "بعيد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 10,
+      "expected": 10,
+      "tail_gap": 0.07,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -2057,7 +2886,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 10/10, first word \"قال\" and last word \"بعيد\" both matched"
+     "note": "whole-file 10/10, first word \"قال\" and last word \"بعيد\" both matched",
+     "first_heard": "قال",
+     "last_heard": "بعيد",
+     "first_expected": "قال",
+     "last_expected": "بعيد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 10,
+      "expected": 10,
+      "tail_gap": 0.07,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    }
   },
@@ -2105,7 +2949,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 8/8, first word \"قال\" and last word \"بالوعيد\" both matched"
+     "note": "whole-file 8/8, first word \"قال\" and last word \"بالوعيد\" both matched",
+     "first_heard": "قال",
+     "last_heard": "بالوعيد",
+     "first_expected": "قال",
+     "last_expected": "بالوعيد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 8,
+      "expected": 8,
+      "tail_gap": 0.08,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -2126,7 +2985,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 8/8, first word \"قال\" and last word \"بالوعيد\" both matched"
+     "note": "whole-file 8/8, first word \"قال\" and last word \"بالوعيد\" both matched",
+     "first_heard": "قال",
+     "last_heard": "بالوعيد",
+     "first_expected": "قال",
+     "last_expected": "بالوعيد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 8,
+      "expected": 8,
+      "tail_gap": 0.08,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    }
   },
@@ -2174,7 +3048,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 8/8, first word \"ما\" and last word \"للعبيد\" both matched"
+     "note": "whole-file 8/8, first word \"ما\" and last word \"للعبيد\" both matched",
+     "first_heard": "ما",
+     "last_heard": "للعبيد",
+     "first_expected": "ما",
+     "last_expected": "للعبيد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 8,
+      "expected": 8,
+      "tail_gap": 0.03,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -2195,7 +3084,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 8/8, first word \"ما\" and last word \"للعبيد\" both matched"
+     "note": "whole-file 8/8, first word \"ما\" and last word \"للعبيد\" both matched",
+     "first_heard": "ما",
+     "last_heard": "للعبيد",
+     "first_expected": "ما",
+     "last_expected": "للعبيد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 8,
+      "expected": 8,
+      "tail_gap": 0.03,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    }
   },
@@ -2243,7 +3147,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count -2 (n 7 vs expected 9); near-misses repeated on the same ayah: \"لجهنم هل\" heard as \"لجهن مهلم\" and \"وتقول هل من مزيد\" as \"وتقولها الممزيد\", so the count drops by two; last heard \"الممزيد\" for مزيد, the reader's definite-article form of the ayah's own closing word; count -2; named pairs; heard in full: يوم نقول لجهن مهلم تلات وتقولها الممزيد"
+     "note": "128k read: count -2 (n 7 vs expected 9); near-misses repeated on the same ayah: \"لجهنم هل\" heard as \"لجهن مهلم\" and \"وتقول هل من مزيد\" as \"وتقولها الممزيد\", so the count drops by two; last heard \"الممزيد\" for مزيد, the reader's definite-article form of the ayah's own closing word; count -2; named pairs; heard in full: يوم نقول لجهن مهلم تلات وتقولها الممزيد",
+     "first_heard": "يوم",
+     "last_heard": "الممزيد",
+     "first_expected": "يوم",
+     "last_expected": "مزيد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 7,
+      "expected": 9,
+      "tail_gap": 0.1,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -2264,7 +3183,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count -2 (n 7 vs expected 9); near-misses repeated on the same ayah: \"لجهنم هل\" heard as \"لجهن مهلم\" and \"وتقول هل من مزيد\" as \"وتقولها الممزيد\", so the count drops by two; last heard \"الممزيد\" for مزيد, the reader's definite-article form of the ayah's own closing word; count -2; named pairs; heard in full: يوم نقول لجهن مهلم تلات وتقولها الممزيد"
+     "note": "64k read: count -2 (n 7 vs expected 9); near-misses repeated on the same ayah: \"لجهنم هل\" heard as \"لجهن مهلم\" and \"وتقول هل من مزيد\" as \"وتقولها الممزيد\", so the count drops by two; last heard \"الممزيد\" for مزيد, the reader's definite-article form of the ayah's own closing word; count -2; named pairs; heard in full: يوم نقول لجهن مهلم تلات وتقولها الممزيد",
+     "first_heard": "يوم",
+     "last_heard": "الممزيد",
+     "first_expected": "يوم",
+     "last_expected": "مزيد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 7,
+      "expected": 9,
+      "tail_gap": 0.28,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    }
   },
@@ -2312,7 +3246,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 5/5, first word \"وازلفت\" and last word \"بعيد\" both matched"
+     "note": "whole-file 5/5, first word \"وازلفت\" and last word \"بعيد\" both matched",
+     "first_heard": "وازلفت",
+     "last_heard": "بعيد",
+     "first_expected": "وازلفت",
+     "last_expected": "بعيد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 5,
+      "expected": 5,
+      "tail_gap": 0.04,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -2333,7 +3282,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 5/5, first word \"وازلفت\" and last word \"بعيد\" both matched"
+     "note": "whole-file 5/5, first word \"وازلفت\" and last word \"بعيد\" both matched",
+     "first_heard": "وازلفت",
+     "last_heard": "بعيد",
+     "first_expected": "وازلفت",
+     "last_expected": "بعيد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 5,
+      "expected": 5,
+      "tail_gap": 0.04,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    }
   },
@@ -2381,7 +3345,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 6/6, first word \"هذا\" and last word \"حفيم\" both matched"
+     "note": "whole-file 6/6, first word \"هذا\" and last word \"حفيم\" both matched",
+     "first_heard": "هذا",
+     "last_heard": "حفيم",
+     "first_expected": "هاذا",
+     "last_expected": "حفيظ",
+     "first_ok": false,
+     "last_ok": true,
+     "edge_class": "fail head-wrong-word",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 6,
+      "expected": 6,
+      "tail_gap": 0.1,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -2402,7 +3381,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 6/6, first word \"هذا\" and last word \"حفير\" both matched"
+     "note": "whole-file 6/6, first word \"هذا\" and last word \"حفير\" both matched",
+     "first_heard": "هذا",
+     "last_heard": "حفيم",
+     "first_expected": "هاذا",
+     "last_expected": "حفيظ",
+     "first_ok": false,
+     "last_ok": true,
+     "edge_class": "fail head-wrong-word",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 6,
+      "expected": 6,
+      "tail_gap": 0.1,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    }
   },
@@ -2450,7 +3444,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 7/7, first word \"من\" and last word \"منيب\" both matched"
+     "note": "whole-file 7/7, first word \"من\" and last word \"منيب\" both matched",
+     "first_heard": "من",
+     "last_heard": "منيب",
+     "first_expected": "من",
+     "last_expected": "منيب",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 7,
+      "expected": 7,
+      "tail_gap": 0.04,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -2471,7 +3480,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 7/7, first word \"من\" and last word \"منيب\" both matched"
+     "note": "whole-file 7/7, first word \"من\" and last word \"منيب\" both matched",
+     "first_heard": "من",
+     "last_heard": "منيب",
+     "first_expected": "من",
+     "last_expected": "منيب",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 7,
+      "expected": 7,
+      "tail_gap": 0.04,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    }
   },
@@ -2519,7 +3543,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 5/5, first word \"ادخلوها\" and last word \"الخلود\" both matched"
+     "note": "whole-file 5/5, first word \"ادخلوها\" and last word \"الخلود\" both matched",
+     "first_heard": "ادخلوها",
+     "last_heard": "الخلود",
+     "first_expected": "ادخلوها",
+     "last_expected": "الخلود",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 5,
+      "expected": 5,
+      "tail_gap": 0.46,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -2540,7 +3579,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 5/5, first word \"ادخلوها\" and last word \"الخلود\" both matched"
+     "note": "whole-file 5/5, first word \"ادخلوها\" and last word \"الخلود\" both matched",
+     "first_heard": "ادخلوها",
+     "last_heard": "الخلود",
+     "first_expected": "ادخلوها",
+     "last_expected": "الخلود",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 5,
+      "expected": 5,
+      "tail_gap": 0.1,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    }
   },
@@ -2588,7 +3642,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 6/6, first word \"لهم\" and last word \"مزيد\" both matched"
+     "note": "whole-file 6/6, first word \"لهم\" and last word \"مزيد\" both matched",
+     "first_heard": "لهم",
+     "last_heard": "مزيد",
+     "first_expected": "لهم",
+     "last_expected": "مزيد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 6,
+      "expected": 6,
+      "tail_gap": 0.08,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -2609,7 +3678,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 6/6, first word \"لهم\" and last word \"مزيد\" both matched"
+     "note": "whole-file 6/6, first word \"لهم\" and last word \"مزيد\" both matched",
+     "first_heard": "لهم",
+     "last_heard": "مزيد",
+     "first_expected": "لهم",
+     "last_expected": "مزيد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 6,
+      "expected": 6,
+      "tail_gap": 0.08,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    }
   },
@@ -2657,7 +3741,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count -1 (n 14 vs expected 15); phonetic near-miss at a fused word space: \"قرن هم\" heard as \"قرنهم\", and بطشا heard \"بطشي\" on the final vowel; both edges matched; count -1; named pair; heard in full: وكم اهلكنا قبلهم من قرنهم اشد منهم بطشي فنقبوا في البلاد هل من محيص"
+     "note": "128k read: count -1 (n 14 vs expected 15); phonetic near-miss at a fused word space: \"قرن هم\" heard as \"قرنهم\", and بطشا heard \"بطشي\" on the final vowel; both edges matched; count -1; named pair; heard in full: وكم اهلكنا قبلهم من قرنهم اشد منهم بطشي فنقبوا في البلاد هل من محيص",
+     "first_heard": "وكم",
+     "last_heard": "محيص",
+     "first_expected": "وكم",
+     "last_expected": "محيص",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 14,
+      "expected": 15,
+      "tail_gap": 0.01,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -2678,7 +3777,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count -1 (n 14 vs expected 15); phonetic near-miss at a fused word space: \"قرن هم\" heard as \"قرنهم\", and بطشا heard \"بطشي\" on the final vowel; both edges matched; count -1; named pair; heard in full: وكم اهلكنا قبلهم من قرنهم اشد منهم بطشي فنقبوا في البلاد هل من محيص"
+     "note": "64k read: count -1 (n 14 vs expected 15); phonetic near-miss at a fused word space: \"قرن هم\" heard as \"قرنهم\", and بطشا heard \"بطشي\" on the final vowel; both edges matched; count -1; named pair; heard in full: وكم اهلكنا قبلهم من قرنهم اشد منهم بطشي فنقبوا في البلاد هل من محيص",
+     "first_heard": "وكم",
+     "last_heard": "محيص",
+     "first_expected": "وكم",
+     "last_expected": "محيص",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 14,
+      "expected": 15,
+      "tail_gap": -0.01,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    }
   },
@@ -2726,7 +3840,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 13/13, first word \"ان\" and last word \"شهيد\" both matched"
+     "note": "whole-file 13/13, first word \"ان\" and last word \"شهيد\" both matched",
+     "first_heard": "ان",
+     "last_heard": "شهيد",
+     "first_expected": "ان",
+     "last_expected": "شهيد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 13,
+      "expected": 13,
+      "tail_gap": 0.07,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -2747,7 +3876,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 13/13, first word \"ان\" and last word \"شهيد\" both matched"
+     "note": "whole-file 13/13, first word \"ان\" and last word \"شهيد\" both matched",
+     "first_heard": "ان",
+     "last_heard": "شهيد",
+     "first_expected": "ان",
+     "last_expected": "شهيد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 13,
+      "expected": 13,
+      "tail_gap": 0.07,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    }
   },
@@ -2795,7 +3939,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 13/13, first word \"ولقد\" and last word \"لغوب\" both matched"
+     "note": "whole-file 13/13, first word \"ولقد\" and last word \"لغوب\" both matched",
+     "first_heard": "ولقد",
+     "last_heard": "لغوب",
+     "first_expected": "ولقد",
+     "last_expected": "لغوب",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 13,
+      "expected": 13,
+      "tail_gap": 0.07,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -2816,7 +3975,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 13/13, first word \"ولقد\" and last word \"لغوب\" both matched"
+     "note": "whole-file 13/13, first word \"ولقد\" and last word \"لغوب\" both matched",
+     "first_heard": "ولقد",
+     "last_heard": "لغوب",
+     "first_expected": "ولقد",
+     "last_expected": "لغوب",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 13,
+      "expected": 13,
+      "tail_gap": 0.07,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    }
   },
@@ -2864,7 +4038,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 12/12, first word \"فصبر\" and last word \"الغروب\" both matched"
+     "note": "whole-file 12/12, first word \"فصبر\" and last word \"الغروب\" both matched",
+     "first_heard": "فصبر",
+     "last_heard": "الغروب",
+     "first_expected": "فاصبر",
+     "last_expected": "الغروب",
+     "first_ok": false,
+     "last_ok": true,
+     "edge_class": "fail head-wrong-word",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 12,
+      "expected": 12,
+      "tail_gap": 0.04,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -2885,7 +4074,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 12/12, first word \"فصبر\" and last word \"الغروب\" both matched"
+     "note": "whole-file 12/12, first word \"فصبر\" and last word \"الغروب\" both matched",
+     "first_heard": "فصبر",
+     "last_heard": "الغروب",
+     "first_expected": "فاصبر",
+     "last_expected": "الغروب",
+     "first_ok": false,
+     "last_ok": true,
+     "edge_class": "fail head-wrong-word",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 12,
+      "expected": 12,
+      "tail_gap": 0.04,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    }
   },
@@ -2933,7 +4137,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +1 (n 6 vs expected 5); near-miss on a pronoun suffix: فسبحه heard as two tokens \"فسبح هو\", and وادبر heard \"ادبار\"; count +1; named pair; heard in full: ومن الليل فسبح هو ادبار السجود"
+     "note": "128k read: count +1 (n 6 vs expected 5); near-miss on a pronoun suffix: فسبحه heard as two tokens \"فسبح هو\", and وادبر heard \"ادبار\"; count +1; named pair; heard in full: ومن الليل فسبح هو ادبار السجود",
+     "first_heard": "ومن",
+     "last_heard": "السجود",
+     "first_expected": "ومن",
+     "last_expected": "السجود",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 6,
+      "expected": 5,
+      "tail_gap": 0.51,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -2954,7 +4173,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +1 (n 6 vs expected 5); near-miss on a pronoun suffix: فسبحه heard as two tokens \"فسبح هو\", and وادبر heard \"ادبار\"; count +1; named pair; heard in full: ومن الليل فسبح هو ادبار السجود"
+     "note": "64k read: count +1 (n 6 vs expected 5); near-miss on a pronoun suffix: فسبحه heard as two tokens \"فسبح هو\", and وادبر heard \"ادبار\"; count +1; named pair; heard in full: ومن الليل فسبح هو ادبار السجود",
+     "first_heard": "ومن",
+     "last_heard": "السجود",
+     "first_expected": "ومن",
+     "last_expected": "السجود",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 6,
+      "expected": 5,
+      "tail_gap": 0.29,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    }
   },
@@ -3002,7 +4236,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 7/7, first word \"واستمع\" and last word \"قريب\" both matched"
+     "note": "whole-file 7/7, first word \"واستمع\" and last word \"قريب\" both matched",
+     "first_heard": "واستمع",
+     "last_heard": "قريب",
+     "first_expected": "واستمع",
+     "last_expected": "قريب",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 7,
+      "expected": 7,
+      "tail_gap": 0.04,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -3023,7 +4272,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 7/7, first word \"واستمع\" and last word \"قريب\" both matched"
+     "note": "whole-file 7/7, first word \"واستمع\" and last word \"قريب\" both matched",
+     "first_heard": "واستمع",
+     "last_heard": "قريب",
+     "first_expected": "واستمع",
+     "last_expected": "قريب",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 7,
+      "expected": 7,
+      "tail_gap": 0.04,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    }
   },
@@ -3071,7 +4335,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 7/7, first word \"يوم\" and last word \"الخروج\" both matched"
+     "note": "whole-file 7/7, first word \"يوم\" and last word \"الخروج\" both matched",
+     "first_heard": "يوم",
+     "last_heard": "الخروج",
+     "first_expected": "يوم",
+     "last_expected": "الخروج",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 7,
+      "expected": 7,
+      "tail_gap": 0.04,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -3092,7 +4371,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 7/7, first word \"يوم\" and last word \"الخروج\" both matched"
+     "note": "whole-file 7/7, first word \"يوم\" and last word \"الخروج\" both matched",
+     "first_heard": "يوم",
+     "last_heard": "الخروج",
+     "first_expected": "يوم",
+     "last_expected": "الخروج",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 7,
+      "expected": 7,
+      "tail_gap": 0.04,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    }
   },
@@ -3140,7 +4434,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 6/6, first word \"انا\" and last word \"المصير\" both matched"
+     "note": "whole-file 6/6, first word \"انا\" and last word \"المصير\" both matched",
+     "first_heard": "انا",
+     "last_heard": "المصير",
+     "first_expected": "انا",
+     "last_expected": "المصير",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 6,
+      "expected": 6,
+      "tail_gap": 0.01,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -3161,7 +4470,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 6/6, first word \"اننا\" and last word \"المصير\" both matched"
+     "note": "whole-file 6/6, first word \"اننا\" and last word \"المصير\" both matched",
+     "first_heard": "اننا",
+     "last_heard": "المصير",
+     "first_expected": "انا",
+     "last_expected": "المصير",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 6,
+      "expected": 6,
+      "tail_gap": 0.01,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    }
   },
@@ -3209,7 +4533,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 9/9, first word \"يوم\" and last word \"يسير\" both matched"
+     "note": "whole-file 9/9, first word \"يوم\" and last word \"يسير\" both matched",
+     "first_heard": "يوم",
+     "last_heard": "يسير",
+     "first_expected": "يوم",
+     "last_expected": "يسير",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 9,
+      "expected": 9,
+      "tail_gap": -0.06,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -3230,7 +4569,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 9/9, first word \"يوم\" and last word \"يسير\" both matched"
+     "note": "whole-file 9/9, first word \"يوم\" and last word \"يسير\" both matched",
+     "first_heard": "يوم",
+     "last_heard": "يسير",
+     "first_expected": "يوم",
+     "last_expected": "يسير",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 9,
+      "expected": 9,
+      "tail_gap": -0.06,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    }
   },
@@ -3278,7 +4632,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 13/13, first word \"نحن\" and last word \"وعيد\" both matched"
+     "note": "whole-file 13/13, first word \"نحن\" and last word \"وعيد\" both matched",
+     "first_heard": "نحن",
+     "last_heard": "وعيد",
+     "first_expected": "نحن",
+     "last_expected": "وعيد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 13,
+      "expected": 13,
+      "tail_gap": 0.05,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     },
     "64": {
      "read": true,
@@ -3299,7 +4668,22 @@
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 13/13, first word \"نحن\" and last word \"وعيد\" both matched"
+     "note": "whole-file 13/13, first word \"نحن\" and last word \"وعيد\" both matched",
+     "first_heard": "نحن",
+     "last_heard": "وعيد",
+     "first_expected": "نحن",
+     "last_expected": "وعيد",
+     "first_ok": true,
+     "last_ok": true,
+     "edge_class": "pass",
+     "edge_read": {
+      "vad_filter": false,
+      "cpu_threads": 4,
+      "n": 13,
+      "expected": 13,
+      "tail_gap": 0.05,
+      "instrument": "tools/readcheck.py read_file, vad_filter=False, whole file with windowed fallback, cpu_threads=4; first and last heard compared to the ayah first and last word after asrblock.norm"
+     }
     }
    }
   }
@@ -3339,5 +4723,6 @@
    "chunked": 0,
    "_derived": "recomputed from the rows by tools/spanwrite.py"
   }
- }
+ },
+ "edge_note": "Every row in this table now carries first_heard, last_heard, first_expected, last_expected, first_ok, last_ok and edge_class. edge_class pass means both edges match the ayah after asrblock.norm; a fail is labelled by kind, because a read that stopped early is a read fault and a file that opens or closes on the wrong word is a cut fault. Rows that already carried both edges were not re-read."
 }
