@@ -2989,7 +2989,8 @@ NO_FIXTURE = {
     31: "needs a recorded reference sha that is not the committed one",
     32: "needs a short row whose next file opens on the missing word: an audio pair",
     33: "needs a note that calls a block stamped while the block carries its read",
-    34: "a note class: fires on short counts, shown by the base fixture's silence",
+    34: "a note class: fires on short counts, shown by the base fixture's silence; the predicate it counts "
+        "carries its own three-case self-test, run on every gate",
     35: "needs a header whose clean and flagged do not add to files_read",
     36: "needs a transcribe call site naming condition_on_previous_text",
 }
