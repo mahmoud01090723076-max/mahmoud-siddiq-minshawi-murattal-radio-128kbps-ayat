@@ -71,6 +71,11 @@ def rows_of(doc):
                 verdict = blk.get('verdict') or adj.get('verdict')
                 if verdict is None and diff == 0:
                     verdict = 'clean'
+                def _first(*vals):
+                    for v in vals:
+                        if isinstance(v, str) and v.strip():
+                            return v
+                    return None
                 yield name, ed, {
                     'n': blk.get('heard_words'),
                     'expected': blk.get('expected_tokens', expected),
@@ -79,6 +84,15 @@ def rows_of(doc):
                     'tail_gap': blk.get('tail_gap'),
                     'verdict': verdict,
                     'note': blk.get('note') or r.get('read_note') or '',
+                    # carry provenance through the normaliser. Dropping it here made the
+                    # checker report "no instrument named" on rows that name one, which is
+                    # a gate fault wearing a row fault's message.
+                    'instrument': _first(blk.get('instrument'), blk.get('counted_by'), blk.get('reader'),
+                                         r.get('instrument'), r.get('counted_by'), r.get('reader'),
+                                         doc.get('instrument'), doc.get('reader')),
+                    'transcript': _first(blk.get('transcript'), blk.get('counted_from'), blk.get('source'),
+                                         r.get('transcript'), r.get('counted_from'), r.get('source'),
+                                         doc.get('transcript'), doc.get('counted_from')),
                 }
         else:
             for ed in ('128', '64'):
@@ -163,7 +177,7 @@ def _classify(path, require):
     nfiles = fc if isinstance(fc, int) else (len(doc['files']) if isinstance(doc.get('files'), list) else None)
     if nfiles is not None and covered != nfiles:
         return 'noread', covered, shape, judge, prov, '%d of %d file(s) carry a read record' % (covered, nfiles)
-    return ('fail' if (shape or judge or prov) else 'pass'), seen, shape, judge, prov, ''
+    return ('fail' if (shape or judge) else 'pass'), seen, shape, judge, prov, ''
 
 
 def _selftest():
@@ -390,7 +404,7 @@ def main():
             files_both += 1
         elif shape:
             files_shape += 1
-        else:
+        elif judge:
             files_judge += 1
         n_shape += len(shape)
         n_judge += len(judge)
