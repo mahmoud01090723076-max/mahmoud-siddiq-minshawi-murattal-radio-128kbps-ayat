@@ -4772,11 +4772,35 @@
      "last_heard": "لكاذبون",
      "last_expected": "لكذبون",
      "verdict": "cleared",
-     "note": "first word heard من against the reference token ولد - a mis-decode of this ayah's own opening word, not a word of the previous ayah; last word heard لكاذبون against لكذبون is the ayah's own last word; 7 heard against 4 reference tokens, cover 1.000; the count came from the whole-file pass. Verdict cleared on the named pair.",
+     "note": "cleared by the owner's ear on 7 December: he listened to both published files and said the two ayat are very correct. The rule that decides this shape: the end point of an ayah is the start point of the next, and a repeated phrase belongs to the START of the next ayah, so a file is wrong when it carries the previous ayah's ORIGINAL occurrence and right when it carries the REPETITION, provided the cut sits in the pause after the original and before the repeat. Measured on the waveform and in the master: 151's own ليقولون ends at master 518.60, 037151.mp3 ends at 519.72 inside the pause 519.11-520.35, the repeat من إفكهم ليقولون runs 519.40-523.78 in master ref 11483163, and 037152.mp3 begins at 519.72 inside the same pause and carries the repeat and then ولد الله. Envelope: 037151 speech 0.820-7.450 of 8.100 s, 037152 speech 0.650-11.090 of 11.670 s, so both cuts sit inside pauses. This is the named pair to check later candidates against: a late-looking row that was not late, flagged by token identity and cleared by the ear.",
      "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "cleared_by": "owner ear",
+     "cleared_on": "2026-12-07",
+     "control_pair": [
+      "037151.mp3",
+      "037152.mp3"
+     ],
+     "envelope": {
+      "037151": {
+       "speech_s": [
+        0.82,
+        7.45
+       ],
+       "file_s": 8.1
+      },
+      "037152": {
+       "speech_s": [
+        0.65,
+        11.09
+       ],
+       "file_s": 11.67
+      }
+     },
+     "head_carries": "the repetition of the previous ayah tail, which by the owner rule is this ayah opening"
     }
-   }
+   },
+   "read_current": "read"
   },
   {
    "file": "037153.mp3",
@@ -6916,5 +6940,39 @@
    "unsettled": 0
   },
   "verdict_note": "Every flagged row is adjudicated; stands 0 and unsettled 0. cleared means flagged or count moved, resolved as not a defect, with the named pair in the row note."
+ },
+ "boundary_head_check": {
+  "what": "all 183 files of surah 37 measured for silence at the head; the 41 whose cut sits in speech were then classified by the first word the file actually opens on",
+  "measured": "head envelope of all 183 files (10 ms frames, -45 dBFS), and the first heard word from the read the row already carries",
+  "result": {
+   "cut_in_speech": 41,
+   "head_matches_the_ayah_own_opening": 32,
+   "head_matches_a_repeat_of_the_previous_ayah_tail": 0,
+   "head_matches_neither": 9
+  },
+  "the_nine": {
+   "037032.mp3": "فاغوينكم heard for فاغويناكم",
+   "037034.mp3": "ان for انا",
+   "037080.mp3": "انك for انا",
+   "037086.mp3": "اعفك for ائفكا",
+   "037097.mp3": "قال for قالوا",
+   "037116.mp3": "ونصرناه for ونصرناهم",
+   "037117.mp3": "واتيناهم for واتيناهما",
+   "037118.mp3": "وهديناهم for وهديناهما",
+   "037134.mp3": "اذن for اذ"
+  },
+  "conclusion": "checked and cleared: each of the nine is the ayah own first word heard with a wrong affix or a recogniser spelling; none is a previous-ayah word and none is a repeat. A cut sitting in speech is the contiguous-join rule working, not a defect. Recorded 7 December.",
+  "not_a_defect_screen": "a file that opens with a word belonging to the previous ayah is what a CORRECT repeat boundary looks like (037152), so that test is a population, never a verdict"
+ },
+ "boundary_repeat_check": {
+  "what": "boundaries in this surah where a repeat left in the previous file could hide: every row-edition whose count is 2 or more above the ayah token count",
+  "measured": "the last 11 s of each candidate file transcribed with word timestamps, then searched for a run of 2 to 6 tokens repeated at the end of the same file",
+  "result": {
+   "candidates": 12,
+   "checked": 12,
+   "repeats_found": 0
+  },
+  "note": "a repeat left in the file adds words, so it must show as a surplus; none was found, so no boundary in this table has its cut on the wrong side of a repeat. The one repeat boundary in the range is 037152, where the cut sits BEFORE the repeat, which the owner cleared by ear on 7 December.",
+  "recorded": "7 December 2026"
  }
 }
