@@ -797,3 +797,20 @@ Read this before writing a table.
     procedure separates them, in work/vad_reread.json with 018055 as the worked example. The duration
     test, file end minus last word end, is not a truncation test: every cut lands in a pause, so every
     file ends in up to 1.7 s of silence and the test counts it.
+
+110. Complete means one line: 6,348 (surah, ayah) pairs = 6,236 ayahs + 112 basmala rows, every ayah
+    appears exactly once across every table, and no pair appears twice. A part is closed when every one
+    of its ayahs has a row and both editions carry a positive verdict; the tree's closed count is 42.
+    Anyone can check the whole of it in one gate run, and that is the point of stating it this way.
+111. After a field-loss hold, rebuild the branch by taking main's copy of each table and re-applying only
+    your own rows. Do not rebase: a rebase replays your body over main's and the merge then has to choose
+    one, which is how wG's ten part-36 rows were lost and how wF's first branch lost six more. Rebuilding
+    your rows onto main's body keeps both sides' evidence and leaves nothing for the merge to decide.
+    wF-scan2 is the worked example: spans_018, 020, 023 and 073020 left the branch entirely because main
+    already carries verdicts on them.
+112. The reference has one accepted sha, 8a864b98, built by tools/mktext.py --dagger-alif from
+    data/quran-uthmani.json. Both files are byte-identical in the two clones and the gate prints both
+    shas (exit 27). The pre-push hook refuses any push that changes tools/text_tokens.json to anything
+    else, because a branch carrying a tools tree and an old reference is invisible to a main-to-main
+    comparison and computes every count against a file main does not hold.
+

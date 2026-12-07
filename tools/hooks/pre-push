@@ -10,7 +10,14 @@ spangate="$hookdir/../spangate.py"
 tmpgate=""
 if [ ! -f "$spangate" ]; then
   tmpgate=$(mktemp)
-  if ! git show origin/tools/pipeline:tools/spangate.py > "$tmpgate" 2>/dev/null; then
+  # origin/main first: it always carries the current tools tree. The old fallback was origin/tools/pipeline,
+  # which is a working directory from before the reference fix - it holds the pre-dagger-alif
+  # text_tokens.json and no data/quran-uthmani.json, so a data-only clone gated against the old reference
+  # and would have seen the 36-refusal behaviour the fix removed. Pipeline stays as the last resort only for
+  # a clone that predates this hook.
+  if git show origin/main:tools/spangate.py > "$tmpgate" 2>/dev/null; then
+    :
+  elif ! git show origin/tools/pipeline:tools/spangate.py > "$tmpgate" 2>/dev/null; then
     echo "pre-push: cannot find spangate (no tools/spangate.py beside the hook and no origin/tools/pipeline). Refusing to push a span table ungated." >&2
     rm -f "$tmpgate"; exit 1
   fi
@@ -23,6 +30,18 @@ while read -r local_ref local_sha remote_ref remote_sha; do
     rng="$local_sha"
   else
     rng="$remote_sha..$local_sha"
+  fi
+  # A branch that carries a tools tree and an old reference computes its counts against a file main does
+  # not hold, and nothing in a main-to-main comparison can see it. The reference has one accepted sha; a
+  # push that changes it must be changing it to that, or the push stops here.
+  refs=$(git diff --name-only $rng -- 'tools/text_tokens.json' 2>/dev/null || true)
+  if [ -n "$refs" ]; then
+    got=$(git show "$local_sha:tools/text_tokens.json" 2>/dev/null | sha256sum | cut -d' ' -f1)
+    if [ "$got" != "8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c" ]; then
+      echo "pre-push: REFUSED tools/text_tokens.json at $local_sha is $got, not the accepted 8a864b98" >&2
+      echo "pre-push: the accepted reference is built by tools/mktext.py --dagger-alif from data/quran-uthmani.json" >&2
+      fail=1
+    fi
   fi
   spans=$(git diff --name-only $rng -- 'work/spans_*.json' 2>/dev/null || true)
   [ -z "$spans" ] && continue
