@@ -1327,3 +1327,23 @@ Every new table is born in the schema, so the 56 can only shrink. State it in th
 breath as the sweep sentence: "measured join by join" is a claim about the sound, not
 about the documentation, and a reader who takes it for the second thing will believe the
 record is as verified as the audio.
+
+## What a pass rule is worth: run it against the wrong reference
+
+To know what a pass rule is worth, run it against the NEXT ayah's reference and count the
+survivors. Mansour w13 did that on 128k: 16 of 343 transcripts still passed against the
+wrong ayah - a 4.7% false-pass rate, measured rather than assumed. Every other report
+that night said what the validator accepted; this one said what it would accept wrongly,
+in the same message as the pass. It costs minutes and it turns "346 of 346 pass" into a
+measurement with a stated error bar.
+
+Two cases where a whole-file read passes a rule and is still wrong:
+- 018110 stops after إله واحد and pads a filler tail, so the last-speech-end test passes
+  while the second half of the ayah is gone. A chunked re-read with 4 s overlap recovered
+  it. The coverage floor caught it; the end test could not.
+- A word split into two shifts the two-word overlap window, so the head-edge test fails
+  for the wrong reason and the split hides behind a failure that looks real - لولا heard
+  as "لو لا" on 024012 and 024013. A split can hide from the edge check by breaking it.
+
+Both are the same shape as tail_gap: a test that looks one direction, read as if it
+looked both.
