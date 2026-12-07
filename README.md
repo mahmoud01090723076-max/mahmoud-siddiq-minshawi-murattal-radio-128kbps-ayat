@@ -1471,24 +1471,45 @@ Read this before writing a table.
     [ayah - 1] and was never wrong, which is why the population's numbers held while the ad-hoc script's did not.
     The general form is rule 158's: a check that reads the wrong cell reports a fault in the data.
 
-167. THE 64k EDITION IS BUILT FROM THE 128k FROM TODAY, AND THE FILES BUILT BEFORE IT WERE NOT. (owner's ruling,
-    today.) Two sentences, not one, because they are both true and neither cancels the other: from the ruling
-    forward the 64k file is encoded from the 128k edition; every file built before the ruling came from the part
-    master at the row's own start_s and end_s, cut independently at 64k. Each file records which pipeline made it,
-    and the weight of a parity check follows from that record: for a file cut from the master, parity between the
-    editions is a measurement that can fail and is worth running; for a file derived from the 128k, parity is
-    near-structural and the 128k row's master check carries the evidence. So parity is never the evidence on its
-    own, and the pair is the unit: a surah is verified when its 128k rows are checked against the master and its
-    64k rows match the 128k beside them. A 64k row short beside a 128k row that is not short is a pair note, not
-    an independent deficit; a 128k row short beside a clean 64k row is a master-edition deficit and it counts; and
-    a 64k row whose 128k twin is unchecked cannot be closed by parity at all.
+167. THE 64k EDITION IS BUILT FROM THE 128k FROM TODAY, AND NOBODY CAN SAY HOW THE FILES BEFORE IT WERE BUILT.
+    (owner's ruling today; wB's check of spans_004 the same hour.) Three sentences, and the third is the one that
+    does the work. The method going forward is the owner's ruling: the 64k edition is built from the 128k. For
+    files built before the ruling the build path is unrecorded, and the row says so rather than assuming either
+    pipeline - read_provenance_note, edge_note and master_ref_note exist in the tables and none of them is a build
+    path, and there is no built_from anywhere. And because the path is unrecorded for the whole existing corpus,
+    parity cannot be assumed to be structural anywhere in it: it stays a real measurement that can fail, and the
+    128k master check carries the weight. The tidy README sentence, one pipeline stated as fact, cannot be written
+    honestly; two pipelines and an unrecorded set is the true state, and recording the state is worth more than the
+    tidier page. The unit follows from this: a surah is verified when its 128k rows are checked against the master
+    and its 64k rows match the 128k beside them. A 64k row short beside a 128k row that is not short is a pair
+    note, not an independent deficit; a 128k row short beside a clean 64k row is a master-edition deficit and it
+    counts; and a 64k row whose 128k twin is unchecked cannot be closed by parity at all.
 
 168. A BOUNDARY CANDIDATE IS PLACED IN A PAUSE OR IN SPEECH, AND THE ENVELOPE CANNOT TELL YOU WHICH ONE IS WRONG.
-    (owner-flagged 037152, measured on the published files.) 037151 is 8.100 s with speech 0.820-7.450 and 037152
-    is 11.670 s with speech 0.650-11.090: both are cut inside pauses, the envelope is clean at the seam, and the
-    row is still wrong. Ayah 152 has to begin at «وَلَدَ اللَّهُ وَإِنَّهُمْ لَكَاذِبُونَ», with the ليقولون that
-    ends «من إفكهم ليقولون» staying with 151, so the cut took the right kind of place and the wrong word. That is
-    the harder class and the one that survives every envelope test in this tree: an envelope pass is not a
-    boundary pass, and the identity of the first word is what settles it. Every boundary candidate in the ledger
-    therefore records which case it is - placed in a pause and wrong, or placed in speech - because the first is
-    the class no silence measurement can convict.
+    The distinction is worth keeping because the two classes fail differently: a cut placed inside speech loses audio
+    outright, while a cut placed inside a pause can still be wrong, and that second class survives every silence
+    measurement in this tree. The ledger records which case each candidate is. The class has no confirmed member yet:
+    037152 was its first candidate and it turned out to be the repetition case, cleared by the owner's ear and then
+    by measurement (rule 170), with 151 speech 0.820-7.450 in 8.100 s and 152 speech 0.650-11.090 in 11.670 s, both
+    cut inside pauses and both correct. So an envelope pass is not a boundary pass, and a boundary flag is not a
+    defect until the word identity is settled.
+
+169. WHEN THE ENVELOPE AND THE ONSETS DISAGREE, THE ONSETS ARE THE MEASUREMENT AND THE SILENCE IS THE ABSENCE OF
+    EVIDENCE. (005057 [64], first row of the class.) The row has 4.98 s of audio uncovered by any heard word, and
+    the first reading was madd, which would have closed it as a recitation choice. The onset test says speech: 23
+    onsets in that 4.98 s against 36 and 26 in speech controls and 6 in a quiet window, at a mean level matching
+    the speech controls. So it is speech the read missed, and the row is open on a question the count cannot
+    answer: whether that speech is the next ayah's opening (boundary late, the file re-cut) or the reciter
+    repeating on air (the repeated-block class, the audio kept as broadcast). Without the onset test the row would
+    have closed as a madd, which is the general form: an uncovered window is not silence until something measures
+    it as silence.
+
+170. A REPEATED PHRASE BELONGS TO THE START OF THE NEXT AYAH, SO A HEAD-OF-FILE FLAG NEEDS TWO TESTS, NOT ONE.
+    (owner's rule, applied to 037152 the same hour it was cleared.) On that boundary the reciter says «من إفكهم
+    ليقولون» as 151's own ending, pauses, then says it again before «ولد الله». The published 037152 begins inside
+    that pause and carries the repetition plus ولد الله, which is correct, and the 4.06 s first flagged as belonging
+    to 151 is the repeat, which belongs to 152. A token-identity screen cannot tell the previous ayah's original
+    occurrence from the repetition of it, so a screen that treats "opens with a word from the previous ayah" as a
+    defect will flag every correct repeat in the corpus. What makes the file wrong is carrying the ORIGINAL, and
+    what makes it right is carrying the REPETITION with the cut inside the pause after the original and before the
+    repeat. Both parts are measurable, and a head-of-file candidate is settled only when both are answered.
