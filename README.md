@@ -2,6 +2,12 @@ Sheikh محمود صديق المنشاوي — murattal, as broadcast by Egypti
 
 Cut per ayah at 44100 Hz.
 
+BEFORE YOU REPORT ANYTHING ABOUT THIS TREE: say which clone and which commit you read it from, and carry
+that commit with any claim about a file's content. Four separate false alarms on the night of 6-7 December
+2026 came from reading a working tree on an older main and reporting it as the tree: a reference file that
+was already on main, a README split that did not exist, and a 64k push that had landed. If a report does not
+name its commit, treat it as unverified until it does.
+
 The masters are 48000 Hz from misrquran.gov.eg.
 THE TWO CLONES AND THE EDITION ASYMMETRY
 
@@ -849,4 +855,13 @@ Read this before writing a table.
     shas (exit 27). The pre-push hook refuses any push that changes tools/text_tokens.json to anything
     else, because a branch carrying a tools tree and an old reference is invisible to a main-to-main
     comparison and computes every count against a file main does not hold.
+
+119. tools/pipeline is dead and kept on purpose. It is a working directory from before the dagger-alif fix:
+    122 commits, a __pycache__ tree, the pre-fix tools/text_tokens.json at 051867f1 and no
+    data/quran-uthmani.json. It is not a branch to merge and nothing should be built from it. It is
+    retained only as the pre-push hook's last-resort fallback for a clone old enough to have no
+    tools/spangate.py beside the hook and no origin/main to read one from, and a fallback that cannot be
+    fetched is worse than a fallback with an old tree - especially now that the push-time reference check
+    refuses any push that would carry the old reference past it. Do not delete it, do not merge it, do not
+    treat its tree as evidence of anything.
 
