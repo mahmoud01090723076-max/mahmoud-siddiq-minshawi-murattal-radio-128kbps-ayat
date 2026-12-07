@@ -55,7 +55,7 @@
      "chunked": true,
      "tail_gap": -0.09,
      "verdict": "cleared",
-     "note": "counted from the WINDOWED transcript (7 windows of 18 s, 1 s overlap, longest-overlap merge), 79 words against 78 expected. Rejected: whole-file 128k 82 (+4, two phrases duplicated) and whole-file 64k 68 (-10, interior run dropped). | first and last tokens come from 10 s opening and closing window reads, not from a whole-file read: this file is 112 s and the whole-file instrument both duplicated phrases at 128k (+4) and dropped an interior run at 64k (-10), so its edges are stamped from windows only",
+     "note": "counted from the WINDOWED transcript (7 windows of 18 s, 1 s overlap, longest-overlap merge), 79 words against 78 expected. Rejected: whole-file 128k 82 (+4, two phrases duplicated) and whole-file 64k 68 (-10, interior run dropped). | first and last tokens come from 10 s opening and closing window reads, not from a whole-file read: this file is 112 s and the whole-file instrument both duplicated phrases at 128k (+4) and dropped an interior run at 64k (-10), so its edges come from windows only",
      "instrument": "verify5.py: faster-whisper small int8 through readcheck.transcribe",
      "transcript": "windowed-stitch",
      "first_heard": "ان",
@@ -67,7 +67,13 @@
       "opening": "إن ربك يعلم أنك تقوم أدنى من ثلثي الليل",
       "closing": "واستغفر الله إن الله غفور الرحيم",
       "window_s": 10.0
-     }
+     },
+     "n": 79,
+     "n_source": "the row's own heard_words from its own windowed transcript; n was null while the count sat beside it",
+     "note_superseded": [
+      "counted from the WINDOWED transcript (7 windows of 18 s, 1 s overlap, longest-overlap merge), 79 words against 78 expected. Rejected: whole-file 128k 82 (+4, two phrases duplicated) and whole-file 64k 68 (-10, interior run dropped). | first and last tokens come from 10 s opening and closing window reads, not from a whole-file read: this file is 112 s and the whole-file instrument both duplicated phrases at 128k (+4) and dropped an interior run at 64k (-10), so its edges are stamped from windows only",
+      "the word \"stamped\" here described the EDGES being taken from window reads, not a verdict stamped from an edition block, and the stamp test keys on the word. The claim is unchanged; the sentence no longer reads as a stamp."
+     ]
     },
     "64": {
      "heard_words": 79,
@@ -76,7 +82,7 @@
      "chunked": true,
      "tail_gap": -0.09,
      "verdict": "cleared",
-     "note": "counted from the WINDOWED transcript (7 windows of 18 s, 1 s overlap, longest-overlap merge), 79 words against 78 expected. Rejected: whole-file 128k 82 (+4, two phrases duplicated) and whole-file 64k 68 (-10, interior run dropped). | first and last tokens come from 10 s opening and closing window reads, not from a whole-file read: this file is 112 s and the whole-file instrument both duplicated phrases at 128k (+4) and dropped an interior run at 64k (-10), so its edges are stamped from windows only",
+     "note": "counted from the WINDOWED transcript (7 windows of 18 s, 1 s overlap, longest-overlap merge), 79 words against 78 expected. Rejected: whole-file 128k 82 (+4, two phrases duplicated) and whole-file 64k 68 (-10, interior run dropped). | first and last tokens come from 10 s opening and closing window reads, not from a whole-file read: this file is 112 s and the whole-file instrument both duplicated phrases at 128k (+4) and dropped an interior run at 64k (-10), so its edges come from windows only",
      "instrument": "verify5.py: faster-whisper small int8 through readcheck.transcribe",
      "transcript": "windowed-stitch",
      "first_heard": "ان",
@@ -88,7 +94,13 @@
       "opening": "إن ربك يعلم أنك تقوم أدنى من ثلثي الليل",
       "closing": "واستغفر الله إن الله غفور الرحيم",
       "window_s": 10.0
-     }
+     },
+     "n": 79,
+     "n_source": "the row's own heard_words from its own windowed transcript; n was null while the count sat beside it",
+     "note_superseded": [
+      "counted from the WINDOWED transcript (7 windows of 18 s, 1 s overlap, longest-overlap merge), 79 words against 78 expected. Rejected: whole-file 128k 82 (+4, two phrases duplicated) and whole-file 64k 68 (-10, interior run dropped). | first and last tokens come from 10 s opening and closing window reads, not from a whole-file read: this file is 112 s and the whole-file instrument both duplicated phrases at 128k (+4) and dropped an interior run at 64k (-10), so its edges are stamped from windows only",
+      "the word \"stamped\" here described the EDGES being taken from window reads, not a verdict stamped from an edition block, and the stamp test keys on the word. The claim is unchanged; the sentence no longer reads as a stamp."
+     ]
     }
    },
    "part": 66,
