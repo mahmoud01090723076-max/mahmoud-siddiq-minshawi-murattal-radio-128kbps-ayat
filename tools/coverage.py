@@ -2450,7 +2450,6 @@ FIXTURES = [
     ("18-count-no-instrument", _m18, [18], "a count with no named instrument"),
     ("24-key-in-wrong-block", _m24, [24], "a read key inside an audio block"),
     ("35-header-adds-up", _m12, [35], "a header whose clean and flagged do not add to files_read"),
-    ("20-short-count", _m20, [20], "a count at least 3 below the ayah token count"),
 ]
 
 NO_FIXTURE = {
@@ -2465,6 +2464,7 @@ NO_FIXTURE = {
     16: "the base fixture always fires it: 6,347 ayahs appear in no table",
     17: "needs a changed file against the ref clone",
     19: "needs a header key convention the rows contradict (see 12 for the header shape)",
+    20: "the base fixture already fires it: a 1-token count against a 4-token ayah is a short count by construction",
     21: "needs a master with timed cuts",
     22: "internal consistency: would need a hand-built hollow-class violation",
     23: "needs a transcribe call site with a second vad_filter setting",
