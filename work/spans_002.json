@@ -17507,8 +17507,8 @@
  "cascade_note": "the repeat mechanism comes in cascades, not single joins: one boundary landing late pushes the next one late, and the recovery at the end of the cascade can land early. Three instances are now recorded - 002060|002061, 002083|002084|002085 and 002101|002102|002103 - each on a reciter restatement the DP anchored on.",
  "read_128": {
   "edition": "128",
-  "files_read": 194,
-  "clean": 175,
+  "files_read": 287,
+  "clean": 182,
   "chunked": 0,
   "flagged": [
    "002001.mp3",
@@ -17532,12 +17532,15 @@
    "002189.mp3"
   ],
   "method": "whole-file ASR; coverage judged against the file's last speech end, not its duration; word count checked against the ayah's token count",
-  "flagged_note": "002001 muqatta'at letter names; 002040/002047 يبني; 002049 tail word dropped by the recogniser, 002050 opens correctly; 002084 stray leading \"5\" token in 64k only, audio correct; 002100 اوكلما joined token; 002107 الم heard as \"هل لم\"; 002122 يبني; 002132 garbled opening, 002:132 own words. Every word-count flag at -2 or below was re-read by window and the audio is complete."
+  "flagged_note": "002001 muqatta'at letter names; 002040/002047 يبني; 002049 tail word dropped by the recogniser, 002050 opens correctly; 002084 stray leading \"5\" token in 64k only, audio correct; 002100 اوكلما joined token; 002107 الم heard as \"هل لم\"; 002122 يبني; 002132 garbled opening, 002:132 own words. Every word-count flag at -2 or below was re-read by window and the audio is complete.",
+  "cleared": 84,
+  "recomputed_from_rows": true,
+  "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)"
  },
  "read_64": {
   "edition": "64",
-  "files_read": 194,
-  "clean": 178,
+  "files_read": 287,
+  "clean": 144,
   "chunked": 0,
   "flagged": [
    "002001.mp3",
@@ -17558,7 +17561,10 @@
    "002177.mp3"
   ],
   "method": "whole-file ASR; coverage judged against the file's last speech end, not its duration; word count checked against the ayah's token count",
-  "flagged_note": "same classes as 128k; 002023 short by 3 in the transcript only and verified complete by window"
+  "flagged_note": "same classes as 128k; 002023 short by 3 in the transcript only and verified complete by window",
+  "cleared": 143,
+  "recomputed_from_rows": true,
+  "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)"
  },
  "read_editions": {
   "128": 287,
