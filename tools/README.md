@@ -1050,7 +1050,20 @@ and, per edition, a nested read object:
 
     read: { n, expected, diff, chunked, tail_gap, verdict, note }
 
-`verdict` is one of `clean`, `cleared`, `stands`. `note` is required whenever `diff` is non-zero or
+`verdict` has four values on one axis, and the axis is whether the flag has been settled:
+
+- `clean`: never flagged.
+- `cleared`: flagged, then resolved as not a defect; the note names the settling instrument.
+- `stands`: flagged, investigated, and confirmed a real defect.
+- `unsettled`: flagged and not yet adjudicated.
+
+Four, not three, because two states were being spelled with two names each: `flag` and `short` both
+mean unsettled, while `stands` means a defect. With one name per state the end-of-surah check is a
+single query - `unsettled` must be zero before a push, and every `stands` must be listed and
+explained in the report. With two names for one state that count cannot be made, and a surah with
+an unexamined flag cannot be told apart from one with a known defect.
+
+`note` is required whenever `diff` is non-zero or
 the file was flagged for any other reason, and it says what was heard and which instrument settled
 it. A row with a non-zero diff and no note fails the gate, whatever the file's audio is like: the
 audio can be perfect and the record still fails, because the next reader cannot tell a cleared flag
