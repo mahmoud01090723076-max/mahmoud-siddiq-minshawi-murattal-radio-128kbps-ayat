@@ -6870,7 +6870,7 @@
    "edition": "128",
    "reader": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, cpu_threads PINNED 4 on AMD EPYC 9655, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
    "files_read": 100,
-   "clean": 81,
+   "clean": 82,
    "flagged": 19,
    "chunked_by_reader": 6,
    "verdict_counts": {
@@ -6880,7 +6880,10 @@
     "unsettled": 0
    },
    "verdict_note": "Every flagged row is adjudicated; stands 0 and unsettled 0. cleared means flagged or count moved, resolved as not a defect, with the named pair in the row note.",
-   "_source": "128k repo"
+   "_source": "128k repo",
+   "cleared": 18,
+   "recomputed_from_rows": true,
+   "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)"
   },
   "64": {
    "edition": "64",
