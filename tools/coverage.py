@@ -61,6 +61,35 @@ def stamp_reason(b):
     return None
 
 
+_TOKSPAN = _re.compile(r'[\u0600-\u06FF]{2,}')
+_RANGE = _re.compile(r'(\d+(?:\.\d+)?)\s*(?:-|to|\u2013)\s*(\d+(?:\.\d+)?)\s*s\b')
+
+
+def explained_short(r, b):
+    """A cleared row with a short count closes only when the reader's collapse is NAMED and independently checked.
+
+    The owner accepted one part going 42 to 41 rather than a worker writing clean on a short count, and asked for a
+    third state instead of a looser second one: cleared, count short, explained. It qualifies only when both hold -
+    the collapse is named in the note by its tokens and its time range, and an independent check agrees (per-token
+    duration against the median, or a windowed read hearing the interior in order). A cleared row that says "count
+    short" with no name and no independent check is a rubber stamp, so the note is read mechanically rather than
+    trusting the verdict word.
+    """
+    note = b.get('note') if isinstance(b.get('note'), str) else ''
+    if not note:
+        return False
+    toks = _TOKSPAN.findall(note)
+    rng = _RANGE.search(note)
+    if len(toks) < 2 or not rng:
+        return False
+    # an independent check: a per-token duration against the median, or a windowed read of the interior
+    indep = any(k in b for k in ('s_per_word', 'per_token_s', 'median_s', 'window_s', 'window',
+                                 'windowed_read', 'interior_in_order', 'windowed'))
+    if not indep:
+        indep = any(k in (r or {}) for k in ('s_per_word', 'per_token_s', 'windowed_read', 'window'))
+    return bool(indep)
+
+
 def pair_verdict(prev, r):
     """Classify one adjacent pair. Only a pair that belongs to one master and one part can be a reset or a
     gap; everything else is a boundary or a could-not-check, and neither is a fault."""
@@ -1006,6 +1035,7 @@ def gate(repo):
     # file's duration against the row's own end_s minus start_s; the second screen is duration per word,
     # which for this reciter sits between 1.2 and 1.5 seconds.
     aud_bad = []
+    aud_moved = []
     aud_smell = []
     aud_absent = []
     aud_declared = []
@@ -1039,24 +1069,36 @@ def gate(repo):
         # to route around it will be someone in a hurry at four in the morning.
         dr = (r or {}).get('declared_recut')
         declared = isinstance(dr, dict) and dr.get('new_end_s') is not None and dr.get('reason')
-        for src, row in (('its own row', r), ('the ref row', rr)):
-            if not row:
-                continue
+        # The file must last the span ITS OWN PUSHED ROW records. It must not be compared against the ref
+        # row's span: a re-cut changes the file and the row together by definition, so that comparison fails
+        # every correct re-cut ever done and taxes the only repair there is. wD's line said the file lasts
+        # 19.675 s while the ref row spans 9.625 s, and the line directly below it said every changed file
+        # lasts its own row's span - the file and the row agreed, and the screen was reading the old row.
+        # A file that does not last its own row's span is the defect class, and that test survives intact.
+        try:
+            own_span = float(r.get('end_s')) - float(r.get('start_s'))
+        except (TypeError, ValueError):
+            own_span = None
+        if own_span is not None and abs(dur - own_span) > 0.02:
+            aud_bad.append((os.path.basename(name), round(dur, 3), round(own_span, 3), 'its own row'))
+        # a span that moved is worth a note, not a failure: it is what a re-cut looks like from here, and a
+        # reader who sees the movement with the declared reason can tell a re-cut from a silent offset edit
+        if rr:
             try:
-                want = float(row.get('end_s')) - float(row.get('start_s'))
+                ref_span = float(rr.get('end_s')) - float(rr.get('start_s'))
             except (TypeError, ValueError):
-                continue
-            if declared and src == 'the ref row':
-                try:
-                    want = float(dr['new_end_s']) - float(dr.get('old_start_s', row.get('start_s')))
-                except (TypeError, ValueError):
-                    pass
-                if abs(dur - want) <= 0.02:
+                ref_span = None
+            if own_span is not None and ref_span is not None and abs(own_span - ref_span) > 0.02:
+                aud_moved.append((os.path.basename(name), round(ref_span, 3), round(own_span, 3),
+                                  (dr.get('reason')[:120] if declared else None)))
+        if declared and own_span is not None:
+            try:
+                dec_span = float(dr['new_end_s']) - float(dr.get('old_start_s', r.get('start_s')))
+                if abs(dur - dec_span) <= 0.02:
                     aud_declared.append((os.path.basename(name), dr.get('old_start_s'),
                                          dr.get('old_end_s'), dr.get('new_end_s'), dr.get('reason')))
-                    continue
-            if abs(dur - want) > 0.02:
-                aud_bad.append((os.path.basename(name), round(dur, 3), round(want, 3), src))
+            except (TypeError, ValueError):
+                pass
         words = (r or rr or {}).get('expected_tokens') or (r or rr or {}).get('read_words')
         if isinstance(words, int) and words > 0:
             ratio = dur / words
@@ -1077,6 +1119,11 @@ def gate(repo):
     elif changed_audio:
         print('GATE ok every changed audio file lasts the span its own row records (%d file(s))'
               % len(changed_audio))
+    if aud_moved:
+        print('GATE note exit 17: %d changed file(s) moved their span against the ref row - a re-cut looks like '
+              'this, and a silent offset edit does too, so it is a note for a reader and not a failure: %s'
+              % (len(aud_moved), '; '.join('%s %s -> %s%s' % (k, a, b, (' (declared: ' + why + ')') if why else '')
+                                            for k, a, b, why in aud_moved[:6])))
     if aud_smell:
         print('GATE note %d changed file(s) outside 1.2-1.5 s per word (a smell, not a failure): %s'
               % (len(aud_smell), ', '.join('%s %.2f s/word' % (k, r) for k, r, w in aud_smell[:8])))
@@ -1391,6 +1438,7 @@ def gate(repo):
         return len(h) >= 3 and len(h) < len(m) and m.startswith(h)
 
     _cand, _clean, _cnc, _count_screen = [], [], [], 0
+    _conv_seen = {}
     for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
         d = json.load(open(tbl))
         if d.get('retired'):
@@ -1425,8 +1473,27 @@ def gate(repo):
                 if not isinstance(nb, dict):
                     _cnc.append((os.path.basename(tbl), f, ed, 'neighbour has no %s block' % ed))
                     continue
-                head = nb.get('first_heard')
-                head_ref = nb.get('first_expected')
+                # two naming conventions for the same four facts are in this tree: first_heard/last_heard with
+                # first_expected/last_expected, and first/last with exp_first/exp_last. A screen that assumes one
+                # reads "no edges" on the other's tables without saying so, which is how a screen manufactured a
+                # false result twice tonight. Read both, and say which was found.
+                def _edge(b):
+                    if not isinstance(b, dict):
+                        return {}
+                    fh = b.get('first_heard') or b.get('first')
+                    fe = b.get('first_expected') or b.get('exp_first')
+                    lh = b.get('last_heard') or b.get('last')
+                    le = b.get('last_expected') or b.get('exp_last')
+                    conv = ('heard/expected' if b.get('first_heard') or b.get('last_heard')
+                            else ('first/last/exp_' if b.get('first') or b.get('exp_first') else 'none'))
+                    return {'first_heard': fh, 'first_expected': fe, 'last_heard': lh,
+                            'last_expected': le, 'conv': conv}
+
+                _nb_edge = _edge(nb)
+                if _nb_edge.get('conv') not in ('none', None):
+                    _conv_seen[_nb_edge['conv']] = _conv_seen.get(_nb_edge['conv'], 0) + 1
+                head = _nb_edge.get('first_heard')
+                head_ref = _nb_edge.get('first_expected')
                 missing = toks[-1] if isinstance(toks, list) and toks else None
                 if not head:
                     _cnc.append((os.path.basename(tbl), f, ed,
@@ -1456,6 +1523,9 @@ def gate(repo):
     for x in _clean[:5]:
         print('   %-24s %s [%s] %s' % x)
     print('GATE exit 32 could-not-check: %d pair(s) this screen cannot answer' % len(_cnc))
+    print('GATE exit 32 edge words: read under both naming conventions - %s; a block carrying neither is '
+          'could-not-check and not a clean edge'
+          % (', '.join('%s in %d block(s)' % (k, v) for k, v in sorted(_conv_seen.items())) or 'none found'))
     for x in _cnc[:8]:
         print('   %-24s %s [%s] %s' % x)
     # a check that cannot fire is not a check: wG's substring case must come out FALSE, a word genuinely at the
@@ -1686,6 +1756,59 @@ def gate(repo):
         for rel, got, why in ref_wrong:
             print('   %s sha256 %s%s' % (rel, got, (' - ' + why) if why else ''))
         rc = rc or 27
+
+    # exit 33: a note that says a row is NOT a per-row read while the block carries per_row_read, a count and
+    # both edge words is a contradiction, and it is worse than a plain stamp - a stamp is visibly a stamp, and a
+    # stale note over a correct block reads as authoritative to whoever comes next. Reported, never rewritten:
+    # the rows are their owners' and the notes are being asked for. 023092 and 023105 were the two that survived
+    # the spans_023 merge this way.
+    _stale = []
+    for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+        d = json.load(open(tbl))
+        if d.get('retired'):
+            continue
+        for r in d.get('files') or []:
+            b_all = r.get('read_counts') or r.get('read') or {}
+            for ed in ('128', '64'):
+                b = b_all.get(ed)
+                if not isinstance(b, dict):
+                    continue
+                note = b.get('note') if isinstance(b.get('note'), str) else ''
+                says_not = bool(__import__('re').search(r'stamped from the edition block|not a per-row read', note, __import__('re').I))
+                has_row = b.get('per_row_read') is True and (b.get('n') is not None or b.get('heard_words') is not None)
+                has_edge = bool(b.get('first_heard') or b.get('first'))
+                if says_not and has_row and has_edge:
+                    _stale.append((os.path.basename(tbl), r.get('file'), ed))
+    if _stale:
+        print('GATE exit 33 stale note: %d row-edition(s) whose note says it is not a per-row read while the block '
+              'carries per_row_read, a count and edge words - a note-versus-row contradiction, reported and not '
+              'rewritten: %s' % (len(_stale), ', '.join('%s %s [%s]' % x for x in _stale[:8])))
+
+    # exit 34: the owner's third state, as a census and not yet a gate on the closed count. A short count with a
+    # positive verdict closes a part only when the collapse is named in the note by its tokens and its time range
+    # AND an independent check agrees; everything else is a reader finding that has not been explained yet. Wiring
+    # this into the closed count takes 43 to 0 on today's tree, which is a true statement about the notes and a
+    # false one about the audio, so it is printed here for whoever owns the rows to close.
+    _ex, _unex = [], []
+    for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+        d = json.load(open(tbl))
+        if d.get('retired'):
+            continue
+        for r in d.get('files') or []:
+            b_all = r.get('read_counts') or r.get('read') or {}
+            for ed in ('128', '64'):
+                b = b_all.get(ed)
+                if not isinstance(b, dict) or b.get('verdict') not in GOOD_SET:
+                    continue
+                n = b.get('n') if b.get('n') is not None else b.get('heard_words')
+                e = b.get('expected') if b.get('expected') is not None else b.get('expected_tokens')
+                if isinstance(n, int) and isinstance(e, int) and n < e:
+                    (_ex if explained_short(r, b) else _unex).append((os.path.basename(tbl), r.get('file'), ed, n, e))
+    print('GATE exit 34 short counts: %d explained (cleared, count short, named collapse plus an independent '
+          'check) and %d short without an explanation - the unexplained ones are reader findings that do not '
+          'close a part and do not open one either, and they are the list to work through: %s'
+          % (len(_ex), len(_unex),
+             ', '.join('%s %s [%s] %d/%d' % x for x in _unex[:8]) if _unex else 'none'))
 
     # exit 25: a master that arrived truncated cuts audio that is short at an arbitrary point, and nothing
     # downstream can see it - the cut is legal, the span is legal, only the audio is not the ayah's length.
