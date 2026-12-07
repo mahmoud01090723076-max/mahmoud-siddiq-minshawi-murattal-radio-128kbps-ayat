@@ -1229,7 +1229,13 @@ Read this before writing a table.
     envelope only settles it when the WHOLE surplus region is at or below the stated threshold; any voiced part of it
     means a window, because a quiet real word under a threshold is exactly what the threshold cannot rule out. The note
     must carry the interval and the measurement either way, so a reader can see which test was used. This is the same
-    principle the early-cut screen runs on, and it is cheaper: the envelope is already stored, a window is not. Three: nothing in this class authorises a re-cut - a window that returns the next
+    principle the early-cut screen runs on, and it is cheaper: the envelope is already stored, a window is not. Three, and wL found it by trying to run the rule: THE SCREEN
+    REQUIRES THE READ'S FULL TOKEN LIST. These tables store only the last heard token, so on most rows the four-token
+    window cannot be run from the row at all - wL screened 1,835 positive row-editions on the last token, one survived
+    (057010 at 128k, already cleared as a reader loop, 56 words against 37 tokens with last_word_end 77.0 s inside a
+    58.54 s file), and it refused to call the other 1,834 a pass. It was right. A row that stores only last_heard is
+    COULD-NOT-CHECK on this class and must be recorded as such, never converted into a pass. Without that sentence
+    every lane quietly turns "I could not run this" into "this passed", which is exactly the failure in 150. Three: nothing in this class authorises a re-cut - a window that returns the next
     ayah's first word over voiced audio is a late cut and goes to the owner, and the grader still does not cut. Every
     lane grades with this class or says in its report that it did not, because a pass rate computed across lanes using
     different classes is not a pass rate.
@@ -1244,7 +1250,11 @@ Read this before writing a table.
     them carried the same words under first and last. The rule for anyone writing the next screen: name the field you
     mean and read that; if the fact can also be recorded in prose, read the prose too; and when the screen cannot tell,
     print could-not-check rather than a count, because every one of these four printed a number that was wrong in the
-    direction of work.
+    direction of work. The largest instance is wL's, and its factor is the evidence: comparing last_heard to exp_last as
+    strings flagged 747 rows, 40 per cent of its lane, which reads as a crisis; a light normaliser took it to 141,
+    edit distance and containment took it to 1. The fact the string screen missed is the one the rows carry - the same
+    word, spelled the way that reader spells it. 747 to 1, and the one that survived was a real reader loop. A rule
+    that says "beware string comparisons" is advice; a rule that says 747 rows became 1 is evidence.
 
 151. NO MASTER IS GRADED, AND NO FILE CUT FROM IT IS GRADED, UNTIL ITS DECODED DURATION IS WITHIN TOLERANCE OF THE
     CATALOGUE. (S2, S3 and the 29/32/33/34 fetch set; this replaces the incident list that was rule 87's second half.)
