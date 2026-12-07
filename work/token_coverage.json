@@ -1,0 +1,108 @@
+{
+ "note": "Which row-editions carry the full token list that rule 149 condition 2 needs, and therefore whether the four-token surplus window can be run on them at all. A row without it is could-not-check on the surplus class, not a pass. Built 2026-12-07 from the tree at the commit that merged wB-edges-004, which is where part 4's 354 row-editions got their token list and showed what the shape should be.",
+ "totals": {
+  "row_editions_with_a_read_block": 12497,
+  "with_token_list": 1106,
+  "without_token_list": 11391
+ },
+ "parts_full": {
+  "7": [
+   "spans_003.json"
+  ],
+  "8": [
+   "spans_003.json",
+   "spans_004.json"
+  ],
+  "9": [
+   "spans_004.json"
+  ],
+  "10": [
+   "spans_004.json"
+  ],
+  "50": [
+   "spans_036.json",
+   "spans_037_part50.json"
+  ]
+ },
+ "parts_partial": {
+  "6": {
+   "rows": 132,
+   "with_tokens": 128
+  },
+  "11": {
+   "rows": 128,
+   "with_tokens": 122
+  },
+  "None": {
+   "rows": 668,
+   "with_tokens": 2
+  },
+  "66": {
+   "rows": 446,
+   "with_tokens": 16
+  }
+ },
+ "parts_none": {
+  "1": 158,
+  "2": 122,
+  "3": 122,
+  "4": 104,
+  "5": 78,
+  "12": 90,
+  "13": 116,
+  "14": 138,
+  "15": 124,
+  "16": 120,
+  "17": 140,
+  "18": 152,
+  "19": 102,
+  "20": 10,
+  "21": 130,
+  "22": 118,
+  "23": 142,
+  "24": 128,
+  "25": 142,
+  "26": 142,
+  "27": 138,
+  "28": 88,
+  "30": 142,
+  "31": 146,
+  "32": 180,
+  "33": 144,
+  "34": 218,
+  "35": 238,
+  "36": 208,
+  "37": 176,
+  "38": 166,
+  "39": 224,
+  "40": 104,
+  "41": 240,
+  "42": 382,
+  "43": 172,
+  "44": 138,
+  "45": 142,
+  "46": 174,
+  "47": 150,
+  "48": 150,
+  "49": 154,
+  "51": 142,
+  "52": 182,
+  "53": 144,
+  "54": 158,
+  "55": 186,
+  "56": 268,
+  "57": 150,
+  "58": 114,
+  "59": 314,
+  "60": 348,
+  "61": 92,
+  "62": 106,
+  "63": 144,
+  "64": 218,
+  "65": 349,
+  "67": 580,
+  "68": 538
+ },
+ "rows_unattributed_to_a_part": 668,
+ "stored_reads": "work/read_*.json hold edge summaries - duration, last_word_end, tail_gap, extra/missing head and tail counts, class - and no token list. So no part on this box can have its tokens regenerated from a stored read: the reads that carried word lists happened on lanes' boxes and the tree kept the summary. wM's juz-30 payload likewise carries heard counts and first/last tokens, not the list."
+}
