@@ -29,7 +29,7 @@
    "last_speech": 110.91
   },
   "flagged_note": "the whole-file read runs 4 words long",
-  "verdict": "clean: opens on the ayah first word, ends on its last, windowed count +1 against 78 tokens"
+  "verdict": "cleared: opens on the ayah first word and ends on its last; counted from the windowed transcript at +1 against 78 tokens, with both whole-file reads recorded as rejected"
  },
  "files": [
   {
@@ -46,7 +46,45 @@
     "heard_words": 79,
     "want_tokens": 78,
     "diff": 1
+   },
+   "read_counts": {
+    "128": {
+     "heard_words": 79,
+     "expected_tokens": 78,
+     "diff": 1,
+     "chunked": true,
+     "tail_gap": -0.09,
+     "verdict": "cleared",
+     "note": "counted from the WINDOWED transcript (7 windows of 18 s, 1 s overlap, longest-overlap merge), 79 words against 78 expected. Rejected: whole-file 128k 82 (+4, two phrases duplicated) and whole-file 64k 68 (-10, interior run dropped)."
+    }
    }
   }
- ]
+ ],
+ "count": {
+  "transcript": "windowed",
+  "heard_words": 79,
+  "expected_tokens": 78,
+  "diff": 1,
+  "why": "the windowed transcript is the one that carries the ayah in order in both editions; the two whole-file reads are the corrupted ones and are recorded below as rejected alternatives, not averaged and not replaced by whichever sits closer to 78",
+  "rejected": {
+   "whole_file_128k": {
+    "words": 82,
+    "diff": 4,
+    "failure": "the whole-file read duplicated two phrases, ليستيقنا الذين أوتوا الكتاب and ولا يرتاب الذين أوتوا الكتاب والمؤمنون, so it runs long"
+   },
+   "whole_file_64k": {
+    "words": 68,
+    "diff": -10,
+    "failure": "the whole-file read dropped an interior run, وما تقدموا لأنفسكم من خير تجدوه عند الله هو خيرا وأعظم أجرا, while keeping both edges, so it runs short"
+   }
+  },
+  "windowed_detail": {
+   "windows": 7,
+   "window_s": 18,
+   "overlap_s": 1.0,
+   "merge": "longest-overlap",
+   "covered_to": 111.0,
+   "last_speech": 110.91
+  }
+ }
 }
