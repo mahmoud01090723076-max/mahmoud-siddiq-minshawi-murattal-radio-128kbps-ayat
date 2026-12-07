@@ -1304,7 +1304,7 @@
     "br": "64000",
     "samples": 1980531,
     "delta": 0,
-    "read_words": 51,
+    "read_words": 29,
     "expected_tokens": 30
    },
    "read_counts": {
@@ -1320,15 +1320,16 @@
      "note": ""
     },
     "64": {
-     "heard_words": 51,
+     "heard_words": 29,
      "expected_tokens": 30,
-     "diff": 21,
+     "diff": -1,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py own reader, whole-file pass for every file: faster-whisper small int8, transcript stored in full",
+     "tail_gap": 0.95,
+     "instrument": "readcheck.py read_file re-read whole-file (faster-whisper small int8) plus segblocks 10 ms envelope at -45 dB for the blocks",
      "transcript": "whole-file",
-     "verdict": "unsettled",
-     "note": "named pair: word 1 heard 'أولم' against reference 'اولم'; last word 'قبلهم' against reference 'واق'"
+     "verdict": "cleared",
+     "note": "re-read: the recorded 51-word transcript does not reproduce and holds no repetition. A fresh whole-file read of the 64 edition gives 29 tokens against 30 expected (diff -1: \"كانوا هم أشد\" heard as \"كانوا أشد\"), opening on \"أولم يسيروا في الأرض فينظروا كيف كان عاقبة\" and closing on the ayah's own last word (\"من واقع\" for \"من واق\"). No repeated 6-, 5-, 4- or 3-gram exists in that transcript, so there is no repeat to name: the 51 was a one-off reader fault, not a property of the audio. The audio itself was measured by wD and re-measured here: 44.910 s, three speech blocks at 0.85-14.25, 16.13-30.05 and 32.71-43.96, total speech 38.57 s, last speech ending 43.96 with 0.95 s of tail silence, and the 128k file of the same span measures the same three blocks to a hundredth. 38.57 s of speech cannot hold 51 words at this surah's rate, which is the independent argument that the count was wrong.",
+     "heard_text": "اولم يسيروا في الارض فينظروا كيف كان عاقبه الذين كانوا من قبلهم كانوا اشد منهم قوه واثارا في الارض فاخذهم الله بذنوبهم وما كان لهم من الله من واقع"
     }
    },
    "part": 53,
