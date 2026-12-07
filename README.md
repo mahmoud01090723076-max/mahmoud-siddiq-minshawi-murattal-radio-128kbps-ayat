@@ -843,7 +843,7 @@ Read this before writing a table.
     shape in 050015, هل for أفعيينا, windowed it over 0 to 6 s, heard افعينا with the next two words in
     order and cleared it, so the class is confirmed in two surahs by two readers.
 
-128. A reference file is an instrument, and an instrument without a hash is a rumour. The reference this tree
+128. A reference file is an instrument and an instrument without a hash is a rumour. The reference this tree
     grades against is tools/text_tokens.json at 987,774 bytes, sha256
     8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c, generated with --dagger-alif so the
     superscript alef is a plain alef. The same generator run without that flag writes 645,716 bytes at
