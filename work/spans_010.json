@@ -2918,12 +2918,12 @@
      "exp_last": "تؤفكون",
      "ok_last": true,
      "chunked": false,
-     "tail_gap": -0.34,
+     "tail_gap": 0.4,
      "n": 11,
      "expected": 17,
      "diff": -6,
-     "instrument": "whole-file readcheck pass: faster-whisper small (asrblock.ASR), whole-file transcript, token list kept in full; these records were produced in the run that cut surah 010 and were never committed with the table",
-     "transcript": "whole-file",
+     "instrument": "tools/readcheck.py read_file (repo reader; faster-whisper 1.2.1, ctranslate2 4.9.2, model Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, language ar); whole-file pass",
+     "transcript": "whole-file pass",
      "source": "/home/sandbox/work/p23/read_128.jsonl",
      "verdict": "cleared",
      "note": "128k read: count -6 (n 11 vs expected 17); the ayah repeats \"قل الله يبدؤا الخلق ثم يعيده\" and both the whole-file read and a fresh master-window read of the same span collapsed it, so the shortfall is the reader's, not the file's: the file is the master span to within 34 samples and its 24.59 s at this surah's pace holds all seventeen tokens; count -6 is the collapsed repeat; named pair, master window",
@@ -2933,7 +2933,26 @@
       ],
       "where": "in the ayah text, not in the transcript",
       "basis": "the ayah repeats this and the audio holds all 17 tokens in 24.59 s; both the whole-file read and a master-window read collapsed the repeat, so the deficit is the reader"
-     }
+     },
+     "heard_words": 11,
+     "expected_tokens": 17,
+     "dur": 24.59,
+     "tokens": [
+      "قل",
+      "هل",
+      "من",
+      "شركائكم",
+      "من",
+      "يبدا",
+      "الخلق",
+      "ثم",
+      "يوعيده؟",
+      "فانا",
+      "تؤفكون"
+     ],
+     "tokens_dropped": 0,
+     "counted": "whole",
+     "instrument_previous": "whole-file readcheck pass: faster-whisper small (asrblock.ASR), whole-file transcript, token list kept in full; these records were produced in the run that cut surah 010 and were never committed with the table"
     },
     "64": {
      "read": true,
@@ -2947,12 +2966,12 @@
      "exp_last": "تؤفكون",
      "ok_last": true,
      "chunked": false,
-     "tail_gap": -0.34,
+     "tail_gap": 0.42,
      "n": 11,
      "expected": 17,
      "diff": -6,
-     "instrument": "whole-file readcheck pass: faster-whisper small (asrblock.ASR), whole-file transcript, token list kept in full; these records were produced in the run that cut surah 010 and were never committed with the table",
-     "transcript": "whole-file",
+     "instrument": "tools/readcheck.py read_file (repo reader; faster-whisper 1.2.1, ctranslate2 4.9.2, model Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, language ar); whole-file pass",
+     "transcript": "whole-file pass",
      "source": "/home/sandbox/work/p23/read_64.jsonl",
      "verdict": "cleared",
      "note": "64k read: count -6 (n 11 vs expected 17); the ayah repeats \"قل الله يبدؤا الخلق ثم يعيده\" and both the whole-file read and a fresh master-window read of the same span collapsed it, so the shortfall is the reader's, not the file's: the file is the master span to within 34 samples and its 24.59 s at this surah's pace holds all seventeen tokens; count -6 is the collapsed repeat; named pair, master window",
@@ -2962,7 +2981,26 @@
       ],
       "where": "in the ayah text, not in the transcript",
       "basis": "the ayah repeats this and the audio holds all 17 tokens in 24.59 s; both the whole-file read and a master-window read collapsed the repeat, so the deficit is the reader"
-     }
+     },
+     "heard_words": 11,
+     "expected_tokens": 17,
+     "dur": 24.59,
+     "tokens": [
+      "قل",
+      "هل",
+      "من",
+      "شركائكم",
+      "من",
+      "يبدا",
+      "الخلق",
+      "ثم",
+      "يوعيده؟",
+      "فانا",
+      "تؤفكون"
+     ],
+     "tokens_dropped": 0,
+     "counted": "whole",
+     "instrument_previous": "whole-file readcheck pass: faster-whisper small (asrblock.ASR), whole-file transcript, token list kept in full; these records were produced in the run that cut surah 010 and were never committed with the table"
     }
    }
   },
