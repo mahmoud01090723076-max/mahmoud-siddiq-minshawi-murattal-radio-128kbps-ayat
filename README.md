@@ -856,4 +856,5 @@ Read this before writing a table.
     moved or missing word: the word absent here and present at the head of the next file, allowing that head to
     be a recognised split of its own first word. A reader who runs only the seam test will clear 007092, because
     ten seconds of audio are absent from both files and there is nothing at the neighbour's head to find; a
-    reader who runs only durations will clear every wrong word. Run both before a row is called sound.
+    reader who runs only durations will clear every wrong word. The two cover different failure classes: a block
+    is not verified until both have run, and neither result implies the other.
