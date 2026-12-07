@@ -25,6 +25,13 @@ print('TABLE AT %s Africa/Cairo, tree at HEAD %s.' % (
 print('Every section below describes that commit and no other. If a merge landed after that sha was')
 print('read, the numbers in the later sections belong to the newer tree, which is what the sha is for.')
 print()
+print()
+print('0. ARE THE TWO EDITIONS TWO ENCODES? (tools/edition_indep.py, run over the whole build)')
+import subprocess as _sp
+_ei = _sp.run(['python3', 'tools/edition_indep.py'], capture_output=True, text=True).stdout.strip().splitlines()
+for _l in _ei:
+    print('   ' + _l)
+print()
 print('1. REMOTE MAIN, from git ls-remote (this clone: %s)' % sh('git rev-parse --short HEAD'))
 for name, repo in (('128k', 'mahmoud-siddiq-minshawi-murattal-radio-128kbps-ayat'),
                    ('64k', 'mahmoud-siddiq-minshawi-murattal-radio-64kbps-ayat')):
