@@ -1034,3 +1034,90 @@ compare the values on the keys the two share. Report the added keys as a set, be
 is a measurement and a missing key is a defect. The line test still stands for audio and for a file
 that is only appended to; it is the wrong instrument for a rewritten table, and it has now produced
 a false alarm twice in one night.
+
+## The read record has one schema, and it is per row
+
+Three branches arrived in one night with three different read records: 003 nested a per-edition read
+inside each row, 023 shipped a bare count table with no verdict field at all, and 017 put a single
+top-level block with a list of flagged files. All three were defensible and none of them could be
+checked against another. So the record is now a spec, and this is it.
+
+Every span row carries, for every file:
+
+    file, ayah, part, ref, start_s, end_s, duration_s
+
+and, per edition, a nested read object:
+
+    read: { n, expected, diff, chunked, tail_gap, verdict, note }
+
+`verdict` is one of `clean`, `cleared`, `stands`. `note` is required whenever `diff` is non-zero or
+the file was flagged for any other reason, and it says what was heard and which instrument settled
+it. A row with a non-zero diff and no note fails the gate, whatever the file's audio is like: the
+audio can be perfect and the record still fails, because the next reader cannot tell a cleared flag
+from an unexamined one.
+
+Named against this spec, as written:
+
+- 003 has eight flagged rows with no note: 003034, 003043, 003069, 003125, 003129, 003131, 003158,
+  003186. 003073 and 003144 do carry a note, inside the read object, so they comply.
+- 023 has no `verdict` field and no note anywhere in work/read_023.json; 18 rows in 128k and 19 in
+  64k carry a non-zero diff with nothing said about them.
+- 017 has no per-row read at all; its read block is one object at the top of the file.
+
+## start_s and end_s are master seconds
+
+Hard requirement. 017's table resets to zero at the first delivered file of each part, because the
+cut run did not persist its cut points; its own timeline_note says so. The boundaries may well be
+right, but a table that cannot be placed in the master cannot be checked against the master, and
+being checkable against the master is the only reason the table is in the repo. A spans file whose
+seconds are part-local is a record of a cut, not of a cut point.
+
+017 is the one that needs its cut points recovered.
+
+## A flag cleared by the instrument that raised it
+
+003186 was reported as a repeat, extra_tail 65, count +8. It is not a repeat. The whole-file pass
+stopped at 20.0 s, 10.54 s short of the file's end, and when it chunked it read 24 tokens in ayah
+order ending عزم الأمور against 24 expected, with no clause heard twice. The +8 came from the pass,
+not the audio.
+
+040061's 64k minus 11 was a whole-file decode that stopped after nine tokens. 040021's 64k plus 21
+was an ASR loop inside the whole decode, while the 128k read of the same audio returned exactly 30
+tokens.
+
+That is a class, and it is worse than an unadjudicated flag: a wrong reason survives review in a way
+a blank one does not. Two rules come out of it.
+
+When one edition flags a file and the other does not, treat the disagreement as a fact about the
+instrument before treating it as a fact about the audio. The two editions carry the same audio; a
+reader that disagrees with itself has told you which side to doubt.
+
+And a flag may only be cleared by a read that can see the thing the flag was raised about. A
+whole-file pass that truncates cannot clear a count, and a chunked pass cannot be cited for a
+repeat unless the chunk boundary is shorter than the repeat.
+
+## The duration check is an accepted instrument
+
+Decoded sample count per file against that file's own plan span, both editions, reported as the
+worst absolute delta and the count beyond 48 samples. On 014, 015 and 016 that was 53, 100 and 129
+files with worst deltas of 43, 2 and 43 samples and nothing beyond 48, in either edition.
+
+It settles one question and only one: if every file carries exactly the audio the plan specifies,
+an over-report cannot be in the audio, so the count's over-report class is closed for that surah
+without a second full read. It does not separate recogniser splitting from real excess words, and
+it must not be reported as if it did; the note says which question it answered.
+
+## A verified merge commit is allowed
+
+Fast-forward-only was never about linear history. It was about a diff someone can verify. A merge
+commit that passes all three of these gives the same guarantee:
+
+- against the pre-merge tip, the merge is additions only;
+- blob hashes of the files the branch did not touch are unchanged across the merge;
+- canon_count is clean after it, apart from a declared partial.
+
+It is bounded. It is for a branch that is one commit behind with a disjoint set of files, which is
+what a merge produces when two workers land in the same hour. It is not for a branch that predates a
+measurement it does not carry: wJ-040 was branched before the 014-016 duration record landed, and
+merging it as it stands would revert the three duration_check blocks, so it goes back for a rebase.
+One commit behind with disjoint files, or a rebase; there is no third option.
