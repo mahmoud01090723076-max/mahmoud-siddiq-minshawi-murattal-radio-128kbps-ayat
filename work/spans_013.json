@@ -2284,46 +2284,60 @@
    "samples_48000": 965280,
    "read": {
     "128": {
-     "read": true,
-     "audio_bit_rate": "128000",
-     "audio_sr": "44100",
-     "audio_ch": 2,
-     "first": "الذين",
-     "exp_first": "الذين",
-     "ok_first": true,
-     "last": "القلوب",
-     "exp_last": "القلوب",
-     "ok_last": true,
-     "chunked": false,
-     "tail_gap": -0.22,
-     "n": 8,
-     "expected": 11,
+     "heard_words": 8,
+     "expected_tokens": 11,
      "diff": -3,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
+     "chunked": false,
+     "counted": "whole",
+     "tail_gap": 0.08,
+     "first_heard": "الذين",
+     "last_heard": "القلوب",
+     "first_expected": "الذين",
+     "last_expected": "القلوب",
+     "dur_s": 20.11,
+     "last_word_end_s": 19.5,
+     "instrument": "exit-20 re-read: tools/readcheck.py read_file (faster-whisper 1.2.1, ctranslate2 4.9.2, model Systran/faster-whisper-small int8 cpu, cpu_threads 4 pinned in tools/asrblock.py, language ar, vad_filter False); whole-file pass with the tail test and the count guard, windowed and then chunked when either trips",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count -3 (n 8 vs expected 11); the reader collapsed a run the ayah repeats: the text carries \"بذكر الله\" twice - \"الذين امنوا وتطمئن قلوبهم بذكر الله الا بذكر الله تطمئن القلوب\" - and the transcript carries it once, \"الذين امنوا وتطمئن قلوبهم بذكر الله تطمئن القلوب\". The shortfall is exactly the length of the second occurrence, الا بذكر الله, so it cannot be missing audio: the ayah reads complete without it and the words that remain are the ayah's own. Supporting, not load-bearing: the file is 20.11 s for 11 tokens, slow enough to hold all eleven; the repeat is what the other 1.2 s per token is doing; count -3; named pair, whole-file; heard in full: الذين امنوا وتطمئن قلوبهم بذكر الله تطمئن القلوب"
+     "tokens": [
+      "الذين",
+      "امنوا",
+      "وتطمئن",
+      "قلوبهم",
+      "بذكر",
+      "الله",
+      "تطمئن",
+      "القلوب"
+     ],
+     "note": "exit-20 re-read: 8 heard against 11 reference tokens (the row carried 8). Both long passes agree on the short count - whole-file 8 and a 30 s windowed pass 8 - and both stop after the run \"ألا بذكر الله\", which the reference has: the long-window reader drops it. A narrow window over that stretch hears 8-14 s: وهم بذكر الله ألا بذكر الله. Duration 20.110 s equals the plan span to 0.001 s, first word \"الذين\" and last word \"القلوب\" are the ayah's own, so the audio holds the ayah and the shortfall is the reader."
     },
     "64": {
-     "read": true,
-     "audio_bit_rate": "64000",
-     "audio_sr": "44100",
-     "audio_ch": 2,
-     "first": "الذين",
-     "exp_first": "الذين",
-     "ok_first": true,
-     "last": "القلوب",
-     "exp_last": "القلوب",
-     "ok_last": true,
-     "chunked": false,
-     "tail_gap": 0.08,
-     "n": 8,
-     "expected": 11,
+     "heard_words": 8,
+     "expected_tokens": 11,
      "diff": -3,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
+     "chunked": false,
+     "counted": "whole",
+     "tail_gap": 0.1,
+     "first_heard": "الذين",
+     "last_heard": "القلوب",
+     "first_expected": "الذين",
+     "last_expected": "القلوب",
+     "dur_s": 20.11,
+     "last_word_end_s": 19.48,
+     "instrument": "exit-20 re-read: tools/readcheck.py read_file (faster-whisper 1.2.1, ctranslate2 4.9.2, model Systran/faster-whisper-small int8 cpu, cpu_threads 4 pinned in tools/asrblock.py, language ar, vad_filter False); whole-file pass with the tail test and the count guard, windowed and then chunked when either trips",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count -3 (n 8 vs expected 11); the reader collapsed a run the ayah repeats: the text carries \"بذكر الله\" twice - \"الذين امنوا وتطمئن قلوبهم بذكر الله الا بذكر الله تطمئن القلوب\" - and the transcript carries it once, \"الذين امنوا وتطمئن قلوبهم بذكر الله تطمئن القلوب\". The shortfall is exactly the length of the second occurrence, الا بذكر الله, so it cannot be missing audio: the ayah reads complete without it and the words that remain are the ayah's own. Supporting, not load-bearing: the file is 20.11 s for 11 tokens, slow enough to hold all eleven; the repeat is what the other 1.2 s per token is doing; count -3; named pair, whole-file; heard in full: الذين امنوا وتطمئن قلوبهم بذكر الله تطمئن القلوب"
+     "tokens": [
+      "الذين",
+      "امنوا",
+      "وتطمئن",
+      "قلوبهم",
+      "بذكر",
+      "الله",
+      "تطمئن",
+      "القلوب"
+     ],
+     "note": "exit-20 re-read: 8 heard against 11 reference tokens (the row carried 8). Both long passes agree on the short count - whole-file 8 and a 30 s windowed pass 8 - and both stop after the run \"ألا بذكر الله\", which the reference has: the long-window reader drops it. A narrow window over that stretch hears 8-14 s: وهم بذكر الله ألا بذكر الله. Duration 20.110 s equals the plan span to 0.001 s, first word \"الذين\" and last word \"القلوب\" are the ayah's own, so the audio holds the ayah and the shortfall is the reader."
     }
    }
   },
@@ -3423,5 +3437,59 @@
    }
   }
  ],
- "edition_note": "The 64k edition of these 44 files was re-encoded from master_44100.wav at -b:a 64k -ar 44100 -ac 2 per row after the build-wide sha256 test found all 44 byte-for-byte identical to their 128k twins in the 64k repo (013000-013043). Boundaries did not move, so the 128k read stands, and the 64k side was re-read from the re-encoded files. All 44 rebuilt files verified at bit_rate 64000, 44100 Hz, 2 channels, sample count within 48 of plan (max delta 1), byte size about half the twin, and 0 of 44 hashed identical to the 128k twin. Each row records the measured bit_rate of the audio the recogniser was actually fed."
+ "edition_note": "The 64k edition of these 44 files was re-encoded from master_44100.wav at -b:a 64k -ar 44100 -ac 2 per row after the build-wide sha256 test found all 44 byte-for-byte identical to their 128k twins in the 64k repo (013000-013043). Boundaries did not move, so the 128k read stands, and the 64k side was re-read from the re-encoded files. All 44 rebuilt files verified at bit_rate 64000, 44100 Hz, 2 channels, sample count within 48 of plan (max delta 1), byte size about half the twin, and 0 of 44 hashed identical to the 128k twin. Each row records the measured bit_rate of the audio the recogniser was actually fed.",
+ "read_by_edition": {
+  "128": {
+   "edition": "128",
+   "files_read": 44,
+   "clean": 27,
+   "flagged": [
+    "013001.mp3",
+    "013006.mp3",
+    "013007.mp3",
+    "013011.mp3",
+    "013014.mp3",
+    "013016.mp3",
+    "013017.mp3",
+    "013018.mp3",
+    "013019.mp3",
+    "013022.mp3",
+    "013025.mp3",
+    "013027.mp3",
+    "013028.mp3",
+    "013031.mp3",
+    "013032.mp3",
+    "013037.mp3",
+    "013040.mp3"
+   ],
+   "chunked": 1,
+   "_derived": "recomputed from the rows by tools/spanwrite.py"
+  },
+  "64": {
+   "edition": "64",
+   "files_read": 44,
+   "clean": 27,
+   "flagged": [
+    "013001.mp3",
+    "013006.mp3",
+    "013007.mp3",
+    "013011.mp3",
+    "013014.mp3",
+    "013016.mp3",
+    "013017.mp3",
+    "013018.mp3",
+    "013019.mp3",
+    "013022.mp3",
+    "013025.mp3",
+    "013027.mp3",
+    "013028.mp3",
+    "013031.mp3",
+    "013032.mp3",
+    "013037.mp3",
+    "013040.mp3"
+   ],
+   "chunked": 0,
+   "_derived": "recomputed from the rows by tools/spanwrite.py"
+  }
+ }
 }
