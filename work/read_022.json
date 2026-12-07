@@ -1,6 +1,6 @@
 {
  "surah": "022",
- "edition": "128",
+ "edition": "64",
  "reader": "repo readcheck.read_file/last_speech (pipeline 09b3ba5) via wrapper adding first/last-word match and word counts",
  "time_base": "start_s/end_s are seconds on the named master (ref), the master of the row's part; they do not reset per file",
  "clearance_shoulder": {
@@ -39,21 +39,28 @@
    "duration_s": 5.9,
    "read": {
     "n": 4,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 4 against 4 reference tokens (diff +0); named pair: first word heard \"بسم\" against reference \"بسم\", last word heard \"الرحيم\" against reference \"الرحيم\"; named pair, same spelling; whole-file pass",
     "heard_words": 4,
     "expected": 4,
     "expected_tokens": 4,
     "diff": 0,
     "chunked": false,
-    "tail_gap": 0.43,
+    "tail_gap": -0.57,
     "first": "بسم",
     "exp_first": "بسم",
     "last": "الرحيم",
     "exp_last": "الرحيم",
+    "verdict": "clean",
+    "note": "count 4 against 4 reference tokens (diff +0); named pair: first word heard \"بسم\" against reference \"بسم\", last word heard \"الرحيم\" against reference \"الرحيم\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 4,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -66,9 +73,6 @@
    "duration_s": 14.235,
    "read": {
     "n": 10,
-    "verdict": "cleared",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 10 against 9 reference tokens (diff +1), inside the -1..+4 shoulder; named pair: first word heard \"يا\" against reference \"يايها\", last word heard \"عظيم\" against reference \"عظيم\"; orthographic variant only, the heard spelling and the reference word share the same consonant skeleton; whole-file pass",
     "heard_words": 10,
     "expected": 9,
     "expected_tokens": 9,
@@ -79,10 +83,18 @@
     "exp_first": "يايها",
     "last": "عظيم",
     "exp_last": "عظيم",
+    "verdict": "cleared",
+    "note": "count 10 against 9 reference tokens (diff +1), inside the -1..+4 shoulder; named pair: first word heard \"يا\" against reference \"يايها\", last word heard \"عظيم\" against reference \"عظيم\"; orthographic variant only, the heard spelling and the reference word share the same consonant skeleton; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
     "per_row_read": true,
-    "edition_block_verdict": "clean",
-    "verdict_change": "the edition block said clean for this file; the per-row count and pair say cleared"
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 10,
+     "verdict": "cleared",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -95,9 +107,6 @@
    "duration_s": 30.52,
    "read": {
     "n": 21,
-    "verdict": "cleared",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 21 against 22 reference tokens (diff -1), inside the -1..+4 shoulder; named pair: first word heard \"يوم\" against reference \"يوم\", last word heard \"شديد\" against reference \"شديد\"; named pair, same spelling; whole-file pass",
     "heard_words": 21,
     "expected": 22,
     "expected_tokens": 22,
@@ -108,10 +117,18 @@
     "exp_first": "يوم",
     "last": "شديد",
     "exp_last": "شديد",
+    "verdict": "cleared",
+    "note": "count 21 against 22 reference tokens (diff -1), inside the -1..+4 shoulder; named pair: first word heard \"يوم\" against reference \"يوم\", last word heard \"شديد\" against reference \"شديد\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
     "per_row_read": true,
-    "edition_block_verdict": "clean",
-    "verdict_change": "the edition block said clean for this file; the per-row count and pair say cleared"
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 21,
+     "verdict": "cleared",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -124,21 +141,28 @@
    "duration_s": 16.825,
    "read": {
     "n": 12,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 12 against 12 reference tokens (diff +0); named pair: first word heard \"ومن\" against reference \"ومن\", last word heard \"مريد\" against reference \"مريد\"; named pair, same spelling; whole-file pass",
     "heard_words": 12,
     "expected": 12,
     "expected_tokens": 12,
     "diff": 0,
     "chunked": false,
-    "tail_gap": 0.12,
+    "tail_gap": -0.08,
     "first": "ومن",
     "exp_first": "ومن",
     "last": "مريد",
     "exp_last": "مريد",
+    "verdict": "clean",
+    "note": "count 12 against 12 reference tokens (diff +0); named pair: first word heard \"ومن\" against reference \"ومن\", last word heard \"مريد\" against reference \"مريد\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 12,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -151,21 +175,28 @@
    "duration_s": 17.365,
    "read": {
     "n": 11,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 11 against 11 reference tokens (diff +0); named pair: first word heard \"كتب\" against reference \"كتب\", last word heard \"السعير\" against reference \"السعير\"; named pair, same spelling; whole-file pass",
     "heard_words": 11,
     "expected": 11,
     "expected_tokens": 11,
     "diff": 0,
     "chunked": false,
-    "tail_gap": -0.2,
+    "tail_gap": -0.4,
     "first": "كتب",
     "exp_first": "كتب",
     "last": "السعير",
     "exp_last": "السعير",
+    "verdict": "clean",
+    "note": "count 11 against 11 reference tokens (diff +0); named pair: first word heard \"كتب\" against reference \"كتب\", last word heard \"السعير\" against reference \"السعير\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 11,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -177,194 +208,32 @@
    "end_s": 1215.245,
    "duration_s": 131.875,
    "read": {
-    "n": 74,
-    "verdict": "cleared",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "windowed re-read at 5 s steps across the file (windows in the row): the ayah is heard end to end, \"يا ايها الناس\" at 0 s to \"من كل زوج بهيج\" at 130 s, and the audio repeats three phrases, each heard twice: \"فانا خلقناكم\" at 10 s and again at 15 s, \"ثم نخرجكم طفلا\" at 60 s and again at 65 s, and \"فاذا انزلنا عليها ماء\" at 100 s and again at 115 s. The +5 is broadcast repeats and stays as broadcast.",
-    "heard_words": 74,
+    "n": 77,
+    "heard_words": 77,
     "expected": 69,
     "expected_tokens": 69,
-    "diff": 5,
+    "diff": 8,
     "chunked": false,
     "tail_gap": -0.11,
     "first": "يا",
     "exp_first": "يايها",
     "last": "بهج",
     "exp_last": "بهيج",
+    "verdict": "cleared",
+    "note": "count 77 against 69 reference tokens (diff +8) from the whole-file pass; settled on a windowed read, 27 windows of 5 s from 0.00 to 131.88 s (run rc022_64w, intra_threads 1); the ayah is heard end to end and the extra tokens are the reciter's repeats: \"فانا خلقناكم\" at 10.00-15.00 and 15.00-20.00; \"ثم من علقه\" at 25.00-30.00 and 30.00-35.00; \"ثم نخرجكم طفلا\" at 60.00-65.00 and 65.00-70.00; \"فاذا انزلنا عليها الماء\" at 100.00-105.00 and 115.00-120.00; closing \"باتت من كل زوج ... اهيييج\" heard at 125.00-131.88 against the reference closing \"من كل زوج بهيج\"; the repeat stays as broadcast, no cut changed",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
     "per_row_read": true,
-    "edition_block_verdict": "clean",
-    "verdict_change": "the edition block said clean for this file; the per-row count and pair say unsettled",
-    "windowed_read": {
-     "why": "count outside the -1..+4 shoulder",
-     "windows": [
-      {
-       "t0": 0.0,
-       "t1": 5.0,
-       "n": 4,
-       "text": "يا ايها الناس وان"
-      },
-      {
-       "t0": 5.0,
-       "t1": 10.0,
-       "n": 5,
-       "text": "كنتم في ريب من ال.."
-      },
-      {
-       "t0": 10.0,
-       "t1": 15.0,
-       "n": 3,
-       "text": "بعثي فانا خلقناكم"
-      },
-      {
-       "t0": 15.0,
-       "t1": 20.0,
-       "n": 2,
-       "text": "فانا خلقناكم"
-      },
-      {
-       "t0": 20.0,
-       "t1": 25.0,
-       "n": 4,
-       "text": "من تراب ثم من"
-      },
-      {
-       "t0": 25.0,
-       "t1": 30.0,
-       "n": 4,
-       "text": "نطفه ثم من علقه"
-      },
-      {
-       "t0": 30.0,
-       "t1": 35.0,
-       "n": 4,
-       "text": "ثم من علقه ثم"
-      },
-      {
-       "t0": 35.0,
-       "t1": 40.0,
-       "n": 3,
-       "text": "من مضغه مخلقه"
-      },
-      {
-       "t0": 40.0,
-       "t1": 45.0,
-       "n": 3,
-       "text": "وغير مخلقه لن"
-      },
-      {
-       "t0": 45.0,
-       "t1": 50.0,
-       "n": 4,
-       "text": "وبين لكم ونقر في"
-      },
-      {
-       "t0": 50.0,
-       "t1": 55.0,
-       "n": 3,
-       "text": "الارحام ما نجا"
-      },
-      {
-       "t0": 55.0,
-       "t1": 60.0,
-       "n": 4,
-       "text": "الي اجل مسمي ثم"
-      },
-      {
-       "t0": 60.0,
-       "t1": 65.0,
-       "n": 3,
-       "text": "ثم نخرجكم طفلا"
-      },
-      {
-       "t0": 65.0,
-       "t1": 70.0,
-       "n": 3,
-       "text": "ثم نخرجكم طفلا"
-      },
-      {
-       "t0": 70.0,
-       "t1": 75.0,
-       "n": 3,
-       "text": "ثم لتبلغ اشدكم"
-      },
-      {
-       "t0": 75.0,
-       "t1": 80.0,
-       "n": 3,
-       "text": "ومنكم مي يتوي"
-      },
-      {
-       "t0": 80.0,
-       "t1": 85.0,
-       "n": 3,
-       "text": "وفه ومنكم مي..."
-      },
-      {
-       "t0": 85.0,
-       "t1": 90.0,
-       "n": 5,
-       "text": "من يرد الي ارض للعمر"
-      },
-      {
-       "t0": 90.0,
-       "t1": 95.0,
-       "n": 6,
-       "text": "لكي لا يعلم من بعد العل"
-      },
-      {
-       "t0": 95.0,
-       "t1": 100.0,
-       "n": 2,
-       "text": "المشيئه وتري"
-      },
-      {
-       "t0": 100.0,
-       "t1": 105.0,
-       "n": 4,
-       "text": "الارض هامده فاذا ان"
-      },
-      {
-       "t0": 105.0,
-       "t1": 110.0,
-       "n": 3,
-       "text": "زلنا عليها الما"
-      },
-      {
-       "t0": 110.0,
-       "t1": 115.0,
-       "n": 3,
-       "text": "انتزت ورابت فاذا"
-      },
-      {
-       "t0": 115.0,
-       "t1": 120.0,
-       "n": 4,
-       "text": "لا ازلنا عليها الما"
-      },
-      {
-       "t0": 120.0,
-       "t1": 125.0,
-       "n": 3,
-       "text": "اهتزت وربت وان"
-      },
-      {
-       "t0": 125.0,
-       "t1": 130.0,
-       "n": 5,
-       "text": "باتت من كل زوجي ب.."
-      },
-      {
-       "t0": 130.0,
-       "t1": 131.88,
-       "n": 1,
-       "text": "اهيج"
-      }
-     ]
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 74,
+     "verdict": "unsettled",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
     },
     "window_settlement": {
-     "run": "rc022_128w",
-     "edition": "128",
+     "run": "rc022_64w",
+     "edition": "64",
      "windows": [
       [
        0.0,
@@ -515,9 +384,6 @@
    "duration_s": 18.66,
    "read": {
     "n": 13,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 13 against 13 reference tokens (diff +0); named pair: first word heard \"ذلك\" against reference \"ذلك\", last word heard \"قدير\" against reference \"قدير\"; named pair, same spelling; whole-file pass",
     "heard_words": 13,
     "expected": 13,
     "expected_tokens": 13,
@@ -528,8 +394,18 @@
     "exp_first": "ذلك",
     "last": "قدير",
     "exp_last": "قدير",
+    "verdict": "clean",
+    "note": "count 13 against 13 reference tokens (diff +0); named pair: first word heard \"ذلك\" against reference \"ذلك\", last word heard \"قدير\" against reference \"قدير\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 13,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -542,9 +418,6 @@
    "duration_s": 16.22,
    "read": {
     "n": 12,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 12 against 12 reference tokens (diff +0); named pair: first word heard \"وان\" against reference \"وان\", last word heard \"القبور\" against reference \"القبور\"; named pair, same spelling; whole-file pass",
     "heard_words": 12,
     "expected": 12,
     "expected_tokens": 12,
@@ -555,8 +428,18 @@
     "exp_first": "وان",
     "last": "القبور",
     "exp_last": "القبور",
+    "verdict": "clean",
+    "note": "count 12 against 12 reference tokens (diff +0); named pair: first word heard \"وان\" against reference \"وان\", last word heard \"القبور\" against reference \"القبور\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 12,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -569,9 +452,6 @@
    "duration_s": 16.61,
    "read": {
     "n": 13,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 13 against 13 reference tokens (diff +0); named pair: first word heard \"ومن\" against reference \"ومن\", last word heard \"منير\" against reference \"منير\"; named pair, same spelling; whole-file pass",
     "heard_words": 13,
     "expected": 13,
     "expected_tokens": 13,
@@ -582,8 +462,18 @@
     "exp_first": "ومن",
     "last": "منير",
     "exp_last": "منير",
+    "verdict": "clean",
+    "note": "count 13 against 13 reference tokens (diff +0); named pair: first word heard \"ومن\" against reference \"ومن\", last word heard \"منير\" against reference \"منير\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 13,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -596,9 +486,6 @@
    "duration_s": 20.92,
    "read": {
     "n": 16,
-    "verdict": "cleared",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 16 against 15 reference tokens (diff +1), inside the -1..+4 shoulder; named pair: first word heard \"ثاني\" against reference \"ثاني\", last word heard \"الحريق\" against reference \"الحريق\"; named pair, same spelling; whole-file pass",
     "heard_words": 16,
     "expected": 15,
     "expected_tokens": 15,
@@ -609,10 +496,18 @@
     "exp_first": "ثاني",
     "last": "الحريق",
     "exp_last": "الحريق",
+    "verdict": "cleared",
+    "note": "count 16 against 15 reference tokens (diff +1), inside the -1..+4 shoulder; named pair: first word heard \"ثاني\" against reference \"ثاني\", last word heard \"الحريق\" against reference \"الحريق\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
     "per_row_read": true,
-    "edition_block_verdict": "clean",
-    "verdict_change": "the edition block said clean for this file; the per-row count and pair say cleared"
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 16,
+     "verdict": "cleared",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -625,9 +520,6 @@
    "duration_s": 13.765,
    "read": {
     "n": 9,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 9 against 9 reference tokens (diff +0); named pair: first word heard \"ذلك\" against reference \"ذلك\", last word heard \"للعبيد\" against reference \"للعبيد\"; named pair, same spelling; whole-file pass",
     "heard_words": 9,
     "expected": 9,
     "expected_tokens": 9,
@@ -638,8 +530,18 @@
     "exp_first": "ذلك",
     "last": "للعبيد",
     "exp_last": "للعبيد",
+    "verdict": "clean",
+    "note": "count 9 against 9 reference tokens (diff +0); named pair: first word heard \"ذلك\" against reference \"ذلك\", last word heard \"للعبيد\" against reference \"للعبيد\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 9,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -652,23 +554,28 @@
    "duration_s": 35.205,
    "read": {
     "n": 26,
-    "verdict": "cleared",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 26 against 25 reference tokens (diff +1), inside the -1..+4 shoulder; named pair: first word heard \"ومن\" against reference \"ومن\", last word heard \"المبين\" against reference \"المبين\"; named pair, same spelling; whole-file pass",
     "heard_words": 26,
     "expected": 25,
     "expected_tokens": 25,
     "diff": 1,
     "chunked": false,
-    "tail_gap": -0.32,
+    "tail_gap": -0.3,
     "first": "ومن",
     "exp_first": "ومن",
     "last": "المبين",
     "exp_last": "المبين",
+    "verdict": "cleared",
+    "note": "count 26 against 25 reference tokens (diff +1), inside the -1..+4 shoulder; named pair: first word heard \"ومن\" against reference \"ومن\", last word heard \"المبين\" against reference \"المبين\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
     "per_row_read": true,
-    "edition_block_verdict": "clean",
-    "verdict_change": "the edition block said clean for this file; the per-row count and pair say cleared"
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 26,
+     "verdict": "cleared",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -681,9 +588,6 @@
    "duration_s": 17.935,
    "read": {
     "n": 14,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 14 against 14 reference tokens (diff +0); named pair: first word heard \"يدعو\" against reference \"يدعوا\", last word heard \"البعيد\" against reference \"البعيد\"; orthographic variant only, the heard spelling and the reference word share the same consonant skeleton; whole-file pass",
     "heard_words": 14,
     "expected": 14,
     "expected_tokens": 14,
@@ -694,8 +598,18 @@
     "exp_first": "يدعوا",
     "last": "البعيد",
     "exp_last": "البعيد",
+    "verdict": "clean",
+    "note": "count 14 against 14 reference tokens (diff +0); named pair: first word heard \"يدعو\" against reference \"يدعوا\", last word heard \"البعيد\" against reference \"البعيد\"; orthographic variant only, the heard spelling and the reference word share the same consonant skeleton; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 14,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -707,24 +621,29 @@
    "end_s": 1369.53,
    "duration_s": 14.97,
    "read": {
-    "chunked": false,
-    "tail_gap": -0.45,
+    "n": 10,
     "heard_words": 10,
+    "expected": 10,
     "expected_tokens": 10,
     "diff": 0,
-    "verdict": "clean",
-    "note": "count 10 against 10 reference tokens (diff +0); named pair: first word heard \"يدعون\" against reference \"يدعوا\", last word heard \"العشير\" against reference \"العشير\"; phrase test: the ayah's own 4 opening word(s) \"يدعوا لمن ضره اقرب\" and its own 4 closing word(s) \"لبئس المولي ولبئس العشير\" are both present in the file's own head and tail on the consonant skeleton; one letter of slack on the head; whole-file pass",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "transcript": "whole-file",
-    "n": 10,
-    "expected": 10,
-    "first": "يدعون",
+    "chunked": false,
+    "tail_gap": -0.45,
+    "first": "يدعو",
     "exp_first": "يدعوا",
     "last": "العشير",
     "exp_last": "العشير",
+    "verdict": "clean",
+    "note": "count 10 against 10 reference tokens (diff +0); named pair: first word heard \"يدعو\" against reference \"يدعوا\", last word heard \"العشير\" against reference \"العشير\"; orthographic variant only, the heard spelling and the reference word share the same consonant skeleton; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
+    "transcript": "whole-file",
     "per_row_read": true,
-    "edition_block_verdict": "unexamined",
-    "verdict_change": "the edition block said unexamined for this file; the per-row count and pair say clean"
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 10,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -737,21 +656,28 @@
    "duration_s": 26.095,
    "read": {
     "n": 17,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 17 against 17 reference tokens (diff +0); named pair: first word heard \"ان\" against reference \"ان\", last word heard \"يريد\" against reference \"يريد\"; named pair, same spelling; whole-file pass",
     "heard_words": 17,
     "expected": 17,
     "expected_tokens": 17,
     "diff": 0,
     "chunked": false,
-    "tail_gap": 0.16,
+    "tail_gap": -0.84,
     "first": "ان",
     "exp_first": "ان",
     "last": "يريد",
     "exp_last": "يريد",
+    "verdict": "clean",
+    "note": "count 17 against 17 reference tokens (diff +0); named pair: first word heard \"ان\" against reference \"ان\", last word heard \"يريد\" against reference \"يريد\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 17,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -763,86 +689,32 @@
    "end_s": 1437.67,
    "duration_s": 42.045,
    "read": {
-    "chunked": false,
-    "tail_gap": 0.3,
+    "n": 28,
     "heard_words": 28,
+    "expected": 22,
     "expected_tokens": 22,
     "diff": 6,
-    "verdict": "cleared",
-    "note": "windowed re-read (windows in the row): the ayah is heard from \"من كان يظن\" at 0 s to its own closing words \"هل يذهبن كيده ما يغيظ\" at 35 s, and the phrase \"فليمدد بسبب الى السماء ثم ليقطع\" is heard twice, at 10 s and again at 25 s, with a trailing \"ايه ايه ايه\" at 40 s. The +6 is broadcast repeat and trailing filler in the audio and stays as broadcast.",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "transcript": "whole-file",
-    "n": 28,
-    "expected": 22,
+    "chunked": false,
+    "tail_gap": 0.3,
     "first": "من",
     "exp_first": "من",
-    "last": "يغيض",
+    "last": "يغير",
     "exp_last": "يغيظ",
+    "verdict": "cleared",
+    "note": "count 28 against 22 reference tokens (diff +6) from the whole-file pass; settled on a windowed read, 9 windows of 5 s from 0.00 to 42.05 s (run rc022_64w, intra_threads 1); the ayah is heard end to end and the extra tokens are the reciter's repeats: \"بسبب ... الى السماء\" at 10.00-15.00 and 25.00-30.00; \"ثم ليقطع فلينظر\" at 20.00-25.00 and 30.00-35.00; closing \"هل يذهبن كيده ... وما يغير\" heard at 35.00-42.05 against the reference closing \"هل يذهبن كيده ما يغيظ\"; a focused window at 39.00-42.05 heard \"وما يغير\" for \"ما يغيظ\", so the last two seconds are the ayah's own closing words and not audio from another ayah; the repeat stays as broadcast, no cut changed",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
+    "transcript": "whole-file",
     "per_row_read": true,
-    "edition_block_verdict": "unexamined",
-    "verdict_change": "the edition block said unexamined for this file; the per-row count and pair say unsettled",
-    "windowed_read": {
-     "why": "count outside the -1..+4 shoulder",
-     "windows": [
-      {
-       "t0": 0.0,
-       "t1": 5.0,
-       "n": 4,
-       "text": "من كان يظن ان..."
-      },
-      {
-       "t0": 5.0,
-       "t1": 10.0,
-       "n": 4,
-       "text": "ينصره الله في الدنيا"
-      },
-      {
-       "t0": 10.0,
-       "t1": 15.0,
-       "n": 4,
-       "text": "والاخره فل يمدد بسبب"
-      },
-      {
-       "t0": 15.0,
-       "t1": 20.0,
-       "n": 4,
-       "text": "ببن الي السما ثم"
-      },
-      {
-       "t0": 20.0,
-       "t1": 25.0,
-       "n": 3,
-       "text": "مل يقطع فليم"
-      },
-      {
-       "t0": 25.0,
-       "t1": 30.0,
-       "n": 5,
-       "text": "دود بسبب ان الي السما"
-      },
-      {
-       "t0": 30.0,
-       "t1": 35.0,
-       "n": 3,
-       "text": "ثم يقطع فلينظ"
-      },
-      {
-       "t0": 35.0,
-       "t1": 40.0,
-       "n": 3,
-       "text": "هل يذهبن كيدهما؟"
-      },
-      {
-       "t0": 40.0,
-       "t1": 42.05,
-       "n": 3,
-       "text": "ايه ايه ايه"
-      }
-     ]
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 28,
+     "verdict": "unsettled",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
     },
     "window_settlement": {
-     "run": "rc022_128w",
-     "edition": "128",
+     "run": "rc022_64w",
+     "edition": "64",
      "windows": [
       [
        0.0,
@@ -913,9 +785,6 @@
    "duration_s": 16.125,
    "read": {
     "n": 9,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 9 against 9 reference tokens (diff +0); named pair: first word heard \"وكذلك\" against reference \"وكذلك\", last word heard \"يريد\" against reference \"يريد\"; named pair, same spelling; whole-file pass",
     "heard_words": 9,
     "expected": 9,
     "expected_tokens": 9,
@@ -926,8 +795,18 @@
     "exp_first": "وكذلك",
     "last": "يريد",
     "exp_last": "يريد",
+    "verdict": "clean",
+    "note": "count 9 against 9 reference tokens (diff +0); named pair: first word heard \"وكذلك\" against reference \"وكذلك\", last word heard \"يريد\" against reference \"يريد\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 9,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -940,9 +819,6 @@
    "duration_s": 33.57,
    "read": {
     "n": 22,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 22 against 22 reference tokens (diff +0); named pair: first word heard \"ان\" against reference \"ان\", last word heard \"شهيد\" against reference \"شهيد\"; named pair, same spelling; whole-file pass",
     "heard_words": 22,
     "expected": 22,
     "expected_tokens": 22,
@@ -953,8 +829,18 @@
     "exp_first": "ان",
     "last": "شهيد",
     "exp_last": "شهيد",
+    "verdict": "clean",
+    "note": "count 22 against 22 reference tokens (diff +0); named pair: first word heard \"ان\" against reference \"ان\", last word heard \"شهيد\" against reference \"شهيد\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 22,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -967,9 +853,6 @@
    "duration_s": 58.315,
    "read": {
     "n": 40,
-    "verdict": "cleared",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 40 against 37 reference tokens (diff +3), inside the -1..+4 shoulder; named pair: first word heard \"الم\" against reference \"الم\", last word heard \"يشا\" against reference \"يشا\"; named pair, same spelling; whole-file pass",
     "heard_words": 40,
     "expected": 37,
     "expected_tokens": 37,
@@ -980,10 +863,18 @@
     "exp_first": "الم",
     "last": "يشا",
     "exp_last": "يشا",
+    "verdict": "cleared",
+    "note": "count 40 against 37 reference tokens (diff +3), inside the -1..+4 shoulder; named pair: first word heard \"الم\" against reference \"الم\", last word heard \"يشا\" against reference \"يشا\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
     "per_row_read": true,
-    "edition_block_verdict": "clean",
-    "verdict_change": "the edition block said clean for this file; the per-row count and pair say cleared"
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 40,
+     "verdict": "cleared",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -996,9 +887,6 @@
    "duration_s": 24.7,
    "read": {
     "n": 17,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 17 against 17 reference tokens (diff +0); named pair: first word heard \"هذاان\" against reference \"هذان\", last word heard \"الحميم\" against reference \"الحميم\"; orthographic variant only, the heard spelling and the reference word share the same consonant skeleton; whole-file pass",
     "heard_words": 17,
     "expected": 17,
     "expected_tokens": 17,
@@ -1009,8 +897,18 @@
     "exp_first": "هذان",
     "last": "الحميم",
     "exp_last": "الحميم",
+    "verdict": "clean",
+    "note": "count 17 against 17 reference tokens (diff +0); named pair: first word heard \"هذاان\" against reference \"هذان\", last word heard \"الحميم\" against reference \"الحميم\"; orthographic variant only, the heard spelling and the reference word share the same consonant skeleton; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 17,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -1023,21 +921,28 @@
    "duration_s": 7.525,
    "read": {
     "n": 6,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 6 against 6 reference tokens (diff +0); named pair: first word heard \"يصهر\" against reference \"يصهر\", last word heard \"والجلود\" against reference \"والجلود\"; named pair, same spelling; whole-file pass",
     "heard_words": 6,
     "expected": 6,
     "expected_tokens": 6,
     "diff": 0,
     "chunked": false,
-    "tail_gap": 0.13,
+    "tail_gap": -0.27,
     "first": "يصهر",
     "exp_first": "يصهر",
     "last": "والجلود",
     "exp_last": "والجلود",
+    "verdict": "clean",
+    "note": "count 6 against 6 reference tokens (diff +0); named pair: first word heard \"يصهر\" against reference \"يصهر\", last word heard \"والجلود\" against reference \"والجلود\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 6,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -1050,21 +955,28 @@
    "duration_s": 5.75,
    "read": {
     "n": 4,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 4 against 4 reference tokens (diff +0); named pair: first word heard \"ولهم\" against reference \"ولهم\", last word heard \"حديد\" against reference \"حديد\"; named pair, same spelling; whole-file pass",
     "heard_words": 4,
     "expected": 4,
     "expected_tokens": 4,
     "diff": 0,
     "chunked": false,
-    "tail_gap": -0.19,
+    "tail_gap": -0.37,
     "first": "ولهم",
     "exp_first": "ولهم",
     "last": "حديد",
     "exp_last": "حديد",
+    "verdict": "clean",
+    "note": "count 4 against 4 reference tokens (diff +0); named pair: first word heard \"ولهم\" against reference \"ولهم\", last word heard \"حديد\" against reference \"حديد\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 4,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -1076,24 +988,29 @@
    "end_s": 1600.165,
    "duration_s": 16.51,
    "read": {
-    "chunked": false,
-    "tail_gap": -0.24,
+    "n": 14,
     "heard_words": 14,
+    "expected": 12,
     "expected_tokens": 12,
     "diff": 2,
-    "verdict": "cleared",
-    "note": "count 14 against 12 reference tokens (diff +2), inside the -1..+4 shoulder; named pair: first word heard \"كل\" against reference \"كلما\", last word heard \"الحريق\" against reference \"الحريق\"; phrase test: the ayah's own 4 opening word(s) \"كلما ارادوا ان يخرجوا\" and its own 4 closing word(s) \"فيها وذوقوا عذاب الحريق\" are both present in the file's own head and tail on the consonant skeleton; whole-file pass",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "transcript": "whole-file",
-    "n": 14,
-    "expected": 12,
+    "chunked": false,
+    "tail_gap": -0.24,
     "first": "كل",
     "exp_first": "كلما",
     "last": "الحريق",
     "exp_last": "الحريق",
+    "verdict": "cleared",
+    "note": "count 14 against 12 reference tokens (diff +2), inside the -1..+4 shoulder; named pair: first word heard \"كل\" against reference \"كلما\", last word heard \"الحريق\" against reference \"الحريق\"; phrase test: the ayah's own 4 opening word(s) \"كلما ارادوا ان يخرجوا\" and its own 4 closing word(s) \"فيها وذوقوا عذاب الحريق\" are both present in the file's own head and tail on the consonant skeleton; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
+    "transcript": "whole-file",
     "per_row_read": true,
-    "edition_block_verdict": "unexamined",
-    "verdict_change": "the edition block said unexamined for this file; the per-row count and pair say cleared"
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 14,
+     "verdict": "cleared",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -1106,9 +1023,6 @@
    "duration_s": 37.36,
    "read": {
     "n": 22,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 22 against 22 reference tokens (diff +0); named pair: first word heard \"ان\" against reference \"ان\", last word heard \"حرير\" against reference \"حرير\"; named pair, same spelling; whole-file pass",
     "heard_words": 22,
     "expected": 22,
     "expected_tokens": 22,
@@ -1119,8 +1033,18 @@
     "exp_first": "ان",
     "last": "حرير",
     "exp_last": "حرير",
+    "verdict": "clean",
+    "note": "count 22 against 22 reference tokens (diff +0); named pair: first word heard \"ان\" against reference \"ان\", last word heard \"حرير\" against reference \"حرير\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 22,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -1133,9 +1057,6 @@
    "duration_s": 11.705,
    "read": {
     "n": 9,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 9 against 9 reference tokens (diff +0); named pair: first word heard \"وهدو\" against reference \"وهدوا\", last word heard \"الحميد\" against reference \"الحميد\"; orthographic variant only, the heard spelling and the reference word share the same consonant skeleton; whole-file pass",
     "heard_words": 9,
     "expected": 9,
     "expected_tokens": 9,
@@ -1146,8 +1067,18 @@
     "exp_first": "وهدوا",
     "last": "الحميد",
     "exp_last": "الحميد",
+    "verdict": "clean",
+    "note": "count 9 against 9 reference tokens (diff +0); named pair: first word heard \"وهدو\" against reference \"وهدوا\", last word heard \"الحميد\" against reference \"الحميد\"; orthographic variant only, the heard spelling and the reference word share the same consonant skeleton; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 9,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -1160,109 +1091,31 @@
    "duration_s": 60.95,
    "read": {
     "n": 30,
-    "verdict": "cleared",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "windowed re-read (windows in the row): the ayah is heard end to end, \"ان الذين كفروا\" at 0 s to \"نذقه من عذاب اليم\" at 55 s, and the run \"ويصدون عن سبيل الله والمسجد الحرام الذي جعلناه للناس\" is heard three times, at 5 s, 15 s and 30 s. The +5 is broadcast repeats and stays as broadcast.",
     "heard_words": 30,
     "expected": 25,
     "expected_tokens": 25,
     "diff": 5,
     "chunked": false,
-    "tail_gap": -0.06,
+    "tail_gap": -0.2,
     "first": "ان",
     "exp_first": "ان",
     "last": "اليم",
     "exp_last": "اليم",
+    "verdict": "cleared",
+    "note": "count 30 against 25 reference tokens (diff +5) from the whole-file pass; settled on a windowed read, 13 windows of 5 s from 0.00 to 60.95 s (run rc022_64w, intra_threads 1); the ayah is heard end to end and the extra tokens are the reciter's repeats: \"ويصدون عن سبيل\" at 5.00-10.00 and 15.00-20.00; \"والمسجد الحرام\" at 10.00-15.00, 20.00-25.00 and 30.00-35.00; \"جعلناه للناس\" at 25.00-30.00 and 35.00-40.00; closing \"نذقه من عذاب الي\" heard at 55.00-60.00 against the reference closing \"نذقه من عذاب اليم\"; the repeat stays as broadcast, no cut changed",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
     "per_row_read": true,
-    "edition_block_verdict": "clean",
-    "verdict_change": "the edition block said clean for this file; the per-row count and pair say unsettled",
-    "windowed_read": {
-     "why": "count outside the -1..+4 shoulder",
-     "windows": [
-      {
-       "t0": 0.0,
-       "t1": 5.0,
-       "n": 3,
-       "text": "ان الذين كفروا"
-      },
-      {
-       "t0": 5.0,
-       "t1": 10.0,
-       "n": 3,
-       "text": "ويصدون عن سبيل"
-      },
-      {
-       "t0": 10.0,
-       "t1": 15.0,
-       "n": 3,
-       "text": "لاه والمسجد الحرام"
-      },
-      {
-       "t0": 15.0,
-       "t1": 20.0,
-       "n": 3,
-       "text": "ويصدون عن سبيل"
-      },
-      {
-       "t0": 20.0,
-       "t1": 25.0,
-       "n": 5,
-       "text": "الا هو المسجد الحرام اللي"
-      },
-      {
-       "t0": 25.0,
-       "t1": 30.0,
-       "n": 2,
-       "text": "جعلناه للناس"
-      },
-      {
-       "t0": 30.0,
-       "t1": 35.0,
-       "n": 3,
-       "text": "والمسجد الحرام الذي"
-      },
-      {
-       "t0": 35.0,
-       "t1": 40.0,
-       "n": 3,
-       "text": "يجعلناه للناس سوي"
-      },
-      {
-       "t0": 40.0,
-       "t1": 45.0,
-       "n": 4,
-       "text": "انا العاكف فيه وال.."
-      },
-      {
-       "t0": 45.0,
-       "t1": 50.0,
-       "n": 3,
-       "text": "الباد ومن يريد"
-      },
-      {
-       "t0": 50.0,
-       "t1": 55.0,
-       "n": 4,
-       "text": "ده فيه بالحاد بظلم"
-      },
-      {
-       "t0": 55.0,
-       "t1": 60.0,
-       "n": 4,
-       "text": "نذقه من عذاب الي"
-      },
-      {
-       "t0": 60.0,
-       "t1": 60.95,
-       "n": 0,
-       "text": ""
-      }
-     ]
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 30,
+     "verdict": "unsettled",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
     },
     "window_settlement": {
-     "run": "rc022_128w",
-     "edition": "128",
+     "run": "rc022_64w",
+     "edition": "64",
      "windows": [
       [
        0.0,
@@ -1353,67 +1206,31 @@
    "duration_s": 28.69,
    "read": {
     "n": 14,
-    "verdict": "cleared",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "windowed re-read (windows in the row): the ayah is heard end to end, \"واذ بوانا لابراهيم مكان البيت\" at 0 s to its own closing words \"والركع السجود\" at 25 s, with \"وطهر بيتي\" heard twice, at 10 s and 15 s. The shortfall of 2 is the reader under-reporting, not missing audio; the repeat is broadcast and stays.",
     "heard_words": 14,
     "expected": 16,
     "expected_tokens": 16,
     "diff": -2,
     "chunked": false,
-    "tail_gap": -0.18,
+    "tail_gap": -0.1,
     "first": "واذ",
     "exp_first": "واذ",
     "last": "السجود",
     "exp_last": "السجود",
+    "verdict": "cleared",
+    "note": "count 14 against 16 reference tokens (diff -2) from the whole-file pass, which under-reported the ayah; settled on a windowed read, 6 windows of 5 s from 0.00 to 28.69 s (run rc022_64w, intra_threads 1); the ayah is heard end to end and the extra tokens are the reciter's repeats: \"وطهر بيتي\" at 10.00-15.00 and 15.00-20.00; closing \"روكايس وجود\" heard at 25.00-28.69 against the reference closing \"والركع السجود\"; the repeat stays as broadcast, no cut changed",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
     "per_row_read": true,
-    "edition_block_verdict": "clean",
-    "verdict_change": "the edition block said clean for this file; the per-row count and pair say unsettled",
-    "windowed_read": {
-     "why": "count outside the -1..+4 shoulder",
-     "windows": [
-      {
-       "t0": 0.0,
-       "t1": 5.0,
-       "n": 3,
-       "text": "واذ بوانا لابراهيم"
-      },
-      {
-       "t0": 5.0,
-       "t1": 10.0,
-       "n": 5,
-       "text": "مكان البيت الا تشرك بشي"
-      },
-      {
-       "t0": 10.0,
-       "t1": 15.0,
-       "n": 2,
-       "text": "وطهر بيتي"
-      },
-      {
-       "t0": 15.0,
-       "t1": 20.0,
-       "n": 3,
-       "text": "وطهر بيتي للطاق"
-      },
-      {
-       "t0": 20.0,
-       "t1": 25.0,
-       "n": 3,
-       "text": "فاقفين والقائمين ور..."
-      },
-      {
-       "t0": 25.0,
-       "t1": 28.69,
-       "n": 2,
-       "text": "روكا يسوجود"
-      }
-     ]
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 14,
+     "verdict": "unsettled",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
     },
     "window_settlement": {
-     "run": "rc022_128w",
-     "edition": "128",
+     "run": "rc022_64w",
+     "edition": "64",
      "windows": [
       [
        0.0,
@@ -1468,9 +1285,6 @@
    "duration_s": 19.205,
    "read": {
     "n": 14,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 14 against 14 reference tokens (diff +0); named pair: first word heard \"واذن\" against reference \"واذن\", last word heard \"عميق\" against reference \"عميق\"; named pair, same spelling; whole-file pass",
     "heard_words": 14,
     "expected": 14,
     "expected_tokens": 14,
@@ -1481,8 +1295,18 @@
     "exp_first": "واذن",
     "last": "عميق",
     "exp_last": "عميق",
+    "verdict": "clean",
+    "note": "count 14 against 14 reference tokens (diff +0); named pair: first word heard \"واذن\" against reference \"واذن\", last word heard \"عميق\" against reference \"عميق\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 14,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -1495,9 +1319,6 @@
    "duration_s": 28.705,
    "read": {
     "n": 20,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 20 against 20 reference tokens (diff +0); named pair: first word heard \"ليشهدوا\" against reference \"ليشهدوا\", last word heard \"الفقير\" against reference \"الفقير\"; named pair, same spelling; whole-file pass",
     "heard_words": 20,
     "expected": 20,
     "expected_tokens": 20,
@@ -1508,8 +1329,18 @@
     "exp_first": "ليشهدوا",
     "last": "الفقير",
     "exp_last": "الفقير",
+    "verdict": "clean",
+    "note": "count 20 against 20 reference tokens (diff +0); named pair: first word heard \"ليشهدوا\" against reference \"ليشهدوا\", last word heard \"الفقير\" against reference \"الفقير\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 20,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -1522,21 +1353,28 @@
    "duration_s": 13.705,
    "read": {
     "n": 8,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 8 against 8 reference tokens (diff +0); named pair: first word heard \"ثم\" against reference \"ثم\", last word heard \"العتيق\" against reference \"العتيق\"; named pair, same spelling; whole-file pass",
     "heard_words": 8,
     "expected": 8,
     "expected_tokens": 8,
     "diff": 0,
     "chunked": false,
-    "tail_gap": -0.25,
+    "tail_gap": -0.29,
     "first": "ثم",
     "exp_first": "ثم",
     "last": "العتيق",
     "exp_last": "العتيق",
+    "verdict": "clean",
+    "note": "count 8 against 8 reference tokens (diff +0); named pair: first word heard \"ثم\" against reference \"ثم\", last word heard \"العتيق\" against reference \"العتيق\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 8,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -1549,21 +1387,28 @@
    "duration_s": 31.895,
    "read": {
     "n": 24,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 24 against 24 reference tokens (diff +0); named pair: first word heard \"ذلك\" against reference \"ذلك\", last word heard \"الزور\" against reference \"الزور\"; named pair, same spelling; whole-file pass",
     "heard_words": 24,
     "expected": 24,
     "expected_tokens": 24,
     "diff": 0,
     "chunked": false,
-    "tail_gap": -0.18,
+    "tail_gap": -0.16,
     "first": "ذلك",
     "exp_first": "ذلك",
     "last": "الزور",
     "exp_last": "الزور",
+    "verdict": "clean",
+    "note": "count 24 against 24 reference tokens (diff +0); named pair: first word heard \"ذلك\" against reference \"ذلك\", last word heard \"الزور\" against reference \"الزور\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 24,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -1576,9 +1421,6 @@
    "duration_s": 32.615,
    "read": {
     "n": 21,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 21 against 21 reference tokens (diff +0); named pair: first word heard \"حنفا\" against reference \"حنفا\", last word heard \"سحق\" against reference \"سحيق\"; orthographic variant only, the heard spelling and the reference word share the same consonant skeleton; whole-file pass",
     "heard_words": 21,
     "expected": 21,
     "expected_tokens": 21,
@@ -1589,8 +1431,18 @@
     "exp_first": "حنفا",
     "last": "سحق",
     "exp_last": "سحيق",
+    "verdict": "clean",
+    "note": "count 21 against 21 reference tokens (diff +0); named pair: first word heard \"حنفا\" against reference \"حنفا\", last word heard \"سحق\" against reference \"سحيق\"; orthographic variant only, the heard spelling and the reference word share the same consonant skeleton; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 21,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -1603,9 +1455,6 @@
    "duration_s": 14.345,
    "read": {
     "n": 9,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 9 against 9 reference tokens (diff +0); named pair: first word heard \"ذلك\" against reference \"ذلك\", last word heard \"القلوب\" against reference \"القلوب\"; named pair, same spelling; whole-file pass",
     "heard_words": 9,
     "expected": 9,
     "expected_tokens": 9,
@@ -1616,8 +1465,18 @@
     "exp_first": "ذلك",
     "last": "القلوب",
     "exp_last": "القلوب",
+    "verdict": "clean",
+    "note": "count 9 against 9 reference tokens (diff +0); named pair: first word heard \"ذلك\" against reference \"ذلك\", last word heard \"القلوب\" against reference \"القلوب\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 9,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -1630,9 +1489,6 @@
    "duration_s": 15.42,
    "read": {
     "n": 11,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 11 against 11 reference tokens (diff +0); named pair: first word heard \"لكم\" against reference \"لكم\", last word heard \"العتيق\" against reference \"العتيق\"; named pair, same spelling; whole-file pass",
     "heard_words": 11,
     "expected": 11,
     "expected_tokens": 11,
@@ -1643,8 +1499,18 @@
     "exp_first": "لكم",
     "last": "العتيق",
     "exp_last": "العتيق",
+    "verdict": "clean",
+    "note": "count 11 against 11 reference tokens (diff +0); named pair: first word heard \"لكم\" against reference \"لكم\", last word heard \"العتيق\" against reference \"العتيق\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 11,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -1657,21 +1523,49 @@
    "duration_s": 31.65,
    "read": {
     "n": 20,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 20 against 20 reference tokens (diff +0); named pair: first word heard \"ولكل\" against reference \"ولكل\", last word heard \"المخبطين\" against reference \"المخبتين\"; phrase test: the ayah's own 4 opening word(s) \"ولكل امه جعلنا منسكا\" and its own 4 closing word(s) \"فله اسلموا وبشر المخبتين\" are both present in the file's own head and tail on the consonant skeleton; one letter of slack on the tail; whole-file pass",
     "heard_words": 20,
     "expected": 20,
     "expected_tokens": 20,
     "diff": 0,
-    "chunked": false,
-    "tail_gap": 0.08,
+    "chunked": true,
+    "tail_gap": -0.57,
     "first": "ولكل",
     "exp_first": "ولكل",
-    "last": "المخبطين",
+    "last": "المخبر",
     "exp_last": "المخبتين",
+    "verdict": "cleared",
+    "note": "count 20 against 20 reference tokens (diff 0) from the whole-file pass, which the reader took in more than one chunk and whose end-of-speech estimate ran +13.08 s past the file end, which cannot be true; measured now on the file on disk: duration 31.650 s, last speech 31.080 s, gap -0.57 s. The closing word is settled by a windowed read: 24.00-31.65 s heard \"فله اسلم و بشر المخبطين\" against the reference closing \"المخبتين\": one consonant confused, ب for ت, inside an otherwise exact four-word phrase. That is a mishearing and not a cut, because a cut leaves the wrong words, not the right words with one letter off, and the count already agreed 20 against 20 on a read that was otherwise clean. 0.00-8.00 s heard the ayah opening \"ولكل\". The 128k read of the same file is clean with the same count. windowed settlement on a whole-file count",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 20,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    },
+    "window_settlement": {
+     "windows": [
+      [
+       0.0,
+       8.0
+      ],
+      [
+       24.0,
+       31.65
+      ]
+     ],
+     "heard_head": "ولكل امه جعلنا من سكي ليذ",
+     "heard_tail": "فله اسلم و بشر المخبطين",
+     "measured_now": {
+      "duration_s": 31.65,
+      "last_speech_s": 31.08,
+      "gap_s": -0.57
+     },
+     "reasoning": "one consonant confused (ب for ت) inside an otherwise exact four-word phrase, with the count already 20 against 20 on an otherwise clean read: a mishearing, not a cut",
+     "settled_by": "windowed read, not the whole-file pass: the whole-file pass chunked and its end-of-speech estimate ran +13.08 s past the file end"
+    }
    }
   },
   {
@@ -1684,23 +1578,28 @@
    "duration_s": 29.19,
    "read": {
     "n": 16,
-    "verdict": "cleared",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 16 against 15 reference tokens (diff +1), inside the -1..+4 shoulder; named pair: first word heard \"الذين\" against reference \"الذين\", last word heard \"ينفقون\" against reference \"ينفقون\"; named pair, same spelling; whole-file pass",
     "heard_words": 16,
     "expected": 15,
     "expected_tokens": 15,
     "diff": 1,
     "chunked": false,
-    "tail_gap": -0.61,
+    "tail_gap": -0.11,
     "first": "الذين",
     "exp_first": "الذين",
     "last": "ينفقون",
     "exp_last": "ينفقون",
+    "verdict": "cleared",
+    "note": "count 16 against 15 reference tokens (diff +1), inside the -1..+4 shoulder; named pair: first word heard \"الذين\" against reference \"الذين\", last word heard \"ينفقون\" against reference \"ينفقون\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
     "per_row_read": true,
-    "edition_block_verdict": "clean",
-    "verdict_change": "the edition block said clean for this file; the per-row count and pair say cleared"
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 16,
+     "verdict": "cleared",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -1713,9 +1612,6 @@
    "duration_s": 42.32,
    "read": {
     "n": 27,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 27 against 27 reference tokens (diff +0); named pair: first word heard \"والبد\" against reference \"والبدن\", last word heard \"تشكرون\" against reference \"تشكرون\"; phrase test: the ayah's own 4 opening word(s) \"والبدن جعلنها لكم من\" and its own 4 closing word(s) \"سخرنها لكم لعلكم تشكرون\" are both present in the file's own head and tail on the consonant skeleton; whole-file pass",
     "heard_words": 27,
     "expected": 27,
     "expected_tokens": 27,
@@ -1726,8 +1622,18 @@
     "exp_first": "والبدن",
     "last": "تشكرون",
     "exp_last": "تشكرون",
+    "verdict": "clean",
+    "note": "count 27 against 27 reference tokens (diff +0); named pair: first word heard \"والبد\" against reference \"والبدن\", last word heard \"تشكرون\" against reference \"تشكرون\"; phrase test: the ayah's own 4 opening word(s) \"والبدن جعلنها لكم من\" and its own 4 closing word(s) \"سخرنها لكم لعلكم تشكرون\" are both present in the file's own head and tail on the consonant skeleton; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 27,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -1740,9 +1646,6 @@
    "duration_s": 31.73,
    "read": {
     "n": 20,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 20 against 20 reference tokens (diff +0); named pair: first word heard \"لن\" against reference \"لن\", last word heard \"المحسينين\" against reference \"المحسنين\"; orthographic variant only, the heard spelling and the reference word share the same consonant skeleton; whole-file pass",
     "heard_words": 20,
     "expected": 20,
     "expected_tokens": 20,
@@ -1753,8 +1656,18 @@
     "exp_first": "لن",
     "last": "المحسينين",
     "exp_last": "المحسنين",
+    "verdict": "clean",
+    "note": "count 20 against 20 reference tokens (diff +0); named pair: first word heard \"لن\" against reference \"لن\", last word heard \"المحسينين\" against reference \"المحسنين\"; orthographic variant only, the heard spelling and the reference word share the same consonant skeleton; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 20,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -1767,21 +1680,28 @@
    "duration_s": 19.24,
    "read": {
     "n": 13,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 13 against 13 reference tokens (diff +0); named pair: first word heard \"ان\" against reference \"ان\", last word heard \"كفور\" against reference \"كفور\"; named pair, same spelling; whole-file pass",
     "heard_words": 13,
     "expected": 13,
     "expected_tokens": 13,
     "diff": 0,
     "chunked": false,
-    "tail_gap": 0.22,
+    "tail_gap": -0.59,
     "first": "ان",
     "exp_first": "ان",
     "last": "كفور",
     "exp_last": "كفور",
+    "verdict": "clean",
+    "note": "count 13 against 13 reference tokens (diff +0); named pair: first word heard \"ان\" against reference \"ان\", last word heard \"كفور\" against reference \"كفور\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 13,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -1794,9 +1714,6 @@
    "duration_s": 17.195,
    "read": {
     "n": 10,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 10 against 10 reference tokens (diff +0); named pair: first word heard \"اذن\" against reference \"اذن\", last word heard \"لقدير\" against reference \"لقدير\"; named pair, same spelling; whole-file pass",
     "heard_words": 10,
     "expected": 10,
     "expected_tokens": 10,
@@ -1807,8 +1724,18 @@
     "exp_first": "اذن",
     "last": "لقدير",
     "exp_last": "لقدير",
+    "verdict": "clean",
+    "note": "count 10 against 10 reference tokens (diff +0); named pair: first word heard \"اذن\" against reference \"اذن\", last word heard \"لقدير\" against reference \"لقدير\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 10,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -1820,24 +1747,29 @@
    "end_s": 423.63,
    "duration_s": 55.18,
    "read": {
-    "n": 38,
-    "verdict": "cleared",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 38 against 35 reference tokens (diff +3), inside the -1..+4 shoulder; named pair: first word heard \"الذين\" against reference \"الذين\", last word heard \"عزيز\" against reference \"عزيز\"; named pair, same spelling; whole-file pass",
-    "heard_words": 38,
+    "n": 39,
+    "heard_words": 39,
     "expected": 35,
     "expected_tokens": 35,
-    "diff": 3,
+    "diff": 4,
     "chunked": false,
     "tail_gap": 0.15,
     "first": "الذين",
     "exp_first": "الذين",
     "last": "عزيز",
     "exp_last": "عزيز",
+    "verdict": "cleared",
+    "note": "count 39 against 35 reference tokens (diff +4), inside the -1..+4 shoulder; named pair: first word heard \"الذين\" against reference \"الذين\", last word heard \"عزيز\" against reference \"عزيز\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
     "per_row_read": true,
-    "edition_block_verdict": "clean",
-    "verdict_change": "the edition block said clean for this file; the per-row count and pair say cleared"
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 38,
+     "verdict": "cleared",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -1850,9 +1782,6 @@
    "duration_s": 27.52,
    "read": {
     "n": 17,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 17 against 17 reference tokens (diff +0); named pair: first word heard \"الذين\" against reference \"الذين\", last word heard \"الامور\" against reference \"الامور\"; named pair, same spelling; whole-file pass",
     "heard_words": 17,
     "expected": 17,
     "expected_tokens": 17,
@@ -1863,8 +1792,18 @@
     "exp_first": "الذين",
     "last": "الامور",
     "exp_last": "الامور",
+    "verdict": "clean",
+    "note": "count 17 against 17 reference tokens (diff +0); named pair: first word heard \"الذين\" against reference \"الذين\", last word heard \"الامور\" against reference \"الامور\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 17,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -1877,21 +1816,28 @@
    "duration_s": 13.965,
    "read": {
     "n": 9,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 9 against 9 reference tokens (diff +0); named pair: first word heard \"وان\" against reference \"وان\", last word heard \"وثمود\" against reference \"وثمود\"; named pair, same spelling; whole-file pass",
     "heard_words": 9,
     "expected": 9,
     "expected_tokens": 9,
     "diff": 0,
     "chunked": false,
-    "tail_gap": -0.27,
+    "tail_gap": -0.47,
     "first": "وان",
     "exp_first": "وان",
     "last": "وثمود",
     "exp_last": "وثمود",
+    "verdict": "clean",
+    "note": "count 9 against 9 reference tokens (diff +0); named pair: first word heard \"وان\" against reference \"وان\", last word heard \"وثمود\" against reference \"وثمود\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 9,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -1903,24 +1849,29 @@
    "end_s": 471.52,
    "duration_s": 6.405,
    "read": {
-    "chunked": false,
-    "tail_gap": -0.16,
+    "n": 4,
     "heard_words": 4,
+    "expected": 4,
     "expected_tokens": 4,
     "diff": 0,
-    "verdict": "clean",
-    "note": "count 4 against 4 reference tokens (diff +0); named pair: first word heard \"وقوم\" against reference \"وقوم\", last word heard \"لوت\" against reference \"لوط\"; phrase test: the ayah's own 4 opening word(s) \"وقوم ابرهيم وقوم لوط\" and its own 4 closing word(s) \"وقوم ابرهيم وقوم لوط\" are both present in the file's own head and tail on the consonant skeleton; one letter of slack on the head and tail; whole-file pass",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "transcript": "whole-file",
-    "n": 4,
-    "expected": 4,
+    "chunked": false,
+    "tail_gap": -0.16,
     "first": "وقوم",
     "exp_first": "وقوم",
     "last": "لوت",
     "exp_last": "لوط",
+    "verdict": "clean",
+    "note": "count 4 against 4 reference tokens (diff +0); named pair: first word heard \"وقوم\" against reference \"وقوم\", last word heard \"لوت\" against reference \"لوط\"; phrase test: the ayah's own 4 opening word(s) \"وقوم ابرهيم وقوم لوط\" and its own 4 closing word(s) \"وقوم ابرهيم وقوم لوط\" are both present in the file's own head and tail on the consonant skeleton; one letter of slack on the head and tail; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
+    "transcript": "whole-file",
     "per_row_read": true,
-    "edition_block_verdict": "unexamined",
-    "verdict_change": "the edition block said unexamined for this file; the per-row count and pair say clean"
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 4,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -1932,24 +1883,29 @@
    "end_s": 490.905,
    "duration_s": 19.385,
    "read": {
-    "n": 12,
-    "verdict": "cleared",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 12 against 11 reference tokens (diff +1), inside the -1..+4 shoulder; named pair: first word heard \"واصحاب\" against reference \"واصحب\", last word heard \"نكير\" against reference \"نكير\"; orthographic variant only, the heard spelling and the reference word share the same consonant skeleton; whole-file pass",
-    "heard_words": 12,
+    "n": 11,
+    "heard_words": 11,
     "expected": 11,
     "expected_tokens": 11,
-    "diff": 1,
+    "diff": 0,
     "chunked": false,
-    "tail_gap": -0.23,
+    "tail_gap": -0.43,
     "first": "واصحاب",
     "exp_first": "واصحب",
     "last": "نكير",
     "exp_last": "نكير",
+    "verdict": "clean",
+    "note": "count 11 against 11 reference tokens (diff +0); named pair: first word heard \"واصحاب\" against reference \"واصحب\", last word heard \"نكير\" against reference \"نكير\"; orthographic variant only, the heard spelling and the reference word share the same consonant skeleton; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
     "per_row_read": true,
-    "edition_block_verdict": "clean",
-    "verdict_change": "the edition block said clean for this file; the per-row count and pair say cleared"
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 12,
+     "verdict": "cleared",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -1961,24 +1917,29 @@
    "end_s": 514.71,
    "duration_s": 23.805,
    "read": {
-    "chunked": false,
-    "tail_gap": -0.19,
+    "n": 14,
     "heard_words": 14,
+    "expected": 14,
     "expected_tokens": 14,
     "diff": 0,
-    "verdict": "clean",
-    "note": "count 14 against 14 reference tokens (diff +0); named pair: first word heard \"فكاي\" against reference \"فكاين\", last word heard \"مشيد\" against reference \"مشيد\"; phrase test: the ayah's own 4 opening word(s) \"فكاين من قريه اهلكنها\" and its own 4 closing word(s) \"وبئر معطله وقصر مشيد\" are both present in the file's own head and tail on the consonant skeleton; one letter of slack on the head; whole-file pass",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "transcript": "whole-file",
-    "n": 14,
-    "expected": 14,
+    "chunked": false,
+    "tail_gap": -0.19,
     "first": "فكاي",
     "exp_first": "فكاين",
     "last": "مشيد",
     "exp_last": "مشيد",
+    "verdict": "clean",
+    "note": "count 14 against 14 reference tokens (diff +0); named pair: first word heard \"فكاي\" against reference \"فكاين\", last word heard \"مشيد\" against reference \"مشيد\"; phrase test: the ayah's own 4 opening word(s) \"فكاين من قريه اهلكنها\" and its own 4 closing word(s) \"وبئر معطله وقصر مشيد\" are both present in the file's own head and tail on the consonant skeleton; one letter of slack on the head; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
+    "transcript": "whole-file",
     "per_row_read": true,
-    "edition_block_verdict": "unexamined",
-    "verdict_change": "the edition block said unexamined for this file; the per-row count and pair say clean"
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 14,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -1990,24 +1951,29 @@
    "end_s": 546.765,
    "duration_s": 32.055,
    "read": {
-    "chunked": false,
-    "tail_gap": 0.11,
+    "n": 24,
     "heard_words": 24,
+    "expected": 23,
     "expected_tokens": 23,
     "diff": 1,
-    "verdict": "cleared",
-    "note": "count 24 against 23 reference tokens (diff +1), inside the -1..+4 shoulder; named pair: first word heard \"اف\" against reference \"افلم\", last word heard \"الصدور\" against reference \"الصدور\"; phrase test: the ayah's own 4 opening word(s) \"افلم يسيروا في الارض\" and its own 4 closing word(s) \"القلوب التي في الصدور\" are both present in the file's own head and tail on the consonant skeleton; whole-file pass",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "transcript": "whole-file",
-    "n": 24,
-    "expected": 23,
+    "chunked": false,
+    "tail_gap": 0.11,
     "first": "اف",
     "exp_first": "افلم",
     "last": "الصدور",
     "exp_last": "الصدور",
+    "verdict": "cleared",
+    "note": "count 24 against 23 reference tokens (diff +1), inside the -1..+4 shoulder; named pair: first word heard \"اف\" against reference \"افلم\", last word heard \"الصدور\" against reference \"الصدور\"; phrase test: the ayah's own 4 opening word(s) \"افلم يسيروا في الارض\" and its own 4 closing word(s) \"القلوب التي في الصدور\" are both present in the file's own head and tail on the consonant skeleton; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
+    "transcript": "whole-file",
     "per_row_read": true,
-    "edition_block_verdict": "unexamined",
-    "verdict_change": "the edition block said unexamined for this file; the per-row count and pair say cleared"
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 24,
+     "verdict": "cleared",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -2020,9 +1986,6 @@
    "duration_s": 22.89,
    "read": {
     "n": 14,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 14 against 14 reference tokens (diff +0); named pair: first word heard \"ويستعجلونك\" against reference \"ويستعجلونك\", last word heard \"تعدون\" against reference \"تعدون\"; named pair, same spelling; whole-file pass",
     "heard_words": 14,
     "expected": 14,
     "expected_tokens": 14,
@@ -2033,8 +1996,18 @@
     "exp_first": "ويستعجلونك",
     "last": "تعدون",
     "exp_last": "تعدون",
+    "verdict": "clean",
+    "note": "count 14 against 14 reference tokens (diff +0); named pair: first word heard \"ويستعجلونك\" against reference \"ويستعجلونك\", last word heard \"تعدون\" against reference \"تعدون\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 14,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -2047,9 +2020,6 @@
    "duration_s": 18.065,
    "read": {
     "n": 11,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 11 against 11 reference tokens (diff +0); named pair: first word heard \"وكان\" against reference \"وكاين\", last word heard \"المصير\" against reference \"المصير\"; orthographic variant only, the heard spelling and the reference word share the same consonant skeleton; whole-file pass",
     "heard_words": 11,
     "expected": 11,
     "expected_tokens": 11,
@@ -2060,8 +2030,18 @@
     "exp_first": "وكاين",
     "last": "المصير",
     "exp_last": "المصير",
+    "verdict": "clean",
+    "note": "count 11 against 11 reference tokens (diff +0); named pair: first word heard \"وكان\" against reference \"وكاين\", last word heard \"المصير\" against reference \"المصير\"; orthographic variant only, the heard spelling and the reference word share the same consonant skeleton; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 11,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -2074,9 +2054,6 @@
    "duration_s": 11.465,
    "read": {
     "n": 9,
-    "verdict": "cleared",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 9 against 8 reference tokens (diff +1), inside the -1..+4 shoulder; named pair: first word heard \"قل\" against reference \"قل\", last word heard \"مبين\" against reference \"مبين\"; named pair, same spelling; whole-file pass",
     "heard_words": 9,
     "expected": 8,
     "expected_tokens": 8,
@@ -2087,10 +2064,18 @@
     "exp_first": "قل",
     "last": "مبين",
     "exp_last": "مبين",
+    "verdict": "cleared",
+    "note": "count 9 against 8 reference tokens (diff +1), inside the -1..+4 shoulder; named pair: first word heard \"قل\" against reference \"قل\", last word heard \"مبين\" against reference \"مبين\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
     "per_row_read": true,
-    "edition_block_verdict": "clean",
-    "verdict_change": "the edition block said clean for this file; the per-row count and pair say cleared"
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 9,
+     "verdict": "cleared",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -2103,9 +2088,6 @@
    "duration_s": 14.29,
    "read": {
     "n": 8,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 8 against 8 reference tokens (diff +0); named pair: first word heard \"فالذين\" against reference \"فالذين\", last word heard \"كريم\" against reference \"كريم\"; named pair, same spelling; whole-file pass",
     "heard_words": 8,
     "expected": 8,
     "expected_tokens": 8,
@@ -2116,8 +2098,18 @@
     "exp_first": "فالذين",
     "last": "كريم",
     "exp_last": "كريم",
+    "verdict": "clean",
+    "note": "count 8 against 8 reference tokens (diff +0); named pair: first word heard \"فالذين\" against reference \"فالذين\", last word heard \"كريم\" against reference \"كريم\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 8,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -2130,9 +2122,6 @@
    "duration_s": 14.175,
    "read": {
     "n": 8,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 8 against 8 reference tokens (diff +0); named pair: first word heard \"والذين\" against reference \"والذين\", last word heard \"الجحيم\" against reference \"الجحيم\"; named pair, same spelling; whole-file pass",
     "heard_words": 8,
     "expected": 8,
     "expected_tokens": 8,
@@ -2143,8 +2132,18 @@
     "exp_first": "والذين",
     "last": "الجحيم",
     "exp_last": "الجحيم",
+    "verdict": "clean",
+    "note": "count 8 against 8 reference tokens (diff +0); named pair: first word heard \"والذين\" against reference \"والذين\", last word heard \"الجحيم\" against reference \"الجحيم\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 8,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -2157,9 +2156,6 @@
    "duration_s": 44.68,
    "read": {
     "n": 32,
-    "verdict": "cleared",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "windowed re-read (windows in the row): the ayah is heard from \"وما ارسلنا من قبلك\" at 0 s to its own closing words \"والله عليم حكيم\" at 40 s, and the run \"فينسخ الله ما يلقي الشيطان ثم يحكم الله\" is heard twice, at 15 s and again at 25 to 30 s. The +5 is broadcast repeats and stays as broadcast.",
     "heard_words": 32,
     "expected": 27,
     "expected_tokens": 27,
@@ -2170,72 +2166,21 @@
     "exp_first": "وما",
     "last": "حكيم",
     "exp_last": "حكيم",
+    "verdict": "cleared",
+    "note": "count 32 against 27 reference tokens (diff +5) from the whole-file pass; settled on a windowed read, 9 windows of 5 s from 0.00 to 44.68 s (run rc022_64w, intra_threads 1); the ayah is heard end to end and the extra tokens are the reciter's repeats: \"فينسخ الله ما يلقي الشيطن\" at 20.00-25.00 and 30.00-35.00; closing \"والله عليم حكيم\" heard at 40.00-44.68 against the reference closing \"والله عليم حكيم\"; the repeat stays as broadcast, no cut changed",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
     "per_row_read": true,
-    "edition_block_verdict": "clean",
-    "verdict_change": "the edition block said clean for this file; the per-row count and pair say unsettled",
-    "windowed_read": {
-     "why": "count outside the -1..+4 shoulder",
-     "windows": [
-      {
-       "t0": 0.0,
-       "t1": 5.0,
-       "n": 4,
-       "text": "وما ارسلنا من قبلك"
-      },
-      {
-       "t0": 5.0,
-       "t1": 10.0,
-       "n": 4,
-       "text": "كم الرسول ولا نبي"
-      },
-      {
-       "t0": 10.0,
-       "t1": 15.0,
-       "n": 4,
-       "text": "الا اذا تمنا القش"
-      },
-      {
-       "t0": 15.0,
-       "t1": 20.0,
-       "n": 4,
-       "text": "الشيطان في امنيته فيا..."
-      },
-      {
-       "t0": 20.0,
-       "t1": 25.0,
-       "n": 5,
-       "text": "سخوا الله ما يلق الشيط"
-      },
-      {
-       "t0": 25.0,
-       "t1": 30.0,
-       "n": 2,
-       "text": "فينزخ الله"
-      },
-      {
-       "t0": 30.0,
-       "t1": 35.0,
-       "n": 5,
-       "text": "الله ما يلق الشيطان ثم"
-      },
-      {
-       "t0": 35.0,
-       "t1": 40.0,
-       "n": 4,
-       "text": "ما يحكم الله اياته"
-      },
-      {
-       "t0": 40.0,
-       "t1": 44.68,
-       "n": 3,
-       "text": "والله عليم حكيم"
-      }
-     ]
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 32,
+     "verdict": "unsettled",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
     },
     "window_settlement": {
-     "run": "rc022_128w",
-     "edition": "128",
+     "run": "rc022_64w",
+     "edition": "64",
      "windows": [
       [
        0.0,
@@ -2302,9 +2247,6 @@
    "duration_s": 24.835,
    "read": {
     "n": 16,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 16 against 16 reference tokens (diff +0); named pair: first word heard \"ليجعل\" against reference \"ليجعل\", last word heard \"بعيد\" against reference \"بعيد\"; named pair, same spelling; whole-file pass",
     "heard_words": 16,
     "expected": 16,
     "expected_tokens": 16,
@@ -2315,8 +2257,18 @@
     "exp_first": "ليجعل",
     "last": "بعيد",
     "exp_last": "بعيد",
+    "verdict": "clean",
+    "note": "count 16 against 16 reference tokens (diff +0); named pair: first word heard \"ليجعل\" against reference \"ليجعل\", last word heard \"بعيد\" against reference \"بعيد\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 16,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -2328,71 +2280,28 @@
    "end_s": 727.435,
    "duration_s": 30.27,
    "read": {
-    "chunked": false,
-    "tail_gap": -21.87,
-    "heard_words": 39,
-    "expected_tokens": 21,
-    "diff": 18,
-    "verdict": "cleared",
-    "note": "windowed re-read at 5 s steps across the whole file (windows listed in the row): the ayah is heard once, in order, from \"وليعلم الذين اوتوا العلم\" at 0.00-5.00 s to \"صراط مستقيم\" at 25.00-30.00 s, with no phrase repeated in any window and the text flowing continuously across the window joins. Measured now on the file on disk: duration 30.270 s, last speech 29.130 s, gap -1.14 s, so there is no long silent tail. The whole-file count of 37 against 20 reference tokens (diff +18) with tail_gap -21.87 is a recogniser loop inside the read, not a repeat in the audio: the count and the tail gap agree with each other and both are wrong, and the windowed read is what the audio actually does.",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "transcript": "whole-file",
-    "n": 39,
+    "n": 21,
+    "heard_words": 21,
     "expected": 21,
+    "expected_tokens": 21,
+    "diff": 0,
+    "chunked": false,
+    "tail_gap": -0.67,
     "first": "وليعلم",
     "exp_first": "وليعلم",
-    "last": "قلوبهم",
+    "last": "مستقيم",
     "exp_last": "مستقيم",
+    "verdict": "clean",
+    "note": "count 21 against 21 reference tokens (diff +0); named pair: first word heard \"وليعلم\" against reference \"وليعلم\", last word heard \"مستقيم\" against reference \"مستقيم\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
+    "transcript": "whole-file",
     "per_row_read": true,
-    "edition_block_verdict": "unexamined",
-    "verdict_change": "the edition block said unexamined for this file; the per-row count and pair say unsettled",
-    "windowed_read": {
-     "why": "whole-file count +18 with tail_gap -21.87",
-     "dur": 30.27,
-     "windows": [
-      {
-       "t0": 0.0,
-       "t1": 5.0,
-       "n": 4,
-       "text": "وليعلم الذين اوتوا العلق"
-      },
-      {
-       "t0": 5.0,
-       "t1": 10.0,
-       "n": 4,
-       "text": "المانه الحق من ربك"
-      },
-      {
-       "t0": 10.0,
-       "t1": 15.0,
-       "n": 4,
-       "text": "يؤمن به فتخبت له"
-      },
-      {
-       "t0": 15.0,
-       "t1": 20.0,
-       "n": 3,
-       "text": "ولوبهم وان الله"
-      },
-      {
-       "t0": 20.0,
-       "t1": 25.0,
-       "n": 5,
-       "text": "قاهل هادل الذين امنوا الي"
-      },
-      {
-       "t0": 25.0,
-       "t1": 30.0,
-       "n": 2,
-       "text": "تاصيرات مستقيم"
-      },
-      {
-       "t0": 30.0,
-       "t1": 30.27,
-       "n": 0,
-       "text": ""
-      }
-     ]
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 39,
+     "verdict": "unsettled",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
     }
    }
   },
@@ -2406,9 +2315,6 @@
    "duration_s": 21.27,
    "read": {
     "n": 16,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 16 against 16 reference tokens (diff +0); named pair: first word heard \"ولا\" against reference \"ولا\", last word heard \"عقيم\" against reference \"عقيم\"; named pair, same spelling; whole-file pass",
     "heard_words": 16,
     "expected": 16,
     "expected_tokens": 16,
@@ -2419,8 +2325,18 @@
     "exp_first": "ولا",
     "last": "عقيم",
     "exp_last": "عقيم",
+    "verdict": "clean",
+    "note": "count 16 against 16 reference tokens (diff +0); named pair: first word heard \"ولا\" against reference \"ولا\", last word heard \"عقيم\" against reference \"عقيم\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 16,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -2433,9 +2349,6 @@
    "duration_s": 21.16,
    "read": {
     "n": 13,
-    "verdict": "cleared",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 13 against 12 reference tokens (diff +1), inside the -1..+4 shoulder; named pair: first word heard \"الملك\" against reference \"الملك\", last word heard \"النعيم\" against reference \"النعيم\"; named pair, same spelling; whole-file pass",
     "heard_words": 13,
     "expected": 12,
     "expected_tokens": 12,
@@ -2446,10 +2359,18 @@
     "exp_first": "الملك",
     "last": "النعيم",
     "exp_last": "النعيم",
+    "verdict": "cleared",
+    "note": "count 13 against 12 reference tokens (diff +1), inside the -1..+4 shoulder; named pair: first word heard \"الملك\" against reference \"الملك\", last word heard \"النعيم\" against reference \"النعيم\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
     "per_row_read": true,
-    "edition_block_verdict": "clean",
-    "verdict_change": "the edition block said clean for this file; the per-row count and pair say cleared"
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 13,
+     "verdict": "cleared",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -2462,9 +2383,6 @@
    "duration_s": 15.22,
    "read": {
     "n": 8,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 8 against 8 reference tokens (diff +0); named pair: first word heard \"والذين\" against reference \"والذين\", last word heard \"مهين\" against reference \"مهين\"; named pair, same spelling; whole-file pass",
     "heard_words": 8,
     "expected": 8,
     "expected_tokens": 8,
@@ -2475,8 +2393,18 @@
     "exp_first": "والذين",
     "last": "مهين",
     "exp_last": "مهين",
+    "verdict": "clean",
+    "note": "count 8 against 8 reference tokens (diff +0); named pair: first word heard \"والذين\" against reference \"والذين\", last word heard \"مهين\" against reference \"مهين\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 8,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -2488,24 +2416,29 @@
    "end_s": 810.245,
    "duration_s": 25.16,
    "read": {
-    "n": 19,
-    "verdict": "cleared",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 19 against 18 reference tokens (diff +1), inside the -1..+4 shoulder; named pair: first word heard \"والذين\" against reference \"والذين\", last word heard \"الرازقين\" against reference \"الرزقين\"; orthographic variant only, the heard spelling and the reference word share the same consonant skeleton; whole-file pass",
-    "heard_words": 19,
+    "n": 18,
+    "heard_words": 18,
     "expected": 18,
     "expected_tokens": 18,
-    "diff": 1,
+    "diff": 0,
     "chunked": false,
     "tail_gap": -0.32,
     "first": "والذين",
     "exp_first": "والذين",
     "last": "الرازقين",
     "exp_last": "الرزقين",
+    "verdict": "clean",
+    "note": "count 18 against 18 reference tokens (diff +0); named pair: first word heard \"والذين\" against reference \"والذين\", last word heard \"الرازقين\" against reference \"الرزقين\"; orthographic variant only, the heard spelling and the reference word share the same consonant skeleton; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
     "per_row_read": true,
-    "edition_block_verdict": "clean",
-    "verdict_change": "the edition block said clean for this file; the per-row count and pair say cleared"
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 19,
+     "verdict": "cleared",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -2518,9 +2451,6 @@
    "duration_s": 14.455,
    "read": {
     "n": 7,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 7 against 7 reference tokens (diff +0); named pair: first word heard \"ليدخلنهم\" against reference \"ليدخلنهم\", last word heard \"حليم\" against reference \"حليم\"; named pair, same spelling; whole-file pass",
     "heard_words": 7,
     "expected": 7,
     "expected_tokens": 7,
@@ -2531,8 +2461,18 @@
     "exp_first": "ليدخلنهم",
     "last": "حليم",
     "exp_last": "حليم",
+    "verdict": "clean",
+    "note": "count 7 against 7 reference tokens (diff +0); named pair: first word heard \"ليدخلنهم\" against reference \"ليدخلنهم\", last word heard \"حليم\" against reference \"حليم\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 7,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -2545,9 +2485,6 @@
    "duration_s": 23.225,
    "read": {
     "n": 16,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 16 against 16 reference tokens (diff +0); named pair: first word heard \"ذلك\" against reference \"ذلك\", last word heard \"غفور\" against reference \"غفور\"; named pair, same spelling; whole-file pass",
     "heard_words": 16,
     "expected": 16,
     "expected_tokens": 16,
@@ -2558,8 +2495,18 @@
     "exp_first": "ذلك",
     "last": "غفور",
     "exp_last": "غفور",
+    "verdict": "clean",
+    "note": "count 16 against 16 reference tokens (diff +0); named pair: first word heard \"ذلك\" against reference \"ذلك\", last word heard \"غفور\" against reference \"غفور\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 16,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -2572,21 +2519,28 @@
    "duration_s": 19.92,
    "read": {
     "n": 15,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 15 against 15 reference tokens (diff +0); named pair: first word heard \"ذلك\" against reference \"ذلك\", last word heard \"بصير\" against reference \"بصير\"; named pair, same spelling; whole-file pass",
     "heard_words": 15,
     "expected": 15,
     "expected_tokens": 15,
     "diff": 0,
     "chunked": false,
-    "tail_gap": 0.18,
+    "tail_gap": -0.12,
     "first": "ذلك",
     "exp_first": "ذلك",
     "last": "بصير",
     "exp_last": "بصير",
+    "verdict": "clean",
+    "note": "count 15 against 15 reference tokens (diff +0); named pair: first word heard \"ذلك\" against reference \"ذلك\", last word heard \"بصير\" against reference \"بصير\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 15,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -2599,9 +2553,6 @@
    "duration_s": 21.445,
    "read": {
     "n": 17,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 17 against 17 reference tokens (diff +0); named pair: first word heard \"ذلك\" against reference \"ذلك\", last word heard \"الكبير\" against reference \"الكبير\"; named pair, same spelling; whole-file pass",
     "heard_words": 17,
     "expected": 17,
     "expected_tokens": 17,
@@ -2612,8 +2563,18 @@
     "exp_first": "ذلك",
     "last": "الكبير",
     "exp_last": "الكبير",
+    "verdict": "clean",
+    "note": "count 17 against 17 reference tokens (diff +0); named pair: first word heard \"ذلك\" against reference \"ذلك\", last word heard \"الكبير\" against reference \"الكبير\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 17,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -2625,24 +2586,29 @@
    "end_s": 912.635,
    "duration_s": 23.345,
    "read": {
-    "n": 16,
-    "verdict": "cleared",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 16 against 15 reference tokens (diff +1), inside the -1..+4 shoulder; named pair: first word heard \"هل\" against reference \"الم\", last word heard \"خبير\" against reference \"خبير\"; phrase test: the ayah's own 4 opening word(s) \"الم تر ان الله\" and its own 4 closing word(s) \"ان الله لطيف خبير\" are both present in the file's own head and tail on the consonant skeleton; one letter of slack on the head; whole-file pass",
-    "heard_words": 16,
+    "n": 15,
+    "heard_words": 15,
     "expected": 15,
     "expected_tokens": 15,
-    "diff": 1,
+    "diff": 0,
     "chunked": false,
     "tail_gap": -0.38,
-    "first": "هل",
+    "first": "الم",
     "exp_first": "الم",
     "last": "خبير",
     "exp_last": "خبير",
+    "verdict": "clean",
+    "note": "count 15 against 15 reference tokens (diff +0); named pair: first word heard \"الم\" against reference \"الم\", last word heard \"خبير\" against reference \"خبير\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
     "per_row_read": true,
-    "edition_block_verdict": "clean",
-    "verdict_change": "the edition block said clean for this file; the per-row count and pair say cleared"
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 16,
+     "verdict": "cleared",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -2654,24 +2620,29 @@
    "end_s": 927.525,
    "duration_s": 14.89,
    "read": {
-    "chunked": false,
-    "tail_gap": -0.25,
+    "n": 11,
     "heard_words": 11,
+    "expected": 12,
     "expected_tokens": 12,
     "diff": -1,
-    "verdict": "cleared",
-    "note": "count 11 against 12 reference tokens (diff -1), inside the -1..+4 shoulder; named pair: first word heard \"لهما\" against reference \"له\", last word heard \"الحميد\" against reference \"الحميد\"; phrase test: the ayah's own 4 opening word(s) \"له ما في السموت\" and its own 4 closing word(s) \"الله لهو الغني الحميد\" are both present in the file's own head and tail on the consonant skeleton; whole-file pass",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "transcript": "whole-file",
-    "n": 11,
-    "expected": 12,
+    "chunked": false,
+    "tail_gap": -0.27,
     "first": "لهما",
     "exp_first": "له",
     "last": "الحميد",
     "exp_last": "الحميد",
+    "verdict": "cleared",
+    "note": "count 11 against 12 reference tokens (diff -1), inside the -1..+4 shoulder; named pair: first word heard \"لهما\" against reference \"له\", last word heard \"الحميد\" against reference \"الحميد\"; phrase test: the ayah's own 4 opening word(s) \"له ما في السموت\" and its own 4 closing word(s) \"الله لهو الغني الحميد\" are both present in the file's own head and tail on the consonant skeleton; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
+    "transcript": "whole-file",
     "per_row_read": true,
-    "edition_block_verdict": "unexamined",
-    "verdict_change": "the edition block said unexamined for this file; the per-row count and pair say cleared"
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 11,
+     "verdict": "cleared",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -2683,22 +2654,29 @@
    "end_s": 961.24,
    "duration_s": 33.715,
    "read": {
-    "n": 27,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 27 against 27 reference tokens (diff +0); named pair: first word heard \"الم\" against reference \"الم\", last word heard \"الرحيم\" against reference \"رحيم\"; orthographic variant only, the heard spelling and the reference word share the same consonant skeleton; whole-file pass",
-    "heard_words": 27,
+    "n": 28,
+    "heard_words": 28,
     "expected": 27,
     "expected_tokens": 27,
-    "diff": 0,
+    "diff": 1,
     "chunked": false,
     "tail_gap": 0.08,
-    "first": "الم",
+    "first": "هل",
     "exp_first": "الم",
     "last": "الرحيم",
     "exp_last": "رحيم",
+    "verdict": "cleared",
+    "note": "count 28 against 27 reference tokens (diff +1), inside the -1..+4 shoulder; named pair: first word heard \"هل\" against reference \"الم\", last word heard \"الرحيم\" against reference \"رحيم\"; phrase test: the ayah's own 4 opening word(s) \"الم تر ان الله\" and its own 4 closing word(s) \"الله بالناس لروف رحيم\" are both present in the file's own head and tail on the consonant skeleton; one letter of slack on the head and tail; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 27,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -2711,9 +2689,6 @@
    "duration_s": 17.33,
    "read": {
     "n": 10,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 10 against 10 reference tokens (diff +0); named pair: first word heard \"وهو\" against reference \"وهو\", last word heard \"لكفور\" against reference \"لكفور\"; named pair, same spelling; whole-file pass",
     "heard_words": 10,
     "expected": 10,
     "expected_tokens": 10,
@@ -2724,8 +2699,18 @@
     "exp_first": "وهو",
     "last": "لكفور",
     "exp_last": "لكفور",
+    "verdict": "clean",
+    "note": "count 10 against 10 reference tokens (diff +0); named pair: first word heard \"وهو\" against reference \"وهو\", last word heard \"لكفور\" against reference \"لكفور\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 10,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -2738,9 +2723,6 @@
    "duration_s": 26.11,
    "read": {
     "n": 16,
-    "verdict": "cleared",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 16 against 17 reference tokens (diff -1), inside the -1..+4 shoulder; named pair: first word heard \"لكل\" against reference \"لكل\", last word heard \"مستقيم\" against reference \"مستقيم\"; named pair, same spelling; whole-file pass",
     "heard_words": 16,
     "expected": 17,
     "expected_tokens": 17,
@@ -2751,10 +2733,18 @@
     "exp_first": "لكل",
     "last": "مستقيم",
     "exp_last": "مستقيم",
+    "verdict": "cleared",
+    "note": "count 16 against 17 reference tokens (diff -1), inside the -1..+4 shoulder; named pair: first word heard \"لكل\" against reference \"لكل\", last word heard \"مستقيم\" against reference \"مستقيم\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
     "per_row_read": true,
-    "edition_block_verdict": "clean",
-    "verdict_change": "the edition block said clean for this file; the per-row count and pair say cleared"
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 16,
+     "verdict": "cleared",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -2767,9 +2757,6 @@
    "duration_s": 10.275,
    "read": {
     "n": 8,
-    "verdict": "cleared",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 8 against 7 reference tokens (diff +1), inside the -1..+4 shoulder; named pair: first word heard \"وان\" against reference \"وان\", last word heard \"تعملون\" against reference \"تعملون\"; named pair, same spelling; whole-file pass",
     "heard_words": 8,
     "expected": 7,
     "expected_tokens": 7,
@@ -2780,10 +2767,18 @@
     "exp_first": "وان",
     "last": "تعملون",
     "exp_last": "تعملون",
+    "verdict": "cleared",
+    "note": "count 8 against 7 reference tokens (diff +1), inside the -1..+4 shoulder; named pair: first word heard \"وان\" against reference \"وان\", last word heard \"تعملون\" against reference \"تعملون\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
     "per_row_read": true,
-    "edition_block_verdict": "clean",
-    "verdict_change": "the edition block said clean for this file; the per-row count and pair say cleared"
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 8,
+     "verdict": "cleared",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -2796,9 +2791,6 @@
    "duration_s": 13.7,
    "read": {
     "n": 9,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 9 against 9 reference tokens (diff +0); named pair: first word heard \"الله\" against reference \"الله\", last word heard \"تختلفون\" against reference \"تختلفون\"; named pair, same spelling; whole-file pass",
     "heard_words": 9,
     "expected": 9,
     "expected_tokens": 9,
@@ -2809,8 +2801,18 @@
     "exp_first": "الله",
     "last": "تختلفون",
     "exp_last": "تختلفون",
+    "verdict": "clean",
+    "note": "count 9 against 9 reference tokens (diff +0); named pair: first word heard \"الله\" against reference \"الله\", last word heard \"تختلفون\" against reference \"تختلفون\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 9,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -2823,9 +2825,6 @@
    "duration_s": 23.695,
    "read": {
     "n": 18,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 18 against 18 reference tokens (diff +0); named pair: first word heard \"الم\" against reference \"الم\", last word heard \"يسير\" against reference \"يسير\"; named pair, same spelling; whole-file pass",
     "heard_words": 18,
     "expected": 18,
     "expected_tokens": 18,
@@ -2836,8 +2835,18 @@
     "exp_first": "الم",
     "last": "يسير",
     "exp_last": "يسير",
+    "verdict": "clean",
+    "note": "count 18 against 18 reference tokens (diff +0); named pair: first word heard \"الم\" against reference \"الم\", last word heard \"يسير\" against reference \"يسير\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 18,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -2850,9 +2859,6 @@
    "duration_s": 22.86,
    "read": {
     "n": 18,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 18 against 18 reference tokens (diff +0); named pair: first word heard \"ويعبدون\" against reference \"ويعبدون\", last word heard \"نصير\" against reference \"نصير\"; named pair, same spelling; whole-file pass",
     "heard_words": 18,
     "expected": 18,
     "expected_tokens": 18,
@@ -2863,8 +2869,18 @@
     "exp_first": "ويعبدون",
     "last": "نصير",
     "exp_last": "نصير",
+    "verdict": "clean",
+    "note": "count 18 against 18 reference tokens (diff +0); named pair: first word heard \"ويعبدون\" against reference \"ويعبدون\", last word heard \"نصير\" against reference \"نصير\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 18,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -2876,24 +2892,29 @@
    "end_s": 1122.985,
    "duration_s": 47.775,
    "read": {
-    "n": 31,
-    "verdict": "cleared",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 31 against 29 reference tokens (diff +2), inside the -1..+4 shoulder; named pair: first word heard \"واذا\" against reference \"واذا\", last word heard \"المصير\" against reference \"المصير\"; named pair, same spelling; whole-file pass",
-    "heard_words": 31,
+    "n": 30,
+    "heard_words": 30,
     "expected": 29,
     "expected_tokens": 29,
-    "diff": 2,
+    "diff": 1,
     "chunked": false,
-    "tail_gap": 0.07,
+    "tail_gap": 0.01,
     "first": "واذا",
     "exp_first": "واذا",
     "last": "المصير",
     "exp_last": "المصير",
+    "verdict": "cleared",
+    "note": "count 30 against 29 reference tokens (diff +1), inside the -1..+4 shoulder; named pair: first word heard \"واذا\" against reference \"واذا\", last word heard \"المصير\" against reference \"المصير\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
     "per_row_read": true,
-    "edition_block_verdict": "clean",
-    "verdict_change": "the edition block said clean for this file; the per-row count and pair say cleared"
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 31,
+     "verdict": "cleared",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -2906,9 +2927,6 @@
    "duration_s": 42.075,
    "read": {
     "n": 29,
-    "verdict": "cleared",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 29 against 28 reference tokens (diff +1), inside the -1..+4 shoulder; named pair: first word heard \"يا\" against reference \"يايها\", last word heard \"والمطلوب\" against reference \"والمطلوب\"; orthographic variant only, the heard spelling and the reference word share the same consonant skeleton; whole-file pass",
     "heard_words": 29,
     "expected": 28,
     "expected_tokens": 28,
@@ -2919,10 +2937,18 @@
     "exp_first": "يايها",
     "last": "والمطلوب",
     "exp_last": "والمطلوب",
+    "verdict": "cleared",
+    "note": "count 29 against 28 reference tokens (diff +1), inside the -1..+4 shoulder; named pair: first word heard \"يا\" against reference \"يايها\", last word heard \"والمطلوب\" against reference \"والمطلوب\"; orthographic variant only, the heard spelling and the reference word share the same consonant skeleton; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
     "per_row_read": true,
-    "edition_block_verdict": "clean",
-    "verdict_change": "the edition block said clean for this file; the per-row count and pair say cleared"
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 29,
+     "verdict": "cleared",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -2935,21 +2961,28 @@
    "duration_s": 12.345,
    "read": {
     "n": 9,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 9 against 9 reference tokens (diff +0); named pair: first word heard \"ما\" against reference \"ما\", last word heard \"عزيز\" against reference \"عزيز\"; named pair, same spelling; whole-file pass",
     "heard_words": 9,
     "expected": 9,
     "expected_tokens": 9,
     "diff": 0,
     "chunked": false,
-    "tail_gap": -0.49,
+    "tail_gap": -0.47,
     "first": "ما",
     "exp_first": "ما",
     "last": "عزيز",
     "exp_last": "عزيز",
+    "verdict": "clean",
+    "note": "count 9 against 9 reference tokens (diff +0); named pair: first word heard \"ما\" against reference \"ما\", last word heard \"عزيز\" against reference \"عزيز\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 9,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -2962,9 +2995,6 @@
    "duration_s": 19.145,
    "read": {
     "n": 11,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 11 against 11 reference tokens (diff +0); named pair: first word heard \"الله\" against reference \"الله\", last word heard \"بصير\" against reference \"بصير\"; named pair, same spelling; whole-file pass",
     "heard_words": 11,
     "expected": 11,
     "expected_tokens": 11,
@@ -2975,8 +3005,18 @@
     "exp_first": "الله",
     "last": "بصير",
     "exp_last": "بصير",
+    "verdict": "clean",
+    "note": "count 11 against 11 reference tokens (diff +0); named pair: first word heard \"الله\" against reference \"الله\", last word heard \"بصير\" against reference \"بصير\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 11,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -2989,9 +3029,6 @@
    "duration_s": 13.025,
    "read": {
     "n": 10,
-    "verdict": "clean",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 10 against 10 reference tokens (diff +0); named pair: first word heard \"يعلم\" against reference \"يعلم\", last word heard \"الامور\" against reference \"الامور\"; named pair, same spelling; whole-file pass",
     "heard_words": 10,
     "expected": 10,
     "expected_tokens": 10,
@@ -3002,8 +3039,18 @@
     "exp_first": "يعلم",
     "last": "الامور",
     "exp_last": "الامور",
+    "verdict": "clean",
+    "note": "count 10 against 10 reference tokens (diff +0); named pair: first word heard \"يعلم\" against reference \"يعلم\", last word heard \"الامور\" against reference \"الامور\"; named pair, same spelling; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
-    "per_row_read": true
+    "per_row_read": true,
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 10,
+     "verdict": "clean",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -3016,9 +3063,6 @@
    "duration_s": 16.875,
    "read": {
     "n": 12,
-    "verdict": "cleared",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "count 12 against 11 reference tokens (diff +1), inside the -1..+4 shoulder; named pair: first word heard \"يا\" against reference \"يايها\", last word heard \"تفلحون\" against reference \"تفلحون\"; orthographic variant only, the heard spelling and the reference word share the same consonant skeleton; whole-file pass",
     "heard_words": 12,
     "expected": 11,
     "expected_tokens": 11,
@@ -3029,10 +3073,18 @@
     "exp_first": "يايها",
     "last": "تفلحون",
     "exp_last": "تفلحون",
+    "verdict": "cleared",
+    "note": "count 12 against 11 reference tokens (diff +1), inside the -1..+4 shoulder; named pair: first word heard \"يا\" against reference \"يايها\", last word heard \"تفلحون\" against reference \"تفلحون\"; orthographic variant only, the heard spelling and the reference word share the same consonant skeleton; whole-file pass",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
     "per_row_read": true,
-    "edition_block_verdict": "clean",
-    "verdict_change": "the edition block said clean for this file; the per-row count and pair say cleared"
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 12,
+     "verdict": "cleared",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
+    }
    }
   },
   {
@@ -3045,121 +3097,31 @@
    "duration_s": 72.96,
    "read": {
     "n": 49,
-    "verdict": "cleared",
-    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-    "note": "windowed re-read (windows in the row): the ayah is heard end to end, \"وجاهدوا في الله حق جهاده\" at 0 s to \"فنعم المولى ونعم النصير\" at 65 s, and \"ليكون الرسول شهيدا عليكم\" is heard twice, at 30 s and again at 40 s. The +5 is broadcast repeats and stays as broadcast.",
     "heard_words": 49,
     "expected": 44,
     "expected_tokens": 44,
     "diff": 5,
     "chunked": false,
-    "tail_gap": 0.34,
+    "tail_gap": -0.26,
     "first": "وجاهدوا",
     "exp_first": "وجهدوا",
     "last": "نصير",
     "exp_last": "النصير",
+    "verdict": "cleared",
+    "note": "count 49 against 44 reference tokens (diff +5) from the whole-file pass; settled on a windowed read, 15 windows of 5 s from 0.00 to 72.96 s (run rc022_64w, intra_threads 1); the ayah is heard end to end and the extra tokens are the reciter's repeats: \"ليكون الرسول شهيدا\" at 30.00-35.00 and 40.00-45.00; closing \"فنعمل مولا ونعمل ... النصير\" heard at 65.00-72.96 against the reference closing \"فنعم المولي ونعم النصير\"; the repeat stays as broadcast, no cut changed",
+    "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+    "read_run": "rc022_64",
     "transcript": "whole-file",
     "per_row_read": true,
-    "edition_block_verdict": "clean",
-    "verdict_change": "the edition block said clean for this file; the per-row count and pair say unsettled",
-    "windowed_read": {
-     "why": "count outside the -1..+4 shoulder",
-     "windows": [
-      {
-       "t0": 0.0,
-       "t1": 5.0,
-       "n": 6,
-       "text": "و جاهدوا في الله حق جيه"
-      },
-      {
-       "t0": 5.0,
-       "t1": 10.0,
-       "n": 3,
-       "text": "هذه هو وجتباكم"
-      },
-      {
-       "t0": 10.0,
-       "t1": 15.0,
-       "n": 7,
-       "text": "ما جعل عليكم في الدين من حق"
-      },
-      {
-       "t0": 15.0,
-       "t1": 20.0,
-       "n": 3,
-       "text": "ملت ابيكم ابرا"
-      },
-      {
-       "t0": 20.0,
-       "t1": 25.0,
-       "n": 2,
-       "text": "هو سماكم"
-      },
-      {
-       "t0": 25.0,
-       "t1": 30.0,
-       "n": 4,
-       "text": "المسلمين من قبل وفيها"
-      },
-      {
-       "t0": 30.0,
-       "t1": 35.0,
-       "n": 4,
-       "text": "ماذا ليكون الرسول شهيدا"
-      },
-      {
-       "t0": 35.0,
-       "t1": 40.0,
-       "n": 3,
-       "text": "عليكم وفي هذا"
-      },
-      {
-       "t0": 40.0,
-       "t1": 45.0,
-       "n": 3,
-       "text": "يكون الرسول شهيدا"
-      },
-      {
-       "t0": 45.0,
-       "t1": 50.0,
-       "n": 3,
-       "text": "سيكم وتكونوا شهدا"
-      },
-      {
-       "t0": 50.0,
-       "t1": 55.0,
-       "n": 3,
-       "text": "اعلي الناس فاقيم"
-      },
-      {
-       "t0": 55.0,
-       "t1": 60.0,
-       "n": 5,
-       "text": "ايموا الصلاه واتوا الزكاه واتوا"
-      },
-      {
-       "t0": 60.0,
-       "t1": 65.0,
-       "n": 3,
-       "text": "تصموا بالله ومولاكم"
-      },
-      {
-       "t0": 65.0,
-       "t1": 70.0,
-       "n": 3,
-       "text": "فنعمل مولا ونعمل"
-      },
-      {
-       "t0": 70.0,
-       "t1": 72.96,
-       "n": 1,
-       "text": "النصير"
-      }
-     ]
+    "read_superseded": {
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
+     "n": 49,
+     "verdict": "unsettled",
+     "note": "the pre-run block record for this row; it carried no tokens (n came from the edition block), which is why this whole-file run was made"
     },
     "window_settlement": {
-     "run": "rc022_128w",
-     "edition": "128",
+     "run": "rc022_64w",
+     "edition": "64",
      "windows": [
       [
        0.0,
@@ -3242,27 +3204,32 @@
   }
  ],
  "verdicts": {
-  "clean": 52,
-  "cleared": 27
- },
- "read_run_windows": {
-  "rc022_128w": {
-   "edition": "128",
-   "rows": 6,
-   "intra_threads": 1,
-   "model": "faster-whisper small (Systran), ct2 int8",
-   "model_sha256": "3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",
-   "note": "windowed reads of the six rows the whole-file pass left unsettled; 5 s windows, one transcript per window"
-  }
+  "clean": 54,
+  "cleared": 25
  },
  "read_run": {
-  "id": "rc022_128",
+  "id": "rc022_64",
+  "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+  "files_read": 79,
+  "started": "2026-12-07T04:59:xx+02:00",
+  "completed": "2026-12-07T05:02:48+02:00",
+  "note": "whole-file single pass per file on this clone's 64k files; 022034 re-read alone and settled by a windowed tail read; every row carries the run id",
   "model": "faster-whisper small (Systran), ct2 int8",
   "model_sha256": "3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",
   "intra_threads": {
    "value": 1,
    "pinned": false,
-   "note": "the whole-file run rc022_128 did not set cpu_threads; ctranslate2 resolved it from the 1 available core on this box. Pinned to 1 explicitly for the windowed run rc022_128w."
+   "note": "this run did not set cpu_threads; ctranslate2 resolved it from the 1 available core on this box, which is 1. Pinned to 1 explicitly from run rc022_64w onward, so a later pass on a box with a different core count records a different value here rather than silently changing the answer."
+  }
+ },
+ "read_run_windows": {
+  "rc022_64w": {
+   "edition": "64",
+   "rows": 6,
+   "intra_threads": 1,
+   "model": "faster-whisper small (Systran), ct2 int8",
+   "model_sha256": "3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",
+   "note": "windowed reads of the six rows the whole-file pass left unsettled; 5 s windows, one transcript per window"
   }
  }
 }
