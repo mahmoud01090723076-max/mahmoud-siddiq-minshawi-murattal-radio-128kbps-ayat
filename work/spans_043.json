@@ -123,6 +123,7 @@
    },
    "read_counts": {
     "128": {
+     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 7},
      "heard_words": 1,
      "expected_tokens": 1,
      "diff": 0,
@@ -131,9 +132,15 @@
      "instrument": "readall.py own reader, single whole-file block (file under 22 s, windowed pass did not fire): faster-whisper small int8",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 7
+     }
     },
     "64": {
+     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 7},
      "heard_words": 1,
      "expected_tokens": 1,
      "diff": 0,
@@ -142,7 +149,12 @@
      "instrument": "readall.py own reader, single whole-file block (file under 22 s, windowed pass did not fire): faster-whisper small int8",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 7
+     }
     }
    },
    "part": 55,
@@ -175,6 +187,7 @@
    },
    "read_counts": {
     "128": {
+     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 2},
      "heard_words": 2,
      "expected_tokens": 2,
      "diff": 0,
@@ -183,9 +196,15 @@
      "instrument": "readall.py own reader, single whole-file block (file under 22 s, windowed pass did not fire): faster-whisper small int8",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 2
+     }
     },
     "64": {
+     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 2},
      "heard_words": 2,
      "expected_tokens": 2,
      "diff": 0,
@@ -194,7 +213,12 @@
      "instrument": "readall.py own reader, single whole-file block (file under 22 s, windowed pass did not fire): faster-whisper small int8",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 2
+     }
     }
    },
    "part": 55,
@@ -2468,5 +2492,53 @@
  "master_refs": {
   "55": "11483182"
  },
- "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured."
+ "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured.",
+ "read_by_edition": {
+  "128": {
+   "edition": "128",
+   "files_read": 46,
+   "clean": 35,
+   "flagged": [
+    "043009.mp3",
+    "043011.mp3",
+    "043013.mp3",
+    "043018.mp3",
+    "043020.mp3",
+    "043023.mp3",
+    "043024.mp3",
+    "043032.mp3",
+    "043033.mp3",
+    "043038.mp3",
+    "043040.mp3"
+   ],
+   "chunked": 0,
+   "method": "readall.py own reader, whole-file counts",
+   "flagged_note": "per-row read_counts",
+   "_source": "128k repo"
+  },
+  "64": {
+   "edition": "64",
+   "files_read": 46,
+   "clean": 33,
+   "flagged": [
+    "043011.mp3",
+    "043013.mp3",
+    "043014.mp3",
+    "043018.mp3",
+    "043020.mp3",
+    "043023.mp3",
+    "043024.mp3",
+    "043026.mp3",
+    "043031.mp3",
+    "043032.mp3",
+    "043033.mp3",
+    "043034.mp3",
+    "043038.mp3"
+   ],
+   "chunked": 0,
+   "method": "same",
+   "flagged_note": "per-row read_counts",
+   "_source": "128k repo"
+  }
+ }
 }

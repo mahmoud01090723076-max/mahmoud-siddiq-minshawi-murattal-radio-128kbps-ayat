@@ -3943,6 +3943,7 @@
    "samples_48000": 524160,
    "read": {
     "128": {
+     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 6},
      "read": true,
      "audio_bit_rate": "128000",
      "audio_sr": "44100",
@@ -3962,9 +3963,15 @@
      "transcript": "whole-file",
      "source": "/home/sandbox/work/p23/read_128.jsonl",
      "verdict": "clean",
-     "note": "whole-file 7/7, first word \"ويقولون\" and last word \"صادقين\" both matched"
+     "note": "whole-file 7/7, first word \"ويقولون\" and last word \"صادقين\" both matched",
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 6
+     }
     },
     "64": {
+     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 6},
      "read": true,
      "audio_bit_rate": "64000",
      "audio_sr": "44100",
@@ -3984,7 +3991,12 @@
      "transcript": "whole-file",
      "source": "/home/sandbox/work/p23/read_64.jsonl",
      "verdict": "clean",
-     "note": "whole-file 7/7, first word \"ويقولون\" and last word \"صادقين\" both matched"
+     "note": "whole-file 7/7, first word \"ويقولون\" and last word \"صادقين\" both matched",
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 6
+     }
     }
    }
   },
@@ -8569,7 +8581,8 @@
     "010108.mp3"
    ],
    "chunked": 2,
-   "_derived": "recomputed from the rows by tools/spanwrite.py"
+   "_derived": "recomputed from the rows by tools/spanwrite.py",
+   "_source": "128k repo"
   },
   "64": {
    "edition": "64",
@@ -8611,23 +8624,8 @@
     "010108.mp3"
    ],
    "chunked": 1,
-   "_derived": "recomputed from the rows by tools/spanwrite.py"
+   "_derived": "recomputed from the rows by tools/spanwrite.py",
+   "_source": "128k repo"
   }
- },
- "union_conflicts": [
-  {
-   "file": "010059.mp3",
-   "edition": "128",
-   "local": "clean",
-   "other": "cleared",
-   "other_label": "the other repo"
-  },
-  {
-   "file": "010059.mp3",
-   "edition": "64",
-   "local": "clean",
-   "other": "cleared",
-   "other_label": "the other repo"
-  }
- ]
+ }
 }

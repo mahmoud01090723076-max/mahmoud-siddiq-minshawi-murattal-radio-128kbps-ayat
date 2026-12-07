@@ -182,12 +182,81 @@ def merge(local, other, other_label):
     return local, rep
 
 
+def write_placement_text(path, pmap):
+    """Write placement records by inserting one line per row-edition, not by re-serialising.
+
+    A placement record is three keys on an existing block. Rewriting the whole table to add them
+    re-formats arrays the original writer laid out differently, and diffguard counts that churn as
+    a re-serialisation rather than an edit. So the insertion is textual: find the row by its file
+    name, then the edition object inside its read block, and add the line at that object's head.
+    The row's audio blocks also carry 128 and 64 keys, so the read block is tracked explicitly.
+    """
+    lines = open(path).read().split('\n')
+    out = []
+    cur = None
+    in_read = False
+    n = 0
+    for line in lines:
+        stripped = line.strip()
+        if stripped.startswith('"file":'):
+            cur = stripped.split('"')[3]
+            in_read = False
+        if stripped in ('"read": {', '"read_counts": {'):
+            in_read = True
+        elif in_read and line.startswith('   }'):
+            in_read = False
+        out.append(line)
+        if cur and in_read and stripped in ('"128": {', '"64": {'):
+            ed = stripped.split('"')[1]
+            rec = pmap.get('%s|%s' % (cur, ed))
+            if rec:
+                indent = ' ' * (len(line) - len(line.lstrip()) + 1)
+                out.append('%s"placement": {"decided_by": "%s", "occurrence": %d, "candidates": %d},'
+                           % (indent, rec['decided_by'], rec['occurrence'], rec['candidates']))
+                n += 1
+    open(path, 'w').write('\n'.join(out))
+    return n
+
+
+def apply_placement(table, pmap):
+    """Write a placement record into each row-edition's own read block.
+
+    The record is three keys and nothing else: decided_by, occurrence (1-based within the row's
+    own surah) and candidates (how many occurrences that ayah text has in the corpus). A sentence,
+    if one is needed, belongs in the row's note; this keeps the shape identical across workers.
+    """
+    n = 0
+    for row in table.get('files', []):
+        f = row.get('file')
+        holder_ = holder(row)
+        for ed in EDITIONS:
+            b = holder_.get(ed)
+            if not isinstance(b, dict):
+                continue
+            rec = pmap.get('%s|%s' % (f, ed))
+            if rec:
+                b['placement'] = dict(rec)
+                n += 1
+    return n
+
+
 def main():
     a = sys.argv
     local = json.load(open(a[a.index('--local') + 1]))
     other = json.load(open(a[a.index('--other') + 1]))
     label = a[a.index('--other-label') + 1] if '--other-label' in a else 'other'
     merged, rep = merge(local, other, label)
+    if '--placement' in a:
+        pmap = json.load(open(a[a.index('--placement') + 1]))
+        clean_merge = not (rep['filled'] or rep['conflicts'] or rep['rows_only_local'] or rep['rows_only_other'])
+        if '--write' in a and clean_merge:
+            n = write_placement_text(a[a.index('--local') + 1], pmap)
+            print('%s: placement written into %d row-edition(s) by line insertion (merge was a no-op)'
+                  % (a[a.index('--local') + 1], n))
+            return 0
+        n = apply_placement(merged, pmap)
+        rep['placed'] = n
+        print('%s: placement written into %d row-edition(s) in memory' % (a[a.index('--local') + 1], n))
     if '--write' in a:
         json.dump(merged, open(a[a.index('--local') + 1], 'w'), indent=1, ensure_ascii=False)
         open(a[a.index('--local') + 1], 'a').write('\n')
