@@ -2790,6 +2790,36 @@ def gate(repo):
         _w40, _d40 = _baseline_word(40, len(_meth_unknown))
         print('GATE %s exit 40 status: %d row-edition(s), %s' % (_w40, len(_meth_unknown), _d40))
         rc = _baseline_fail(40, len(_meth_unknown), rc)
+    # exit 47: the cheapest detector for the one proven count defect class. The two editions read the same audio
+    # independently, so a disagreement on n is a measurement neither reader can explain away, and finding it needs
+    # no audio. Reported as a population with a baseline and never as a defect list: seven per cent of the corpus is
+    # a work queue, and a gate that fails on a work queue is a gate people learn to ignore. A rise is a regression.
+    _dis47 = []
+    _both47 = 0
+    for _t47 in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+        try:
+            _d47 = json.load(open(_t47))
+        except Exception:
+            continue
+        for _r47 in _d47.get('files') or []:
+            _n47 = {}
+            for _ed47 in ('128', '64'):
+                _b47 = ((_r47.get('read_counts') or {}).get(_ed47)
+                        or (_r47.get('read') or {}).get(_ed47) or {})
+                _v47 = _b47.get('n') if _b47.get('n') is not None else _b47.get('heard_words')
+                if isinstance(_v47, int):
+                    _n47[_ed47] = _v47
+            if len(_n47) == 2:
+                _both47 += 1
+                if _n47['128'] != _n47['64']:
+                    _dis47.append((os.path.basename(_t47), _r47.get('file'), _n47['128'], _n47['64']))
+    _w47, _det47 = _baseline_word(47, len(_dis47))
+    print('GATE %s exit 47: %d row(s) where the two editions read the same audio and disagree on n, of %d row(s) '
+          'carrying a count in both editions (%.1f per cent) - a work queue, not a defect: %s'
+          % (_w47, len(_dis47), _both47, (100.0 * len(_dis47) / _both47) if _both47 else 0.0, _det47))
+    if _dis47:
+        print('   first: %s' % '; '.join('%s %s 128 %d / 64 %d' % x for x in _dis47[:8]))
+    rc = _baseline_fail(47, len(_dis47), rc)
     # exit 31: a gate protects the tree; nothing protects the reading. The pre-push hook refuses the unfixed
     # reference, but a worker can grade a whole surah range against that file and push no rows at all, which
     # is what happened to 086-114. So a table that names the reference it was graded against must name its
@@ -3815,10 +3845,14 @@ CODES = {
         'look exactly like one that found nothing, and the baseline would cover a silent block',
     46: 'the shared fields of work/ do not match the digest committed in work/.edition-shared.sha256, so one '
         'edition changed something both editions must agree on',
+    47: 'a row where the two editions read the same audio and disagree on n. A REPORTED POPULATION with a '
+        'baseline, not a defect list: it is the cheapest detector for the one count defect class proven to '
+        'corrupt counts (004119 lost four tokens to a repeated phrase collapsing), it needs no audio, and a rise '
+        'is a regression while a fall is a fixed row',
 }
 
 def _code_class(c):
-    if c in [3, 4, 8, 9, 10, 11, 12, 13, 14, 16, 18, 19, 21, 22, 23, 24, 28, 29, 30, 35, 37, 41, 42, 43, 44, 45, 46]:
+    if c in [3, 4, 8, 9, 10, 11, 12, 13, 14, 16, 18, 19, 21, 22, 23, 24, 28, 29, 30, 35, 37, 41, 42, 43, 44, 45, 46, 47]:
         return 'HARD'
     if c in [32]:
         return 'CANDIDATE'
@@ -3827,9 +3861,22 @@ def _code_class(c):
     return 'NOTE'
 
 
+WHY_THE_CHECKS_ARE_WORTH_HAVING = (
+    'Five faults this gate found in one night, in the order they were found: a class function that disagreed with\n'
+    'its own documented table; a detector that lost sight of eight emitters once they were routed through a helper;\n'
+    'a check that counted a quotation as a defect; a helper sitting at column 0 that ended its enclosing function\n'
+    'and returned a clean exit; and a population line that printed the denominator as though it were the defect.\n'
+    'Every one of the five was a surface read instead of a fact, and not one of them was found by the gate passing.\n'
+    'That is the argument for these checks, and it cannot be made from any single one of them: a green run proves\n'
+    'nothing about the checks themselves, and the only thing that ever finds a check reading a surface is someone\n'
+    'asking what its number is made of.')
+
+
 def print_codes():
     for c in sorted(CODES):
         print(str(c).ljust(4) + _code_class(c).ljust(16) + CODES[c])
+    print()
+    print(WHY_THE_CHECKS_ARE_WORTH_HAVING)
     return 0
 
 

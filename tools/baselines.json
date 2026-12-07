@@ -106,5 +106,20 @@
   "unit": "statement",
   "what": "a statement in a note that the row own numbers contradict (rule 197)"
  },
+ "47": {
+  "code": 47,
+  "count": 478,
+  "direction": "down",
+  "history": [
+   {
+    "count": 478,
+    "set_in": "b772bee40e07c48c6b8cccabe176bcd793d3b564",
+    "why": "first baseline, measured on the tables as they stand: 478 of 6248 rows carry a different n in the 128k block and the 64k block, 7.7 per cent. A work queue and not a defect list - it is the cheapest detector for the count defect class proven at 004119 - so a rise is a regression and a fall is a row fixed"
+   }
+  ],
+  "set_in": "b772bee40e07c48c6b8cccabe176bcd793d3b564",
+  "unit": "row",
+  "what": "a row where the two editions read the same audio and disagree on n, counted against the rows that carry a count in both editions"
+ },
  "_how": "A baseline is the count of a code as of the commit it names in set_in - the commit the count was measured on, which is why the value can be a real sha rather than the commit that writes it. The gate fails when a count EXCEEDS its baseline and never when it equals it, so a check passes on the day it is born and every fixed row lowers the working number. A baseline RATCHETS DOWN (rule 200): lowering it is expected work and happens in the commit that closes the rows, naming them; raising it needs a stated reason in the entry itself, so a reviewer meets the justification beside the number. The gate checks the history on every run (exit 44) and refuses a raise with no reason."
 }
