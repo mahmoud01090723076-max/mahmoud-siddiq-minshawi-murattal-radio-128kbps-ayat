@@ -3915,6 +3915,36 @@ def gate(repo):
               % (len(_baselined),
                  ', '.join('%d %d' % (c, _EVAL[c]) for c in sorted(_EVAL)) or 'no population recorded'))
     _ran(45)
+    # exit 50: the record numbers itself. A rule deleted by a whole-file copy leaves no trace in any work file or in
+    # any code path - it stops being cited and that is all - so the numbering is checked where it lives. The floor is
+    # 43: the run is contiguous from there to the highest number (41 and 42 are exit codes whose rules were never
+    # written, and the record only becomes contiguous at 43).
+    _RULE_FLOOR = 43
+    _nums = []
+    _rd = os.path.join(repo, 'README.md')
+    if os.path.isfile(_rd):
+        for _ln in open(_rd, encoding='utf-8'):
+            _m50 = _re.match(r'^(\d{1,3})\. ', _ln)
+            if _m50:
+                _nums.append(int(_m50.group(1)))
+    if not _nums:
+        print('GATE could-not-check exit 50: no numbered rule block found in README.md, so the record numbering '
+              'cannot be checked. This line is not a pass')
+    else:
+        _dup = sorted(set(n for n in _nums if _nums.count(n) > 1))
+        _hi = max(_nums)
+        _miss = [n for n in range(_RULE_FLOOR, _hi + 1) if n not in _nums]
+        _EVAL[50] = len(_nums)
+        if _dup or _miss:
+            print('GATE FAIL exit 50: the record does not number itself - %d rule block(s), highest %d, floor %d%s%s'
+                  % (len(_nums), _hi, _RULE_FLOOR,
+                     (', duplicate number(s) %s' % ', '.join(map(str, _dup))) if _dup else '',
+                     (', missing %s' % ', '.join(map(str, _miss[:12]))) if _miss else ''))
+            rc = _fail(50, rc)
+        else:
+            print('GATE ok exit 50: %d rule block(s) numbered %d to %d with no duplicate and no hole'
+                  % (len(_nums), _RULE_FLOOR, _hi))
+    _ran(50)
     print('GATE ok exit 43: the gate function reached its end, so no code is unknown for having been skipped')
     _ran(43)
     _announced = _announced_set()
@@ -4080,6 +4110,7 @@ CODES = {
         '- so no boundary read can ever close it. HARD rather than could-not-check: could-not-check implies somebody '
         'could check later, and here the record is the obstruction. A master the catalogue does not hold is counted '
         'apart from a missing one, because it is the worse repair',
+    50: 'the record does not number itself: two rule blocks carry the same number, or the run from the stated floor to the highest number has a hole. Reads numbering, not prose - a number is a field of the record, so this is not the prose test rule 199 forbids. It exists because a rule deleted from README by a whole-file copy is invisible to every other check the corpus has: the gate reads work files and code, and a rule that is gone simply stops being cited',
     47: 'a row where the two editions read the same audio, carry the SAME count field, and disagree on its value. '
         'A REPORTED POPULATION with a baseline, not a defect list: it is the cheapest detector for the one count '
         'defect class proven to corrupt counts (004119 lost four tokens to a repeated phrase collapsing), it needs '
@@ -4089,7 +4120,7 @@ CODES = {
 }
 
 def _code_class(c):
-    if c in [3, 4, 8, 9, 10, 11, 12, 13, 14, 16, 18, 19, 21, 22, 23, 24, 28, 29, 30, 35, 37, 41, 42, 43, 44, 45, 46, 47, 48, 49]:
+    if c in [3, 4, 8, 9, 10, 11, 12, 13, 14, 16, 18, 19, 21, 22, 23, 24, 28, 29, 30, 35, 37, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50]:
         return 'HARD'
     if c in [32]:
         return 'CANDIDATE'
