@@ -722,3 +722,15 @@ Read this before writing a table.
     carries none of أتواصوا به, 051049 opens on ومن كل شي and carries none of المهدون, and 051008 carries none
     of يؤفك عنه, with the missing words present in each row's own audio. Not a boundary defect, and not
     missing from the master. Rule 97 says a gap in the middle is a reader; this is how the gap is located.
+
+103. A table is named for the surah whose rows it holds, not for the part the rows were cut from. A table that
+    holds part of a surah, or more than one surah, carries in its header the surah number or numbers, each
+    one's row range, and the part. A table whose name does not describe its contents is not a naming
+    preference, it is a row nobody can find. Three worked cases from one night, all found by opening files
+    rather than by any check: work/spans_057_part62.json held 057025-057029, so a reader opening
+    spans_057.json saw a surah that ended at 057024 and nothing in that file said otherwise; spans_050.json
+    carries the 036 rows; and spans_063.json held five surahs, 060-064, 72 rows, under the name of the fourth
+    of them. In all three the gate found the rows, because it sweeps work/spans_*.json and every table was
+    readable on its own - and in all three a person looking for the surah could not find them, which is the
+    failure the gate cannot see. When the part and the surah disagree about a table's name, the surah wins and
+    the part goes in the header.
