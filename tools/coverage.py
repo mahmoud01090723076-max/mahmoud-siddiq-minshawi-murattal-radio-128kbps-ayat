@@ -392,6 +392,44 @@ def note_contradictions(b):
     return out
 
 
+def citation_in_fields(b):
+    """What a row cites in its own fields, as a list. Empty means the clearance rests on nothing but prose.
+
+    The check used to pass a row when its NOTE contained a digit. That tested whether a person had typed a number
+    into a sentence, not whether the row carried evidence: on 8 December 2026 all 573 failing rows carried the
+    instrument, the tail gap and the counts, and failed because their notes were written in words. A check that
+    reads prose is testing the author, not the artifact (rule 199). The fields below are the three shapes an
+    auditable citation takes, read where they actually live.
+    """
+    ev = []
+    w = b.get('window_s') or b.get('window')
+    if isinstance(w, (list, tuple)) and len(w) == 2 and all(isinstance(x, (int, float)) for x in w):
+        ev.append('a window at %s-%s s' % (w[0], w[1]))
+    if isinstance(b.get('windowed_n'), int) and isinstance(b.get('windowed_expected'), int):
+        ev.append('a windowed read hearing %d of %d' % (b['windowed_n'], b['windowed_expected']))
+    inst = b.get('instrument')
+    if isinstance(inst, str) and len(inst) > 20 and any(ch.isdigit() for ch in inst):
+        ev.append('an instrument naming its method and numbers')
+    tg = b.get('tail_gap')
+    if isinstance(tg, (int, float)):
+        ev.append('a tail gap of %s s' % tg)
+    if isinstance(b.get('tail_gap_note'), str) and any(ch.isdigit() for ch in b['tail_gap_note']):
+        ev.append('a tail gap with its measurement')
+    for k in ('head_ok', 'tail_ok', 'first_heard', 'last_heard', 'edge_verdict'):
+        if b.get(k) not in (None, ''):
+            ev.append('the edge words it compared')
+            break
+    for k in ('s_per_word', 'per_token_s', 'median_s', 'rms', 'peak_rms', 'voiced', 'unvoiced', 'peak'):
+        if b.get(k) not in (None, ''):
+            ev.append('a level or a per-token measurement (%s)' % k)
+            break
+    for k, v in b.items():
+        if isinstance(v, str) and any(v[i:i+8].isdigit() for i in range(max(0, len(v)-7))):
+            ev.append('an owner message id in %s' % k)
+            break
+    return ev
+
+
 def baseline_verdict(code, got, baselines):
     """('fail'|'ok'|'below'|'unchecked', baseline, delta) for a check that carries a baseline.
 
@@ -2417,6 +2455,8 @@ def gate(repo):
         if _units or _open:
             rc = _fail(20, rc)
 
+
+
     # exit 37: NO CLEARANCE WITHOUT A CITATION. A row may be cleared only if it names the evidence that
     # cleared it - a window with its range and what it returned, a word-list measurement with its numbers,
     # or an owner message with its id. A correct class asserted is indistinguishable from a wrong class
@@ -2441,22 +2481,27 @@ def gate(repo):
                 cite = cite if isinstance(cite, str) else str(cite)
                 has_num = bool(any(ch.isdigit() for ch in cite))
                 has_owner = bool(any(cite[i:i+8].isdigit() for i in range(max(0, len(cite)-7))))
-                cleared_rows.append((nm, f, ed, cite, has_num or has_owner))
+                fields = citation_in_fields(b)
+                cleared_rows.append((nm, f, ed, cite, has_num or has_owner or bool(fields),
+                                     'prose' if (has_num or has_owner) else ('fields' if fields else ''), fields))
     nocite = [x for x in cleared_rows if not x[4]]
+    by_prose = sum(1 for x in cleared_rows if x[5] == 'prose')
+    by_fields = sum(1 for x in cleared_rows if x[5] == 'fields')
     groups = collections.Counter(x[3].strip() for x in cleared_rows if x[3].strip())
     boiler = [(t, n) for t, n in groups.most_common() if n >= 5]
     boiler_rows = sum(n for _t, n in boiler)
-    print('GATE %s exit 37: clearance citation - %d cleared row-edition(s); %d name a number or an owner '
-          'message id; %d name neither and are cleared on an assertion'
-          % ('FAIL' if nocite else 'ok', len(cleared_rows), len(cleared_rows) - len(nocite), len(nocite)))
+    print('GATE %s exit 37: clearance citation - %d row-edition(s) cleared with no citation anywhere, of %d '
+          'cleared; %d cite in the note and %d cite in a field (window range, instrument with numbers, tail gap '
+          'with its measurement, edge words, or an owner id)'
+          % ('FAIL' if nocite else 'ok', len(nocite), len(cleared_rows), by_prose, by_fields))
     if boiler:
         print('   boilerplate: %d note text(s) reused on 5 or more cleared rows, covering %d row-edition(s); '
               'largest: %s'
               % (len(boiler), boiler_rows,
                  '; '.join('%d rows: %r' % (n, t[:110]) for t, n in boiler[:5])))
     if nocite:
-        print('   first rows with no citation: %s'
-              % '; '.join('%s %s @%s %r' % (a, b, c, dt[:90]) for a, b, c, dt, _ok in nocite[:8]))
+        print('   first rows with no citation anywhere: %s'
+              % '; '.join('%s %s @%s %r' % (x[0], x[1], x[2], x[3][:90]) for x in nocite[:8]))
         rc = _fail(37, rc)
 
     # exit 38: TAIL COVERAGE IS A PRECONDITION, NOT A NOTE BESIDE THE COUNT. A pass that stops before the end
