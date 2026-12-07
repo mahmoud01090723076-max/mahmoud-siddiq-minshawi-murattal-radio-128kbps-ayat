@@ -297,7 +297,7 @@
      "chunked": false,
      "tail_gap": 0.29,
      "verdict": "clean",
-     "note": "edge ladder: first 'حاميم' against 'حم' on rung 1 (letter-names), last 'حاميم' against 'حم' on rung 1 (letter-names); both are the ayah's own edge words as the reader spells them This pass rests on rule 152, the letter names of a muqatta'at opening, and is kept out of the plain clean total so it is never read as a rung of the ordinary ladder.",
+     "note": "edge ladder: first 'حاميم' against 'حم' on rung 1 (letter-names), last 'حاميم' against 'حم' on rung 1 (letter-names); both are the ayah's own edge words as the reader spells them This pass rests on rule 152 in its two-condition form: the reference word is the muqatta'at form حم and carries no vowel mark, so its letter names are that word. It is kept out of the plain clean total so it is never read as a rung of the ordinary ladder.",
      "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
      "transcript": "whole-file",
      "edge_pass": true,
@@ -305,7 +305,12 @@
       "first": "letter-names",
       "last": "letter-names"
      },
-     "passes_on": "rule 152 (letter-names)",
+     "passes_on": "rule 152 (letter-names), two-condition form",
+     "rule152": {
+      "form": "حم",
+      "raw": "حم",
+      "vowel_test": "no fatha, damma, kasra, shadda or tanwin in the reference word"
+     },
      "head_window": {
       "window_s": 3.0,
       "text": "حامي",
@@ -324,7 +329,7 @@
      "chunked": false,
      "tail_gap": 0.29,
      "verdict": "clean",
-     "note": "edge ladder: first 'حاميم' against 'حم' on rung 1 (letter-names), last 'حاميم' against 'حم' on rung 1 (letter-names); both are the ayah's own edge words as the reader spells them This pass rests on rule 152, the letter names of a muqatta'at opening, and is kept out of the plain clean total so it is never read as a rung of the ordinary ladder.",
+     "note": "edge ladder: first 'حاميم' against 'حم' on rung 1 (letter-names), last 'حاميم' against 'حم' on rung 1 (letter-names); both are the ayah's own edge words as the reader spells them This pass rests on rule 152 in its two-condition form: the reference word is the muqatta'at form حم and carries no vowel mark, so its letter names are that word. It is kept out of the plain clean total so it is never read as a rung of the ordinary ladder.",
      "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
      "transcript": "whole-file",
      "edge_pass": true,
@@ -332,7 +337,12 @@
       "first": "letter-names",
       "last": "letter-names"
      },
-     "passes_on": "rule 152 (letter-names)",
+     "passes_on": "rule 152 (letter-names), two-condition form",
+     "rule152": {
+      "form": "حم",
+      "raw": "حم",
+      "vowel_test": "no fatha, damma, kasra, shadda or tanwin in the reference word"
+     },
      "head_window": {
       "window_s": 3.0,
       "text": "حامي",

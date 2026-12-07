@@ -118,7 +118,19 @@ from below every rung to skeleton; 039048 at both editions moves from edit-dista
 يستهزيون against يستهزون. The form is a strict relaxation - every token-level match is still a run of
 length one, and the seat fold is applied to both sides - so it can promote a rung and cannot demote one.
 
-## Rule 152: a muqatta'at opening is read as the names of its letters
+## Rule 152: a muqatta'at opening is read as the names of its letters - two conditions, and the version that failed
+The wrong version, kept because the failure is the argument: check only that the head word's letters all
+fall inside the muqatta'at letter set. That clears أَلَّا as well, because stripping it leaves الا and
+every letter of it is a muqatta'at letter. S2 caught it in the Mansour tree the only way such a thing
+can be caught - the pass count moved from 119 to 120 of 124 with no audio change, and a count that moves
+without the audio moving is the tell.
+
+The rule that holds needs both conditions: the head word, after stripping, must be one of the muqatta'at
+forms (الم, المص, المر, الر, كهيعص, طه, طسم, طس, يس, ص, حم, عسق, ق, ن), and it must carry no fatha, damma,
+kasra, shadda or tanwin, because a muqatta'at is written with madda, sukun or a dagger alef and never
+with a vowel. Under both, 013001's الٓمٓرٓ clears and 011002's أَلَّا stays open. This lane is on the
+two-condition form; 040001 in both editions still clears, on the form حم with the raw word حم and the
+vowel test passed, and both are recorded in the row.
 040001 is ayah 1 of surah 40: حم. The reciter reads it aloud as the letter names, حا ميم, and the
 recogniser writes that as one token, حاميم. No rung of the ladder reaches that - حاميم does not start
 with حم once the alef is in the way, and the skeletons حمم and حم differ - so the row read as below
@@ -180,3 +192,10 @@ Every row, table and count in this README is the Minshawi murattal (parts 39-47 
 files p45-p51). The Mansour tree's files are spans_NNN over surahs and are S6's and w13's. Two trees
 number their files spans_NNN, so a number written without its tree is the same failure as a number
 written without its instrument.
+
+## The regrade is reproducible from the transcripts alone
+spotagg.py recomputes both ladders from the stored transcript on every run, so every number in this
+README about the regrade can be reproduced from the transcripts without depending on any stored grade
+field. The per-row grade fields the first version of the reader wrote are stripped from the spot files
+for exactly that reason: a field that its own transcript does not reproduce looks like evidence and is
+not, and a field nobody should read is better absent than labelled.
