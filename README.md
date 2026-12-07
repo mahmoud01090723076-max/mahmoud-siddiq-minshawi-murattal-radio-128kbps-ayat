@@ -1646,3 +1646,26 @@ Read this before writing a table.
     clone produces, because a sha recorded at grading time records what was installed when somebody looked, which is
     not necessarily what read the file; a row whose sha cannot be traced to the clone's pinned weights is a read by an
     unknown reader, and the count it carries is a count by an unknown reader.
+
+180. A FAILING EDGE ON A BOUNDARY SHARED WITH A NEIGHBOUR WHOSE OPPOSITE EDGE READS CLEAN IS THE READER'S, NOT THE
+    CUT'S. (the neighbour control; spans_004, where all 22 failing edges sit on a boundary whose other side passes.)
+    A misplaced boundary spoils both sides at once: if a cut ran past the ayah's last word, that file's tail and the
+    next file's head are both wrong, and each direction shows one failure. So when file N's head fails and file N-1's
+    tail reads clean across the same boundary, the boundary is where the plan put it and the fault is in the word the
+    reader returned. Three worked pairs from spans_004, all 128k: 004044 opens on الم and reads هل against 004043's
+    tail passing; 004140 opens on وقد and reads وقر against 004139 passing; 004158 opens on بل and reads برفعه against
+    004157 passing. The limits matter as much as the rule. It settles the BOUNDARY and not the word, so the row keeps
+    the mishearing and is cleared on identity rather than excused. It needs the neighbour's opposite edge to have been
+    read at all: a pair whose neighbour is unexamined or itself failing is not evidence and stays as it is (004091
+    beside 004090, 004159 beside 004158). And it says nothing about a surah's first or last file, where one side has no
+    neighbour. It costs nothing to apply because the neighbour's read already exists.
+
+181. EDITION PARITY IS ONLY EVIDENCE WHERE THE TWO EDITIONS CAN DIFFER, AND THAT IS 420 ROWS OF 2,907. (the one-edition
+    discriminator, counted at origin/main on 8 December 2026.) A row whose 128 and 64 blocks carry the same count, the
+    same diff, the same verdict and the same edge words agrees because the recitation agrees, and that is the shape
+    most of the corpus has: 2,487 of the 2,907 rows read on both editions are identical on those five fields. Agreement
+    there cannot tell a row read in both editions from a row copied from one into the other, which is why the swap
+    class in rule 164's union note has to be looked for in the rows where the blocks differ, and why a parity claim has
+    to name its population. The discriminating rows are the 420 where the editions disagree on at least one of those
+    fields: those are where a copied block would show, and where the ruling that the 64k is built from the 128k has
+    something to say. A parity report that quotes 2,907 and not 420 is quoting the rows that cannot fail.
