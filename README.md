@@ -1051,3 +1051,41 @@ Read this before writing a table.
     The contamination size on that block: 439 of 1,222 rows, 35.9 percent, were graded against 051867f1. No verdict
     could flip, because the edge matcher strips the alef, so the damage was nil - but that is a property of the
     matcher and not luck, and the distinction is the whole point of 133.
+
+138. THE SHORT-COUNT CENSUS IS A STATED LIMIT, NOT AN EXPLANATION. 831 short row-editions carry a positive verdict, 0 of
+    them sit in a part whose seam screen reported a candidate, 645 are one token short, 88 run below 1.2 s per expected
+    token, and 6 carry a note that names the collapse with an independent check. The rest are not explained row by row,
+    and the reason is a fact about the tree rather than about the audio: no per-token spans are stored anywhere -
+    heard_tokens (16 blocks) and tokens (8) are word lists without times and last_word_end gives only the final token -
+    so a collapse can only be named by re-reading the file with word timestamps. The seam screen, not the count, is
+    what decides a defect. Do not invent explanations: a note that says "collapse over 8.76-16.68 s" when nobody
+    measured 8.76-16.68 s is a fabricated record, and that is the one thing this build cannot afford. The 88 below
+    1.2 s per expected token are listed in /downloads/short-below-band.csv with table, ayah, edition, span, expected
+    and read tokens, span per expected token, first and last heard words, part and master: they are the only rows where
+    a short file is plausible at all, and they are a smell screen, not a finding.
+
+139. A CHECK THAT COMPUTES ONE THING AND WRITES ON ANOTHER REPORTS SUCCESS IT NEVER TESTED. tools/spanwrite.py --recount
+    computed the read_by_edition moves and then wrote only when flagged_by_class also moved, so it printed "derived
+    headers already agree with the rows" for ten tables whose headers disagreed, and would have gone on doing it
+    forever. It now reports and writes both. That is the fourth screen tonight that reported a fact it had not
+    measured, and the shape is worth naming: the computation and the write condition were about different fields.
+
+140. SELECT ROWS BY NAME, NOT BY A FLAG SOMEONE ELSE SET. wF's first pass selected rows by per_row_read, which was set on
+    all 119 rows of the merged table, so it rewrote the instrument on 103 rows belonging to other workers before
+    catching it in verification and restoring from main. A flag is a claim by whoever set it; a name is the row's own
+    identity. Nothing corrupt was pushed, and the reason is that it verified rather than that the selection was sound.
+
+141. A HEADER FIELD THAT ASSERTS SOMETHING ABOUT ROWS MUST BE CHECKED BY SOMEONE OTHER THAN WHOEVER WROTE BOTH. The recount
+    found spans_005's header counting 16 recogniser flags where the rows carry 95 and omitting over_count entirely
+    while the rows carry 19; spans_054 claiming 56 clean against 52 at 128k and 49 at 64k; spans_055 claiming 79 files
+    read and 40 clean against 77 and 39; spans_007's legacy read block claiming 194 clean at 128k against 145 clean
+    rows, 6 chunked against 0, and 13 flagged names against 62. A header is the number a report gets built on, so a
+    header nobody re-derives is an optimistic claim in the direction nobody checks. Every header is derived from the
+    rows by tools/spanwrite.py --recount, the sweep reports what moved by name and by how much, and a dry sweep shows
+    109 further tables whose legacy read / read_128 / read_64 headers disagree with their rows.
+
+142. A CHECK THAT RUNS AFTER THE WRITE IT GUARDS IS DOCUMENTATION OF A FAILURE, NOT A DEFENCE AGAINST ONE. The parse check
+    belongs in the pre-push hook, not after the push: a gate that runs after the tree is written records the incident
+    and cannot prevent it. The same shape elsewhere - a reference sha checked after grading rather than at clone time,
+    a header recounted after the report is sent, a merge gated after the push - and each one reads like a control
+    while behaving like a log.
