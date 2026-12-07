@@ -5554,7 +5554,15 @@
       "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
      },
      "tail_direction": "undetermined",
-     "tail_direction_note": "undetermined: the tail transcription could not be placed against the reference, or the row records no last stored token"
+     "tail_direction_note": "undetermined: the tail transcription could not be placed against the reference, or the row records no last stored token",
+     "tail_reference_check": {
+      "fraction_this_ayah": 0.67,
+      "fraction_next_ayah": 0.17,
+      "fraction_best_other_ayah_in_surah": 0.5,
+      "classification": "this ayah",
+      "instrument": "the tail transcription tokenised and matched against tools/text_tokens.json: this ayah, the next ayah, and every other ayah of the same surah"
+     },
+     "tail_consequence": "undetermined: neither the direction nor the reference check places this tail"
     },
     "64": {
      "n": 19,
@@ -5615,7 +5623,15 @@
       "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
      },
      "tail_direction": "continuation",
-     "tail_direction_note": "continuation: the tail transcribes the reference after the row last stored token (19 against 18), so the read stopped early and n undercounts"
+     "tail_direction_note": "continuation: the tail transcribes the reference after the row last stored token (19 against 18), so the read stopped early and n undercounts",
+     "tail_reference_check": {
+      "fraction_this_ayah": 0.67,
+      "fraction_next_ayah": 0.17,
+      "fraction_best_other_ayah_in_surah": 0.5,
+      "classification": "this ayah",
+      "instrument": "the tail transcription tokenised and matched against tools/text_tokens.json: this ayah, the next ayah, and every other ayah of the same surah"
+     },
+     "tail_consequence": "no duplicate in the audio and the tail continues the reference: n undercounts, and the windowed pass over the tail gives the number"
     }
    },
    "cleared": "cleared: windowed re-read recovers the whole of 033:52, cover 1.000, لا يحل لك النساء من بعد ولا ان تبدل بهن من ازواج ... وكان الله على كل شيء رقيبا. Not a defect. (The row n is the whole-file count; the token figure in this note is the windowed pass.)",
