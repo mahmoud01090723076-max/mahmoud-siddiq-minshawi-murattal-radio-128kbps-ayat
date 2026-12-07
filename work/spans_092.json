@@ -1409,5 +1409,140 @@
  "master_refs": {
   "68": "11483208"
  },
- "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured."
+ "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured.",
+ "read_by_edition": {
+  "128": {
+   "edition": "128",
+   "files_read": 22,
+   "clean": 11,
+   "flagged": [
+    "092001.mp3",
+    "092002.mp3",
+    "092004.mp3",
+    "092005.mp3",
+    "092006.mp3",
+    "092007.mp3",
+    "092008.mp3",
+    "092009.mp3",
+    "092010.mp3",
+    "092015.mp3",
+    "092017.mp3"
+   ],
+   "chunked": 0,
+   "truncated": 0,
+   "hard_fail": [],
+   "method": "whole-file ASR (faster-whisper small int8, unprompted, word timestamps); coverage judged against the file's last speech end, not its duration (tolerance 0.5 s)",
+   "flagged_note": "flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated",
+   "_source": "128k repo"
+  },
+  "64": {
+   "edition": "64",
+   "files_read": 22,
+   "clean": 12,
+   "flagged": [
+    "092001.mp3",
+    "092002.mp3",
+    "092004.mp3",
+    "092005.mp3",
+    "092006.mp3",
+    "092007.mp3",
+    "092008.mp3",
+    "092009.mp3",
+    "092010.mp3",
+    "092015.mp3"
+   ],
+   "chunked": 0,
+   "truncated": 0,
+   "hard_fail": [],
+   "method": "whole-file ASR (faster-whisper small int8, unprompted, word timestamps); coverage judged against the file's last speech end, not its duration (tolerance 0.5 s)",
+   "flagged_note": "flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated",
+   "_source": "128k repo"
+  }
+ },
+ "union_conflicts": [
+  {
+   "file": "092000.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "092003.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "092011.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "092012.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "092013.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "092014.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "092016.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "092017.mp3",
+   "edition": "64",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "092018.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "092019.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "092020.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "092021.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  }
+ ]
 }
