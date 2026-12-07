@@ -361,6 +361,7 @@
    "64": 34
   },
   "provenance": "The reads for this table existed on the worker disk from the run that cut the surah and were never committed with it, so the table showed no reader for a surah that had 220 reads behind it. They are still there: /home/sandbox/work/p23/read_128.jsonl, p23/read_64.jsonl, p24/read_128.jsonl, p24/read_64.jsonl, plus p23/verify_128.jsonl and p23/verify_64.jsonl for the three files whose first pass stopped early. A null instrument field can mean the record was never written, not that the work was never done.",
+  "rule_repetition": "A count deficit on an ayah that repeats is the expected behaviour of the instrument, not evidence of a short cut. The reciter repeats phrases in his own delivery - ten files in this surah carry a phrase twice - and the reader both duplicates a repetition (010022, 010024, 010071, 010090, 010098) and collapses one (010034: the ayah repeats \"قل الله يبدؤا الخلق ثم يعيده\", the audio holds all seventeen tokens in 24.59 s, and both the whole-file read and a master-window read gave eleven). So read a short count on a repeating ayah against the duration and the master, never against the reference alone, and read the cleared rates in this build with this rule in mind.",
   "cleared_rate_note": "3 of 220 row-editions cleared here, 1.4 percent, all three recogniser shapes (muqatta'at as letter names, a truncated whole-file read with a window that settles it, a vocative split off its noun) - no boundary fault in the surah."
  },
  "files": [
@@ -2017,7 +2018,15 @@
      "transcript": "whole-file",
      "source": "/home/sandbox/work/p23/read_128.jsonl",
      "verdict": "cleared",
-     "note": "128k read: count +8 (n 49 vs expected 41); the reciter repeats: \"جاتها ريح عاصف\" and \"وظنوا انهم احيط بهم\" each occur twice in this ayah's audio, and a master-window read of the same span repeats them at the same places. The file is the master span to within 34 samples, so the repetition is the reciter's and not the cut's; count +8 is those two repeats; named pair, master window"
+     "note": "128k read: count +8 (n 49 vs expected 41); the reciter repeats: \"جاتها ريح عاصف\" and \"وظنوا انهم احيط بهم\" each occur twice in this ayah's audio, and a master-window read of the same span repeats them at the same places. The file is the master span to within 34 samples, so the repetition is the reciter's and not the cut's; count +8 is those two repeats; named pair, master window",
+     "repeat_phrase": {
+      "phrases": [
+       "جاتها ريح عاصف",
+       "وظنوا انهم احيط بهم"
+      ],
+      "where": "file 20.3-23.2 s and 26.8-28.8 s (جاتها ريح عاصف); 36.6-41.7 s and 44.8-48.8 s (وظنوا انهم احيط بهم)",
+      "basis": "master-window read repeats both at the same places; file is the master span to within 34 samples"
+     }
     },
     "64": {
      "read": true,
@@ -2039,7 +2048,15 @@
      "transcript": "whole-file",
      "source": "/home/sandbox/work/p23/read_64.jsonl",
      "verdict": "cleared",
-     "note": "64k read: count +8 (n 49 vs expected 41); the reciter repeats: \"جاتها ريح عاصف\" and \"وظنوا انهم احيط بهم\" each occur twice in this ayah's audio, and a master-window read of the same span repeats them at the same places. The file is the master span to within 34 samples, so the repetition is the reciter's and not the cut's; count +8 is those two repeats; named pair, master window"
+     "note": "64k read: count +8 (n 49 vs expected 41); the reciter repeats: \"جاتها ريح عاصف\" and \"وظنوا انهم احيط بهم\" each occur twice in this ayah's audio, and a master-window read of the same span repeats them at the same places. The file is the master span to within 34 samples, so the repetition is the reciter's and not the cut's; count +8 is those two repeats; named pair, master window",
+     "repeat_phrase": {
+      "phrases": [
+       "جاتها ريح عاصف",
+       "وظنوا انهم احيط بهم"
+      ],
+      "where": "file 20.3-23.2 s and 26.8-28.8 s (جاتها ريح عاصف); 36.6-41.7 s and 44.8-48.8 s (وظنوا انهم احيط بهم)",
+      "basis": "master-window read repeats both at the same places; file is the master span to within 34 samples"
+     }
     }
    }
   },
@@ -2163,7 +2180,15 @@
      "transcript": "whole-file",
      "source": "/home/sandbox/work/p23/read_128.jsonl",
      "verdict": "cleared",
-     "note": "128k read: count +7 (n 50 vs expected 43); the reciter repeats: \"من ما ياكل الناس\" and \"اتاها امرنا\" each occur twice here, and a master-window read of the same span repeats them at the same places; the file is the master span to within 34 samples, so this is the reciter, not the cut; count +7 is those repeats; named pair, master window"
+     "note": "128k read: count +7 (n 50 vs expected 43); the reciter repeats: \"من ما ياكل الناس\" and \"اتاها امرنا\" each occur twice here, and a master-window read of the same span repeats them at the same places; the file is the master span to within 34 samples, so this is the reciter, not the cut; count +7 is those repeats; named pair, master window",
+     "repeat_phrase": {
+      "phrases": [
+       "من ما ياكل الناس",
+       "اتاها امرنا"
+      ],
+      "where": "not timed",
+      "basis": "master-window read repeats both at the same places; file is the master span to within 34 samples"
+     }
     },
     "64": {
      "read": true,
@@ -2185,7 +2210,15 @@
      "transcript": "whole-file",
      "source": "/home/sandbox/work/p23/read_64.jsonl",
      "verdict": "cleared",
-     "note": "64k read: count +7 (n 50 vs expected 43); the reciter repeats: \"من ما ياكل الناس\" and \"اتاها امرنا\" each occur twice here, and a master-window read of the same span repeats them at the same places; the file is the master span to within 34 samples, so this is the reciter, not the cut; count +7 is those repeats; named pair, master window"
+     "note": "64k read: count +7 (n 50 vs expected 43); the reciter repeats: \"من ما ياكل الناس\" and \"اتاها امرنا\" each occur twice here, and a master-window read of the same span repeats them at the same places; the file is the master span to within 34 samples, so this is the reciter, not the cut; count +7 is those repeats; named pair, master window",
+     "repeat_phrase": {
+      "phrases": [
+       "من ما ياكل الناس",
+       "اتاها امرنا"
+      ],
+      "where": "not timed",
+      "basis": "master-window read repeats both at the same places; file is the master span to within 34 samples"
+     }
     }
    }
   },
@@ -2893,7 +2926,14 @@
      "transcript": "whole-file",
      "source": "/home/sandbox/work/p23/read_128.jsonl",
      "verdict": "cleared",
-     "note": "128k read: count -6 (n 11 vs expected 17); the ayah repeats \"قل الله يبدؤا الخلق ثم يعيده\" and both the whole-file read and a fresh master-window read of the same span collapsed it, so the shortfall is the reader's, not the file's: the file is the master span to within 34 samples and its 24.59 s at this surah's pace holds all seventeen tokens; count -6 is the collapsed repeat; named pair, master window"
+     "note": "128k read: count -6 (n 11 vs expected 17); the ayah repeats \"قل الله يبدؤا الخلق ثم يعيده\" and both the whole-file read and a fresh master-window read of the same span collapsed it, so the shortfall is the reader's, not the file's: the file is the master span to within 34 samples and its 24.59 s at this surah's pace holds all seventeen tokens; count -6 is the collapsed repeat; named pair, master window",
+     "repeat_phrase": {
+      "phrases": [
+       "قل الله يبدؤا الخلق ثم يعيده"
+      ],
+      "where": "in the ayah text, not in the transcript",
+      "basis": "the ayah repeats this and the audio holds all 17 tokens in 24.59 s; both the whole-file read and a master-window read collapsed the repeat, so the deficit is the reader"
+     }
     },
     "64": {
      "read": true,
@@ -2915,7 +2955,14 @@
      "transcript": "whole-file",
      "source": "/home/sandbox/work/p23/read_64.jsonl",
      "verdict": "cleared",
-     "note": "64k read: count -6 (n 11 vs expected 17); the ayah repeats \"قل الله يبدؤا الخلق ثم يعيده\" and both the whole-file read and a fresh master-window read of the same span collapsed it, so the shortfall is the reader's, not the file's: the file is the master span to within 34 samples and its 24.59 s at this surah's pace holds all seventeen tokens; count -6 is the collapsed repeat; named pair, master window"
+     "note": "64k read: count -6 (n 11 vs expected 17); the ayah repeats \"قل الله يبدؤا الخلق ثم يعيده\" and both the whole-file read and a fresh master-window read of the same span collapsed it, so the shortfall is the reader's, not the file's: the file is the master span to within 34 samples and its 24.59 s at this surah's pace holds all seventeen tokens; count -6 is the collapsed repeat; named pair, master window",
+     "repeat_phrase": {
+      "phrases": [
+       "قل الله يبدؤا الخلق ثم يعيده"
+      ],
+      "where": "in the ayah text, not in the transcript",
+      "basis": "the ayah repeats this and the audio holds all 17 tokens in 24.59 s; both the whole-file read and a master-window read collapsed the repeat, so the deficit is the reader"
+     }
     }
    }
   },
@@ -4718,7 +4765,14 @@
      "transcript": "whole-file",
      "source": "/home/sandbox/work/p23/read_128.jsonl",
      "verdict": "cleared",
-     "note": "128k read: count +1 (n 21 vs expected 20); the reciter repeats: the whole-file read hears \"فجعلتم منه حراما وحلالا\" twice, a master-window read of the same span collapsed it once, and the file's 36.78 s at this surah's pace holds the longer reading - the file is the master span to within 34 samples either way, so any repetition is the reciter's and not the cut's; count +1; named pair, master window"
+     "note": "128k read: count +1 (n 21 vs expected 20); the reciter repeats: the whole-file read hears \"فجعلتم منه حراما وحلالا\" twice, a master-window read of the same span collapsed it once, and the file's 36.78 s at this surah's pace holds the longer reading - the file is the master span to within 34 samples either way, so any repetition is the reciter's and not the cut's; count +1; named pair, master window",
+     "repeat_phrase": {
+      "phrases": [
+       "فجعلتم منه حراما وحلالا"
+      ],
+      "where": "not timed",
+      "basis": "whole-file read repeats it, master-window read heard it once; cleared on sample-accurate fidelity, not on the count"
+     }
     },
     "64": {
      "read": true,
@@ -4740,7 +4794,14 @@
      "transcript": "whole-file",
      "source": "/home/sandbox/work/p23/read_64.jsonl",
      "verdict": "cleared",
-     "note": "64k read: count +1 (n 21 vs expected 20); the reciter repeats: the whole-file read hears \"فجعلتم منه حراما وحلالا\" twice, a master-window read of the same span collapsed it once, and the file's 36.78 s at this surah's pace holds the longer reading - the file is the master span to within 34 samples either way, so any repetition is the reciter's and not the cut's; count +1; named pair, master window"
+     "note": "64k read: count +1 (n 21 vs expected 20); the reciter repeats: the whole-file read hears \"فجعلتم منه حراما وحلالا\" twice, a master-window read of the same span collapsed it once, and the file's 36.78 s at this surah's pace holds the longer reading - the file is the master span to within 34 samples either way, so any repetition is the reciter's and not the cut's; count +1; named pair, master window",
+     "repeat_phrase": {
+      "phrases": [
+       "فجعلتم منه حراما وحلالا"
+      ],
+      "where": "not timed",
+      "basis": "whole-file read repeats it, master-window read heard it once; cleared on sample-accurate fidelity, not on the count"
+     }
     }
    }
   },
@@ -5594,7 +5655,15 @@
      "transcript": "whole-file",
      "source": "/home/sandbox/work/p24/read_128.jsonl",
      "verdict": "cleared",
-     "note": "128k read: count +10 (n 43 vs expected 33); the reciter repeats: \"فعلي الله توكلت\" and \"ثم لا يكن امركم عليكم غمه\" each occur twice here, and a master-window read of the same span repeats them at the same places; the file is the master span to within 34 samples, so this is the reciter, not the cut; count +10 is those repeats; named pair, master window"
+     "note": "128k read: count +10 (n 43 vs expected 33); the reciter repeats: \"فعلي الله توكلت\" and \"ثم لا يكن امركم عليكم غمه\" each occur twice here, and a master-window read of the same span repeats them at the same places; the file is the master span to within 34 samples, so this is the reciter, not the cut; count +10 is those repeats; named pair, master window",
+     "repeat_phrase": {
+      "phrases": [
+       "فعلي الله توكلت",
+       "ثم لا يكن امركم عليكم غمه"
+      ],
+      "where": "not timed",
+      "basis": "master-window read repeats both at the same places; file is the master span to within 34 samples"
+     }
     },
     "64": {
      "read": true,
@@ -5616,7 +5685,15 @@
      "transcript": "whole-file",
      "source": "/home/sandbox/work/p24/read_64.jsonl",
      "verdict": "cleared",
-     "note": "64k read: count +10 (n 43 vs expected 33); the reciter repeats: \"فعلي الله توكلت\" and \"ثم لا يكن امركم عليكم غمه\" each occur twice here, and a master-window read of the same span repeats them at the same places; the file is the master span to within 34 samples, so this is the reciter, not the cut; count +10 is those repeats; named pair, master window"
+     "note": "64k read: count +10 (n 43 vs expected 33); the reciter repeats: \"فعلي الله توكلت\" and \"ثم لا يكن امركم عليكم غمه\" each occur twice here, and a master-window read of the same span repeats them at the same places; the file is the master span to within 34 samples, so this is the reciter, not the cut; count +10 is those repeats; named pair, master window",
+     "repeat_phrase": {
+      "phrases": [
+       "فعلي الله توكلت",
+       "ثم لا يكن امركم عليكم غمه"
+      ],
+      "where": "not timed",
+      "basis": "master-window read repeats both at the same places; file is the master span to within 34 samples"
+     }
     }
    }
   },
@@ -6105,7 +6182,14 @@
      "transcript": "whole-file",
      "source": "/home/sandbox/work/p24/read_128.jsonl",
      "verdict": "cleared",
-     "note": "128k read: count +2 (n 18 vs expected 16); the reciter repeats: \"وتكون لكم الكبريا في الارض\" occurs twice in the whole-file read, a master-window read of the same span heard it once, and the file is the master span to within 34 samples either way - so the repetition cannot have come from the cut, and which read is right is a reader question, not a cut question; count +2; named pair, master window"
+     "note": "128k read: count +2 (n 18 vs expected 16); the reciter repeats: \"وتكون لكم الكبريا في الارض\" occurs twice in the whole-file read, a master-window read of the same span heard it once, and the file is the master span to within 34 samples either way - so the repetition cannot have come from the cut, and which read is right is a reader question, not a cut question; count +2; named pair, master window",
+     "repeat_phrase": {
+      "phrases": [
+       "وتكون لكم الكبريا في الارض"
+      ],
+      "where": "not timed",
+      "basis": "whole-file read repeats it, master-window read heard it once; cleared on sample-accurate fidelity, not on the count"
+     }
     },
     "64": {
      "read": true,
@@ -6127,7 +6211,14 @@
      "transcript": "whole-file",
      "source": "/home/sandbox/work/p24/read_64.jsonl",
      "verdict": "cleared",
-     "note": "64k read: count +2 (n 18 vs expected 16); the reciter repeats: \"وتكون لكم الكبريا في الارض\" occurs twice in the whole-file read, a master-window read of the same span heard it once, and the file is the master span to within 34 samples either way - so the repetition cannot have come from the cut, and which read is right is a reader question, not a cut question; count +2; named pair, master window"
+     "note": "64k read: count +2 (n 18 vs expected 16); the reciter repeats: \"وتكون لكم الكبريا في الارض\" occurs twice in the whole-file read, a master-window read of the same span heard it once, and the file is the master span to within 34 samples either way - so the repetition cannot have come from the cut, and which read is right is a reader question, not a cut question; count +2; named pair, master window",
+     "repeat_phrase": {
+      "phrases": [
+       "وتكون لكم الكبريا في الارض"
+      ],
+      "where": "not timed",
+      "basis": "whole-file read repeats it, master-window read heard it once; cleared on sample-accurate fidelity, not on the count"
+     }
     }
    }
   },
@@ -6981,7 +7072,14 @@
      "transcript": "whole-file",
      "source": "/home/sandbox/work/p24/read_128.jsonl",
      "verdict": "cleared",
-     "note": "128k read: count +11 (n 38 vs expected 27); the reciter repeats: \"قال امنت انه لا اله الا الذي امنت به بنو اسرائيل\" occurs twice here, once at 23.1-34.2 s and again at 41.0-51.0 s of the file, and a master-window read of the same span repeats it at the same places; the file is the master span to within 34 samples, so this is the reciter, not the cut; count +11 is that repeat; named pair, master window"
+     "note": "128k read: count +11 (n 38 vs expected 27); the reciter repeats: \"قال امنت انه لا اله الا الذي امنت به بنو اسرائيل\" occurs twice here, once at 23.1-34.2 s and again at 41.0-51.0 s of the file, and a master-window read of the same span repeats it at the same places; the file is the master span to within 34 samples, so this is the reciter, not the cut; count +11 is that repeat; named pair, master window",
+     "repeat_phrase": {
+      "phrases": [
+       "قال امنت انه لا اله الا الذي امنت به بنو اسرائيل"
+      ],
+      "where": "file 23.1-34.2 s and 41.0-51.0 s",
+      "basis": "master-window read repeats it at the same places; file is the master span to within 34 samples"
+     }
     },
     "64": {
      "read": true,
@@ -7003,7 +7101,14 @@
      "transcript": "whole-file",
      "source": "/home/sandbox/work/p24/read_64.jsonl",
      "verdict": "cleared",
-     "note": "64k read: count +11 (n 38 vs expected 27); the reciter repeats: \"قال امنت انه لا اله الا الذي امنت به بنو اسرائيل\" occurs twice here, once at 23.1-34.2 s and again at 41.0-51.0 s of the file, and a master-window read of the same span repeats it at the same places; the file is the master span to within 34 samples, so this is the reciter, not the cut; count +11 is that repeat; named pair, master window"
+     "note": "64k read: count +11 (n 38 vs expected 27); the reciter repeats: \"قال امنت انه لا اله الا الذي امنت به بنو اسرائيل\" occurs twice here, once at 23.1-34.2 s and again at 41.0-51.0 s of the file, and a master-window read of the same span repeats it at the same places; the file is the master span to within 34 samples, so this is the reciter, not the cut; count +11 is that repeat; named pair, master window",
+     "repeat_phrase": {
+      "phrases": [
+       "قال امنت انه لا اله الا الذي امنت به بنو اسرائيل"
+      ],
+      "where": "file 23.1-34.2 s and 41.0-51.0 s",
+      "basis": "master-window read repeats it at the same places; file is the master span to within 34 samples"
+     }
     }
    }
   },
@@ -7565,7 +7670,14 @@
      "transcript": "whole-file",
      "source": "/home/sandbox/work/p24/read_128.jsonl",
      "verdict": "cleared",
-     "note": "128k read: count +6 (n 27 vs expected 21); the reciter repeats: \"الا قوم يونس لما امنوا\" occurs twice here, and a master-window read of the same span repeats it at the same place; the file is the master span to within 34 samples, so this is the reciter, not the cut; count +6 is that repeat; named pair, master window"
+     "note": "128k read: count +6 (n 27 vs expected 21); the reciter repeats: \"الا قوم يونس لما امنوا\" occurs twice here, and a master-window read of the same span repeats it at the same place; the file is the master span to within 34 samples, so this is the reciter, not the cut; count +6 is that repeat; named pair, master window",
+     "repeat_phrase": {
+      "phrases": [
+       "الا قوم يونس لما امنوا"
+      ],
+      "where": "not timed",
+      "basis": "master-window read repeats it at the same place; file is the master span to within 34 samples"
+     }
     },
     "64": {
      "read": true,
@@ -7587,7 +7699,14 @@
      "transcript": "whole-file",
      "source": "/home/sandbox/work/p24/read_64.jsonl",
      "verdict": "cleared",
-     "note": "64k read: count +6 (n 27 vs expected 21); the reciter repeats: \"الا قوم يونس لما امنوا\" occurs twice here, and a master-window read of the same span repeats it at the same place; the file is the master span to within 34 samples, so this is the reciter, not the cut; count +6 is that repeat; named pair, master window"
+     "note": "64k read: count +6 (n 27 vs expected 21); the reciter repeats: \"الا قوم يونس لما امنوا\" occurs twice here, and a master-window read of the same span repeats it at the same place; the file is the master span to within 34 samples, so this is the reciter, not the cut; count +6 is that repeat; named pair, master window",
+     "repeat_phrase": {
+      "phrases": [
+       "الا قوم يونس لما امنوا"
+      ],
+      "where": "not timed",
+      "basis": "master-window read repeats it at the same place; file is the master span to within 34 samples"
+     }
     }
    }
   },
