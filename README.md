@@ -281,3 +281,16 @@ The masters are 48000 Hz from misrquran.gov.eg.
     inflates the count and pushes the end-of-speech estimate past the file end. Duplication is the
     fingerprint here, not a missing span: the earlier reading of these notes as "heard as nothing"
     was mine and it was wrong.
+
+60. COMPARABILITY BREAK, OPEN, dated 2026-12-07. Two rows fail legal_head at block level - 056:012
+    read at [299.40, 303.94] gives "بجنات النعيم" for an ayah opening "في جنات النعيم", and 056:049
+    at [544.63, 550.75] gives "والإن الأولين والآخرين" for "قل إن الأولين والآخرين" - and the same
+    windows read correctly when wider, which proves the words exist near those points and not that
+    they sit inside the delivered file. Two hypotheses fit: the boundary is right and the reader
+    mis-hears a first word with no lead-in, or the boundary is wrong and the file opens mid-ayah.
+    The separating measurement is word timestamps on the wide window: a word starting before the cut
+    point means the file is missing it. Until that comes back, this note stays open, and if the
+    reader changes, rows read before and after were read by different instruments. Rows that PASSED
+    legal_head are not in question, because their heads were confirmed by the thing that would have
+    caught a fragment; rows that failed it before the change are a candidate class of false failures,
+    with 012 and 049 as the first two members. Do not re-read the build on this.
