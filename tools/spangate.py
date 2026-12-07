@@ -572,6 +572,100 @@ def editions_mode(paths, repo, other, pattern='work/spans_*.json'):
     return 1 if diffs_n else 0
 
 
+def _ranges(nums):
+    out = []
+    start = prev = None
+    for n in sorted(nums):
+        if start is None:
+            start = prev = n
+            continue
+        if n == prev + 1:
+            prev = n
+            continue
+        out.append('%d' % start if start == prev else '%d-%d' % (start, prev))
+        start = prev = n
+    if start is not None:
+        out.append('%d' % start if start == prev else '%d-%d' % (start, prev))
+    return ','.join(out) or 'none'
+
+
+def coverage_mode(repo):
+    """Every surah that has files must have a table, and the rows must match the files.
+
+    A surah with files and no rows is a failure. A row for a file that is not there is a
+    failure. A table that leaves ayat uncovered is a failure. A completeness block that
+    says complete true while ayat are missing is a failure. Nothing in the tree said any
+    of this before: 037 carried 83 files that looked like a finished surah.
+    """
+    tok = json.load(open(os.path.join(repo, 'tools', 'text_tokens.json')))
+    canon = {int(k): len(v) for k, v in tok.items()}
+    files = {}
+    for f in glob.glob(os.path.join(repo, '*.mp3')):
+        b = os.path.basename(f)
+        try:
+            s, a = int(b[:3]), int(b[3:6])
+        except ValueError:
+            continue
+        files.setdefault(s, set()).add(a)
+    rows, tables, dup = {}, {}, {}
+    claims = {}
+    for p in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+        d = json.load(open(p))
+        base = os.path.basename(p)
+        for r in d.get('files') or []:
+            b = r.get('file') or ''
+            try:
+                s, a = int(b[:3]), int(b[3:6])
+            except ValueError:
+                continue
+            if a in rows.get(s, set()):
+                dup.setdefault(s, set()).add(a)
+            rows.setdefault(s, set()).add(a)
+            tables.setdefault(s, set()).add(base)
+        c = d.get('completeness')
+        if isinstance(c, dict) and c.get('complete') is True:
+            try:
+                claims[int(d.get('surah'))] = base
+            except (TypeError, ValueError):
+                pass
+    fails = []
+    print('surah  canon  files  rows  covered        missing           complete  tables')
+    for s in range(1, 115):
+        have = {a for a in files.get(s, ()) if a > 0}
+        got = rows.get(s, set())
+        if not have and not got:
+            continue
+        n = canon.get(s, 0)
+        got_ayat = {a for a in got if a > 0}
+        miss = sorted(set(range(1, n + 1)) - got_ayat)
+        nofile = sorted(got_ayat - have)
+        complete = bool(have) and not miss and not nofile and len(have) == n
+        print('%-6s %-6d %-6d %-5d %-14s %-17s %-9s %s'
+              % (s, n, len(have), len(got), _ranges(got & set(range(1, n + 1)))[:14],
+                 _ranges(miss)[:17], 'yes' if complete else 'NO',
+                 ','.join(sorted(tables.get(s, ())))[:40]))
+        if dup.get(s):
+            fails.append('surah %d: %d ayah(s) carry rows in more than one table (%s)'
+                         % (s, len(dup[s]), _ranges(dup[s])))
+        if have and not got:
+            fails.append('surah %d: %d file(s) present and no span row at all' % (s, len(have)))
+        if nofile:
+            fails.append('surah %d: row(s) for %d file(s) that are not in the tree (%s)'
+                         % (s, len(nofile), _ranges(nofile)))
+        if have and miss and got:
+            fails.append('surah %d: %d ayat uncovered (%s)' % (s, len(miss), _ranges(miss)))
+        if s in claims and (miss or nofile):
+            fails.append('surah %d: %s claims complete true with %d ayat missing'
+                         % (s, claims[s], len(miss)))
+    print('')
+    if fails:
+        print('FAIL: %d coverage defect(s)' % len(fails))
+        for f in fails:
+            print('  ' + f)
+        return 1
+    print('every surah with files has rows, and every row has its file')
+    return 0
+
 def main():
     av = sys.argv[1:]
     if not _selftest():
@@ -628,6 +722,13 @@ def main():
         if lp is None or lp.startswith('-'):
             lp = 'work/sweep_ledger.json'
         return ledger_mode(lp, opt('--repo', '.'), opt('--tree', 'HEAD'))
+    if '--coverage' in av:
+        def opt(name, default=None):
+            if name not in av:
+                return default
+            k = av.index(name) + 1
+            return av[k] if k < len(av) else default
+        return coverage_mode(opt('--repo', '.'))
     require = '--require-reads' in av
     # Every flag this branch understands must be stripped before the rest is read as table
     # paths, or a flag becomes an unparseable file: wK's --require-first-token was consumed

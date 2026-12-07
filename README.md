@@ -45,3 +45,20 @@ The masters are 48000 Hz from misrquran.gov.eg.
 
 27. The template counter skips empty and null notes explicitly. Rows with no
     note must never be read as a repeat of one another.
+
+28. Rebuilding a table means starting from main's CURRENT file and adding to it.
+    A branch of your own is not a base, and a file you produced earlier is not
+    main. c6985f9 replaced 48 table files with an older copy from its own branch
+    and lost read records, ref_tokens, sample blocks and corrections that main
+    already held. Before writing any table, run
+    `git cat-file -e origin/main:work/spans_XXX.json` and read the answer.
+
+29. A table is named for the whole surah only when it covers the whole surah.
+    A table covering part of a surah is spans_<surah>_part<NN>.json even when no
+    whole-surah table exists yet. A surah's completeness is assembled from all of
+    its tables: the coverage walk sums them, and refuses a gap or an overlap.
+
+30. The gate accepts both token spellings on read - first_heard/first_expected/
+    last_heard/last_expected and first/exp_first/last/exp_last - and normalises
+    internally. New tables use the canonical four. No table is rewritten for
+    spelling alone.
