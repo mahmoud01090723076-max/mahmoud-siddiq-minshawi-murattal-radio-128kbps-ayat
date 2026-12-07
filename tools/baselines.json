@@ -1,19 +1,110 @@
 {
+ "20": {
+  "code": 20,
+  "count": 24,
+  "direction": "down",
+  "history": [
+   {
+    "count": 24,
+    "set_in": "5f05ac43b4a51cf1bdb81fa8bacf5b4b7b6dc176",
+    "why": "first baseline: the 24 units are a standing population and the code fires on every run, so it cannot set the status by existing"
+   }
+  ],
+  "set_in": "5f05ac43b4a51cf1bdb81fa8bacf5b4b7b6dc176",
+  "unit": "unit",
+  "what": "deficit units: a count at least 3 below the ayah token count, pair as the unit"
+ },
+ "38": {
+  "code": 38,
+  "count": 25,
+  "direction": "down",
+  "history": [
+   {
+    "count": 25,
+    "set_in": "5f05ac43b4a51cf1bdb81fa8bacf5b4b7b6dc176",
+    "why": "first baseline: a standing population, so the status must not carry it by existing"
+   }
+  ],
+  "set_in": "5f05ac43b4a51cf1bdb81fa8bacf5b4b7b6dc176",
+  "unit": "row-edition",
+  "what": "a positive verdict on a pass that stops before the end of the audio with no windowed recovery"
+ },
+ "39": {
+  "code": 39,
+  "count": 686,
+  "direction": "down",
+  "history": [
+   {
+    "count": 686,
+    "set_in": "5f05ac43b4a51cf1bdb81fa8bacf5b4b7b6dc176",
+    "why": "first baseline: a standing population, so the status must not carry it by existing"
+   }
+  ],
+  "set_in": "5f05ac43b4a51cf1bdb81fa8bacf5b4b7b6dc176",
+  "unit": "row-edition",
+  "what": "a positive verdict and a count below the ayah from a whole-file pass only"
+ },
+ "40": {
+  "code": 40,
+  "count": 308,
+  "direction": "down",
+  "history": [
+   {
+    "count": 308,
+    "set_in": "5f05ac43b4a51cf1bdb81fa8bacf5b4b7b6dc176",
+    "why": "first baseline so the status works. Named in the codes table as a job and not a state: 308 rows saying unknown is 308 rows nobody measured, and they need their method established row by row rather than sitting under a baseline forever"
+   }
+  ],
+  "set_in": "5f05ac43b4a51cf1bdb81fa8bacf5b4b7b6dc176",
+  "unit": "row-edition",
+  "what": "a row-edition whose read method is recorded as unknown, so its count has no provenance"
+ },
  "41": {
   "as_of": "75547ee",
   "code": 41,
   "count": 0,
+  "direction": "down",
+  "history": [
+   {
+    "count": 1,
+    "set_in": "9a7843fc6ffe4adc5b1c8920d5b76615f7b03c52",
+    "why": "born with the check: 004119[128] n 17 against a window that heard 21 of 21"
+   },
+   {
+    "count": 0,
+    "set_in": "05c3bb8cdd831e9c2fd2316309acf4032b9547be",
+    "why": "lowered: 004119[128] and its 64k twin written to n 21 on a windowed pass that heard 21 of 21, so the correction that overruled the audio is gone"
+   }
+  ],
   "reason": "lowered from 1: the one row this check was born on, 004119[128], was written to n 21 on wB commits e3fb429/f73402a (a windowed pass heard 21 of 21) and its 64k twin with it, so the correction that overruled the audio is gone and the refusal has no row. A check at zero is a check that holds the tree where it is.",
+  "set_in": "05c3bb8cdd831e9c2fd2316309acf4032b9547be",
   "unit": "row-edition",
   "what": "a count correction that puts n below a heard count the row itself records (rule 196)"
  },
  "42": {
-  "as_of": "75547ee",
   "code": 42,
-  "count": 36,
-  "reason": "lowered from 44: seven statements closed with wB commit 75547ee/c69a9f9, which rewrote the seven spans_003 notes that opened diff -1 to the diff their own numbers give (003040, 003079, 003151, 003164 x2, 003191 x2 at 64k), and one more closed with 004119[128] note rewrite. The remaining 36 are all a heard-token count quoted from the pass before a recount, e.g. 004003[64] states 32 beside an n of 33. Also part of the drop is the check no longer reading a quoted stale figure as a fault: 003079[64] corrects its own diff and has to quote the old one to say what it replaced.",
+  "count": 0,
+  "direction": "down",
+  "history": [
+   {
+    "count": 44,
+    "set_in": "9a7843fc6ffe4adc5b1c8920d5b76615f7b03c52",
+    "why": "born with the check: 44 statements, 7 a stated diff and 37 a heard-token count quoted from before a recount"
+   },
+   {
+    "count": 36,
+    "set_in": "24c19f8",
+    "why": "lowered: seven spans_003 notes rewritten to the diff their own numbers give (wB 75547ee) plus 004119[128]'s note, and the check stopped reading a quoted stale figure as a fault"
+   },
+   {
+    "count": 0,
+    "set_in": "5f05ac43b4a51cf1bdb81fa8bacf5b4b7b6dc176",
+    "why": "lowered to zero: wB's 282b1be, 8ec3487 and 5f05ac4 rebuilt all 36 spans_004 notes from their pre-edit text so each states one accurate stale record - the figures it used to carry, quoted, and what the row own numbers give now. The 36 row-editions, 21 in the 64k blocks: 004003 004011 004024 004040 004043 004058 004067 004072 004077 004088 004090 004091 004098 004100 004103 004135 004139 004142 004153 004163 004173 - and 15 in the 128k blocks: 004012 004023 004043 004046 004058 004060 004090 004091 004103 004127 004135 004150 004156 004167 004173. The 64k edition twin of the same 36 notes landed in that repo as c595208, byte for byte from 5f05ac4, so both editions record the same thing"
+   }
+  ],
+  "set_in": "5f05ac43b4a51cf1bdb81fa8bacf5b4b7b6dc176",
   "unit": "statement",
   "what": "a statement in a note that the row own numbers contradict (rule 197)"
  },
- "_how": "A baseline is the count of a code as of the commit that introduced its check. The gate fails when a count EXCEEDS its baseline and never when it equals it, so a check passes on the day it is born and every fixed row lowers the working number. A baseline may change only in its own commit with a reason in the message, so raising one to make a build pass is visible in the history as exactly that."
+ "_how": "A baseline is the count of a code as of the commit it names in set_in - the commit the count was measured on, which is why the value can be a real sha rather than the commit that writes it. The gate fails when a count EXCEEDS its baseline and never when it equals it, so a check passes on the day it is born and every fixed row lowers the working number. A baseline RATCHETS DOWN (rule 200): lowering it is expected work and happens in the commit that closes the rows, naming them; raising it needs a stated reason in the entry itself, so a reviewer meets the justification beside the number. The gate checks the history on every run (exit 44) and refuses a raise with no reason."
 }
