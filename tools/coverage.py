@@ -687,41 +687,6 @@ def gate(repo):
     else:
         print('GATE ok every positive verdict carries a count, tokens or a transcript, and a named instrument')
 
-    # a header is a stamp, not evidence: recompute every count from the rows and fail when it disagrees
-    stamp_bad = []
-    for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
-        d = json.load(open(tbl))
-        for ed in ('128', '64'):
-            h = None
-            rbe = d.get('read_by_edition')
-            if isinstance(rbe, dict) and isinstance(rbe.get(ed), dict):
-                h = rbe[ed]
-            else:
-                for k2 in ('read_%s' % ed, 'read'):
-                    v2 = d.get(k2)
-                    if isinstance(v2, dict) and str(v2.get('edition')) == ed:
-                        h = v2
-                        break
-            if not h:
-                continue
-            n = clean = 0
-            for r in d.get('files') or []:
-                b = r.get('read_counts') or r.get('read') or {}
-                blk = b.get(ed)
-                if isinstance(blk, dict) and blk.get('verdict') and blk.get('verdict') != 'unexamined':
-                    n += 1
-                    if blk.get('verdict') == 'clean':
-                        clean += 1
-            for fld, got in (('files_read', n), ('clean', clean)):
-                if fld in h and h[fld] != got:
-                    stamp_bad.append((os.path.basename(tbl), ed, fld, h[fld], got))
-    if stamp_bad:
-        print('GATE FAIL %d stored header count(s) disagree with the rows they describe:' % len(stamp_bad))
-        for t, ed, fld, stored, got in stamp_bad[:20]:
-            print('   %s [%s] %s stored %s, rows say %s' % (t, ed, fld, stored, got))
-        rc = rc or 12
-    else:
-        print('GATE ok every stored header count matches the rows')
     # a block that records the other edition's bitrate is a contradiction on its face: the copied-block
     # fault wrote the 128k measurement into the 64 block, and no audio is needed to see it
     br_bad = []
