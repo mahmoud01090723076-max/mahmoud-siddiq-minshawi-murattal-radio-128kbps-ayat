@@ -312,17 +312,19 @@
      "expected": 40,
      "diff": -9,
      "chunked": false,
-     "tail_gap": -0.72,
+     "tail_gap": 0.16,
      "dur": 67.165,
-     "last_word_end": 67.0,
+     "last_word_end": 66.12,
      "verdict": "cleared",
-     "note": "059002.mp3 at 64k: whole-file count 31 against 40 expected, -9; 128k repeats 'فاتاهم الله من حيث لم يحتسبوا'; the 64k whole-file pass drops the clause 'ما ظننتم ان يخرجوا وظنوا انهم مانعتهم حصونهم من الله' that the 128k pass hears in the same cut, so the words are in the audio and only the 64k whole-file pass lost them. First heard 'هو' against 'هو', last heard 'الابصار' against 'الابصر', last speech 66.28 s of 67.17 s.",
-     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap",
+     "note": "class still short after the VAD-off re-read: 31 tokens against 40 expected, ends on \"الابصار\" where the ayah ends on \"الابصار\"; the VAD-on read was 31 tokens ending \"الابصار\"",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap | RE-READ 2026-12-07 with vad_filter=False: the VAD fault (tools/readcheck.py ran vad_filter=True for the whole build) meant this row's stored read had audio deleted before the recogniser saw it. Same model, same int8, cpu_threads=4 pinned, language ar, whole file with the windowed fallback; the VAD-on count is kept in vad_reread.old_n.",
      "transcript": "whole-file",
      "first_heard": "هو",
      "first_expected": "هو",
      "last_heard": "الابصار",
-     "last_expected": "الابصر"
+     "last_expected": "الابصر",
+     "counted": "whole",
+     "vad_filter": false
     }
    },
    "part": 62,
@@ -341,10 +343,11 @@
      "class": "still short",
      "old_n": 31,
      "old_verdict": "cleared",
+     "old_last_heard": "الابصار",
+     "old_tail_gap": -0.72,
      "vad_filter": false,
      "cpu_threads": 4,
-     "instrument": "tools/readcheck.py read_file (faster-whisper 1.2.1, ctranslate2 4.9.2, Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, cpu Xeon 6975P-C, cpu_threads=4 pinned, language ar, vad_filter=False whole-file with windowed fallback; counted transcript named in counted)",
-     "note": "re-read with vad_filter=False after the VAD fault was found in tools/readcheck.py; the VAD-on read stays in this row as the earlier record"
+     "instrument": "tools/readcheck.py read_file (faster-whisper 1.2.1, ctranslate2 4.9.2, Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, cpu Xeon 6975P-C, cpu_threads=4 pinned, language ar, vad_filter=False whole-file with windowed fallback; counted transcript named in counted)"
     }
    }
   },
@@ -707,38 +710,42 @@
    "windowed_reread": false,
    "read": {
     "128": {
-     "n": 17,
+     "n": 23,
      "expected": 18,
-     "diff": -1,
+     "diff": 5,
      "chunked": false,
-     "tail_gap": -0.69,
+     "tail_gap": 0.07,
      "dur": 40.98,
-     "last_word_end": 41.0,
+     "last_word_end": 40.24,
      "verdict": "cleared",
-     "note": "059008.mp3 at 128k: whole-file count 17 against 18 expected, -1; the recogniser merges 'اولئك هم' into 'اولئكهم'. First heard 'للفقرا' against 'للفقرا', last heard 'الصادقون' against 'الصدقون', last speech 40.31 s of 40.98 s.",
-     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap",
+     "note": "class over+extra after the VAD-off re-read: 23 tokens against 18 expected, ends on \"الصادقون\" where the ayah ends on \"الصادقون\"; the VAD-on read was 17 tokens ending \"الصادقون\"",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap | RE-READ 2026-12-07 with vad_filter=False: the VAD fault (tools/readcheck.py ran vad_filter=True for the whole build) meant this row's stored read had audio deleted before the recogniser saw it. Same model, same int8, cpu_threads=4 pinned, language ar, whole file with the windowed fallback; the VAD-on count is kept in vad_reread.old_n.",
      "transcript": "whole-file",
      "first_heard": "للفقرا",
      "first_expected": "للفقرا",
      "last_heard": "الصادقون",
-     "last_expected": "الصدقون"
+     "last_expected": "الصدقون",
+     "counted": "whole",
+     "vad_filter": false
     },
     "64": {
-     "n": 17,
+     "n": 23,
      "expected": 18,
-     "diff": -1,
+     "diff": 5,
      "chunked": false,
-     "tail_gap": -0.69,
+     "tail_gap": 0.09,
      "dur": 40.98,
-     "last_word_end": 41.0,
+     "last_word_end": 40.22,
      "verdict": "cleared",
-     "note": "059008.mp3 at 64k: whole-file count 17 against 18 expected, -1; the recogniser merges 'اولئك هم' into 'اولئكهم'. First heard 'للفقرا' against 'للفقرا', last heard 'الصادقون' against 'الصدقون', last speech 40.31 s of 40.98 s.",
-     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap",
+     "note": "class over+extra after the VAD-off re-read: 23 tokens against 18 expected, ends on \"الصادقون\" where the ayah ends on \"الصادقون\"; the VAD-on read was 17 tokens ending \"الصادقون\"",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap | RE-READ 2026-12-07 with vad_filter=False: the VAD fault (tools/readcheck.py ran vad_filter=True for the whole build) meant this row's stored read had audio deleted before the recogniser saw it. Same model, same int8, cpu_threads=4 pinned, language ar, whole file with the windowed fallback; the VAD-on count is kept in vad_reread.old_n.",
      "transcript": "whole-file",
      "first_heard": "للفقرا",
      "first_expected": "للفقرا",
      "last_heard": "الصادقون",
-     "last_expected": "الصدقون"
+     "last_expected": "الصدقون",
+     "counted": "whole",
+     "vad_filter": false
     }
    },
    "part": 62,
@@ -757,10 +764,11 @@
      "class": "over+extra",
      "old_n": 17,
      "old_verdict": "cleared",
+     "old_last_heard": "الصادقون",
+     "old_tail_gap": -0.69,
      "vad_filter": false,
      "cpu_threads": 4,
-     "instrument": "tools/readcheck.py read_file (faster-whisper 1.2.1, ctranslate2 4.9.2, Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, cpu Xeon 6975P-C, cpu_threads=4 pinned, language ar, vad_filter=False whole-file with windowed fallback; counted transcript named in counted)",
-     "note": "re-read with vad_filter=False after the VAD fault was found in tools/readcheck.py; the VAD-on read stays in this row as the earlier record"
+     "instrument": "tools/readcheck.py read_file (faster-whisper 1.2.1, ctranslate2 4.9.2, Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, cpu Xeon 6975P-C, cpu_threads=4 pinned, language ar, vad_filter=False whole-file with windowed fallback; counted transcript named in counted)"
     },
     "64": {
      "n": 23,
@@ -775,10 +783,11 @@
      "class": "over+extra",
      "old_n": 17,
      "old_verdict": "cleared",
+     "old_last_heard": "الصادقون",
+     "old_tail_gap": -0.69,
      "vad_filter": false,
      "cpu_threads": 4,
-     "instrument": "tools/readcheck.py read_file (faster-whisper 1.2.1, ctranslate2 4.9.2, Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, cpu Xeon 6975P-C, cpu_threads=4 pinned, language ar, vad_filter=False whole-file with windowed fallback; counted transcript named in counted)",
-     "note": "re-read with vad_filter=False after the VAD fault was found in tools/readcheck.py; the VAD-on read stays in this row as the earlier record"
+     "instrument": "tools/readcheck.py read_file (faster-whisper 1.2.1, ctranslate2 4.9.2, Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, cpu Xeon 6975P-C, cpu_threads=4 pinned, language ar, vad_filter=False whole-file with windowed fallback; counted transcript named in counted)"
     }
    }
   },
@@ -1211,34 +1220,38 @@
      "expected": 11,
      "diff": -1,
      "chunked": false,
-     "tail_gap": -0.36,
+     "tail_gap": 0.02,
      "dur": 16.205,
-     "last_word_end": 16.0,
+     "last_word_end": 15.62,
      "verdict": "cleared",
-     "note": "059015.mp3 at 128k: whole-file count 10 against 11 expected, -1; the recogniser merges 'وبال امرهم' into 'وبالامرهم'. First heard 'كمثل' against 'كمثل', last heard 'اليم' against 'اليم', last speech 15.64 s of 16.2 s.",
-     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap",
+     "note": "class still short after the VAD-off re-read: 10 tokens against 11 expected, ends on \"اليم\" where the ayah ends on \"اليم\"; the VAD-on read was 10 tokens ending \"اليم\"",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap | RE-READ 2026-12-07 with vad_filter=False: the VAD fault (tools/readcheck.py ran vad_filter=True for the whole build) meant this row's stored read had audio deleted before the recogniser saw it. Same model, same int8, cpu_threads=4 pinned, language ar, whole file with the windowed fallback; the VAD-on count is kept in vad_reread.old_n.",
      "transcript": "whole-file",
      "first_heard": "كمثل",
      "first_expected": "كمثل",
      "last_heard": "اليم",
-     "last_expected": "اليم"
+     "last_expected": "اليم",
+     "counted": "whole",
+     "vad_filter": false
     },
     "64": {
      "n": 10,
      "expected": 11,
      "diff": -1,
      "chunked": false,
-     "tail_gap": -0.36,
+     "tail_gap": 0.04,
      "dur": 16.205,
-     "last_word_end": 16.0,
+     "last_word_end": 15.6,
      "verdict": "cleared",
-     "note": "059015.mp3 at 64k: whole-file count 10 against 11 expected, -1; the recogniser merges 'وبال امرهم' into 'وبالامرهم'. First heard 'كمثل' against 'كمثل', last heard 'اليم' against 'اليم', last speech 15.64 s of 16.2 s.",
-     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap",
+     "note": "class still short after the VAD-off re-read: 10 tokens against 11 expected, ends on \"اليم\" where the ayah ends on \"اليم\"; the VAD-on read was 10 tokens ending \"اليم\"",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap | RE-READ 2026-12-07 with vad_filter=False: the VAD fault (tools/readcheck.py ran vad_filter=True for the whole build) meant this row's stored read had audio deleted before the recogniser saw it. Same model, same int8, cpu_threads=4 pinned, language ar, whole file with the windowed fallback; the VAD-on count is kept in vad_reread.old_n.",
      "transcript": "whole-file",
      "first_heard": "كمثل",
      "first_expected": "كمثل",
      "last_heard": "اليم",
-     "last_expected": "اليم"
+     "last_expected": "اليم",
+     "counted": "whole",
+     "vad_filter": false
     }
    },
    "part": 62,
@@ -1257,10 +1270,11 @@
      "class": "still short",
      "old_n": 10,
      "old_verdict": "cleared",
+     "old_last_heard": "اليم",
+     "old_tail_gap": -0.36,
      "vad_filter": false,
      "cpu_threads": 4,
-     "instrument": "tools/readcheck.py read_file (faster-whisper 1.2.1, ctranslate2 4.9.2, Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, cpu Xeon 6975P-C, cpu_threads=4 pinned, language ar, vad_filter=False whole-file with windowed fallback; counted transcript named in counted)",
-     "note": "re-read with vad_filter=False after the VAD fault was found in tools/readcheck.py; the VAD-on read stays in this row as the earlier record"
+     "instrument": "tools/readcheck.py read_file (faster-whisper 1.2.1, ctranslate2 4.9.2, Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, cpu Xeon 6975P-C, cpu_threads=4 pinned, language ar, vad_filter=False whole-file with windowed fallback; counted transcript named in counted)"
     },
     "64": {
      "n": 10,
@@ -1275,10 +1289,11 @@
      "class": "still short",
      "old_n": 10,
      "old_verdict": "cleared",
+     "old_last_heard": "اليم",
+     "old_tail_gap": -0.36,
      "vad_filter": false,
      "cpu_threads": 4,
-     "instrument": "tools/readcheck.py read_file (faster-whisper 1.2.1, ctranslate2 4.9.2, Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, cpu Xeon 6975P-C, cpu_threads=4 pinned, language ar, vad_filter=False whole-file with windowed fallback; counted transcript named in counted)",
-     "note": "re-read with vad_filter=False after the VAD fault was found in tools/readcheck.py; the VAD-on read stays in this row as the earlier record"
+     "instrument": "tools/readcheck.py read_file (faster-whisper 1.2.1, ctranslate2 4.9.2, Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, cpu Xeon 6975P-C, cpu_threads=4 pinned, language ar, vad_filter=False whole-file with windowed fallback; counted transcript named in counted)"
     }
    }
   },
@@ -1579,34 +1594,38 @@
      "expected": 10,
      "diff": -2,
      "chunked": false,
-     "tail_gap": -0.48,
+     "tail_gap": 0.02,
      "dur": 19.725,
-     "last_word_end": 19.0,
+     "last_word_end": 18.5,
      "verdict": "cleared",
-     "note": "059020.mp3 at 128k: whole-file count 8 against 10 expected, -2; the whole-file pass collapses the repeated 'اصحاب الجنه' and drops it; the windowed re-read hears 'أصحاب الجنة' at 6.5-14 s in both editions, so the words are in the audio. First heard 'لا' against 'لا', last heard 'الفائزون' against 'الفائزون', last speech 18.52 s of 19.73 s.",
-     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap",
+     "note": "class still short after the VAD-off re-read: 8 tokens against 10 expected, ends on \"الفائزون\" where the ayah ends on \"الفائزون\"; the VAD-on read was 8 tokens ending \"الفائزون\"",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap | RE-READ 2026-12-07 with vad_filter=False: the VAD fault (tools/readcheck.py ran vad_filter=True for the whole build) meant this row's stored read had audio deleted before the recogniser saw it. Same model, same int8, cpu_threads=4 pinned, language ar, whole file with the windowed fallback; the VAD-on count is kept in vad_reread.old_n.",
      "transcript": "windowed",
      "first_heard": "لا",
      "first_expected": "لا",
      "last_heard": "الفائزون",
-     "last_expected": "الفائزون"
+     "last_expected": "الفائزون",
+     "counted": "whole",
+     "vad_filter": false
     },
     "64": {
      "n": 8,
      "expected": 10,
      "diff": -2,
      "chunked": false,
-     "tail_gap": -0.48,
+     "tail_gap": 0.02,
      "dur": 19.725,
-     "last_word_end": 19.0,
+     "last_word_end": 18.5,
      "verdict": "cleared",
-     "note": "059020.mp3 at 64k: whole-file count 8 against 10 expected, -2; the whole-file pass collapses the repeated 'اصحاب الجنه' and drops it; the windowed re-read hears 'أصحاب الجنة' at 6.5-14 s in both editions, so the words are in the audio. First heard 'لا' against 'لا', last heard 'الفائزون' against 'الفائزون', last speech 18.52 s of 19.73 s.",
-     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap",
+     "note": "class still short after the VAD-off re-read: 8 tokens against 10 expected, ends on \"الفائزون\" where the ayah ends on \"الفائزون\"; the VAD-on read was 8 tokens ending \"الفائزون\"",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap | RE-READ 2026-12-07 with vad_filter=False: the VAD fault (tools/readcheck.py ran vad_filter=True for the whole build) meant this row's stored read had audio deleted before the recogniser saw it. Same model, same int8, cpu_threads=4 pinned, language ar, whole file with the windowed fallback; the VAD-on count is kept in vad_reread.old_n.",
      "transcript": "windowed",
      "first_heard": "لا",
      "first_expected": "لا",
      "last_heard": "الفائزون",
-     "last_expected": "الفائزون"
+     "last_expected": "الفائزون",
+     "counted": "whole",
+     "vad_filter": false
     }
    },
    "part": 62,
@@ -1625,10 +1644,11 @@
      "class": "still short",
      "old_n": 8,
      "old_verdict": "cleared",
+     "old_last_heard": "الفائزون",
+     "old_tail_gap": -0.48,
      "vad_filter": false,
      "cpu_threads": 4,
-     "instrument": "tools/readcheck.py read_file (faster-whisper 1.2.1, ctranslate2 4.9.2, Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, cpu Xeon 6975P-C, cpu_threads=4 pinned, language ar, vad_filter=False whole-file with windowed fallback; counted transcript named in counted)",
-     "note": "re-read with vad_filter=False after the VAD fault was found in tools/readcheck.py; the VAD-on read stays in this row as the earlier record"
+     "instrument": "tools/readcheck.py read_file (faster-whisper 1.2.1, ctranslate2 4.9.2, Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, cpu Xeon 6975P-C, cpu_threads=4 pinned, language ar, vad_filter=False whole-file with windowed fallback; counted transcript named in counted)"
     },
     "64": {
      "n": 8,
@@ -1643,10 +1663,11 @@
      "class": "still short",
      "old_n": 8,
      "old_verdict": "cleared",
+     "old_last_heard": "الفائزون",
+     "old_tail_gap": -0.48,
      "vad_filter": false,
      "cpu_threads": 4,
-     "instrument": "tools/readcheck.py read_file (faster-whisper 1.2.1, ctranslate2 4.9.2, Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, cpu Xeon 6975P-C, cpu_threads=4 pinned, language ar, vad_filter=False whole-file with windowed fallback; counted transcript named in counted)",
-     "note": "re-read with vad_filter=False after the VAD fault was found in tools/readcheck.py; the VAD-on read stays in this row as the earlier record"
+     "instrument": "tools/readcheck.py read_file (faster-whisper 1.2.1, ctranslate2 4.9.2, Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, cpu Xeon 6975P-C, cpu_threads=4 pinned, language ar, vad_filter=False whole-file with windowed fallback; counted transcript named in counted)"
     }
    }
   },
@@ -1749,17 +1770,19 @@
      "expected": 13,
      "diff": -1,
      "chunked": false,
-     "tail_gap": -0.08,
+     "tail_gap": 0.14,
      "dur": 18.405,
-     "last_word_end": 18.0,
+     "last_word_end": 17.78,
      "verdict": "cleared",
-     "note": "059022.mp3 at 128k: whole-file count 12 against 13 expected, -1; the recogniser merges 'الا هو' into 'الاه'. First heard 'هو' against 'هو', last heard 'الرحيم' against 'الرحيم', last speech 17.92 s of 18.41 s.",
-     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap",
+     "note": "class still short after the VAD-off re-read: 12 tokens against 13 expected, ends on \"الرحيم\" where the ayah ends on \"الرحيم\"; the VAD-on read was 12 tokens ending \"الرحيم\"",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap | RE-READ 2026-12-07 with vad_filter=False: the VAD fault (tools/readcheck.py ran vad_filter=True for the whole build) meant this row's stored read had audio deleted before the recogniser saw it. Same model, same int8, cpu_threads=4 pinned, language ar, whole file with the windowed fallback; the VAD-on count is kept in vad_reread.old_n.",
      "transcript": "whole-file",
      "first_heard": "هو",
      "first_expected": "هو",
      "last_heard": "الرحيم",
-     "last_expected": "الرحيم"
+     "last_expected": "الرحيم",
+     "counted": "whole",
+     "vad_filter": false
     },
     "64": {
      "n": 13,
@@ -1795,10 +1818,11 @@
      "class": "still short",
      "old_n": 12,
      "old_verdict": "cleared",
+     "old_last_heard": "الرحيم",
+     "old_tail_gap": -0.08,
      "vad_filter": false,
      "cpu_threads": 4,
-     "instrument": "tools/readcheck.py read_file (faster-whisper 1.2.1, ctranslate2 4.9.2, Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, cpu Xeon 6975P-C, cpu_threads=4 pinned, language ar, vad_filter=False whole-file with windowed fallback; counted transcript named in counted)",
-     "note": "re-read with vad_filter=False after the VAD fault was found in tools/readcheck.py; the VAD-on read stays in this row as the earlier record"
+     "instrument": "tools/readcheck.py read_file (faster-whisper 1.2.1, ctranslate2 4.9.2, Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, cpu Xeon 6975P-C, cpu_threads=4 pinned, language ar, vad_filter=False whole-file with windowed fallback; counted transcript named in counted)"
     }
    }
   },
@@ -1901,34 +1925,38 @@
      "expected": 17,
      "diff": -1,
      "chunked": false,
-     "tail_gap": -0.41,
+     "tail_gap": 0.15,
      "dur": 27.15,
-     "last_word_end": 27.0,
+     "last_word_end": 26.44,
      "verdict": "cleared",
-     "note": "059024.mp3 at 128k: whole-file count 16 against 17 expected, -1; the recogniser merges 'يسبح له ما' into 'يسبح لهما'. First heard 'هو' against 'هو', last heard 'الحكيم' against 'الحكيم', last speech 26.59 s of 27.15 s.",
-     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap",
+     "note": "class still short after the VAD-off re-read: 16 tokens against 17 expected, ends on \"الحكيم\" where the ayah ends on \"الحكيم\"; the VAD-on read was 16 tokens ending \"الحكيم\"",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap | RE-READ 2026-12-07 with vad_filter=False: the VAD fault (tools/readcheck.py ran vad_filter=True for the whole build) meant this row's stored read had audio deleted before the recogniser saw it. Same model, same int8, cpu_threads=4 pinned, language ar, whole file with the windowed fallback; the VAD-on count is kept in vad_reread.old_n.",
      "transcript": "whole-file",
      "first_heard": "هو",
      "first_expected": "هو",
      "last_heard": "الحكيم",
-     "last_expected": "الحكيم"
+     "last_expected": "الحكيم",
+     "counted": "whole",
+     "vad_filter": false
     },
     "64": {
      "n": 16,
      "expected": 17,
      "diff": -1,
      "chunked": false,
-     "tail_gap": -0.41,
+     "tail_gap": 0.15,
      "dur": 27.15,
-     "last_word_end": 27.0,
+     "last_word_end": 26.44,
      "verdict": "cleared",
-     "note": "059024.mp3 at 64k: whole-file count 16 against 17 expected, -1; the recogniser merges 'يسبح له ما' into 'يسبح لهما'. First heard 'هو' against 'هو', last heard 'الحكيم' against 'الحكيم', last speech 26.59 s of 27.15 s.",
-     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap",
+     "note": "class still short after the VAD-off re-read: 16 tokens against 17 expected, ends on \"الحكيم\" where the ayah ends on \"الحكيم\"; the VAD-on read was 16 tokens ending \"الحكيم\"",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap | RE-READ 2026-12-07 with vad_filter=False: the VAD fault (tools/readcheck.py ran vad_filter=True for the whole build) meant this row's stored read had audio deleted before the recogniser saw it. Same model, same int8, cpu_threads=4 pinned, language ar, whole file with the windowed fallback; the VAD-on count is kept in vad_reread.old_n.",
      "transcript": "whole-file",
      "first_heard": "هو",
      "first_expected": "هو",
      "last_heard": "الحكيم",
-     "last_expected": "الحكيم"
+     "last_expected": "الحكيم",
+     "counted": "whole",
+     "vad_filter": false
     }
    },
    "part": 62,
@@ -1947,10 +1975,11 @@
      "class": "still short",
      "old_n": 16,
      "old_verdict": "cleared",
+     "old_last_heard": "الحكيم",
+     "old_tail_gap": -0.41,
      "vad_filter": false,
      "cpu_threads": 4,
-     "instrument": "tools/readcheck.py read_file (faster-whisper 1.2.1, ctranslate2 4.9.2, Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, cpu Xeon 6975P-C, cpu_threads=4 pinned, language ar, vad_filter=False whole-file with windowed fallback; counted transcript named in counted)",
-     "note": "re-read with vad_filter=False after the VAD fault was found in tools/readcheck.py; the VAD-on read stays in this row as the earlier record"
+     "instrument": "tools/readcheck.py read_file (faster-whisper 1.2.1, ctranslate2 4.9.2, Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, cpu Xeon 6975P-C, cpu_threads=4 pinned, language ar, vad_filter=False whole-file with windowed fallback; counted transcript named in counted)"
     },
     "64": {
      "n": 16,
@@ -1965,10 +1994,11 @@
      "class": "still short",
      "old_n": 16,
      "old_verdict": "cleared",
+     "old_last_heard": "الحكيم",
+     "old_tail_gap": -0.41,
      "vad_filter": false,
      "cpu_threads": 4,
-     "instrument": "tools/readcheck.py read_file (faster-whisper 1.2.1, ctranslate2 4.9.2, Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, cpu Xeon 6975P-C, cpu_threads=4 pinned, language ar, vad_filter=False whole-file with windowed fallback; counted transcript named in counted)",
-     "note": "re-read with vad_filter=False after the VAD fault was found in tools/readcheck.py; the VAD-on read stays in this row as the earlier record"
+     "instrument": "tools/readcheck.py read_file (faster-whisper 1.2.1, ctranslate2 4.9.2, Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, cpu Xeon 6975P-C, cpu_threads=4 pinned, language ar, vad_filter=False whole-file with windowed fallback; counted transcript named in counted)"
     }
    }
   }
@@ -1977,7 +2007,7 @@
   "62": "11483228"
  },
  "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured.",
- "vad_reread_note": "Rows re-read with vad_filter=False after the VAD fault was found. Each row carries vad_reread[edition] with the new read, its class (repaired / still short / hallucinated / over (repeat) / over+extra) and the count it replaced. Classes are reported as three counts plus over; they are never summed into one number.",
+ "vad_reread_note": "Rows re-read with vad_filter=False after the VAD fault was found. The read block in each row is now the VAD-off read; vad_reread[edition] keeps the class, the count it replaced and that read's last heard word and tail gap. Classes are reported as three counts plus over and are never summed into one number.",
  "read_by_edition": {
   "128": {
    "edition": "128",
