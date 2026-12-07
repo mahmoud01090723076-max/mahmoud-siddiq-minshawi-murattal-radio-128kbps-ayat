@@ -906,3 +906,39 @@ And both were invisible to every edge test: the head and tail of each file were 
 the word count saw the interior omission. The count is not redundant with the edge reads - it is
 the only instrument that sees a missing clause in the middle of an ayah, which is why it stays the
 gate even though its false-positive rate in the shortfall direction is high.
+
+## Junk after the ayah's last word is invented, and the chunk seam manufactures it
+
+Nine of part 3's ten flags are the recogniser writing junk past the ayah's own last word: 002149
+ends "بغافل عما تعملون اوه", 002181 ends "سميع عليم اوووو", and so on. In every case the ayah's
+last word is present and the junk sits beyond it. That is the last_word_end-past-last_speech rule
+seen from the other side - content after the last speech is invented, whether it arrives as extra
+words or as a shifted end time - so a file whose tail read shows junk after a correct last word is
+clean, and the adjudication is one glance rather than a re-read.
+
+Two of those files were the two chunked reads in the part, and both chunked reads are the ones
+that produced مرحبا. A chunked read is not a neutral substitute for a whole-file read: it
+generates artefacts at the seam that then have to be adjudicated, and a reader who does not know
+that will attribute the seam artefact to the audio. So chunk when the whole-file read fails for
+length, never as a default, and when a chunked read produces a tail anomaly, re-read whole-file
+before believing it.
+
+## A cost function inside a DP must be memoized
+
+cut_part spent over 115 s in the DP on a 189-block part with a 163-segment slice; faulthandler put
+it in cut_surah.edge_sim, inside difflib, called from the cost function inside dp_assign. A
+208-block part had passed the same step in about 80 s, so it was not size: the same
+(segment, block-range) pairs were scored over and over as the DP explored. edge_sim is a pure
+function of its words and side, so it is now memoized on (words, reference, side) and the same
+part completes in 79 s with the call ceiling no longer binding. A cost function called from inside
+a DP is memoized on its inputs or it becomes a timeout.
+
+## A plan file belongs to a part, not to a surah
+
+Parts 14 and 16 already carried plan files from other surahs cut out of them - plan_11483202.json
+holding 005106-120, plan_11483235.json holding 007's rows. When 006 was cut from the same parts,
+its rows went in beside them: a segments_006 key, a files_006 key where the file was a files list,
+and a note_006 saying the part spans two surahs. Every pre-existing key stayed byte-identical -
+grid_s, part, ref, segments, files, surah_range - which is the check the gate runs, hunk by hunk,
+because those plans are the provenance for files already on main. No rename, no restructure: the
+convention is that a part's plan file carries every surah cut from that part under its own key.
