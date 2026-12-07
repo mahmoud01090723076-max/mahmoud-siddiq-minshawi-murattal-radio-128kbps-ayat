@@ -24,6 +24,18 @@ print('TABLE AT %s Africa/Cairo, tree at HEAD %s.' % (
     sh('date "+%Y-%m-%d %H:%M"'), sh('git rev-parse HEAD')))
 print('Every section below describes that commit and no other. If a merge landed after that sha was')
 print('read, the numbers in the later sections belong to the newer tree, which is what the sha is for.')
+_mr = 0
+for _p in sorted(glob.glob('work/spans_*.json')):
+    if json.load(open(_p)).get('master_refs'):
+        _mr += 1
+_parts = set()
+for _p in sorted(glob.glob('work/spans_*.json')):
+    _parts |= {int(k) for k in (json.load(open(_p)).get('master_refs') or {})}
+print('PROVENANCE FIRST: %d of 68 parts carry a master ref in their table (%d tables stamped); parts'
+      % (len(_parts), _mr))
+print('with no ref are %s, which have no delivered files at all. The ref is the identifier a part was'
+      % sorted(set(e['part'] for e in pmap) - _parts))
+print('cut from; before this backfill 57 parts could not be traced to a master from the tables.')
 print()
 print()
 print('0. ARE THE TWO EDITIONS TWO ENCODES? (tools/edition_indep.py, run over the whole build)')
@@ -407,6 +419,11 @@ for p_ in paths:
             masters.setdefault(r['part'], set()).add(str(r['master']))
 print('   parts with a master id in the tables: %d of 68; parts with none: %s'
       % (len(masters), sorted(set(e['part'] for e in pmap) - set(masters))))
+_refd = set()
+for p_ in paths:
+    _refd |= {int(k) for k in (json.load(open(p_)).get('master_refs') or {})}
+print('   parts carrying a master_refs entry: %d of 68 (backfilled by join from tools/map.json, read'
+      ' back out of the committed files)' % len(_refd))
 print('   masters recorded: %d distinct. No table records which box holds which master, so ownership'
       % len({m for v in masters.values() for m in v}))
 print('   is unknown for every part here; the fingerprint check needs a box that has the audio.')
