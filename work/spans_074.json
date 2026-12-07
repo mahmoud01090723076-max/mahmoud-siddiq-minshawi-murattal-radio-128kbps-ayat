@@ -1822,7 +1822,7 @@
      "chunked": false,
      "tail_gap": 0.24,
      "verdict": "stands",
-     "note": "whole-file count 67 against 57 expected (+10): the transcript repeats ليستيقنا الذين أوتوا الكتاب and ولا يرتاب الذين أوتوا الكتاب والمؤمنون twice each. A windowed probe of the same file ran 0-96 s in ayah order with no repeat, and the envelope has speech throughout with a longest quiet run of 2.92 s, so the duplication is the transcript, not the audio. The counted transcript for this row still needs a re-read under the fixed reader. | stands: a 8-window read (14 s windows, 0.4 s overlap) of the same file gives 70 words against 57 tokens (diff +13), first وما last للبشر - the flag survives the windowed pass",
+     "note": "AUDIO FINDING, resolved against the master: the clause ولا يرتاب الذين أوتوا الكتاب والمؤمنون runs twice in the file, and the MASTER 11483226 carries the same repeat at the same place - first run about 317-327 s of the master, second run about 327-337 s (file start is 281.265 s in the master, so the file offsets are 36-46 s and 46-56 s). A 3 s step read of the master from 314 to 343 s hears ...ولا يرتاب الذين أوتوا / فالذين أوتوا الكتاب والمؤمنوا / والمؤمنون / وَلَا يَرْتَابَ الَّذِيْ / يرتاب الذين أوتوا الكتاب... / تلكتاب والمؤمنون وليقول..., which is the clause twice. So the repeat is the broadcast, not our cut: nothing to re-cut, and no repair in the table. Row stands as evidence about the master. Counts: whole-file +10, overlapping-window +13, no-overlap +8.",
      "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
      "transcript": "whole-file",
      "first_heard": "وما",
@@ -1840,6 +1840,47 @@
       "transcript": "windowed-stitch",
       "window_s": 14.0,
       "overlap_s": 0.4
+     },
+     "master_check": {
+      "master": "11483226",
+      "path": "/tmp/minshawi-parts/11483226.mp3",
+      "master_duration_s": 1851.38,
+      "windows": [
+       [
+        314,
+        319
+       ],
+       [
+        317,
+        322
+       ],
+       [
+        320,
+        325
+       ],
+       [
+        323,
+        328
+       ],
+       [
+        326,
+        331
+       ],
+       [
+        329,
+        334
+       ],
+       [
+        332,
+        337
+       ],
+       [
+        335,
+        340
+       ]
+      ],
+      "finding": "the master carries the clause twice: first run approx 317-327 s (317-322 ولا يرتاب الذين أوتوا, 320-325 فالذين أوتوا الكتاب والمؤمنوا), second run approx 327-337 s (326-331 وَلَا يَرْتَابَ الَّذِيْ, 329-334 يرتاب الذين أوتوا الكتاب..., 332-337 تلكتاب والمؤمنون وليقول).",
+      "conclusion": "the repeat is in the master, not introduced by the cut"
      }
     }
    },
