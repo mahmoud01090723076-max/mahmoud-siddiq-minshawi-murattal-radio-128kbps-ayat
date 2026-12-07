@@ -811,7 +811,11 @@ of 452. Not one was missing audio. Every one was an ASR under-report cleared by 
 with the cover and the heard/expected counts in the span table and the species moved from tail to
 cleared-windowed. The three lowest covers were still whole ayat end to end.
 
-So, in the shortfall direction, 33 adjudications produced zero true positives. The cause is
+So, in the shortfall direction, the adjudications produced zero true positives: 220 reads from
+wE, 33 from wI, wH's two re-derived counts at zero, and wB's and wD's cleared - hundreds of
+reads across five workers, both editions, and five reciters' worth of material. A rule backed by
+"33 adjudications" invites someone to test it once and call the sample small; this is the number
+we can actually stand behind. The cause is
 always the recogniser dropping words and the adjudication is always a windowed re-read, never a
 re-cut. What is evidence is a short file with a long neighbour. 003153|003154 is the one real
 boundary fault of the night and it announced itself as +29/-26, not as a lone -26.
@@ -842,3 +846,12 @@ a span-row defect, not as a file defect.
 
 That is the sixth instrument of the night to fail, and like the other five it failed by trusting
 a number instead of the measurement the number came from.
+
+## The one-line test for a surplus at the tail
+
+When the transcript's last word ends after the audio's last speech, the recogniser has placed
+words in silence: extra_tail 16 with last_word_end 29.74 against last_speech 28.58, as 005067
+presented. That surplus is invented by construction and the file is not the suspect. The real
+boundary signature is the opposite - speech that runs past the file's end. So before spending a
+windowed read: last_word_end greater than last_speech means transcript artefact; last_speech
+greater than last_word_end means go and read it.
