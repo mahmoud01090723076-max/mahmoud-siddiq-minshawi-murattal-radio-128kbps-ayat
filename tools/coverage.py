@@ -1612,6 +1612,31 @@ def gate(repo):
         print('GATE ok exit 27: reference byte-identical in both clones: %s'
               % ', '.join('%s %s' % (k, v[:16]) for k, v in sorted(ref_shas.items())))
 
+    # The reference is an instrument, and the two ways to get it wrong are different: differing between the
+    # clones (above) and being the wrong file in both (here). mktext.py run without --dagger-alif writes
+    # 051867f1, which deletes the superscript alef instead of converting it, and two workers graded against
+    # it tonight because nothing refused to READ it. The hook refuses to push it; this refuses to grade
+    # against it, in the clone that holds it, whatever its size says.
+    CANON_REF = {
+        'tools/text_tokens.json':
+            '8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c',
+        'data/quran-uthmani.json':
+            '0df03e1d6da4fc8138208fec1688f2b416f0dd4ebbd514179f3e5e0fbaf4195f',
+    }
+    KNOWN_BAD = {'051867f19c18f5d7070cc9ef941a99f7a19ebf763060845569261c1d3987de00':
+                 'the mktext output without --dagger-alif: the superscript alef is deleted, not converted, '
+                 'so 9,418 of 83,161 words lose a letter'}
+    ref_wrong = []
+    for rel, want in CANON_REF.items():
+        got = ref_shas.get(rel)
+        if got and got != want:
+            ref_wrong.append((rel, got, KNOWN_BAD.get(got)))
+    if ref_wrong:
+        print('GATE FAIL exit 27: %d reference file(s) are not the canonical reference:' % len(ref_wrong))
+        for rel, got, why in ref_wrong:
+            print('   %s sha256 %s%s' % (rel, got, (' - ' + why) if why else ''))
+        rc = rc or 27
+
     # exit 25: a master that arrived truncated cuts audio that is short at an arbitrary point, and nothing
     # downstream can see it - the cut is legal, the span is legal, only the audio is not the ayah's length.
     # The test reads the decoded stream against the catalogue duration; a byte size cannot show this (w13
