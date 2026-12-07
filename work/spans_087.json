@@ -1273,5 +1273,155 @@
  "master_refs": {
   "67": "11483198"
  },
- "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured."
+ "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured.",
+ "read_by_edition": {
+  "128": {
+   "edition": "128",
+   "files_read": 20,
+   "clean": 12,
+   "flagged": [
+    "087003.mp3",
+    "087004.mp3",
+    "087006.mp3",
+    "087008.mp3",
+    "087009.mp3",
+    "087011.mp3",
+    "087013.mp3",
+    "087014.mp3"
+   ],
+   "chunked": 0,
+   "truncated": 0,
+   "method": "whole-file ASR (faster-whisper small int8, unprompted, word timestamps); coverage judged against the file's last speech end, not its duration (tolerance 0.5 s)",
+   "flagged_note": "all flagged files are recogniser word-splits or mangled letters at a correct boundary: first word matches its own ayah first word, last word matches own last word at letter level (088016 on 64k heard \"وزراب يوم بسوسه\" for وزرابي مبثوثه, last-word letter F1 0.55, same cut as 128k), none truncated, no neighbour words",
+   "_source": "128k repo"
+  },
+  "64": {
+   "edition": "64",
+   "files_read": 20,
+   "clean": 11,
+   "flagged": [
+    "087003.mp3",
+    "087004.mp3",
+    "087005.mp3",
+    "087008.mp3",
+    "087009.mp3",
+    "087011.mp3",
+    "087012.mp3",
+    "087013.mp3",
+    "087014.mp3"
+   ],
+   "chunked": 0,
+   "truncated": 0,
+   "method": "whole-file ASR (faster-whisper small int8, unprompted, word timestamps); coverage judged against the file's last speech end, not its duration (tolerance 0.5 s)",
+   "flagged_note": "all flagged files are recogniser word-splits or mangled letters at a correct boundary: first word matches its own ayah first word, last word matches own last word at letter level (088016 on 64k heard \"وزراب يوم بسوسه\" for وزرابي مبثوثه, last-word letter F1 0.55, same cut as 128k), none truncated, no neighbour words",
+   "_source": "128k repo"
+  }
+ },
+ "union_conflicts": [
+  {
+   "file": "087000.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "087001.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "087002.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "087005.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "087005.mp3",
+   "edition": "64",
+   "local": "unexamined",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "087006.mp3",
+   "edition": "64",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "087007.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "087010.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "087012.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "087012.mp3",
+   "edition": "64",
+   "local": "unexamined",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "087015.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "087016.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "087017.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "087018.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "087019.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  }
+ ]
 }
