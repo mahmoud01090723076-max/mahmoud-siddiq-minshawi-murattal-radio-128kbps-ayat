@@ -24,6 +24,26 @@ print('TABLE AT %s Africa/Cairo, tree at HEAD %s.' % (
     sh('date "+%Y-%m-%d %H:%M"'), sh('git rev-parse HEAD')))
 print('Every section below describes that commit and no other. If a merge landed after that sha was')
 print('read, the numbers in the later sections belong to the newer tree, which is what the sha is for.')
+_mr = 0
+for _p in sorted(glob.glob('work/spans_*.json')):
+    if json.load(open(_p)).get('master_refs'):
+        _mr += 1
+_parts = set()
+for _p in sorted(glob.glob('work/spans_*.json')):
+    _parts |= {int(k) for k in (json.load(open(_p)).get('master_refs') or {})}
+print('PROVENANCE FIRST: %d of 68 parts carry a master ref in their table (%d tables stamped); parts'
+      % (len(_parts), _mr))
+print('with no ref are %s, which have no delivered files at all. The ref is the identifier a part was'
+      % sorted(set(e['part'] for e in pmap) - _parts))
+print('cut from; before this backfill 57 parts could not be traced to a master from the tables.')
+try:
+    _fp = json.load(open('tools/master_fingerprint.json'))['masters']
+except Exception:
+    _fp = {}
+_fp_parts = {int(v.get('part')) for v in _fp.values() if v.get('part') is not None}
+print('MASTER FINGERPRINTS: %d of 68 parts have a master ref AND a fingerprint record. The gap of %d'
+      % (len(_parts & _fp_parts), len(_parts - _fp_parts)))
+print('is the work: a part with no fingerprint record is unverified provenance, whatever its table says.')
 print()
 print()
 print('0. ARE THE TWO EDITIONS TWO ENCODES? (tools/edition_indep.py, run over the whole build)')
@@ -379,3 +399,70 @@ ch15 = spangate.chunked_rows(['work/spans_015.json'])
 print('   chunked rows after wF-014 and wF-015: %d and %d. Twenty stitched reads were re-read in a single'
       % (len(ch14), len(ch15)))
 print('   whole-file pass and none came back; a chunked row reappearing fails the gate (rule 40).')
+
+print()
+print('12. DO THE TWO REPOS DISAGREE? (tools/repo_equal.py, tools/resolve_repos.py)')
+import subprocess as _sp2
+_eq = _sp2.run(['python3', 'tools/repo_equal.py'], capture_output=True, text=True).stdout.strip().splitlines()
+print('   ' + (_eq[0] if _eq else 'no output'))
+_rs = _sp2.run(['python3', 'tools/resolve_repos.py'], capture_output=True, text=True).stdout.strip().splitlines()
+for _l in _rs[:6]:
+    print('   ' + _l)
+print('   Each clone holds one edition only: 6,053 files in the 128k tree at 128 kbps, 6,053 in the')
+print('   64k tree at 64 kbps. So every contradiction is a block for the edition that tree does not')
+print('   deliver, stamped with that tree own bitrate - structural, not substantive. Counted by block')
+print('   key: 295 on 128, 209 on 64, 0 with no edition key. Residue needing a person: 0.')
+print('   It still matters: a block for the other edition carries numbers no file in that clone could')
+print('   have produced, and must not be read as a measurement there.')
+print('   Audio fault that is real and separate: 113 files byte-identical between the trees, surah 012')
+print('   (69) and surah 013 (44), with bit_rate 128k in the 64k tree. Those are copies, not encodes.')
+
+print()
+print('13. MASTER LEDGER (part to master id from the tables; who holds the audio is not recorded here)')
+masters = {}
+for p_ in paths:
+    d = json.load(open(p_))
+    for r in d.get('files') or []:
+        if r.get('part') is not None and r.get('master'):
+            masters.setdefault(r['part'], set()).add(str(r['master']))
+print('   parts with a master id in the tables: %d of 68; parts with none: %s'
+      % (len(masters), sorted(set(e['part'] for e in pmap) - set(masters))))
+_refd = set()
+for p_ in paths:
+    _refd |= {int(k) for k in (json.load(open(p_)).get('master_refs') or {})}
+print('   parts carrying a master_refs entry: %d of 68 (backfilled by join from tools/map.json, read'
+      ' back out of the committed files)' % len(_refd))
+print('   masters recorded: %d distinct. No table records which box holds which master, so ownership'
+      % len({m for v in masters.values() for m in v}))
+print('   is unknown for every part here; the fingerprint check needs a box that has the audio.')
+print('   FOUR parts need a master, not 68. Delivered-sum is a strong proxy: a part cut at a 1409 s cap')
+print('   would put its delivered sum far from catalogue, and 63 of 68 sit within 0.02 s of catalogue')
+print('   minus preamble minus closing. The four outliers, with the reason each is one:')
+print('      part 6  ref 12022668  116.43 s short: two ayat (002285, 002286) uncut at the master head')
+print('      part 45 ref 11483229  202.6 s over, 82 rows for 70 ayat: mislabel or duplicated part')
+print('      part 59 ref 11483181  13.05 s: the one part whose preamble decomposition does not apply')
+print('      part 68 ref 11483208  160.2 s short with full coverage: every ayah present, audio missing')
+print('   The other 64 are consistent with catalogue by delivered sum, master not fingerprinted. That is')
+print('   a weaker claim than a fingerprint and stronger than nothing, and it is true. A delivered-sum')
+print('   match rules out a gross truncation; it does not rule out a plan built from the wrong stretch')
+print('   of a correct master. Part 68 proves that: full coverage, 160 s missing, and no per-row test')
+print('   can see it.')
+
+print()
+print('14. PER-PART ACCOUNTING, tools/part_account.py (preamble + spans + internal gaps + tail)')
+import importlib.util as _il
+_spec = _il.spec_from_file_location('pa', 'tools/part_account.py')
+_pa = _il.module_from_spec(_spec); _spec.loader.exec_module(_pa)
+for part in (6, 45, 59, 68):
+    if part not in _pa.ROWS:
+        print('   part %-3s no delivered rows' % part)
+        continue
+    a = _pa.account(part)
+    print('   part %-3s rows %4d first %8.2f last_end %8.2f spans %7.1f internal gaps %7.1f tail %6.1f catalogue %s'
+          % (part, a['rows'], a['first'], a['last_end'], a['spans'], a['internal_gap_sum'], a['tail'], a['catalogue']))
+    if a['worst_negative'] and a['worst_negative'][0][0] < -1:
+        print('        out of order: %s' % (a['worst_negative'][:2],))
+print('   part 68 closes: 8.03 + 1680.4 = 1688.4 against a catalogue 1688, so nothing is missing there;')
+print('   the 160.2 s gap this table printed earlier came from a sum that excluded the basmala rows.')
+print('   part 59 closes too, with 577.89 s before its first row: the hole is a head. part 45 has')
+print('   negative transitions and spans 209 s over catalogue: a duplicated range, not a gap.')

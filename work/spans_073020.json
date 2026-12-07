@@ -57,7 +57,9 @@
      "verdict": "cleared",
      "note": "counted from the WINDOWED transcript (7 windows of 18 s, 1 s overlap, longest-overlap merge), 79 words against 78 expected. Rejected: whole-file 128k 82 (+4, two phrases duplicated) and whole-file 64k 68 (-10, interior run dropped)."
     }
-   }
+   },
+   "part": 66,
+   "master": "11483226"
   }
  ],
  "count": {
@@ -86,5 +88,9 @@
    "covered_to": 111.0,
    "last_speech": 110.91
   }
- }
+ },
+ "master_refs": {
+  "66": "11483226"
+ },
+ "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured."
 }

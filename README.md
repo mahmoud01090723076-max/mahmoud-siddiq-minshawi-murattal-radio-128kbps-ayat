@@ -282,7 +282,7 @@ The masters are 48000 Hz from misrquran.gov.eg.
     fingerprint here, not a missing span: the earlier reading of these notes as "heard as nothing"
     was mine and it was wrong.
 
-60. COMPARABILITY BREAK, OPEN, dated 2026-12-07. Two rows fail legal_head at block level - 056:012
+60. COMPARABILITY BREAK, CLOSED 2026-12-07: the reader, not the grid. Two rows fail legal_head at block level - 056:012
     read at [299.40, 303.94] gives "بجنات النعيم" for an ayah opening "في جنات النعيم", and 056:049
     at [544.63, 550.75] gives "والإن الأولين والآخرين" for "قل إن الأولين والآخرين" - and the same
     windows read correctly when wider, which proves the words exist near those points and not that
@@ -294,3 +294,77 @@ The masters are 48000 Hz from misrquran.gov.eg.
     legal_head are not in question, because their heads were confirmed by the thing that would have
     caught a fragment; rows that failed it before the change are a candidate class of false failures,
     with 012 and 049 as the first two members. Do not re-read the build on this.
+    CLOSED: wB's word timestamps put في at 298.42 and قل at 544.33, which would mean both files open
+    inside the disputed word, but the waveform on the same master disagrees by about a second - at
+    056:012 the quiet run is 298.55-299.30 and the energy climbs 21 to 57 dB between 299.28 and
+    299.44, so the block start is on the attack ramp, and at 056:049 the onset is 544.62 against a
+    544.63 start. The audio is where the cut says it is; the model heard في and attached it to جنات
+    as a ب prefix. 012's block starts about 100 ms after the acoustic onset where 049's is within
+    10 ms, which is probably why the reader failed at one and not the other.
+
+61. A repeated phrase in a transcript is not by itself a fault. The Egyptian Quran Radio broadcast
+    repeats phrases as part of the recitation: 022005 carries "فانا خلقناكم" at 10 s and 15 s and
+    "ثم نخرجكم طفلا" at 60 s and 65 s, 022025 carries one phrase three times at 5, 15 and 30 s,
+    022015 ends on the broadcast's own "ايه ايه ايه". Those rows stay and their counts are correct.
+    Duplication is evidence of a loop only when the file's audio cannot hold the repeat, and that is
+    established by the energy pass or by arithmetic, never by the duplicate alone. wH's 025018,
+    025020 and 027007 still clear as read faults, but on the arithmetic - a recorded -11.78 on a
+    31.475 s file implies a word at 43.26 s - not on the duplication. The natural reading of a
+    doubled phrase is the wrong one in this corpus.
+62. A download that completes with exit status 0 is not a complete download. The check is a
+    fingerprint of the failure: a size or duration that recurs across different items is a transfer
+    cap, not a glitch, and it belongs at the point of fetch, before any work is done from the file.
+    w13's audit of 12 Mansour masters found three truncated, two of them landing at 22,544,384 bytes
+    and 1409.0 s on different parts, and every one of them decoded fine and yielded rows that looked
+    perfect: "any worker cutting from ungated downloads is running roughly a one in four chance per
+    part, and the rows look perfect." So a master without a recorded verification against its
+    catalogue duration and byte size is unverified provenance, however clean the rows cut from it
+    look - the screenable-versus-measured distinction applied one layer down.
+63. Staleness is a merge hazard the gate cannot see. On 2026-12-07 wG's five branches were between
+    48 and 143 commits behind current main after one night of work, and a stale branch merged
+    cleanly can restore an older value of a row another worker has since corrected: the merge
+    succeeds, the gate passes, and the correction is gone. Rebase before merge, oldest first, and
+    diff the rebased branch against main on the corrected rows specifically rather than only on the
+    branch's own delta.
+
+64. ASR word start times drift early, one-directionally, by up to about a second, which is enough to
+    make any filter on start time cut words that are really present. That is why a naive lead-in
+    window was refused, and it invalidates any future filter resting on start times. End times are
+    pinned by the following onset and do not move with the drift.
+65. When to add machinery, stated because this build keeps needing it: a filter with two conditions -
+    token end after the cut AND measured onset after the cut - is exactly the instrument that has
+    failed silently four times tonight by narrowing its input without saying so. It is authorised as
+    a DIAGNOSTIC for rows legal_head has already flagged, and refused as a build-wide reader change,
+    because on a flagged row a silent failure shows up as a disagreement with the energy onset and
+    the row stays flagged, while in the forward path it would produce thousands of heads that look
+    clean and are not. A narrowing instrument is only safe where its input is already suspect.
+
+66. Editions agreeing rules out an encode fault and says nothing else; editions disagreeing convicts
+    the read. wA put the first half: the two editions are separate encodes of one span, so the same
+    recogniser on the same words fails the same way, and agreement is evidence that the AUDIO is the
+    same, not that the transcript is right. wJ put the second, from 013025: the 64k read ends "ولهم
+    سوء الدار أقدار" where the 128k read of the same span ends "ولهم سوء الدار وقدار". Two different
+    invented words at one seam from two encodes of one cut proves at least one read is wrong, and
+    where both candidates are invented it proves both. A reader who learns only the first half will
+    think edition comparison is useless; a reader who learns only the second will think agreement is
+    corroboration. The one place agreement does inform: 013001 and 014001 heads fail identically in
+    both editions, same scores and same heard text, and they are the muqatta'at false positives - a
+    spelled-out letter sequence is hard to read in any encode, while a loop does not fail identically
+    in two, as 013025 shows. This sits with the duration and frame-count rules because all three are
+    one error: a comparison whose two sides are not independent, read as corroboration.
+
+67. A master is verified or it is not, and the register says which. Keep two files: a fingerprint
+    register naming every master that has been checked against an external number, and a rejection
+    log recording each master that failed and was re-fetched, with part, ref, byte size, decoded
+    duration, catalogue duration, hash prefix, reason and time. w13's fetch gate on the Mansour side
+    rejects a master within 100 KB of 22,544,384 bytes or within 2 s of 1409.0 s, still runs the
+    catalogue duration check as the general rule so a short master that does not match the known cap
+    is caught, and writes every rejection to the log. On the Minshawi side the masters are already on
+    the workers' boxes, so the check is retrospective - fingerprint what exists - but any re-fetch
+    must go through the same gate or the same fault returns silently. A part whose master has no
+    fingerprint record is unverified provenance and its rows are unverified however clean the table
+    looks: screenable versus measured, one layer down. The check came back CLEAN on this build: wA's
+    seven masters are all within half a second of catalogue and none near the cap, so the 1409 s fault
+    did not bite on the Minshawi fetches. A check that is dirty on one build and clean on another is
+    what a good check looks like when the fault is local, and the clean result is worth recording for
+    the same reason the dirty one is.
