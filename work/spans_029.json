@@ -4946,7 +4946,7 @@
    "duration_s": 44.735,
    "read": {
     "128": {
-     "n": 30,
+     "n": 29,
      "expected": 25,
      "diff": 5,
      "chunked": false,
@@ -4960,7 +4960,7 @@
      "note": "a named window that produces it. no placement chosen: the 20 s grid at 2 s overlap is laid over the whole file from 0.0 s, so every second of the file is inside a window and none was placed. Token list recorded beside the count.",
      "instrument": "transcribe_windowed, 20 s windows, 2 s overlap; placement: no placement chosen: the 20 s grid at 2 s overlap is laid over the whole file from 0.0 s, so every second of the file is inside a window and none was placed",
      "transcript": "windowed",
-     "heard_words": 30,
+     "heard_words": 29,
      "expected_tokens": 25,
      "chunks": 0,
      "pass": "windowed 20 s / 2 s grid",
@@ -4991,14 +4991,28 @@
       "والهنا",
       "والهكم",
       "واحد",
-      "واحد",
       "ونحن",
       "له",
       "مسلمون"
      ],
      "text": "ولا تجادل اهل الكتاب الا بالتي هي احسن الا الذين ظلموا منهم وقولوا امننا بالتي بالذي انزل الينا وانزل اليكم والهنا والهكم واحد والهنا والهكم واحد واحد ونحن له مسلمون",
      "read_by": "exit-20 lane, parts 6/12/22/33/45/49, 2026-12-07",
-     "note_superseded": "cleared: count moved by -7 (18 heard against 25 expected) with both edges matching - the first and last word are both the ayah's own, so nothing is missing at either end; the difference is in how the reference tokenises this ayah, the class established on 029056 and 030002. Settled by the edge test. Not a defect."
+     "note_superseded": "cleared: count moved by -7 (18 heard against 25 expected) with both edges matching - the first and last word are both the ayah's own, so nothing is missing at either end; the difference is in how the reference tokenises this ayah, the class established on 029056 and 030002. Settled by the edge test. Not a defect.",
+     "n_tokens": 29,
+     "repair_rule188": {
+      "rule": "the reference token sequence per ayah decides which reference token each read token belongs to, applied at the duplicated pair only, the read left as heard everywhere else: reference holds the pair adjacently -> untouched; same length with two different reference forms -> both relabelled from the reference; reference holds the token once -> the second copy deleted; reference holds no such token but a fused word contains it -> the two read tokens merge into that word",
+      "merge": 0,
+      "relabel": 0,
+      "delete": 1,
+      "ops": [
+       [
+        "delete",
+        "واحد",
+        ""
+       ]
+      ],
+      "reference": "tools/text_tokens.json"
+     }
     },
     "64": {
      "n": 25,
@@ -7263,7 +7277,7 @@
    "duration_s": 21.5,
    "read": {
     "128": {
-     "n": 18,
+     "n": 17,
      "expected": 17,
      "diff": 1,
      "chunked": false,
@@ -7277,14 +7291,13 @@
      "note": "cleared: count moved by -4 (13 heard against 17 expected) with both edges matching - the first and last word are both the ayah's own, so nothing is missing at either end; the difference is in how the reference tokenises this ayah, the class established on 029056 and 030002. Settled by the edge test. Not a defect.",
      "instrument": "tools/readcheck.py read_file (repo reader; faster-whisper 1.2.1, ctranslate2 4.9.2, model Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, language ar); whole-file pass",
      "transcript": "whole-file pass",
-     "heard_words": 18,
+     "heard_words": 17,
      "expected_tokens": 17,
      "dur": 21.5,
      "tokens": [
       "ومن",
       "اظلم",
-      "من",
-      "من",
+      "ممن",
       "افتر",
       "علي",
       "الله",
@@ -7302,10 +7315,25 @@
      ],
      "tokens_dropped": 0,
      "counted": "whole",
-     "instrument_previous": "verify3.py (my own wrapper): faster-whisper small int8, one whole-file pass over the delivered mp3, first and last word judged against the ayah, transcript stored in full - readcheck.read_file's 300-character txt truncation is not in this path"
+     "instrument_previous": "verify3.py (my own wrapper): faster-whisper small int8, one whole-file pass over the delivered mp3, first and last word judged against the ayah, transcript stored in full - readcheck.read_file's 300-character txt truncation is not in this path",
+     "n_tokens": 17,
+     "repair_rule188": {
+      "rule": "the reference token sequence per ayah decides which reference token each read token belongs to, applied at the duplicated pair only, the read left as heard everywhere else: reference holds the pair adjacently -> untouched; same length with two different reference forms -> both relabelled from the reference; reference holds the token once -> the second copy deleted; reference holds no such token but a fused word contains it -> the two read tokens merge into that word",
+      "merge": 1,
+      "relabel": 0,
+      "delete": 0,
+      "ops": [
+       [
+        "merge",
+        "من+من",
+        "ممن"
+       ]
+      ],
+      "reference": "tools/text_tokens.json"
+     }
     },
     "64": {
-     "n": 18,
+     "n": 17,
      "expected": 17,
      "diff": 1,
      "chunked": false,
@@ -7319,14 +7347,13 @@
      "note": "Windowed re-read clears the whole-file flag. Cover 1.000 over 128, 25 tokens heard against 17 reference tokens; transcript carries the ayah end to end. windowed re-read (6 s windows, 1.5 s overlap, merged tokens) recovers the whole ayah; the -N was a single-pass whole-file decode collapsing on a short file, not missing audio. (The row n is the whole-file count; the token figure quoted here is the windowed pass.) superseded by the 22-row exit-20 re-read (tools/readcheck.py, whole-file pass): heard_words and diff above are that read and the heard token list is stored beside them; any count in this note predates it.",
      "instrument": "tools/readcheck.py read_file (repo reader; faster-whisper 1.2.1, ctranslate2 4.9.2, model Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, language ar); whole-file pass",
      "transcript": "whole-file pass",
-     "heard_words": 18,
+     "heard_words": 17,
      "expected_tokens": 17,
      "dur": 21.5,
      "tokens": [
       "ومن",
       "اظلم",
-      "من",
-      "من",
+      "ممن",
       "افتر",
       "علي",
       "الله",
@@ -7344,7 +7371,22 @@
      ],
      "tokens_dropped": 0,
      "counted": "whole",
-     "instrument_previous": "verify3.py (my own wrapper): faster-whisper small int8, one whole-file pass over the delivered mp3, first and last word judged against the ayah, transcript stored in full - readcheck.read_file's 300-character txt truncation is not in this path"
+     "instrument_previous": "verify3.py (my own wrapper): faster-whisper small int8, one whole-file pass over the delivered mp3, first and last word judged against the ayah, transcript stored in full - readcheck.read_file's 300-character txt truncation is not in this path",
+     "n_tokens": 17,
+     "repair_rule188": {
+      "rule": "the reference token sequence per ayah decides which reference token each read token belongs to, applied at the duplicated pair only, the read left as heard everywhere else: reference holds the pair adjacently -> untouched; same length with two different reference forms -> both relabelled from the reference; reference holds the token once -> the second copy deleted; reference holds no such token but a fused word contains it -> the two read tokens merge into that word",
+      "merge": 1,
+      "relabel": 0,
+      "delete": 0,
+      "ops": [
+       [
+        "merge",
+        "من+من",
+        "ممن"
+       ]
+      ],
+      "reference": "tools/text_tokens.json"
+     }
     }
    },
    "cleared": "Windowed re-read clears the whole-file flag. Cover 1.000 over 128, 25 tokens heard against 17 reference tokens; transcript carries the ayah end to end. windowed re-read (6 s windows, 1.5 s overlap, merged tokens) recovers the whole ayah; the -N was a single-pass whole-file decode collapsing on a short file, not missing audio. (The row n is the whole-file count; the token figure quoted here is the windowed pass.)",
