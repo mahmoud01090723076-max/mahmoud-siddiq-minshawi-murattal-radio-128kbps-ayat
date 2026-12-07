@@ -639,3 +639,28 @@ Read this before writing a table.
     were printed by the command that pushed. Whatever a push is conditioned on must include the stale
     count and the D count in the condition itself, not only in the output beside it. A check whose
     result is not in the condition is a comment.
+93. A stands verdict names a question, not a fault, and it closes only by naming the cause. The four
+    causes are the reader (a windowed read or a second input shows the transcript was wrong), the cut
+    (the master does not carry the feature, so the file is re-cut and the table is not repaired), the
+    master (the broadcast carries the feature and the file is faithful), and the reference (the
+    ayah's own text is short or long). A row that names none of the four stays stands, and it may be
+    re-read for the answer but never toward one. 074031 is the master case: whole-file +10,
+    overlapping-window +13, no-overlap +8 against 57 reference tokens, so the count never reconciled
+    and the row was settled by going to the audio. The master check, in steps the next reader can
+    repeat: take the file's start_s from its own span table (074031: 281.265 s), add the offset
+    inside the file where the anomaly sits (36-56 s), read the master at that absolute time in short
+    windows stepped 3 s (314-343 s of 11483226, duration 1851.38 s), and print what each window
+    heard. The master carries ولا يرتاب الذين أوتوا الكتاب والمؤمنون twice, first run about 317-327 s
+    and second about 327-337 s, so the repeat is the broadcast and nothing is re-cut. The row records
+    the master's name, its duration, the window timestamps and both runs, and keeps its count history
+    beside them. Master confirmation does not make a count reconcile and is never written as if it
+    did: this ayah's audio genuinely carries more words than the reference text, and the row says so.
+94. Two decoding settings on one model over the same whole file are not two instruments. 058007
+    carried ولا خمسة إلا هو سادسهم twice in both editions under default decoding and again under
+    greedy unconditioned decoding (beam 1, temperature 0, condition_on_previous_text off), 52 tokens
+    against 47, and every windowed read of the same files printed the phrase once - the apparent
+    double being two of the windows themselves overlapping at 24-26 s, where the phrase sits. Two
+    settings agreeing is one reader's habit, not corroboration; what breaks the tie is a different
+    input, a window, or a different model on different hardware. The second was not available here:
+    faster-whisper medium in int8 was killed at exit 137 before it transcribed anything, and that
+    failure is recorded on the row so nobody later assumes the stronger reader was never tried.
