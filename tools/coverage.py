@@ -1427,7 +1427,10 @@ def gate(repo):
                 # it. Reading only the field shape reported those two as "a reference file with no sha256" - the same
                 # disease as the audio check, one layer out: a value's shape read instead of its content.
                 _m = _HEXIN.search(t.lower())
-                if _m and ('ref' in _pth or 'grade' in _pth) and '.files.' not in '.' + _pth.replace('files.', 'files.'):
+                _last = _pth.split('.')[-1]
+                # decide by the field's own name, not by where the row sits: '.files.' in the path excluded every
+                # row-level reference field, which is exactly where spans_023 and spans_024 keep theirs.
+                if _m and ('ref' in _last or 'grade' in _last):
                     _found.append((path, _m.group(0)))
                 elif 'quran-uthmani' in t or 'text_tokens' in t:
                     _named[0] = True
