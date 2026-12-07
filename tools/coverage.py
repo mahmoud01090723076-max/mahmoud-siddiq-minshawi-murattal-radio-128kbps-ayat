@@ -579,6 +579,19 @@ def gate(repo):
             bad = []
             if fr is not None and fr not in (n_read, n_rows):
                 bad.append(('files_read', fr, n_read))
+            # a header that carries its own verdict breakdown is judged against it exactly: the
+            # clean-only/clean+cleared allowance let spans_057's clean 24 through because 24 also equalled
+            # its own clean+cleared, while its rows said 17 clean, 7 cleared, 1 stands. A breakdown is a
+            # count of each verdict, so each verdict is compared to the rows' count of that verdict.
+            vd = h.get('verdicts')
+            if isinstance(vd, dict) and vd:
+                for vk, vv in vd.items():
+                    if not isinstance(vv, int):
+                        continue
+                    got = vs.count(vk)
+                    if vv != got:
+                        bad.append(('verdicts.%s' % vk, vv, got))
+                ce = None
             if ce is not None and ce not in (cl, cc):
                 bad.append(('clean', ce, cl))
             if bad:
@@ -588,8 +601,9 @@ def gate(repo):
                 if ce is not None:
                     hdr_conv['clean+cleared' if (ce == cc and cc != cl) else 'clean-only'] += 1
     if hdr_bad:
-        print('GATE FAIL %d stored header count(s) match the rows under neither clean convention '
-              '(clean-only or clean+cleared):' % len(hdr_bad))
+        print('GATE FAIL exit 12: %d stored header count(s) do not match the rows (a header that carries '
+              'its own verdict breakdown is compared verdict by verdict; otherwise clean-only or '
+              'clean+cleared is allowed):' % len(hdr_bad))
         for t, ed, fld, stored, got, alt in hdr_bad[:20]:
             print('   %s [%s] %s stored %s, rows say %s (or %s under the other convention)'
                   % (t, ed, fld, stored, got, alt))
