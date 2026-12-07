@@ -727,3 +727,21 @@ path gate that counted 965 deletions on a branch whose own changes were addition
 branch's changes are `git diff --name-status $(git merge-base origin/main origin/<branch>) origin/<branch>`;
 whether it can merge is a separate question, answered by whether the merge-base is still main's
 tip. A branch behind main is rebased by its own cutter, never by the merger.
+
+## Two files in 005 carry their content twice, and both are correct
+
+005016 and 005095 each carry a phrase twice: ويخرجهم من الظلمات إلى النور at 8.70-13.78 and
+17.64-22.30, and يحكم به ذوا عدل منكم at 25.60-30.98 and 32.38-36.16. Cross-correlated against
+themselves they give 0.0998 and 0.1061 with durations differing by 0.42 s and 0.32 s, so they
+are two performances, not one stretch pasted twice. Both editions were read end to end by a
+reader who did not cut them - 121 files each, whole-file, 15 windowed re-reads, no defect and
+no source gap.
+
+So a future coverage check, a letter-recall check, or any count of words per file will see extra
+content on those two files and flag it. The extra content is correct. Write the number down now,
+because the next reader will otherwise spend an hour on it: these two files are expected to run
+long against their ayah and are not a fault.
+
+One more rule from the same read: when a brief and map.json disagree about which part a file
+belongs to, the map wins and the disagreement is stated. The audit brief put 005106-005120 in
+part 12; map.json makes them part 14, and the reader used the map and said so in its report.
