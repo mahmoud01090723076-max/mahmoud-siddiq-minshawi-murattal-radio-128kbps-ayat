@@ -2403,6 +2403,8 @@ CODES = {
     34: 'short counts without an explanation: a reader finding, closes no part and opens none',
     35: 'a header whose clean count and flagged list do not add up to files_read',
     36: 'condition_on_previous_text is not recorded, or differs between call sites',
+    37: 'a cleared row-edition cites neither a number nor an owner message id, so the clearance is an '
+        'assertion; boilerplate notes reused across rows are reported as a group',
 }
 
 def _code_class(c):
