@@ -737,7 +737,7 @@
      "first_ok": false,
      "last_ok": true,
      "verdict": "cleared",
-     "note": "repeat class: the reference for 58:7 DOES contain ولا خمسه الا هو سادسهم (checked in text_tokens.json); the +5 is that five-word group appearing a second time in my whole-file transcript, the same shape as 066003. A 6-window read of the same file gives 51 words against 47 tokens (diff +4), so the second run is still there and the row stands. The audio was left alone. | the no-overlap probe (4 windows of 20 s, no overlap, 47 words against 47 tokens, diff +0) does not reproduce the extra run, so the +5 was my stitching duplicating at a seam and the audio is intact",
+     "note": "repeat class: the reference for 58:7 DOES contain ولا خمسه الا هو سادسهم (checked in text_tokens.json); the +5 is that five-word group appearing a second time in my whole-file transcript, the same shape as 066003. A 6-window read of the same file gives 51 words against 47 tokens (diff +4), so the second run is still there and the row stands. The audio was left alone. | the no-overlap probe (4 windows of 20 s, no overlap, 47 words against 47 tokens, diff +0) does not reproduce the extra run, so the +5 was my stitching duplicating at a seam and the audio is intact | two more instruments on the same recording: the medium model could not load on this box (killed at exit 137, out of memory), so instead a greedy unconditioned small-model read (beam 1, temperature 0, condition_on_previous_text False) gives 52 tokens in BOTH editions - so the repeat is not a 64k artefact, it is what a whole-file read does to this passage in either edition - and five targeted window reads across the file (0-14, 12-26, 24-38, 36-50, 48-63.7) print the ayah in order with ولا خمسة إلا هو سادسهم once; the apparent second occurrence is my own 12-26 and 24-38 windows overlapping at 24-26 s, where the phrase sits. The audio carries the ayah once.",
      "windowed_probe": {
       "windows": 6,
       "heard_words": 51,
@@ -756,6 +756,39 @@
       "expected_tokens": 47,
       "diff": 0,
       "transcript": "windowed-stitch-no-overlap"
+     },
+     "window_reads": {
+      "windows": [
+       [
+        0,
+        14
+       ],
+       [
+        12,
+        26
+       ],
+       [
+        24,
+        38
+       ],
+       [
+        36,
+        50
+       ],
+       [
+        48,
+        63.7
+       ]
+      ],
+      "tokens": [
+       14,
+       13,
+       9,
+       11,
+       11
+      ],
+      "transcript": "windowed-stitch",
+      "note": "phrase once in each window; the 12-26 and 24-38 pair overlap at 24-26 s where the phrase sits, which is the only apparent duplication"
      }
     }
    }
