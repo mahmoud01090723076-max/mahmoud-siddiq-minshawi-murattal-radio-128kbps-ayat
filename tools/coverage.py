@@ -213,12 +213,12 @@ def gate(repo):
         for r in d.get('files') or []:
             b = r.get('read_counts') or r.get('read') or {}
             for ed, want in (('128', '128000'), ('64', '64000')):
-                blk = b.get(ed)
-                if not isinstance(blk, dict):
-                    blk = r.get(ed) if isinstance(r.get(ed), dict) else None
-                if not isinstance(blk, dict):
-                    continue
-                got = blk.get('br') or blk.get('bit_rate') or blk.get('audio_bit_rate')
+                got = None
+                for cand in (b.get(ed), r.get(ed)):
+                    if isinstance(cand, dict):
+                        got = cand.get('br') or cand.get('bit_rate') or cand.get('audio_bit_rate')
+                        if got:
+                            break
                 if got is None:
                     continue
                 if str(got) != want:
