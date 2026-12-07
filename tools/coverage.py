@@ -1674,6 +1674,47 @@ def gate(repo):
 
         rc = rc or 20
 
+    # exit 37: NO CLEARANCE WITHOUT A CITATION. A row may be cleared only if it names the evidence that
+    # cleared it - a window with its range and what it returned, a word-list measurement with its numbers,
+    # or an owner message with its id. A correct class asserted is indistinguishable from a wrong class
+    # asserted, and a clearance with no citation is an assertion. The check is deliberately mechanical:
+    # a citation counts when it carries a number (a window range, a count, a level) or an owner message id
+    # (eight digits, the id the owner channel assigns), because those are the three shapes an auditable
+    # citation takes. Boilerplate - the same note text reused across rows - is reported as a group, since a
+    # sentence copied onto forty rows cites nothing on any of them.
+    cleared_rows = []
+    for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+        d = json.load(open(tbl))
+        if d.get('retired'):
+            continue
+        nm = os.path.basename(tbl)
+        for r in d.get('files') or []:
+            f = str(r.get('file') or '')
+            for ed in ('128', '64'):
+                b = row_block(r, ed)
+                if not isinstance(b, dict) or b.get('verdict') != 'cleared':
+                    continue
+                cite = b.get('note') or b.get('evidence') or b.get('citation') or r.get('note') or ''
+                cite = cite if isinstance(cite, str) else str(cite)
+                has_num = bool(any(ch.isdigit() for ch in cite))
+                has_owner = bool(any(cite[i:i+8].isdigit() for i in range(max(0, len(cite)-7))))
+                cleared_rows.append((nm, f, ed, cite, has_num or has_owner))
+    nocite = [x for x in cleared_rows if not x[4]]
+    groups = collections.Counter(x[3].strip() for x in cleared_rows if x[3].strip())
+    boiler = [(t, n) for t, n in groups.most_common() if n >= 5]
+    boiler_rows = sum(n for _t, n in boiler)
+    print('GATE %s exit 37: clearance citation - %d cleared row-edition(s); %d name a number or an owner '
+          'message id; %d name neither and are cleared on an assertion'
+          % ('FAIL' if nocite else 'ok', len(cleared_rows), len(cleared_rows) - len(nocite), len(nocite)))
+    if boiler:
+        print('   boilerplate: %d note text(s) reused on 5 or more cleared rows, covering %d row-edition(s); '
+              'largest: %s'
+              % (len(boiler), boiler_rows,
+                 '; '.join('%d rows: %r' % (n, t[:110]) for t, n in boiler[:5])))
+    if nocite:
+        print('   first rows with no citation: %s'
+              % '; '.join('%s %s @%s %r' % (a, b, c, dt[:90]) for a, b, c, dt, _ok in nocite[:8]))
+        rc = rc or 37
     # exit 31: a gate protects the tree; nothing protects the reading. The pre-push hook refuses the unfixed
     # reference, but a worker can grade a whole surah range against that file and push no rows at all, which
     # is what happened to 086-114. So a table that names the reference it was graded against must name its
