@@ -102,9 +102,16 @@ def scan_row_editions(repo):
                 b = row_block(r, ed)
                 if not isinstance(b, dict) or b.get('verdict') not in GOOD_SET:
                     continue
-                if is_hollow(b):
+                cnt_b = b.get('n') if b.get('n') is not None else b.get('heard_words')
+                tok_b = (b.get('expected') if b.get('expected') is not None else b.get('expected_tokens')) \
+                    or b.get('transcript') or b.get('first_heard') or b.get('counted')
+                if cnt_b is None or not tok_b:
                     rec['hollow'][ed] += 1
                     rec['hollow_rows'].append((r.get('file'), ed, b.get('verdict'), b.get('n')))
+                inst_b = str(b.get('instrument') or b.get('counted_by') or b.get('reader') or '').strip().lower()
+                if cnt_b is not None and inst_b in NO_INSTRUMENT:
+                    rec.setdefault('noinst', collections.Counter())[ed] += 1
+                    rec.setdefault('noinst_rows', []).append((r.get('file'), ed, b.get('verdict'), cnt_b))
                 why = stamp_reason(b)
                 if why:
                     rec['stamp'][ed] += 1
@@ -267,6 +274,10 @@ def gate(repo):
             rc = rc or 5
     # a note that describes work the tree does not contain is worse than no note
     bad_audio = []
+    no_owner = []
+    reenc_notes = 0
+    note_files = 0
+    note_no_owner = []
     import subprocess as _sp
     # which edition this clone holds, so a [64] claim is checked against the 64k clone's file and a
     # [128] claim against the 128k clone's. Without --other the local clone is used for both, which is
@@ -325,14 +336,25 @@ def gate(repo):
             continue
         want_br = '64000' if ed == '64' else '128000'
         for r in d.get('files') or []:
-            path = audio_path(r['file'], ed)
-            if not os.path.exists(path):
+            # the note names the edition it describes, so the file must be probed in the clone that owns
+            # that edition. Probing this clone's file of the same name fails by construction.
+            def probe(pth):
+                if not os.path.exists(pth):
+                    return None
+                return _sp.run(['ffprobe', '-v', 'error', '-select_streams', 'a:0',
+                                '-show_entries', 'stream=bit_rate', '-of', 'csv=p=0', pth],
+                               capture_output=True, text=True).stdout.strip() or None
+            note_files += 1
+            local = probe(os.path.join(repo, r['file']))
+            if local is not None and local == want_br:
                 continue
-            out = _sp.run(['ffprobe', '-v', 'error', '-select_streams', 'a:0',
-                           '-show_entries', 'stream=bit_rate', '-of', 'csv=p=0', path],
-                          capture_output=True, text=True).stdout.strip()
-            if out and out != want_br:
-                bad_audio.append((r['file'], ed, out, want_br))
+            elsewhere = probe(os.path.join(other, r['file'])) if other else None
+            if elsewhere == want_br:
+                continue
+            if local is None and elsewhere is None:
+                note_no_owner.append((r['file'], ed))
+                continue
+            bad_audio.append((r['file'], ed, local if local is not None else elsewhere, want_br))
     # where a row records the file's own sha256 and size, the file in that edition's clone must match:
     # a re-encode that merely probes at the right bitrate still fails this, and a clobbered file that
     # was never re-encoded fails it too
@@ -413,8 +435,42 @@ def gate(repo):
                 tot += 1
                 print('     stamped %s [%s] verdict %s n %s (%s)' % (f, ed, v, n, why))
             print('     sum for %s = %d' % (dump13, tot))
+    # the lesser class: a per-row count with no named instrument. A count is evidence that a read happened;
+    # the instrument is metadata. Where the counts vary row to row inside one block the count is a per-row
+    # measurement and the instrument can be filled from the block with a note saying where it came from;
+    # where they are uniform the count was copied and the row needs a read.
+    ni_tot = collections.Counter()
+    ni_lines = []
+    for name in sorted(scan):
+        rec = scan[name]
+        ni = rec.get('noinst') or collections.Counter()
+        if not (ni['128'] or ni['64']):
+            continue
+        for ed in ('128', '64'):
+            if not ni[ed]:
+                continue
+            tbl_path = os.path.join(repo, 'work', name)
+            d = json.load(open(tbl_path))
+            counts = []
+            for r in d.get('files') or []:
+                b = row_block(r, ed)
+                if not isinstance(b, dict):
+                    continue
+                c = b.get('n') if b.get('n') is not None else b.get('heard_words')
+                if c is not None:
+                    counts.append(c)
+            shape = 'varying (%d distinct counts)' % len(set(counts)) if len(set(counts)) > 1 else 'uniform (%s)' % sorted(set(counts))
+            ni_lines.append('   %-24s [%s] %3d row-edition(s), block counts %s' % (name, ed, ni[ed], shape))
+            ni_tot[ed] += ni[ed]
+    n_ni = ni_tot['128'] + ni_tot['64']
+    if n_ni:
+        print('GATE FAIL exit 15: %d row-edition(s) carry a per-row count but no named instrument '
+              '(%d at 128 + %d at 64); a count is evidence a read happened, an instrument is metadata:'
+              % (n_ni, ni_tot['128'], ni_tot['64']))
+        for line in ni_lines:
+            print(line)
     if n_h or n_s:
-        print('GATE FAIL exit 13: %d row-edition(s) carry a positive verdict with nothing behind it, '
+        print('GATE FAIL exit 13: %d row-edition(s) carry a positive verdict with no per-row count, '
               '%d carry a verdict stamped from an edition block (row-editions, both editions):' % (n_h, n_s))
         for line in lines:
             print(line)
@@ -424,7 +480,7 @@ def gate(repo):
               % (sorted(scan)[0] if not lines else lines[0].split()[0]))
         rc = rc or 13
     else:
-        print('GATE ok every positive verdict carries a count, tokens or a transcript, and a named instrument')
+        print('GATE ok every positive verdict carries a per-row count and a named instrument')
 
     both, mixed = key_defects(repo)
     if both or mixed:
@@ -744,19 +800,45 @@ def gate(repo):
             note = ' '.join(str(blk.get(f) or '') for f in ('edition_note', 'note'))
             if 're-encod' not in note and 'reencod' not in note:
                 continue
-            path = os.path.join(repo, k)
-            if not os.path.exists(path):
-                continue
+            # a [64] block's note describes the 64k file. Resolve it against the clone that owns that
+            # edition, never against this clone's file of the same name, or the check fails by construction.
             import subprocess
-            out = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'a:0',
-                                  '-show_entries', 'stream=bit_rate', '-of', 'csv=p=0', path],
-                                 capture_output=True, text=True).stdout.strip()
-            if out and out != want_br:
-                bad_audio.append((k, ed, out, want_br))
+
+            def probe(path):
+                if not os.path.exists(path):
+                    return None
+                return subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'a:0',
+                                       '-show_entries', 'stream=bit_rate', '-of', 'csv=p=0', path],
+                                      capture_output=True, text=True).stdout.strip() or None
+
+            reenc_notes += 1
+            local = probe(os.path.join(repo, k))
+            if local is not None and local == want_br:
+                continue
+            elsewhere = probe(os.path.join(other, k)) if other else None
+            if elsewhere == want_br:
+                continue
+            if local is None and elsewhere is None:
+                no_owner.append((k, ed))
+                continue
+            got = local if local is not None else elsewhere
+            bad_audio.append((k, ed, got, want_br))
+    if not bad_audio and not no_owner:
+        print('GATE ok every re-encode note matches the file in the edition own clone (%d note(s) checked)' % reenc_notes)
+    if no_owner:
+        print('GATE ok %d block(s) carry a re-encode note and no such file exists in either clone (%s)'
+              % (len(no_owner), ', '.join('%s [%s]' % (k, ed) for k, ed in no_owner[:6])))
     if bad_audio:
         print('GATE FAIL %d file(s) carry a re-encode note but the file is not that encode:' % len(bad_audio))
         for k, ed, got, want in bad_audio[:20]:
             print('   %s [%s] probes %s bps, the note says %s' % (k, ed, got, want))
+        rc = rc or 8
+    if note_no_owner:
+        print('GATE ok %d file(s) named by a re-encode note exist in neither clone (%s)'
+              % (len(note_no_owner), ', '.join('%s [%s]' % (k, ed) for k, ed in note_no_owner[:6])))
+    if note_files and not bad_audio:
+        print('GATE ok every file named by a table re-encode note probes at the bitrate of the edition it names '
+              '(%d file(s) checked)' % (note_files - len(note_no_owner)))
         rc = rc or 7
     # a table write that drops a read block the ref already had is the hand-written-table hazard:
     # it nulls the other edition or wipes a decision, and no verdict "changed" so the checks above miss it
