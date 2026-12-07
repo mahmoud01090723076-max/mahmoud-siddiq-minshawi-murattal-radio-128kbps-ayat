@@ -602,7 +602,9 @@ def gate(repo):
                 key_split.append((name, top, main_key, dict(row_keys)))
     if key_split:
         print('GATE FAIL exit 19: %d table(s) name one read-state key at the top and use the other in their '
-              'rows (the key belongs to the row, so the header misleads the next writer):' % len(key_split))
+              'rows. This is one convention inconsistency, not %d faults: the fix is a single normalisation '
+              'done once with spanwrite read, because its header() reads a top-level "read" and a late '
+              'rename could drop the 128k header:' % (len(key_split), len(key_split)))
         for name, top, main_key, rk in key_split[:40]:
             print('   %-26s top %s, rows %s (%s)' % (name, top, main_key,
                   ', '.join('%d %s' % (v, k) for k, v in sorted(rk.items()) if k != 'none')))
