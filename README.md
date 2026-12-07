@@ -570,3 +570,11 @@ The masters are 48000 Hz from misrquran.gov.eg.
     never committed - the tree has one version of spans_002 with those rows and it is the corrected
     one - so the instrument cannot be validated against the real positive after the fact; only the
     arithmetic half can be, by supplying wA's reported counts.
+89. "Behind 0" is only true relative to a fetch. A worker measures behind-ness against the main its
+    clone has, and main moves under it - wG's 022 branch reported behind 0 and was 84 commits behind
+    the remote, wJ was moved under twice, wF once. That is not a worker error and must not be
+    recorded as one; it is the same instrument fault as a stale sha, one level up. Measure it
+    against the remote: `git ls-remote origin refs/heads/main` beside `git rev-parse origin/main`,
+    the way wJ prints them, and treat a mismatch as "fetch first", not as a finding about the
+    branch. A branch that is behind merges clean anyway under the one-path rule, which is why this
+    has cost us nothing yet.
