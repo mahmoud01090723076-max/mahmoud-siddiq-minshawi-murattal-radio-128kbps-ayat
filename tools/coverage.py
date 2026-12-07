@@ -582,8 +582,10 @@ def gate(repo):
     for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
         d = json.load(open(tbl))
         name = os.path.basename(tbl)
-        top = 'read_counts' if isinstance(d.get('read_counts'), (dict, list)) else (
-            'read' if isinstance(d.get('read'), (dict, list)) else None)
+        # the key is compared by NAME, never by type: spans_016 and spans_027 carry a top-level "read"
+        # that is a LIST of two edition blocks, and a type check would skip exactly the two tables whose
+        # header holds a whole-table read block while every row records under read_counts
+        top = 'read_counts' if 'read_counts' in d else ('read' if 'read' in d else None)
         row_keys = collections.Counter()
         for r in d.get('files') or []:
             if isinstance(r.get('read_counts'), dict) and isinstance(r.get('read'), dict):
@@ -605,10 +607,11 @@ def gate(repo):
             print('   %-26s top %s, rows %s (%s)' % (name, top, main_key,
                   ', '.join('%d %s' % (v, k) for k, v in sorted(rk.items()) if k != 'none')))
         rc = rc or 19
-        print('   (%d more table(s) make no top-level key claim, so they cannot mislead a writer)'
-              % (len([1 for t in glob.glob(os.path.join(repo, 'work', 'spans_*.json'))
-                      if not isinstance(json.load(open(t)).get('read_counts'), (dict, list))
-                      and not isinstance(json.load(open(t)).get('read'), (dict, list))])))
+        _nokey = len([1 for t in glob.glob(os.path.join(repo, 'work', 'spans_*.json'))
+                      if 'read_counts' not in json.load(open(t)) and 'read' not in json.load(open(t))])
+        _agree = len([1 for t in glob.glob(os.path.join(repo, 'work', 'spans_*.json'))]) - len(key_split) - _nokey
+        print('   of 116 tables: %d name a key that disagrees with their rows, %d agree, %d make no '
+              'top-level key claim at all' % (len(key_split), _agree, _nokey))
     else:
         print('GATE ok every table names the same read-state key at the top as its rows use')
 
