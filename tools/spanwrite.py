@@ -177,6 +177,13 @@ def recount_table(path, write=False):
             continue
         e = ed or str(blk.get('edition') or '128')
         fresh = recompute_header(rows, e)
+        # A header that counts reads the rows do not carry in this shape cannot be derived from them, and a
+        # recompute that writes 0 over a real 248 is a content loss dressed as a fix - spans_010, 011, 012,
+        # 037_part51 and 050 all came out 248/248/224/100/92 -> 0 on the first sweep. Name it and leave it.
+        if fresh['files_read'] == 0 and isinstance(blk.get('files_read'), int) and blk['files_read'] > 0:
+            print('%s: %s cannot be derived from these rows (0 readable blocks where the header says %d) - left alone'
+                  % (path, key, blk['files_read']))
+            continue
         for k in ('files_read', 'clean', 'chunked'):
             if isinstance(blk.get(k), int) and blk.get(k) != fresh[k]:
                 moved.append(('%s.%s' % (key, k), blk[k], fresh[k]))
