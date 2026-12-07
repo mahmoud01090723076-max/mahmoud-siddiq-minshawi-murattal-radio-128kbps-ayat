@@ -695,6 +695,17 @@
     "br": "64000",
     "samples": 530964,
     "delta": 1
+   },
+   "verdict": "open",
+   "note": "Opened on the whole-file count: ref 9 tokens, whole-file transcript 7 tokens in both editions, -2. This row was cleared earlier on a windowed re-read; that clearance is withdrawn because the count that produced it came from the windowed pass, and the windowed pass stitches overlapping windows and keeps the repeated run when the re-transcription does not match character for character. Not settled, not cleared. The audio has not been re-cut.",
+   "ref_tokens": 9,
+   "read_words": {
+    "128": 7,
+    "64": 7
+   },
+   "diff": {
+    "128": -2,
+    "64": -2
    }
   },
   {
@@ -1055,5 +1066,12 @@
  "read_editions": {
   "128": 46,
   "64": 46
- }
+ },
+ "corrections": [
+  {
+   "row": "050030.mp3",
+   "change": "cleared -> open",
+   "reason": "whole-file count -2 in both editions; earlier clearance rested on a windowed count"
+  }
+ ]
 }
