@@ -737,7 +737,16 @@
      "first_ok": false,
      "last_ok": true,
      "verdict": "stands",
-     "note": "السموت heard as السماوات; ثلثه heard as ثلاثة; extra ولا خمسة إلا هو سادسهم; القيمه heard as القيامة; شي heard as شيء"
+     "note": "repeat class: the reference for 58:7 DOES contain ولا خمسه الا هو سادسهم (checked in text_tokens.json); the +5 is that five-word group appearing a second time in my whole-file transcript, the same shape as 066003. A 6-window read of the same file gives 51 words against 47 tokens (diff +4), so the second run is still there and the row stands. The audio was left alone.",
+     "windowed_probe": {
+      "windows": 6,
+      "heard_words": 51,
+      "expected_tokens": 47,
+      "diff": 4,
+      "first_heard": "الم",
+      "last_heard": "عليم",
+      "transcript": "windowed-stitch"
+     }
     }
    }
   },

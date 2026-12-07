@@ -1057,7 +1057,7 @@
      "expected_tokens": 28,
      "diff": 5,
      "verdict": "cleared",
-     "note": "يان heard as يأني; الكتب heard as الكتاب + ولا + يكونوا + كالذين + أوتوا + الكتاب; فسقون heard as فاسقون | windowed probe: 5 windows, 39 words vs 28 tokens (diff +11)",
+     "note": "يان heard as يأني; الكتب heard as الكتاب + ولا + يكونوا + كالذين + أوتوا + الكتاب; فسقون heard as فاسقون | windowed probe: 5 windows, 39 words vs 28 tokens (diff +11) | the windowed probe on this row ADDED words (39 vs 33 whole-file), the opposite direction from what a windowed probe is for; it does not clear this row and must not be read as a removal",
      "instrument": "verify5.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 04:12); counted from the normalised token list of the whole-file transcript, never from the archived text field",
      "transcript": "whole-file",
      "first_heard": "ألم",
@@ -1084,7 +1084,7 @@
      "expected_tokens": 28,
      "diff": 5,
      "verdict": "cleared",
-     "note": "يان heard as يأني; الكتب heard as الكتاب + ولا + يكونوا + كالذين + أوتوا + الكتاب; فسقون heard as فاسقون",
+     "note": "يان heard as يأني; الكتب heard as الكتاب + ولا + يكونوا + كالذين + أوتوا + الكتاب; فسقون heard as فاسقون | the windowed probe on this row ADDED words (None vs 33 whole-file), the opposite direction from what a windowed probe is for; it does not clear this row and must not be read as a removal",
      "instrument": "unknown",
      "transcript": "unknown"
     }
