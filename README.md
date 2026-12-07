@@ -1072,6 +1072,14 @@ Read this before writing a table.
     n_source written from it. Until that write, the block was closed on the edge test and NOT on the count test, and
     those are two different claims. Any earlier sentence that called this block closed without that qualifier was
     describing one claim and asserting both.
+    And the reader is a THIRD instrument, not merely an unnamed one: wM's payload string, verbatim, is fw 1.2.1 /
+    ct2 4.9.2 / small 3e305921506d8872 / int8 / cpu_threads=4 / ar / vad_filter=True / all else default. The lanes run
+    vad off and loop off. So the block's counts came from a reader that filters speech before transcribing and can
+    repeat a clause, and the phrase "all else default" is exactly what hid condition_on_previous_text - which is why
+    the tree could not answer the loop question until the payload was read. Agreement between the block's reader and
+    the re-read is corroboration and disagreement is a defect found; they are not the same reader and no row in these
+    tables should be described as if they were. 32 of the block's 668 row-editions are short against the canonical
+    count and the payload carries no window and no measurement for any of them.
 
 138. THE SHORT-COUNT CENSUS IS A STATED LIMIT, NOT AN EXPLANATION. 831 short row-editions carry a positive verdict, 0 of
     them sit in a part whose seam screen reported a candidate, 645 are one token short, 88 run below 1.2 s per expected
