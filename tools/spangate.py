@@ -18,6 +18,8 @@ rows, good table) before it touches your files. If the self-test fails the gate 
 
 Exits non-zero when any violation is found. With --require-reads, a file carrying no
 per-row read record is also a failure (exit 2): a gate must not pass a file it never read.
+An exit 2 names what it found, not only what it wanted - "read recorded as a boolean on
+121 rows" and "no per-row read record" are different facts about different work.
 """
 import json, sys, os, hashlib, subprocess
 
@@ -96,6 +98,17 @@ def check(path):
     return seen, shape, judge
 
 
+def _bool_reads(doc):
+    """Rows that recorded a read as a boolean instead of a record. Say so, not 'no record'."""
+    n = 0
+    for r in doc.get('files') or []:
+        if isinstance(r.get('read'), bool):
+            n += 1
+        elif any(isinstance(r.get(ed), dict) and isinstance(r[ed].get('read'), bool) for ed in ('128', '64')):
+            n += 1
+    return n
+
+
 def _classify(path, require):
     """Return (status, seen, shape, judge, why). status: pass/fail/noread/error."""
     try:
@@ -107,8 +120,11 @@ def _classify(path, require):
     if not isinstance(doc, dict):
         return 'error', 0, [], [], '%s is not a span table object' % path
     seen, shape, judge = check(path)
+    nbool = _bool_reads(doc)
     covered = len({n for n, _e, _r in rows_of(doc)})
     if seen == 0:
+        if nbool:
+            return 'noread', 0, shape, judge, ('read recorded as a boolean on %d row(s), no per-row record' % nbool)
         return 'noread', 0, shape, judge, 'no per-row read record (0 rows read)'
     fc = doc.get('file_count')
     nfiles = fc if isinstance(fc, int) else (len(doc['files']) if isinstance(doc.get('files'), list) else None)
@@ -133,6 +149,10 @@ def _selftest():
     good = os.path.join(d, 'good.json')
     json.dump({'file_count': 1, 'files': [good_row]}, open(good, 'w'))
     cases.append(('good table', good, 'pass'))
+    booly = os.path.join(d, 'bool.json')
+    json.dump({'files': [{'file': '000000.mp3', 'read': True}, {'file': '000001.mp3', 'read': True}]},
+              open(booly, 'w'))
+    cases.append(('boolean read', booly, 'noread'))
     zero = os.path.join(d, 'zero.json')
     json.dump({'files': []}, open(zero, 'w'))
     bad = []
@@ -143,7 +163,7 @@ def _selftest():
     if bad:
         print('SELF-TEST FAILED - the gate cannot be trusted: ' + '; '.join(bad))
         return False
-    print('SELF-TEST ok (4 cases: missing file, zero rows, short rows, good table)')
+    print('SELF-TEST ok (5 cases: missing file, zero rows, short rows, boolean read, good table)')
     return True
 
 
