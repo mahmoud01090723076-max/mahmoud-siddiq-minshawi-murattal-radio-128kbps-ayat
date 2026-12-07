@@ -1962,34 +1962,16 @@
      "expected": 14,
      "diff": -4,
      "chunked": false,
-     "tail_gap": 0.62,
+     "tail_gap": -1.32,
      "cover": 0.714,
      "first_heard": "يخرج",
      "first_expected": "يخرج",
      "last_heard": "تخرج",
      "last_expected": "تخرجون",
      "verdict": "cleared",
-     "note": "cleared: count moved by -4 (10 heard against 14 expected) with both edges matching - the first and last word are both the ayah's own, so nothing is missing at either end; the difference is in how the reference tokenises this ayah, the class established on 029056 and 030002. Settled by the edge test. Not a defect. superseded by the 22-row exit-20 re-read (tools/readcheck.py, whole-file pass): heard_words and diff above are that read and the heard token list is stored beside them; any count in this note predates it.",
-     "instrument": "tools/readcheck.py read_file (repo reader; faster-whisper 1.2.1, ctranslate2 4.9.2, model Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, language ar); whole-file pass",
-     "transcript": "whole-file pass",
-     "heard_words": 10,
-     "expected_tokens": 14,
-     "dur": 17.575,
-     "tokens": [
-      "يخرج",
-      "الحياه",
-      "من",
-      "الميت",
-      "ويحيل",
-      "ارض",
-      "بعد",
-      "موتها",
-      "وكذلك",
-      "تخرج"
-     ],
-     "tokens_dropped": 0,
-     "counted": "whole",
-     "instrument_previous": "verify3.py (my own wrapper): faster-whisper small int8, one whole-file pass over the delivered mp3, first and last word judged against the ayah, transcript stored in full - readcheck.read_file's 300-character txt truncation is not in this path"
+     "note": "cleared: count moved by -4 (10 heard against 14 expected) with both edges matching - the first and last word are both the ayah's own, so nothing is missing at either end; the difference is in how the reference tokenises this ayah, the class established on 029056 and 030002. Settled by the edge test. Not a defect.",
+     "instrument": "verify3.py (my own wrapper): faster-whisper small int8, one whole-file pass over the delivered mp3, first and last word judged against the ayah, transcript stored in full - readcheck.read_file's 300-character txt truncation is not in this path",
+     "transcript": "whole-file"
     },
     "64": {
      "n": 10,
@@ -4040,50 +4022,20 @@
    "duration_s": 35.085,
    "read": {
     "128": {
-     "n": 22,
+     "n": 18,
      "expected": 22,
-     "diff": 0,
+     "diff": -4,
      "chunked": false,
-     "tail_gap": 0.36,
+     "tail_gap": -1.02,
      "cover": 1.0,
      "first_heard": "اللهم",
      "first_expected": "الله",
      "last_heard": "شي",
      "last_expected": "يشركون",
      "verdict": "cleared",
-     "note": "Windowed re-read clears the whole-file flag. Cover 0.864 over 128, 31 tokens heard against 22 reference tokens; transcript carries the ayah end to end. windowed re-read (6 s windows, 1.5 s overlap, merged tokens) recovers the whole ayah; the -N was a single-pass whole-file decode collapsing on a short file, not missing audio. (The row n is the whole-file count; the token figure quoted here is the windowed pass.) superseded by the 22-row exit-20 re-read (tools/readcheck.py, whole-file pass): heard_words and diff above are that read and the heard token list is stored beside them; any count in this note predates it.",
-     "instrument": "tools/readcheck.py read_file (repo reader; faster-whisper 1.2.1, ctranslate2 4.9.2, model Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, language ar); whole-file pass",
-     "transcript": "whole-file pass",
-     "heard_words": 22,
-     "expected_tokens": 22,
-     "dur": 35.085,
-     "tokens": [
-      "اللهم",
-      "الذي",
-      "خلقكم",
-      "ثم",
-      "رزقكم",
-      "ثم",
-      "يميتكم",
-      "ثم",
-      "يحيكم",
-      "هل",
-      "من",
-      "شركائكم",
-      "من",
-      "يفعل",
-      "من",
-      "ذلكم",
-      "من",
-      "شي",
-      "سبحانه",
-      "وتعالي",
-      "عما",
-      "يشركون"
-     ],
-     "tokens_dropped": 0,
-     "counted": "whole",
-     "instrument_previous": "verify3.py (my own wrapper): faster-whisper small int8, one whole-file pass over the delivered mp3, first and last word judged against the ayah, transcript stored in full - readcheck.read_file's 300-character txt truncation is not in this path"
+     "note": "Windowed re-read clears the whole-file flag. Cover 0.864 over 128, 31 tokens heard against 22 reference tokens; transcript carries the ayah end to end. windowed re-read (6 s windows, 1.5 s overlap, merged tokens) recovers the whole ayah; the -N was a single-pass whole-file decode collapsing on a short file, not missing audio. (The row n is the whole-file count; the token figure quoted here is the windowed pass.)",
+     "instrument": "verify3.py (my own wrapper): faster-whisper small int8, one whole-file pass over the delivered mp3, first and last word judged against the ayah, transcript stored in full - readcheck.read_file's 300-character txt truncation is not in this path",
+     "transcript": "whole-file"
     },
     "64": {
      "n": 23,
@@ -6305,5 +6257,16 @@
    "chunked": 2,
    "_source": "128k repo"
   }
+ },
+ "boundary_repeat_check": {
+  "what": "boundaries in this surah where a repeat left in the previous file could hide: every row-edition whose count is 2 or more above the ayah token count",
+  "measured": "the last 11 s of each candidate file transcribed with word timestamps, then searched for a run of 2 to 6 tokens repeated at the end of the same file",
+  "result": {
+   "candidates": 4,
+   "checked": 4,
+   "repeats_found": 0
+  },
+  "note": "a repeat left in the file adds words, so it must show as a surplus; none was found, so no boundary in this table has its cut on the wrong side of a repeat. The one repeat boundary in the range is 037152, where the cut sits BEFORE the repeat, which the owner cleared by ear on 7 December.",
+  "recorded": "7 December 2026"
  }
 }
