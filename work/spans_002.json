@@ -13945,7 +13945,15 @@
       "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
      },
      "tail_direction": "undetermined",
-     "tail_direction_note": "undetermined: the tail transcription could not be placed against the reference, or the row records no last stored token"
+     "tail_direction_note": "undetermined: the tail transcription could not be placed against the reference, or the row records no last stored token",
+     "tail_reference_check": {
+      "fraction_this_ayah": 0.0,
+      "fraction_next_ayah": 0.0,
+      "fraction_best_other_ayah_in_surah": 0.0,
+      "classification": "nothing in the reference",
+      "instrument": "the tail transcription tokenised and matched against tools/text_tokens.json: this ayah, the next ayah, and every other ayah of the same surah"
+     },
+     "tail_consequence": "a duplicate candidate in the audio (cc 0.348), so neither the direction nor n is settled and the row stays unexamined"
     },
     "64": {
      "chunked": false,
@@ -13990,7 +13998,15 @@
       "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
      },
      "tail_direction": "undetermined",
-     "tail_direction_note": "undetermined: the tail transcription could not be placed against the reference, or the row records no last stored token"
+     "tail_direction_note": "undetermined: the tail transcription could not be placed against the reference, or the row records no last stored token",
+     "tail_reference_check": {
+      "fraction_this_ayah": 0.0,
+      "fraction_next_ayah": 0.0,
+      "fraction_best_other_ayah_in_surah": 0.0,
+      "classification": "nothing in the reference",
+      "instrument": "the tail transcription tokenised and matched against tools/text_tokens.json: this ayah, the next ayah, and every other ayah of the same surah"
+     },
+     "tail_consequence": "a duplicate candidate in the audio (cc 0.348), so neither the direction nor n is settled and the row stays unexamined"
     }
    },
    "master": "11483195"
