@@ -1310,7 +1310,7 @@
      "last_heard": "بالله",
      "last_expected": "عظيم",
      "verdict": "cleared",
-     "note": "cleared: windowed re-read recovers the whole of 031:13, 21 tokens against 14, cover 1.000, واذ قال لقمان لابنه وهو يعظه يا بني لا تشرك بالله إن الشرك لظلم عظيم. Not a defect. (The row n is the whole-file count; the token figure quoted here is the windowed pass.)",
+     "note": "cleared: windowed re-read recovers the whole of 031:13, 21 tokens against 14, cover 1.000, واذ قال لقمان لابنه وهو يعظه يا بني لا تشرك بالله إن الشرك لظلم عظيم. Not a defect. (The row n is the whole-file count; the token figure quoted here is the windowed pass.) superseded by the 22-row exit-20 re-read (tools/readcheck.py, whole-file pass): heard_words and diff above are that read and the heard token list is stored beside them; any count in this note predates it.",
      "instrument": "tools/readcheck.py read_file (repo reader; faster-whisper 1.2.1, ctranslate2 4.9.2, model Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, language ar); whole-file pass",
      "transcript": "whole-file pass",
      "heard_words": 15,
@@ -1349,7 +1349,7 @@
      "last_heard": "بالله",
      "last_expected": "عظيم",
      "verdict": "cleared",
-     "note": "cleared: windowed re-read recovers the whole of 031:13, 21 tokens against 14, cover 1.000, واذ قال لقمان لابنه وهو يعظه يا بني لا تشرك بالله إن الشرك لظلم عظيم. Not a defect. (The row n is the whole-file count; the token figure quoted here is the windowed pass.)",
+     "note": "cleared: windowed re-read recovers the whole of 031:13, 21 tokens against 14, cover 1.000, واذ قال لقمان لابنه وهو يعظه يا بني لا تشرك بالله إن الشرك لظلم عظيم. Not a defect. (The row n is the whole-file count; the token figure quoted here is the windowed pass.) superseded by the 22-row exit-20 re-read (tools/readcheck.py, whole-file pass): heard_words and diff above are that read and the heard token list is stored beside them; any count in this note predates it.",
      "instrument": "tools/readcheck.py read_file (repo reader; faster-whisper 1.2.1, ctranslate2 4.9.2, model Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, language ar); whole-file pass",
      "transcript": "whole-file pass",
      "heard_words": 15,
@@ -3560,7 +3560,8 @@
     "031034.mp3"
    ],
    "chunked": 5,
-   "_derived": "recomputed from the rows by tools/spanwrite.py"
+   "_derived": "recomputed from the rows by tools/spanwrite.py",
+   "_source": "128k repo"
   },
   "64": {
    "edition": "64",
@@ -3584,7 +3585,8 @@
     "031034.mp3"
    ],
    "chunked": 4,
-   "_derived": "recomputed from the rows by tools/spanwrite.py"
+   "_derived": "recomputed from the rows by tools/spanwrite.py",
+   "_source": "128k repo"
   }
  }
 }
