@@ -1300,6 +1300,48 @@ def gate(repo):
     if ed_div:
         rc = rc or 26
 
+    # exit 28: a block measured in the other clone is a record of someone else's measurement, and a record
+    # is only evidence if it can be checked. It must name where it was measured and carry the sha256 of the
+    # file it measured; the check resolves that sha against this clone's file, then the other clone's. That
+    # is what makes copying the block into both clones honest instead of an unattributable claim - and it is
+    # the difference from spans_050's "_source": "other repo", which named no clone and no file.
+    prov_bad, prov_ok, prov_gone = [], 0, []
+    other_repo2 = _others[0] if _others else None
+    for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+        d = json.load(open(tbl))
+        if d.get('retired'):
+            continue
+        name = os.path.basename(tbl)
+        for r in d.get('files') or []:
+            for ed in ('128', '64'):
+                b = r.get(ed)
+                if not isinstance(b, dict) or 'measured_in' not in b:
+                    continue
+                sha = b.get('sha256')
+                if not sha:
+                    prov_bad.append((name, r.get('file'), ed, 'names a clone it was measured in and carries no sha256'))
+                    continue
+                f = r.get('file')
+                here = os.path.join(repo, f)
+                there = os.path.join(other_repo2, f) if other_repo2 else None
+                if os.path.exists(here) and _sha(here) == sha:
+                    prov_ok += 1
+                elif there and os.path.exists(there) and _sha(there) == sha:
+                    prov_ok += 1
+                elif not os.path.exists(here) and not (there and os.path.exists(there)):
+                    prov_gone.append((name, f, ed))
+                else:
+                    prov_bad.append((name, f, ed, 'sha256 %s matches neither clone' % sha[:16]))
+    if prov_bad:
+        print('GATE FAIL exit 28: %d audio block(s) record a measurement that cannot be verified:' % len(prov_bad))
+        for x in prov_bad[:8]:
+            print('   %-24s %s [%s] %s' % x)
+        rc = rc or 28
+    else:
+        print('GATE ok exit 28: every audio block that names where it was measured carries a sha256 that '
+              'resolves to the file in one of the clones (%d block(s)); %d could-not-check, the file is in '
+              'neither clone' % (prov_ok, len(prov_gone)))
+
     # exit 27: the reference must be the same file in both clones, and its sha printed. A count computed
     # against a reference one clone cannot regenerate is a count with no provenance: the two files sat at
     # different versions in the two repos for hours and every canonical number in one of them rested on a
