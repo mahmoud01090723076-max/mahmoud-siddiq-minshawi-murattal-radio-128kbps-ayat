@@ -1294,3 +1294,24 @@ Same shape as an empty main() that exits 0 and a row that records `read: true`: 
 statement about the diff that a reader takes to mean something else. When you check a
 branch is additive, check it against the tree you are merging into, not against the base
 it was cut from, and look at what the added paths actually are.
+
+## What "flagged" means in verify.py
+
+The flag test, verbatim:
+  bad=[x for x in res if x[6]<2 or x[7]<2 or abs(x[3])>48 or x[2]!='44100' or x[12]>0.5]
+Fuzzy overlap of the transcript's first two words against the ayah's first two below 2,
+or of its last two below 2, or sample delta against the plan span above 48, or a sample
+rate that is not 44100, or tail_gap above 0.5 s.
+
+The WORD COUNT IS NOT PART OF THE FLAG TEST. Two honest reads of the same surah flagged
+22 and 19 files for that reason, and 006070 at +8 words was never flagged by either. A
+reader who assumes "flagged" means "word count off" will misread every number in these
+tables.
+
+tail_gap > 0.5 catches a transcript that stops early and is blind to one that runs past
+the end, so over-reporting had no rule until wC wrote one. That is the general shape:
+a test that only looks one direction, read as if it looked both.
+
+A loop in one recogniser run is a fact about that run, not a property of the file.
+over_report describes the file. wC reclassed 006044 and 006046 after a windowed re-read
+showed each ayah ending on its own last word.
