@@ -578,3 +578,15 @@ The masters are 48000 Hz from misrquran.gov.eg.
     the way wJ prints them, and treat a mismatch as "fetch first", not as a finding about the
     branch. A branch that is behind merges clean anyway under the one-path rule, which is why this
     has cost us nothing yet.
+90. An edition disagreement is not evidence. The two editions are two encodes of one cut: wH
+    measured 025018 at 31.475 s on both sides with different sha256 (092bce14... at 128k,
+    11d9daa9... at 64k), one model.bin in the cache, the same reader blob on both mains, and a
+    third pass on the 128k file returning 29 again - so the reader reproduces exactly on identical
+    input and the 29-against-33 was two files, not two runs. Every verdict in the tree was made per
+    edition against the reference on its own file. The other edition is a second independent
+    attempt, not a witness: no row may be cleared because the editions agree, and none unsettled
+    because they disagree. This is the general form of rule 85 and it replaces any reading in which
+    cross-edition agreement counted as corroboration. The thread pin is a separate matter and
+    remains - it removes a real variance between boxes, three workers independently measured peak 5
+    on a container reporting one core - but it is not the explanation for an edition disagreement
+    and must never be recorded as one.
