@@ -104,3 +104,17 @@ The masters are 48000 Hz from misrquran.gov.eg.
     128 block - same sample count, br 128000 - is a copy, not a measurement: it
     fails as a copied block with both sample counts printed, and the block stays
     where it is. Deleting another owner's block is how evidence disappears.
+
+38. A three-dot diff has a direction, and the direction is part of the claim.
+    `main...branch` on a branch built from an old base reads as thousands of
+    deletions and is main's own progress seen backwards. Read it both ways and
+    say which one the number came from before calling a branch dangerous.
+
+39. The named waiver, for a head the recogniser cannot spell. When the ayah's
+    first word is three letters or fewer, every token after the first matches in
+    order and completely, and the block's own tail ends on the ayah's last word,
+    a row may be cleared on that waiver - and only then. The row must print all
+    three conditions, never a bare "cleared". Its negative test stands: 049:012
+    opening on 049:011's tail must still fail, because its tokens after the
+    first cannot match. A waiver that fires without the three conditions printed
+    is a gate failure.
