@@ -22037,7 +22037,7 @@
      "tail_gap": 0.46,
      "tail_gap_note": "readcheck.last_speech minus the last transcribed word end, measured on this file",
      "verdict": "clean",
-     "note": "n is the Arabic-token count and the token list carries one Latin-script emission, the word \"with\", between نستح and عليكم: the list and the transcript text are 37 tokens with it and 36 without, and the ayah is 36. The +1 surplus is that emission, so the list needs examining and n is not recomputed to 37 - a recompute would bless a token the recitation does not contain. Recorded on 8 December 2026, three-way count: n 36, token list 37, transcript text 37 with the Latin token and 36 Arabic.",
+     "note": "n is the Arabic-token count and the token list carries one Latin-script emission, the word \"with\", between نستح and عليكم: the list and the transcript text are 37 tokens with it and 36 without, and the ayah is 36. The +1 surplus is that emission, so the list needs examining and n is not recomputed to 37 - a recompute would bless a token the recitation does not contain. Recorded on 8 December 2026, three-way count: n 36, token list 37, transcript text 37 with the Latin token and 36 Arabic. The +1 surplus against the ayah is that split and not a spurious emission: the audio at 23.96-25.30 s carries نستحوذ, the read wrote its first half as نستح and its second half as the Latin token \"with\", and a window at 20.96-30.34 s hears ألم نستحوذ عليكم. One reference word heard as two tokens, the mirror of the fusions, so the list is 37 tokens for 36 words and n of 36 is right. Checked on the 128k audio at 01:16 on 8 December 2026; the 64k row records the same transcript and the same split.",
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap (longest stored transcript 390 chars, so readcheck.read_file's 300-char archive cap never applied and that reader was not used); reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "first_heard": "الذين",
@@ -22103,7 +22103,25 @@
      "seam_continuous": false,
      "seam_tail_voiced_frames": 0,
      "seam_head_voiced_frames": 0,
-     "seam_boundary_s": 726.425
+     "seam_boundary_s": 726.425,
+     "split_pairs": [
+      {
+       "ref_positions": [
+        20
+       ],
+       "heard": [
+        "نستح",
+        "with"
+       ],
+       "kind": "split",
+       "note": "the whole-file read split the one word نستحوذ into two tokens, the tail rendered in Latin script as \"with\" (24.84-25.30 s); a window at 20.96-30.34 s hears ألم نستحوذ عليكم, so the word is in the audio and nothing is missing"
+      }
+     ],
+     "window_s": [
+      20.96,
+      30.34
+     ],
+     "windowed_read": "a window at 20.96-30.34 s hears صيب قالوا ألم نستحوذ عليكم ونمنعكم من المؤمن, so the ayah word at reference 20 is present in the audio and the read segmented it into نستح + with rather than dropping it or adding a token the recitation does not contain"
     },
     "64": {
      "expected": 36,
@@ -22113,7 +22131,7 @@
      "tail_gap": 0.46,
      "tail_gap_note": "readcheck.last_speech minus the last transcribed word end, measured on this file",
      "verdict": "clean",
-     "note": "n is the Arabic-token count and the token list carries one Latin-script emission, the word \"with\", between نستح and عليكم: the list and the transcript text are 37 tokens with it and 36 without, and the ayah is 36. The +1 surplus is that emission, so the list needs examining and n is not recomputed to 37 - a recompute would bless a token the recitation does not contain. Recorded on 8 December 2026, three-way count: n 36, token list 37, transcript text 37 with the Latin token and 36 Arabic.",
+     "note": "n is the Arabic-token count and the token list carries one Latin-script emission, the word \"with\", between نستح and عليكم: the list and the transcript text are 37 tokens with it and 36 without, and the ayah is 36. The +1 surplus is that emission, so the list needs examining and n is not recomputed to 37 - a recompute would bless a token the recitation does not contain. Recorded on 8 December 2026, three-way count: n 36, token list 37, transcript text 37 with the Latin token and 36 Arabic. The +1 surplus against the ayah is that split and not a spurious emission: the audio at 23.96-25.30 s carries نستحوذ, the read wrote its first half as نستح and its second half as the Latin token \"with\", and a window at 20.96-30.34 s hears ألم نستحوذ عليكم. One reference word heard as two tokens, the mirror of the fusions, so the list is 37 tokens for 36 words and n of 36 is right. Checked on the 128k audio at 01:16 on 8 December 2026; the 64k row records the same transcript and the same split.",
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap (longest stored transcript 390 chars, so readcheck.read_file's 300-char archive cap never applied and that reader was not used); reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "first_heard": "الذين",
@@ -22179,7 +22197,25 @@
      "seam_continuous": false,
      "seam_tail_voiced_frames": 0,
      "seam_head_voiced_frames": 0,
-     "seam_boundary_s": 726.425
+     "seam_boundary_s": 726.425,
+     "split_pairs": [
+      {
+       "ref_positions": [
+        20
+       ],
+       "heard": [
+        "نستح",
+        "with"
+       ],
+       "kind": "split",
+       "note": "the whole-file read split the one word نستحوذ into two tokens, the tail rendered in Latin script as \"with\" (24.84-25.30 s); a window at 20.96-30.34 s hears ألم نستحوذ عليكم, so the word is in the audio and nothing is missing"
+      }
+     ],
+     "window_s": [
+      20.96,
+      30.34
+     ],
+     "windowed_read": "a window at 20.96-30.34 s hears صيب قالوا ألم نستحوذ عليكم ونمنعكم من المؤمن, so the ayah word at reference 20 is present in the audio and the read segmented it into نستح + with rather than dropping it or adding a token the recitation does not contain"
     }
    },
    "master": "11483194"
