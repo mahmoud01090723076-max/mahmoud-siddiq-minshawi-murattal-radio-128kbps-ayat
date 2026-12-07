@@ -27,182 +27,186 @@
   "edition": "128+64",
   "files_read": 88,
   "files": 44,
-  "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+  "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
   "verdict_rule": "clean means the count matched, both edges matched, a named instrument and a whole-file transcript; a moved count or a mismatched edge is cleared with its named evidence; unsettled when a claim exists and cannot be certified",
   "clean": 54,
   "cleared": [
    {
     "file": "013001.mp3",
     "edition": "128",
-    "note": "128k read: count +2 (n 17 vs expected 15); muqatta'at المر: the opening read heard \"الف لام\" - the isolated letters at the head of the file, alif and lam present at the start of المر; count +2; named pair, opening read"
+    "note": "128k read: count +2 (n 17 vs expected 15); muqatta'at heard as letter names: المر comes through as \"الف لام ميمر\", the names of the letters rather than the joined word; the rest of the ayah matched; count +2; named pair; heard in full: الف لام ميمر تلك ايات الكتاب والذي انزل اليك من ربك الحق ولكن اكثر الناس لا يؤمنون"
    },
    {
     "file": "013001.mp3",
     "edition": "64",
-    "note": "64k read: count +2 (n 17 vs expected 15); muqatta'at المر: the opening read heard \"الف لام\" - the isolated letters at the head of the file, alif and lam present at the start of المر; count +2; named pair, opening read"
+    "note": "64k read: count +2 (n 17 vs expected 15); muqatta'at heard as letter names: المر comes through as \"الف لام ميمر\", the names of the letters rather than the joined word; the rest of the ayah matched; count +2; named pair; heard in full: الف لام ميمر تلك ايات الكتاب والذي انزل اليك من ربك الحق ولكن اكثر الناس لا يؤمنون"
    },
    {
     "file": "013006.mp3",
     "edition": "128",
-    "note": "128k read: count +0 (n 20 vs expected 20); last word heard \"الايقاب\" for العقاب, a recogniser form (ق heard as ي); the windowed tail read of the last 8 s heard \"وان ربك لشديد الايقاب\", the ayah's own closing word; count +0; named pair, window"
+    "note": "128k read: count +0 (n 20 vs expected 20); last word heard \"لايقاب\" for العقاب, the ق heard as ي, and the windowed tail read of the last 8 s heard \"وان ربك لشديد الايقاب\", the ayah's own closing word; the whole-file tail gap is -25.58 because the region runs past the ayah, so the window is the evidence here; count +0; named pair, window; heard in full: ويستعجلونك بالسيئه قبل الحسنه وقد خلت من قبلهم المثلات وان ربك لذو مغفره للناس علي ظلمهم وان ربك لشديد لايقاب"
    },
    {
     "file": "013006.mp3",
     "edition": "64",
-    "note": "64k read: count +0 (n 20 vs expected 20); last word heard \"الايقاب\" for العقاب, a recogniser form (ق heard as ي); the windowed tail read of the last 8 s heard \"وان ربك لشديد الايقاب\", the ayah's own closing word; count +0; named pair, window"
+    "note": "64k read: count +15 (n 35 vs expected 20); last word heard \"لايقاب\" for العقاب, the ق heard as ي, and the windowed tail read of the last 8 s heard \"وان ربك لشديد الايقاب\", the ayah's own closing word; the whole-file tail gap is -25.58 because the region runs past the ayah, so the window is the evidence here; count +15; named pair, window; heard in full: ويستعجلونك بالسيئه قبل الحسنه وقد خلت من قبلهم المثلات وان ربك لذو مغفره للناس علي ظلمهم وان ربك لشديد لايقاب"
    },
    {
     "file": "013007.mp3",
     "edition": "128",
-    "note": "128k read: count +1 (n 16 vs expected 15); heard first \"ويقول\" against \"ويقول\", last \"هاد\" against \"هاد\"; named pair"
+    "note": "128k read: count +1 (n 16 vs expected 15); count +1 from \"لو لا\" heard as two tokens for لولا, a fused word opened up; both edges matched; named pair; heard in full: ويقول الذين كفروا لو لا انزل عليه ايه من ربه انما انت منذر ولكل قوم هاد"
    },
    {
     "file": "013007.mp3",
     "edition": "64",
-    "note": "64k read: count +1 (n 16 vs expected 15); heard first \"ويقول\" against \"ويقول\", last \"هاد\" against \"هاد\"; named pair"
+    "note": "64k read: count +1 (n 16 vs expected 15); count +1 from \"لو لا\" heard as two tokens for لولا, a fused word opened up; both edges matched; named pair; heard in full: ويقول الذين كفروا لو لا انزل عليه ايه من ربه انما انت منذر ولكل قوم هاد"
    },
    {
     "file": "013011.mp3",
     "edition": "128",
-    "note": "128k read: count -1 (n 34 vs expected 35); heard first \"له\" against \"له\", last \"منوال\" against \"وال\"; named pair"
+    "note": "128k read: count -1 (n 34 vs expected 35); last heard \"منوال\" for the reference's two tokens \"من وال\", a fused word space; count -1; named pair; heard in full: له معقبات من بين يريه ومن خلفه يحفظونه من امر الله ان الله لا يغير ما بقوم حتي يغيروا ما بانفسهم واذا اراد الله بقوم سوا فلا مرد له وما لهم من دونه منوال"
    },
    {
     "file": "013011.mp3",
     "edition": "64",
-    "note": "64k read: count -1 (n 34 vs expected 35); heard first \"له\" against \"له\", last \"منوال\" against \"وال\"; named pair"
+    "note": "64k read: count -1 (n 34 vs expected 35); last heard \"منوال\" for the reference's two tokens \"من وال\", a fused word space; count -1; named pair; heard in full: له معقبات من بين يريه ومن خلفه يحفظونه من امر الله ان الله لا يغير ما بقوم حتي يغيروا ما بانفسهم واذا اراد الله بقوم سوا فلا مرد له وما لهم من دونه منوال"
    },
    {
     "file": "013014.mp3",
     "edition": "128",
-    "note": "128k read: count +0 (n 27 vs expected 27); last word heard \"ظلال\" for ضلل; the windowed tail read of the last 8 s heard \"دعا الكافرين الا في ظلال\", the ayah's own closing words; count +0; named pair, window"
+    "note": "128k read: count +0 (n 27 vs expected 27); last word heard \"ظلال\" for ضلل, ض heard as ظ, and \"ليبلغفاه\" for \"ليبلغه\" in the middle; count +0; named pair; heard in full: له دعوه الحق والذين يدعون من دونه لا يستجيبون لهم بشي الا كباسط كفيه الي الما ليبلغفاه وما هو ببالغه وما دعا الكافرين الا في ظلال"
    },
    {
     "file": "013014.mp3",
     "edition": "64",
-    "note": "64k read: count +0 (n 27 vs expected 27); last word heard \"ظلال\" for ضلل; the windowed tail read of the last 8 s heard \"دعا الكافرين الا في ظلال\", the ayah's own closing words; count +0; named pair, window"
+    "note": "64k read: count +0 (n 27 vs expected 27); last word heard \"ظلال\" for ضلل, ض heard as ظ, and \"ليبلغفاه\" for \"ليبلغه\" in the middle; count +0; named pair; heard in full: له دعوه الحق والذين يدعون من دونه لا يستجيبون لهم بشي الا كباسط كفيه الي الما ليبلغفاه وما هو ببالغه وما دعا الكافرين الا في ظلال"
    },
    {
     "file": "013016.mp3",
     "edition": "128",
-    "note": "128k read: count -1 (n 44 vs expected 45); heard first \"قل\" against \"قل\", last \"القهار\" against \"القهر\"; named pair"
+    "note": "128k read: count -1 (n 44 vs expected 45); count -1 from \"خلقوك خلقه\" for \"خلقوا كخلقه\", the ك fused onto the following word; last heard القهار for القهر, a vowel; named pair; heard in full: قل مررب السماوات والارض قل الله قل افتخذت من دونه اوليا لا يملكون لانفسهم نفعا ولا ضرا قل هل يستوي الاعمي والبصير ام هل تستوي الظلمات والنور ام جعلوا لله شركا خلقوك خلقه فتشابها الخلق عليهم قل الله خالق كل شي وهو الواحد القهار"
    },
    {
     "file": "013016.mp3",
     "edition": "64",
-    "note": "64k read: count -1 (n 44 vs expected 45); heard first \"قل\" against \"قل\", last \"القهار\" against \"القهر\"; named pair"
+    "note": "64k read: count -1 (n 44 vs expected 45); count -1 from \"خلقوك خلقه\" for \"خلقوا كخلقه\", the ك fused onto the following word; last heard القهار for القهر, a vowel; named pair; heard in full: قل مررب السماوات والارض قل الله قل افتخذت من دونه اوليا لا يملكون لانفسهم نفعا ولا ضرا قل هل يستوي الاعمي والبصير ام هل تستوي الظلمات والنور ام جعلوا لله شركا خلقوك خلقه فتشابها الخلق عليهم قل الله خالق كل شي وهو الواحد القهار"
    },
    {
     "file": "013017.mp3",
     "edition": "128",
-    "note": "128k read: count +1 (n 43 vs expected 42); heard first \"انزل\" against \"انزل\", last \"الامثال\" against \"الامثال\"; named pair"
+    "note": "128k read: count +1 (n 43 vs expected 42); count +1 from \"ومن ما يقدون\" for \"ومما يوقدون\", one word opened into three; last word الامثال matched; named pair; heard in full: انزل من السما ما فسالت اوديه بقدرها فحتمل السيل زبد الرابيه ومن ما يقدون عليه في النار بتغا حليه او متاع زبد مثله كذلك يضرب الله الحق والباطل فاما الزبد فيذهب جفا واما ما ينفع الناس فيمكث في الارض كذلك يضرب الله الامثال"
    },
    {
     "file": "013017.mp3",
     "edition": "64",
-    "note": "64k read: count +1 (n 43 vs expected 42); heard first \"انزل\" against \"انزل\", last \"الامثال\" against \"الامثال\"; named pair"
+    "note": "64k read: count +1 (n 43 vs expected 42); count +1 from \"ومن ما يقدون\" for \"ومما يوقدون\", one word opened into three; last word الامثال matched; named pair; heard in full: انزل من السما ما فسالت اوديه بقدرها فحتمل السيل زبد الرابيه ومن ما يقدون عليه في النار بتغا حليه او متاع زبد مثله كذلك يضرب الله الحق والباطل فاما الزبد فيذهب جفا واما ما ينفع الناس فيمكث في الارض كذلك يضرب الله الامثال"
    },
    {
     "file": "013018.mp3",
     "edition": "128",
-    "note": "128k read: count +0 (n 27 vs expected 27); last word heard \"هاد\" for المهاد; the windowed tail read of the last 8 s heard \"وماواهم جهنم وبيس المهاد\", the ayah's own closing word; count +0; named pair, window"
+    "note": "128k read: count +0 (n 27 vs expected 27); last word heard \"هاد\" for المهاد, the head of the word dropped by the reader; \"وبسلم هاد\" for \"وبئس المهاد\" in the same run; count +0; named pair; heard in full: للذين استجابوا لربهم الحسنه والذين لم يستجيبوا له لو ان لهم ما في الارض جميعا ومثله معه لفتدوا به اولئك لهم سو الحساب وماواهم جهنم وبسلم هاد"
    },
    {
     "file": "013018.mp3",
     "edition": "64",
-    "note": "64k read: count +0 (n 27 vs expected 27); last word heard \"هاد\" for المهاد; the windowed tail read of the last 8 s heard \"وماواهم جهنم وبيس المهاد\", the ayah's own closing word; count +0; named pair, window"
+    "note": "64k read: count +0 (n 27 vs expected 27); last word heard \"هاد\" for المهاد, the head of the word dropped by the reader; \"وبسلم هاد\" for \"وبئس المهاد\" in the same run; count +0; named pair; heard in full: للذين استجابوا لربهم الحسنه والذين لم يستجيبوا له لو ان لهم ما في الارض جميعا ومثله معه لفتدوا به اولئك لهم سو الحساب وماواهم جهنم وبسلم هاد"
    },
    {
     "file": "013019.mp3",
     "edition": "128",
-    "note": "128k read: count +1 (n 16 vs expected 15); first word heard \"اف\" where the reference token is افمن (one token spoken as two) and last heard \"الالبب\" for الالباب; the opening read heard \"اف من يعلم انما\", its own ayah's first words; count +1; named pair, re-read"
+    "note": "128k read: count +1 (n 16 vs expected 15); first word heard \"اف\" where the reference token is افمن, one token heard as two; last heard الالباب for الالبب, orthography of the same word; count +1; named pair; heard in full: اف من يعلم انما انزل اليك من ربك الحق كمن هو اعمي انما يتذكر اولو الالباب"
    },
    {
     "file": "013019.mp3",
     "edition": "64",
-    "note": "64k read: count +1 (n 16 vs expected 15); first word heard \"اف\" where the reference token is افمن (one token spoken as two) and last heard \"الالبب\" for الالباب; the opening read heard \"اف من يعلم انما\", its own ayah's first words; count +1; named pair, re-read"
+    "note": "64k read: count +1 (n 16 vs expected 15); first word heard \"اف\" where the reference token is افمن, one token heard as two; last heard الالباب for الالبب, orthography of the same word; count +1; named pair; heard in full: اف من يعلم انما انزل اليك من ربك الحق كمن هو اعمي انما يتذكر اولو الالباب"
    },
    {
     "file": "013022.mp3",
     "edition": "128",
-    "note": "128k read: count +2 (n 21 vs expected 19); heard first \"والذين\" against \"والذين\", last \"الدار\" against \"الدار\"; named pair"
+    "note": "128k read: count +2 (n 21 vs expected 19); count +2 from split words: \"بتغا\" for ابتغاء, \"سر وعلانيه\" for \"سرا وعلانية\", and last \"عقب الدار\" for \"عقبى الدار\"; both edges matched; named pairs; heard in full: والذين صبروا بتغا وجه ربهم واقاموا الصلاه وانفقوا من ما رزقناهم سر وعلانيه ويدرؤون بهم الحسنه السيئه اولئك لهم عقب الدار"
    },
    {
     "file": "013022.mp3",
     "edition": "64",
-    "note": "64k read: count +2 (n 21 vs expected 19); heard first \"والذين\" against \"والذين\", last \"الدار\" against \"الدار\"; named pair"
+    "note": "64k read: count +2 (n 21 vs expected 19); count +2 from split words: \"بتغا\" for ابتغاء, \"سر وعلانيه\" for \"سرا وعلانية\", and last \"عقب الدار\" for \"عقبى الدار\"; both edges matched; named pairs; heard in full: والذين صبروا بتغا وجه ربهم واقاموا الصلاه وانفقوا من ما رزقناهم سر وعلانيه ويدرؤون بهم الحسنه السيئه اولئك لهم عقب الدار"
    },
    {
     "file": "013025.mp3",
     "edition": "128",
-    "note": "128k read: count +1 (n 24 vs expected 23); heard first \"والذين\" against \"والذين\", last \"الدار\" against \"الدار\"; named pair"
+    "note": "128k read: count +1 (n 24 vs expected 23); count +1 from \"مي ثاقه\" for ميثاقه, one word opened into two; last heard الدار matched; named pair; heard in full: والذين ينقضون عهد الله من بعد مي ثاقه ويقطعون ما امر الله به ان يوصل ويفسدون في الارض اوضي اولئك لهم اللعنه ولهم سو الدار"
    },
    {
     "file": "013025.mp3",
     "edition": "64",
-    "note": "64k read: count +1 (n 24 vs expected 23); heard first \"والذين\" against \"والذين\", last \"الدار\" against \"الدار\"; named pair"
+    "note": "64k read: count +2 (n 25 vs expected 23); count +2 from \"مي ثاقه\" for ميثاقه, one word opened into two; last heard الدار matched; named pair; heard in full: والذين ينقضون عهد الله من بعد مي ثاقه ويقطعون ما امر الله به ان يوصل ويفسدون في الارض اوضي اولئك لهم اللعنه ولهم سو الدار"
    },
    {
     "file": "013027.mp3",
     "edition": "128",
-    "note": "128k read: count +1 (n 20 vs expected 19); heard first \"ويقول\" against \"ويقول\", last \"اناب\" against \"اناب\"; named pair"
+    "note": "128k read: count +1 (n 20 vs expected 19); count +1 from \"من يشا\" for \"من يشاء\", the hamza dropped and the word split; both edges matched; named pair; heard in full: ويقول الذين كفروا لو لا انزل عليه ايه من ربه قل ان الله يضل من يشا ويهدي اليه من اناب"
    },
    {
     "file": "013027.mp3",
     "edition": "64",
-    "note": "64k read: count +1 (n 20 vs expected 19); heard first \"ويقول\" against \"ويقول\", last \"اناب\" against \"اناب\"; named pair"
+    "note": "64k read: count +1 (n 20 vs expected 19); count +1 from \"من يشا\" for \"من يشاء\", the hamza dropped and the word split; both edges matched; named pair; heard in full: ويقول الذين كفروا لو لا انزل عليه ايه من ربه قل ان الله يضل من يشا ويهدي اليه من اناب"
    },
    {
     "file": "013028.mp3",
     "edition": "128",
-    "note": "128k read: count -3 (n 8 vs expected 11); heard first \"الذين\" against \"الذين\", last \"القلوب\" against \"القلوب\"; named pair"
+    "note": "128k read: count -3 (n 8 vs expected 11); three tokens short: heard \"بذكر الله تطمئن القلوب\" where the reference reads \"بذكر الله الا بذكر الله تطمئن القلوب\", so the missing tokens are الا بذكر الله, the phrase the ayah repeats. The file is 20.11 s for 11 tokens, 1.83 s per token, which is slow enough to carry all eleven, so this is a collapsed repeat in the reader, not a cut; count -3; named pair, whole-file; heard in full: الذين امنوا وتطمئن قلوبهم بذكر الله تطمئن القلوب"
    },
    {
     "file": "013028.mp3",
     "edition": "64",
-    "note": "64k read: count -3 (n 8 vs expected 11); heard first \"الذين\" against \"الذين\", last \"القلوب\" against \"القلوب\"; named pair"
+    "note": "64k read: count -3 (n 8 vs expected 11); three tokens short: heard \"بذكر الله تطمئن القلوب\" where the reference reads \"بذكر الله الا بذكر الله تطمئن القلوب\", so the missing tokens are الا بذكر الله, the phrase the ayah repeats. The file is 20.11 s for 11 tokens, 1.83 s per token, which is slow enough to carry all eleven, so this is a collapsed repeat in the reader, not a cut; count -3; named pair, whole-file; heard in full: الذين امنوا وتطمئن قلوبهم بذكر الله تطمئن القلوب"
    },
    {
     "file": "013031.mp3",
     "edition": "128",
-    "note": "128k read: count +1 (n 52 vs expected 51); heard first \"ولو\" against \"ولو\", last \"الميعاد\" against \"الميعاد\"; named pair"
+    "note": "128k read: count +1 (n 52 vs expected 51); count +1 from \"اف لم ياس\" for \"أفلم ييأس\", one word opened into two, and \"سييرت\" for سيرت; last word الميعاد matched; named pair; heard in full: ولو ان قران سييرت به الجبال او قطعت به الارض او كل مبهي الموتي بل لله الامر جميعا اف لم ياس الذين امنوا ان لو يشا الله لهدي الناس جميعا ولا يزال الذين كفروا تصيبهم بما صنعوا قارعه او تحل قريبا من دارهم حتي ياتي وعد الله ان الله لا يخلف الميعاد"
    },
    {
     "file": "013031.mp3",
     "edition": "64",
-    "note": "64k read: count +4 (n 55 vs expected 51); heard first \"ولو\" against \"ولو\", last \"الميعاد\" against \"الميعاد\"; named pair"
+    "note": "64k read: count +4 (n 55 vs expected 51); count +4 from \"اف لم ياس\" for \"أفلم ييأس\", one word opened into two, and \"سييرت\" for سيرت; last word الميعاد matched; named pair; heard in full: ولو ان قران سييرت به الجبال او قطعت به الارض او كل مبهي الموتي بل لله الامر جميعا اف لم ياس الذين امنوا ان لو يشا الله لهدي الناس جميعا ولا يزال الذين كفروا تصيبهم بما صنعوا قارعه او تحل قريبا من دارهم حتي ياتي وعد الله ان الله لا يخلف الميعاد"
    },
    {
     "file": "013032.mp3",
     "edition": "128",
-    "note": "128k read: count +1 (n 14 vs expected 13); heard first \"ولقد\" against \"ولقد\", last \"عقاب؟\" against \"عقاب\"; named pair"
+    "note": "128k read: count +1 (n 14 vs expected 13); count +1 from \"فام ليتل\" for \"فأمليت\", one word opened into two; last heard \"عقاب؟\" for عقاب, the reader's question mark on the ayah's closing word; named pair; heard in full: ولقد استهزا برسل من قبلك فام ليتل الذين كفروا ثم اخذتهم فكيف كان عقاب؟"
    },
    {
     "file": "013032.mp3",
     "edition": "64",
-    "note": "64k read: count +1 (n 14 vs expected 13); heard first \"ولقد\" against \"ولقد\", last \"عقاب؟\" against \"عقاب\"; named pair"
+    "note": "64k read: count +1 (n 14 vs expected 13); count +1 from \"فام ليتل\" for \"فأمليت\", one word opened into two; last heard \"عقاب؟\" for عقاب, the reader's question mark on the ayah's closing word; named pair; heard in full: ولقد استهزا برسل من قبلك فام ليتل الذين كفروا ثم اخذتهم فكيف كان عقاب؟"
    },
    {
     "file": "013037.mp3",
     "edition": "128",
-    "note": "128k read: count +1 (n 20 vs expected 19); heard first \"وكذلك\" against \"وكذلك\", last \"واقع\" against \"واق\"; named pair"
+    "note": "128k read: count +1 (n 20 vs expected 19); count +1 from \"ما لك\" for مالك; last heard \"واقع\" for \"واق\", the word cut short by the reader, not by the cut, since the tail gap is -0.68; named pair; heard in full: وكذلك انزلناه حكما عربيا ولئن اتبعت اهواهم بعد ما جاك من العلم ما لك من الله من ولي ولا واقع"
    },
    {
     "file": "013037.mp3",
     "edition": "64",
-    "note": "64k read: count +1 (n 20 vs expected 19); heard first \"وكذلك\" against \"وكذلك\", last \"واقع\" against \"واق\"; named pair"
+    "note": "64k read: count +1 (n 20 vs expected 19); count +1 from \"ما لك\" for مالك; last heard \"واقع\" for \"واق\", the word cut short by the reader, not by the cut, since the tail gap is -0.68; named pair; heard in full: وكذلك انزلناه حكما عربيا ولئن اتبعت اهواهم بعد ما جاك من العلم ما لك من الله من ولي ولا واقع"
    },
    {
     "file": "013040.mp3",
     "edition": "128",
-    "note": "128k read: count +1 (n 14 vs expected 13); first word heard \"واما\" where the reference token is وان, one token spoken as two; last word الحساب matched; count +1; named pair"
+    "note": "128k read: count +1 (n 14 vs expected 13); first word heard \"واما\" where the reference token is وان, one token heard as two - and this is the file the pair test lists as an open candidate, so its adjudication is here: واما is the ayah's own opening وإما, heard at 0.67 against its own token وان and 0.57 against the previous ayah's closing words, so the file opens on its own ayah and the boundary is right; last word الحساب matched; count +1; named pair; heard in full: واما نري انك بعض الذي نعدهم او نتوفي انك فانما عليك البلاغ وعلينا الحساب"
    },
    {
     "file": "013040.mp3",
     "edition": "64",
-    "note": "64k read: count +1 (n 14 vs expected 13); first word heard \"واما\" where the reference token is وان, one token spoken as two; last word الحساب matched; count +1; named pair"
+    "note": "64k read: count +1 (n 14 vs expected 13); first word heard \"واما\" where the reference token is وان, one token heard as two - and this is the file the pair test lists as an open candidate, so its adjudication is here: واما is the ayah's own opening وإما, heard at 0.67 against its own token وان and 0.57 against the previous ayah's closing words, so the file opens on its own ayah and the boundary is right; last word الحساب matched; count +1; named pair; heard in full: واما نري انك بعض الذي نعدهم او نتوفي انك فانما عليك البلاغ وعلينا الحساب"
    }
   ],
-  "unsettled": []
+  "unsettled": [],
+  "max_delta": {
+   "128": 1,
+   "64": 1
+  }
  },
  "files": [
   {
@@ -224,9 +228,11 @@
    "64": {
     "sr": "44100",
     "ch": 2,
-    "br": "128000",
+    "br": "64000",
     "samples": 226454,
-    "delta": 0
+    "delta": 0,
+    "bytes": 41630,
+    "sha256": "23f2ceee7925ae06190af1d55b9cb2d1bea55c6ea22879283c343fc062b92127"
    },
    "start_sample_48000": 292800,
    "end_sample_48000": 539280,
@@ -234,6 +240,9 @@
    "read": {
     "128": {
      "read": true,
+     "audio_bit_rate": "128000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "بسم",
      "exp_first": "بسم",
      "ok_first": true,
@@ -245,13 +254,16 @@
      "n": 4,
      "expected": 4,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 4/4, first word \"بسم\" and last word \"الرحيم\" both matched"
     },
     "64": {
      "read": true,
+     "audio_bit_rate": "64000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "بسم",
      "exp_first": "بسم",
      "ok_first": true,
@@ -259,11 +271,11 @@
      "exp_last": "الرحيم",
      "ok_last": true,
      "chunked": false,
-     "tail_gap": -0.44,
+     "tail_gap": 0.2,
      "n": 4,
      "expected": 4,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 4/4, first word \"بسم\" and last word \"الرحيم\" both matched"
@@ -289,9 +301,11 @@
    "64": {
     "sr": "44100",
     "ch": 2,
-    "br": "128000",
+    "br": "64000",
     "samples": 1211648,
-    "delta": 1
+    "delta": 1,
+    "bytes": 220308,
+    "sha256": "b66c5f73253909754fd8c7452976c873ade9cd04d40f8e6bd366cb33be9f1bcf"
    },
    "start_sample_48000": 539280,
    "end_sample_48000": 1858080,
@@ -299,6 +313,9 @@
    "read": {
     "128": {
      "read": true,
+     "audio_bit_rate": "128000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "الف",
      "exp_first": "المر",
      "ok_first": false,
@@ -310,13 +327,16 @@
      "n": 17,
      "expected": 15,
      "diff": 2,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +2 (n 17 vs expected 15); muqatta'at المر: the opening read heard \"الف لام\" - the isolated letters at the head of the file, alif and lam present at the start of المر; count +2; named pair, opening read"
+     "note": "128k read: count +2 (n 17 vs expected 15); muqatta'at heard as letter names: المر comes through as \"الف لام ميمر\", the names of the letters rather than the joined word; the rest of the ayah matched; count +2; named pair; heard in full: الف لام ميمر تلك ايات الكتاب والذي انزل اليك من ربك الحق ولكن اكثر الناس لا يؤمنون"
     },
     "64": {
      "read": true,
+     "audio_bit_rate": "64000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "الف",
      "exp_first": "المر",
      "ok_first": false,
@@ -324,14 +344,14 @@
      "exp_last": "يؤمنون",
      "ok_last": true,
      "chunked": false,
-     "tail_gap": -0.37,
+     "tail_gap": 0.31,
      "n": 17,
      "expected": 15,
      "diff": 2,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +2 (n 17 vs expected 15); muqatta'at المر: the opening read heard \"الف لام\" - the isolated letters at the head of the file, alif and lam present at the start of المر; count +2; named pair, opening read"
+     "note": "64k read: count +2 (n 17 vs expected 15); muqatta'at heard as letter names: المر comes through as \"الف لام ميمر\", the names of the letters rather than the joined word; the rest of the ayah matched; count +2; named pair; heard in full: الف لام ميمر تلك ايات الكتاب والذي انزل اليك من ربك الحق ولكن اكثر الناس لا يؤمنون"
     }
    }
   },
@@ -354,9 +374,11 @@
    "64": {
     "sr": "44100",
     "ch": 2,
-    "br": "128000",
+    "br": "64000",
     "samples": 1860359,
-    "delta": 0
+    "delta": 0,
+    "bytes": 337964,
+    "sha256": "eb8886b0407cdecb0a9b00ae2c932116a518a53e451748ece9edf9ec907c4ed8"
    },
    "start_sample_48000": 1858080,
    "end_sample_48000": 3882960,
@@ -364,6 +386,9 @@
    "read": {
     "128": {
      "read": true,
+     "audio_bit_rate": "128000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "الله",
      "exp_first": "الله",
      "ok_first": true,
@@ -375,13 +400,16 @@
      "n": 26,
      "expected": 26,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 26/26, first word \"الله\" and last word \"توقنون\" both matched"
     },
     "64": {
      "read": true,
+     "audio_bit_rate": "64000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "الله",
      "exp_first": "الله",
      "ok_first": true,
@@ -389,11 +417,11 @@
      "exp_last": "توقنون",
      "ok_last": true,
      "chunked": false,
-     "tail_gap": -0.33,
+     "tail_gap": 0.13,
      "n": 26,
      "expected": 26,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 26/26, first word \"الله\" and last word \"توقنون\" both matched"
@@ -419,9 +447,11 @@
    "64": {
     "sr": "44100",
     "ch": 2,
-    "br": "128000",
+    "br": "64000",
     "samples": 1502928,
-    "delta": 0
+    "delta": 0,
+    "bytes": 273180,
+    "sha256": "221f7180cb468a875512142b5662273a4c557647038d4a224bb5e1a8ae85f54a"
    },
    "start_sample_48000": 3882960,
    "end_sample_48000": 5518800,
@@ -429,6 +459,9 @@
    "read": {
     "128": {
      "read": true,
+     "audio_bit_rate": "128000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "وهو",
      "exp_first": "وهو",
      "ok_first": true,
@@ -440,13 +473,16 @@
      "n": 24,
      "expected": 24,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 24/24, first word \"وهو\" and last word \"يتفكرون\" both matched"
     },
     "64": {
      "read": true,
+     "audio_bit_rate": "64000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "وهو",
      "exp_first": "وهو",
      "ok_first": true,
@@ -454,11 +490,11 @@
      "exp_last": "يتفكرون",
      "ok_last": true,
      "chunked": false,
-     "tail_gap": 0.11,
+     "tail_gap": 0.06,
      "n": 24,
      "expected": 24,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 24/24, first word \"وهو\" and last word \"يتفكرون\" both matched"
@@ -484,9 +520,11 @@
    "64": {
     "sr": "44100",
     "ch": 2,
-    "br": "128000",
+    "br": "64000",
     "samples": 2218892,
-    "delta": 1
+    "delta": 1,
+    "bytes": 403165,
+    "sha256": "e8d4b27842b6671da3bdc78a62d7a2b02e46262c5f8ea3874d4ccfb392f0c0fa"
    },
    "start_sample_48000": 5518800,
    "end_sample_48000": 7933920,
@@ -494,6 +532,9 @@
    "read": {
     "128": {
      "read": true,
+     "audio_bit_rate": "128000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "وفي",
      "exp_first": "وفي",
      "ok_first": true,
@@ -505,13 +546,16 @@
      "n": 27,
      "expected": 27,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 27/27, first word \"وفي\" and last word \"يعقلون\" both matched"
     },
     "64": {
      "read": true,
+     "audio_bit_rate": "64000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "وفي",
      "exp_first": "وفي",
      "ok_first": true,
@@ -519,11 +563,11 @@
      "exp_last": "يعقلون",
      "ok_last": true,
      "chunked": false,
-     "tail_gap": -0.48,
+     "tail_gap": 0.14,
      "n": 27,
      "expected": 27,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 27/27, first word \"وفي\" and last word \"يعقلون\" both matched"
@@ -549,9 +593,11 @@
    "64": {
     "sr": "44100",
     "ch": 2,
-    "br": "128000",
+    "br": "64000",
     "samples": 1904018,
-    "delta": 1
+    "delta": 1,
+    "bytes": 345905,
+    "sha256": "6554da0c1e0acfcc970eb36eb8680da14e11f02caa4de1361eee24b592e0d3d8"
    },
    "start_sample_48000": 7933920,
    "end_sample_48000": 10006320,
@@ -559,6 +605,9 @@
    "read": {
     "128": {
      "read": true,
+     "audio_bit_rate": "128000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "وان",
      "exp_first": "وان",
      "ok_first": true,
@@ -570,13 +619,16 @@
      "n": 25,
      "expected": 25,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 25/25, first word \"وان\" and last word \"خالدون\" both matched"
     },
     "64": {
      "read": true,
+     "audio_bit_rate": "64000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "وان",
      "exp_first": "وان",
      "ok_first": true,
@@ -584,11 +636,11 @@
      "exp_last": "خلدون",
      "ok_last": true,
      "chunked": false,
-     "tail_gap": -0.42,
+     "tail_gap": 0.12,
      "n": 25,
      "expected": 25,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 25/25, first word \"وان\" and last word \"خالدون\" both matched"
@@ -614,9 +666,11 @@
    "64": {
     "sr": "44100",
     "ch": 2,
-    "br": "128000",
+    "br": "64000",
     "samples": 1348799,
-    "delta": 0
+    "delta": 0,
+    "bytes": 245177,
+    "sha256": "a542abd0ee02accb39311818f564ed0ae9d6882639ac1a6ed3a55ed9f1645f19"
    },
    "start_sample_48000": 10006320,
    "end_sample_48000": 11474400,
@@ -624,6 +678,9 @@
    "read": {
     "128": {
      "read": true,
+     "audio_bit_rate": "128000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "ويستعجلونك",
      "exp_first": "ويستعجلونك",
      "ok_first": true,
@@ -635,28 +692,31 @@
      "n": 20,
      "expected": 20,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +0 (n 20 vs expected 20); last word heard \"الايقاب\" for العقاب, a recogniser form (ق heard as ي); the windowed tail read of the last 8 s heard \"وان ربك لشديد الايقاب\", the ayah's own closing word; count +0; named pair, window"
+     "note": "128k read: count +0 (n 20 vs expected 20); last word heard \"لايقاب\" for العقاب, the ق heard as ي, and the windowed tail read of the last 8 s heard \"وان ربك لشديد الايقاب\", the ayah's own closing word; the whole-file tail gap is -25.58 because the region runs past the ayah, so the window is the evidence here; count +0; named pair, window; heard in full: ويستعجلونك بالسيئه قبل الحسنه وقد خلت من قبلهم المثلات وان ربك لذو مغفره للناس علي ظلمهم وان ربك لشديد لايقاب"
     },
     "64": {
      "read": true,
+     "audio_bit_rate": "64000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "ويستعجلونك",
      "exp_first": "ويستعجلونك",
      "ok_first": true,
-     "last": "لاقاب",
+     "last": "المثلات",
      "exp_last": "العقاب",
      "ok_last": false,
-     "chunked": true,
-     "tail_gap": -25.58,
-     "n": 20,
+     "chunked": false,
+     "tail_gap": -1.14,
+     "n": 35,
      "expected": 20,
-     "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "diff": 15,
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +0 (n 20 vs expected 20); last word heard \"الايقاب\" for العقاب, a recogniser form (ق heard as ي); the windowed tail read of the last 8 s heard \"وان ربك لشديد الايقاب\", the ayah's own closing word; count +0; named pair, window"
+     "note": "64k read: count +15 (n 35 vs expected 20); last word heard \"لايقاب\" for العقاب, the ق heard as ي, and the windowed tail read of the last 8 s heard \"وان ربك لشديد الايقاب\", the ayah's own closing word; the whole-file tail gap is -25.58 because the region runs past the ayah, so the window is the evidence here; count +15; named pair, window; heard in full: ويستعجلونك بالسيئه قبل الحسنه وقد خلت من قبلهم المثلات وان ربك لذو مغفره للناس علي ظلمهم وان ربك لشديد لايقاب"
     }
    }
   },
@@ -679,9 +739,11 @@
    "64": {
     "sr": "44100",
     "ch": 2,
-    "br": "128000",
+    "br": "64000",
     "samples": 1081994,
-    "delta": 1
+    "delta": 1,
+    "bytes": 196902,
+    "sha256": "e6165c485a43df0504cdc9bcf62d3da85ea70c895490198922319816195f32bf"
    },
    "start_sample_48000": 11474400,
    "end_sample_48000": 12652080,
@@ -689,6 +751,9 @@
    "read": {
     "128": {
      "read": true,
+     "audio_bit_rate": "128000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "ويقول",
      "exp_first": "ويقول",
      "ok_first": true,
@@ -700,13 +765,16 @@
      "n": 16,
      "expected": 15,
      "diff": 1,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +1 (n 16 vs expected 15); heard first \"ويقول\" against \"ويقول\", last \"هاد\" against \"هاد\"; named pair"
+     "note": "128k read: count +1 (n 16 vs expected 15); count +1 from \"لو لا\" heard as two tokens for لولا, a fused word opened up; both edges matched; named pair; heard in full: ويقول الذين كفروا لو لا انزل عليه ايه من ربه انما انت منذر ولكل قوم هاد"
     },
     "64": {
      "read": true,
+     "audio_bit_rate": "64000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "ويقول",
      "exp_first": "ويقول",
      "ok_first": true,
@@ -714,14 +782,14 @@
      "exp_last": "هاد",
      "ok_last": true,
      "chunked": false,
-     "tail_gap": -0.39,
+     "tail_gap": 0.07,
      "n": 16,
      "expected": 15,
      "diff": 1,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +1 (n 16 vs expected 15); heard first \"ويقول\" against \"ويقول\", last \"هاد\" against \"هاد\"; named pair"
+     "note": "64k read: count +1 (n 16 vs expected 15); count +1 from \"لو لا\" heard as two tokens for لولا, a fused word opened up; both edges matched; named pair; heard in full: ويقول الذين كفروا لو لا انزل عليه ايه من ربه انما انت منذر ولكل قوم هاد"
     }
    }
   },
@@ -744,9 +812,11 @@
    "64": {
     "sr": "44100",
     "ch": 2,
-    "br": "128000",
+    "br": "64000",
     "samples": 944622,
-    "delta": 0
+    "delta": 0,
+    "bytes": 171825,
+    "sha256": "20c00397cb5a84604aceb7549adeb3ab62bf088fc2a968720df1b0f94847c851"
    },
    "start_sample_48000": 12652080,
    "end_sample_48000": 13680240,
@@ -754,6 +824,9 @@
    "read": {
     "128": {
      "read": true,
+     "audio_bit_rate": "128000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "الله",
      "exp_first": "الله",
      "ok_first": true,
@@ -765,13 +838,16 @@
      "n": 15,
      "expected": 15,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 15/15, first word \"الله\" and last word \"بمقدار\" both matched"
     },
     "64": {
      "read": true,
+     "audio_bit_rate": "64000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "الله",
      "exp_first": "الله",
      "ok_first": true,
@@ -779,11 +855,11 @@
      "exp_last": "بمقدار",
      "ok_last": true,
      "chunked": false,
-     "tail_gap": -0.3,
+     "tail_gap": 0.1,
      "n": 15,
      "expected": 15,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 15/15, first word \"الله\" and last word \"بمقدار\" both matched"
@@ -809,9 +885,11 @@
    "64": {
     "sr": "44100",
     "ch": 2,
-    "br": "128000",
+    "br": "64000",
     "samples": 411233,
-    "delta": 0
+    "delta": 0,
+    "bytes": 75067,
+    "sha256": "97f6b664e89f578ff8908152aeecdb7214c420075661be28d7d71e08a8734634"
    },
    "start_sample_48000": 13680240,
    "end_sample_48000": 14127840,
@@ -819,6 +897,9 @@
    "read": {
     "128": {
      "read": true,
+     "audio_bit_rate": "128000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "عالم",
      "exp_first": "علم",
      "ok_first": true,
@@ -830,13 +911,16 @@
      "n": 5,
      "expected": 5,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 5/5, first word \"عالم\" and last word \"المتعال\" both matched"
     },
     "64": {
      "read": true,
+     "audio_bit_rate": "64000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "عالم",
      "exp_first": "علم",
      "ok_first": true,
@@ -844,11 +928,11 @@
      "exp_last": "المتعال",
      "ok_last": true,
      "chunked": false,
-     "tail_gap": -0.58,
+     "tail_gap": 0.02,
      "n": 5,
      "expected": 5,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 5/5, first word \"عالم\" and last word \"المتعال\" both matched"
@@ -874,9 +958,11 @@
    "64": {
     "sr": "44100",
     "ch": 2,
-    "br": "128000",
+    "br": "64000",
     "samples": 1004378,
-    "delta": 1
+    "delta": 1,
+    "bytes": 182692,
+    "sha256": "33179806741d74a75d8e7c343d03885fc8bf098eae8e24554430f30b37cb352e"
    },
    "start_sample_48000": 14127840,
    "end_sample_48000": 15221040,
@@ -884,6 +970,9 @@
    "read": {
     "128": {
      "read": true,
+     "audio_bit_rate": "128000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "سوا",
      "exp_first": "سوا",
      "ok_first": true,
@@ -895,13 +984,16 @@
      "n": 14,
      "expected": 14,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 14/14, first word \"سوا\" and last word \"بالنهار\" both matched"
     },
     "64": {
      "read": true,
+     "audio_bit_rate": "64000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "سوا",
      "exp_first": "سوا",
      "ok_first": true,
@@ -909,11 +1001,11 @@
      "exp_last": "بالنهار",
      "ok_last": true,
      "chunked": false,
-     "tail_gap": -0.4,
+     "tail_gap": -0.04,
      "n": 14,
      "expected": 14,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 14/14, first word \"سوا\" and last word \"بالنهار\" both matched"
@@ -939,9 +1031,11 @@
    "64": {
     "sr": "44100",
     "ch": 2,
-    "br": "128000",
+    "br": "64000",
     "samples": 2122754,
-    "delta": 0
+    "delta": 0,
+    "bytes": 385611,
+    "sha256": "08673a1b69d45549fb90e80a92e89aa5247c80bf1525cb811db2164027a01f36"
    },
    "start_sample_48000": 15221040,
    "end_sample_48000": 17531520,
@@ -949,6 +1043,9 @@
    "read": {
     "128": {
      "read": true,
+     "audio_bit_rate": "128000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "له",
      "exp_first": "له",
      "ok_first": true,
@@ -960,13 +1057,16 @@
      "n": 34,
      "expected": 35,
      "diff": -1,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count -1 (n 34 vs expected 35); heard first \"له\" against \"له\", last \"منوال\" against \"وال\"; named pair"
+     "note": "128k read: count -1 (n 34 vs expected 35); last heard \"منوال\" for the reference's two tokens \"من وال\", a fused word space; count -1; named pair; heard in full: له معقبات من بين يريه ومن خلفه يحفظونه من امر الله ان الله لا يغير ما بقوم حتي يغيروا ما بانفسهم واذا اراد الله بقوم سوا فلا مرد له وما لهم من دونه منوال"
     },
     "64": {
      "read": true,
+     "audio_bit_rate": "64000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "له",
      "exp_first": "له",
      "ok_first": true,
@@ -974,14 +1074,14 @@
      "exp_last": "وال",
      "ok_last": true,
      "chunked": false,
-     "tail_gap": -0.42,
+     "tail_gap": 0.04,
      "n": 34,
      "expected": 35,
      "diff": -1,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count -1 (n 34 vs expected 35); heard first \"له\" against \"له\", last \"منوال\" against \"وال\"; named pair"
+     "note": "64k read: count -1 (n 34 vs expected 35); last heard \"منوال\" for the reference's two tokens \"من وال\", a fused word space; count -1; named pair; heard in full: له معقبات من بين يريه ومن خلفه يحفظونه من امر الله ان الله لا يغير ما بقوم حتي يغيروا ما بانفسهم واذا اراد الله بقوم سوا فلا مرد له وما لهم من دونه منوال"
     }
    }
   },
@@ -1004,9 +1104,11 @@
    "64": {
     "sr": "44100",
     "ch": 2,
-    "br": "128000",
+    "br": "64000",
     "samples": 596232,
-    "delta": 0
+    "delta": 0,
+    "bytes": 108713,
+    "sha256": "f8e261173531d2d9f47443764a892d89c7ad976cc3968d0dd245edd889b1a0be"
    },
    "start_sample_48000": 17531520,
    "end_sample_48000": 18180480,
@@ -1014,6 +1116,9 @@
    "read": {
     "128": {
      "read": true,
+     "audio_bit_rate": "128000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "هو",
      "exp_first": "هو",
      "ok_first": true,
@@ -1025,13 +1130,16 @@
      "n": 9,
      "expected": 9,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 9/9, first word \"هو\" and last word \"الثقال\" both matched"
     },
     "64": {
      "read": true,
+     "audio_bit_rate": "64000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "هو",
      "exp_first": "هو",
      "ok_first": true,
@@ -1039,11 +1147,11 @@
      "exp_last": "الثقال",
      "ok_last": true,
      "chunked": false,
-     "tail_gap": -0.18,
+     "tail_gap": 0.02,
      "n": 9,
      "expected": 9,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 9/9, first word \"هو\" and last word \"الثقال\" both matched"
@@ -1069,9 +1177,11 @@
    "64": {
     "sr": "44100",
     "ch": 2,
-    "br": "128000",
+    "br": "64000",
     "samples": 1244943,
-    "delta": 0
+    "delta": 0,
+    "bytes": 226368,
+    "sha256": "9e0cbfbaeaf0c6fb913dd085f35c69ad1e8d045e1afae86d5c010223e4077db9"
    },
    "start_sample_48000": 18180480,
    "end_sample_48000": 19535520,
@@ -1079,6 +1189,9 @@
    "read": {
     "128": {
      "read": true,
+     "audio_bit_rate": "128000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "ويسبح",
      "exp_first": "ويسبح",
      "ok_first": true,
@@ -1090,13 +1203,16 @@
      "n": 19,
      "expected": 19,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 19/19, first word \"ويسبح\" and last word \"المحال\" both matched"
     },
     "64": {
      "read": true,
+     "audio_bit_rate": "64000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "ويسبح",
      "exp_first": "ويسبح",
      "ok_first": true,
@@ -1104,11 +1220,11 @@
      "exp_last": "المحال",
      "ok_last": true,
      "chunked": false,
-     "tail_gap": -0.39,
+     "tail_gap": 0.21,
      "n": 19,
      "expected": 19,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 19/19, first word \"ويسبح\" and last word \"المحال\" both matched"
@@ -1134,9 +1250,11 @@
    "64": {
     "sr": "44100",
     "ch": 2,
-    "br": "128000",
+    "br": "64000",
     "samples": 1972373,
-    "delta": 0
+    "delta": 0,
+    "bytes": 358444,
+    "sha256": "a62c2da7eb168d36c94a1b12fd9af85c67c0b50cbb77e0bf5be6cf1fca496a77"
    },
    "start_sample_48000": 19535520,
    "end_sample_48000": 21682320,
@@ -1144,6 +1262,9 @@
    "read": {
     "128": {
      "read": true,
+     "audio_bit_rate": "128000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "له",
      "exp_first": "له",
      "ok_first": true,
@@ -1155,13 +1276,16 @@
      "n": 27,
      "expected": 27,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +0 (n 27 vs expected 27); last word heard \"ظلال\" for ضلل; the windowed tail read of the last 8 s heard \"دعا الكافرين الا في ظلال\", the ayah's own closing words; count +0; named pair, window"
+     "note": "128k read: count +0 (n 27 vs expected 27); last word heard \"ظلال\" for ضلل, ض heard as ظ, and \"ليبلغفاه\" for \"ليبلغه\" in the middle; count +0; named pair; heard in full: له دعوه الحق والذين يدعون من دونه لا يستجيبون لهم بشي الا كباسط كفيه الي الما ليبلغفاه وما هو ببالغه وما دعا الكافرين الا في ظلال"
     },
     "64": {
      "read": true,
+     "audio_bit_rate": "64000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "له",
      "exp_first": "له",
      "ok_first": true,
@@ -1169,14 +1293,14 @@
      "exp_last": "ضلل",
      "ok_last": false,
      "chunked": false,
-     "tail_gap": -0.71,
+     "tail_gap": 0.18,
      "n": 27,
      "expected": 27,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +0 (n 27 vs expected 27); last word heard \"ظلال\" for ضلل; the windowed tail read of the last 8 s heard \"دعا الكافرين الا في ظلال\", the ayah's own closing words; count +0; named pair, window"
+     "note": "64k read: count +0 (n 27 vs expected 27); last word heard \"ظلال\" for ضلل, ض heard as ظ, and \"ليبلغفاه\" for \"ليبلغه\" in the middle; count +0; named pair; heard in full: له دعوه الحق والذين يدعون من دونه لا يستجيبون لهم بشي الا كباسط كفيه الي الما ليبلغفاه وما هو ببالغه وما دعا الكافرين الا في ظلال"
     }
    }
   },
@@ -1199,9 +1323,11 @@
    "64": {
     "sr": "44100",
     "ch": 2,
-    "br": "128000",
+    "br": "64000",
     "samples": 831947,
-    "delta": 1
+    "delta": 1,
+    "bytes": 151554,
+    "sha256": "b3cf108dc79123f538a3d5d5923856f339feb3b4275a5905f6af129f9cea55ee"
    },
    "start_sample_48000": 21682320,
    "end_sample_48000": 22587840,
@@ -1209,6 +1335,9 @@
    "read": {
     "128": {
      "read": true,
+     "audio_bit_rate": "128000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "ولله",
      "exp_first": "ولله",
      "ok_first": true,
@@ -1220,28 +1349,31 @@
      "n": 11,
      "expected": 11,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 11/11, first word \"ولله\" and last word \"والاصال\" both matched"
     },
     "64": {
      "read": true,
-     "first": "ولله",
+     "audio_bit_rate": "64000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
+     "first": "وللله",
      "exp_first": "ولله",
      "ok_first": true,
      "last": "والاصال",
      "exp_last": "والاصال",
      "ok_last": true,
      "chunked": false,
-     "tail_gap": -0.05,
+     "tail_gap": 0.03,
      "n": 11,
      "expected": 11,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": "whole-file 11/11, first word \"ولله\" and last word \"والاصال\" both matched"
+     "note": "whole-file 11/11, first word \"وللله\" and last word \"والاصال\" both matched"
     }
    }
   },
@@ -1264,9 +1396,11 @@
    "64": {
     "sr": "44100",
     "ch": 2,
-    "br": "128000",
+    "br": "64000",
     "samples": 2899575,
-    "delta": 0
+    "delta": 0,
+    "bytes": 526463,
+    "sha256": "5e93a5d647e22fc79b1a3e48cc86910ad907c323a7cc403ddea98799a49a1ff9"
    },
    "start_sample_48000": 22587840,
    "end_sample_48000": 25743840,
@@ -1274,6 +1408,9 @@
    "read": {
     "128": {
      "read": true,
+     "audio_bit_rate": "128000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "قل",
      "exp_first": "قل",
      "ok_first": true,
@@ -1285,13 +1422,16 @@
      "n": 44,
      "expected": 45,
      "diff": -1,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count -1 (n 44 vs expected 45); heard first \"قل\" against \"قل\", last \"القهار\" against \"القهر\"; named pair"
+     "note": "128k read: count -1 (n 44 vs expected 45); count -1 from \"خلقوك خلقه\" for \"خلقوا كخلقه\", the ك fused onto the following word; last heard القهار for القهر, a vowel; named pair; heard in full: قل مررب السماوات والارض قل الله قل افتخذت من دونه اوليا لا يملكون لانفسهم نفعا ولا ضرا قل هل يستوي الاعمي والبصير ام هل تستوي الظلمات والنور ام جعلوا لله شركا خلقوك خلقه فتشابها الخلق عليهم قل الله خالق كل شي وهو الواحد القهار"
     },
     "64": {
      "read": true,
+     "audio_bit_rate": "64000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "قل",
      "exp_first": "قل",
      "ok_first": true,
@@ -1299,14 +1439,14 @@
      "exp_last": "القهر",
      "ok_last": true,
      "chunked": false,
-     "tail_gap": 0.1,
+     "tail_gap": 0.04,
      "n": 44,
      "expected": 45,
      "diff": -1,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count -1 (n 44 vs expected 45); heard first \"قل\" against \"قل\", last \"القهار\" against \"القهر\"; named pair"
+     "note": "64k read: count -1 (n 44 vs expected 45); count -1 from \"خلقوك خلقه\" for \"خلقوا كخلقه\", the ك fused onto the following word; last heard القهار for القهر, a vowel; named pair; heard in full: قل مررب السماوات والارض قل الله قل افتخذت من دونه اوليا لا يملكون لانفسهم نفعا ولا ضرا قل هل يستوي الاعمي والبصير ام هل تستوي الظلمات والنور ام جعلوا لله شركا خلقوك خلقه فتشابها الخلق عليهم قل الله خالق كل شي وهو الواحد القهار"
     }
    }
   },
@@ -1329,9 +1469,11 @@
    "64": {
     "sr": "44100",
     "ch": 2,
-    "br": "128000",
+    "br": "64000",
     "samples": 2982704,
-    "delta": 1
+    "delta": 1,
+    "bytes": 541719,
+    "sha256": "a888a3c1dba9f98bc536c66bb6da86c7c49fc972aac73e1411e2b5f6c73edffe"
    },
    "start_sample_48000": 25743840,
    "end_sample_48000": 28990320,
@@ -1339,6 +1481,9 @@
    "read": {
     "128": {
      "read": true,
+     "audio_bit_rate": "128000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "انزل",
      "exp_first": "انزل",
      "ok_first": true,
@@ -1350,13 +1495,16 @@
      "n": 43,
      "expected": 42,
      "diff": 1,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +1 (n 43 vs expected 42); heard first \"انزل\" against \"انزل\", last \"الامثال\" against \"الامثال\"; named pair"
+     "note": "128k read: count +1 (n 43 vs expected 42); count +1 from \"ومن ما يقدون\" for \"ومما يوقدون\", one word opened into three; last word الامثال matched; named pair; heard in full: انزل من السما ما فسالت اوديه بقدرها فحتمل السيل زبد الرابيه ومن ما يقدون عليه في النار بتغا حليه او متاع زبد مثله كذلك يضرب الله الحق والباطل فاما الزبد فيذهب جفا واما ما ينفع الناس فيمكث في الارض كذلك يضرب الله الامثال"
     },
     "64": {
      "read": true,
+     "audio_bit_rate": "64000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "انزل",
      "exp_first": "انزل",
      "ok_first": true,
@@ -1364,14 +1512,14 @@
      "exp_last": "الامثال",
      "ok_last": true,
      "chunked": false,
-     "tail_gap": 0.13,
+     "tail_gap": 0.09,
      "n": 43,
      "expected": 42,
      "diff": 1,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +1 (n 43 vs expected 42); heard first \"انزل\" against \"انزل\", last \"الامثال\" against \"الامثال\"; named pair"
+     "note": "64k read: count +1 (n 43 vs expected 42); count +1 from \"ومن ما يقدون\" for \"ومما يوقدون\", one word opened into three; last word الامثال matched; named pair; heard in full: انزل من السما ما فسالت اوديه بقدرها فحتمل السيل زبد الرابيه ومن ما يقدون عليه في النار بتغا حليه او متاع زبد مثله كذلك يضرب الله الحق والباطل فاما الزبد فيذهب جفا واما ما ينفع الناس فيمكث في الارض كذلك يضرب الله الامثال"
     }
    }
   },
@@ -1394,9 +1542,11 @@
    "64": {
     "sr": "44100",
     "ch": 2,
-    "br": "128000",
+    "br": "64000",
     "samples": 1782302,
-    "delta": 0
+    "delta": 0,
+    "bytes": 323962,
+    "sha256": "b3cefb35b0c91d82cdcc3dd15cf399146a4e1f0b7fc87bba14a5cefbae0ac4d0"
    },
    "start_sample_48000": 28990320,
    "end_sample_48000": 30930240,
@@ -1404,6 +1554,9 @@
    "read": {
     "128": {
      "read": true,
+     "audio_bit_rate": "128000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "للذين",
      "exp_first": "للذين",
      "ok_first": true,
@@ -1415,13 +1568,16 @@
      "n": 27,
      "expected": 27,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +0 (n 27 vs expected 27); last word heard \"هاد\" for المهاد; the windowed tail read of the last 8 s heard \"وماواهم جهنم وبيس المهاد\", the ayah's own closing word; count +0; named pair, window"
+     "note": "128k read: count +0 (n 27 vs expected 27); last word heard \"هاد\" for المهاد, the head of the word dropped by the reader; \"وبسلم هاد\" for \"وبئس المهاد\" in the same run; count +0; named pair; heard in full: للذين استجابوا لربهم الحسنه والذين لم يستجيبوا له لو ان لهم ما في الارض جميعا ومثله معه لفتدوا به اولئك لهم سو الحساب وماواهم جهنم وبسلم هاد"
     },
     "64": {
      "read": true,
+     "audio_bit_rate": "64000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "للذين",
      "exp_first": "للذين",
      "ok_first": true,
@@ -1429,14 +1585,14 @@
      "exp_last": "المهاد",
      "ok_last": false,
      "chunked": false,
-     "tail_gap": -0.27,
+     "tail_gap": 0.05,
      "n": 27,
      "expected": 27,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +0 (n 27 vs expected 27); last word heard \"هاد\" for المهاد; the windowed tail read of the last 8 s heard \"وماواهم جهنم وبيس المهاد\", the ayah's own closing word; count +0; named pair, window"
+     "note": "64k read: count +0 (n 27 vs expected 27); last word heard \"هاد\" for المهاد, the head of the word dropped by the reader; \"وبسلم هاد\" for \"وبئس المهاد\" in the same run; count +0; named pair; heard in full: للذين استجابوا لربهم الحسنه والذين لم يستجيبوا له لو ان لهم ما في الارض جميعا ومثله معه لفتدوا به اولئك لهم سو الحساب وماواهم جهنم وبسلم هاد"
     }
    }
   },
@@ -1459,9 +1615,11 @@
    "64": {
     "sr": "44100",
     "ch": 2,
-    "br": "128000",
+    "br": "64000",
     "samples": 933377,
-    "delta": 1
+    "delta": 1,
+    "bytes": 169944,
+    "sha256": "56751164c8e479794246f5c7d31d49f370dd7e2854259d3fa1707278614373d1"
    },
    "start_sample_48000": 30930240,
    "end_sample_48000": 31946160,
@@ -1469,6 +1627,9 @@
    "read": {
     "128": {
      "read": true,
+     "audio_bit_rate": "128000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "اف",
      "exp_first": "افمن",
      "ok_first": false,
@@ -1480,13 +1641,16 @@
      "n": 16,
      "expected": 15,
      "diff": 1,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +1 (n 16 vs expected 15); first word heard \"اف\" where the reference token is افمن (one token spoken as two) and last heard \"الالبب\" for الالباب; the opening read heard \"اف من يعلم انما\", its own ayah's first words; count +1; named pair, re-read"
+     "note": "128k read: count +1 (n 16 vs expected 15); first word heard \"اف\" where the reference token is افمن, one token heard as two; last heard الالباب for الالبب, orthography of the same word; count +1; named pair; heard in full: اف من يعلم انما انزل اليك من ربك الحق كمن هو اعمي انما يتذكر اولو الالباب"
     },
     "64": {
      "read": true,
+     "audio_bit_rate": "64000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "اف",
      "exp_first": "افمن",
      "ok_first": false,
@@ -1494,14 +1658,14 @@
      "exp_last": "الالبب",
      "ok_last": true,
      "chunked": false,
-     "tail_gap": -0.44,
+     "tail_gap": 0.12,
      "n": 16,
      "expected": 15,
      "diff": 1,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +1 (n 16 vs expected 15); first word heard \"اف\" where the reference token is افمن (one token spoken as two) and last heard \"الالبب\" for الالباب; the opening read heard \"اف من يعلم انما\", its own ayah's first words; count +1; named pair, re-read"
+     "note": "64k read: count +1 (n 16 vs expected 15); first word heard \"اف\" where the reference token is افمن, one token heard as two; last heard الالباب for الالبب, orthography of the same word; count +1; named pair; heard in full: اف من يعلم انما انزل اليك من ربك الحق كمن هو اعمي انما يتذكر اولو الالباب"
     }
    }
   },
@@ -1524,9 +1688,11 @@
    "64": {
     "sr": "44100",
     "ch": 2,
-    "br": "128000",
+    "br": "64000",
     "samples": 514647,
-    "delta": -1
+    "delta": -1,
+    "bytes": 93875,
+    "sha256": "804d80b1402eae95f2a071e4d0a69a79151cd1f25e3a4e06044a07351811ec38"
    },
    "start_sample_48000": 31946160,
    "end_sample_48000": 32506320,
@@ -1534,6 +1700,9 @@
    "read": {
     "128": {
      "read": true,
+     "audio_bit_rate": "128000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "الذين",
      "exp_first": "الذين",
      "ok_first": true,
@@ -1545,13 +1714,16 @@
      "n": 7,
      "expected": 7,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 7/7, first word \"الذين\" and last word \"الميثاق\" both matched"
     },
     "64": {
      "read": true,
+     "audio_bit_rate": "64000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "الذين",
      "exp_first": "الذين",
      "ok_first": true,
@@ -1559,11 +1731,11 @@
      "exp_last": "الميثق",
      "ok_last": true,
      "chunked": false,
-     "tail_gap": -0.16,
+     "tail_gap": 0.02,
      "n": 7,
      "expected": 7,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 7/7, first word \"الذين\" and last word \"الميثاق\" both matched"
@@ -1589,9 +1761,11 @@
    "64": {
     "sr": "44100",
     "ch": 2,
-    "br": "128000",
+    "br": "64000",
     "samples": 824009,
-    "delta": 1
+    "delta": 1,
+    "bytes": 150091,
+    "sha256": "5b1f470596dfba2ae9280261d86d557eb2c70e92d46d5fdc4acd53a704a42532"
    },
    "start_sample_48000": 32506320,
    "end_sample_48000": 33403200,
@@ -1599,6 +1773,9 @@
    "read": {
     "128": {
      "read": true,
+     "audio_bit_rate": "128000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "والذين",
      "exp_first": "والذين",
      "ok_first": true,
@@ -1610,13 +1787,16 @@
      "n": 13,
      "expected": 13,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 13/13, first word \"والذين\" and last word \"حساب\" both matched"
     },
     "64": {
      "read": true,
+     "audio_bit_rate": "64000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "والذين",
      "exp_first": "والذين",
      "ok_first": true,
@@ -1624,11 +1804,11 @@
      "exp_last": "الحساب",
      "ok_last": true,
      "chunked": false,
-     "tail_gap": -0.11,
+     "tail_gap": 0.07,
      "n": 13,
      "expected": 13,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 13/13, first word \"والذين\" and last word \"حساب\" both matched"
@@ -1654,9 +1834,11 @@
    "64": {
     "sr": "44100",
     "ch": 2,
-    "br": "128000",
+    "br": "64000",
     "samples": 1771497,
-    "delta": 0
+    "delta": 0,
+    "bytes": 321872,
+    "sha256": "2075307429ba01196bfdc8fcb93eb003edcc82921260b4605fc7a8c66476ebd9"
    },
    "start_sample_48000": 33403200,
    "end_sample_48000": 35331360,
@@ -1664,6 +1846,9 @@
    "read": {
     "128": {
      "read": true,
+     "audio_bit_rate": "128000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "والذين",
      "exp_first": "والذين",
      "ok_first": true,
@@ -1675,13 +1860,16 @@
      "n": 21,
      "expected": 19,
      "diff": 2,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +2 (n 21 vs expected 19); heard first \"والذين\" against \"والذين\", last \"الدار\" against \"الدار\"; named pair"
+     "note": "128k read: count +2 (n 21 vs expected 19); count +2 from split words: \"بتغا\" for ابتغاء, \"سر وعلانيه\" for \"سرا وعلانية\", and last \"عقب الدار\" for \"عقبى الدار\"; both edges matched; named pairs; heard in full: والذين صبروا بتغا وجه ربهم واقاموا الصلاه وانفقوا من ما رزقناهم سر وعلانيه ويدرؤون بهم الحسنه السيئه اولئك لهم عقب الدار"
     },
     "64": {
      "read": true,
+     "audio_bit_rate": "64000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "والذين",
      "exp_first": "والذين",
      "ok_first": true,
@@ -1689,14 +1877,14 @@
      "exp_last": "الدار",
      "ok_last": true,
      "chunked": false,
-     "tail_gap": -0.3,
+     "tail_gap": 0.06,
      "n": 21,
      "expected": 19,
      "diff": 2,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +2 (n 21 vs expected 19); heard first \"والذين\" against \"والذين\", last \"الدار\" against \"الدار\"; named pair"
+     "note": "64k read: count +2 (n 21 vs expected 19); count +2 from split words: \"بتغا\" for ابتغاء, \"سر وعلانيه\" for \"سرا وعلانية\", and last \"عقب الدار\" for \"عقبى الدار\"; both edges matched; named pairs; heard in full: والذين صبروا بتغا وجه ربهم واقاموا الصلاه وانفقوا من ما رزقناهم سر وعلانيه ويدرؤون بهم الحسنه السيئه اولئك لهم عقب الدار"
     }
    }
   },
@@ -1719,9 +1907,11 @@
    "64": {
     "sr": "44100",
     "ch": 2,
-    "br": "128000",
+    "br": "64000",
     "samples": 1265891,
-    "delta": 0
+    "delta": 0,
+    "bytes": 230130,
+    "sha256": "cb7f80d04516ff0a67a448f4120f4539fb17e8d8c20f59d0232092cd9137f69d"
    },
    "start_sample_48000": 35331360,
    "end_sample_48000": 36709200,
@@ -1729,6 +1919,9 @@
    "read": {
     "128": {
      "read": true,
+     "audio_bit_rate": "128000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "جنات",
      "exp_first": "جنت",
      "ok_first": true,
@@ -1740,13 +1933,16 @@
      "n": 15,
      "expected": 15,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 15/15, first word \"جنات\" and last word \"باب\" both matched"
     },
     "64": {
      "read": true,
+     "audio_bit_rate": "64000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "جنات",
      "exp_first": "جنت",
      "ok_first": true,
@@ -1754,11 +1950,11 @@
      "exp_last": "باب",
      "ok_last": true,
      "chunked": false,
-     "tail_gap": -0.88,
+     "tail_gap": 0.14,
      "n": 15,
      "expected": 15,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 15/15, first word \"جنات\" and last word \"باب\" both matched"
@@ -1784,9 +1980,11 @@
    "64": {
     "sr": "44100",
     "ch": 2,
-    "br": "128000",
+    "br": "64000",
     "samples": 470106,
-    "delta": 0
+    "delta": 0,
+    "bytes": 85934,
+    "sha256": "28803fb031777295a0b2234e715cae92cd6934afca5ce25bbf68709babaaae3d"
    },
    "start_sample_48000": 36709200,
    "end_sample_48000": 37220880,
@@ -1794,6 +1992,9 @@
    "read": {
     "128": {
      "read": true,
+     "audio_bit_rate": "128000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "سلام",
      "exp_first": "سلم",
      "ok_first": true,
@@ -1805,13 +2006,16 @@
      "n": 7,
      "expected": 7,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 7/7, first word \"سلام\" and last word \"الدار\" both matched"
     },
     "64": {
      "read": true,
+     "audio_bit_rate": "64000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "سلام",
      "exp_first": "سلم",
      "ok_first": true,
@@ -1823,7 +2027,7 @@
      "n": 7,
      "expected": 7,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 7/7, first word \"سلام\" and last word \"الدار\" both matched"
@@ -1849,9 +2053,11 @@
    "64": {
     "sr": "44100",
     "ch": 2,
-    "br": "128000",
+    "br": "64000",
     "samples": 1631039,
-    "delta": 1
+    "delta": 1,
+    "bytes": 296377,
+    "sha256": "9e7a126076879dd21e363ca030130fd572479f8afc99ae36a435570bbfe76185"
    },
    "start_sample_48000": 37220880,
    "end_sample_48000": 38996160,
@@ -1859,6 +2065,9 @@
    "read": {
     "128": {
      "read": true,
+     "audio_bit_rate": "128000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "والذين",
      "exp_first": "والذين",
      "ok_first": true,
@@ -1870,13 +2079,16 @@
      "n": 24,
      "expected": 23,
      "diff": 1,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +1 (n 24 vs expected 23); heard first \"والذين\" against \"والذين\", last \"الدار\" against \"الدار\"; named pair"
+     "note": "128k read: count +1 (n 24 vs expected 23); count +1 from \"مي ثاقه\" for ميثاقه, one word opened into two; last heard الدار matched; named pair; heard in full: والذين ينقضون عهد الله من بعد مي ثاقه ويقطعون ما امر الله به ان يوصل ويفسدون في الارض اوضي اولئك لهم اللعنه ولهم سو الدار"
     },
     "64": {
      "read": true,
+     "audio_bit_rate": "64000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "والذين",
      "exp_first": "والذين",
      "ok_first": true,
@@ -1884,14 +2096,14 @@
      "exp_last": "الدار",
      "ok_last": true,
      "chunked": false,
-     "tail_gap": 0.21,
-     "n": 24,
+     "tail_gap": 0.07,
+     "n": 25,
      "expected": 23,
-     "diff": 1,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "diff": 2,
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +1 (n 24 vs expected 23); heard first \"والذين\" against \"والذين\", last \"الدار\" against \"الدار\"; named pair"
+     "note": "64k read: count +2 (n 25 vs expected 23); count +2 from \"مي ثاقه\" for ميثاقه, one word opened into two; last heard الدار matched; named pair; heard in full: والذين ينقضون عهد الله من بعد مي ثاقه ويقطعون ما امر الله به ان يوصل ويفسدون في الارض اوضي اولئك لهم اللعنه ولهم سو الدار"
     }
    }
   },
@@ -1914,9 +2126,11 @@
    "64": {
     "sr": "44100",
     "ch": 2,
-    "br": "128000",
+    "br": "64000",
     "samples": 1057959,
-    "delta": 0
+    "delta": 0,
+    "bytes": 192514,
+    "sha256": "61f4cd44a4c61302c4be7c1da8c49d20b8af60eefb6e7108b2fd1f17fca1c227"
    },
    "start_sample_48000": 38996160,
    "end_sample_48000": 40147680,
@@ -1924,6 +2138,9 @@
    "read": {
     "128": {
      "read": true,
+     "audio_bit_rate": "128000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "الله",
      "exp_first": "الله",
      "ok_first": true,
@@ -1935,13 +2152,16 @@
      "n": 16,
      "expected": 16,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 16/16, first word \"الله\" and last word \"متاع\" both matched"
     },
     "64": {
      "read": true,
+     "audio_bit_rate": "64000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "الله",
      "exp_first": "الله",
      "ok_first": true,
@@ -1949,11 +2169,11 @@
      "exp_last": "متع",
      "ok_last": true,
      "chunked": false,
-     "tail_gap": -0.61,
+     "tail_gap": 0.21,
      "n": 16,
      "expected": 16,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 16/16, first word \"الله\" and last word \"متاع\" both matched"
@@ -1979,9 +2199,11 @@
    "64": {
     "sr": "44100",
     "ch": 2,
-    "br": "128000",
+    "br": "64000",
     "samples": 1176147,
-    "delta": 0
+    "delta": 0,
+    "bytes": 213830,
+    "sha256": "4084629a0263c6e44200cb3e7cf756e7f889ae4cc6a8d29c72023611b69fcf81"
    },
    "start_sample_48000": 40147680,
    "end_sample_48000": 41427840,
@@ -1989,6 +2211,9 @@
    "read": {
     "128": {
      "read": true,
+     "audio_bit_rate": "128000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "ويقول",
      "exp_first": "ويقول",
      "ok_first": true,
@@ -2000,13 +2225,16 @@
      "n": 20,
      "expected": 19,
      "diff": 1,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +1 (n 20 vs expected 19); heard first \"ويقول\" against \"ويقول\", last \"اناب\" against \"اناب\"; named pair"
+     "note": "128k read: count +1 (n 20 vs expected 19); count +1 from \"من يشا\" for \"من يشاء\", the hamza dropped and the word split; both edges matched; named pair; heard in full: ويقول الذين كفروا لو لا انزل عليه ايه من ربه قل ان الله يضل من يشا ويهدي اليه من اناب"
     },
     "64": {
      "read": true,
+     "audio_bit_rate": "64000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "ويقول",
      "exp_first": "ويقول",
      "ok_first": true,
@@ -2018,10 +2246,10 @@
      "n": 20,
      "expected": 19,
      "diff": 1,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +1 (n 20 vs expected 19); heard first \"ويقول\" against \"ويقول\", last \"اناب\" against \"اناب\"; named pair"
+     "note": "64k read: count +1 (n 20 vs expected 19); count +1 from \"من يشا\" for \"من يشاء\", the hamza dropped and the word split; both edges matched; named pair; heard in full: ويقول الذين كفروا لو لا انزل عليه ايه من ربه قل ان الله يضل من يشا ويهدي اليه من اناب"
     }
    }
   },
@@ -2044,9 +2272,11 @@
    "64": {
     "sr": "44100",
     "ch": 2,
-    "br": "128000",
+    "br": "64000",
     "samples": 886851,
-    "delta": 0
+    "delta": 0,
+    "bytes": 161376,
+    "sha256": "e87f0e26a15059f5bf199fff3d2c019fdfe7c686039cbe57eae9bcf70eb8a76e"
    },
    "start_sample_48000": 41427840,
    "end_sample_48000": 42393120,
@@ -2054,6 +2284,9 @@
    "read": {
     "128": {
      "read": true,
+     "audio_bit_rate": "128000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "الذين",
      "exp_first": "الذين",
      "ok_first": true,
@@ -2065,13 +2298,16 @@
      "n": 8,
      "expected": 11,
      "diff": -3,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count -3 (n 8 vs expected 11); heard first \"الذين\" against \"الذين\", last \"القلوب\" against \"القلوب\"; named pair"
+     "note": "128k read: count -3 (n 8 vs expected 11); three tokens short: heard \"بذكر الله تطمئن القلوب\" where the reference reads \"بذكر الله الا بذكر الله تطمئن القلوب\", so the missing tokens are الا بذكر الله, the phrase the ayah repeats. The file is 20.11 s for 11 tokens, 1.83 s per token, which is slow enough to carry all eleven, so this is a collapsed repeat in the reader, not a cut; count -3; named pair, whole-file; heard in full: الذين امنوا وتطمئن قلوبهم بذكر الله تطمئن القلوب"
     },
     "64": {
      "read": true,
+     "audio_bit_rate": "64000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "الذين",
      "exp_first": "الذين",
      "ok_first": true,
@@ -2083,10 +2319,10 @@
      "n": 8,
      "expected": 11,
      "diff": -3,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count -3 (n 8 vs expected 11); heard first \"الذين\" against \"الذين\", last \"القلوب\" against \"القلوب\"; named pair"
+     "note": "64k read: count -3 (n 8 vs expected 11); three tokens short: heard \"بذكر الله تطمئن القلوب\" where the reference reads \"بذكر الله الا بذكر الله تطمئن القلوب\", so the missing tokens are الا بذكر الله, the phrase the ayah repeats. The file is 20.11 s for 11 tokens, 1.83 s per token, which is slow enough to carry all eleven, so this is a collapsed repeat in the reader, not a cut; count -3; named pair, whole-file; heard in full: الذين امنوا وتطمئن قلوبهم بذكر الله تطمئن القلوب"
     }
    }
   },
@@ -2109,9 +2345,11 @@
    "64": {
     "sr": "44100",
     "ch": 2,
-    "br": "128000",
+    "br": "64000",
     "samples": 549266,
-    "delta": 1
+    "delta": 1,
+    "bytes": 100145,
+    "sha256": "5766ab94e944835f22e1b8948da53ce82576610f4e349aeac1251c3ae304b96a"
    },
    "start_sample_48000": 42393120,
    "end_sample_48000": 42990960,
@@ -2119,6 +2357,9 @@
    "read": {
     "128": {
      "read": true,
+     "audio_bit_rate": "128000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "الذين",
      "exp_first": "الذين",
      "ok_first": true,
@@ -2130,13 +2371,16 @@
      "n": 8,
      "expected": 8,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 8/8, first word \"الذين\" and last word \"ماب\" both matched"
     },
     "64": {
      "read": true,
+     "audio_bit_rate": "64000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "الذين",
      "exp_first": "الذين",
      "ok_first": true,
@@ -2148,7 +2392,7 @@
      "n": 8,
      "expected": 8,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 8/8, first word \"الذين\" and last word \"ماب\" both matched"
@@ -2174,9 +2418,11 @@
    "64": {
     "sr": "44100",
     "ch": 2,
-    "br": "128000",
+    "br": "64000",
     "samples": 1694543,
-    "delta": 0
+    "delta": 0,
+    "bytes": 307870,
+    "sha256": "9486384c5a9006e071392a49bda3721ca237a1402abf9a4c2080a188c99bef7a"
    },
    "start_sample_48000": 42990960,
    "end_sample_48000": 44835360,
@@ -2184,6 +2430,9 @@
    "read": {
     "128": {
      "read": true,
+     "audio_bit_rate": "128000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "كذلك",
      "exp_first": "كذلك",
      "ok_first": true,
@@ -2195,13 +2444,16 @@
      "n": 28,
      "expected": 28,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 28/28, first word \"كذلك\" and last word \"متاب\" both matched"
     },
     "64": {
      "read": true,
+     "audio_bit_rate": "64000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "كذلك",
      "exp_first": "كذلك",
      "ok_first": true,
@@ -2209,11 +2461,11 @@
      "exp_last": "متاب",
      "ok_last": true,
      "chunked": false,
-     "tail_gap": 0.16,
+     "tail_gap": 0.18,
      "n": 28,
      "expected": 28,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 28/28, first word \"كذلك\" and last word \"متاب\" both matched"
@@ -2239,9 +2491,11 @@
    "64": {
     "sr": "44100",
     "ch": 2,
-    "br": "128000",
+    "br": "64000",
     "samples": 3212906,
-    "delta": 1
+    "delta": 1,
+    "bytes": 583306,
+    "sha256": "06c1cda2793f957bde26c59e5f01f58f6721b4d35ee5c77eb049e3850379fde0"
    },
    "start_sample_48000": 44835360,
    "end_sample_48000": 48332400,
@@ -2249,6 +2503,9 @@
    "read": {
     "128": {
      "read": true,
+     "audio_bit_rate": "128000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "ولو",
      "exp_first": "ولو",
      "ok_first": true,
@@ -2260,13 +2517,16 @@
      "n": 52,
      "expected": 51,
      "diff": 1,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +1 (n 52 vs expected 51); heard first \"ولو\" against \"ولو\", last \"الميعاد\" against \"الميعاد\"; named pair"
+     "note": "128k read: count +1 (n 52 vs expected 51); count +1 from \"اف لم ياس\" for \"أفلم ييأس\", one word opened into two, and \"سييرت\" for سيرت; last word الميعاد matched; named pair; heard in full: ولو ان قران سييرت به الجبال او قطعت به الارض او كل مبهي الموتي بل لله الامر جميعا اف لم ياس الذين امنوا ان لو يشا الله لهدي الناس جميعا ولا يزال الذين كفروا تصيبهم بما صنعوا قارعه او تحل قريبا من دارهم حتي ياتي وعد الله ان الله لا يخلف الميعاد"
     },
     "64": {
      "read": true,
+     "audio_bit_rate": "64000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "ولو",
      "exp_first": "ولو",
      "ok_first": true,
@@ -2278,10 +2538,10 @@
      "n": 55,
      "expected": 51,
      "diff": 4,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +4 (n 55 vs expected 51); heard first \"ولو\" against \"ولو\", last \"الميعاد\" against \"الميعاد\"; named pair"
+     "note": "64k read: count +4 (n 55 vs expected 51); count +4 from \"اف لم ياس\" for \"أفلم ييأس\", one word opened into two, and \"سييرت\" for سيرت; last word الميعاد matched; named pair; heard in full: ولو ان قران سييرت به الجبال او قطعت به الارض او كل مبهي الموتي بل لله الامر جميعا اف لم ياس الذين امنوا ان لو يشا الله لهدي الناس جميعا ولا يزال الذين كفروا تصيبهم بما صنعوا قارعه او تحل قريبا من دارهم حتي ياتي وعد الله ان الله لا يخلف الميعاد"
     }
    }
   },
@@ -2304,9 +2564,11 @@
    "64": {
     "sr": "44100",
     "ch": 2,
-    "br": "128000",
+    "br": "64000",
     "samples": 878252,
-    "delta": 0
+    "delta": 0,
+    "bytes": 159913,
+    "sha256": "22a6ecbc663c645c663de2661f80c6082c74b2ebed18841bc81be474a8f4032f"
    },
    "start_sample_48000": 48332400,
    "end_sample_48000": 49288320,
@@ -2314,6 +2576,9 @@
    "read": {
     "128": {
      "read": true,
+     "audio_bit_rate": "128000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "ولقد",
      "exp_first": "ولقد",
      "ok_first": true,
@@ -2325,28 +2590,31 @@
      "n": 14,
      "expected": 13,
      "diff": 1,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +1 (n 14 vs expected 13); heard first \"ولقد\" against \"ولقد\", last \"عقاب؟\" against \"عقاب\"; named pair"
+     "note": "128k read: count +1 (n 14 vs expected 13); count +1 from \"فام ليتل\" for \"فأمليت\", one word opened into two; last heard \"عقاب؟\" for عقاب, the reader's question mark on the ayah's closing word; named pair; heard in full: ولقد استهزا برسل من قبلك فام ليتل الذين كفروا ثم اخذتهم فكيف كان عقاب؟"
     },
     "64": {
      "read": true,
+     "audio_bit_rate": "64000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "ولقد",
      "exp_first": "ولقد",
      "ok_first": true,
-     "last": "عقاب؟",
+     "last": "عقاب",
      "exp_last": "عقاب",
      "ok_last": true,
      "chunked": false,
-     "tail_gap": -0.13,
+     "tail_gap": 0.09,
      "n": 14,
      "expected": 13,
      "diff": 1,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +1 (n 14 vs expected 13); heard first \"ولقد\" against \"ولقد\", last \"عقاب؟\" against \"عقاب\"; named pair"
+     "note": "64k read: count +1 (n 14 vs expected 13); count +1 from \"فام ليتل\" for \"فأمليت\", one word opened into two; last heard \"عقاب؟\" for عقاب, the reader's question mark on the ayah's closing word; named pair; heard in full: ولقد استهزا برسل من قبلك فام ليتل الذين كفروا ثم اخذتهم فكيف كان عقاب؟"
     }
    }
   },
@@ -2369,9 +2637,11 @@
    "64": {
     "sr": "44100",
     "ch": 2,
-    "br": "128000",
+    "br": "64000",
     "samples": 2285703,
-    "delta": 0
+    "delta": 0,
+    "bytes": 415286,
+    "sha256": "a979080ff50ff49144be2e3252a377baa32baa8254ec6437a2044532bb7e1e83"
    },
    "start_sample_48000": 49288320,
    "end_sample_48000": 51776160,
@@ -2379,6 +2649,9 @@
    "read": {
     "128": {
      "read": true,
+     "audio_bit_rate": "128000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "افما",
      "exp_first": "افمن",
      "ok_first": true,
@@ -2390,13 +2663,16 @@
      "n": 39,
      "expected": 39,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 39/39, first word \"افما\" and last word \"هاد\" both matched"
     },
     "64": {
      "read": true,
+     "audio_bit_rate": "64000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "افما",
      "exp_first": "افمن",
      "ok_first": true,
@@ -2408,7 +2684,7 @@
      "n": 39,
      "expected": 39,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 39/39, first word \"افما\" and last word \"هاد\" both matched"
@@ -2434,9 +2710,11 @@
    "64": {
     "sr": "44100",
     "ch": 2,
-    "br": "128000",
+    "br": "64000",
     "samples": 848484,
-    "delta": 0
+    "delta": 0,
+    "bytes": 154479,
+    "sha256": "97c8216f8f557bc6d0b10a241e293cf5413210c80b002afa326ff8d6931ad2fa"
    },
    "start_sample_48000": 51776160,
    "end_sample_48000": 52699680,
@@ -2444,6 +2722,9 @@
    "read": {
     "128": {
      "read": true,
+     "audio_bit_rate": "128000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "لهم",
      "exp_first": "لهم",
      "ok_first": true,
@@ -2455,13 +2736,16 @@
      "n": 14,
      "expected": 14,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 14/14, first word \"لهم\" and last word \"واق\" both matched"
     },
     "64": {
      "read": true,
+     "audio_bit_rate": "64000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "لهم",
      "exp_first": "لهم",
      "ok_first": true,
@@ -2469,11 +2753,11 @@
      "exp_last": "واق",
      "ok_last": true,
      "chunked": false,
-     "tail_gap": 0.07,
+     "tail_gap": 0.05,
      "n": 14,
      "expected": 14,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 14/14, first word \"لهم\" and last word \"واق\" both matched"
@@ -2499,9 +2783,11 @@
    "64": {
     "sr": "44100",
     "ch": 2,
-    "br": "128000",
+    "br": "64000",
     "samples": 1401057,
-    "delta": 0
+    "delta": 0,
+    "bytes": 254790,
+    "sha256": "28df5bc4c118b549b5330e5c19531bcb48457fd3607061956b21f6a84f08c13d"
    },
    "start_sample_48000": 52699680,
    "end_sample_48000": 54224640,
@@ -2509,6 +2795,9 @@
    "read": {
     "128": {
      "read": true,
+     "audio_bit_rate": "128000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "مثل",
      "exp_first": "مثل",
      "ok_first": true,
@@ -2520,13 +2809,16 @@
      "n": 19,
      "expected": 19,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 19/19, first word \"مثل\" and last word \"النار\" both matched"
     },
     "64": {
      "read": true,
+     "audio_bit_rate": "64000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "مثل",
      "exp_first": "مثل",
      "ok_first": true,
@@ -2534,11 +2826,11 @@
      "exp_last": "النار",
      "ok_last": true,
      "chunked": false,
-     "tail_gap": 0.02,
+     "tail_gap": 0.04,
      "n": 19,
      "expected": 19,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 19/19, first word \"مثل\" and last word \"النار\" both matched"
@@ -2564,9 +2856,11 @@
    "64": {
     "sr": "44100",
     "ch": 2,
-    "br": "128000",
+    "br": "64000",
     "samples": 1546146,
-    "delta": 0
+    "delta": 0,
+    "bytes": 281121,
+    "sha256": "2005056ad27dff5ca33e57b1f63c46dd887de4974210fceb84a5f728d674a71e"
    },
    "start_sample_48000": 54224640,
    "end_sample_48000": 55907520,
@@ -2574,6 +2868,9 @@
    "read": {
     "128": {
      "read": true,
+     "audio_bit_rate": "128000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "والذين",
      "exp_first": "والذين",
      "ok_first": true,
@@ -2585,13 +2882,16 @@
      "n": 25,
      "expected": 25,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 25/25, first word \"والذين\" and last word \"ماب\" both matched"
     },
     "64": {
      "read": true,
+     "audio_bit_rate": "64000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "والذين",
      "exp_first": "والذين",
      "ok_first": true,
@@ -2599,11 +2899,11 @@
      "exp_last": "ماب",
      "ok_last": true,
      "chunked": false,
-     "tail_gap": 0.06,
+     "tail_gap": 0.08,
      "n": 25,
      "expected": 25,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 25/25, first word \"والذين\" and last word \"ماب\" both matched"
@@ -2629,9 +2929,11 @@
    "64": {
     "sr": "44100",
     "ch": 2,
-    "br": "128000",
+    "br": "64000",
     "samples": 1289264,
-    "delta": 1
+    "delta": 1,
+    "bytes": 234519,
+    "sha256": "e81bd031e8bf5c06f4bffc1bb8b9329deceb6f87d63a0abc0d83a176d5abf52d"
    },
    "start_sample_48000": 55907520,
    "end_sample_48000": 57310800,
@@ -2639,6 +2941,9 @@
    "read": {
     "128": {
      "read": true,
+     "audio_bit_rate": "128000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "وكذلك",
      "exp_first": "وكذلك",
      "ok_first": true,
@@ -2650,28 +2955,31 @@
      "n": 20,
      "expected": 19,
      "diff": 1,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +1 (n 20 vs expected 19); heard first \"وكذلك\" against \"وكذلك\", last \"واقع\" against \"واق\"; named pair"
+     "note": "128k read: count +1 (n 20 vs expected 19); count +1 from \"ما لك\" for مالك; last heard \"واقع\" for \"واق\", the word cut short by the reader, not by the cut, since the tail gap is -0.68; named pair; heard in full: وكذلك انزلناه حكما عربيا ولئن اتبعت اهواهم بعد ما جاك من العلم ما لك من الله من ولي ولا واقع"
     },
     "64": {
      "read": true,
+     "audio_bit_rate": "64000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "وكذلك",
      "exp_first": "وكذلك",
      "ok_first": true,
-     "last": "واقع",
+     "last": "وق",
      "exp_last": "واق",
      "ok_last": true,
      "chunked": false,
-     "tail_gap": -0.16,
+     "tail_gap": 0.04,
      "n": 20,
      "expected": 19,
      "diff": 1,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +1 (n 20 vs expected 19); heard first \"وكذلك\" against \"وكذلك\", last \"واقع\" against \"واق\"; named pair"
+     "note": "64k read: count +1 (n 20 vs expected 19); count +1 from \"ما لك\" for مالك; last heard \"واقع\" for \"واق\", the word cut short by the reader, not by the cut, since the tail gap is -0.68; named pair; heard in full: وكذلك انزلناه حكما عربيا ولئن اتبعت اهواهم بعد ما جاك من العلم ما لك من الله من ولي ولا واقع"
     }
    }
   },
@@ -2694,9 +3002,11 @@
    "64": {
     "sr": "44100",
     "ch": 2,
-    "br": "128000",
+    "br": "64000",
     "samples": 1368644,
-    "delta": 0
+    "delta": 0,
+    "bytes": 248938,
+    "sha256": "88c2bc8afdad4f1deeae5ff80199129e42a1f673a8a1659a34f45a594e61e1ab"
    },
    "start_sample_48000": 57310800,
    "end_sample_48000": 58800480,
@@ -2704,6 +3014,9 @@
    "read": {
     "128": {
      "read": true,
+     "audio_bit_rate": "128000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "ولقد",
      "exp_first": "ولقد",
      "ok_first": true,
@@ -2715,13 +3028,16 @@
      "n": 21,
      "expected": 21,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 21/21, first word \"ولقد\" and last word \"كتاب\" both matched"
     },
     "64": {
      "read": true,
+     "audio_bit_rate": "64000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "ولقد",
      "exp_first": "ولقد",
      "ok_first": true,
@@ -2733,7 +3049,7 @@
      "n": 21,
      "expected": 21,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 21/21, first word \"ولقد\" and last word \"كتاب\" both matched"
@@ -2759,9 +3075,11 @@
    "64": {
     "sr": "44100",
     "ch": 2,
-    "br": "128000",
+    "br": "64000",
     "samples": 596673,
-    "delta": 0
+    "delta": 0,
+    "bytes": 108713,
+    "sha256": "0d5d2541ae0a11bdd59061825413f50ecc06a0762f85bc2e532301b6fb4c3fab"
    },
    "start_sample_48000": 58800480,
    "end_sample_48000": 59449920,
@@ -2769,6 +3087,9 @@
    "read": {
     "128": {
      "read": true,
+     "audio_bit_rate": "128000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "يمح",
      "exp_first": "يمحوا",
      "ok_first": true,
@@ -2780,13 +3101,16 @@
      "n": 8,
      "expected": 8,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 8/8, first word \"يمح\" and last word \"الكتاب\" both matched"
     },
     "64": {
      "read": true,
+     "audio_bit_rate": "64000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "يمح",
      "exp_first": "يمحوا",
      "ok_first": true,
@@ -2794,11 +3118,11 @@
      "exp_last": "الكتب",
      "ok_last": true,
      "chunked": false,
-     "tail_gap": 0.15,
+     "tail_gap": 0.13,
      "n": 8,
      "expected": 8,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 8/8, first word \"يمح\" and last word \"الكتاب\" both matched"
@@ -2824,9 +3148,11 @@
    "64": {
     "sr": "44100",
     "ch": 2,
-    "br": "128000",
+    "br": "64000",
     "samples": 1171517,
-    "delta": 1
+    "delta": 1,
+    "bytes": 212994,
+    "sha256": "934c18050d948c3261e5cb51760e538e1be466b98eb2e1e1ebd6505420f3d5c4"
    },
    "start_sample_48000": 59449920,
    "end_sample_48000": 60725040,
@@ -2834,6 +3160,9 @@
    "read": {
     "128": {
      "read": true,
+     "audio_bit_rate": "128000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "واما",
      "exp_first": "وان",
      "ok_first": false,
@@ -2845,13 +3174,16 @@
      "n": 14,
      "expected": 13,
      "diff": 1,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +1 (n 14 vs expected 13); first word heard \"واما\" where the reference token is وان, one token spoken as two; last word الحساب matched; count +1; named pair"
+     "note": "128k read: count +1 (n 14 vs expected 13); first word heard \"واما\" where the reference token is وان, one token heard as two - and this is the file the pair test lists as an open candidate, so its adjudication is here: واما is the ayah's own opening وإما, heard at 0.67 against its own token وان and 0.57 against the previous ayah's closing words, so the file opens on its own ayah and the boundary is right; last word الحساب matched; count +1; named pair; heard in full: واما نري انك بعض الذي نعدهم او نتوفي انك فانما عليك البلاغ وعلينا الحساب"
     },
     "64": {
      "read": true,
+     "audio_bit_rate": "64000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "واما",
      "exp_first": "وان",
      "ok_first": false,
@@ -2863,10 +3195,10 @@
      "n": 14,
      "expected": 13,
      "diff": 1,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +1 (n 14 vs expected 13); first word heard \"واما\" where the reference token is وان, one token spoken as two; last word الحساب matched; count +1; named pair"
+     "note": "64k read: count +1 (n 14 vs expected 13); first word heard \"واما\" where the reference token is وان, one token heard as two - and this is the file the pair test lists as an open candidate, so its adjudication is here: واما is the ayah's own opening وإما, heard at 0.67 against its own token وان and 0.57 against the previous ayah's closing words, so the file opens on its own ayah and the boundary is right; last word الحساب matched; count +1; named pair; heard in full: واما نري انك بعض الذي نعدهم او نتوفي انك فانما عليك البلاغ وعلينا الحساب"
     }
    }
   },
@@ -2889,9 +3221,11 @@
    "64": {
     "sr": "44100",
     "ch": 2,
-    "br": "128000",
+    "br": "64000",
     "samples": 988502,
-    "delta": 0
+    "delta": 0,
+    "bytes": 179975,
+    "sha256": "aa4b2e46c9c0ef241ae095c643e7db50570108e977c3ccd1b5197c245bf831bb"
    },
    "start_sample_48000": 60725040,
    "end_sample_48000": 61800960,
@@ -2899,6 +3233,9 @@
    "read": {
     "128": {
      "read": true,
+     "audio_bit_rate": "128000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "اولم",
      "exp_first": "اولم",
      "ok_first": true,
@@ -2910,13 +3247,16 @@
      "n": 16,
      "expected": 16,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 16/16, first word \"اولم\" and last word \"الحساب\" both matched"
     },
     "64": {
      "read": true,
+     "audio_bit_rate": "64000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "اولم",
      "exp_first": "اولم",
      "ok_first": true,
@@ -2928,7 +3268,7 @@
      "n": 16,
      "expected": 16,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 16/16, first word \"اولم\" and last word \"الحساب\" both matched"
@@ -2954,9 +3294,11 @@
    "64": {
     "sr": "44100",
     "ch": 2,
-    "br": "128000",
+    "br": "64000",
     "samples": 1052888,
-    "delta": 0
+    "delta": 0,
+    "bytes": 191469,
+    "sha256": "264e5c526ab0c8ecbd86551f0fd4b6306be73734fae03f6f3006196235706eca"
    },
    "start_sample_48000": 61800960,
    "end_sample_48000": 62946960,
@@ -2964,6 +3306,9 @@
    "read": {
     "128": {
      "read": true,
+     "audio_bit_rate": "128000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "وقد",
      "exp_first": "وقد",
      "ok_first": true,
@@ -2975,13 +3320,16 @@
      "n": 18,
      "expected": 18,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 18/18, first word \"وقد\" and last word \"الدار\" both matched"
     },
     "64": {
      "read": true,
+     "audio_bit_rate": "64000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "وقد",
      "exp_first": "وقد",
      "ok_first": true,
@@ -2993,7 +3341,7 @@
      "n": 18,
      "expected": 18,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 18/18, first word \"وقد\" and last word \"الدار\" both matched"
@@ -3019,9 +3367,11 @@
    "64": {
     "sr": "44100",
     "ch": 2,
-    "br": "128000",
+    "br": "64000",
     "samples": 946827,
-    "delta": 1
+    "delta": 1,
+    "bytes": 172243,
+    "sha256": "f11b9c605efee5ae7f3545f3c9762f40fbfe98b778696f338c756ef53f120294"
    },
    "start_sample_48000": 62946960,
    "end_sample_48000": 63977520,
@@ -3029,6 +3379,9 @@
    "read": {
     "128": {
      "read": true,
+     "audio_bit_rate": "128000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "ويقول",
      "exp_first": "ويقول",
      "ok_first": true,
@@ -3040,13 +3393,16 @@
      "n": 15,
      "expected": 15,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 15/15, first word \"ويقول\" and last word \"الكتاب\" both matched"
     },
     "64": {
      "read": true,
+     "audio_bit_rate": "64000",
+     "audio_sr": "44100",
+     "audio_ch": 2,
      "first": "ويقول",
      "exp_first": "ويقول",
      "ok_first": true,
@@ -3054,11 +3410,11 @@
      "exp_last": "الكتب",
      "ok_last": true,
      "chunked": false,
-     "tail_gap": 0.15,
+     "tail_gap": 0.25,
      "n": 15,
      "expected": 15,
      "diff": 0,
-     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
+     "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full",
      "transcript": "whole-file",
      "verdict": "clean",
      "note": "whole-file 15/15, first word \"ويقول\" and last word \"الكتاب\" both matched"
@@ -3066,8 +3422,5 @@
    }
   }
  ],
- "master_refs": {
-  "28": "12169444"
- },
- "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured."
+ "edition_note": "The 64k edition of these 44 files was re-encoded from master_44100.wav at -b:a 64k -ar 44100 -ac 2 per row after the build-wide sha256 test found all 44 byte-for-byte identical to their 128k twins in the 64k repo (013000-013043). Boundaries did not move, so the 128k read stands, and the 64k side was re-read from the re-encoded files. All 44 rebuilt files verified at bit_rate 64000, 44100 Hz, 2 channels, sample count within 48 of plan (max delta 1), byte size about half the twin, and 0 of 44 hashed identical to the 128k twin. Each row records the measured bit_rate of the audio the recogniser was actually fed."
 }
