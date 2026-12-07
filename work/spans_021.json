@@ -301,11 +301,11 @@
      "exp_last": "تبصرون",
      "edge_class": "clean",
      "edge_ref_sha256": "8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c",
-     "n": null,
+     "n": 16,
      "verdict": "cleared",
      "instrument": "readstub.py: faster-whisper small int8, cpu_threads=4, whole-file through readcheck.transcribe; counted from the normalised token list of the transcript, never from an archived text field",
      "note": "count 16 against 15 reference tokens (diff +1); named pairs: لاهيه heard as لا + هيه; واسروا النجوي heard as واسر نجو",
-     "edition_block": true,
+     "edition_block": false,
      "heard_words": 16,
      "expected_tokens": 15,
      "diff": 1,
@@ -320,7 +320,9 @@
      "tail_gap": -0.86,
      "read_run": "rc021_64_plain",
      "tokens": "لا هيه قلوبهم واسر نجو الذين ظلموا هل هذا الا بشر مثلكم افتاتون السحر وانتم تبصرون",
-     "counted_from": "whole-file token list joined from the model's own segments"
+     "counted_from": "whole-file token list joined from the model's own segments",
+     "n_source": "the row's own heard_words, counted from its own whole-file transcript; n was null while the count sat in heard_words beside it",
+     "edition_block_cleared": "the block was written by a whole-edition run (read_run rc021_64_plain) and carried the flag that made the gate read its verdict as a stamp. The row substantiates it: its own transcript, its own named pairs, its own count. Flag cleared with the count written, by owner decision on exit 13."
     }
    }
   },
@@ -1077,11 +1079,11 @@
      "exp_last": "ظالمين",
      "edge_class": "clean",
      "edge_ref_sha256": "8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c",
-     "n": null,
+     "n": 6,
      "verdict": "cleared",
      "instrument": "readstub.py: faster-whisper small int8, cpu_threads=4, whole-file through readcheck.transcribe; counted from the normalised token list of the transcript, never from an archived text field",
      "note": "count 6 against 5 reference tokens (diff +1); named pairs: يويلنا انا heard as يا + ويلنا + ان",
-     "edition_block": true,
+     "edition_block": false,
      "heard_words": 6,
      "expected_tokens": 5,
      "diff": 1,
@@ -1096,7 +1098,9 @@
      "tail_gap": -0.27,
      "read_run": "rc021_64_plain",
      "tokens": "قالوا يا ويلنا ان كنا ظلمين",
-     "counted_from": "whole-file token list joined from the model's own segments"
+     "counted_from": "whole-file token list joined from the model's own segments",
+     "n_source": "the row's own heard_words, counted from its own whole-file transcript; n was null while the count sat in heard_words beside it",
+     "edition_block_cleared": "the block was written by a whole-edition run (read_run rc021_64_plain) and carried the flag that made the gate read its verdict as a stamp. The row substantiates it: its own transcript, its own named pairs, its own count. Flag cleared with the count written, by owner decision on exit 13."
     }
    }
   },
@@ -1293,11 +1297,11 @@
      "exp_last": "فاعلين",
      "edge_class": "clean",
      "edge_ref_sha256": "8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c",
-     "n": null,
+     "n": 12,
      "verdict": "cleared",
      "instrument": "readstub.py: faster-whisper small int8, cpu_threads=4, whole-file through readcheck.transcribe; counted from the normalised token list of the transcript, never from an archived text field",
      "note": "count 12 against 11 reference tokens (diff +1); named pairs: لهوا لاتخذنه heard as له + ولا + التخذناه; فعلين heard as فاعلين",
-     "edition_block": true,
+     "edition_block": false,
      "heard_words": 12,
      "expected_tokens": 11,
      "diff": 1,
@@ -1312,7 +1316,9 @@
      "tail_gap": -0.29,
      "read_run": "rc021_64_plain",
      "tokens": "لو اردنا ان نتخذ له ولا التخذناه من لدنا ان كنا فاعلين",
-     "counted_from": "whole-file token list joined from the model's own segments"
+     "counted_from": "whole-file token list joined from the model's own segments",
+     "n_source": "the row's own heard_words, counted from its own whole-file transcript; n was null while the count sat in heard_words beside it",
+     "edition_block_cleared": "the block was written by a whole-edition run (read_run rc021_64_plain) and carried the flag that made the gate read its verdict as a stamp. The row substantiates it: its own transcript, its own named pairs, its own count. Flag cleared with the count written, by owner decision on exit 13."
     }
    }
   },
@@ -1649,11 +1655,11 @@
      "exp_last": "يصفون",
      "edge_class": "clean",
      "edge_ref_sha256": "8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c",
-     "n": null,
+     "n": 15,
      "verdict": "cleared",
      "instrument": "readstub.py: faster-whisper small int8, cpu_threads=4, whole-file through readcheck.transcribe; counted from the normalised token list of the transcript, never from an archived text field",
      "note": "count 15 against 13 reference tokens (diff +2); named pairs: فيهما heard as فيه + ما; لفسدتا فسبحن heard as لفسدت فسبحان; عما heard as عن + ما",
-     "edition_block": true,
+     "edition_block": false,
      "heard_words": 15,
      "expected_tokens": 13,
      "diff": 2,
@@ -1665,7 +1671,9 @@
      "token_source": "tokens taken from my own stored whole-file transcript of this row, not from the reference",
      "dur": 17.12,
      "last_speech": 16.38,
-     "tail_gap": -0.42
+     "tail_gap": -0.42,
+     "n_source": "the row's own heard_words, counted from its own whole-file transcript; n was null while the count sat in heard_words beside it",
+     "edition_block_cleared": "the block was written by a whole-edition run (read_run None) and carried the flag that made the gate read its verdict as a stamp. The row substantiates it: its own transcript, its own named pairs, its own count. Flag cleared with the count written, by owner decision on exit 13."
     }
    }
   },
@@ -1722,11 +1730,11 @@
      "exp_last": "يسلون",
      "edge_class": "clean",
      "edge_ref_sha256": "8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c",
-     "n": null,
+     "n": 7,
      "verdict": "cleared",
      "instrument": "readstub.py: faster-whisper small int8, cpu_threads=4, whole-file through readcheck.transcribe; counted from the normalised token list of the transcript, never from an archived text field",
      "note": "count 7 against 6 reference tokens (diff +1); named pairs: يسل عما heard as يسالوا + عن + ما; يسلون heard as يسالون",
-     "edition_block": true,
+     "edition_block": false,
      "heard_words": 7,
      "expected_tokens": 6,
      "diff": 1,
@@ -1741,7 +1749,9 @@
      "tail_gap": 0.02,
      "read_run": "rc021_64_plain",
      "tokens": "لا يسالوا عن ما يفعل وهم يسالون",
-     "counted_from": "whole-file token list joined from the model's own segments"
+     "counted_from": "whole-file token list joined from the model's own segments",
+     "n_source": "the row's own heard_words, counted from its own whole-file transcript; n was null while the count sat in heard_words beside it",
+     "edition_block_cleared": "the block was written by a whole-edition run (read_run rc021_64_plain) and carried the flag that made the gate read its verdict as a stamp. The row substantiates it: its own transcript, its own named pairs, its own count. Flag cleared with the count written, by owner decision on exit 13."
     }
    }
   },
@@ -2080,11 +2090,11 @@
      "exp_last": "مشفقون",
      "edge_class": "clean",
      "edge_ref_sha256": "8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c",
-     "n": null,
+     "n": 14,
      "verdict": "cleared",
      "instrument": "readstub.py: faster-whisper small int8, cpu_threads=4, whole-file through readcheck.transcribe; counted from the normalised token list of the transcript, never from an archived text field",
      "note": "count 14 against 15 reference tokens (diff -1); named pairs: لمن+ارتضي heard as لمنرتضي",
-     "edition_block": true,
+     "edition_block": false,
      "heard_words": 14,
      "expected_tokens": 15,
      "diff": -1,
@@ -2096,7 +2106,9 @@
      "token_source": "tokens taken from my own stored whole-file transcript of this row, not from the reference",
      "dur": 20.37,
      "last_speech": 19.61,
-     "tail_gap": -0.39
+     "tail_gap": -0.39,
+     "n_source": "the row's own heard_words, counted from its own whole-file transcript; n was null while the count sat in heard_words beside it",
+     "edition_block_cleared": "the block was written by a whole-edition run (read_run None) and carried the flag that made the gate read its verdict as a stamp. The row substantiates it: its own transcript, its own named pairs, its own count. Flag cleared with the count written, by owner decision on exit 13."
     }
    }
   },
@@ -2223,11 +2235,11 @@
      "exp_last": "يؤمنون",
      "edge_class": "clean",
      "edge_ref_sha256": "8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c",
-     "n": null,
+     "n": 19,
      "verdict": "cleared",
      "instrument": "readstub.py: faster-whisper small int8, cpu_threads=4, whole-file through readcheck.transcribe; counted from the normalised token list of the transcript, never from an archived text field",
      "note": "count 19 against 18 reference tokens (diff +1); named pairs: السموت heard as السماوات; كانتا heard as كانت; ففتقنهما heard as ففتقنا + هما",
-     "edition_block": true,
+     "edition_block": false,
      "heard_words": 19,
      "expected_tokens": 18,
      "diff": 1,
@@ -2242,7 +2254,9 @@
      "tail_gap": -0.38,
      "read_run": "rc021_64_plain",
      "tokens": "اولم ير الذين كفروا ان السماوات والارض كانت رتقا ففتقنا هما وجعلنا من الما كل شي حي افلا يؤمنون",
-     "counted_from": "whole-file token list joined from the model's own segments"
+     "counted_from": "whole-file token list joined from the model's own segments",
+     "n_source": "the row's own heard_words, counted from its own whole-file transcript; n was null while the count sat in heard_words beside it",
+     "edition_block_cleared": "the block was written by a whole-edition run (read_run rc021_64_plain) and carried the flag that made the gate read its verdict as a stamp. The row substantiates it: its own transcript, its own named pairs, its own count. Flag cleared with the count written, by owner decision on exit 13."
     }
    }
   },
@@ -2509,11 +2523,11 @@
      "exp_last": "الخالدون",
      "edge_class": "clean",
      "edge_ref_sha256": "8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c",
-     "n": null,
+     "n": 9,
      "verdict": "cleared",
      "instrument": "readstub.py: faster-whisper small int8, cpu_threads=4, whole-file through readcheck.transcribe; counted from the normalised token list of the transcript, never from an archived text field",
      "note": "count 9 against 10 reference tokens (diff -1); named pairs: افاين+مت+فهم+الخلدون heard as افئم التفهم الخالدون",
-     "edition_block": true,
+     "edition_block": false,
      "heard_words": 9,
      "expected_tokens": 10,
      "diff": -1,
@@ -2528,7 +2542,9 @@
      "tail_gap": -0.05,
      "read_run": "rc021_64_plain",
      "tokens": "وما جعلنا لبشر من قبلك الخلد افئم التفهم الخالدون",
-     "counted_from": "whole-file token list joined from the model's own segments"
+     "counted_from": "whole-file token list joined from the model's own segments",
+     "n_source": "the row's own heard_words, counted from its own whole-file transcript; n was null while the count sat in heard_words beside it",
+     "edition_block_cleared": "the block was written by a whole-edition run (read_run rc021_64_plain) and carried the flag that made the gate read its verdict as a stamp. The row substantiates it: its own transcript, its own named pairs, its own count. Flag cleared with the count written, by owner decision on exit 13."
     }
    }
   },
@@ -2655,11 +2671,11 @@
      "exp_last": "كافرون",
      "edge_class": "clean",
      "edge_ref_sha256": "8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c",
-     "n": null,
+     "n": 16,
      "verdict": "cleared",
      "instrument": "readstub.py: faster-whisper small int8, cpu_threads=4, whole-file through readcheck.transcribe; counted from the normalised token list of the transcript, never from an archived text field",
      "note": "count 16 against 17 reference tokens (diff -1); named pairs: راك heard as رايك; هزوا heard as هزوي; الرحمن+هم+كفرون heard as الرحمنهم كافرون",
-     "edition_block": true,
+     "edition_block": false,
      "heard_words": 16,
      "expected_tokens": 17,
      "diff": -1,
@@ -2671,7 +2687,9 @@
      "token_source": "tokens taken from my own stored whole-file transcript of this row, not from the reference",
      "dur": 22.04,
      "last_speech": 20.67,
-     "tail_gap": -0.33
+     "tail_gap": -0.33,
+     "n_source": "the row's own heard_words, counted from its own whole-file transcript; n was null while the count sat in heard_words beside it",
+     "edition_block_cleared": "the block was written by a whole-edition run (read_run None) and carried the flag that made the gate read its verdict as a stamp. The row substantiates it: its own transcript, its own named pairs, its own count. Flag cleared with the count written, by owner decision on exit 13."
     }
    }
   },
@@ -2878,11 +2896,11 @@
      "exp_last": "ينصرون",
      "edge_class": "clean",
      "edge_ref_sha256": "8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c",
-     "n": null,
+     "n": 15,
      "verdict": "cleared",
      "instrument": "readstub.py: faster-whisper small int8, cpu_threads=4, whole-file through readcheck.transcribe; counted from the normalised token list of the transcript, never from an archived text field",
      "note": "count 15 against 16 reference tokens (diff -1); named pairs: كفروا+حين heard as كفروحين",
-     "edition_block": true,
+     "edition_block": false,
      "heard_words": 15,
      "expected_tokens": 16,
      "diff": -1,
@@ -2897,7 +2915,9 @@
      "tail_gap": -0.07,
      "read_run": "rc021_64_plain",
      "tokens": "لو يعلم الذين كفروحين لا يكفون عن وجوههم النار ولا عن ظهورهم ولا هم ينصرون",
-     "counted_from": "whole-file token list joined from the model's own segments"
+     "counted_from": "whole-file token list joined from the model's own segments",
+     "n_source": "the row's own heard_words, counted from its own whole-file transcript; n was null while the count sat in heard_words beside it",
+     "edition_block_cleared": "the block was written by a whole-edition run (read_run rc021_64_plain) and carried the flag that made the gate read its verdict as a stamp. The row substantiates it: its own transcript, its own named pairs, its own count. Flag cleared with the count written, by owner decision on exit 13."
     }
    }
   },
