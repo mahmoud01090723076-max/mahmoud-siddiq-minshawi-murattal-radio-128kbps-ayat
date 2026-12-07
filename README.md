@@ -1091,3 +1091,17 @@ Read this before writing a table.
     and cannot prevent it. The same shape elsewhere - a reference sha checked after grading rather than at clone time,
     a header recounted after the report is sent, a merge gated after the push - and each one reads like a control
     while behaving like a log.
+
+143. A CUT PLACED WRONG FAILS IN BOTH EDITIONS, BECAUSE THE BOUNDARY IS A NUMBER AND BOTH ENCODES SHARE IT; A FAILURE IN
+    ONE EDITION ONLY IS THE RECOGNISER, NOT THE CUT. (wA, and it is the mirror of the rule that the two editions are two
+    instruments on one boundary.) wA's evidence: 145 files, 290 reads, both editions, 27 fails over 16 files - 11 fail
+    in both editions, four in 128k only and one in 64k only, and every one-edition failure is a letter substitution or
+    a short read. That removes a whole class of false defect without a re-read. Two things go with it, because they are
+    what a future reader will get wrong:
+    - Both editions agreeing is NOT proof of a defect either. It is a candidate, and the owner's seam test still
+      decides. wA has one such candidate, 056069, first heard هل against expected انتم in both editions, and whether
+      هل is 56:68's last word is being tested; if it is, that is the second real defect in this build.
+    - One edition failing alone is not automatic clearance. The test is a different READER on the same file, not a
+      second opinion on the same instrument, and a word that is genuinely there survives a change of reader.
+    A rule read as "both editions failing means broken, one edition means fine" will be misused within a week, and the
+    person who misuses it will be right about the words and wrong about the conclusion.
