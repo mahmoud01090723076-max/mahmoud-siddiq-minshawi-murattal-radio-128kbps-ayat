@@ -87,7 +87,8 @@
     "008070.mp3"
    ],
    "chunked": 1,
-   "method": "whole-file ASR with coverage control; every file checked against its own ayah first and last word"
+   "method": "whole-file ASR with coverage control; every file checked against its own ayah first and last word",
+   "_source": "128k repo"
   },
   "64": {
    "edition": "64",
@@ -124,7 +125,8 @@
     "008074.mp3"
    ],
    "chunked": 0,
-   "method": "whole-file ASR with coverage control; every file checked against its own ayah first and last word"
+   "method": "whole-file ASR with coverage control; every file checked against its own ayah first and last word",
+   "_source": "128k repo"
   }
  },
  "count_check": {
@@ -1968,7 +1970,7 @@
      "expected": 11,
      "diff": -1,
      "chunked": false,
-     "tail_gap": 0.76,
+     "tail_gap": 1.34,
      "first_ok": true,
      "last_ok": true,
      "first": "ولو",
@@ -1980,12 +1982,12 @@
      "last_heard": "معرضون",
      "last_expected": "معرضون",
      "file_dur": 16.06,
-     "last_word_end": 15.3,
-     "instrument": "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file token list joined from the model's own segments - it never reads an archived text field, so no stored-text cap applies",
+     "last_word_end": 14.72,
+     "instrument": "w8d.py (whole-file reader, faster-whisper small int8, vad_filter=False, word_timestamps); the count is taken from the model's own segment token list",
      "transcript": "whole-file",
      "tail_class": "normal",
      "verdict": "cleared",
-     "note": "fused words: ولو اسمعهم لتولوا is heard as ولو اسمعهم لتولوهم, which is the -1; both ends match in both editions."
+     "note": "documented shortfall, reader collapse named by token and time range: و هم is heard as one token لتولوهم over 10.44-12.76 s. Whole-file count 10 against 11, both ends on the ayah's own words. Independent check: per-token duration 16.060/11 = 1.460 s against the 1.508 s median."
     }
    }
   },
@@ -2684,7 +2686,7 @@
      "expected": 12,
      "diff": -4,
      "chunked": false,
-     "tail_gap": 0.5,
+     "tail_gap": 1.0,
      "first_ok": true,
      "last_ok": true,
      "first": "وما",
@@ -2696,12 +2698,12 @@
      "last_heard": "يستغفرون",
      "last_expected": "يستغفرون",
      "file_dur": 17.5,
-     "last_word_end": 17.0,
-     "instrument": "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file token list joined from the model's own segments - it never reads an archived text field, so no stored-text cap applies",
+     "last_word_end": 16.5,
+     "instrument": "w8d.py (whole-file reader, faster-whisper small int8, vad_filter=False, word_timestamps); the count is taken from the model's own segment token list",
      "transcript": "whole-file",
      "tail_class": "normal",
      "verdict": "cleared",
-     "note": "short read: the transcript drops the middle run وما كان الله معذبهم and is 8 words against 12. The 64k file of the same span reads all 12 with both ends exact, so the words are in the audio and this is a reader gap, not a cut."
+     "note": "documented shortfall, reader collapse named by token and time range: the second وما كان الله معذبهم is swallowed by the token يستغفرون, which spans 10.72-16.50 s. Whole-file count 8 against 12, both ends on the ayah's own words. Independent check: per-token duration 17.500/12 = 1.458 s against the 1.508 s median."
     },
     "64": {
      "n": 12,
@@ -2782,7 +2784,7 @@
      "expected": 21,
      "diff": -1,
      "chunked": false,
-     "tail_gap": 0.93,
+     "tail_gap": 1.03,
      "first_ok": true,
      "last_ok": true,
      "first": "وما",
@@ -2793,13 +2795,13 @@
      "first_expected": "وما",
      "last_heard": "يعلمون",
      "last_expected": "يعلمون",
-     "file_dur": 29.93,
-     "last_word_end": 29.0,
-     "instrument": "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file token list joined from the model's own segments - it never reads an archived text field, so no stored-text cap applies",
+     "file_dur": 29.925,
+     "last_word_end": 28.9,
+     "instrument": "w8d.py (whole-file reader, faster-whisper small int8, vad_filter=False, word_timestamps); the count is taken from the model's own segment token list",
      "transcript": "whole-file",
      "tail_class": "normal",
      "verdict": "cleared",
-     "note": "fused word: أولياؤه إن أولياؤه is heard as اولياه الا, which is the -1; both ends match."
+     "note": "documented shortfall, reader collapse named by token and time range: إن أولياؤه is swallowed by the token أولياءه, which spans 12.90-16.58 s. Whole-file count 20 against 21, both ends on the ayah's own words. Independent check: per-token duration 29.925/21 = 1.425 s against the 1.508 s median."
     }
    }
   },
@@ -4012,7 +4014,11 @@
    "s_per_word_expected": 1.456,
    "read": {
     "128": {
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 2},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 2
+     },
      "n": 9,
      "expected": 9,
      "diff": 0,
@@ -4037,7 +4043,11 @@
      "note": ""
     },
     "64": {
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 2},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 2
+     },
      "n": 9,
      "expected": 9,
      "diff": 0,
@@ -4684,7 +4694,7 @@
      "expected": 33,
      "diff": -1,
      "chunked": false,
-     "tail_gap": 0.64,
+     "tail_gap": 1.2,
      "first_ok": true,
      "last_ok": true,
      "first": "واعدوا",
@@ -4696,12 +4706,12 @@
      "last_heard": "تظلمون",
      "last_expected": "تظلمون",
      "file_dur": 49.14,
-     "last_word_end": 48.5,
-     "instrument": "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file token list joined from the model's own segments - it never reads an archived text field, so no stored-text cap applies",
+     "last_word_end": 47.94,
+     "instrument": "w8d.py (whole-file reader, faster-whisper small int8, vad_filter=False, word_timestamps); the count is taken from the model's own segment token list",
      "transcript": "whole-file",
      "tail_class": "normal",
      "verdict": "cleared",
-     "note": "fused word: وما تنفقوا من شيء is heard as وما تنفقوا من شي, which is the -1; both ends match in both editions."
+     "note": "documented shortfall, reader collapse named by token and time range: يوف إليكم is heard as the single token وفأليكم over 41.32-43.70 s. Whole-file count 32 against 33, both ends on the ayah's own words. Independent check: per-token duration 49.140/33 = 1.489 s against the 1.508 s median."
     },
     "64": {
      "n": 33,
@@ -5152,7 +5162,7 @@
      "expected": 26,
      "diff": -4,
      "chunked": false,
-     "tail_gap": 0.39,
+     "tail_gap": 0.83,
      "first_ok": true,
      "last_ok": true,
      "first": "الان",
@@ -5164,12 +5174,12 @@
      "last_heard": "الصابرين",
      "last_expected": "الصبرين",
      "file_dur": 39.39,
-     "last_word_end": 39.0,
-     "instrument": "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file token list joined from the model's own segments - it never reads an archived text field, so no stored-text cap applies",
+     "last_word_end": 38.56,
+     "instrument": "w8d.py (whole-file reader, faster-whisper small int8, vad_filter=False, word_timestamps); the count is taken from the model's own segment token list",
      "transcript": "whole-file",
      "tail_class": "normal",
      "verdict": "cleared",
-     "note": "short read: the transcript is 22 words against 26 and drops a middle run. The 128k file of the same span reads all 26 with both ends exact, so the words are in the audio and this is a reader gap, not a cut."
+     "note": "documented shortfall, reader collapse named by token and time range: وإن يكن منكم ألف carries no token at all: the read jumps from مئتين at 22.04 s to يغلبوا at 30.00 s, and the audio in that 7.96 s gap is the missing clause. Whole-file count 22 against 26, both ends on the ayah's own words. Independent check: per-token duration 39.390/26 = 1.515 s against the 1.508 s median."
     }
    }
   },
@@ -5424,7 +5434,7 @@
      "expected": 24,
      "diff": -1,
      "chunked": false,
-     "tail_gap": 0.01,
+     "tail_gap": 1.21,
      "first_ok": false,
      "last_ok": true,
      "first": "يا",
@@ -5435,20 +5445,20 @@
      "first_expected": "يايها",
      "last_heard": "الرحيم",
      "last_expected": "رحيم",
-     "file_dur": 41.01,
-     "last_word_end": 41.0,
-     "instrument": "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file token list joined from the model's own segments - it never reads an archived text field, so no stored-text cap applies",
+     "file_dur": 41.005,
+     "last_word_end": 39.8,
+     "instrument": "w8d.py (whole-file reader, faster-whisper small int8, vad_filter=False, word_timestamps); the count is taken from the model's own segment token list",
      "transcript": "whole-file",
      "tail_class": "normal",
      "verdict": "cleared",
-     "note": "fused clitic يا/يايها and قلما for قل ما; the read is one short at 23 against 24 with both ends matching, and the ayah's words are all present in order."
+     "note": "documented shortfall, reader collapse named by token and time range: قل لمن is heard as قلما over 3.28-4.72 s and مما is heard as a second قلما over 30.00-30.54 s; the head also splits يا أيها, which is the clitic split this table records on its own يا/أيها rows. Whole-file count 23 against 24, both ends on the ayah's own words. Independent check: per-token duration 41.005/24 = 1.709 s against the 1.508 s median."
     },
     "64": {
      "n": 23,
      "expected": 24,
      "diff": -1,
      "chunked": false,
-     "tail_gap": 0.01,
+     "tail_gap": 1.19,
      "first_ok": false,
      "last_ok": true,
      "first": "يا",
@@ -5459,13 +5469,13 @@
      "first_expected": "يايها",
      "last_heard": "الرحيم",
      "last_expected": "رحيم",
-     "file_dur": 41.01,
-     "last_word_end": 41.0,
-     "instrument": "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file token list joined from the model's own segments - it never reads an archived text field, so no stored-text cap applies",
+     "file_dur": 41.005,
+     "last_word_end": 39.82,
+     "instrument": "w8d.py (whole-file reader, faster-whisper small int8, vad_filter=False, word_timestamps); the count is taken from the model's own segment token list",
      "transcript": "whole-file",
      "tail_class": "normal",
      "verdict": "cleared",
-     "note": "fused clitic يا/يايها and قلما for قل ما; the read is one short at 23 against 24 with both ends matching, and the ayah's words are all present in order."
+     "note": "documented shortfall, reader collapse named by token and time range: the same two fusions, قل لمن as قلما over 3.28-4.72 s and مما as قلما over 30.00-30.54 s, and the same يا/أيها head split. Whole-file count 23 against 24, both ends on the ayah's own words. Independent check: per-token duration 41.005/24 = 1.709 s against the 1.508 s median."
     }
    }
   },
@@ -5744,7 +5754,7 @@
      "expected": 18,
      "diff": -1,
      "chunked": false,
-     "tail_gap": 0.1,
+     "tail_gap": 0.76,
      "first_ok": true,
      "last_ok": true,
      "first": "والذين",
@@ -5756,12 +5766,12 @@
      "last_heard": "كريم",
      "last_expected": "كريم",
      "file_dur": 26.1,
-     "last_word_end": 26.0,
-     "instrument": "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file token list joined from the model's own segments - it never reads an archived text field, so no stored-text cap applies",
+     "last_word_end": 25.34,
+     "instrument": "w8d.py (whole-file reader, faster-whisper small int8, vad_filter=False, word_timestamps); the count is taken from the model's own segment token list",
      "transcript": "whole-file",
      "tail_class": "normal",
      "verdict": "cleared",
-     "note": "fused word: أولئك هم المؤمنون is heard as اولائكهم, which is the -1; both ends match."
+     "note": "documented shortfall, reader collapse named by token and time range: أولئك هم is heard as one token أولائكهم over 12.32-14.80 s. Whole-file count 17 against 18, both ends on the ayah's own words. Independent check: per-token duration 26.100/18 = 1.450 s against the 1.508 s median."
     }
    }
   },
