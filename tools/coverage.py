@@ -461,7 +461,10 @@ def closed_set(repo, rows, mp, counts):
     return out
 
 
-PER_EDITION_FILES = ('read_',)
+# read_*.json is a read summary per edition, and sweep_ledger.json logs measurements taken on one
+# edition's tree with that tree's sha and the time it was measured: two editions cannot and should not
+# match either one. Everything else in work/ must agree, or the editions are not the same build.
+PER_EDITION_FILES = ('read_', 'sweep_ledger.json')
 PER_EDITION_PATHS = ('/edition', '/entries[]/edition', '/entries[]/tree_sha', '/entries[]/measured_at',
                      '/read_by_edition/*/_source')
 
