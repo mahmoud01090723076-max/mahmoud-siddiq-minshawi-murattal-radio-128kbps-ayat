@@ -225,3 +225,11 @@ The masters are 48000 Hz from misrquran.gov.eg.
     the numbers is a note that asks to be believed; this one can be recomputed by the reader.
     The gate checks the same arithmetic under --require-dup: a row whose heard words would need more
     seconds than the file has is a duplicated transcript, not a broadcast repeat.
+
+55. A branch exists when the remote resolves its tip, and the way to see that is git ls-remote, or a
+    fetch of that ref followed by git cat-file on the tip. A cat-file miss in a clone that only ever
+    fetched main proves that this clone never fetched the ref and nothing else. Corrected 2026-12-07:
+    wH-084-tok at 80d4d077 was reported as a ghost on a cat-file miss in a main-only clone; ls-remote
+    returned it, and it had been on the remote the whole time. The earlier claim that a second push
+    had not landed is struck: both cases were the instrument, not the push, and a branch re-pushed
+    "fresh" on that basis was work done twice for no reason. Fetch first, then ask the object.
