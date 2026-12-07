@@ -51,63 +51,41 @@
    "start_sample_48000": 262320,
    "end_sample_48000": 495360,
    "samples_48000": 233040,
-   "read_counts": {
-    "128": {
-     "chunked": false,
-     "tail_gap": null,
-     "heard_words": 4,
-     "expected_tokens": 4,
-     "diff": 0,
-     "verdict": "clean",
-     "note": "RE-CUT at 04:23: this file previously began with the isti'adha (heard as اعوذ بالله من الشيطان الرجيم, 9 tokens against 4 expected) and now begins on بسم الله at 5.465 s, the midpoint of the measured quiet run 4.68-6.10 between the isti'adha and the basmala; cut fresh from part001.mp3, not trimmed from the old mp3. The isti'adha now sits outside every delivered file, which is the convention everywhere else in the build (057000 reads as the basmala alone and 057001 opens straight into سبح لله).",
-     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens from the full transcript)",
-     "transcript": "whole-file"
-    },
-    "64": {
-     "chunked": false,
-     "tail_gap": null,
-     "heard_words": 4,
-     "expected_tokens": 4,
-     "diff": 0,
-     "verdict": "clean",
-     "note": "RE-CUT at 04:23: this file previously began with the isti'adha (heard as اعوذ بالله من الشيطان الرجيم, 9 tokens against 4 expected) and now begins on بسم الله at 5.465 s, the midpoint of the measured quiet run 4.68-6.10 between the isti'adha and the basmala; cut fresh from part001.mp3, not trimmed from the old mp3. The isti'adha now sits outside every delivered file, which is the convention everywhere else in the build (057000 reads as the basmala alone and 057001 opens straight into سبح لله).",
-     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens from the full transcript)",
-     "transcript": "whole-file"
-    }
-   },
    "master": "11483193",
    "read": {
     "128": {
-     "n": 9,
+     "n": 4,
      "expected": 4,
-     "diff": 5,
+     "diff": 0,
      "chunked": false,
-     "tail_gap": -0.43,
-     "verdict": "cleared",
-     "class": "recogniser",
-     "note": "the file opens with the isti'adha before the basmala: \"اعوذ بالله من الشيطان الرجيم\" is the first five tokens, then the basmala itself runs complete from \"بسم\" to \"الرحيم\" (9 heard against 4 expected, +5, and the five are the isti'adha). The part drops the isti'adha for every other surah; here the delivered file legitimately carries it.",
-     "first_heard": "اعوذ بالله من",
+     "tail_gap": 0.1,
+     "verdict": "clean",
+     "class": "clean",
+     "note": "re-read at 05:48 on the file main delivers: 001001.mp3 is 4.855 s (commit 8369670, '001001 re-cut to start on the basmala'), not the earlier 10.32 s cut. The file opens on the basmala and carries nothing before it - 4 tokens heard against 4 expected, first بسم الله الرحمن against بسم الله الرحمن, last الله الرحمن الرحيم against الله الرحمن الرحيم, no chunking, tail_gap +0.10 s. The read stored on this row before was taken on the pre-re-cut file, which carried the isti'adha at its head; that file is not the delivered one.",
+     "first_heard": "بسم الله الرحمن",
      "first_expected": "بسم الله الرحمن",
      "last_heard": "الله الرحمن الرحيم",
      "last_expected": "الله الرحمن الرحيم",
-     "instrument": "rd001.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count from the token list",
-     "transcript": "whole-file"
+     "instrument": "rd001b.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count from the token list",
+     "transcript": "whole-file",
+     "heard_text": "بسم الله الرحمن الرحيم"
     },
     "64": {
-     "n": 9,
+     "n": 4,
      "expected": 4,
-     "diff": 5,
+     "diff": 0,
      "chunked": false,
-     "tail_gap": -0.43,
-     "verdict": "cleared",
-     "class": "recogniser",
-     "note": "the file opens with the isti'adha before the basmala: \"اعوذ بالله من الشيطان الرجيم\" is the first five tokens, then the basmala itself runs complete from \"بسم\" to \"الرحيم\" (9 heard against 4 expected, +5, and the five are the isti'adha). The part drops the isti'adha for every other surah; here the delivered file legitimately carries it.",
-     "first_heard": "اعوذ بالله من",
+     "tail_gap": 0.1,
+     "verdict": "clean",
+     "class": "clean",
+     "note": "re-read at 05:48 on the file main delivers: 001001.mp3 is 4.855 s (commit 8369670, '001001 re-cut to start on the basmala'), not the earlier 10.32 s cut. The file opens on the basmala and carries nothing before it - 4 tokens heard against 4 expected, first بسم الله الرحمن against بسم الله الرحمن, last الله الرحمن الرحيم against الله الرحمن الرحيم, no chunking, tail_gap +0.10 s. The read stored on this row before was taken on the pre-re-cut file, which carried the isti'adha at its head; that file is not the delivered one.",
+     "first_heard": "بسم الله الرحمن",
      "first_expected": "بسم الله الرحمن",
      "last_heard": "الله الرحمن الرحيم",
      "last_expected": "الله الرحمن الرحيم",
-     "instrument": "rd001.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count from the token list",
-     "transcript": "whole-file"
+     "instrument": "rd001b.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count from the token list",
+     "transcript": "whole-file",
+     "heard_text": "بسم الله الرحمن الرحيم"
     }
    }
   },
@@ -137,30 +115,6 @@
    "start_sample_48000": 495360,
    "end_sample_48000": 735360,
    "samples_48000": 240000,
-   "read_counts": {
-    "128": {
-     "chunked": false,
-     "tail_gap": null,
-     "heard_words": 4,
-     "expected_tokens": 4,
-     "diff": 0,
-     "verdict": "clean",
-     "note": "",
-     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens from the full transcript)",
-     "transcript": "whole-file"
-    },
-    "64": {
-     "chunked": false,
-     "tail_gap": null,
-     "heard_words": 4,
-     "expected_tokens": 4,
-     "diff": 0,
-     "verdict": "clean",
-     "note": "",
-     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens from the full transcript)",
-     "transcript": "whole-file"
-    }
-   },
    "master": "11483193",
    "read": {
     "128": {
@@ -223,30 +177,6 @@
    "start_sample_48000": 735360,
    "end_sample_48000": 927600,
    "samples_48000": 192240,
-   "read_counts": {
-    "128": {
-     "chunked": false,
-     "tail_gap": null,
-     "heard_words": 2,
-     "expected_tokens": 2,
-     "diff": 0,
-     "verdict": "clean",
-     "note": "",
-     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens from the full transcript)",
-     "transcript": "whole-file"
-    },
-    "64": {
-     "chunked": false,
-     "tail_gap": null,
-     "heard_words": 2,
-     "expected_tokens": 2,
-     "diff": 0,
-     "verdict": "clean",
-     "note": "",
-     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens from the full transcript)",
-     "transcript": "whole-file"
-    }
-   },
    "master": "11483193",
    "read": {
     "128": {
@@ -309,30 +239,6 @@
    "start_sample_48000": 927600,
    "end_sample_48000": 1122000,
    "samples_48000": 194400,
-   "read_counts": {
-    "128": {
-     "chunked": false,
-     "tail_gap": null,
-     "heard_words": 3,
-     "expected_tokens": 3,
-     "diff": 0,
-     "verdict": "clean",
-     "note": "",
-     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens from the full transcript)",
-     "transcript": "whole-file"
-    },
-    "64": {
-     "chunked": false,
-     "tail_gap": null,
-     "heard_words": 3,
-     "expected_tokens": 3,
-     "diff": 0,
-     "verdict": "clean",
-     "note": "",
-     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens from the full transcript)",
-     "transcript": "whole-file"
-    }
-   },
    "master": "11483193",
    "read": {
     "128": {
@@ -395,30 +301,6 @@
    "start_sample_48000": 1122000,
    "end_sample_48000": 1411680,
    "samples_48000": 289680,
-   "read_counts": {
-    "128": {
-     "chunked": false,
-     "tail_gap": null,
-     "heard_words": 4,
-     "expected_tokens": 4,
-     "diff": 0,
-     "verdict": "clean",
-     "note": "",
-     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens from the full transcript)",
-     "transcript": "whole-file"
-    },
-    "64": {
-     "chunked": false,
-     "tail_gap": null,
-     "heard_words": 4,
-     "expected_tokens": 4,
-     "diff": 0,
-     "verdict": "clean",
-     "note": "",
-     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens from the full transcript)",
-     "transcript": "whole-file"
-    }
-   },
    "master": "11483193",
    "read": {
     "128": {
@@ -481,30 +363,6 @@
    "start_sample_48000": 1411680,
    "end_sample_48000": 1663680,
    "samples_48000": 252000,
-   "read_counts": {
-    "128": {
-     "chunked": false,
-     "tail_gap": null,
-     "heard_words": 3,
-     "expected_tokens": 3,
-     "diff": 0,
-     "verdict": "clean",
-     "note": "",
-     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens from the full transcript)",
-     "transcript": "whole-file"
-    },
-    "64": {
-     "chunked": false,
-     "tail_gap": null,
-     "heard_words": 3,
-     "expected_tokens": 3,
-     "diff": 0,
-     "verdict": "clean",
-     "note": "",
-     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens from the full transcript)",
-     "transcript": "whole-file"
-    }
-   },
    "master": "11483193",
    "read": {
     "128": {
@@ -567,30 +425,6 @@
    "start_sample_48000": 1663680,
    "end_sample_48000": 2243760,
    "samples_48000": 580080,
-   "read_counts": {
-    "128": {
-     "chunked": false,
-     "tail_gap": null,
-     "heard_words": 9,
-     "expected_tokens": 9,
-     "diff": 0,
-     "verdict": "clean",
-     "note": "",
-     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens from the full transcript)",
-     "transcript": "whole-file"
-    },
-    "64": {
-     "chunked": false,
-     "tail_gap": null,
-     "heard_words": 9,
-     "expected_tokens": 9,
-     "diff": 0,
-     "verdict": "clean",
-     "note": "",
-     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens from the full transcript)",
-     "transcript": "whole-file"
-    }
-   },
    "master": "11483193",
    "read": {
     "128": {
@@ -653,9 +487,8 @@
   }
  },
  "verdict_counts": {
-  "cleared/recogniser": 2,
-  "clean/clean": 12
+  "clean/clean": 14
  },
- "read_note": "Every row read whole-file in both editions on this cutter, transcript stored, count from the token list. Al-Fatiha is seven files with the basmala as 001001; that file carries the isti'adha at its head and is the only row here that is not clean.",
+ "read_note": "Every row read whole-file in both editions on this cutter, transcript stored, count from the token list. Al-Fatiha is seven files with the basmala as 001001; the file that main delivers was re-cut on 04:23 to start on the basmala, and the whole table reads clean with both edges matching. The rows carry one read key, 'read', written by rd001b.py.",
  "open_items": "none: 7 files x 2 editions read, {'cleared/recogniser': 2, 'clean/clean': 12}"
 }
