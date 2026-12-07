@@ -706,7 +706,7 @@ def coverage_mode(repo):
             judged += 1
             to_own = max(_sim_ar(first2, w) for w in own[:4])
             to_prev = max(_sim_ar(first2, w) for w in prev[-4:])
-            tail_into_own = max(_sim_ar(last1, w) for w in own[:4])
+            tail_into_own = max(_sim_ar(last1, w) for w in own[:2])
             if to_prev >= 0.9 and to_prev > to_own:
                 cand.append('%s: opens on the previous ayah\'s words (%r matches the previous ayah better than its own %r)'
                              % (f2, first2, own[0]))
