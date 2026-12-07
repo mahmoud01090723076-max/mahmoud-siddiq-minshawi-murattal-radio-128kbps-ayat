@@ -75,13 +75,12 @@ def transcribe_windowed(model, path, t0=0.0, t1=None, win=WIN_SHORT, ov=OVERLAP_
         t = e - ov if e < end else end
     return toks, last_end, ' '.join(txts)
 
-def read_file(model, path, tol=None, windowed=True, expected=None, over=5):
-    """Whole-file decode first as the fast pass, then a windowed read as a matter of course.
+def read_file(model, path, tol=None, windowed=False, expected=None, over=5):
+    """Whole-file read first; the two-sided truncation test and the count are the verdict.
 
-    The counted transcript is the windowed one. A whole-file decode can collapse silently on a
-    short file (029029: 9 of 23 words; 029039: 3 of 13; a 22 s file: nothing), so a short whole-file
-    read is no longer a finding to investigate but the expected case the windowed read settles. The
-    whole-file number is kept beside it so the collapse stays visible."""
+    A windowed read is the adjudication for a flag, not a default. It runs when the whole-file
+    read trips the two-sided tail test or the count. Windowing has its own cost: it adds fragment
+    tokens at the overlap seams, so its count is evidence about coverage, not a count."""
     dur = duration(path)
     ls = last_speech(path)
     toks, last_end, txt = transcribe(model, path)

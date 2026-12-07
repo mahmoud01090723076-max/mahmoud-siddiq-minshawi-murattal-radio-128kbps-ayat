@@ -634,27 +634,26 @@ A repeat also breaks the read, which is why it cannot be left as a content note.
 whole-file read looped on its own repeat and stopped 6.5 s before the ayah's last word. A
 reader that treats a short transcript as "the file is short" will call that file clean.
 
-## Reads are windowed by default
+## Whole-file first, windowed as the adjudication
 
-Reads are windowed with overlap by default, and the transcript that gets counted is the
-merged one. The whole-file single-pass read stays as the fast first pass, and any file it
-reports as short gets the windowed read as a matter of course rather than as an
-investigation. The whole-file count is kept in the record beside the windowed one so the
-difference stays visible (`first_pass_words` against `windowed_words` in readcheck output).
+The read is a whole-file decode, and the verdict is the two-sided truncation test plus the
+count against the ayah. A windowed read is what a flagged file gets: it adjudicates, it is not
+the default, and its count is not the count. Measured cost of the other arrangement: on 029029
+the whole-file read through readcheck's own transcribe returns 23 words and on 029039 13, while
+the windowed reads return 29 and 20 with fragment tokens on the overlap seams ("الرقم تون
+الرجال" for "الرجال"). Windowed-by-default trades a collapse problem for a noise problem, and
+the noise lands inside the tolerance of a long ayah and outside it for a short one.
 
-Cause, as recorded: a whole-file single-pass decode can collapse silently on a short file.
-029029 read 9 of 23 words whole-file against 22 of 23 windowed; 029039 read 3 of 13 against
-13 of 13; a 22 s file read nothing at all. The counts stay exactly as they are; what changes
-is that the count is now taken from windows of 5 s with 1 s of overlap, so no single decode
-sees more than 5 s and cannot collapse that way.
+The count stays the gate. Below -2 against the ayah, a file gets a windowed read before it is
+called clean; the two-sided tail test stays as the coverage check. Both rest on numbers that
+reproduce.
 
-Measured limit, on three files from the delivered set, whole against windowed (5 s / 1 s):
-029029 23 against 29, 029039 13 against 20, 091010 4 against 5. Windowing adds words, and
-some of what it adds is fragment noise on the overlap seam ("الرقم تون الرجال" for "الرجال"),
-so a windowed read is noisier than a whole-file read of a file that did not collapse. The
-count tolerance absorbs it for a long ayah and does not for a one-word one. If the census
-rate (31 hits per 424 reads before the switch) does not fall materially, the cause is wrong
-and the switch is to be revisited rather than kept.
+What does not reproduce is the size of the collapse. 029029 read 9 of 23 words and 029039 3 of
+13 in one call path; through readcheck's transcribe the same files read 23 and 13. The small
+numbers came from a different path, not the same instrument, so they are not a reason to change
+the default. The 64k read of 073020 is the case that does reproduce: whole file 68 words against
+78 tokens, windowed 79, with the interior run وما تقدموا لأنفسكم من خير تجدوه عند الله هو خيرا
+وأعظم أجرا dropped and both edges correct.
 
 ## The longest-pause rule, as measured on part 34
 
@@ -711,3 +710,10 @@ The fleet now has a live case of each, and they need three different detectors:
   the repeated position and a longest quiet run of 2.92 s. Neither count trip sees this one -
   the count can land inside tolerance - and only a windowed read plus an envelope check does.
   That is why the windowed read is the default and the whole-file pass is the fast first pass.
+
+The longest-pause term also cannot be validated on part 34: with and without
+`--prefer-longest-pause` the part gives 109 rows, 0 split edges, edge_bad 3, and 0 boundaries
+moved. There is nothing there for it to change, which is the right result and the reason part 34
+proves nothing about the flag. The case it exists for is 6:73|74 in part 15, where the text score
+placed a boundary at an internal 1.41 s pause with a 2.32 s ayah-final pause nine and a half
+seconds away; the flag should place it at 562.68 without an override.
