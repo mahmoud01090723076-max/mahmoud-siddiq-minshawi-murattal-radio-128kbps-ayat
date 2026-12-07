@@ -1596,3 +1596,53 @@ Read this before writing a table.
     which for spans_004 they are: every boundary has silence on at least one side, and the madd-still-sounding case is
     what this catches and no word-level screen can see. A continuous seam is recorded with edge_class empty and a note
     that it needs an ear, never cleared on position and identity.
+
+175. A CHECK WHOSE TRUTH FOLLOWS FROM HOW THE DATA WAS MADE IS NOT EVIDENCE ABOUT THE DATA. (the family line, after four
+    checks in this tree were found passing for that reason.) They share one shape. The subtraction: two totals drawn
+    from the same population agree because they are the same arithmetic, which is why exit 13 was rewritten to exclude
+    by identity, row by row (rule 159). Same-commit parity: the two repos' copies of a table written by one commit are
+    byte-identical by construction, so a parity check run inside that commit cannot fail and says nothing about whether
+    the read is right - the parity that means something is the one run afterwards, across clones, on rows two lanes
+    wrote. Contiguous timestamps: cut boundaries that tile the master's own timeline cover it by construction, so a
+    coverage check computed from the plan's arithmetic passes on a file whose audio is wrong. Quiet-run seams: a cut
+    placed inside a measured quiet run measures silent on both sides of the seam because of where it was placed, so a
+    seam scan's zero over a table whose cuts were all placed in quiet runs is a fact about the placement. The test for
+    the family is one question: can this check return a failure on the data as built? If it cannot, it is a consistency
+    check on the procedure and belongs in the commit message, not in a row as evidence. What the seam zero does mean is
+    narrower than it looked and worth keeping: the cuts are where the plan put them and the plan put them in silence,
+    and the screen would fail on a cut placed inside speech, which is the fault it was built for.
+
+176. THE GATE'S FIXTURES ARE THE PROOF THAT THE GATE STILL FIRES, AND A GATE THAT HAS STOPPED FIRING LOOKS EXACTLY
+    LIKE A CLEAN TREE. (wB-gate-docs, tools/coverage.py.) Six fixtures, six matched, is a small number and it is the
+    only thing between a gate edit and a silent gate: an edit that removes a check produces the same output on the
+    corpus as an edit that fixes one, which is no failures, and the fixtures are the only place the removed check would
+    have fired. So every change to the gate reports the fixture count and the codes check together - 6 run, 6 matched,
+    codes green - and the two repos' coverage.py are compared byte for byte, because the gate a lane ran and the gate
+    that merges have to be one program and not two. Agreement with the merge gate means same file bytes, same fixtures,
+    same codes; anything less is a lane's opinion of its own change.
+
+177. A TABLE BRANCH IS REBUILT FROM origin/main AT PUSH TIME, NEVER STACKED ON ITS OWN PREVIOUS TIP. (wB, after the
+    fifth push of one table.) The reason is not tidiness. A branch stacked on its own earlier tip carries that tip's
+    union with the other clone's copy, so the second push re-merges a block main may have changed in between and the
+    merge gate then reads a diff that is not the change being asked for. Rebuilt means fetch origin/main, cut the
+    branch from it, write the one path, run the gate against origin/main, push. The tip a report names is read from
+    ls-remote at the moment of reporting and never from the local log, and a reported branch is never rewritten: a
+    correction is a new commit on top, because a rewritten branch makes the gate's record of what it merged untrue even
+    when the content is identical. The push script asserts that HEAD is the branch it is about to push, and that
+    assertion is not ceremony - the one push that ran without it rebased the previous job's branch and force-pushed it
+    over the branch name it was supposed to be writing.
+
+178. FETCH MAIN BEFORE CUTTING, AND READ THE SHA YOU FETCHED. (rule 163's stale checkout, written as the step it was
+    missing.) A clone that has been sitting since the previous job cuts a branch from a main nobody else is on, and the
+    diff it produces against current main then contains other lanes' work as well as its own, which reads at the gate
+    as a branch that changes far more than it says. The step is: fetch, read the main sha, cut from that sha, and name
+    that sha in the report. A branch whose base is not the main its report names is not ready to merge, however green
+    its gate is.
+
+179. THE INSTRUMENT'S SHA IS CHECKED WHEN THE CLONE IS MADE, NOT WHEN THE ROW IS GRADED. (the read rows, after an
+    instrument string was found recording whatever was installed at grading time.) Every read in this tree names the
+    reader and the model weights with their sha256, 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671
+    for the small int8 model used throughout. That number has to be verified at clone time and carried by every row the
+    clone produces, because a sha recorded at grading time records what was installed when somebody looked, which is
+    not necessarily what read the file; a row whose sha cannot be traced to the clone's pinned weights is a read by an
+    unknown reader, and the count it carries is a count by an unknown reader.
