@@ -1985,5 +1985,178 @@
  "master_refs": {
   "68": "11483208"
  },
- "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured."
+ "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured.",
+ "read_by_edition": {
+  "128": {
+   "edition": "128",
+   "files_read": 31,
+   "clean": 15,
+   "flagged": [
+    "089003.mp3",
+    "089004.mp3",
+    "089005.mp3",
+    "089006.mp3",
+    "089007.mp3",
+    "089008.mp3",
+    "089011.mp3",
+    "089012.mp3",
+    "089014.mp3",
+    "089015.mp3",
+    "089016.mp3",
+    "089020.mp3",
+    "089023.mp3",
+    "089027.mp3",
+    "089029.mp3",
+    "089030.mp3"
+   ],
+   "chunked": 1,
+   "truncated": 0,
+   "hard_fail": [],
+   "method": "whole-file ASR (faster-whisper small int8, unprompted, word timestamps); coverage judged against the file's last speech end, not its duration (tolerance 0.5 s)",
+   "flagged_note": "flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated",
+   "_source": "128k repo"
+  },
+  "64": {
+   "edition": "64",
+   "files_read": 31,
+   "clean": 16,
+   "flagged": [
+    "089003.mp3",
+    "089004.mp3",
+    "089005.mp3",
+    "089007.mp3",
+    "089008.mp3",
+    "089011.mp3",
+    "089012.mp3",
+    "089014.mp3",
+    "089015.mp3",
+    "089016.mp3",
+    "089020.mp3",
+    "089023.mp3",
+    "089027.mp3",
+    "089029.mp3",
+    "089030.mp3"
+   ],
+   "chunked": 2,
+   "truncated": 0,
+   "hard_fail": [],
+   "method": "whole-file ASR (faster-whisper small int8, unprompted, word timestamps); coverage judged against the file's last speech end, not its duration (tolerance 0.5 s)",
+   "flagged_note": "flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated",
+   "_source": "128k repo"
+  }
+ },
+ "union_conflicts": [
+  {
+   "file": "089000.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "089001.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "089002.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "089006.mp3",
+   "edition": "64",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "089009.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "089010.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "089013.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "089017.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "089018.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "089019.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "089021.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "089022.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "089024.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "089025.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "089026.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "089028.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  }
+ ]
 }
