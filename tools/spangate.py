@@ -149,6 +149,8 @@ def _selftest():
 
 def main():
     av = sys.argv[1:]
+    if not _selftest():
+        return 3
     if '--ledger' in av:
         def opt(name, default=None):
             if name not in av:
@@ -162,8 +164,6 @@ def main():
             lp = 'work/sweep_ledger.json'
         return ledger_mode(lp, opt('--repo', '.'), opt('--tree', 'HEAD'))
     require = '--require-reads' in av
-    if not _selftest():
-        return 3
     args = [a for a in av if a != '--require-reads']
     if not args:
         print('usage: spangate.py WORK/spans_NNN.json [...] [--require-reads]')
@@ -236,6 +236,11 @@ def _blob_sha256(repo, tree, path):
     return hashlib.sha256(r.stdout).hexdigest()
 
 
+def _resolves(repo, rev):
+    return subprocess.run(['git', '-C', repo, 'rev-parse', '--verify', '--quiet', rev + '^{commit}'],
+                          capture_output=True).returncode == 0
+
+
 def _is_ancestor(repo, a, b):
     return subprocess.run(['git', '-C', repo, 'merge-base', '--is-ancestor', a, b]).returncode == 0
 
@@ -254,7 +259,10 @@ def ledger_mode(ledger_path, repo, tree):
         sys.stderr.write('sweepcheck: ledger has no entries list - refusing to pass\n')
         return 2
     bad = 0
+    unresolved = []
     for i, e in enumerate(entries):
+        if not _resolves(repo, e.get('tree_sha') or ''):
+            unresolved.append((i, e.get('surah'), (e.get('tree_sha') or '')[:12]))
         miss = [f for f in LEDGER_FIELDS if f not in e]
         if miss:
             print('LEDGER-BAD entry %d: missing %s' % (i, ','.join(miss)))
@@ -270,6 +278,10 @@ def ledger_mode(ledger_path, repo, tree):
         if e['verdict'] not in ('swept', 'partial', 'failed'):
             print('LEDGER-BAD entry %d %s: verdict %r is not swept/partial/failed' % (i, e['surah'], e['verdict']))
             bad += 1
+    for i, su, sha in unresolved:
+        print('LEDGER-BAD entry %d %s: tree %s does not resolve in this repo - the audio could not be checked'
+              % (i, su, sha))
+        bad += 1
     surahs = sorted({l.split()[0][:3] for l in _git(repo, 'ls-tree', '-r', '--name-only', tree).split('\n')
                      if l.endswith('.mp3')})
     swept = stale = unswept = 0
