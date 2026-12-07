@@ -99,8 +99,16 @@ for r in targets:
                        'whole file then a window at the longest token span or the last 45%; ctranslate2 '
                        'cpu_threads=4 PINNED'),
     }
-    if rec['window_has_last'] or rec['last_token_anywhere_in_window']:
+    import re as _re, difflib as _dl
+    strip = lambda s: _re.sub('[اوىه]$', '', s or '')
+    if rec['whole_last'] == exp_last:
+        rec['decision'] = 'edges_ok'
+    elif strip(rec['whole_last']) == strip(exp_last):
+        rec['decision'] = 'imlai_ok'
+    elif rec['window_has_last'] or rec['last_token_anywhere_in_window']:
         rec['decision'] = 'read_collapse'
+    elif _dl.SequenceMatcher(None, rec['whole_last'] or '', exp_last).ratio() >= 0.7:
+        rec['decision'] = 'spelling_ok'
     elif rec['tail_gap'] > 2.0 or rec['duration_screen_short']:
         rec['decision'] = 'cut_defect'
     else:

@@ -990,3 +990,28 @@ Read this before writing a table.
     the dagger-alef question became two thirds of one worker's failures. Where the two sides must be normalised
     separately, both functions are written down side by side and a difference between them is a fault in the
     comparison, not a finding about the audio.
+
+127. The opening hamza can come back as a separate word. A window over the first six seconds of 023055 hears
+    هل يحسبون where the ayah opens أيحسبون, and the rest of that window matches the ayah word for word: the
+    audio opens on the ayah's own first word, and the recogniser rendered the opening hamza as a word of its
+    own and split the next. So an opening that differs by one short word, with the remainder of the window
+    matching, is this class and not a cut fault; the row keeps the window and its timings in the note. The
+    evidence that separates it from a real opening mismatch is the window, not the count. wK met the same
+    shape in 050015, هل for أفعيينا, windowed it over 0 to 6 s, heard افعينا with the next two words in
+    order and cleared it, so the class is confirmed in two surahs by two readers.
+
+128. A reference file is an instrument and an instrument without a hash is a rumour. The reference this tree
+    grades against is tools/text_tokens.json at 987,774 bytes, sha256
+    8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c, generated with --dagger-alif so the
+    superscript alef is a plain alef. The same generator run without that flag writes 645,716 bytes at
+    051867f1 and deletes the letter instead of converting it, and a block graded against it is not a
+    measurement. Every row records the sha256 of the reference beside its decode setting, and a grader checks
+    the hash before it grades a row, not after.
+
+129. Two screens, two classes, and neither replaces the other. The duration screen catches a lost span: a file
+    too short for its ayah's tokens, as 007092 is at 9.6 s for an ayah that needs 19.6. The seam test catches a
+    moved or missing word: the word absent here and present at the head of the next file, allowing that head to
+    be a recognised split of its own first word. A reader who runs only the seam test will clear 007092, because
+    ten seconds of audio are absent from both files and there is nothing at the neighbour's head to find; a
+    reader who runs only durations will clear every wrong word. The two cover different failure classes: a block
+    is not verified until both have run, and neither result implies the other.

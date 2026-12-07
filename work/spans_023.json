@@ -403,7 +403,11 @@
    "master": "11483203",
    "read_counts": {
     "128": {
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 2},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 2
+     },
      "n": 4,
      "verdict": "clean",
      "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
@@ -422,7 +426,11 @@
      "per_row_read": true
     },
     "64": {
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 2},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 2
+     },
      "n": 4,
      "verdict": "clean",
      "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
@@ -467,7 +475,11 @@
    "master": "11483203",
    "read_counts": {
     "128": {
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 2},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 2
+     },
      "n": 10,
      "verdict": "clean",
      "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
@@ -486,7 +498,11 @@
      "per_row_read": true
     },
     "64": {
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 2},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 2
+     },
      "n": 10,
      "verdict": "clean",
      "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
@@ -531,7 +547,11 @@
    "master": "11483203",
    "read_counts": {
     "128": {
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 2},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 2
+     },
      "n": 6,
      "verdict": "cleared",
      "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
@@ -552,12 +572,25 @@
      "verdict_change": "the edition block said clean for this file; the per-row count and pair say cleared"
     },
     "64": {
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 2},
-     "n": null,
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 2
+     },
+     "n": 6,
      "verdict": "clean",
      "instrument": "edition block read_64 of this table: files_read 119, clean 115, flagged 4; block method: ",
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 4 flagged files and the block closes (files_read 119 equals the 119 rows in this table, clean 115 equals 119 minus 4).",
-     "edition_block": true
+     "edition_block": true,
+     "counted_from": "whole-file token list joined from the model's own word-timestamped segments",
+     "edge_pass": true,
+     "edge_instrument": "wF edge fill: faster-whisper small int8, word_timestamps on, vad_filter off, whole-file single pass; ctranslate2 cpu_threads=4 PINNED",
+     "first_heard": "فمن",
+     "last_heard": "العادون",
+     "first_expected": "فمن",
+     "last_expected": "العادون",
+     "expected": 7,
+     "diff": -1
     }
    }
   },
@@ -586,7 +619,11 @@
    "master": "11483203",
    "read_counts": {
     "128": {
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 2},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 2
+     },
      "n": 5,
      "verdict": "clean",
      "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
@@ -605,7 +642,11 @@
      "per_row_read": true
     },
     "64": {
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 2},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 2
+     },
      "n": 5,
      "verdict": "clean",
      "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
@@ -1032,11 +1073,20 @@
      }
     },
     "64": {
-     "n": null,
+     "n": 22,
      "verdict": "clean",
      "instrument": "edition block read_64 of this table: files_read 119, clean 115, flagged 4; block method: ",
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 4 flagged files and the block closes (files_read 119 equals the 119 rows in this table, clean 115 equals 119 minus 4).",
-     "edition_block": true
+     "edition_block": true,
+     "counted_from": "whole-file token list joined from the model's own word-timestamped segments",
+     "edge_pass": true,
+     "edge_instrument": "wF edge fill: faster-whisper small int8, word_timestamps on, vad_filter off, whole-file single pass; ctranslate2 cpu_threads=4 PINNED",
+     "first_heard": "ثم",
+     "last_heard": "الخالقين",
+     "first_expected": "ثم",
+     "last_expected": "الخالقين",
+     "expected": 21,
+     "diff": 1
     }
    }
   },
@@ -1457,11 +1507,20 @@
      "verdict_change": "the edition block said clean for this file; the per-row count and pair say cleared"
     },
     "64": {
-     "n": null,
+     "n": 16,
      "verdict": "clean",
      "instrument": "edition block read_64 of this table: files_read 119, clean 115, flagged 4; block method: ",
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 4 flagged files and the block closes (files_read 119 equals the 119 rows in this table, clean 115 equals 119 minus 4).",
-     "edition_block": true
+     "edition_block": true,
+     "counted_from": "whole-file token list joined from the model's own word-timestamped segments",
+     "edge_pass": true,
+     "edge_instrument": "wF edge fill: faster-whisper small int8, word_timestamps on, vad_filter off, whole-file single pass; ctranslate2 cpu_threads=4 PINNED",
+     "first_heard": "وان",
+     "last_heard": "تاكلون",
+     "first_expected": "وان",
+     "last_expected": "تاكلون",
+     "expected": 15,
+     "diff": 1
     }
    }
   },
@@ -1572,11 +1631,20 @@
      "verdict_change": "the edition block said clean for this file; the per-row count and pair say cleared"
     },
     "64": {
-     "n": null,
+     "n": 17,
      "verdict": "clean",
      "instrument": "edition block read_64 of this table: files_read 119, clean 115, flagged 4; block method: ",
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 4 flagged files and the block closes (files_read 119 equals the 119 rows in this table, clean 115 equals 119 minus 4).",
-     "edition_block": true
+     "edition_block": true,
+     "counted_from": "whole-file token list joined from the model's own word-timestamped segments",
+     "edge_pass": true,
+     "edge_instrument": "wF edge fill: faster-whisper small int8, word_timestamps on, vad_filter off, whole-file single pass; ctranslate2 cpu_threads=4 PINNED",
+     "first_heard": "ولقد",
+     "last_heard": "تتقون",
+     "first_expected": "ولقد",
+     "last_expected": "تتقون",
+     "expected": 16,
+     "diff": 1
     }
    }
   },
@@ -1729,7 +1797,11 @@
    "master": "11483203",
    "read_counts": {
     "128": {
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 2},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 2
+     },
      "n": 5,
      "verdict": "clean",
      "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
@@ -1748,7 +1820,11 @@
      "per_row_read": true
     },
     "64": {
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 2},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 2
+     },
      "n": 5,
      "verdict": "clean",
      "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
@@ -1861,11 +1937,20 @@
      }
     },
     "64": {
-     "n": null,
+     "n": 37,
      "verdict": "clean",
      "instrument": "edition block read_64 of this table: files_read 119, clean 115, flagged 4; block method: ",
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 4 flagged files and the block closes (files_read 119 equals the 119 rows in this table, clean 115 equals 119 minus 4).",
-     "edition_block": true
+     "edition_block": true,
+     "counted_from": "whole-file token list joined from the model's own word-timestamped segments",
+     "edge_pass": true,
+     "edge_instrument": "wF edge fill: faster-whisper small int8, word_timestamps on, vad_filter off, whole-file single pass; ctranslate2 cpu_threads=4 PINNED",
+     "first_heard": "فاوحينا",
+     "last_heard": "مغرقون",
+     "first_expected": "فاوحينا",
+     "last_expected": "مغرقون",
+     "expected": 32,
+     "diff": 5
     }
    }
   },
@@ -2580,7 +2665,11 @@
    "master": "11483196",
    "read_counts": {
     "128": {
-     "placement": {"decided_by": "order", "occurrence": 2, "candidates": 2},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 2,
+      "candidates": 2
+     },
      "n": 5,
      "verdict": "clean",
      "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
@@ -2599,7 +2688,11 @@
      "per_row_read": true
     },
     "64": {
-     "placement": {"decided_by": "order", "occurrence": 2, "candidates": 2},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 2,
+      "candidates": 2
+     },
      "n": 5,
      "verdict": "clean",
      "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
@@ -2830,7 +2923,11 @@
    "master": "11483196",
    "read_counts": {
     "128": {
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 2},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 2
+     },
      "n": 7,
      "verdict": "clean",
      "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
@@ -2849,7 +2946,11 @@
      "per_row_read": true
     },
     "64": {
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 2},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 2
+     },
      "n": 7,
      "verdict": "clean",
      "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
@@ -2914,11 +3015,20 @@
      "verdict_change": "the edition block said clean for this file; the per-row count and pair say cleared"
     },
     "64": {
-     "n": null,
+     "n": 18,
      "verdict": "clean",
      "instrument": "edition block read_64 of this table: files_read 119, clean 115, flagged 4; block method: ",
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 4 flagged files and the block closes (files_read 119 equals the 119 rows in this table, clean 115 equals 119 minus 4).",
-     "edition_block": true
+     "edition_block": true,
+     "counted_from": "whole-file token list joined from the model's own word-timestamped segments",
+     "edge_pass": true,
+     "edge_instrument": "wF edge fill: faster-whisper small int8, word_timestamps on, vad_filter off, whole-file single pass; ctranslate2 cpu_threads=4 PINNED",
+     "first_heard": "ثم",
+     "last_heard": "يؤمنون",
+     "first_expected": "ثم",
+     "last_expected": "يؤمنون",
+     "expected": 19,
+     "diff": -1
     }
    }
   },
@@ -3091,11 +3201,20 @@
      "verdict_change": "the edition block said clean for this file; the per-row count and pair say cleared"
     },
     "64": {
-     "n": null,
+     "n": 9,
      "verdict": "clean",
      "instrument": "edition block read_64 of this table: files_read 119, clean 115, flagged 4; block method: ",
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 4 flagged files and the block closes (files_read 119 equals the 119 rows in this table, clean 115 equals 119 minus 4).",
-     "edition_block": true
+     "edition_block": true,
+     "counted_from": "whole-file token list joined from the model's own word-timestamped segments",
+     "edge_pass": true,
+     "edge_instrument": "wF edge fill: faster-whisper small int8, word_timestamps on, vad_filter off, whole-file single pass; ctranslate2 cpu_threads=4 PINNED",
+     "first_heard": "فقالوا",
+     "last_heard": "عابدون",
+     "first_expected": "فقالوا",
+     "last_expected": "عابدون",
+     "expected": 7,
+     "diff": 2
     }
    }
   },
@@ -3330,11 +3449,21 @@
      "verdict_change": "the edition block said clean for this file; the per-row count and pair say cleared"
     },
     "64": {
-     "n": null,
+     "n": 12,
      "verdict": "clean",
      "instrument": "edition block read_64 of this table: files_read 119, clean 115, flagged 4; block method: ",
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 4 flagged files and the block closes (files_read 119 equals the 119 rows in this table, clean 115 equals 119 minus 4).",
-     "edition_block": true
+     "edition_block": true,
+     "counted_from": "whole-file token list joined from the model's own word-timestamped segments",
+     "edge_pass": false,
+     "edge_note": "first edge: يا heard for ياايها, the vocative taken as two words (README 112), not a cut fault",
+     "edge_instrument": "wF edge fill: faster-whisper small int8, word_timestamps on, vad_filter off, whole-file single pass; ctranslate2 cpu_threads=4 PINNED",
+     "first_heard": "يا",
+     "last_heard": "عليم",
+     "first_expected": "ياايها",
+     "last_expected": "عليم",
+     "expected": 11,
+     "diff": 1
     }
    }
   },
@@ -3569,11 +3698,21 @@
      "verdict_change": "the edition block said clean for this file; the per-row count and pair say cleared"
     },
     "64": {
-     "n": null,
+     "n": 9,
      "verdict": "clean",
      "instrument": "edition block read_64 of this table: files_read 119, clean 115, flagged 4; block method: ",
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 4 flagged files and the block closes (files_read 119 equals the 119 rows in this table, clean 115 equals 119 minus 4).",
-     "edition_block": true
+     "edition_block": true,
+     "counted_from": "whole-file token list joined from the model's own word-timestamped segments",
+     "edge_pass": false,
+     "edge_note": "last edge: وبنين؟ against وبنين is recogniser punctuation (README 114). First edge: a window over 0.00-6.00 s hears هل يحسبون where the ayah opens أيحسبون, the rest of the window matching the ayah word for word (ان ما نمدهم ... وبنين), so the audio opens on the ayah's first word and the recogniser rendered the opening hamza as هل; not a cut fault and not one of the four named classes, recorded as heard so the class can be named if it recurs.",
+     "edge_instrument": "wF edge fill: faster-whisper small int8, word_timestamps on, vad_filter off, whole-file single pass; ctranslate2 cpu_threads=4 PINNED",
+     "first_heard": "هل",
+     "last_heard": "وبنين؟",
+     "first_expected": "ايحسبون",
+     "last_expected": "وبنين",
+     "expected": 7,
+     "diff": 2
     }
    }
   },
@@ -5176,11 +5315,20 @@
      "verdict_change": "the edition block said clean for this file; the per-row count and pair say cleared"
     },
     "64": {
-     "n": null,
+     "n": 5,
      "verdict": "clean",
      "instrument": "edition block read_64 of this table: files_read 119, clean 115, flagged 4; block method: ",
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 4 flagged files and the block closes (files_read 119 equals the 119 rows in this table, clean 115 equals 119 minus 4).",
-     "edition_block": true
+     "edition_block": true,
+     "counted_from": "whole-file token list joined from the model's own word-timestamped segments",
+     "edge_pass": true,
+     "edge_instrument": "wF edge fill: faster-whisper small int8, word_timestamps on, vad_filter off, whole-file single pass; ctranslate2 cpu_threads=4 PINNED",
+     "first_heard": "بل",
+     "last_heard": "الاولون",
+     "first_expected": "بل",
+     "last_expected": "الاولون",
+     "expected": 6,
+     "diff": -1
     }
    }
   },
@@ -5477,11 +5625,20 @@
      "verdict_change": "the edition block said clean for this file; the per-row count and pair say cleared"
     },
     "64": {
-     "n": null,
+     "n": 7,
      "verdict": "clean",
      "instrument": "edition block read_64 of this table: files_read 119, clean 115, flagged 4; block method: ",
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 4 flagged files and the block closes (files_read 119 equals the 119 rows in this table, clean 115 equals 119 minus 4).",
-     "edition_block": true
+     "edition_block": true,
+     "counted_from": "whole-file token list joined from the model's own word-timestamped segments",
+     "edge_pass": true,
+     "edge_instrument": "wF edge fill: faster-whisper small int8, word_timestamps on, vad_filter off, whole-file single pass; ctranslate2 cpu_threads=4 PINNED",
+     "first_heard": "قل",
+     "last_heard": "العظيم",
+     "first_expected": "قل",
+     "last_expected": "العظيم",
+     "expected": 8,
+     "diff": -1
     }
    }
   },
@@ -5842,11 +5999,20 @@
      "per_row_read": true
     },
     "64": {
-     "n": null,
+     "n": 6,
      "verdict": "clean",
      "instrument": "edition block read_64 of this table: files_read 119, clean 115, flagged 4; block method: ",
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 4 flagged files and the block closes (files_read 119 equals the 119 rows in this table, clean 115 equals 119 minus 4).",
-     "edition_block": true
+     "edition_block": true,
+     "counted_from": "whole-file token list joined from the model's own word-timestamped segments",
+     "edge_pass": true,
+     "edge_instrument": "wF edge fill: faster-whisper small int8, word_timestamps on, vad_filter off, whole-file single pass; ctranslate2 cpu_threads=4 PINNED",
+     "first_heard": "عالم",
+     "last_heard": "يشركون",
+     "first_expected": "عالم",
+     "last_expected": "يشركون",
+     "expected": 6,
+     "diff": 0
     }
    }
   },
@@ -6395,11 +6561,20 @@
      "verdict_change": "the edition block said clean for this file; the per-row count and pair say cleared"
     },
     "64": {
-     "n": null,
+     "n": 9,
      "verdict": "clean",
      "instrument": "edition block read_64 of this table: files_read 119, clean 115, flagged 4; block method: ",
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 4 flagged files and the block closes (files_read 119 equals the 119 rows in this table, clean 115 equals 119 minus 4).",
-     "edition_block": true
+     "edition_block": true,
+     "counted_from": "whole-file token list joined from the model's own word-timestamped segments",
+     "edge_pass": true,
+     "edge_instrument": "wF edge fill: faster-whisper small int8, word_timestamps on, vad_filter off, whole-file single pass; ctranslate2 cpu_threads=4 PINNED",
+     "first_heard": "فاذا",
+     "last_heard": "يتسالون",
+     "first_expected": "فاذا",
+     "last_expected": "يتسالون",
+     "expected": 10,
+     "diff": -1
     }
    }
   },
@@ -6572,11 +6747,20 @@
      "verdict_change": "the edition block said clean for this file; the per-row count and pair say cleared"
     },
     "64": {
-     "n": null,
+     "n": 7,
      "verdict": "clean",
      "instrument": "edition block read_64 of this table: files_read 119, clean 115, flagged 4; block method: ",
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 4 flagged files and the block closes (files_read 119 equals the 119 rows in this table, clean 115 equals 119 minus 4).",
-     "edition_block": true
+     "edition_block": true,
+     "counted_from": "whole-file token list joined from the model's own word-timestamped segments",
+     "edge_pass": true,
+     "edge_instrument": "wF edge fill: faster-whisper small int8, word_timestamps on, vad_filter off, whole-file single pass; ctranslate2 cpu_threads=4 PINNED",
+     "first_heard": "تلفح",
+     "last_heard": "كالحون",
+     "first_expected": "تلفح",
+     "last_expected": "كالحون",
+     "expected": 6,
+     "diff": 1
     }
    }
   },
@@ -6623,11 +6807,20 @@
      "per_row_read": true
     },
     "64": {
-     "n": null,
+     "n": 8,
      "verdict": "clean",
      "instrument": "edition block read_64 of this table: files_read 119, clean 115, flagged 4; block method: ",
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 4 flagged files and the block closes (files_read 119 equals the 119 rows in this table, clean 115 equals 119 minus 4).",
-     "edition_block": true
+     "edition_block": true,
+     "counted_from": "whole-file token list joined from the model's own word-timestamped segments",
+     "edge_pass": true,
+     "edge_instrument": "wF edge fill: faster-whisper small int8, word_timestamps on, vad_filter off, whole-file single pass; ctranslate2 cpu_threads=4 PINNED",
+     "first_heard": "الم",
+     "last_heard": "تكذبون",
+     "first_expected": "الم",
+     "last_expected": "تكذبون",
+     "expected": 8,
+     "diff": 0
     }
    }
   },
@@ -6924,11 +7117,21 @@
      "verdict_change": "the edition block said clean for this file; the per-row count and pair say cleared"
     },
     "64": {
-     "n": null,
+     "n": 9,
      "verdict": "clean",
      "instrument": "edition block read_64 of this table: files_read 119, clean 115, flagged 4; block method: ",
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 4 flagged files and the block closes (files_read 119 equals the 119 rows in this table, clean 115 equals 119 minus 4).",
-     "edition_block": true
+     "edition_block": true,
+     "counted_from": "whole-file token list joined from the model's own word-timestamped segments",
+     "edge_pass": false,
+     "edge_note": "first edge: فتخذتمهم against فاتخذتموهم, one letter elided by the recogniser (README 111 class), not a cut fault",
+     "edge_instrument": "wF edge fill: faster-whisper small int8, word_timestamps on, vad_filter off, whole-file single pass; ctranslate2 cpu_threads=4 PINNED",
+     "first_heard": "فتخذتمهم",
+     "last_heard": "تضحكون",
+     "first_expected": "فاتخذتموهم",
+     "last_expected": "تضحكون",
+     "expected": 8,
+     "diff": 1
     }
    }
   },
