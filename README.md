@@ -1335,8 +1335,31 @@ Read this before writing a table.
     inherited, meaning it is carried from an earlier edition with no read of its own here. A row that carries a token
     list can never be marked inherited, because it could have been measured and the marker is for what this tree
     cannot measure, not for what nobody has tried yet. An unmarked row has no default, because a default would bless
-    every unmarked row in the corpus at once. The gate prints the split on a line that is not a pass: measured 8,
-    inherited 352, unmarked 12. The 12 are spans_001's 001001 to 001006 in both editions, the rows whose read copy
-    was folded when the double read key was cleared. They are printed as a residue and today they do not fail the
-    line. That is the open item here: the intent was that an unmarked row fails as it did before, and the number to
-    watch until it does is 12.
+    every unmarked row in the corpus at once. The gate prints the split: measured 8, inherited 352, unmarked 12,
+    and those 12 fail exit 13 by name - spans_021's 021003, 021014, 021017, 021022, 021023, 021028, 021030,
+    021034, 021036 and 021039 at 64, and 073020 at both editions. Eleven of the twelve are the 64 edition, which is
+    what a 64 verdict copied from the 128 edition block looks like. Their blocks carry a count under heard_words and
+    a named instrument, but they also carry edition_block, or a note saying the edges were stamped, and n is null on
+    every one. Until each has a read of its own edition the gate is red on 12, and that is the correct state rather
+    than a note explaining why the line is absent. The reason the line was green before this is in 158.
+
+157. THE TWO EDITIONS ARE ONE BUILD OR THEY ARE NOT, AND THE GATE SAYS WHICH. (45 work files had diverged and no line
+    said so.) exit 11 was documented as "a table that differs between the clones" and could never fire between the
+    editions, because the editions are two repositories with two histories: the check compared them only when both
+    stood at the same commit, and they never can. Parity is now a content comparison. Every work file must agree,
+    apart from the files and fields that are per-edition by construction, and those are named in the code rather
+    than assumed: read_*.json, which is a read summary per edition, sweep_ledger.json, whose entries name the
+    edition, the tree sha they measured and when, and inside a table the edition label and a per-edition source tag.
+    Everything else is a failure, printed with the first differing paths in each file. On the day it went in it found
+    3 files that existed on one side only and 37 that differed, which was the part 61 lane and the 086-114 provenance
+    landing on 128k and nothing on 64k. Mirroring them made both editions green on exit 11 and identical in every
+    compared file. A lane that lands on one edition is now caught the same day instead of accumulating.
+
+158. THREE WAYS A COUNT LIES, ALL THREE FOUND IN THIS GATE'S OWN OUTPUT. First, subtracting one total from another:
+    exit 13 removed the inherited total (352) from the stamped total (12) and got zero, so twelve real stamps printed
+    as a pass. The fix is to exclude the inherited rows by identity, row by row, and never to subtract two totals.
+    Second, a fixture that fires a code incidentally: the base fixture fires 16 and 20, so a fixture that "shows" 20
+    by adding a short count proves nothing, and the harness now prints demonstrated separately from noticed, with 20
+    on the noticed list. Third, a writer that extended a list with a string: spans_001's open_items became a
+    79-element character list, and no screen read it as wrong because every screen checks a table, never a field's
+    type. It is now two verbatim items. A note field is data too.
