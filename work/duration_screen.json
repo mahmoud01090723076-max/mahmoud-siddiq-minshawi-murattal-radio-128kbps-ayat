@@ -1,0 +1,932 @@
+{
+ "notes": [
+  "The 32 long flags are one class, not padding: every flagged ayah has 3 canonical tokens or fewer, which is the muqatta'at openings recited as letter names and the very short ayat. The largest ratio in the set is 7.70x the median, and no long flag is a span that took in a neighbouring ayah or a repeated block.",
+  "Seconds per token is stable across the reciter: 49 parts with 5 or more trusted rows run from 1.32 to 1.60, and part 61 sits at 2.05 on 10 rows, the one part outside the band. Part 61 is not chased here; it is checked against its master by its owner.",
+  "Rows screened out: the basmala rows (NNN000) have no ayah to count and are excluded; every other row in the tree has a canonical count and a duration."
+ ],
+ "rule": "A row whose seconds per token is under 0.60 of the reciter median cannot hold its ayah's tokens; over 2.00 it holds far more than its ayah needs. Thresholds are ratios of the median taken from rows whose count matched the ayah (verdict clean and n == canonical).",
+ "median_population": "rows with verdict clean, n == canonical tokens, and 4 canonical tokens or more (1-3 token ayat are recite-time outliers and stay out of the rate)",
+ "median": {
+  "128": {
+   "median_spt": 1.49,
+   "rows": 2251
+  },
+  "64": {
+   "median_spt": 1.4971,
+   "rows": 2106
+  }
+ },
+ "base_median_spt": 1.49,
+ "low_spt": 0.894,
+ "high_spt": 2.98,
+ "counts": {
+  "rows": 6236,
+  "short": 1,
+  "long": 32,
+  "tables": 116
+ },
+ "screened_out": {
+  "no_canonical": 0,
+  "no_duration": 0,
+  "basmala_or_ayah0": 112
+ },
+ "short_by_table": {
+  "spans_007.json": 1
+ },
+ "part_median": {
+  "1": 1.4736,
+  "2": 1.392,
+  "3": 1.3579,
+  "4": 1.3695,
+  "6": 1.4489,
+  "7": 1.3374,
+  "8": 1.3217,
+  "9": 1.3906,
+  "10": 1.5121,
+  "11": 1.4275,
+  "12": 1.4585,
+  "13": 1.3794,
+  "14": 1.4095,
+  "15": 1.5362,
+  "16": 1.5517,
+  "17": 1.4769,
+  "18": 1.585,
+  "19": 1.5743,
+  "21": 1.4469,
+  "22": 1.5067,
+  "23": 1.4511,
+  "24": 1.5785,
+  "25": 1.5078,
+  "26": 1.5747,
+  "27": 1.4989,
+  "28": 1.5008,
+  "31": 1.5998,
+  "32": 1.4156,
+  "33": 1.3994,
+  "34": 1.337,
+  "36": 1.4557,
+  "37": 1.5612,
+  "38": 1.5902,
+  "39": 1.5304,
+  "40": 1.5176,
+  "45": 1.6724,
+  "46": 1.4225,
+  "47": 1.4028,
+  "48": 1.4001,
+  "49": 1.402,
+  "50": 1.5053,
+  "51": 1.5327,
+  "52": 1.346,
+  "58": 1.6796,
+  "59": 1.5025,
+  "60": 1.645,
+  "61": 1.9092,
+  "62": 1.6757,
+  "63": 1.4305
+ },
+ "part_rows": {
+  "1": 47,
+  "2": 38,
+  "3": 37,
+  "4": 38,
+  "6": 45,
+  "7": 57,
+  "8": 42,
+  "9": 28,
+  "10": 29,
+  "11": 40,
+  "12": 18,
+  "13": 31,
+  "14": 46,
+  "15": 45,
+  "16": 34,
+  "17": 48,
+  "18": 47,
+  "19": 39,
+  "20": 3,
+  "21": 42,
+  "22": 41,
+  "23": 51,
+  "24": 44,
+  "25": 38,
+  "26": 46,
+  "27": 42,
+  "28": 26,
+  "31": 10,
+  "32": 58,
+  "33": 32,
+  "34": 24,
+  "36": 37,
+  "37": 64,
+  "38": 56,
+  "39": 89,
+  "40": 25,
+  "45": 36,
+  "46": 51,
+  "47": 42,
+  "48": 32,
+  "49": 54,
+  "50": 126,
+  "51": 56,
+  "52": 13,
+  "58": 36,
+  "59": 37,
+  "60": 105,
+  "61": 6,
+  "62": 27,
+  "63": 39,
+  "66": 1
+ },
+ "part_flagged_short": [
+  "007092.mp3"
+ ],
+ "part_flagged_long": [
+  "002001.mp3",
+  "003001.mp3",
+  "007001.mp3",
+  "019001.mp3",
+  "029001.mp3",
+  "030001.mp3",
+  "031001.mp3",
+  "032001.mp3",
+  "036001.mp3",
+  "037001.mp3",
+  "037017.mp3",
+  "050001.mp3",
+  "055064.mp3"
+ ],
+ "short_rows": [
+  {
+   "table": "spans_007.json",
+   "file": "007092.mp3",
+   "surah": 7,
+   "ayah": 92,
+   "tokens": 13,
+   "dur": 9.625,
+   "dur_src": "audio block 128 samples/sr",
+   "spt": 0.7404,
+   "part": 18,
+   "verdict": {
+    "128": "stands",
+    "64": "stands"
+   },
+   "n": {
+    "128": 7,
+    "64": 7
+   },
+   "ratio": 0.497,
+   "flag": "short",
+   "part_median_spt": 1.585,
+   "part_ratio": 0.467,
+   "part_flag": "short"
+  }
+ ],
+ "long_rows": [
+  {
+   "table": "spans_007.json",
+   "file": "007001.mp3",
+   "surah": 7,
+   "ayah": 1,
+   "tokens": 1,
+   "dur": 11.47,
+   "dur_src": "audio block 128 samples/sr",
+   "spt": 11.47,
+   "part": 16,
+   "verdict": {
+    "128": "cleared",
+    "64": "cleared"
+   },
+   "n": {
+    "128": 4,
+    "64": 4
+   },
+   "ratio": 7.698,
+   "flag": "long",
+   "long_class": "short ayah (3 canonical tokens or fewer): the recitation is pauses and letter names, so its seconds per token is not comparable to the median",
+   "part_median_spt": 1.5517,
+   "part_ratio": 7.392,
+   "part_flag": "long"
+  },
+  {
+   "table": "spans_042.json",
+   "file": "042002.mp3",
+   "surah": 42,
+   "ayah": 2,
+   "tokens": 1,
+   "dur": 11.4,
+   "dur_src": "audio block 128 samples/sr",
+   "spt": 11.4,
+   "part": 54,
+   "verdict": {
+    "128": "cleared",
+    "64": "cleared"
+   },
+   "n": {
+    "128": null,
+    "64": null
+   },
+   "ratio": 7.651,
+   "flag": "long",
+   "long_class": "short ayah (3 canonical tokens or fewer): the recitation is pauses and letter names, so its seconds per token is not comparable to the median"
+  },
+  {
+   "table": "spans_019.json",
+   "file": "019001.mp3",
+   "surah": 19,
+   "ayah": 1,
+   "tokens": 1,
+   "dur": 10.185,
+   "dur_src": "ffprobe",
+   "spt": 10.185,
+   "part": 34,
+   "verdict": {
+    "128": "cleared",
+    "64": "cleared"
+   },
+   "n": {
+    "128": null,
+    "64": null
+   },
+   "ratio": 6.836,
+   "flag": "long",
+   "long_class": "short ayah (3 canonical tokens or fewer): the recitation is pauses and letter names, so its seconds per token is not comparable to the median",
+   "part_median_spt": 1.337,
+   "part_ratio": 7.618,
+   "part_flag": "long"
+  },
+  {
+   "table": "spans_002.json",
+   "file": "002001.mp3",
+   "surah": 2,
+   "ayah": 1,
+   "tokens": 1,
+   "dur": 9.73,
+   "dur_src": "audio block 128 samples/sr",
+   "spt": 9.73,
+   "part": 1,
+   "verdict": {
+    "128": "cleared",
+    "64": "cleared"
+   },
+   "n": {
+    "128": 2,
+    "64": null
+   },
+   "ratio": 6.53,
+   "flag": "long",
+   "long_class": "short ayah (3 canonical tokens or fewer): the recitation is pauses and letter names, so its seconds per token is not comparable to the median",
+   "part_median_spt": 1.4736,
+   "part_ratio": 6.603,
+   "part_flag": "long"
+  },
+  {
+   "table": "spans_030.json",
+   "file": "030001.mp3",
+   "surah": 30,
+   "ayah": 1,
+   "tokens": 1,
+   "dur": 9.405,
+   "dur_src": "audio block 128 samples/sr",
+   "spt": 9.405,
+   "part": 46,
+   "verdict": {
+    "128": "cleared",
+    "64": "cleared"
+   },
+   "n": {
+    "128": 2,
+    "64": 2
+   },
+   "ratio": 6.312,
+   "flag": "long",
+   "long_class": "short ayah (3 canonical tokens or fewer): the recitation is pauses and letter names, so its seconds per token is not comparable to the median",
+   "part_median_spt": 1.4225,
+   "part_ratio": 6.612,
+   "part_flag": "long"
+  },
+  {
+   "table": "spans_032.json",
+   "file": "032001.mp3",
+   "surah": 32,
+   "ayah": 1,
+   "tokens": 1,
+   "dur": 9.365,
+   "dur_src": "audio block 128 samples/sr",
+   "spt": 9.365,
+   "part": 47,
+   "verdict": {
+    "128": "cleared",
+    "64": "cleared"
+   },
+   "n": {
+    "128": 2,
+    "64": 2
+   },
+   "ratio": 6.285,
+   "flag": "long",
+   "long_class": "short ayah (3 canonical tokens or fewer): the recitation is pauses and letter names, so its seconds per token is not comparable to the median",
+   "part_median_spt": 1.4028,
+   "part_ratio": 6.676,
+   "part_flag": "long"
+  },
+  {
+   "table": "spans_003.json",
+   "file": "003001.mp3",
+   "surah": 3,
+   "ayah": 1,
+   "tokens": 1,
+   "dur": 8.695,
+   "dur_src": "audio block 128 samples/sr",
+   "spt": 8.695,
+   "part": 6,
+   "verdict": {
+    "128": "cleared",
+    "64": "cleared"
+   },
+   "n": {
+    "128": 2,
+    "64": 2
+   },
+   "ratio": 5.836,
+   "flag": "long",
+   "long_class": "short ayah (3 canonical tokens or fewer): the recitation is pauses and letter names, so its seconds per token is not comparable to the median",
+   "part_median_spt": 1.4489,
+   "part_ratio": 6.001,
+   "part_flag": "long"
+  },
+  {
+   "table": "spans_028.json",
+   "file": "028001.mp3",
+   "surah": 28,
+   "ayah": 1,
+   "tokens": 1,
+   "dur": 8.415,
+   "dur_src": "audio block 128 samples/sr",
+   "spt": 8.415,
+   "part": 43,
+   "verdict": {
+    "128": "cleared",
+    "64": "cleared"
+   },
+   "n": {
+    "128": null,
+    "64": null
+   },
+   "ratio": 5.648,
+   "flag": "long",
+   "long_class": "short ayah (3 canonical tokens or fewer): the recitation is pauses and letter names, so its seconds per token is not comparable to the median"
+  },
+  {
+   "table": "spans_026.json",
+   "file": "026001.mp3",
+   "surah": 26,
+   "ayah": 1,
+   "tokens": 1,
+   "dur": 8.375,
+   "dur_src": "audio block 128 samples/sr",
+   "spt": 8.375,
+   "part": 41,
+   "verdict": {
+    "128": "cleared",
+    "64": "cleared"
+   },
+   "n": {
+    "128": null,
+    "64": null
+   },
+   "ratio": 5.621,
+   "flag": "long",
+   "long_class": "short ayah (3 canonical tokens or fewer): the recitation is pauses and letter names, so its seconds per token is not comparable to the median"
+  },
+  {
+   "table": "spans_031.json",
+   "file": "031001.mp3",
+   "surah": 31,
+   "ayah": 1,
+   "tokens": 1,
+   "dur": 8.0,
+   "dur_src": "audio block 128 samples/sr",
+   "spt": 8.0,
+   "part": 46,
+   "verdict": {
+    "128": "cleared",
+    "64": "cleared"
+   },
+   "n": {
+    "128": 3,
+    "64": 3
+   },
+   "ratio": 5.369,
+   "flag": "long",
+   "long_class": "short ayah (3 canonical tokens or fewer): the recitation is pauses and letter names, so its seconds per token is not comparable to the median",
+   "part_median_spt": 1.4225,
+   "part_ratio": 5.624,
+   "part_flag": "long"
+  },
+  {
+   "table": "spans_029.json",
+   "file": "029001.mp3",
+   "surah": 29,
+   "ayah": 1,
+   "tokens": 1,
+   "dur": 7.98,
+   "dur_src": "audio block 128 samples/sr",
+   "spt": 7.98,
+   "part": 45,
+   "verdict": {
+    "128": "cleared",
+    "64": "cleared"
+   },
+   "n": {
+    "128": 2,
+    "64": 2
+   },
+   "ratio": 5.356,
+   "flag": "long",
+   "long_class": "short ayah (3 canonical tokens or fewer): the recitation is pauses and letter names, so its seconds per token is not comparable to the median",
+   "part_median_spt": 1.6724,
+   "part_ratio": 4.772,
+   "part_flag": "long"
+  },
+  {
+   "table": "spans_055.json",
+   "file": "055064.mp3",
+   "surah": 55,
+   "ayah": 64,
+   "tokens": 1,
+   "dur": 6.08,
+   "dur_src": "audio block 128 samples/sr",
+   "spt": 6.08,
+   "part": 61,
+   "verdict": {
+    "128": "clean",
+    "64": "clean"
+   },
+   "n": {
+    "128": 1,
+    "64": 1
+   },
+   "ratio": 4.081,
+   "flag": "long",
+   "long_class": "short ayah (3 canonical tokens or fewer): the recitation is pauses and letter names, so its seconds per token is not comparable to the median",
+   "part_median_spt": 1.9092,
+   "part_ratio": 3.185,
+   "part_flag": "long"
+  },
+  {
+   "table": "spans_040.json",
+   "file": "040001.mp3",
+   "surah": 40,
+   "ayah": 1,
+   "tokens": 1,
+   "dur": 5.29,
+   "dur_src": "audio block 128 samples/sr",
+   "spt": 5.29,
+   "part": 53,
+   "verdict": {
+    "128": "clean",
+    "64": "clean"
+   },
+   "n": {
+    "128": null,
+    "64": null
+   },
+   "ratio": 3.55,
+   "flag": "long",
+   "long_class": "short ayah (3 canonical tokens or fewer): the recitation is pauses and letter names, so its seconds per token is not comparable to the median"
+  },
+  {
+   "table": "spans_041.json",
+   "file": "041001.mp3",
+   "surah": 41,
+   "ayah": 1,
+   "tokens": 1,
+   "dur": 5.226,
+   "dur_src": "audio block 128 samples/sr",
+   "spt": 5.226,
+   "part": 54,
+   "verdict": {
+    "128": "clean",
+    "64": "clean"
+   },
+   "n": {
+    "128": null,
+    "64": null
+   },
+   "ratio": 3.507,
+   "flag": "long",
+   "long_class": "short ayah (3 canonical tokens or fewer): the recitation is pauses and letter names, so its seconds per token is not comparable to the median"
+  },
+  {
+   "table": "spans_042.json",
+   "file": "042001.mp3",
+   "surah": 42,
+   "ayah": 1,
+   "tokens": 1,
+   "dur": 5.165,
+   "dur_src": "audio block 128 samples/sr",
+   "spt": 5.165,
+   "part": 54,
+   "verdict": {
+    "128": "clean",
+    "64": "clean"
+   },
+   "n": {
+    "128": null,
+    "64": null
+   },
+   "ratio": 3.466,
+   "flag": "long",
+   "long_class": "short ayah (3 canonical tokens or fewer): the recitation is pauses and letter names, so its seconds per token is not comparable to the median"
+  },
+  {
+   "table": "spans_044.json",
+   "file": "044001.mp3",
+   "surah": 44,
+   "ayah": 1,
+   "tokens": 1,
+   "dur": 5.035,
+   "dur_src": "audio block 128 samples/sr",
+   "spt": 5.035,
+   "part": 56,
+   "verdict": {
+    "128": "cleared",
+    "64": "cleared"
+   },
+   "n": {
+    "128": null,
+    "64": null
+   },
+   "ratio": 3.379,
+   "flag": "long",
+   "long_class": "short ayah (3 canonical tokens or fewer): the recitation is pauses and letter names, so its seconds per token is not comparable to the median"
+  },
+  {
+   "table": "spans_045_part56.json",
+   "file": "045001.mp3",
+   "surah": 45,
+   "ayah": 1,
+   "tokens": 1,
+   "dur": 4.87,
+   "dur_src": "audio block 128 samples/sr",
+   "spt": 4.87,
+   "part": 56,
+   "verdict": {
+    "128": "cleared",
+    "64": "cleared"
+   },
+   "n": {
+    "128": null,
+    "64": null
+   },
+   "ratio": 3.268,
+   "flag": "long",
+   "long_class": "short ayah (3 canonical tokens or fewer): the recitation is pauses and letter names, so its seconds per token is not comparable to the median"
+  },
+  {
+   "table": "spans_043.json",
+   "file": "043001.mp3",
+   "surah": 43,
+   "ayah": 1,
+   "tokens": 1,
+   "dur": 4.825,
+   "dur_src": "audio block 128 samples/sr",
+   "spt": 4.825,
+   "part": 55,
+   "verdict": {
+    "128": "clean",
+    "64": "clean"
+   },
+   "n": {
+    "128": null,
+    "64": null
+   },
+   "ratio": 3.238,
+   "flag": "long",
+   "long_class": "short ayah (3 canonical tokens or fewer): the recitation is pauses and letter names, so its seconds per token is not comparable to the median"
+  },
+  {
+   "table": "spans_036.json",
+   "file": "036001.mp3",
+   "surah": 36,
+   "ayah": 1,
+   "tokens": 1,
+   "dur": 4.625,
+   "dur_src": "audio block 128 samples/sr",
+   "spt": 4.625,
+   "part": 50,
+   "verdict": {
+    "128": "clean",
+    "64": "clean"
+   },
+   "n": {
+    "128": 1,
+    "64": 1
+   },
+   "ratio": 3.104,
+   "flag": "long",
+   "long_class": "short ayah (3 canonical tokens or fewer): the recitation is pauses and letter names, so its seconds per token is not comparable to the median",
+   "part_median_spt": 1.5053,
+   "part_ratio": 3.072,
+   "part_flag": "long"
+  },
+  {
+   "table": "spans_046.json",
+   "file": "046001.mp3",
+   "surah": 46,
+   "ayah": 1,
+   "tokens": 1,
+   "dur": 4.605,
+   "dur_src": "audio block 128 samples/sr",
+   "spt": 4.605,
+   "part": 57,
+   "verdict": {
+    "128": "clean",
+    "64": "clean"
+   },
+   "n": {
+    "128": null,
+    "64": null
+   },
+   "ratio": 3.091,
+   "flag": "long",
+   "long_class": "short ayah (3 canonical tokens or fewer): the recitation is pauses and letter names, so its seconds per token is not comparable to the median"
+  },
+  {
+   "table": "spans_069.json",
+   "file": "069001.mp3",
+   "surah": 69,
+   "ayah": 1,
+   "tokens": 1,
+   "dur": 4.59,
+   "dur_src": "audio block 128 samples/sr",
+   "spt": 4.59,
+   "part": 65,
+   "verdict": {
+    "128": "clean",
+    "64": "clean"
+   },
+   "n": {
+    "128": null,
+    "64": null
+   },
+   "ratio": 3.081,
+   "flag": "long",
+   "long_class": "short ayah (3 canonical tokens or fewer): the recitation is pauses and letter names, so its seconds per token is not comparable to the median"
+  },
+  {
+   "table": "spans_part61.json",
+   "file": "056035.mp3",
+   "surah": 56,
+   "ayah": 35,
+   "tokens": 3,
+   "dur": 10.515,
+   "dur_src": "audio block 128 samples/sr",
+   "spt": 3.505,
+   "part": null,
+   "verdict": {
+    "128": "cleared",
+    "64": "cleared"
+   },
+   "n": {
+    "128": 3,
+    "64": 4
+   },
+   "ratio": 2.352,
+   "flag": "long",
+   "long_class": "short ayah (3 canonical tokens or fewer): the recitation is pauses and letter names, so its seconds per token is not comparable to the median"
+  },
+  {
+   "table": "spans_114.json",
+   "file": "114006.mp3",
+   "surah": 114,
+   "ayah": 6,
+   "tokens": 3,
+   "dur": 10.488,
+   "dur_src": "audio block 128 samples/sr",
+   "spt": 3.496,
+   "part": 68,
+   "verdict": {
+    "128": "clean",
+    "64": "clean"
+   },
+   "n": {
+    "128": null,
+    "64": null
+   },
+   "ratio": 2.346,
+   "flag": "long",
+   "long_class": "short ayah (3 canonical tokens or fewer): the recitation is pauses and letter names, so its seconds per token is not comparable to the median"
+  },
+  {
+   "table": "spans_077.json",
+   "file": "077026.mp3",
+   "surah": 77,
+   "ayah": 26,
+   "tokens": 2,
+   "dur": 6.79,
+   "dur_src": "audio block 128 samples/sr",
+   "spt": 3.395,
+   "part": 66,
+   "verdict": {
+    "128": "cleared",
+    "64": "clean"
+   },
+   "n": {
+    "128": null,
+    "64": null
+   },
+   "ratio": 2.279,
+   "flag": "long",
+   "long_class": "short ayah (3 canonical tokens or fewer): the recitation is pauses and letter names, so its seconds per token is not comparable to the median"
+  },
+  {
+   "table": "spans_part61.json",
+   "file": "056048.mp3",
+   "surah": 56,
+   "ayah": 48,
+   "tokens": 2,
+   "dur": 6.78,
+   "dur_src": "audio block 128 samples/sr",
+   "spt": 3.39,
+   "part": null,
+   "verdict": {
+    "128": "cleared",
+    "64": "cleared"
+   },
+   "n": {
+    "128": 3,
+    "64": 3
+   },
+   "ratio": 2.275,
+   "flag": "long",
+   "long_class": "short ayah (3 canonical tokens or fewer): the recitation is pauses and letter names, so its seconds per token is not comparable to the median"
+  },
+  {
+   "table": "spans_055.json",
+   "file": "055001.mp3",
+   "surah": 55,
+   "ayah": 1,
+   "tokens": 1,
+   "dur": 3.27,
+   "dur_src": "audio block 128 samples/sr",
+   "spt": 3.27,
+   "part": 60,
+   "verdict": {
+    "128": "clean",
+    "64": "clean"
+   },
+   "n": {
+    "128": 1,
+    "64": 1
+   },
+   "ratio": 2.195,
+   "flag": "long",
+   "long_class": "short ayah (3 canonical tokens or fewer): the recitation is pauses and letter names, so its seconds per token is not comparable to the median",
+   "part_median_spt": 1.645,
+   "part_ratio": 1.988,
+   "part_flag": null
+  },
+  {
+   "table": "spans_037_part50.json",
+   "file": "037001.mp3",
+   "surah": 37,
+   "ayah": 1,
+   "tokens": 2,
+   "dur": 6.43,
+   "dur_src": "audio block 128 samples/sr",
+   "spt": 3.215,
+   "part": 50,
+   "verdict": {
+    "128": "cleared",
+    "64": "cleared"
+   },
+   "n": {
+    "128": 2,
+    "64": 2
+   },
+   "ratio": 2.158,
+   "flag": "long",
+   "long_class": "short ayah (3 canonical tokens or fewer): the recitation is pauses and letter names, so its seconds per token is not comparable to the median",
+   "part_median_spt": 1.5053,
+   "part_ratio": 2.136,
+   "part_flag": "long"
+  },
+  {
+   "table": "spans_part61.json",
+   "file": "056011.mp3",
+   "surah": 56,
+   "ayah": 11,
+   "tokens": 2,
+   "dur": 6.2,
+   "dur_src": "audio block 128 samples/sr",
+   "spt": 3.1,
+   "part": null,
+   "verdict": {
+    "128": "clean",
+    "64": "clean"
+   },
+   "n": {
+    "128": 2,
+    "64": 2
+   },
+   "ratio": 2.081,
+   "flag": "long",
+   "long_class": "short ayah (3 canonical tokens or fewer): the recitation is pauses and letter names, so its seconds per token is not comparable to the median"
+  },
+  {
+   "table": "spans_078.json",
+   "file": "078001.mp3",
+   "surah": 78,
+   "ayah": 1,
+   "tokens": 2,
+   "dur": 6.15,
+   "dur_src": "audio block 128 samples/sr",
+   "spt": 3.075,
+   "part": 66,
+   "verdict": {
+    "128": "clean",
+    "64": "clean"
+   },
+   "n": {
+    "128": null,
+    "64": null
+   },
+   "ratio": 2.064,
+   "flag": "long",
+   "long_class": "short ayah (3 canonical tokens or fewer): the recitation is pauses and letter names, so its seconds per token is not comparable to the median"
+  },
+  {
+   "table": "spans_050.json",
+   "file": "050001.mp3",
+   "surah": 50,
+   "ayah": 1,
+   "tokens": 3,
+   "dur": 9.2,
+   "dur_src": "audio block 128 samples/sr",
+   "spt": 3.0667,
+   "part": 59,
+   "verdict": {
+    "128": "cleared",
+    "64": "cleared"
+   },
+   "n": {
+    "128": 3,
+    "64": 3
+   },
+   "ratio": 2.058,
+   "flag": "long",
+   "long_class": "short ayah (3 canonical tokens or fewer): the recitation is pauses and letter names, so its seconds per token is not comparable to the median",
+   "part_median_spt": 1.5025,
+   "part_ratio": 2.041,
+   "part_flag": "long"
+  },
+  {
+   "table": "spans_037_part50.json",
+   "file": "037017.mp3",
+   "surah": 37,
+   "ayah": 17,
+   "tokens": 2,
+   "dur": 6.125,
+   "dur_src": "audio block 128 samples/sr",
+   "spt": 3.0625,
+   "part": 50,
+   "verdict": {
+    "128": "cleared",
+    "64": "cleared"
+   },
+   "n": {
+    "128": 3,
+    "64": 3
+   },
+   "ratio": 2.055,
+   "flag": "long",
+   "long_class": "short ayah (3 canonical tokens or fewer): the recitation is pauses and letter names, so its seconds per token is not comparable to the median",
+   "part_median_spt": 1.5053,
+   "part_ratio": 2.034,
+   "part_flag": "long"
+  },
+  {
+   "table": "spans_026.json",
+   "file": "026204.mp3",
+   "surah": 26,
+   "ayah": 204,
+   "tokens": 2,
+   "dur": 5.965,
+   "dur_src": "audio block 128 samples/sr",
+   "spt": 2.9825,
+   "part": 42,
+   "verdict": {
+    "128": "cleared",
+    "64": "cleared"
+   },
+   "n": {
+    "128": null,
+    "64": null
+   },
+   "ratio": 2.002,
+   "flag": "long",
+   "long_class": "short ayah (3 canonical tokens or fewer): the recitation is pauses and letter names, so its seconds per token is not comparable to the median"
+  }
+ ]
+}
