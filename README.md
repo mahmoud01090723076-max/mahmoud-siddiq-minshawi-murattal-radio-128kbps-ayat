@@ -233,3 +233,13 @@ The masters are 48000 Hz from misrquran.gov.eg.
     returned it, and it had been on the remote the whole time. The earlier claim that a second push
     had not landed is struck: both cases were the instrument, not the push, and a branch re-pushed
     "fresh" on that basis was work done twice for no reason. Fetch first, then ask the object.
+
+56. Exact agreement between two measurements is evidence that they share an input only when the
+    quantity could have differed. Duration could not: an mp3 built from the same cut plan has the
+    same container duration whichever encoder wrote it, because the duration comes from the sample
+    count of the plan, and encoder padding lands in the first and last frames. Byte size could
+    differ and did. On 2026-12-07 the identical durations of the two editions were read as proof
+    that both directories held one encode; the real test found that 113 files, exactly surahs 012
+    and 013, are md5-identical between the directories with bit_rate 128k in the 64k copy, while
+    5,940 files are genuinely half size and 64 parts hold two real encodes. Pick the quantity that
+    could have varied, and if it cannot vary, do not count its agreement as evidence.
