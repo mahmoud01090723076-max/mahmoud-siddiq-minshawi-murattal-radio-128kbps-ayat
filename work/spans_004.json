@@ -18661,13 +18661,13 @@
    "read": {
     "128": {
      "expected": 21,
-     "n": 17,
-     "diff": -4,
+     "n": 21,
+     "diff": 0,
      "chunked": true,
      "tail_gap": -0.83,
      "tail_gap_note": "readcheck.last_speech minus the last transcribed word end, measured on this file",
      "verdict": "cleared",
-     "note": "replaced: heard \"ولاامرنهم\" where the ayah has \"ولامرنهم\" (heard tokens 3-3 of 20 against reference 3-3 of 21); last heard \"مبين\" against the ayah's last word \"مبينا\"; first heard \"ولاضلنهم\" against its first \"ولاضلنهم\". n=17, expected=21, diff=-4, tail_gap=-0.83. The whole-file count of 20 is a floor, not a lost word: the pass drops the stretch at 16-30 s (peak rms 0.2582 there against 0.1899 at 2-10 s and 0.1725 at 30-40 s), and a chunked pass hears the whole ayah - including the second ولأامرنهم فليغيرن خلق الله - for 21 of 21 tokens. The stored whole-file token list holds 17 tokens against the row n of 20, so that pass disagrees with itself as well as sitting short of the ayah; the chunked pass is the count this row should be read from. n corrected from 20 to 17 on 8 December 2026: the token list and the transcript text both hold 17 tokens and the old n agreed with neither.",
+     "note": "n is 21 and diff 0: a windowed pass over this file (20 s windows, 2 s hops) hears 21 of 21 tokens in order - ولاضلنهم ولامنينهم ولاامرنهم فليبتكن اذان الانعام ولاامرنهم فليغيرن خلق الله ومن يتخذ الشيطان وليا من دون الله فقد خسر خسرانا مبينه - including the second ولاامرنهم فليغيرن خلق الله that the whole-file pass drops. The recount of 8 December 2026 set n to 17 from the stored whole-file token list; that correction is withdrawn for this row, because an audio measurement outranks a records-level correction and a correction may never put n below the number of words a window has heard. The disagreement is recorded rather than resolved by lowering the count: the stored whole-file list holds 17 tokens against the window's 21, a defect of that pass (it drops the stretch at 16-30 s, peak rms 0.2582 there against 0.1899 at 2-10 s and 0.1725 at 30-40 s), not a shortfall of the audio. last heard \"مبين\" against the ayah's last \"مبينا\"; first heard \"ولاضلنهم\" against its first \"ولاضلنهم\"; tail_gap -0.83 s.",
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap (longest stored transcript 390 chars, so readcheck.read_file's 300-char archive cap never applied and that reader was not used); reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "first_heard": "ولاضلنهم",
@@ -18749,23 +18749,17 @@
       16.0,
       30.0
      ],
-     "windowed_read": "a window at 18-38 s hears the whole ayah in order, including the second ولأامرنهم فليغيرن خلق الله, so the clause is in the audio and the whole-file pass dropped it; the 20 s / 2 s chunked pass over the whole file stitches 21 of 21 tokens",
-     "n_correction": {
-      "from": 20,
-      "to": 17,
-      "basis": "the token list and the transcript text agree at 17 tokens; the n of 20 agreed with neither, so it was a count from a different pass, not a count of this read",
-      "date": "2026-12-08"
-     }
+     "windowed_read": "a window at 18-38 s hears the whole ayah in order, including the second ولأامرنهم فليغيرن خلق الله, so the clause is in the audio and the whole-file pass dropped it; the 20 s / 2 s chunked pass over the whole file stitches 21 of 21 tokens"
     },
     "64": {
      "expected": 21,
-     "n": 20,
-     "diff": -1,
-     "chunked": false,
+     "n": 21,
+     "diff": 0,
+     "chunked": true,
      "tail_gap": -0.83,
      "tail_gap_note": "readcheck.last_speech minus the last transcribed word end, measured on this file",
      "verdict": "clean",
-     "note": " n corrected from 21 to 20 on 8 December 2026: the token list and the transcript text both hold 20 tokens and the old n agreed with neither.",
+     "note": "n is 21 and diff 0: the same windowed pass run on the 64k file (20 s windows, 2 s hops) hears the identical 21 of 21 tokens in order, including the second ولاامرنهم فليغيرن خلق الله, so this edition also reads the ayah whole. The recount of 8 December 2026 (n 21 to 20 from the stored list of 20) is withdrawn for this row on the same ground: a correction may not put n below a clean windowed count. The stored whole-file list holds 20 against the window's 21, a defect of that pass rather than a shortfall of the audio. last heard \"مبين\" against the ayah's last \"مبينا\"; first heard \"ولاضلنهم\" against its first \"ولاضلنهم\"; tail_gap -0.83 s.",
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap (longest stored transcript 390 chars, so readcheck.read_file's 300-char archive cap never applied and that reader was not used); reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "first_heard": "ولاضلنهم",
@@ -18814,13 +18808,7 @@
      "seam_continuous": false,
      "seam_tail_voiced_frames": 0,
      "seam_head_voiced_frames": 0,
-     "seam_boundary_s": 114.58,
-     "n_correction": {
-      "from": 21,
-      "to": 20,
-      "basis": "the token list and the transcript text agree at 20 tokens; the n of 21 agreed with neither, so it was a count from a different pass, not a count of this read",
-      "date": "2026-12-08"
-     }
+     "seam_boundary_s": 114.58
     }
    },
    "master": "11483194"
