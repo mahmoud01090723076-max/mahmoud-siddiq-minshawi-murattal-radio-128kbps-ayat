@@ -447,3 +447,22 @@ print('   a weaker claim than a fingerprint and stronger than nothing, and it is
 print('   match rules out a gross truncation; it does not rule out a plan built from the wrong stretch')
 print('   of a correct master. Part 68 proves that: full coverage, 160 s missing, and no per-row test')
 print('   can see it.')
+
+print()
+print('14. PER-PART ACCOUNTING, tools/part_account.py (preamble + spans + internal gaps + tail)')
+import importlib.util as _il
+_spec = _il.spec_from_file_location('pa', 'tools/part_account.py')
+_pa = _il.module_from_spec(_spec); _spec.loader.exec_module(_pa)
+for part in (6, 45, 59, 68):
+    if part not in _pa.ROWS:
+        print('   part %-3s no delivered rows' % part)
+        continue
+    a = _pa.account(part)
+    print('   part %-3s rows %4d first %8.2f last_end %8.2f spans %7.1f internal gaps %7.1f tail %6.1f catalogue %s'
+          % (part, a['rows'], a['first'], a['last_end'], a['spans'], a['internal_gap_sum'], a['tail'], a['catalogue']))
+    if a['worst_negative'] and a['worst_negative'][0][0] < -1:
+        print('        out of order: %s' % (a['worst_negative'][:2],))
+print('   part 68 closes: 8.03 + 1680.4 = 1688.4 against a catalogue 1688, so nothing is missing there;')
+print('   the 160.2 s gap this table printed earlier came from a sum that excluded the basmala rows.')
+print('   part 59 closes too, with 577.89 s before its first row: the hole is a head. part 45 has')
+print('   negative transitions and spans 209 s over catalogue: a duplicated range, not a gap.')

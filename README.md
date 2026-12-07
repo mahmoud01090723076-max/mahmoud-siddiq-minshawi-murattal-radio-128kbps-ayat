@@ -363,4 +363,8 @@ The masters are 48000 Hz from misrquran.gov.eg.
     the workers' boxes, so the check is retrospective - fingerprint what exists - but any re-fetch
     must go through the same gate or the same fault returns silently. A part whose master has no
     fingerprint record is unverified provenance and its rows are unverified however clean the table
-    looks: screenable versus measured, one layer down.
+    looks: screenable versus measured, one layer down. The check came back CLEAN on this build: wA's
+    seven masters are all within half a second of catalogue and none near the cap, so the 1409 s fault
+    did not bite on the Minshawi fetches. A check that is dirty on one build and clean on another is
+    what a good check looks like when the fault is local, and the clean result is worth recording for
+    the same reason the dirty one is.
