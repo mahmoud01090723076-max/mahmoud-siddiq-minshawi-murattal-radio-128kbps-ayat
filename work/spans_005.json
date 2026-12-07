@@ -1058,7 +1058,41 @@
      "last_heard": "الظلمات الي النور",
      "last_expected": "الي صرط مستقيم",
      "instrument": "rd005.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count from the token list",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "tail_measurement": {
+      "span_s": 10.5,
+      "tail_window_s": [
+       676.335,
+       686.835
+      ],
+      "f0_median_hz": 170.21,
+      "f0_sd_hz": 23.73,
+      "flatness_median": 0.0009,
+      "voiced_frac": 0.833,
+      "control_f0_median_hz": 173.91,
+      "control_f0_sd_hz": 32.87,
+      "control_window_s": [
+       665.335,
+       675.335
+      ],
+      "instrument": "f0 by autocorrelation and spectral flatness per 100 ms frame (50 ms hop) over the tail span, and the same over a same-file speech control; calibrated on synthetic input (pure tone sd 0.00, vibrato 1.13, white noise unvoiced)",
+      "master": "/tmp/minshawi-parts/11483225.mp3"
+     },
+     "tail_correlation": {
+      "peak_cc": 0.111,
+      "matched_at_s": 630.86,
+      "search_window_s": 81.98,
+      "instrument": "normalised cross-correlation of the tail against the part before it (fftconvolve, valid lags, window-energy normalised); calibrated on a sample-exact splice in real audio (1.000 at the pasted offset) against unrelated audio (0.104)",
+      "finding": "no near-exact duplicate"
+     },
+     "tail_transcription": {
+      "text": "إلى النور بإذنه ويهديهم إلى صراط مستقيم",
+      "tokens": 7,
+      "ayah_token_fraction": 1.0,
+      "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
+     },
+     "tail_direction": "continuation",
+     "tail_direction_note": "continuation: the tail transcribes the reference after the row last stored token (11 against 12), so the read stopped early and n undercounts"
     },
     "64": {
      "n": 22,
@@ -1076,7 +1110,41 @@
      "instrument": "rd005.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no stored-text cap, count from the token list",
      "transcript": "whole-file",
      "audio_sha256": "b3d7b8de8510281c4dbfa75b94eaadd86362affc0bb11744ceb661232f33ac1e",
-     "audio_bytes": 260432
+     "audio_bytes": 260432,
+     "tail_measurement": {
+      "span_s": 10.5,
+      "tail_window_s": [
+       676.335,
+       686.835
+      ],
+      "f0_median_hz": 170.21,
+      "f0_sd_hz": 23.73,
+      "flatness_median": 0.0009,
+      "voiced_frac": 0.833,
+      "control_f0_median_hz": 173.91,
+      "control_f0_sd_hz": 32.87,
+      "control_window_s": [
+       665.335,
+       675.335
+      ],
+      "instrument": "f0 by autocorrelation and spectral flatness per 100 ms frame (50 ms hop) over the tail span, and the same over a same-file speech control; calibrated on synthetic input (pure tone sd 0.00, vibrato 1.13, white noise unvoiced)",
+      "master": "/tmp/minshawi-parts/11483225.mp3"
+     },
+     "tail_correlation": {
+      "peak_cc": 0.111,
+      "matched_at_s": 630.86,
+      "search_window_s": 81.98,
+      "instrument": "normalised cross-correlation of the tail against the part before it (fftconvolve, valid lags, window-energy normalised); calibrated on a sample-exact splice in real audio (1.000 at the pasted offset) against unrelated audio (0.104)",
+      "finding": "no near-exact duplicate"
+     },
+     "tail_transcription": {
+      "text": "إلى النور بإذنه ويهديهم إلى صراط مستقيم",
+      "tokens": 7,
+      "ayah_token_fraction": 1.0,
+      "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
+     },
+     "tail_direction": "continuation",
+     "tail_direction_note": "continuation: the tail transcribes the reference after the row last stored token (11 against 12), so the read stopped early and n undercounts"
     }
    }
   },
