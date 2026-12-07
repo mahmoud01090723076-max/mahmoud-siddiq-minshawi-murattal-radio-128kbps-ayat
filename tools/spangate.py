@@ -40,7 +40,10 @@ Boundary rules, from three real cut defects in one night (033:53|54 early, 063:4
   could hold the words says nothing about whether it does. Rates for the surahs where this was
   applied: 014 0.838 words/s (014038), 015 0.823 (015032), 016 0.848 (016073).
   INSTRUMENT IDENTITY. A read record must carry the reader's faster_whisper version, its
-  ctranslate2 version and the model.bin sha256, as fields or inside the instrument string.
+  ctranslate2 version, the model.bin sha256 and its intra_threads, as fields or inside the
+  instrument string - intra_threads because it is the one setting shown to change the answer
+  between boxes. cut_part also writes catalogue_s, master_measured_s, master_probed_s and
+  master_tolerance_s into every table it cuts: the evidence that the master was whole.
   A comparison between two records whose three values differ is refused (--compare, exit 13),
   because two installs are two instruments: ctranslate2 4.9.x changed the int8 CPU path, so the
   same script on the same audio decodes differently across builds. A record that carries no
@@ -942,10 +945,18 @@ _V_CT = re.compile(r'ctranslate2\s*[:=]?\s*([0-9][0-9A-Za-z.+-]*)', re.I)
 _V_SHA = re.compile(r'sha256\s*[:=]?\s*([0-9a-f]{64})', re.I)
 
 
+_V_THREADS = re.compile(r'intra[_ ]threads\s*[:=]?\s*(\d+)', re.I)
+MASTER_KEYS = ('catalogue_s', 'master_measured_s', 'master_probed_s', 'master_tolerance_s')
+
+
 def _version_triple(blk):
-    """(faster_whisper, ctranslate2, model_sha256) from fields or from the instrument string."""
+    """(faster_whisper, ctranslate2, model_sha256, intra_threads).
+
+    intra_threads is in the identity because it is the one setting shown to change the answer
+    between boxes: same model, same audio, different thread count, different count.
+    """
     if not isinstance(blk, dict):
-        return (None, None, None)
+        return (None, None, None, None)
     inst = ' '.join(str(blk.get(k) or '') for k in ('instrument', 'reader', 'method', 'note'))
     def pick(field, rx, text):
         v = blk.get(field)
@@ -954,7 +965,7 @@ def _version_triple(blk):
         m = rx.search(text)
         return m.group(1) if m else None
     return (pick('faster_whisper', _V_FW, inst), pick('ctranslate2', _V_CT, inst),
-            pick('model_sha256', _V_SHA, inst))
+            pick('model_sha256', _V_SHA, inst), pick('intra_threads', _V_THREADS, inst))
 
 
 def _records(doc):
@@ -977,20 +988,27 @@ def versions_mode(paths):
             doc = json.load(open(p))
         except Exception as e:
             print('FAIL: %s could not be parsed (%s)' % (p, e)); return 1
-        n = k = 0
+        n = k = m = 0
         for f, ed, blk in _records(doc):
             n += 1
             t = _version_triple(blk)
             if all(t):
                 k += 1
                 triples[t] = triples.get(t, 0) + 1
+            if any(blk.get(x) is not None for x in MASTER_KEYS):
+                m += 1
         tot += n; withv += k
-        per_table.append((os.path.basename(p), n, k))
-    for name, n, k in per_table:
-        if n and k < n:
-            print('  %-22s %4d records, %4d carry all three versions' % (name, n, k))
-    print('records: %d, carrying faster_whisper + ctranslate2 + model sha256: %d of %d (%.1f%%)'
+        per_table.append((os.path.basename(p), n, k, m))
+    print('  %-22s %6s %8s %10s' % ('table', 'records', 'identity', 'master-evidence'))
+    for name, n, k, m in per_table:
+        if n and (k < n or m < n):
+            print('  %-22s %6d %8d %10d' % (name, n, k, m))
+    print('records: %d, carrying faster_whisper + ctranslate2 + model sha256 + intra_threads: %d of %d (%.1f%%)'
           % (tot, withv, tot, (100.0 * withv / tot) if tot else 0.0))
+    print('records carrying any of catalogue_s / master_measured_s / master_probed_s /')
+    print('master_tolerance_s: %d of %d. These are recognised fields, not unknown ones: a table cut'
+          % (sum(x[3] for x in per_table), tot))
+    print('before wJ-fetchpart-guard has none, and that absence is one column, not a second number.')
     if not triples:
         print('no install identity recorded anywhere: every cross-worker comparison in this tree is')
         print('a comparison of unnamed installs. That is a state, not a pass.')
