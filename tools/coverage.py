@@ -325,6 +325,7 @@ def gate(repo):
     # a note that describes work the tree does not contain is worse than no note
     bad_audio = []
     no_owner = []
+    note_unverified = []
     reenc_notes = 0
     note_files = 0
     note_no_owner = []
@@ -403,6 +404,11 @@ def gate(repo):
                 continue
             if local is None and elsewhere is None:
                 note_no_owner.append((r['file'], ed))
+                continue
+            # without --other the other edition's file cannot be reached. That is "could not check", and a
+            # check that cannot establish a fault must never print one: it sends everyone chasing the file.
+            if other is None and clone_ed and ed != clone_ed:
+                note_unverified.append((r['file'], ed))
                 continue
             bad_audio.append((r['file'], ed, local if local is not None else elsewhere, want_br))
     # where a row records the file's own sha256 and size, the file in that edition's clone must match:
@@ -735,7 +741,8 @@ def gate(repo):
             print('   %s [%s] verdict %s beside %s' % (k, ed, v, w))
         rc = rc or 9
     if not bad_audio and not no_owner:
-        print('GATE ok every re-encode note matches the file in the edition own clone (%d note(s) checked)' % note_files)
+        print('GATE ok every re-encode note matches the file in the edition own clone (%d note(s) checked)'
+              % (note_files - len(note_unverified)))
     if no_owner:
         print('GATE ok %d block(s) carry a re-encode note and no such file exists in either clone (%s)'
               % (len(no_owner), ', '.join('%s [%s]' % (k, ed) for k, ed in no_owner[:6])))
@@ -744,18 +751,24 @@ def gate(repo):
         for k, ed, got, want in bad_audio[:20]:
             print('   %s [%s] probes %s bps, the note says %s' % (k, ed, got, want))
         rc = rc or 8
+    if note_unverified:
+        print('GATE cannot check %d re-encode note(s): the edition they name is not in this clone and no '
+              '--other was given (%s)' % (len(note_unverified),
+                                          ', '.join('%s [%s]' % x for x in note_unverified[:6])))
     if note_no_owner:
         print('GATE ok %d file(s) named by a re-encode note exist in neither clone (%s)'
               % (len(note_no_owner), ', '.join('%s [%s]' % (k, ed) for k, ed in note_no_owner[:6])))
     if note_files and not bad_audio:
         print('GATE ok every file named by a table re-encode note probes at the bitrate of the edition it names '
-              '(%d file(s) checked)' % (note_files - len(note_no_owner)))
+              '(%d file(s) checked, %d not checkable here)'
+              % (note_files - len(note_no_owner) - len(note_unverified), len(note_unverified)))
     # a branch that touches audio is compared against the ref's file at the same path, not only against its
     # twin edition: two encodes of one wrong cut agree with each other by construction. The exact test is the
     # file's duration against the row's own end_s minus start_s; the second screen is duration per word,
     # which for this reciter sits between 1.2 and 1.5 seconds.
     aud_bad = []
     aud_smell = []
+    aud_absent = []
     changed_audio = subprocess.run(['git', '-C', repo, 'diff', '--name-only', ref, '--', '*.mp3'],
                                    capture_output=True, text=True).stdout.split()
     rows_now, _ = load_rows(repo)
@@ -767,6 +780,7 @@ def gate(repo):
             continue
         path = os.path.join(repo, os.path.basename(name))
         if not os.path.exists(path):
+            aud_absent.append(os.path.basename(name))
             continue
         dur = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration',
                               '-of', 'csv=p=0', path], capture_output=True, text=True).stdout.strip()
@@ -796,6 +810,9 @@ def gate(repo):
         for k, got, want, src in aud_bad[:20]:
             print('   %s lasts %.3f s, %s spans %.3f s' % (k, got, src, want))
         rc = rc or 16
+    if aud_absent:
+        print('GATE cannot check %d changed audio file(s): not present in this clone (%s)'
+              % (len(aud_absent), ', '.join(aud_absent[:6])))
     elif changed_audio:
         print('GATE ok every changed audio file lasts the span its own row records (%d file(s))'
               % len(changed_audio))
