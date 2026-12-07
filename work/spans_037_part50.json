@@ -301,8 +301,8 @@
      "last_heard": "وصافه",
      "n_tokens": 2,
      "tokens": [
-      "وصافه",
-      "وصافه"
+      "والصافات",
+      "صفا"
      ],
      "transcript_text": "وصافة وصافة",
      "head_ok": false,
@@ -315,7 +315,26 @@
      "tokeniser": "asrblock.norm",
      "read_record": "read_p50.json",
      "first_expected": "والصفت",
-     "last_expected": "صفا"
+     "last_expected": "صفا",
+     "repair_rule188": {
+      "rule": "the reference token sequence per ayah decides which reference token each read token belongs to, applied at the duplicated pair only, the read left as heard everywhere else: reference holds the pair adjacently -> untouched; same length with two different reference forms -> both relabelled from the reference; reference holds the token once -> the second copy deleted; reference holds no such token but a fused word contains it -> the two read tokens merge into that word",
+      "merge": 0,
+      "relabel": 2,
+      "delete": 0,
+      "ops": [
+       [
+        "relabel",
+        "وصافه",
+        "والصافات"
+       ],
+       [
+        "relabel",
+        "وصافه",
+        "صفا"
+       ]
+      ],
+      "reference": "tools/text_tokens.json"
+     }
     }
    },
    "part": 50,
