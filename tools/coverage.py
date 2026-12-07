@@ -904,7 +904,12 @@ def gate(repo):
                         # matching, because it compared each file against the REFERENCE's sha. The reference
                         # and the audio are different facts and the sixth false positive of the night came
                         # from a check that read a value's shape instead of its name.
-                        if 'ref' in k2.lower() or 'edge' in k2.lower():
+                        if ('ref' in k2.lower() or 'edge' in k2.lower()
+                                or 'read' in k2.lower()):
+                            # a READ's sha and size are not the AUDIO's. wI's read_record
+                            # provenance put read_record_len on 354 rows and this screen
+                            # compared it to the mp3's size and reported 177 files as not
+                            # matching. The name decides what a value is, not its shape.
                             continue
                         if isinstance(v2, str) and _re.fullmatch(r'[0-9a-f]{64}', v2):
                             want_sha = v2
