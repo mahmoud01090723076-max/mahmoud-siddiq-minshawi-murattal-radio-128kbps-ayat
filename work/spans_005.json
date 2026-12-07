@@ -1092,7 +1092,15 @@
       "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
      },
      "tail_direction": "continuation",
-     "tail_direction_note": "continuation: the tail transcribes the reference after the row last stored token (11 against 12), so the read stopped early and n undercounts"
+     "tail_direction_note": "continuation: the tail transcribes the reference after the row last stored token (11 against 12), so the read stopped early and n undercounts",
+     "tail_reference_check": {
+      "fraction_this_ayah": 1.0,
+      "fraction_next_ayah": 0.0,
+      "fraction_best_other_ayah_in_surah": 0.29,
+      "classification": "this ayah",
+      "instrument": "the tail transcription tokenised and matched against tools/text_tokens.json: this ayah, the next ayah, and every other ayah of the same surah"
+     },
+     "tail_consequence": "no duplicate in the audio and the tail continues the reference: n undercounts, and the windowed pass over the tail gives the number"
     },
     "64": {
      "n": 22,
@@ -1144,7 +1152,15 @@
       "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
      },
      "tail_direction": "continuation",
-     "tail_direction_note": "continuation: the tail transcribes the reference after the row last stored token (11 against 12), so the read stopped early and n undercounts"
+     "tail_direction_note": "continuation: the tail transcribes the reference after the row last stored token (11 against 12), so the read stopped early and n undercounts",
+     "tail_reference_check": {
+      "fraction_this_ayah": 1.0,
+      "fraction_next_ayah": 0.0,
+      "fraction_best_other_ayah_in_surah": 0.29,
+      "classification": "this ayah",
+      "instrument": "the tail transcription tokenised and matched against tools/text_tokens.json: this ayah, the next ayah, and every other ayah of the same surah"
+     },
+     "tail_consequence": "no duplicate in the audio and the tail continues the reference: n undercounts, and the windowed pass over the tail gives the number"
     }
    }
   },
