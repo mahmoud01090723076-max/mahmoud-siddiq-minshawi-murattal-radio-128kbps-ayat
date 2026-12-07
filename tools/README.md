@@ -882,3 +882,27 @@ This is the third instance of the same defect: a derived "samples" field that di
 own span, a private copy of the instrument, and now a cache whose shape is not in the file. In
 all three a convenience artefact looked authoritative and was not, and the fix is identical - the
 artefact states what it is, and the consumer refuses what it cannot verify.
+
+## A repeated phrase defeats chunking, and the window has to be shorter than the repeat
+
+024021 says "خطوات الشيطان" twice. The whole-file read heard 31 of 34 tokens and dropped the
+second occurrence. A 20 s chunk read also dropped it. Only an 8 s window positioned over the
+phrase heard it.
+
+So duplicate-phrase suppression is not defeated by chunking: the decoder suppresses the repeat at
+any window longer than the phrase's own repeat spacing, and keeps doing so until the window is
+short enough that only one occurrence sits inside it. This matters because the natural response to
+a shortfall is a chunked re-read, and a chunked re-read here confirms the false conclusion - the
+reader sees the words missing twice and concludes the audio is short.
+
+Rule: when a shortfall involves a phrase the ayah repeats, the adjudication window must be shorter
+than the gap between the two occurrences, or the test cannot distinguish suppression from absence.
+An 8 s window over the phrase is the working size; 20 s is not.
+
+Both part 39 cases came out clean this way - 024003 heard 11 of 18 with the whole read skipping a
+full clause, and 024021 as above; 112 of 112 read, zero at +5, zero overruns.
+
+And both were invisible to every edge test: the head and tail of each file were right, and only
+the word count saw the interior omission. The count is not redundant with the edge reads - it is
+the only instrument that sees a missing clause in the middle of an ayah, which is why it stays the
+gate even though its false-positive rate in the shortfall direction is high.
