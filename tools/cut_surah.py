@@ -199,7 +199,18 @@ def legal_head(tokblock,ref):
     r=_letters(refs[:1])
     if not h or not r: return True
     if r in h[:len(r)+6]: return True
-    return difflib.SequenceMatcher(None,h[:max(len(r)+6,8)],r).ratio()>=0.7
+    # Compare against a window of the reference's OWN length. The old window was
+    # max(len(r)+6,8) letters, which caps the achievable ratio at 2r/(w+r): 0.50 for a
+    # three-letter first word, 0.571 for four, 0.625 for five, 0.667 for six. Only a first
+    # word of seven letters or more could reach 0.7 by ratio at all, so the other 5,872 of
+    # the mushaf's 6,236 ayat depended entirely on the exact-substring test above, and a
+    # one-letter spelling difference in the first word made the ayah illegal for the DP.
+    # Part 61 refused with no legal assignment for exactly this: 056:005 وبست heard وبسه.
+    n=len(r)
+    if len(h)<=n:
+        return difflib.SequenceMatcher(None,h,r).ratio()>=0.7
+    return max(difflib.SequenceMatcher(None,h[i:i+n],r).ratio()
+               for i in range(len(h)-n+1))>=0.7
 
 def legal_end(tokblock,ref):
     """A segment may end only at a block whose ASR tail carries the ayah's own last words.
