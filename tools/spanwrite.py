@@ -190,6 +190,9 @@ def write_placement_text(path, pmap):
     a re-serialisation rather than an edit. So the insertion is textual: find the row by its file
     name, then the edition object inside its read block, and add the line at that object's head.
     The row's audio blocks also carry 128 and 64 keys, so the read block is tracked explicitly.
+    Count the placements per block after writing: a first version of this put them in the audio
+    blocks as well, and a second put one per row instead of one per row-edition. Both parsed as
+    valid JSON and both would have shipped green.
     """
     lines = open(path).read().split('\n')
     out = []
