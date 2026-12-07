@@ -405,8 +405,17 @@ def gate(repo):
         rc = 2
     else:
         print('GATE ok closed count %d -> %d' % (len(c_was), len(c_now)))
-    # a closed count that differs between the two clones is not a count, it is a bug report
-    if '--other' in sys.argv and _parked:
+    # A comparison between two clones is a comparison between two positions as much as two trees. If the
+    # clones stand at different commits, any difference is a fact about where they are standing, and a line
+    # that reports it as a fault trains people to ignore it - then it misses the one real divergence. So
+    # there are two states: different positions means byte-identity could not be checked and nothing is set;
+    # same commit means a difference is a fault.
+    _h_other = _head(_others[0]) if _others else None
+    if _others and _h_other and _h1 != _h_other:
+        print('GATE clones at different positions, byte-identity could not be checked: this repo %s, %s %s. '
+              'Nothing is set by this line; re-run when both are at the same commit.'
+              % (_h1, _others[0], _h_other))
+    elif '--other' in sys.argv and _parked:
         print('GATE cannot compare clones: %s' % '; '.join(_parked))
     elif '--other' in sys.argv:
         other = sys.argv[sys.argv.index('--other') + 1]
