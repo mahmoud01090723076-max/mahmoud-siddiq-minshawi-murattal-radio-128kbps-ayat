@@ -143,13 +143,22 @@ def recount_table(path, write=False):
     moved = []
     new = flagged_by_class(rows)
     old = d.get('flagged_by_class')
-    if old != new:
+    # an all-zero header on a table that never had one is churn, not a correction: 113 of 117 tables would gain
+    # a line saying nothing. The recompute still runs on every sweep, so the moment a class is non-zero it is
+    # written; until then the absence of the key means the same thing as the zeros.
+    if old is None and not any(v for v in new.values()):
+        new = None
+    if old != new and not (old is None and new is None):
         moved.append(('flagged_by_class', old, new))
         d['flagged_by_class'] = new
     rbe = d.get('read_by_edition')
     if isinstance(rbe, dict):
         for ed in ('128', '64'):
             fresh = recompute_header(rows, ed)
+            _cur = rbe.get(ed) if isinstance(rbe.get(ed), dict) else {}
+            for _k in ('files_read', 'clean', 'chunked'):
+                if isinstance(_cur.get(_k), int) and _cur.get(_k) != fresh[_k]:
+                    moved.append(('read_by_edition[%s].%s' % (ed, _k), _cur[_k], fresh[_k]))
             if isinstance(rbe.get(ed), dict):
                 # keep every field the recompute does not own: a recount that drops over_report_files,
                 # windowed_re_read or a per-edition class breakdown is a content loss dressed as a fix
