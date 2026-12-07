@@ -1249,3 +1249,21 @@ A RECOGNISER LOOP is the opposite and must not be confused with it: 011018 repea
 whole phrase twice inside the ayah, +6, both edges matched. The transcript is wrong and
 the audio is fine, but a word count alone cannot tell a loop from a dropped run, so a
 loop note has to say the audio was heard intact.
+
+## One copy per row
+
+A read record stored twice in the same row - once under row[ed].read and once under
+row.read[ed] - is two records after any JSON round-trip. wI patched one and left the
+other stale, so 029001 read diff 0 clean in one place and diff 1 clean in the other, and
+two honest checks disagreed because each read a different copy. That is a trap, not a
+mistake: one copy per row, or a check that compares the copies to each other before
+checking either.
+
+## The hook is not installed, on purpose
+
+tools/hooks/pre-push exists and works - proved by 003005, diff 3, verdict clean, no note,
+REFUSED with exit 1 - but every git command in this environment runs with
+`-c core.hooksPath=/dev/null` on the command line, which outranks repo config, so no hook
+can fire for anyone. Do not spend an hour installing it. The rule lives in the merger's
+lane instead: run spangate yourself on every work/spans_*.json in the branch's diff
+against main, before the merge, and refuse anything but exit 0 with the self-test line.
