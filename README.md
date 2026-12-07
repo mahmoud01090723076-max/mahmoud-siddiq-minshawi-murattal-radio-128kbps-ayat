@@ -80,3 +80,27 @@ The masters are 48000 Hz from misrquran.gov.eg.
     never pass quietly on a subset. The 70.6 percent, the 71 "unscreenable"
     tables and the 3,176 screened rows were one defect three times: a check that
     silently narrowed its own input and reported the narrow result as the whole.
+35. The transcript field is a closed vocabulary: whole-file, chunked, stitched,
+    windowed. Screens judge the field's VALUE - the leading token before any
+    parenthesis - never the prose around it, and the history of the read goes in
+    the note. "whole-file (single pass, re-read after a truncated first pass)" is
+    a whole-file read; matching the word "truncated" failed a worker for
+    describing its own read honestly. A stitched read is not evidence and the
+    stitch is itself a source of phantom moved counts; a whole-file single pass
+    is. When a transcript is windowed, the row is judged, not cleared.
+
+36. How a row clears when the reader's spelling is not the reference's (wA's
+    ladder, in order, stopping at the first that holds): exact spelling; then the
+    consonant skeleton - harakat and punctuation removed, weak letters dropped,
+    doubled letters collapsed, with and without a leading al- stripped; then the
+    ayah's own run of opening words and its own run of closing words found inside
+    the file's own head and tail on that skeleton. A row that rests on letter
+    names - 019001, where the reader says "kafha ya ain sad" for كهيعص - must say
+    so in its note and must not be scored on a count. wG's classes per edition,
+    128k then 64k: exact pair 24 and 65, orthographic variant 58 and 51, phrase
+    test 12 and 9, muqatta 1 and 1.
+
+37. A wrong measurement is labelled, never deleted. A 64 block identical to the
+    128 block - same sample count, br 128000 - is a copy, not a measurement: it
+    fails as a copied block with both sample counts printed, and the block stays
+    where it is. Deleting another owner's block is how evidence disappears.
