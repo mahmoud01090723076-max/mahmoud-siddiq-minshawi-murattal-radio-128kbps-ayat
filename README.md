@@ -1004,7 +1004,12 @@ Read this before writing a table.
     numbers came to be quoted for the same file tonight. As of 2026-12-07 the tree has exactly one recorded reference sha - spans_053's, put
     there by wJ - and 38 tables that name a reference file with no sha256, which means whoever comes after us can
     identify the document but cannot re-grade against its bytes. That is the one number here that is neither a defect
-    nor a clean bill: it is a table that cannot be re-graded, and it costs one line per table to fix. Every row records the sha256 of the reference beside its
+    nor a clean bill: it is a table that cannot be re-graded, and it costs one line per table to fix. It was swept the
+    same night: 36 tables got reference_file and reference_sha256 from the file each names, and spans_023 and spans_024
+    turned out to record it inside the row's own sentence ("tools/text_tokens.json sha256 8a864b98..."), which exit 31
+    had not read because it looked for a bare 64-hex field and skipped anything under a row. Read by field name rather
+    than by path, the tree now records 1,283 reference shas, all 1,283 match the committed files, and 0 tables are
+    un-regradable. That was the third false negative of the night with the same cause as the other two. Every row records the sha256 of the reference beside its
     decode setting, and a grader checks the hash before it grades a row, not after. The gate refuses to grade
     against a reference whose sha is not the canonical one (exit 27), in whichever clone holds it. Only 8a864b98 is
     read. Three workers graded against 051867f1 tonight and one of them got a clean result by luck rather than
@@ -1117,6 +1122,13 @@ Read this before writing a table.
     a header recounted after the report is sent, a merge gated after the push - and each one reads like a control
     while behaving like a log.
 
+    Worked example, mine, an hour after this rule was written: I committed tools/coverage.py while it did not parse -
+    a bad import insertion left an IndentationError at line 171 - and pushed it, so the gate could not run at all in
+    that clone until I caught it on the next invocation. The same commit had put the new exit 35 inside exit 30's elif
+    branch, where it would have run only when exit 30 was already green: a check placed after the condition it was
+    supposed to police. Both were found by running the gate, not by reading the diff, which is the whole point. The
+    gate now prints its own parse result in the same command that writes the file, and exit 35 sits at the top level.
+
 143. A CUT PLACED WRONG FAILS IN BOTH EDITIONS, BECAUSE THE BOUNDARY IS A NUMBER AND BOTH ENCODES SHARE IT; A FAILURE IN
     ONE EDITION ONLY IS THE RECOGNISER, NOT THE CUT. (wA, and it is the mirror of the rule that the two editions are two
     instruments on one boundary.) wA's evidence: 145 files, 290 reads, both editions, 27 fails over 16 files - 11 fail
@@ -1178,6 +1190,12 @@ Read this before writing a table.
     the same row, so no check can tell them apart by shape - only by name. Compare a field you have named, never a string
     that looks like the right kind of value. This replaced nothing: the word-timestamped case above stays, because that one
     is a substring in a word and this one is a different fact in the same shape, and a reader meets both.
+
+    A header can also be wrong on its own, without disagreeing with a single row: the 64k copy of spans_053 said clean
+    56 of 63 files and listed one flagged file, so six names had been dropped from the list while the clean count kept
+    them. Every screen in the gate read one field or the other and none of them added two of the header's fields
+    together, so it survived. That is a class - a header that is internally inconsistent rather than inconsistent with
+    its rows - and exit 35 now closes it: clean plus flagged must equal files_read, 96 headers checked.
 147. SILENCE UNDER A TAIL SURPLUS PROVES A HALLUCINATION; REAL AUDIO UNDER IT PROVES NOTHING. THE TAIL-WINDOW READ
     DECIDES WHOSE WORDS THEY ARE. (wH, correcting a weaker form of this rule.) شكرا لكم at a tail was being called a
     Whisper hallucination on the strength of unvoiced time beneath it, and wH showed the phrase can sit on real audio:
