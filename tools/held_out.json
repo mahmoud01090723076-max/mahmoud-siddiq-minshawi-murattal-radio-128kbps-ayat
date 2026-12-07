@@ -1,7 +1,6 @@
 {
   "parts": {
-    "27": "64k edition holds 69 files byte-identical to the 128k repo (012043-012111), so it is 128k audio labelled 64k; rebuild by wE pending",
-    "28": "64k edition holds 44 files byte-identical to the 128k repo (013000-013043), same class as part 27"
+    "27": "64k edition holds 69 files byte-identical to the 128k repo (012043-012111), so it is 128k audio labelled 64k; rebuild by wE pending"
   },
-  "note": "A part listed here is neither closed nor open: its rows are read, but its 64k audio is known wrong, so counting it closed would claim a part that is not deliverable. Remove an entry only when the rebuild passes the hash test and the bitrate census."
+  "note": "A part listed here is neither closed nor open: its rows are read, but its audio or its own metadata is known wrong, so counting it closed would claim a part that is not deliverable. Remove an entry only when the rebuild passes the hash test and the bitrate census. Part 28 was removed when wE's 113 rebuilt files landed, probed 64000 and hashed differently from their 128k namesakes; part 27 stays until its 69 [64] blocks stop recording br 128000."
 }
