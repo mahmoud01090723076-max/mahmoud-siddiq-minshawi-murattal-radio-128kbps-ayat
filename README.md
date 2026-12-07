@@ -928,3 +928,15 @@ Read this before writing a table.
     surplus tokens; a row that is long without those two properties is a different fault and must not be
     filed here.
 
+128. OWNER'S RULE, and it outranks any judgement about a file: the delivered audio is sound, and no file is
+    changed, re-cut, replaced or re-measured because of an edge finding. The reading can be sound and the
+    error can be in the review. An edge mismatch is a record about the reader - what it heard, what the
+    reference word is, which class - and the row carries that; the audio is not touched. A file is re-cut
+    only when the AUDIO is proven defective: the envelope shows speech past where the file ends, or a window
+    shows a word genuinely missing or genuinely duplicated, on the file itself. A wrong word, a split word,
+    a garbled last token, a count one or two off: none of those is grounds to touch a file. Anyone who
+    believes they have a real audio defect reports it with the envelope numbers and the window and does not
+    open a branch that changes a file. One real cut defect was found in 12,471 rows, and it was proven by the
+    envelope, not by a transcript. These tables are the record of how the audio reads - which rows were
+    checked and what the check found - not a repair list.
+
