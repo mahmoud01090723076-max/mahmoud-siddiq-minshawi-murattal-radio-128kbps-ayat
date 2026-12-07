@@ -131,6 +131,15 @@ def exit21_selftest():
                   'still called a gap, an unattributable pair still could-not-check')
 
 
+def _sha(path):
+    import hashlib
+    h = hashlib.sha256()
+    with open(path, 'rb') as f:
+        for chunk in iter(lambda: f.read(1 << 20), b''):
+            h.update(chunk)
+    return h.hexdigest()
+
+
 def key_defects(repo):
     """A row may carry its read state under 'read' or under 'read_counts'. Both keys are read everywhere in
     this file, but a row that carries BOTH is a defect: one of the two is stale by construction, and a check
@@ -1223,7 +1232,17 @@ def gate(repo):
     # last word, which is reader noise, not the editions diverging. A line that compares counts fails
     # forever on that noise, gets waived, and then cannot catch a real span divergence. So this compares
     # spans and sample counts only, and puts read-count differences in a separate non-blocking column.
-    ed_div, ed_compared, ed_var, ed_uncomparable = [], 0, [], []
+    ed_div, ed_compared, ed_var, ed_uncomparable, ed_from_other = [], 0, [], [], 0
+    other_rows = {}
+    if _others:
+        for _t in glob.glob(os.path.join(_others[0], 'work', 'spans_*.json')):
+            try:
+                _d = json.load(open(_t))
+            except Exception:
+                continue
+            for _r in _d.get('files') or []:
+                if isinstance(_r, dict) and _r.get('file'):
+                    other_rows[_r['file']] = _r
     for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
         d = json.load(open(tbl))
         if d.get('retired'):
@@ -1234,8 +1253,17 @@ def gate(repo):
             if not isinstance(a, dict) or not isinstance(b, dict):
                 continue
             if a.get('samples') is None or b.get('samples') is None:
-                ed_uncomparable.append((name, r.get('file'),
-                                        '128k' if a.get('samples') is None else '64k'))
+                # A marker in one clone and a measured block in the other is a COMPLETE row: the marker is
+                # a true statement about the clone that holds it, not a gap. Only a row with no measurement
+                # in either clone is a gap. Reading one tree and calling the other's honesty a defect is the
+                # same fault as the eight monotonicity resets.
+                miss_ed = '128' if a.get('samples') is None else '64'
+                other_row = other_rows.get(r.get('file'))
+                ob = other_row.get(miss_ed) if isinstance(other_row, dict) else None
+                if isinstance(ob, dict) and ob.get('samples') is not None:
+                    ed_from_other += 1
+                    continue
+                ed_uncomparable.append((name, r.get('file'), '%sk' % miss_ed))
                 continue
             ed_compared += 1
             for key in ('samples', 'start_s', 'end_s', 'plan_span'):
@@ -1252,8 +1280,9 @@ def gate(repo):
     print('GATE %s exit 26: editions_identical compares spans and sample counts only (%d row(s) with both '
           'edition blocks): %d divergence(s); %d row(s) could-not-check, a block is missing so there is '
           'nothing to compare. Reader variance is NOT a fault here: %d row(s) carry different read counts '
-          'on the same audio, listed as variance only'
-          % ('FAIL' if ed_div else 'ok', ed_compared, len(ed_div), len(ed_uncomparable), len(ed_var)))
+          'on the same audio, listed as variance only; %d row(s) carry the block in the other clone, which '
+          'is complete and not counted against them'
+          % ('FAIL' if ed_div else 'ok', ed_compared, len(ed_div), len(ed_uncomparable), len(ed_var), ed_from_other))
     if ed_uncomparable:
         print('   could-not-check exit 26: %s'
               % ', '.join('%s %s (%s block absent)' % x for x in ed_uncomparable[:8]))
@@ -1261,6 +1290,41 @@ def gate(repo):
         print('   divergence %-22s %s %s 128k=%r 64k=%r' % x)
     if ed_div:
         rc = rc or 26
+
+    # exit 27: the reference must be the same file in both clones, and its sha printed. A count computed
+    # against a reference one clone cannot regenerate is a count with no provenance: the two files sat at
+    # different versions in the two repos for hours and every canonical number in one of them rested on a
+    # file that clone did not hold. The same class as exit 26, and it should have existed from the start.
+    other_repo = _others[0] if _others else None
+    REF_FILES = ('tools/text_tokens.json', 'data/quran-uthmani.json')
+    ref_shas, ref_bad, ref_missing = {}, [], []
+    for rel in REF_FILES:
+        mine_p = os.path.join(repo, rel)
+        if not os.path.exists(mine_p):
+            ref_missing.append(rel)
+            continue
+        a = _sha(mine_p)
+        ref_shas[rel] = a
+        if other_repo:
+            other_p = os.path.join(other_repo, rel)
+            if not os.path.exists(other_p):
+                ref_bad.append((rel, a, 'absent'))
+            else:
+                b = _sha(other_p)
+                if a != b:
+                    ref_bad.append((rel, a, b))
+    if not other_repo:
+        print('GATE could-not-check exit 27: reference identity needs --other; this run compared nothing')
+    elif ref_missing:
+        print('GATE FAIL exit 27: reference file(s) missing from this clone: %s' % ', '.join(ref_missing))
+        rc = rc or 27
+    elif ref_bad:
+        print('GATE FAIL exit 27: reference differs between the clones: %s'
+              % '; '.join('%s %s vs %s' % x for x in ref_bad))
+        rc = rc or 27
+    else:
+        print('GATE ok exit 27: reference byte-identical in both clones: %s'
+              % ', '.join('%s %s' % (k, v[:16]) for k, v in sorted(ref_shas.items())))
 
     # exit 25: a master that arrived truncated cuts audio that is short at an arbitrary point, and nothing
     # downstream can see it - the cut is legal, the span is legal, only the audio is not the ayah's length.
