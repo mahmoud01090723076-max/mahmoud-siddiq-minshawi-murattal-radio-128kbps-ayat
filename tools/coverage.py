@@ -23,6 +23,7 @@ import sys
 
 
 GOOD = ('clean', 'cleared', 'stands')
+NEG_WORDS = {'waivered', 'waived', 'unresolved', 'unexamined', 'unsettled', 'pending', 'open'}
 
 
 def load_counts(repo):
@@ -66,6 +67,15 @@ def closed_set(repo, rows, mp, counts):
                     ok = False
                     break
             if not ok:
+                break
+            # a classification field that contradicts the verdict opens the part, so a waiver cannot
+            # hide beside a positive verdict
+            words = {r.get(f) for f in ('head_class', 'class', 'classification', 'count_status', 'token_status')}
+            hw = r.get('head_waiver')
+            if isinstance(hw, dict):
+                words.add(hw.get('class'))
+            if any(isinstance(w, str) and w.lower() in NEG_WORDS for w in words):
+                ok = False
                 break
         if ok and str(m['part']) not in held:
             out.add(m['part'])
@@ -197,7 +207,7 @@ def gate(repo):
         rc = rc or 8
     # a classification field that contradicts a positive verdict fails the row: the waiver lived in a
     # different field from the verdict, so the verdict check never saw it
-    NEG = {'waivered', 'waived', 'unresolved', 'unexamined', 'unsettled', 'pending', 'open'}
+    NEG = NEG_WORDS
     contra = []
     for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
         d = json.load(open(tbl))
