@@ -5040,7 +5040,15 @@
       "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
      },
      "tail_direction": "repetition",
-     "tail_direction_note": "repetition: the tail transcribes words the row already covers, its first matched reference token at 17 against the row last stored token at 24, so the read looped over the tail and n counts a repeat"
+     "tail_direction_note": "repetition: the tail transcribes words the row already covers, its first matched reference token at 17 against the row last stored token at 24, so the read looped over the tail and n counts a repeat",
+     "tail_reference_check": {
+      "fraction_this_ayah": 0.64,
+      "fraction_next_ayah": 0.0,
+      "fraction_best_other_ayah_in_surah": 0.09,
+      "classification": "this ayah",
+      "instrument": "the tail transcription tokenised and matched against tools/text_tokens.json: this ayah, the next ayah, and every other ayah of the same surah"
+     },
+     "tail_consequence": "no duplicate in the audio and the tail repeats words the row already counts: the surplus is a read loop, so n overcounts by the repeated stretch where that stretch was counted"
     },
     "64": {
      "n": 25,
@@ -5090,7 +5098,15 @@
       "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
      },
      "tail_direction": "repetition",
-     "tail_direction_note": "repetition: the tail transcribes words the row already covers, its first matched reference token at 17 against the row last stored token at 24, so the read looped over the tail and n counts a repeat"
+     "tail_direction_note": "repetition: the tail transcribes words the row already covers, its first matched reference token at 17 against the row last stored token at 24, so the read looped over the tail and n counts a repeat",
+     "tail_reference_check": {
+      "fraction_this_ayah": 0.64,
+      "fraction_next_ayah": 0.0,
+      "fraction_best_other_ayah_in_surah": 0.09,
+      "classification": "this ayah",
+      "instrument": "the tail transcription tokenised and matched against tools/text_tokens.json: this ayah, the next ayah, and every other ayah of the same surah"
+     },
+     "tail_consequence": "no duplicate in the audio and the tail repeats words the row already counts: the surplus is a read loop, so n overcounts by the repeated stretch where that stretch was counted"
     }
    },
    "cleared": "Windowed re-read clears the whole-file flag. Cover 0.960 over 128, 41 tokens heard against 25 reference tokens; transcript carries the ayah end to end. windowed re-read (6 s windows, 1.5 s overlap, merged tokens) recovers the whole ayah; the -N was a single-pass whole-file decode collapsing on a short file, not missing audio. (The row n is the whole-file count; the token figure quoted here is the windowed pass.)",
