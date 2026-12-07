@@ -2339,7 +2339,16 @@
       "classification": "this ayah",
       "instrument": "the tail transcription tokenised and matched against tools/text_tokens.json: this ayah, the next ayah, and every other ayah of the same surah"
      },
-     "tail_consequence": "undetermined: neither the direction nor the reference check places this tail"
+     "tail_consequence": "undetermined: neither the direction nor the reference check places this tail",
+     "last_stored_token": {
+      "value": "الاحاديث",
+      "source": "work/edge99_reads.jsonl, the record for this file and edition",
+      "whole_file_last": "يعلمون",
+      "whole_file_n": 32,
+      "window_n": 13,
+      "record_decision": "read_collapse",
+      "note": "the row block records a count and a transcript mode but no word list, so the last stored token was recovered from the read record; the stored last word is not this ayah last word, which is why the tail test could not place it"
+     }
     },
     "64": {
      "read": true,
@@ -2399,7 +2408,12 @@
       "classification": "this ayah",
       "instrument": "the tail transcription tokenised and matched against tools/text_tokens.json: this ayah, the next ayah, and every other ayah of the same surah"
      },
-     "tail_consequence": "undetermined: neither the direction nor the reference check places this tail"
+     "tail_consequence": "undetermined: neither the direction nor the reference check places this tail",
+     "last_stored_token": {
+      "value": null,
+      "source": null,
+      "note": "no read record for this file is on disk - work/ holds only edge99_reads.jsonl and edge_fill.jsonl - and the row block records a count without a word list, so the last stored token cannot be recovered without a re-read"
+     }
     }
    }
   },
