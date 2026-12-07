@@ -150,7 +150,22 @@ def gate(repo):
     clone_ed = None
     if '--clone-edition' in sys.argv:
         clone_ed = sys.argv[sys.argv.index('--clone-edition') + 1]
-    elif other:
+    if clone_ed is None:
+        # without --other, learn this clone's edition from a file it holds, so a [64] block is never
+        # hashed against a 128k file just because the process happens to be standing in the 128k clone
+        for name in ('001001.mp3', '002000.mp3', '005001.mp3'):
+            here = os.path.join(repo, name)
+            if not os.path.exists(here):
+                continue
+            b0 = _sp.run(['ffprobe', '-v', 'error', '-select_streams', 'a:0', '-show_entries',
+                          'stream=bit_rate', '-of', 'csv=p=0', here], capture_output=True, text=True).stdout.strip()
+            if b0 == '128000':
+                clone_ed = '128'
+            elif b0 == '64000':
+                clone_ed = '64'
+            if clone_ed:
+                break
+    if clone_ed is None and other:
         probe = ['012043.mp3', '001001.mp3', '002000.mp3']
         for name in probe:
             here, there = os.path.join(repo, name), os.path.join(other, name)
