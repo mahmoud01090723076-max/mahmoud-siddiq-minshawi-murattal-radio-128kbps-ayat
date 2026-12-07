@@ -893,3 +893,12 @@ Read this before writing a table.
     shortfall was fifteen times the measurement's own noise and had to be explained. Without that step
     the same number is indistinguishable from grid and threshold error, and an unexplained delta is not
     evidence either way.
+
+123. A recompute replaces only the fields it derives and preserves every field it does not. A recompute
+    that rebuilds the whole structure is a content loss with a good excuse, and it has now happened twice
+    in one night: a merge that rebuilt spans_050's body dropped a provenance marker, and a first version of
+    spanwrite's recount rebuilt read_by_edition and dropped over_report_files,
+    count_above_token_count_clean, windowed_re_read and the per-edition class breakdown. Nothing name-based
+    catches either - the header still exists, it is just smaller. Read your own diff before you commit a
+    recompute, and prefer update-into over build-from-scratch.
+
