@@ -961,3 +961,23 @@ So the quiet-run measurement is the gate and the transcript check is not, and an
 dip cut needs an explicit envelope reading at that seam before it can merge. The Minshawi run
 reported 0 hard and 0 thin across 2310 joins, which is the evidence that the merged mushaf does
 not carry this defect.
+
+## The two editions' tools are compared, not assumed
+
+The 64k pipeline ran for several rounds without the edge_sim memo, without the
+--prefer-longest-pause wiring, without MIN_BLOCK_S and without the report classifier, because the
+mirror step in those rounds copied only the README on the assumption that the code had crossed in
+an earlier full mirror. "It should already be there" is a cache, and a cache that disagrees with
+its source is wrong by definition.
+
+The rule is not "mirror the tools tree" - that was already the rule and it failed. The rule is that
+the two editions' trees are compared each round: a checksum over every .py in both pipelines, and a
+mismatch stops the round. What was checked after the fix, and should be checked every time: the
+file lists match and every .py is byte-identical.
+
+The consequence that mattered was not cost but provenance: whether files cut in that window were
+cut from a different block structure than their twins. Measured across every merged surah, 3246
+files carry spans in both editions, the file sets are identical, and there are zero differences in
+start or end beyond a sample and zero differences in cut_type. So the divergence cost time and
+provenance, and it did not produce a paired release whose two editions disagree on where ayat
+begin.
