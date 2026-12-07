@@ -150,6 +150,165 @@ def _key(s, e):
     return f'{s:.2f}-{e:.2f}'
 
 
+_LEADIN_CACHE = {}
+
+
+def _leadin_coverage(a, entry, ref):
+    """Re-read the window a coverage clearance names and measure the ayah's own letters in it.
+
+    The read is the instrument, so it is run, not trusted: same master, model and thread count as
+    the block reads, vad_filter=False, over the exact window the entry records. The window, the
+    text and the resulting coverage are returned so the row can carry them and a later reader can
+    re-run the same window and get the same words.
+    """
+    span = entry.get('leadin_span') or []
+    if len(span) != 2:
+        return None
+    key = (float(span[0]), float(span[1]), tuple(ref))
+    if key in _LEADIN_CACHE:
+        return _LEADIN_CACHE[key]
+    asr = asrblock.ASR(getattr(a, 'model', 'small') or 'small')
+    toks, raw = asr.block(a.part, float(span[0]), float(span[1]))
+    if not toks:
+        return None
+    res = (CS.letter_recall(toks, ref), ' '.join(toks), raw)
+    _LEADIN_CACHE[key] = res
+    return res
+
+
+def _read_clearances(a, body_t, body_b, body_segs, tail_allowed):
+    """Read and validate the clearance file against this run's own refusal list.
+
+    The refusal list is the unconstrained DP's own head/tail breaks, computed here from the
+    blocks this run actually read, so a clearance can only ever be used where this run refuses
+    at the block the entry names. Returns (doc, cleared_head, cleared_tail, start_at, applied).
+    """
+    path = getattr(a, 'clearances', '') or ''
+    starts = {}
+    for item in (getattr(a, 'start_at', '') or '').split(','):
+        if not item.strip():
+            continue
+        if '=' not in item:
+            raise SystemExit('--start-at wants ayah=BLOCK_END, got %r' % item)
+        k, v = item.split('=', 1)
+        try:
+            starts[k.strip()] = float(v)
+        except ValueError:
+            raise SystemExit('--start-at %s: %r is not a time' % (k.strip(), v))
+    if not path and not starts:
+        return None, {}, {}, {}, {}, []
+    doc = {}
+    entries = []
+    if path:
+        doc = json.load(open(path))
+        entries = doc.get('clearances', []) if isinstance(doc, dict) else list(doc)
+
+    def _fail(why, **kw):
+        d = {'refused': 'clearance: ' + why}
+        d.update(kw)
+        json.dump(d, open(os.path.join(a.out, 'refuse.json'), 'w'), ensure_ascii=False, indent=1)
+        print('REFUSE clearance: ' + why + (' ' + json.dumps(kw, ensure_ascii=False) if kw else ''))
+        raise SystemExit(2)
+
+    loose = CS.dp_assign(body_t, body_segs, allow_tail=tail_allowed, legal=False)
+    refuse = {}
+    if loose:
+        lg, ls = loose
+        for i, (j, k) in enumerate(lg):
+            ref = body_segs[i][1]
+            bad = []
+            if not CS.legal_head(body_t[j], ref):
+                bad.append('head')
+            if not CS.legal_end(body_t[k], ref):
+                bad.append('tail')
+            if bad:
+                refuse[body_segs[i][0]] = {'breaks': bad, 'blocks': [j, k],
+                                           'score': round(ls[i], 3)}
+    # The coverage wall's own refusal set, from the same loose assignment and the same predicate
+    # the search uses, so a coverage clearance can only name an ayah and a block this run
+    # actually refuses on. The head/tail refusal list above never contains them: their boundaries
+    # are legal and their transcript is short.
+    cov_refuse = {}
+    if loose:
+        for i, (j, k) in enumerate(lg):
+            ref = body_segs[i][1]
+            if CS.is_muq(ref):
+                continue
+            rl = CS._letters([w for w in ref if w])
+            if len(rl) < 15:
+                continue
+            heard = [w for b in range(j, k + 1) for w in body_t[b]]
+            cv = CS.letter_recall(heard, ref)
+            if cv < 0.6:
+                cov_refuse[body_segs[i][0]] = {'blocks': [j, k], 'coverage': round(cv, 3)}
+    cleared_head, cleared_tail, cleared_cov, applied = {}, {}, {}, []
+    for e in entries:
+        ayah = str(e.get('ayah', ''))
+        cls = str(e.get('class', ''))
+        if cls == 'coverage':
+            cr = cov_refuse.get(ayah)
+            if not cr:
+                _fail('the ayah does not break the coverage wall in this run', ayah=ayah,
+                      coverage_refusals=sorted(cov_refuse))
+            j, k = cr['blocks']
+            if [j, k] != list(e.get('blocks') or []):
+                _fail('the entry block is not the block this run refuses at', ayah=ayah,
+                      entry=e.get('blocks'), refusal=[j, k])
+            if not str(e.get('clearance', '')).strip():
+                _fail('the entry does not name the clearance in words', ayah=ayah)
+            span = e.get('leadin_span') or []
+            if len(span) != 2 or not (0 <= float(span[0]) < float(span[1])):
+                _fail('the entry carries no usable lead-in window', ayah=ayah, span=span)
+            heard_now = ' '.join(body_t[j][:1])
+            said = ' '.join(str(e.get('heard', '')).split())
+            if said != ' '.join(heard_now.split()):
+                _fail('the entry heard text is not what the block carries', ayah=ayah,
+                      entry=said, block=heard_now)
+            cleared_cov[(ayah, j, k)] = e
+            applied.append({'ayah': ayah, 'class': 'coverage', 'blocks': [j, k],
+                            'cached_coverage': cr['coverage'], 'heard': said,
+                            'leadin_span': span, 'clearance': e.get('clearance')})
+            continue
+        if ayah not in refuse:
+            _fail('the ayah is not in this run refusal list', ayah=ayah,
+                  refusal_list=sorted(refuse))
+        r = refuse[ayah]
+        j, k = r['blocks']
+        if cls not in ('head', 'tail'):
+            _fail('unknown clearance class', ayah=ayah, cls=cls)
+        if cls not in r['breaks']:
+            _fail('the entry class is not what this run refuses', ayah=ayah, cls=cls,
+                  breaks=r['breaks'])
+        if [j, k] != list(e.get('blocks') or []):
+            _fail('the entry block is not the block this run refuses at', ayah=ayah,
+                  entry=e.get('blocks'), refusal=[j, k])
+        if not str(e.get('clearance', '')).strip():
+            _fail('the entry does not name the clearance in words', ayah=ayah)
+        heard_now = (' '.join(body_t[j][:1]) if cls == 'head' else ' '.join(body_t[k][-4:]))
+        said = ' '.join(str(e.get('heard', '')).split())
+        if said != ' '.join(heard_now.split()):
+            _fail('the entry heard text is not what the block carries', ayah=ayah,
+                  entry=said, block=heard_now)
+        if cls == 'head':
+            cleared_head[(ayah, j)] = e
+        else:
+            cleared_tail[(ayah, k)] = e
+        applied.append({'ayah': ayah, 'class': cls, 'blocks': [j, k], 'score': r['score'],
+                        'heard': said, 'leadin_heard': e.get('leadin_heard'),
+                        'leadin_span': e.get('leadin_span'),
+                        'vad_off_survived': e.get('vad_off_survived'),
+                        'clearance': e.get('clearance')})
+    ends = [round(b[1], 3) for b in body_b]
+    for ayah, t in starts.items():
+        if ayah not in refuse:
+            _fail('--start-at names an ayah this run does not refuse', ayah=ayah,
+                  refusal_list=sorted(refuse))
+        if not any(abs(t - x) <= 0.005 for x in ends):
+            _fail('--start-at time is not an actual block end', ayah=ayah, time=t)
+        applied.append({'ayah': ayah, 'class': 'start', 'start_at': t})
+    return doc, cleared_head, cleared_tail, cleared_cov, starts, applied
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--ref')
@@ -165,6 +324,17 @@ def main():
                          'good parts (45 of 108 boundaries on part 34), so it is off by default')
     ap.add_argument('--waive-heads', default='', help='comma-separated ayah ids the head '
                     'diagnostic could not confirm; each still needs the head_waiver predicate')
+    ap.add_argument('--clearances', default='', help='a JSON file of named, ruled clearances: '
+                    'each entry names an ayah, a boundary class, the block it was read at, what '
+                    'the reader heard and what the reference says. An entry is refused unless '
+                    'its ayah appears in THIS run own unconstrained refusal list at the same '
+                    'block, so a stale file cannot widen anything. A clearance exempts the one '
+                    'boundary it names from the coverage wall; it does not legalise or move any '
+                    'other boundary')
+    ap.add_argument('--start-at', dest='start_at', default='', help='ayah=BLOCK_END[,ayah=..]: '
+                    'start that file at the measured end of a block instead of the quiet-run '
+                    'midpoint. Honoured only for an ayah in this run refusal list, and the time '
+                    'must be an actual block end, or the run fails')
     ap.add_argument('--neighbour-run', dest='neighbour_run', type=int, default=0,
                     help='refuse when a segment holds this many consecutive words that sit in a '
                          'neighbouring ayah and nowhere in its own; 4 fires on 43 of 109 segments '
@@ -379,6 +549,7 @@ def main():
         # The measured quiet run between consecutive blocks, in seconds: the number the boundary
         # is actually taken from, so the number the search should be ranking.
         return [max(0.0, bl[k + 1][0] - bl[k][1]) for k in range(len(bl) - 1)]
+    cov_clear, clr_applied, clr_doc, start_at = [], [], None, {}
     if body_segs:
         # Coverage wall inside the search. The DP is re-run with the offending assignment
         # banned until the solution it returns is coverage-legal, or until no legal assignment
@@ -387,6 +558,19 @@ def main():
         # search changes - the bad-edge count still comes first among legal assignments.
         banned = set()
         cov_ban = []
+        cov_clear = []
+        # A CLEARANCE IS A NAMED, RULED EXCEPTION TO ONE BOUNDARY, and it is only as good as the
+        # run it is used in. Every entry is checked against THIS run's own unconstrained refusal
+        # list before the search starts: the ayah must refuse, at the same block, in the class
+        # the entry claims, and the text the entry says was heard must be the text the block
+        # actually carries. A stale or over-broad file cannot widen the cutter; it fails the run.
+        # What a clearance buys is exactly one thing: the boundary it names is exempt from the
+        # coverage wall. It legalises no other boundary and moves none.
+        clr_doc, cleared_head, cleared_tail, cleared_cov, start_at, clr_applied = _read_clearances(
+            a, body_t, body_b, body_segs, tail_allowed)
+        if clr_applied:
+            print('  clearances: ' + ', '.join('%s(%s)' % (e['ayah'], e['class'])
+                                              for e in clr_applied))
         # Heads the reader cannot confirm at any window: the predicate decides, this only
         # reports which ayat it fired for, and every row it fires for carries the waiver.
         # A waiver needs BOTH the predicate and a diagnostic record saying the head could not
@@ -411,7 +595,7 @@ def main():
             if r is None:
                 break
             g2t, s2t = r
-            hit = None
+            hits = []
             for i2, (j2, k2) in enumerate(g2t):
                 ref2 = body_segs[i2][1]
                 if CS.is_muq(ref2):
@@ -422,8 +606,33 @@ def main():
                 heard2 = [w for b2 in range(j2, k2 + 1) for w in body_t[b2]]
                 cv2 = CS.letter_recall(heard2, ref2)
                 if cv2 < 0.6:
-                    hit = (i2, j2, k2, ref2[0], round(cv2, 3))
-                    break
+                    hits.append((i2, j2, k2, ref2[0], round(cv2, 3)))
+            if not hits:
+                break
+            # A clearance exempts the boundary it names and nothing else: a violation whose head
+            # is the cleared start block, or whose tail is the cleared end block, is accepted and
+            # recorded; the first violation the file does not name is banned exactly as before.
+            hit = None
+            for h in hits:
+                ay = body_segs[h[0]][0]
+                if (ay, h[1], h[2]) in cleared_cov:
+                    res = _leadin_coverage(a, cleared_cov[(ay, h[1], h[2])], body_segs[h[0]][1])
+                    if res and res[0] >= 0.6:
+                        cov_clear.append({'ayah': ay, 'blocks': [h[1], h[2]],
+                                          'cached_coverage': h[4],
+                                          'leadin_coverage': round(res[0], 3),
+                                          'leadin_heard': res[1],
+                                          'leadin_span': cleared_cov[(ay, h[1], h[2])].get('leadin_span')})
+                        print('  coverage clearance %s blocks %d-%d: cached %.2f -> lead-in %.2f'
+                              % (ay, h[1], h[2], h[4], res[0]))
+                        continue
+                    print('  coverage clearance %s FAILED: cached %.2f, lead-in %s'
+                          % (ay, h[4], 'unreadable' if not res else '%.2f' % res[0]))
+                if (ay, h[1]) in cleared_head or (ay, h[2]) in cleared_tail:
+                    cov_clear.append({'ayah': ay, 'coverage': h[4], 'blocks': [h[1], h[2]]})
+                    continue
+                hit = h
+                break
             if hit is None:
                 break
             banned.add((hit[0], hit[1], hit[2]))
@@ -459,7 +668,9 @@ def main():
                                        'ref_tail': ' '.join(ref[-2:])})
             json.dump({'refused': 'no legal assignment', 'wall': wall, 'grid': gap,
                        'blocks': len(body_b), 'segments': len(body_segs),
-                       'unconstrained_breaks': breaks[:40], 'break_count': len(breaks)},
+                       'unconstrained_breaks': breaks[:40], 'break_count': len(breaks),
+                       'coverage_banned': cov_ban[:60], 'coverage_ban_count': len(cov_ban),
+                       'coverage_cleared': cov_clear[:20]},
                       open(os.path.join(a.out, 'refuse.json'), 'w'), ensure_ascii=False, indent=1)
             print(f'REFUSE no legal assignment ({wall}); unconstrained DP breaks '
                   f'{len(breaks)} boundary(ies)')
@@ -534,6 +745,21 @@ def main():
                                'ref_letters': ref_letters, 'blocks': [g0, g1]})
             continue
         if cov < 0.6:
+            # The same clearance that let the search place this segment is applied to the check
+            # that judges the finished assignment, or the wall would only move: the search would
+            # accept the cleared boundary and this floor would refuse the row for the same read.
+            ent = cleared_cov.get((segs[i][0], g0, g1))
+            if ent:
+                res = _leadin_coverage(a, ent, segs[i][1])
+                if res and res[0] >= 0.6:
+                    cov_clear.append({'ayah': segs[i][0], 'blocks': [g0, g1],
+                                      'cached_coverage': round(cov, 3),
+                                      'leadin_coverage': round(res[0], 3),
+                                      'leadin_heard': res[1],
+                                      'leadin_span': ent.get('leadin_span')})
+                    print('  coverage check cleared %s blocks %d-%d: cached %.2f -> lead-in %.2f'
+                          % (segs[i][0], g0, g1, cov, res[0]))
+                    continue
             weak_cov.append({'ayah': segs[i][0], 'coverage': round(cov, 3), 'score': round(scores[i], 3),
                              'blocks': [g0, g1],
                              'dur': round(blks2[g1][1] - blks2[g0][0], 2),
@@ -654,6 +880,18 @@ def main():
     else:
         bounds.append(t1)
 
+    # A boundary named in words and measured by the reader: --start-at moves one file start onto
+    # the measured end of a block instead of the quiet-run midpoint, which is the only thing that
+    # can recover a word the midpoint clipped (055060: هل present at 56.97 s, absent at 58.39 s).
+    # The value was validated as a real block end before the search started. The array is shared,
+    # so this moves the previous file's end and this file's start together and the join is 0.
+    for i, (name, _) in enumerate(segs):
+        if name in start_at:
+            was = bounds[i]
+            bounds[i] = start_at[name]
+            print('  start-at %s: boundary %.3f -> %.3f (measured block end)'
+                  % (name, was, start_at[name]))
+
     # A first file that begins at the region's own t0 while a basmala is pinned ahead of it is
     # carrying someone else's audio. Refuse rather than cut: the measured alternative is one
     # line away, and a silent 2 s of the previous surah is not something a read can catch.
@@ -759,7 +997,7 @@ def main():
            'grid_s': gap,
            'note': 'boundaries are midpoints of measured quiet runs; gap_used_s is the quiet-run '
                    'width the block splitter needed (0.8 is the default, below that the part was '
-                   'split at shorter pauses)', 'dropped_opening_blocks': accepted['dropped'], 'edge_bad_count': len(edge_bad), 'edge_bad': edge_bad, 'short_ayah_ends': short_ends, 'head_scan': head_scan, 'split_edges': edges, 'files': rows}
+                   'split at shorter pauses)', 'dropped_opening_blocks': accepted['dropped'], 'edge_bad_count': len(edge_bad), 'edge_bad': edge_bad, 'short_ayah_ends': short_ends, 'head_scan': head_scan, 'split_edges': edges, 'clearances_applied': clr_applied, 'clearance_source': (clr_doc or {}).get('source') if isinstance(clr_doc, dict) else None, 'coverage_cleared': cov_clear, 'files': rows}
     json.dump(doc, open(os.path.join(a.out, f'spans_part{a.part_index:02d}.json'), 'w'),
               ensure_ascii=False, indent=1)
     print(f'wrote {len(rows)} span rows, gap used {gap}s, {len(edges)} reported split edge(s)')

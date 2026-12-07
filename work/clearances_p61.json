@@ -1,0 +1,200 @@
+{
+ "part": 61,
+ "ref": "12169441",
+ "source": "/tmp/clr61.json",
+ "note": "Every entry is checked against the run own unconstrained refusal list: the ayah must refuse at this block, in this class, and the heard text must be the text the block carries, or the run fails. A clearance exempts that one boundary from the coverage wall and moves nothing else.",
+ "clearances": [
+  {
+   "ayah": "055060",
+   "class": "head",
+   "blocks": [
+    4,
+    4
+   ],
+   "dp_score": 0.955,
+   "heard": "الجزا",
+   "reference_tail": "الا الاحسان",
+   "leadin_heard": "هل جزا الاحسان الا الاحسان",
+   "leadin_span": [
+    56.97,
+    66.5
+   ],
+   "clearance": "the boundary sat inside the gap and clipped the هل; the file must start where 055059 ends",
+   "instrument": "asrblock.ASR('small') vad_filter=False cpu_threads=4"
+  },
+  {
+   "ayah": "055066",
+   "class": "tail",
+   "blocks": [
+    10,
+    10
+   ],
+   "dp_score": 0.75,
+   "heard": "بيهما عينان الضخه",
+   "reference_tail": "عينان نضاختان",
+   "leadin_heard": "فيهما عيناننا الضخه",
+   "leadin_span": [
+    106.09,
+    114.06
+   ],
+   "clearance": "نضاختان heard الضخه with VAD off, with lead-in and with VAD on: a recogniser substitution, not a clip",
+   "instrument": "asrblock.ASR('small') vad_filter=False cpu_threads=4",
+   "vad_off_survived": true
+  },
+  {
+   "ayah": "056012",
+   "class": "head",
+   "blocks": [
+    35,
+    35
+   ],
+   "dp_score": 0.87,
+   "heard": "بجنات",
+   "reference_tail": "جنات النعيم",
+   "leadin_heard": "في جنات النعيم",
+   "leadin_span": [
+    297.4,
+    304.86
+   ],
+   "clearance": "the block head fused في into the next word; the lead-in read carries في",
+   "instrument": "asrblock.ASR('small') vad_filter=False cpu_threads=4"
+  },
+  {
+   "ayah": "056013",
+   "class": "head",
+   "blocks": [
+    36,
+    36
+   ],
+   "dp_score": 0.833,
+   "heard": "تلت",
+   "reference_tail": "من الاولين",
+   "leadin_heard": "ثلت من الاولين",
+   "leadin_span": [
+    303.94,
+    310.0
+   ],
+   "clearance": "the block head heard ث as ت; the lead-in read carries ثلت",
+   "instrument": "asrblock.ASR('small') vad_filter=False cpu_threads=4"
+  },
+  {
+   "ayah": "056030",
+   "class": "head",
+   "blocks": [
+    53,
+    53
+   ],
+   "dp_score": 0.875,
+   "heard": "وضل",
+   "reference_tail": "وظل ممدود",
+   "leadin_heard": "وظل ممدود",
+   "leadin_span": [
+    420.39,
+    425.2
+   ],
+   "clearance": "the و sat at the end of the previous block; the lead-in read carries وظل",
+   "instrument": "asrblock.ASR('small') vad_filter=False cpu_threads=4"
+  },
+  {
+   "ayah": "056039",
+   "class": "head",
+   "blocks": [
+    62,
+    62
+   ],
+   "dp_score": 0.917,
+   "heard": "نله",
+   "reference_tail": "من الاولين",
+   "leadin_heard": "ثلت من الاولين",
+   "leadin_span": [
+    469.57,
+    475.64
+   ],
+   "clearance": "the block head lost the first word; the lead-in read carries ثلت",
+   "instrument": "asrblock.ASR('small') vad_filter=False cpu_threads=4"
+  },
+  {
+   "ayah": "056042",
+   "class": "head",
+   "blocks": [
+    65,
+    65
+   ],
+   "dp_score": 0.783,
+   "heard": "بيزمو",
+   "reference_tail": "سموم وحميم",
+   "leadin_heard": "في سمو من وحميم",
+   "leadin_span": [
+    488.71,
+    494.0
+   ],
+   "clearance": "the block head fused في سموم into one word; the lead-in read carries في سمو",
+   "instrument": "asrblock.ASR('small') vad_filter=False cpu_threads=4"
+  },
+  {
+   "ayah": "056008",
+   "class": "coverage",
+   "blocks": [
+    31,
+    31
+   ],
+   "heard": "فاصحاب",
+   "leadin_heard": "فاصحاب الميمنه ما اصحاب الميمنه",
+   "leadin_span": [
+    270.19,
+    279.67
+   ],
+   "clearance": "the block read stops after the first half of the echoed ayah; the lead-in read of the same span carries the second half, so the placement is cleared on that read and on nothing else",
+   "instrument": "asrblock.ASR('small') vad_filter=False cpu_threads=4"
+  },
+  {
+   "ayah": "056009",
+   "class": "coverage",
+   "blocks": [
+    32,
+    32
+   ],
+   "heard": "واصحاب",
+   "leadin_heard": "واصحاب المشامه ما اصحاب المشامه",
+   "leadin_span": [
+    278.57,
+    287.92
+   ],
+   "clearance": "the block read stops after the first half of the echoed ayah; the lead-in read of the same span carries the second half, so the placement is cleared on that read and on nothing else",
+   "instrument": "asrblock.ASR('small') vad_filter=False cpu_threads=4"
+  },
+  {
+   "ayah": "056027",
+   "class": "coverage",
+   "blocks": [
+    50,
+    50
+   ],
+   "heard": "واصحاب",
+   "leadin_heard": "واصحاب اليمين ما اصحاب اليمين",
+   "leadin_span": [
+    403.13,
+    412.17
+   ],
+   "clearance": "the block read stops after the first half of the echoed ayah; the lead-in read of the same span carries the second half, so the placement is cleared on that read and on nothing else",
+   "instrument": "asrblock.ASR('small') vad_filter=False cpu_threads=4"
+  },
+  {
+   "ayah": "056041",
+   "class": "coverage",
+   "blocks": [
+    64,
+    64
+   ],
+   "heard": "واصحاب",
+   "leadin_heard": "واصحاب الشمال لما اصحاب الشمال",
+   "leadin_span": [
+    480.4,
+    489.51
+   ],
+   "clearance": "the block read stops after the first half of the echoed ayah; the lead-in read of the same span carries the second half, so the placement is cleared on that read and on nothing else",
+   "instrument": "asrblock.ASR('small') vad_filter=False cpu_threads=4"
+  }
+ ],
+ "note_set_size": "the coverage refusal set is 056:008, 056:009, 056:027, 056:041 - six clearances in this file are boundary clearances (six heads and one tail) and four are coverage clearances; the set looked like four in the loose assignment only because clearing 008 and 009 moved the wall onto 027 and 041. Every one of the four is cured by a 1.2 s lead-in read of the same block span. Instrument for every read in this file: asrblock.ASR(model=small, compute_type=int8, cpu_threads=4), vad_filter=False, master /tmp/minshawi-parts/12169441.m4a, sha256 recorded by fetchpart; the lead-in window of each entry is its leadin_span, so every clearance can be re-run from this file alone. A larger model was tried first and does not fit the machine: medium int8 loads and is OOM-killed during the first transcribe (1.9 GB RAM, kernel oom-kill at anon-rss 1.90 GB)."
+}
