@@ -921,7 +921,8 @@ Read this before writing a table.
 
 127. The opening-hamza class: the recogniser hears هل for an opening hamza and splits the word, so a row
     whose ayah opens with a hamza can come back one token long with the first token wrong. 023055 is the
-    worked case - أيحسبون heard as هل يحسبون. The evidence is a window over 0-6 s: it hears هل يحسبون and
+    worked case - أيحسبون heard as هل يحسبون - and 050015 the second, so the class has two independent
+    instances from two workers. The evidence is a window over 0-6 s: it hears هل يحسبون and
     the rest of the ayah matches word for word, so the audio is complete and the disagreement is the
     reader's opening. The class only holds when the file has tail silence after its last speech and no
     surplus tokens; a row that is long without those two properties is a different fault and must not be
