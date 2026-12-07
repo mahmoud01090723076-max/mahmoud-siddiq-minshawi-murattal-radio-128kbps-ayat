@@ -1513,3 +1513,21 @@ Read this before writing a table.
     defect will flag every correct repeat in the corpus. What makes the file wrong is carrying the ORIGINAL, and
     what makes it right is carrying the REPETITION with the cut inside the pause after the original and before the
     repeat. Both parts are measurable, and a head-of-file candidate is settled only when both are answered.
+
+171. THE REPEAT QUESTION IS CLOSED ACROSS 029-037 AS A MEASUREMENT, NOT AS AN OPINION. (029-037 lane, recorded today.)
+    59 row-editions in the range carry a count 2 or more above the ayah, and a repeat left in the file adds words, so a
+    repeat must show as surplus. They are spread over all nine surahs, 33 at 128k and 26 at 64k. Every one was
+    transcribed on its last 11 s with word timestamps and searched for a run of 2 to 6 tokens repeated at its own tail:
+    59 of 59 checked, 0 repeats found. Separately, 346 of the range's 1,278 row-editions already carry token lists and
+    none repeats its own tail. So one repeat boundary exists in the range, 037152, and its cut sits before the repeat,
+    which is the correct side; no boundary in 029-037 has its cut on the wrong side of a repeat. The limit is stated
+    with the result: 932 row-editions carry no token list, so the tail read covers those only through the surplus
+    screen, and a file could hide a repeat without a surplus only if the recogniser dropped other words to compensate,
+    which would surface as a deficit in the same row. None was seen.
+
+172. A FILE THAT OPENS ON A WORD FROM THE PREVIOUS AYAH IS WHAT A CORRECT REPEAT BOUNDARY LOOKS LIKE, SO THAT TEST IS
+    A POPULATION AND NEVER A VERDICT. (029-037 lane, same hour as rule 171.) Nine rows in 037 were the ayah's own first
+    word heard with a wrong affix or a recogniser spelling, and none of them was a repeat. The screen's job is to
+    produce the population of files whose head token also occurs at the previous ayah's tail; whether that token is the
+    previous ayah's original occurrence or the repetition of it is a separate question, answered by the pause between
+    them (rule 170), and only that answer turns a candidate into a defect.
