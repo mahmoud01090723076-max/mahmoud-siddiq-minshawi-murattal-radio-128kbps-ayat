@@ -871,7 +871,8 @@ def main():
     # name, never treated as input.
     KNOWN = ('--require-reads', '--require-provenance', '--require-first-token',
              '--require-evidence', '--require-tailfit', '--require-tailout',
-             '--require-clearance', '--require-split', '--require-notesplit')
+             '--require-clearance', '--require-split', '--require-notesplit',
+             '--require-nochunk', '--require-dup')
     unknown = [a for a in av if a.startswith('-') and a not in KNOWN]
     if unknown:
         print('FAIL: unknown flag(s) %s' % ' '.join(unknown))
@@ -950,6 +951,25 @@ def main():
     if prov_required and n_prov:
         print('FAIL: %d row(s) carry a count with no named instrument or transcript' % n_prov)
         return 2
+    if '--require-nochunk' in sys.argv:
+        ck = chunked_rows(args)
+        if ck:
+            print('FAIL: %d chunked row(s): a stitched read cannot carry a verdict (rule 40):' % len(ck))
+            for t, f, ed, v in ck:
+                print('   %s %s [%s] verdict %s' % (t, f, ed, v))
+            return 8
+    if '--require-dup' in sys.argv:
+        try:
+            rt = json.load(open('tools/rates.json'))
+        except Exception:
+            rt = {}
+        du = dup_rows(args, rt)
+        if du:
+            print('FAIL: %d row(s) whose heard words need more seconds than the file has:' % len(du))
+            for t, f, ed, n, exp, need, dur, v in du:
+                print('   %s %s [%s] heard %s expected %s needs %s s, file %s s, verdict %s'
+                      % (t, f, ed, n, exp, need, dur, v))
+            return 9
     uc = unsound_clear_rows(args) if '--require-clearance' in sys.argv else []
     if uc:
         print('FAIL: %d row(s) cleared on evidence that the read failed (a phrase heard as nothing,'
@@ -996,6 +1016,57 @@ def main():
         print('FAIL: %d file(s) carry no usable per-row read record, and --require-reads was given' % noread)
         return 2
     return 1 if (files_shape or files_judge or files_both) else 0
+
+
+# ---------------------------------------------------------------- stitched reads and impossible transcripts
+# Rule 40: a stitched read cannot carry a verdict, so a chunked row that reappears means a stitched
+# read came back in. Rule 54: a transcript that repeats a whole ayah is refuted by the file's own
+# length once the reciter's rate is measured - the heard words would need more seconds than the file
+# has. Both are arithmetic on numbers the row already carries.
+def chunked_rows(paths):
+    bad = []
+    for path in paths:
+        try:
+            doc = json.load(open(path))
+        except Exception:
+            continue
+        for r in doc.get('files') or []:
+            blocks = list((r.get('read_counts') or {}).items()) if isinstance(r.get('read_counts'), dict) else []
+            if isinstance(r.get('read'), dict):
+                blocks += [('row', r['read'])]
+            for ed, b in blocks:
+                if isinstance(b, dict) and b.get('chunked'):
+                    bad.append((os.path.basename(path), r.get('file', '?'), ed, b.get('verdict')))
+    return bad
+
+
+def dup_rows(paths, rates=None):
+    """Heard count roughly double the expected, on a file too short to hold the heard words."""
+    rates = rates or {}
+    bad = []
+    for path in paths:
+        try:
+            doc = json.load(open(path))
+        except Exception:
+            continue
+        key = os.path.basename(path).replace('spans_', '').split('_')[0].replace('.json', '')
+        rate = rates.get(key) or rates.get(os.path.basename(path)) or 0.63
+        for r in doc.get('files') or []:
+            dur = r.get('duration_s')
+            if dur is None and r.get('end_s') is not None and r.get('start_s') is not None:
+                dur = float(r['end_s']) - float(r['start_s'])
+            if not dur:
+                continue
+            for ed, b in ((r.get('read_counts') or {}).items() if isinstance(r.get('read_counts'), dict) else []):
+                if not isinstance(b, dict):
+                    continue
+                n, exp = b.get('heard_words'), b.get('expected_tokens')
+                if not isinstance(n, int) or not isinstance(exp, int) or exp < 4:
+                    continue
+                if n >= 1.7 * exp and n / rate > dur:
+                    bad.append((os.path.basename(path), r.get('file', '?'), ed, n, exp,
+                                round(n / rate, 1), round(dur, 2), b.get('verdict')))
+    return bad
 
 
 # ---------------------------------------------------------------- a clearance cannot rest on the read failing

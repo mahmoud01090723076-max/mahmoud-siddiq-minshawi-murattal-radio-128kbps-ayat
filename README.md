@@ -214,3 +214,14 @@ The masters are 48000 Hz from misrquran.gov.eg.
     remedy keeps the verdict, keeps the old clearance in its own field, and rewrites the reason
     against a measurement. Measure first: duration and last speech settle most rows by arithmetic and
     only a gap consistent with that measurement needs a windowed read.
+
+54. The model for a cleared note is wF's, and it is the best answer we have to a note nobody can
+    check: state the two numbers that make the clearance arithmetic and the measured rate that
+    connects them. 014001 is 30.71 s and carries 16 words; at the reciter's measured 0.622 words per
+    second those 16 words need about 25.7 s, and the 36 the pass wrote would need about 57.9 s, so
+    the repetition is in the read and not in the audio. The rates are medians over the table's own
+    exact rows (0.622 for 014 over 68 rows, 0.637 for 015 over 149) and live in tools/rates.json so
+    the next worker does not re-derive them. A note that says "the repetition is impossible" without
+    the numbers is a note that asks to be believed; this one can be recomputed by the reader.
+    The gate checks the same arithmetic under --require-dup: a row whose heard words would need more
+    seconds than the file has is a duplicated transcript, not a broadcast repeat.
