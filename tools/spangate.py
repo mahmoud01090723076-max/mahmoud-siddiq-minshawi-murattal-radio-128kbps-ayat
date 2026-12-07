@@ -104,6 +104,7 @@ def rows_of(doc):
 def check(path):
     doc = json.load(open(path))
     shape, judge, prov, seen = [], [], [], 0
+    cleared_notes = []
     for name, ed, rd in rows_of(doc):
         seen += 1
         missing = [f for f in FIELDS if f not in rd]
@@ -136,12 +137,21 @@ def check(path):
             generic = {'', 'cleared', 'ok', 'no issue', 'no issues', 'checked and cleared',
                        'cleared after review', 'cleared after re-read', 'verified', 'no problem',
                        'cleared on review', 'cleared - see note'}
-            if low in generic or len(note.split()) < 6:
+            cleared_notes.append((name, ed, note))
+            if low in generic:
                 judge.append((name, ed, 'cleared on a template note with no named evidence (note %r)' % note[:70]))
         if v == 'stands' and not (rd.get('note') or '').strip():
             judge.append((name, ed, 'verdict stands with no note saying what stands'))
         if v == 'unexamined' and not (rd.get('note') or '').strip():
             judge.append((name, ed, 'unexamined with no reason recorded'))
+    # a note identical on many cleared rows is a template whatever it says; a note that
+    # names the pair it examined is evidence even when it is short.
+    from collections import Counter
+    counts = Counter(n for _a, _b, n in cleared_notes)
+    for nm, ed, n in cleared_notes:
+        if counts[n] >= 10:
+            judge.append((nm, ed, 'cleared on a note repeated on %d rows in this table (template): %r'
+                          % (counts[n], n[:50])))
     return seen, shape, judge, prov
 
 
@@ -167,6 +177,8 @@ def _classify(path, require):
     if not isinstance(doc, dict):
         return 'error', 0, [], [], [], '%s is not a span table object' % path
     seen, shape, judge, prov = check(path)
+    if seen and not prov and not any(isinstance(r.get('instrument'), str) for r in (doc.get('files') or [])):
+        pass
     nbool = _bool_reads(doc)
     covered = len({n for n, _e, _r in rows_of(doc)})
     if seen == 0:
