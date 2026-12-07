@@ -1008,5 +1008,15 @@
   }
  ],
  "result": "60 row-editions over 40 files: 40 produce the ayah whole on one whole-file re-read, 12 need a named window, 5 are a named collapse where the words are present and the reader merged them, 2 are a source gap the table already carries. None is an unexplained deficit and none was re-cut. The ratio is a finding, not a target",
- "rule": "the stored count is replaced by a read whose transcript is in the row, and the instrument that produced it is recorded beside it. A count alone clears nothing"
+ "rule": "the stored count is replaced by a read whose transcript is in the row, and the instrument that produced it is recorded beside it. A count alone clears nothing",
+ "state": {
+  "branch": "p61-meta",
+  "read_so_far": "60 row-editions over 40 files: the deficit-14, 10, 13, 9, 8, 7, 6 and 5 groups",
+  "not_yet_read": "52 row-editions: the deficit-28 row (1), the 4s (32) and the 3s (19)",
+  "how_to_resume": "the method that worked here: read the file whole first; if the count still comes up short, look at the token durations before choosing a window - a token over about 5x the 1.508 s median, or a hole of 3 s or more with no token, is where the words went, and the slice goes inside it. Record on the row how the window or slice was placed, not only its range.",
+  "instrument": "readcheck whole-file pass; readcheck.transcribe_windowed (20 s, 2 s overlap) for a file that collapses; a plain slice for a token or hole that holds the words",
+  "population_note": "run any count against the tree it came from: this branch's merge base is e7973d7 and main is 161 commits ahead, and the same predicate that gives 108 on main's tables gave 110 on this branch's older spans_006/007/009. README 111.",
+  "owner_cleared": "none in these 60 rows",
+  "open": "007092 both editions is a source gap in the master, not a deficit (spans_007 known_gaps); 020081 [128] already carried its evidence; 002113 [64] is cleared on a note claiming a recovery the stored count never took"
+ }
 }
