@@ -919,3 +919,11 @@ Read this before writing a table.
     instrument instead, and six rows came out identical both ways. "Window the disputed row" is not a
     universal instruction; it has a lower bound on file length.
 
+127. The opening-hamza class: the recogniser hears هل for an opening hamza and splits the word, so a row
+    whose ayah opens with a hamza can come back one token long with the first token wrong. 023055 is the
+    worked case - أيحسبون heard as هل يحسبون. The evidence is a window over 0-6 s: it hears هل يحسبون and
+    the rest of the ayah matches word for word, so the audio is complete and the disagreement is the
+    reader's opening. The class only holds when the file has tail silence after its last speech and no
+    surplus tokens; a row that is long without those two properties is a different fault and must not be
+    filed here.
+
