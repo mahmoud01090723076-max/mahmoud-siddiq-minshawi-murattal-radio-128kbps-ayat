@@ -89,7 +89,7 @@ def rows_of(doc):
 
 def check(path):
     doc = json.load(open(path))
-    shape, judge, seen = [], [], 0
+    shape, judge, prov, seen = [], [], [], 0
     for name, ed, rd in rows_of(doc):
         seen += 1
         missing = [f for f in FIELDS if f not in rd]
@@ -111,9 +111,9 @@ def check(path):
             tr = str(rd.get('transcript') or rd.get('counted_from') or rd.get('source') or '').lower()
             inst = str(rd.get('instrument') or rd.get('counted_by') or '').strip()
             if not inst:
-                judge.append((name, ed, 'clean with no count instrument named (readcheck, wD reader, wF reader, faster-whisper, ...)'))
+                prov.append((name, ed, 'clean with no count instrument named (readcheck, wD reader, wF reader, faster-whisper, ...)'))
             if not tr:
-                judge.append((name, ed, 'clean with no transcript provenance: say whole-file or windowed'))
+                prov.append((name, ed, 'clean with no transcript provenance: say whole-file or windowed'))
             elif 'window' in tr or 'truncat' in tr or 'chunk' in tr:
                 judge.append((name, ed, 'clean counted from a %s transcript, not a whole-file read' % tr))
         if v == 'cleared':
@@ -121,7 +121,7 @@ def check(path):
             if not any(k in note for k in EVIDENCE):
                 judge.append((name, ed, 'cleared with no named evidence class (note %r)'
                               % (rd.get('note') or '')[:70]))
-    return seen, shape, judge
+    return seen, shape, judge, prov
 
 
 def _bool_reads(doc):
@@ -140,23 +140,23 @@ def _classify(path, require):
     try:
         doc = json.load(open(path))
     except FileNotFoundError:
-        return 'error', 0, [], [], 'cannot open %s: no such file' % path
+        return 'error', 0, [], [], [], 'cannot open %s: no such file' % path
     except Exception as e:
-        return 'error', 0, [], [], 'cannot parse %s: %s' % (path, e)
+        return 'error', 0, [], [], [], 'cannot parse %s: %s' % (path, e)
     if not isinstance(doc, dict):
-        return 'error', 0, [], [], '%s is not a span table object' % path
-    seen, shape, judge = check(path)
+        return 'error', 0, [], [], [], '%s is not a span table object' % path
+    seen, shape, judge, prov = check(path)
     nbool = _bool_reads(doc)
     covered = len({n for n, _e, _r in rows_of(doc)})
     if seen == 0:
         if nbool:
-            return 'noread', 0, shape, judge, ('read recorded as a boolean on %d row(s), no per-row record' % nbool)
-        return 'noread', 0, shape, judge, 'no per-row read record (0 rows read)'
+            return 'noread', 0, shape, judge, prov, ('read recorded as a boolean on %d row(s), no per-row record' % nbool)
+        return 'noread', 0, shape, judge, prov, 'no per-row read record (0 rows read)'
     fc = doc.get('file_count')
     nfiles = fc if isinstance(fc, int) else (len(doc['files']) if isinstance(doc.get('files'), list) else None)
     if nfiles is not None and covered != nfiles:
-        return 'noread', covered, shape, judge, '%d of %d file(s) carry a read record' % (covered, nfiles)
-    return ('fail' if (shape or judge) else 'pass'), seen, shape, judge, ''
+        return 'noread', covered, shape, judge, prov, '%d of %d file(s) carry a read record' % (covered, nfiles)
+    return ('fail' if (shape or judge or prov) else 'pass'), seen, shape, judge, prov, ''
 
 
 def _selftest():
@@ -324,6 +324,17 @@ def main():
         else:
             paths = [a for a in av if a.endswith('.json')]
         return files_mode(paths, opt('--repo', '.'), int(opt('--tol', '1')))
+    if '--merge-check' in av:
+        def opt(name, default=None):
+            if name not in av:
+                return default
+            k = av.index(name) + 1
+            return av[k] if k < len(av) else default
+        tip = opt('--tip')
+        if not tip:
+            print('FAIL: --merge-check needs --tip SHA')
+            return 3
+        return mergecheck_mode(opt('--repo', '.'), tip, (opt('--scope') or 'work/').split(','))
     if '--ledger' in av:
         def opt(name, default=None):
             if name not in av:
@@ -344,10 +355,11 @@ def main():
         return 3
     total = passed = noread = errors = 0
     files_shape = files_judge = files_both = 0
-    n_shape = n_judge = 0
+    n_shape = n_judge = n_prov = prov_files = 0
+    prov_required = '--require-provenance' in av
     for p in args:
         total += 1
-        status, seen, shape, judge, why = _classify(p, require)
+        status, seen, shape, judge, prov, why = _classify(p, require)
         base = os.path.basename(p)
         if status == 'error':
             errors += 1
@@ -369,13 +381,18 @@ def main():
             files_judge += 1
         n_shape += len(shape)
         n_judge += len(judge)
-        print('FAIL      %s  shape %d  judgement %d' % (base, len(shape), len(judge)))
+        n_prov += len(prov)
+        if prov:
+            prov_files += 1
+        print('FAIL      %s  shape %d  judgement %d  provenance %d' % (base, len(shape), len(judge), len(prov)))
         for name, ed, why2 in shape[:3]:
             print('            SHAPE     %s [%s] %s' % (name, ed, why2))
         for name, ed, why2 in judge[:3]:
             print('            JUDGEMENT %s [%s] %s' % (name, ed, why2))
+        for name, ed, why2 in prov[:2]:
+            print('            PROVENANCE %s [%s] %s' % (name, ed, why2))
         if len(shape) > 3 or len(judge) > 3:
-            print('            ... %d shape, %d judgement in total' % (len(shape), len(judge)))
+            print('            ... %d shape, %d judgement, %d provenance in total' % (len(shape), len(judge), len(prov)))
     print('')
     print('SCHEMA    per-row read record keys: %s' % ', '.join(FIELDS))
     print('VERDICTS  %s  (unexamined never satisfies a clean-required check)' % ', '.join(sorted(VERDICTS)))
@@ -385,13 +402,61 @@ def main():
     print('%d files: %d pass, %d shape-only, %d judgement-only, %d both, %d no per-row read record, %d unreadable'
           % (total, passed, files_shape, files_judge, files_both, noread, errors))
     print('violations: %d shape (spelling), %d judgement (a decision missing)' % (n_shape, n_judge))
+    print('provenance: %d row(s) in %d file(s) name no instrument or no transcript  [%s]'
+          % (n_prov, prov_files, 'BLOCKING (--require-provenance)' if prov_required else 'reported, not blocking'))
     if errors:
         print('FAIL: %d file(s) could not be opened or parsed' % errors)
+        return 2
+    if prov_required and n_prov:
+        print('FAIL: %d row(s) carry a count with no named instrument or transcript' % n_prov)
         return 2
     if require and noread:
         print('FAIL: %d file(s) carry no usable per-row read record, and --require-reads was given' % noread)
         return 2
     return 1 if (files_shape or files_judge or files_both) else 0
+
+
+# ---------------------------------------------------------------- merge check
+# A branch that deletes 540 files passes every check that asks whether what it adds is
+# right. This asks the other direction: is the tip current, did it remove anything, and
+# did it touch a path outside its declared scope.
+
+def mergecheck_mode(repo, tip, scope):
+    bad = 0
+    r = subprocess.run(['git', '-C', repo, 'rev-list', '--count', tip + '..origin/main'],
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        print('FAIL: cannot read %s in %s' % (tip, repo))
+        return 1
+    behind = int(r.stdout.strip() or 0)
+    print('MERGE-CHECK %s in %s' % (tip[:12], repo))
+    print('  commits on main that the tip does not contain: %d  [%s]'
+          % (behind, 'current base' if behind == 0 else 'STALE BASE - refuse'))
+    if behind:
+        bad += 1
+    mb = subprocess.run(['git', '-C', repo, 'merge-base', 'origin/main', tip],
+                        capture_output=True, text=True).stdout.strip()
+    out = subprocess.run(['git', '-C', repo, 'diff', '--name-status', mb, tip],
+                         capture_output=True, text=True).stdout
+    lines = [l for l in out.split('\n') if l.strip()]
+    dels = [l for l in lines if l.startswith('D')]
+    outside = []
+    for l in lines:
+        path = l.split('\t')[-1]
+        if path.endswith('.mp3'):
+            continue
+        if not any(path.startswith(sc) for sc in scope):
+            outside.append(l)
+    print('  changed paths: %d, deletions: %d, outside declared scope: %d'
+          % (len(lines), len(dels), len(outside)))
+    for l in dels[:10]:
+        print('    DELETION %s' % l)
+    for l in outside[:10]:
+        print('    OUTSIDE  %s' % l)
+    if dels or outside:
+        bad += 1
+    print('  VERDICT: %s' % ('OK to merge' if bad == 0 else 'REFUSE'))
+    return 0 if bad == 0 else 1
 
 
 # ---------------------------------------------------------------- sweep ledger
@@ -507,17 +572,27 @@ def ledger_mode(ledger_path, repo, tree):
             files_judge += 1
         n_shape += len(shape)
         n_judge += len(judge)
+        n_prov += len(prov)
+        if prov:
+            prov_files += 1
         print('FAIL      %s  shape %d  judgement %d' % (os.path.basename(p), len(shape), len(judge)))
         for name, ed, why in shape[:3]:
             print('            SHAPE     %s [%s] %s' % (name, ed, why))
         for name, ed, why in judge[:3]:
             print('            JUDGEMENT %s [%s] %s' % (name, ed, why))
+        for name, ed, why2 in prov[:2]:
+            print('            PROVENANCE %s [%s] %s' % (name, ed, why2))
         if len(shape) > 3 or len(judge) > 3:
-            print('            ... %d shape, %d judgement in total' % (len(shape), len(judge)))
+            print('            ... %d shape, %d judgement, %d provenance in total' % (len(shape), len(judge), len(prov)))
     print('')
     print('%d files: %d pass, %d shape-only, %d judgement-only, %d both, %d no per-row read record'
           % (total, passed, files_shape, files_judge, files_both, noread))
     print('violations: %d shape (spelling), %d judgement (a decision missing)' % (n_shape, n_judge))
+    print('provenance: %d row(s) in %d file(s) name no instrument or no transcript  [%s]'
+          % (n_prov, prov_files, 'BLOCKING (--require-provenance)' if prov_required else 'reported, not blocking'))
+    if prov_required and n_prov:
+        print('FAIL: %d row(s) carry a count with no named instrument or transcript' % n_prov)
+        return 2
     if require and noread:
         print('FAIL: %d file(s) carry no per-row read record, and --require-reads was given' % noread)
         return 2
