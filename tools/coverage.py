@@ -668,6 +668,13 @@ def gate(repo):
                 want_sz = None
                 for src in (audio, blk):
                     for k2, v2 in src.items():
+                        # a 64-hex string is not automatically the AUDIO's digest: wG's edge stamp put
+                        # edge_ref_sha256 on 1,222 blocks and this line then reported 1,208 files as not
+                        # matching, because it compared each file against the REFERENCE's sha. The reference
+                        # and the audio are different facts and the sixth false positive of the night came
+                        # from a check that read a value's shape instead of its name.
+                        if 'ref' in k2.lower() or 'edge' in k2.lower():
+                            continue
                         if isinstance(v2, str) and _re.fullmatch(r'[0-9a-f]{64}', v2):
                             want_sha = v2
                         if isinstance(v2, int) and ('byte' in k2.lower() or 'size' in k2.lower()):
