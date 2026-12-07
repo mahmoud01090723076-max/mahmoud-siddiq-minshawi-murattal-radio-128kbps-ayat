@@ -1,0 +1,60 @@
+{
+ "predicate": "read-covered-window: the count was short because a whole-file pass dropped a run of words inside the file, and a targeted read of the window recovers them in order at the reference's own positions. The cut is right; the read is what missed.",
+ "rule": "A member is excluded from the count-against-reference screen by class, and counted separately, so a cleared row never sits in a deficit population and never hides inside one. Membership needs: the window, the words recovered with their timings, their reference positions, and the negative control that rules out the alternative (for a boundary question, that the next ayah's opening words do not appear in the window).",
+ "members": [
+  {
+   "table": "spans_005.json",
+   "file": "005057.mp3",
+   "edition": "64",
+   "surah": 5,
+   "ayah": 57,
+   "verdict": "READ-COVERED-WINDOW",
+   "whole_file_read": {
+    "heard_to": "اوليا at 20.08-22.64",
+    "then": "jumped to مؤمنين at 30.00",
+    "never_heard": [
+     "واتقوا",
+     "الله",
+     "ان",
+     "كنتم"
+    ]
+   },
+   "targeted_read": {
+    "window_s": [
+     23.0,
+     31.5
+    ],
+    "recovered": [
+     {
+      "word": "واتقوا",
+      "at": 24.64
+     },
+     {
+      "word": "الله",
+      "at": 26.04
+     },
+     {
+      "word": "ان",
+      "at": 26.7
+     },
+     {
+      "word": "كنتم",
+      "at": 27.4
+     },
+     {
+      "word": "مؤمنين",
+      "at": 29.84
+     }
+    ],
+    "reference_positions": "19 to 23 of 5:57"
+   },
+   "negative_control": {
+    "test": "the twelve opening words of 5:58 in the same window",
+    "matches": 0,
+    "consequence": "rules out a late boundary: the file does not carry the next ayah's opening"
+   },
+   "uncovered_s": 4.98,
+   "instrument": "targeted windowed read of 23.000-31.500 over the published file, timings from the word list; onset test on the same window (23 onsets against 36 and 26 in speech controls and 6 in a quiet window, mean level matching the speech controls)"
+  }
+ ]
+}
