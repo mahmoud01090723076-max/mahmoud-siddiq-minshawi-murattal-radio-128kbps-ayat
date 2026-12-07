@@ -2315,7 +2315,7 @@
  "read_by_edition": {
   "128": {
    "edition": "128",
-   "files_read": 57,
+   "files_read": 30,
    "clean": 22,
    "flagged": [
     "048004.mp3",
@@ -2328,11 +2328,14 @@
     "048027.mp3"
    ],
    "chunked": 0,
-   "method": "whole-file ASR with coverage control; every file checked against its own ayah first and last word"
+   "method": "whole-file ASR with coverage control; every file checked against its own ayah first and last word",
+   "cleared": 8,
+   "recomputed_from_rows": true,
+   "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)"
   },
   "64": {
    "edition": "64",
-   "files_read": 57,
+   "files_read": 30,
    "clean": 23,
    "flagged": [
     "048010.mp3",
@@ -2344,7 +2347,10 @@
     "048029.mp3"
    ],
    "chunked": 0,
-   "method": "whole-file ASR with coverage control; every file checked against its own ayah first and last word"
+   "method": "whole-file ASR with coverage control; every file checked against its own ayah first and last word",
+   "cleared": 7,
+   "recomputed_from_rows": true,
+   "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)"
   }
  },
  "read": {
