@@ -282,7 +282,7 @@ The masters are 48000 Hz from misrquran.gov.eg.
     fingerprint here, not a missing span: the earlier reading of these notes as "heard as nothing"
     was mine and it was wrong.
 
-60. COMPARABILITY BREAK, OPEN, dated 2026-12-07. Two rows fail legal_head at block level - 056:012
+60. COMPARABILITY BREAK, CLOSED 2026-12-07: the reader, not the grid. Two rows fail legal_head at block level - 056:012
     read at [299.40, 303.94] gives "بجنات النعيم" for an ayah opening "في جنات النعيم", and 056:049
     at [544.63, 550.75] gives "والإن الأولين والآخرين" for "قل إن الأولين والآخرين" - and the same
     windows read correctly when wider, which proves the words exist near those points and not that
@@ -294,6 +294,13 @@ The masters are 48000 Hz from misrquran.gov.eg.
     legal_head are not in question, because their heads were confirmed by the thing that would have
     caught a fragment; rows that failed it before the change are a candidate class of false failures,
     with 012 and 049 as the first two members. Do not re-read the build on this.
+    CLOSED: wB's word timestamps put في at 298.42 and قل at 544.33, which would mean both files open
+    inside the disputed word, but the waveform on the same master disagrees by about a second - at
+    056:012 the quiet run is 298.55-299.30 and the energy climbs 21 to 57 dB between 299.28 and
+    299.44, so the block start is on the attack ramp, and at 056:049 the onset is 544.62 against a
+    544.63 start. The audio is where the cut says it is; the model heard في and attached it to جنات
+    as a ب prefix. 012's block starts about 100 ms after the acoustic onset where 049's is within
+    10 ms, which is probably why the reader failed at one and not the other.
 
 61. A repeated phrase in a transcript is not by itself a fault. The Egyptian Quran Radio broadcast
     repeats phrases as part of the recitation: 022005 carries "فانا خلقناكم" at 10 s and 15 s and
@@ -319,3 +326,15 @@ The masters are 48000 Hz from misrquran.gov.eg.
     succeeds, the gate passes, and the correction is gone. Rebase before merge, oldest first, and
     diff the rebased branch against main on the corrected rows specifically rather than only on the
     branch's own delta.
+
+64. ASR word start times drift early, one-directionally, by up to about a second, which is enough to
+    make any filter on start time cut words that are really present. That is why a naive lead-in
+    window was refused, and it invalidates any future filter resting on start times. End times are
+    pinned by the following onset and do not move with the drift.
+65. When to add machinery, stated because this build keeps needing it: a filter with two conditions -
+    token end after the cut AND measured onset after the cut - is exactly the instrument that has
+    failed silently four times tonight by narrowing its input without saying so. It is authorised as
+    a DIAGNOSTIC for rows legal_head has already flagged, and refused as a build-wide reader change,
+    because on a flagged row a silent failure shows up as a disagreement with the energy onset and
+    the row stays flagged, while in the forward path it would produce thousands of heads that look
+    clean and are not. A narrowing instrument is only safe where its input is already suspect.
