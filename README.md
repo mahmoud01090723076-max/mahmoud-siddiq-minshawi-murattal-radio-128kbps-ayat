@@ -368,3 +368,37 @@ The masters are 48000 Hz from misrquran.gov.eg.
     did not bite on the Minshawi fetches. A check that is dirty on one build and clean on another is
     what a good check looks like when the fault is local, and the clean result is worth recording for
     the same reason the dirty one is.
+
+68. A read's edition is a claim about which file was read, and the measured bit rate is the only
+    field in the row that can support or refute it. wE found surahs 012 and 013 read from 128k audio
+    under 64k records: the pair then agrees by construction, so a verdict resting on it is one read
+    counted twice wearing the look of two independent editions. Survey on main (6,007 rows, 67
+    parts, 128k tree): 5,556 rows prove a 128k source and 4,640 prove a 64k source; 120 rows name
+    the other edition's rate for their 64 block (parts 27: 69 rows, 28: 44, 34: 3, 35: 4); 451 rows
+    carry no 128k measurement and 738 no 64k one; 509 rows (parts 64, 65, 66) carry no 64 block at
+    all. Nine parts have no 64k source evidence whatsoever: 12, 13, 14, 15, 32, 33, 64, 65, 66. An
+    unmeasured row is not a pass. `--br-survey --sweep` prints the per-part table; `--require-br`
+    fails on a wrong source and, separately, on a missing one.
+69. Mirror direction. The copied-block test caught a 64 block repeating a 128 measurement; the
+    mirror - a 128 block carrying the 64 measurement, which is wG's seven rows (019015, 019018,
+    019023, 019067, 019078, 019080, 020077) - passed silently, so exit 0 on that branch certified
+    half the tree. `--require-mirror` fires on a block whose recorded rate is the sibling edition's
+    value unless the block carries `no_128_file_in_this_clone`, `no_64_file_in_this_clone` or
+    `not_measured_here`. Scope, stated because the literal reading is unworkable: every 64 block in
+    the 128k tree and every 128 block in the 64k tree is an inherited record (4,640 and 4,919 of
+    them), and none is marked. The test does not demand those markers. It demands that a block whose
+    measurement contradicts its own edition says so.
+70. An overlap tells you two rows disagree. A restart tells you they were measured on different
+    instruments. Part 45's eleven negative transitions were read first as eleven bad rows, then as a
+    mis-tagged block, and both readings were wrong: the tell was that the timeline restarted at the
+    head of the part. Twelve rows (029058-029069) begin at 10.850 s after 029057 ends at 1780.550,
+    which is a second master, not a second boundary. Part 45 closes once they are set aside:
+    13 rows of surah 28 from 11.865 to 419.170, then 58 rows of surah 29 from 419.170 to 1780.550,
+    1768.685 s against a catalogue 1786, and the 17.3 s left is the opening isti'adha and basmala,
+    which belong to no file. The repair is a field change on twelve rows, not a re-cut.
+71. Three holes, three shapes, three amounts of work. A head hole (part 59: 577.89 s before the
+    first delivered row) is one master fetch or one cut run. A spread hole (part 45 as it first
+    looked: excess across many transitions) is a row-by-row repair. A missing surah (part 61: 717.3 s
+    between 055078 and 057000, and work/spans_056.json does not exist at all) is a cut item that
+    needs a master and an owner before it needs any instrument. Say which shape a number is before
+    proposing work against it.

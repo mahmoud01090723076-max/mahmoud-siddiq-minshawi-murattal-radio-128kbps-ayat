@@ -786,6 +786,140 @@ def coverage_mode(repo):
     print('every surah with files has rows, every row has its file, no gaps, no overlaps')
     return 0
 
+
+# ---------------------------------------------------------------- source-audio provenance
+# Rule 68: a read's edition is a claim about which file was read, and the file's measured bit
+# rate is the only thing in the row that can support or refute it. wE found 012 and 013 read
+# from 128k audio under a 64k record: the pair then agrees by construction, so a verdict resting
+# on it is a tautology that looks like two independent editions confirming each other.
+# A block that cannot say what it was made from is UNMEASURED. It is not a pass, and it must
+# not be counted as agreement with anything.
+BR_EXPECT = {'128': 128000, '64': 64000}
+BR_OTHER = {'128': 64000, '64': 128000}
+TREE_MARK = {'128': 'no_128_file_in_this_clone', '64': 'no_64_file_in_this_clone'}
+
+
+def ed_blocks(r):
+    """Every (edition, block) pair a row carries, across the three shapes the tables use."""
+    out = []
+    for holder in (r, r.get('read') if isinstance(r.get('read'), dict) else None,
+                   r.get('read_counts') if isinstance(r.get('read_counts'), dict) else None):
+        if isinstance(holder, dict):
+            for ed in ('128', '64'):
+                if isinstance(holder.get(ed), dict):
+                    out.append((ed, holder[ed]))
+    return out
+
+
+def br_rows(paths):
+    """wrong-source rows, then unmeasured rows."""
+    wrong, unmeasured = [], []
+    for path in paths:
+        try:
+            doc = json.load(open(path))
+        except Exception:
+            continue
+        for r in doc.get('files') or []:
+            name = r.get('file', '?')
+            seen = set()
+            for ed, b in ed_blocks(r):
+                if ed in seen:
+                    continue
+                seen.add(ed)
+                br = b.get('br')
+                if br is None:
+                    unmeasured.append((os.path.basename(path), name, ed, b.get('verdict'),
+                                       b.get('instrument')))
+                    continue
+                try:
+                    v = int(br)
+                except Exception:
+                    v = -1
+                if v != BR_EXPECT[ed]:
+                    wrong.append((os.path.basename(path), name, ed, v, b.get('verdict')))
+    return wrong, unmeasured
+
+
+def mirror_rows(paths):
+    """A block reporting the other edition's bit rate is a measurement this tree could not have
+    made of its own audio. Legal only when the block says so."""
+    bad = []
+    for path in paths:
+        try:
+            doc = json.load(open(path))
+        except Exception:
+            continue
+        for r in doc.get('files') or []:
+            name = r.get('file', '?')
+            for ed, b in ed_blocks(r):
+                br = b.get('br')
+                if br is None:
+                    continue
+                try:
+                    v = int(br)
+                except Exception:
+                    continue
+                if v != BR_OTHER[ed]:
+                    continue
+                if b.get(TREE_MARK[ed]) or b.get('not_measured_here') or r.get(TREE_MARK[ed]):
+                    continue
+                bad.append((os.path.basename(path), name, ed, v, b.get('verdict')))
+    return bad
+
+
+def br_survey(paths):
+    """Per part: rows, blocks that prove their own edition, blocks naming the wrong one, blocks
+    naming none. The middle and right columns are the point."""
+    import collections
+    pp = collections.defaultdict(collections.Counter)
+    for path in paths:
+        try:
+            doc = json.load(open(path))
+        except Exception:
+            continue
+        for r in doc.get('files') or []:
+            part = r.get('part')
+            part = -1 if part is None else part
+            pp[part]['rows'] += 1
+            eb = {}
+            for ed, b in ed_blocks(r):
+                eb.setdefault(ed, []).append(b)
+            for ed in ('128', '64'):
+                if ed not in eb:
+                    pp[part]['no_%s_block' % ed] += 1
+                    continue
+                brs = [b.get('br') for b in eb[ed] if b.get('br') is not None]
+                if not brs:
+                    pp[part]['%s_unmeasured' % ed] += 1
+                    continue
+                vals = set()
+                for x in brs:
+                    try:
+                        vals.add(int(x))
+                    except Exception:
+                        pass
+                if vals == {BR_EXPECT[ed]}:
+                    pp[part]['%s_ok' % ed] += 1
+                else:
+                    pp[part]['%s_wrong' % ed] += 1
+    print('%-5s %5s %6s %6s %6s %6s %6s %6s' % ('part', 'rows', '128ok', '128bad', '128un',
+                                                '64ok', '64bad', '64un'))
+    tot = collections.Counter()
+    blind = []
+    for part in sorted(pp):
+        c = pp[part]
+        print('%-5s %5d %6d %6d %6d %6d %6d %6d' % (part, c['rows'], c['128_ok'], c['128_wrong'],
+                                                    c['128_unmeasured'], c['64_ok'], c['64_wrong'],
+                                                    c['64_unmeasured']))
+        for k, v in c.items():
+            tot[k] += v
+        if c['64_ok'] == 0 and c['64_wrong'] == 0:
+            blind.append(part)
+    print('TOTAL %s' % dict(sorted(tot.items())))
+    print('parts with no 64k source evidence at all: %s' % blind)
+    return tot, blind
+
+
 def main():
     av = sys.argv[1:]
     if not _selftest():
@@ -863,6 +997,21 @@ def main():
             k = av.index(name) + 1
             return av[k] if k < len(av) else default
         return coverage_mode(opt('--repo', '.'))
+    if '--br-survey' in av:
+        def opt(name, default=None):
+            if name not in av:
+                return default
+            k = av.index(name) + 1
+            return av[k] if k < len(av) else default
+        if '--sweep' in av:
+            paths = sorted(glob.glob(os.path.join(opt('--repo', '.'), 'work', 'spans_*.json')))
+        else:
+            paths = [a for a in av if a.endswith('.json')]
+        if not paths:
+            print('FAIL: --br-survey was given no table.')
+            return 1
+        br_survey(paths)
+        return 0
     require = '--require-reads' in av
     # Every flag this branch understands must be stripped before the rest is read as table
     # paths, or a flag becomes an unparseable file: wK's --require-first-token was consumed
@@ -872,7 +1021,8 @@ def main():
     KNOWN = ('--require-reads', '--require-provenance', '--require-first-token',
              '--require-evidence', '--require-tailfit', '--require-tailout',
              '--require-clearance', '--require-split', '--require-notesplit',
-             '--require-nochunk', '--require-dup')
+             '--require-nochunk', '--require-dup', '--require-br', '--require-mirror',
+             '--require-br-missing')
     unknown = [a for a in av if a.startswith('-') and a not in KNOWN]
     if unknown:
         print('FAIL: unknown flag(s) %s' % ' '.join(unknown))
@@ -951,6 +1101,30 @@ def main():
     if prov_required and n_prov:
         print('FAIL: %d row(s) carry a count with no named instrument or transcript' % n_prov)
         return 2
+    if '--require-br' in sys.argv or '--require-mirror' in sys.argv or '--require-br-missing' in sys.argv:
+        if '--require-br' in sys.argv or '--require-br-missing' in sys.argv:
+            wrong, unmeasured = br_rows(args)
+            if wrong:
+                print('FAIL: %d read block(s) name a source bit rate that is not their own edition'
+                      ' - the read was made from the other edition, so the pair is one read'
+                      ' counted twice (rule 68):' % len(wrong))
+                for t, f, ed, v, ver in wrong[:40]:
+                    print('   %s %s [%s] br %s, verdict %s' % (t, f, ed, v, ver))
+            if '--require-br' in sys.argv and unmeasured:
+                print('FAIL: %d read block(s) record no measured source bit rate, so nothing in the'
+                      ' row can support its edition (unmeasured, not passing):' % len(unmeasured))
+                for t, f, ed, ver, ins in unmeasured[:40]:
+                    print('   %s %s [%s] verdict %s instrument %r' % (t, f, ed, ver, ins))
+            if wrong or ('--require-br' in sys.argv and unmeasured):
+                return 10
+        if '--require-mirror' in sys.argv:
+            mi = mirror_rows(args)
+            if mi:
+                print('FAIL: %d block(s) report the other edition bit rate with no marker that'
+                      ' this tree holds no such file (rule 69):' % len(mi))
+                for t, f, ed, v, ver in mi[:40]:
+                    print('   %s %s [%s] br %s, verdict %s' % (t, f, ed, v, ver))
+                return 11
     if '--require-nochunk' in sys.argv:
         ck = chunked_rows(args)
         if ck:
