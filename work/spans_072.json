@@ -1679,7 +1679,7 @@
   "128": {
    "edition": "128",
    "files_read": 29,
-   "clean": 26,
+   "clean": 25,
    "flagged": [
     "072003.mp3",
     "072009.mp3",
@@ -1689,7 +1689,10 @@
    "method": "whole-file ASR via the repo readcheck; coverage judged against the file's last speech end; word count reconciled with tools/wordcount.py against text_tokens.json",
    "wordcount_histogram": "-2:1 +0:25 +1:2 +2:1",
    "count_gate": "see flagged",
-   "_source": "128k repo"
+   "_source": "128k repo",
+   "cleared": 4,
+   "recomputed_from_rows": true,
+   "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)"
   },
   "64": {
    "edition": "64",
