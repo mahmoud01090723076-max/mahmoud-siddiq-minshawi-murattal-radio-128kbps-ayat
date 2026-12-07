@@ -879,3 +879,17 @@ Read this before writing a table.
     accounts for - is the instrument in both directions. The score is the instrument and the setting
     is not: read that pair as "score both ways", never as "use vad on". "Vad off is safe" is now
     known to be false, and so is any rule that names a setting instead of a score.
+
+121. The closing formula belongs to the recording, not to one surah. صدق الله العظيم is recited at the
+    end of every part, so it stands after whichever ayah ends that part, and when a part ends on a
+    surah's last ayah it is heard at that surah's end too. The rule that only 114:6 keeps it is a rule
+    about the files: no file carries the formula except 114:6. Anyone who meets the formula at another
+    part end and calls it a defect is reading a fact about the audio as a fault in a cut. The drop is
+    correct, and the row records the pause it was dropped from.
+
+122. A delta is argued against the instrument's own noise, not against a plausible-looking number. The
+    surah-final tail study settled a 0.315 s shortfall by first calibrating: eight interior joins in the
+    same masters reproduced their stored midpoint within 0.020 s, seven of eight within 0.015, so the
+    shortfall was fifteen times the measurement's own noise and had to be explained. Without that step
+    the same number is indistinguishable from grid and threshold error, and an unexplained delta is not
+    evidence either way.
