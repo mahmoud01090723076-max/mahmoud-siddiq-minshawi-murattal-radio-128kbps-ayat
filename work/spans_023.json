@@ -3709,7 +3709,7 @@
      "last_expected": "وبنين",
      "edge_pass": false,
      "edge_instrument": "wF edge fill: faster-whisper small int8, word_timestamps on, vad_filter off, whole-file single pass; ctranslate2 cpu_threads=4 PINNED",
-     "edge_note": "last edge: وبنين؟ against وبنين is recogniser punctuation (README 114); first edge: هل heard for ايحسبون is not one of the named classes and is left flagged for a windowed read",
+     "edge_note": "last edge: وبنين؟ against وبنين is recogniser punctuation (README 114). First edge: a window over 0.00-6.00 s hears هل يحسبون where the ayah opens أيحسبون, the rest of the window matching the ayah word for word (ان ما نمدهم ... وبنين), so the audio opens on the ayah's first word and the recogniser rendered the opening hamza as هل; not a cut fault and not one of the four named classes, recorded as heard so the class can be named if it recurs.",
      "expected": 7,
      "diff": 2,
      "counted_from": "whole-file token list joined from the model's own word-timestamped segments"
