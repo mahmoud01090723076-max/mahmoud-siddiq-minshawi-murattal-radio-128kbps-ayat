@@ -68,6 +68,18 @@ def closed_set(repo, rows, mp, counts):
                     break
             if not ok:
                 break
+            for ed in ('128', '64'):
+                blk = b.get(ed)
+                if isinstance(blk, dict) and blk.get('verdict') in GOOD:
+                    cnt = blk.get('n') if blk.get('n') is not None else blk.get('heard_words')
+                    tok = (blk.get('expected') if blk.get('expected') is not None else blk.get('expected_tokens')) \
+                        or blk.get('transcript') or blk.get('first_heard') or blk.get('counted')
+                    inst = blk.get('instrument') or blk.get('counted_by') or blk.get('reader')
+                    if cnt is None or not tok or not inst:
+                        ok = False
+                        break
+            if not ok:
+                break
             # a classification field that contradicts the verdict opens the part, so a waiver cannot
             # hide beside a positive verdict
             words = {r.get(f) for f in ('head_class', 'class', 'classification', 'count_status', 'token_status')}
@@ -253,6 +265,45 @@ def gate(repo):
         rc = rc or 8
     else:
         print('GATE ok every row that records a sha256 or a size matches its file (%d row-editions could not be checked: no sha recorded)' % unchecked)
+    # a verdict with nothing behind it is a claim, not a measurement: no count, no tokens or transcript,
+    # no instrument. Such a row is unread, not cleared, and it does not close its part.
+    hollow = []
+    for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+        d = json.load(open(tbl))
+        bad_here = 0
+        for r in d.get('files') or []:
+            b = r.get('read_counts') or r.get('read') or {}
+            for ed in ('128', '64'):
+                blk = b.get(ed)
+                if not isinstance(blk, dict) or blk.get('verdict') not in GOOD:
+                    continue
+                cnt = blk.get('n') if blk.get('n') is not None else blk.get('heard_words')
+                tok = (blk.get('expected') if blk.get('expected') is not None else blk.get('expected_tokens')) \
+                    or blk.get('transcript') or blk.get('first_heard') or blk.get('counted')
+                inst = blk.get('instrument') or blk.get('counted_by') or blk.get('reader')
+                missing = []
+                if cnt is None:
+                    missing.append('count')
+                if not tok:
+                    missing.append('tokens/transcript')
+                if not inst:
+                    missing.append('instrument')
+                if missing:
+                    bad_here += 1
+                    hollow.append((os.path.basename(tbl), r['file'], ed, blk.get('verdict'), ','.join(missing)))
+        if bad_here:
+            pass
+    if hollow:
+        per = {}
+        for t, f, ed, v, m in hollow:
+            per[t] = per.get(t, 0) + 1
+        print('GATE FAIL %d row-edition(s) carry a verdict with nothing behind it (per table: %s):'
+              % (len(hollow), ', '.join('%s %d' % (k, v) for k, v in sorted(per.items()))))
+        for t, f, ed, v, m in hollow[:15]:
+            print('   %s %s [%s] %s with no %s' % (t, f, ed, v, m))
+        rc = rc or 13
+    else:
+        print('GATE ok every verdict carries a count, tokens or a transcript, and an instrument')
     # a header is a stamp, not evidence: recompute every count from the rows and fail when it disagrees
     stamp_bad = []
     for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
