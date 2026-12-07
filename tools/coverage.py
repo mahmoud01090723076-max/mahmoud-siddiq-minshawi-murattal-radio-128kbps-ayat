@@ -991,6 +991,86 @@ PER_EDITION_PATHS = ('/edition', '/entries[]/edition', '/entries[]/tree_sha', '/
                      '/read_by_edition/*/_source')
 
 
+def _path_allowed(p, allowed):
+    """Whether a leaf path is in the per-edition allowlist, matching a '*' for any dict key."""
+    if p in allowed:
+        return True
+    parts = p.split('/')
+    for i in range(1, len(parts)):
+        if parts[i] == '[]':
+            continue
+        if '/'.join(parts[:i] + ['*'] + parts[i + 1:]) in allowed:
+            return True
+    return False
+
+
+def _drop_paths(obj, allowed, path=''):
+    """The same structure with the per-edition leaves removed, which is the projection parity compares."""
+    if isinstance(obj, dict):
+        return dict((k, _drop_paths(v, allowed, path + '/' + k)) for k, v in obj.items()
+                    if not _path_allowed(path + '/' + k, allowed))
+    if isinstance(obj, list):
+        return [_drop_paths(x, allowed, path + '[]') for x in obj]
+    return obj
+
+
+def edition_shared_digest(repo):
+    """sha256 over the shared fields of work/, per-edition files and paths dropped.
+
+    This is the same projection edition_parity compares across the two editions, so the digest and the parity check
+    measure one thing: the part of the work tree both editions must agree on. A file the editions are allowed to
+    differ in is left out entirely, because a digest that moved when a per-edition field moved would cry wolf on
+    every legitimate 64k read.
+    """
+    import hashlib
+    items = []
+    for path in sorted(glob.glob(os.path.join(repo, 'work', '*'))):
+        name = os.path.basename(path)
+        if not os.path.isfile(path) or name.startswith('.'):
+            continue
+        if name.startswith(PER_EDITION_FILES):
+            continue
+        if not name.endswith('.json'):
+            items.append((name, hashlib.sha256(open(path, 'rb').read()).hexdigest()))
+            continue
+        try:
+            d = json.load(open(path))
+        except Exception:
+            items.append((name, 'unparseable'))
+            continue
+        d = _drop_paths(d, PER_EDITION_PATHS)
+        items.append((name, hashlib.sha256(json.dumps(d, sort_keys=True, ensure_ascii=False)
+                                           .encode('utf-8')).hexdigest()))
+    blob = '\n'.join('%s %s' % x for x in items)
+    return hashlib.sha256(blob.encode('utf-8')).hexdigest(), len(items)
+
+
+def edition_digest_read(repo):
+    """The sha256 a repo has committed for its shared fields, or None when it has not committed one."""
+    path = os.path.join(repo, 'work', '.edition-shared.sha256')
+    if not os.path.exists(path):
+        return None
+    for line in open(path, encoding='utf-8'):
+        line = line.strip()
+        if line.startswith('sha256 '):
+            return line.split()[1]
+    return None
+
+
+def edition_digest_write(repo):
+    """Write the committed digest from the tree as it stands, and say what it covers."""
+    dig, n = edition_shared_digest(repo)
+    path = os.path.join(repo, 'work', '.edition-shared.sha256')
+    open(path, 'w', encoding='utf-8').write(
+        '# The shared fields of work/, as the gate projects them: every work file except the per-edition ones\n'
+        '# (%s), with the per-edition field paths dropped (%s).\n'
+        '# The editions must agree on this, so a change to a shared field is a change to both. Regenerate with:\n'
+        '#   python3 tools/coverage.py --write-edition-digest\n'
+        'sha256 %s files %d\n' % (', '.join(PER_EDITION_FILES), ', '.join(PER_EDITION_PATHS), dig, n))
+    print('wrote work/.edition-shared.sha256: sha256 %s over %d work file(s)' % (dig, n))
+    return 0
+
+
 def _diff_paths(a, b, path='', out=None):
     """Every leaf path where two parsed work files disagree, in a shape the allowlist can name."""
     if out is None:
@@ -3541,6 +3621,21 @@ def gate(repo):
         rc = _fail(3, rc)
     else:
         print('GATE ok no verdict changed without a new read')
+    _dig, _ndig = edition_shared_digest(repo)
+    _committed = edition_digest_read(repo)
+    if _committed is None:
+        print('GATE FAIL exit 46: work/.edition-shared.sha256 is missing or carries no sha256 line, so a change to a '
+              'shared field has nothing to be checked against. Write it with --write-edition-digest')
+        rc = _fail(46, rc)
+    elif _committed != _dig:
+        print('GATE FAIL exit 46: the shared fields of work/ do not match the committed digest - the tree gives %s, '
+              'the committed digest is %s. A shared field belongs to both editions: make the change in both repos and '
+              'rewrite the digest in the same commit, so a one-edition change cannot be committed quietly'
+              % (_dig[:16], _committed[:16]))
+        rc = _fail(46, rc)
+    else:
+        print('GATE ok exit 46: the shared fields of %d work file(s) match the committed digest %s'
+              % (_ndig, _dig[:16]))
     _rat = baseline_ratchet(_BL)
     if _rat:
         print('GATE FAIL exit 44: %d baseline(s) are not a ratchet - %s'
@@ -3715,11 +3810,15 @@ CODES = {
         'not be read as a run that passed',
     44: 'a baseline that is not a ratchet: a count with no commit, no history, or a rise with no stated reason '
         '(rule 200)',
-    45: 'a code that carries a baseline reported no verdict this run, so its baseline is silently unenforced',
+    45: 'a code that carries a baseline reported no verdict this run, so its baseline is silently unenforced. '
+        'This is the reason a baseline is safe to trust: without it a baselined block that stopped running would '
+        'look exactly like one that found nothing, and the baseline would cover a silent block',
+    46: 'the shared fields of work/ do not match the digest committed in work/.edition-shared.sha256, so one '
+        'edition changed something both editions must agree on',
 }
 
 def _code_class(c):
-    if c in [3, 4, 8, 9, 10, 11, 12, 13, 14, 16, 18, 19, 21, 22, 23, 24, 28, 29, 30, 35, 37, 41, 42, 43, 44, 45]:
+    if c in [3, 4, 8, 9, 10, 11, 12, 13, 14, 16, 18, 19, 21, 22, 23, 24, 28, 29, 30, 35, 37, 41, 42, 43, 44, 45, 46]:
         return 'HARD'
     if c in [32]:
         return 'CANDIDATE'
@@ -3935,6 +4034,8 @@ def main():
     if '--gate-fixtures' in sys.argv:
         _r = sys.argv[sys.argv.index('--repo') + 1] if '--repo' in sys.argv else '.'
         return gate_fixtures(_r)
+    if '--write-edition-digest' in sys.argv:
+        return edition_digest_write(repo)
     if '--gate-codes-check' in sys.argv:
         return codes_check()
     if '--gate-codes' in sys.argv:
