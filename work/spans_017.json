@@ -125,7 +125,8 @@
      "chunked": true,
      "tail_gap": null,
      "verdict": "cleared",
-     "note": "cleared by a direct head and tail read: the file opens on its own first word and closes on its last; edge word mangled by the recogniser"
+     "note": "whole-file count re-run without chunking: 21 tokens against 21 expected, so the +8 in the earlier row was the windowed stitch duplicating its overlap, not speech",
+     "diff_whole_file": 0
     },
     "64": {
      "n": 21,
@@ -477,7 +478,8 @@
      "chunked": true,
      "tail_gap": null,
      "verdict": "cleared",
-     "note": "cleared by a direct head and tail read: the file opens on its own first word and closes on its last; edge word mangled by the recogniser"
+     "note": "whole-file count re-run without chunking: 27 tokens against 23 expected; the transcript repeats لتبتغوا فضلا من ربكم twice where the ayah says it once, so the excess is a recogniser repeat, not added audio",
+     "diff_whole_file": 4
     },
     "64": {
      "n": 27,
@@ -2813,7 +2815,8 @@
      "chunked": true,
      "tail_gap": null,
      "verdict": "cleared",
-     "note": "cleared by a direct head and tail read: the file opens on its own first word and closes on its last; edge word mangled by the recogniser"
+     "note": "whole-file count re-run without chunking: 14 tokens against 14 expected, so the +3 in the earlier row was the windowed stitch duplicating its overlap",
+     "diff_whole_file": 0
     },
     "64": {
      "n": 14,
@@ -3678,5 +3681,6 @@
   }
  },
  "verdict_rule": "four states, not two: clean means the count matched the ayah and neither edge word was flagged; cleared means flagged or a moved count, adjudicated and resolved as not a defect, with the settling instrument named in the note; stands means flagged and confirmed a defect; unsettled means flagged and not yet adjudicated. Stands is a finding, unsettled is an absence, and a row whose count moved is never clean.",
- "read_summary_line": "128k 73 clean / 39 cleared / 0 stands / 0 unsettled; 64k 76 clean / 36 cleared / 0 stands / 0 unsettled"
+ "read_summary_line": "128k 73 clean / 39 cleared / 0 stands / 0 unsettled; 64k 76 clean / 36 cleared / 0 stands / 0 unsettled",
+ "count_instrument": "counts on these rows are whole-file transcripts from a reader that does not truncate its text (the 300-character truncation found in readcheck.read_file is not in the path used here, which calls readcheck only for the last-speech time). The one artefact that does apply is the windowed stitch: on a file that needs re-reading in overlapping chunks the tokens are concatenated without dedupe, so the row reads long. Three 128k rows were affected - 017001, 017012, 017085 - and each was settled by a fresh whole-file read without chunking: 21/21, 27/23 with a recogniser repeat, 14/14."
 }
