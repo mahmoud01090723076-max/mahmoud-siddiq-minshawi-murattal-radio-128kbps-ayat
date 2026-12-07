@@ -167,7 +167,17 @@ def _tail_match(heard_words, ref_words, window=4):
     if r in seg: return True
     return difflib.SequenceMatcher(None,seg,r).ratio()>=0.7
 
+_EDGE_MEMO={}
 def edge_sim(heard_words, ref_words, which):
+    """Memoized: the DP asks the same (words, reference, side) question many times over."""
+    key=(tuple(heard_words or ()), tuple(ref_words or ()), which)
+    v=_EDGE_MEMO.get(key)
+    if v is None:
+        v=_edge_sim_raw(heard_words, ref_words, which)
+        _EDGE_MEMO[key]=v
+    return v
+
+def _edge_sim_raw(heard_words, ref_words, which):
     """Letter similarity between what was heard at a boundary and the words it should carry:
     the ayah's last two words for a tail, the next ayah's first word for a head."""
     refs=[w for w in ref_words if w]
