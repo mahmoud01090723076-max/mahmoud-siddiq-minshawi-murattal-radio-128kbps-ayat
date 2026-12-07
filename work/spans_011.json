@@ -4504,9 +4504,11 @@
       "harmonicity_voiced": 0.883,
       "control_harmonicity": 0.915,
       "instrument": "100 ms frames at 50 ms hop over the window; per-frame rms and peak-normalised autocorrelation over 60-400 Hz as harmonicity; voiced where harmonicity>0.5 and rms>0.5x the control rms; control is the last 200 ms of the ayah own speech before the window",
-      "editions_note": "both editions are the same master segment re-encoded, so this measures the audio they share; the edition difference in the stored last token is a difference in the read, not in the audio"
+      "editions_note": "both editions are the same master segment re-encoded, so this measures the audio they share; the edition difference in the stored last token is a difference in the read, not in the audio",
+      "superseded": true,
+      "superseded_note": "superseded 2026-12-08: the window 752.69-774.06 in master time is 8.37-29.74 s of this file, so its END is the file's end (744.32 + 29.74 = 774.06) and it did not run into the next file. What was wrong is its START: it began at the phantom token's timestamp, inside an interior silence 8.37 s into the file, so 21 s of the window was the ayah's own second half at speech level, and the control was the decay edge of a word rather than silence, which is where 4.1x came from. The numbers are kept because a 21 s window returning 74 per cent voiced frames is exactly what the next reader needs to see to avoid repeating it"
      },
-     "tail_voicing_conclusion": "corrected 2026-12-08: the window is not a tail. A fresh whole-file pass on the built mp3 of this edition (faster-whisper small int8, vad off, word timestamps, condition_on_previous_text false) reads the ayah once - اني توكلت على الله ربي وربكم 0.00-8.18, ما من دابة إلا هو آخذ بناصيتها 9.00-20.34, ان ربي علي صراط مستقيم 21.00-28.54 - and the file ends at 29.74 s in silence (level under 0.001 from 28.6 s). The stored last token sits at 8.37 s, inside a 0.82 s silence whose level is 0.0005 to 0.0008, so the 21.37 s tail_gap is the timestamp of a hallucinated word and not the end of heard speech. There is no ident, no repeat and no next ayah here, and the 74 per cent voiced figure is the ayah's own speech. The defect is in the read record, not in the audio, and the boundary is clean.",
+     "tail_voicing_conclusion": "the file ends on the ayah. Last speech island 27.30-28.65 s at -33.1 dBFS, voiced fraction 0.86, then 1.00 s of room tone at a median -66.2 dBFS with no frame above -55 dBFS: a clean file end and no content defect. The 21.37 s window's 74 per cent voiced was this file's own second half, measured from a phantom token's timestamp in an interior silence against a word's decay edge as the control. On the room tone this reader emits the station ident, so the stored last token in both editions was the reader's output on silence, not the file's content",
      "tail_window_identity": {
       "finding": "the window is the ayah's own second half, not a tail",
       "window_s": [
@@ -4558,6 +4560,41 @@
       "silence_rms_floor": 0.0005,
       "note": "the sixth word ends at 8.18 s and the next begins at 9.00 s; the level through the gap is 0.0005 to 0.0008, so the stored token has no audio behind it. The same shape as the tail hallucination at 025020[128] and the station line at the end of every part",
       "consequence": "tail_gap -21.37 measures the distance from this phantom to the file end, not from the last spoken word"
+     },
+     "tail_voicing_file_bounded": {
+      "file": "the built mp3 of this edition",
+      "duration_s": 29.74,
+      "last_speech_island_s": [
+       27.3,
+       28.65
+      ],
+      "island_median_dbfs": -33.1,
+      "island_f0_median_hz": 173.9,
+      "island_flatness_median": 0.2313,
+      "island_voiced_fraction": 0.86,
+      "room_tone_s": [
+       28.7,
+       29.7
+      ],
+      "room_tone_duration_s": 1.0,
+      "room_tone_median_dbfs": -66.2,
+      "room_tone_max_dbfs": -58.2,
+      "room_tone_frames_above_minus55": 0,
+      "room_tone_frames": 19,
+      "room_tone_harmonicity_max": 0.79,
+      "room_tone_centroid_hz": [
+       1245,
+       2384
+      ],
+      "probe_window_s": [
+       28.75,
+       29.7
+      ],
+      "probe_text": "اشتركوا في القناة",
+      "probe_note": "this reader emits the station ident on this room tone, where the non-recitation lane got an empty transcript on the same stretch; both agree no speech is present. The ident here is the reader's output on silence, not content of the file, and it is the mechanism behind this row's stored last token",
+      "instrument": "built mp3 decoded to 16 kHz mono; 100 ms frames at 50 ms hop; per-frame rms in dBFS, harmonicity as peak-normalised autocorrelation over 60-400 Hz, spectral flatness and centroid; speech island is the last run of frames above -45 dBFS; the probe is a faster-whisper small int8 pass over 28.75-29.70 s",
+      "finding": "the file ends on the ayah: last speech island 27.30-28.65 s at -33.1 dBFS with a 0.86 voiced fraction, then 1.00 s of room tone 33 dB lower with no frame above -55 dBFS. A clean file end, not a content defect",
+      "agreement": "matches the non-recitation lane's independent measurement of the same file to within a frame edge and an octave on f0 (their 86.9 Hz is the subharmonic of the 173.9 Hz read here)"
      }
     },
     "64": {
@@ -4642,9 +4679,11 @@
       "harmonicity_voiced": 0.883,
       "control_harmonicity": 0.915,
       "instrument": "100 ms frames at 50 ms hop over the window; per-frame rms and peak-normalised autocorrelation over 60-400 Hz as harmonicity; voiced where harmonicity>0.5 and rms>0.5x the control rms; control is the last 200 ms of the ayah own speech before the window",
-      "editions_note": "both editions are the same master segment re-encoded, so this measures the audio they share; the edition difference in the stored last token is a difference in the read, not in the audio"
+      "editions_note": "both editions are the same master segment re-encoded, so this measures the audio they share; the edition difference in the stored last token is a difference in the read, not in the audio",
+      "superseded": true,
+      "superseded_note": "superseded 2026-12-08: the window 752.69-774.06 in master time is 8.37-29.74 s of this file, so its END is the file's end (744.32 + 29.74 = 774.06) and it did not run into the next file. What was wrong is its START: it began at the phantom token's timestamp, inside an interior silence 8.37 s into the file, so 21 s of the window was the ayah's own second half at speech level, and the control was the decay edge of a word rather than silence, which is where 4.1x came from. The numbers are kept because a 21 s window returning 74 per cent voiced frames is exactly what the next reader needs to see to avoid repeating it"
      },
-     "tail_voicing_conclusion": "corrected 2026-12-08: the window is not a tail. A fresh whole-file pass on the built mp3 of this edition (faster-whisper small int8, vad off, word timestamps, condition_on_previous_text false) reads the ayah once - اني توكلت على الله ربي وربكم 0.00-8.18, ما من دابة إلا هو آخذ بناصيتها 9.00-20.34, ان ربي علي صراط مستقيم 21.00-28.54 - and the file ends at 29.74 s in silence (level under 0.001 from 28.6 s). The stored last token sits at 8.37 s, inside a 0.82 s silence whose level is 0.0005 to 0.0008, so the 21.37 s tail_gap is the timestamp of a hallucinated word and not the end of heard speech. There is no ident, no repeat and no next ayah here, and the 74 per cent voiced figure is the ayah's own speech. The defect is in the read record, not in the audio, and the boundary is clean.",
+     "tail_voicing_conclusion": "the file ends on the ayah. Last speech island 27.30-28.65 s at -33.1 dBFS, voiced fraction 0.86, then 1.00 s of room tone at a median -66.2 dBFS with no frame above -55 dBFS: a clean file end and no content defect. The 21.37 s window's 74 per cent voiced was this file's own second half, measured from a phantom token's timestamp in an interior silence against a word's decay edge as the control. On the room tone this reader emits the station ident, so the stored last token in both editions was the reader's output on silence, not the file's content",
      "tail_window_identity": {
       "finding": "the window is the ayah's own second half, not a tail",
       "window_s": [
@@ -4704,6 +4743,41 @@
       "why": "the 24 stored tokens were 18 ayah tokens plus six from a repeated station line hallucinated past the ayah's last word; the fresh whole-file pass on the built 64 file tonight reads the 18 tokens above and nothing else",
       "date": "2026-12-08",
       "evidence": "the read_of_the_span field above, same instrument, same file"
+     },
+     "tail_voicing_file_bounded": {
+      "file": "the built mp3 of this edition",
+      "duration_s": 29.74,
+      "last_speech_island_s": [
+       27.3,
+       28.65
+      ],
+      "island_median_dbfs": -33.2,
+      "island_f0_median_hz": 173.9,
+      "island_flatness_median": 0.2098,
+      "island_voiced_fraction": 0.86,
+      "room_tone_s": [
+       28.7,
+       29.7
+      ],
+      "room_tone_duration_s": 1.0,
+      "room_tone_median_dbfs": -66.2,
+      "room_tone_max_dbfs": -58.2,
+      "room_tone_frames_above_minus55": 0,
+      "room_tone_frames": 19,
+      "room_tone_harmonicity_max": 0.79,
+      "room_tone_centroid_hz": [
+       1286,
+       2496
+      ],
+      "probe_window_s": [
+       28.75,
+       29.7
+      ],
+      "probe_text": "اشتركوا في القناة",
+      "probe_note": "this reader emits the station ident on this room tone, where the non-recitation lane got an empty transcript on the same stretch; both agree no speech is present. The ident here is the reader's output on silence, not content of the file, and it is the mechanism behind this row's stored last token",
+      "instrument": "built mp3 decoded to 16 kHz mono; 100 ms frames at 50 ms hop; per-frame rms in dBFS, harmonicity as peak-normalised autocorrelation over 60-400 Hz, spectral flatness and centroid; speech island is the last run of frames above -45 dBFS; the probe is a faster-whisper small int8 pass over 28.75-29.70 s",
+      "finding": "the file ends on the ayah: last speech island 27.30-28.65 s at -33.1 dBFS with a 0.86 voiced fraction, then 1.00 s of room tone 33 dB lower with no frame above -55 dBFS. A clean file end, not a content defect",
+      "agreement": "matches the non-recitation lane's independent measurement of the same file to within a frame edge and an octave on f0 (their 86.9 Hz is the subharmonic of the 173.9 Hz read here)"
      }
     }
    }
