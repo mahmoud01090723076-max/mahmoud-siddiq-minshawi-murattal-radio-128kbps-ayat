@@ -2669,7 +2669,26 @@
     "ch": 2,
     "br": "128000",
     "samples": 771750,
-    "delta": 0
+    "delta": 0,
+    "read": {
+     "n": 8,
+     "expected": 12,
+     "diff": -4,
+     "chunked": false,
+     "chunks": 0,
+     "tail_gap": 0.08,
+     "cover": 0.667,
+     "first_heard": "وما",
+     "first_expected": "وما",
+     "last_heard": "يستغفرون",
+     "last_expected": "يستغفرون",
+     "verdict": "cleared",
+     "note": "cleared: count 8 against 12 reference tokens (diff -4); first heard 'وما' against 'وما' (rung exact), last heard 'يستغفرون' against 'يستغفرون' (rung exact); pass: whole; candidate omitted word(s), spelling-normalised alignment, to be confirmed by tools/fusioncheck.py: وما كان الله معذبهم.",
+     "counted": "whole",
+     "tokens": ["وما", "كان", "الله", "ليعذبهم", "وانت", "فيهم", "وهم", "يستغفرون"],
+     "dropped_tokens": 0,
+     "instrument": "tools/readcheck.py (chunked reader with the coverage guard) via write_exit20.py: faster-whisper small int8, whole-file pass first, then 30 s windows with 5 s overlap when the transcript stops more than 1.5 s before the end; tokens are coverage.py letter-filtered (two or more Arabic letters); expected count from tools/text_tokens.json[surah][ayah-1]"
+    }
    },
    "64": {
     "sr": "44100",
@@ -2686,24 +2705,19 @@
      "expected": 12,
      "diff": -4,
      "chunked": false,
-     "tail_gap": 1.0,
-     "first_ok": true,
-     "last_ok": true,
-     "first": "وما",
-     "exp_first": "وما",
-     "last": "يستغفرون",
-     "exp_last": "يستغفرون",
+     "chunks": 0,
+     "tail_gap": 0.08,
+     "cover": 0.667,
      "first_heard": "وما",
      "first_expected": "وما",
      "last_heard": "يستغفرون",
      "last_expected": "يستغفرون",
-     "file_dur": 17.5,
-     "last_word_end": 16.5,
-     "instrument": "w8d.py (whole-file reader, faster-whisper small int8, vad_filter=False, word_timestamps); the count is taken from the model's own segment token list",
-     "transcript": "whole-file",
-     "tail_class": "normal",
      "verdict": "cleared",
-     "note": "documented shortfall, reader collapse named by token and time range: the second وما كان الله معذبهم is swallowed by the token يستغفرون, which spans 10.72-16.50 s. Whole-file count 8 against 12, both ends on the ayah's own words. Independent check: per-token duration 17.500/12 = 1.458 s against the 1.508 s median."
+     "note": "cleared: count 8 against 12 reference tokens (diff -4); first heard 'وما' against 'وما' (rung exact), last heard 'يستغفرون' against 'يستغفرون' (rung exact); pass: whole; candidate omitted word(s), spelling-normalised alignment, to be confirmed by tools/fusioncheck.py: وما كان الله معذبهم.",
+     "counted": "whole",
+     "tokens": ["وما", "كان", "الله", "ليعذبهم", "وانت", "فيهم", "وهم", "يستغفرون"],
+     "dropped_tokens": 0,
+     "instrument": "tools/readcheck.py (chunked reader with the coverage guard) via write_exit20.py: faster-whisper small int8, whole-file pass first, then 30 s windows with 5 s overlap when the transcript stops more than 1.5 s before the end; tokens are coverage.py letter-filtered (two or more Arabic letters); expected count from tools/text_tokens.json[surah][ayah-1]"
     },
     "64": {
      "n": 12,
@@ -2728,6 +2742,32 @@
      "tail_class": "normal",
      "verdict": "clean",
      "note": ""
+    }
+   },
+   "read_previous": {
+    "128": {
+     "n": 8,
+     "expected": 12,
+     "diff": -4,
+     "chunked": false,
+     "tail_gap": 1.0,
+     "first_ok": true,
+     "last_ok": true,
+     "first": "وما",
+     "exp_first": "وما",
+     "last": "يستغفرون",
+     "exp_last": "يستغفرون",
+     "first_heard": "وما",
+     "first_expected": "وما",
+     "last_heard": "يستغفرون",
+     "last_expected": "يستغفرون",
+     "file_dur": 17.5,
+     "last_word_end": 16.5,
+     "instrument": "w8d.py (whole-file reader, faster-whisper small int8, vad_filter=False, word_timestamps); the count is taken from the model's own segment token list",
+     "transcript": "whole-file",
+     "tail_class": "normal",
+     "verdict": "cleared",
+     "note": "documented shortfall, reader collapse named by token and time range: the second وما كان الله معذبهم is swallowed by the token يستغفرون, which spans 10.72-16.50 s. Whole-file count 8 against 12, both ends on the ayah's own words. Independent check: per-token duration 17.500/12 = 1.458 s against the 1.508 s median."
     }
    }
   },
@@ -5128,7 +5168,26 @@
     "ch": 2,
     "br": "64000",
     "samples": 1737099,
-    "delta": 0
+    "delta": 0,
+    "read": {
+     "n": 22,
+     "expected": 26,
+     "diff": -4,
+     "chunked": false,
+     "chunks": 0,
+     "tail_gap": 0.13,
+     "cover": 0.846,
+     "first_heard": "الان",
+     "first_expected": "الان",
+     "last_heard": "الصابرين",
+     "last_expected": "الصابرين",
+     "verdict": "cleared",
+     "note": "cleared: count 22 against 26 reference tokens (diff -4); first heard 'الان' against 'الان' (rung exact), last heard 'الصابرين' against 'الصابرين' (rung exact); pass: whole; candidate omitted word(s), spelling-normalised alignment, to be confirmed by tools/fusioncheck.py: ضعفا يكن مائه مائتين وان يكن.",
+     "counted": "whole",
+     "tokens": ["الان", "خفف", "فالله", "عنكم", "وعلم", "ان", "فيكم", "ضعفه", "فان", "يكم", "منكم", "مئه", "صابره", "يغلبوا", "مئتين", "قولبوا", "الفين", "باذن", "الله", "والله", "مع", "الصابرين"],
+     "dropped_tokens": 0,
+     "instrument": "tools/readcheck.py (chunked reader with the coverage guard) via write_exit20.py: faster-whisper small int8, whole-file pass first, then 30 s windows with 5 s overlap when the transcript stops more than 1.5 s before the end; tokens are coverage.py letter-filtered (two or more Arabic letters); expected count from tools/text_tokens.json[surah][ayah-1]"
+    }
    },
    "duration_s": 39.39,
    "s_per_word_expected": 1.515,
@@ -5157,6 +5216,27 @@
      "verdict": "clean",
      "note": ""
     },
+    "64": {
+     "n": 22,
+     "expected": 26,
+     "diff": -4,
+     "chunked": false,
+     "chunks": 0,
+     "tail_gap": 0.13,
+     "cover": 0.846,
+     "first_heard": "الان",
+     "first_expected": "الان",
+     "last_heard": "الصابرين",
+     "last_expected": "الصابرين",
+     "verdict": "cleared",
+     "note": "cleared: count 22 against 26 reference tokens (diff -4); first heard 'الان' against 'الان' (rung exact), last heard 'الصابرين' against 'الصابرين' (rung exact); pass: whole; candidate omitted word(s), spelling-normalised alignment, to be confirmed by tools/fusioncheck.py: ضعفا يكن مائه مائتين وان يكن.",
+     "counted": "whole",
+     "tokens": ["الان", "خفف", "فالله", "عنكم", "وعلم", "ان", "فيكم", "ضعفه", "فان", "يكم", "منكم", "مئه", "صابره", "يغلبوا", "مئتين", "قولبوا", "الفين", "باذن", "الله", "والله", "مع", "الصابرين"],
+     "dropped_tokens": 0,
+     "instrument": "tools/readcheck.py (chunked reader with the coverage guard) via write_exit20.py: faster-whisper small int8, whole-file pass first, then 30 s windows with 5 s overlap when the transcript stops more than 1.5 s before the end; tokens are coverage.py letter-filtered (two or more Arabic letters); expected count from tools/text_tokens.json[surah][ayah-1]"
+    }
+   },
+   "read_previous": {
     "64": {
      "n": 22,
      "expected": 26,
