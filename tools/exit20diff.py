@@ -33,7 +33,7 @@ def load(path):
 
 
 def main(argv):
-    mine = 'work/exit20_population.json'
+    mine = 'build/gate/exit20_population.json'
     theirs = None
     if '--mine' in argv:
         mine = argv[argv.index('--mine') + 1]
