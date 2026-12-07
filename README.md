@@ -1470,3 +1470,25 @@ Read this before writing a table.
     as reading a different ayah than their file name, and the eight were right. The gate's own token count uses
     [ayah - 1] and was never wrong, which is why the population's numbers held while the ad-hoc script's did not.
     The general form is rule 158's: a check that reads the wrong cell reports a fault in the data.
+
+167. THE 64k EDITION IS BUILT FROM THE 128k FROM TODAY, AND THE FILES BUILT BEFORE IT WERE NOT. (owner's ruling,
+    today.) Two sentences, not one, because they are both true and neither cancels the other: from the ruling
+    forward the 64k file is encoded from the 128k edition; every file built before the ruling came from the part
+    master at the row's own start_s and end_s, cut independently at 64k. Each file records which pipeline made it,
+    and the weight of a parity check follows from that record: for a file cut from the master, parity between the
+    editions is a measurement that can fail and is worth running; for a file derived from the 128k, parity is
+    near-structural and the 128k row's master check carries the evidence. So parity is never the evidence on its
+    own, and the pair is the unit: a surah is verified when its 128k rows are checked against the master and its
+    64k rows match the 128k beside them. A 64k row short beside a 128k row that is not short is a pair note, not
+    an independent deficit; a 128k row short beside a clean 64k row is a master-edition deficit and it counts; and
+    a 64k row whose 128k twin is unchecked cannot be closed by parity at all.
+
+168. A BOUNDARY CANDIDATE IS PLACED IN A PAUSE OR IN SPEECH, AND THE ENVELOPE CANNOT TELL YOU WHICH ONE IS WRONG.
+    (owner-flagged 037152, measured on the published files.) 037151 is 8.100 s with speech 0.820-7.450 and 037152
+    is 11.670 s with speech 0.650-11.090: both are cut inside pauses, the envelope is clean at the seam, and the
+    row is still wrong. Ayah 152 has to begin at «وَلَدَ اللَّهُ وَإِنَّهُمْ لَكَاذِبُونَ», with the ليقولون that
+    ends «من إفكهم ليقولون» staying with 151, so the cut took the right kind of place and the wrong word. That is
+    the harder class and the one that survives every envelope test in this tree: an envelope pass is not a
+    boundary pass, and the identity of the first word is what settles it. Every boundary candidate in the ledger
+    therefore records which case it is - placed in a pause and wrong, or placed in speech - because the first is
+    the class no silence measurement can convict.
