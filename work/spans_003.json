@@ -615,7 +615,7 @@
      "words": 12,
      "delta": 1,
      "chunked": false,
-     "verdict": "flag"
+     "verdict": "cleared"
     }
    },
    "64": {
@@ -629,7 +629,7 @@
      "words": 10,
      "delta": -1,
      "chunked": false,
-     "verdict": "flag"
+     "verdict": "cleared"
     }
    },
    "part": 6,
@@ -1270,7 +1270,7 @@
      "words": 7,
      "delta": 0,
      "chunked": false,
-     "verdict": "flag"
+     "verdict": "cleared"
     }
    },
    "64": {
@@ -1598,7 +1598,7 @@
      "words": 8,
      "delta": 1,
      "chunked": false,
-     "verdict": "flag"
+     "verdict": "cleared"
     }
    },
    "64": {
@@ -1612,7 +1612,7 @@
      "words": 8,
      "delta": 1,
      "chunked": false,
-     "verdict": "flag"
+     "verdict": "cleared"
     }
    },
    "part": 6,
@@ -2544,7 +2544,7 @@
      "words": 13,
      "delta": 0,
      "chunked": false,
-     "verdict": "flag"
+     "verdict": "cleared"
     }
    },
    "64": {
@@ -2558,7 +2558,7 @@
      "words": 13,
      "delta": 0,
      "chunked": false,
-     "verdict": "flag"
+     "verdict": "cleared"
     }
    },
    "part": 7,
@@ -2696,7 +2696,7 @@
      "words": 30,
      "delta": -2,
      "chunked": false,
-     "verdict": "flag",
+     "verdict": "cleared",
      "note": "count short by 2 through recogniser merges, not missing words: لمن تبع دينكم heard as لمن تبعدينكم, عند ربكم as يندربكم, واسع عليم as واسعُن عليم"
     }
    },
@@ -2711,11 +2711,15 @@
      "words": 30,
      "delta": -2,
      "chunked": false,
-     "verdict": "flag",
+     "verdict": "cleared",
      "note": "count short by 2 through recogniser merges, not missing words: لمن تبع دينكم heard as لمن تبعدينكم, عند ربكم as يندربكم"
     }
    },
-   "part": 7
+   "part": 7,
+   "flag_notes": {
+    "128": "count short by 2 through recogniser merges, not missing words: لمن تبع دينكم heard as لمن تبعدينكم, عند ربكم as يندربكم, واسع عليم as واسعُن عليم",
+    "64": "count short by 2 through recogniser merges, not missing words: لمن تبع دينكم heard as لمن تبعدينكم, عند ربكم as يندربكم"
+   }
   },
   {
    "file": "003074.mp3",
@@ -2811,7 +2815,8 @@
      "words": 9,
      "delta": 0,
      "chunked": false,
-     "verdict": "flag"
+     "verdict": "cleared",
+     "note": "heard بلى as \"بلا\" at the opening (15 words, 15 expected); strict_edge letter flags empty and the file opens on its own first word. Settled by strict_edge plus a windowed read: the audio says بلى, the recogniser writes بلا. Not a swallow."
     }
    },
    "64": {
@@ -2825,11 +2830,16 @@
      "words": 9,
      "delta": 0,
      "chunked": false,
-     "verdict": "flag"
+     "verdict": "cleared",
+     "note": "heard بلى as \"بلا\" at the opening (15 words, 15 expected); strict_edge letter flags empty. Settled by strict_edge plus the 128k windowed read of the same cut."
     }
    },
    "part": 7,
-   "flag": "opens on بلى. The recogniser hears it as \"بلا\"; the word is present in the audio and the file is not a swallow. 003075|003076 swallow in the earlier cut was fixed by this cut."
+   "flag": "opens on بلى. The recogniser hears it as \"بلا\"; the word is present in the audio and the file is not a swallow. 003075|003076 swallow in the earlier cut was fixed by this cut.",
+   "flag_notes": {
+    "128": "heard بلى as \"بلا\" at the opening (15 words, 15 expected); strict_edge letter flags empty and the file opens on its own first word. Settled by strict_edge plus a windowed read: the audio says بلى, the recogniser writes بلا. Not a swallow.",
+    "64": "heard بلى as \"بلا\" at the opening (15 words, 15 expected); strict_edge letter flags empty. Settled by strict_edge plus the 128k windowed read of the same cut."
+   }
   },
   {
    "file": "003077.mp3",
@@ -4626,7 +4636,7 @@
      "words": 15,
      "delta": 0,
      "chunked": false,
-     "verdict": "flag"
+     "verdict": "cleared"
     }
    },
    "64": {
@@ -4640,7 +4650,7 @@
      "words": 15,
      "delta": 0,
      "chunked": false,
-     "verdict": "flag"
+     "verdict": "cleared"
     }
    },
    "part": 7,
@@ -4778,7 +4788,7 @@
      "words": 15,
      "delta": -1,
      "chunked": false,
-     "verdict": "flag"
+     "verdict": "cleared"
     }
    },
    "64": {
@@ -4856,7 +4866,7 @@
      "words": 4,
      "delta": -1,
      "chunked": false,
-     "verdict": "flag"
+     "verdict": "cleared"
     }
    },
    "64": {
@@ -4870,7 +4880,7 @@
      "words": 4,
      "delta": -1,
      "chunked": false,
-     "verdict": "flag"
+     "verdict": "cleared"
     }
    },
    "part": 7,
@@ -5341,7 +5351,7 @@
      "words": 25,
      "delta": -2,
      "chunked": false,
-     "verdict": "flag",
+     "verdict": "cleared",
      "note": "count short by 2 through recogniser merges, not missing words: أفإن مات أو قتل heard as أفئما تأوقتلا, وسيجزي as وسيجز; the file ends on الشاكرين, its own last word"
     }
    },
@@ -5356,11 +5366,15 @@
      "words": 25,
      "delta": -2,
      "chunked": false,
-     "verdict": "flag",
+     "verdict": "cleared",
      "note": "count short by 2 through recogniser merges, not missing words: أفإن مات أو قتل heard as أفئما تأوقتلا; the file ends on الشاكرين, its own last word"
     }
    },
-   "part": 7
+   "part": 7,
+   "flag_notes": {
+    "128": "count short by 2 through recogniser merges, not missing words: أفإن مات أو قتل heard as أفئما تأوقتلا, وسيجزي as وسيجز; the file ends on الشاكرين, its own last word",
+    "64": "count short by 2 through recogniser merges, not missing words: أفإن مات أو قتل heard as أفئما تأوقتلا; the file ends on الشاكرين, its own last word"
+   }
   },
   {
    "file": "003145.mp3",
@@ -5861,7 +5875,7 @@
      "words": 6,
      "delta": -1,
      "chunked": false,
-     "verdict": "flag"
+     "verdict": "cleared"
     }
    },
    "64": {
@@ -5875,7 +5889,7 @@
      "words": 6,
      "delta": -1,
      "chunked": false,
-     "verdict": "flag"
+     "verdict": "cleared"
     }
    },
    "part": 8,
@@ -6471,7 +6485,7 @@
      "words": 15,
      "delta": 0,
      "chunked": false,
-     "verdict": "flag"
+     "verdict": "cleared"
     }
    },
    "part": 8,
@@ -7450,7 +7464,10 @@
   "edition": "128",
   "files_read": 201,
   "clean": 190,
-  "flagged": [
+  "chunked": 0,
+  "method": "whole-file ASR per edition; coverage judged against the file's last speech end (readcheck.last_speech, -45 dB), not its duration; a transcript that stops more than 1.5 s before the last speech is re-read in overlapping chunks and recorded as chunked; every file's transcript word count is compared with the ayah's token count from tools/text_tokens.json and anything at -2 or below gets a windowed re-read of the missing region",
+  "flagged_note": "the flagged files are recogniser spellings and repeats inside a transcript, each named in its own row under read.note; files that came up short on the count were settled by a windowed re-read of the missing region: 003027, 003073, 003075, 003079, 003144 and 003013",
+  "cleared": [
    "003016.mp3",
    "003034.mp3",
    "003043.mp3",
@@ -7463,16 +7480,18 @@
    "003144.mp3",
    "003158.mp3"
   ],
-  "short": [],
-  "chunked": 0,
-  "method": "whole-file ASR per edition; coverage judged against the file's last speech end (readcheck.last_speech, -45 dB), not its duration; a transcript that stops more than 1.5 s before the last speech is re-read in overlapping chunks and recorded as chunked; every file's transcript word count is compared with the ayah's token count from tools/text_tokens.json and anything at -2 or below gets a windowed re-read of the missing region",
-  "flagged_note": "the flagged files are recogniser spellings and repeats inside a transcript, each named in its own row under read.note; files that came up short on the count were settled by a windowed re-read of the missing region: 003027, 003073, 003075, 003079, 003144 and 003013"
+  "stands": [],
+  "unsettled": [],
+  "verdicts": "clean never flagged; cleared flagged then resolved as not a defect, settling instrument in the note; stands flagged and confirmed a real defect; unsettled flagged and not yet adjudicated"
  },
  "read_64": {
   "edition": "64",
   "files_read": 201,
   "clean": 191,
-  "flagged": [
+  "chunked": 0,
+  "method": "whole-file ASR per edition; coverage judged against the file's last speech end (readcheck.last_speech, -45 dB), not its duration; a transcript that stops more than 1.5 s before the last speech is re-read in overlapping chunks and recorded as chunked; every file's transcript word count is compared with the ayah's token count from tools/text_tokens.json and anything at -2 or below gets a windowed re-read of the missing region",
+  "flagged_note": "the flagged files are recogniser spellings and repeats inside a transcript, each named in its own row under read.note; files that came up short on the count were settled by a windowed re-read of the missing region: 003027, 003073, 003075, 003079, 003144 and 003013",
+  "cleared": [
    "003016.mp3",
    "003043.mp3",
    "003069.mp3",
@@ -7484,10 +7503,9 @@
    "003158.mp3",
    "003174.mp3"
   ],
-  "short": [],
-  "chunked": 0,
-  "method": "whole-file ASR per edition; coverage judged against the file's last speech end (readcheck.last_speech, -45 dB), not its duration; a transcript that stops more than 1.5 s before the last speech is re-read in overlapping chunks and recorded as chunked; every file's transcript word count is compared with the ayah's token count from tools/text_tokens.json and anything at -2 or below gets a windowed re-read of the missing region",
-  "flagged_note": "the flagged files are recogniser spellings and repeats inside a transcript, each named in its own row under read.note; files that came up short on the count were settled by a windowed re-read of the missing region: 003027, 003073, 003075, 003079, 003144 and 003013"
+  "stands": [],
+  "unsettled": [],
+  "verdicts": "clean never flagged; cleared flagged then resolved as not a defect, settling instrument in the note; stands flagged and confirmed a real defect; unsettled flagged and not yet adjudicated"
  },
  "read_editions": {
   "128": 201,
