@@ -1447,3 +1447,14 @@ If the checkout is not named `...-128kbps-ayat` / `...-64kbps-ayat`, pass the ot
 checkout's path explicitly:
 
     python3 tools/spangate.py --editions --repo . --other ../mahmoud-siddiq-minshawi-murattal-radio-64kbps-ayat
+18. **A wrong boundary does not look wrong.** All four real defects found on 6-7 December
+    (033:53|54 early, 042:14|15 late, 063:4|5 early, 060:10|11 early) sat in a pause that
+    WAS a real pause and WAS near the right place - 1.27 s and 1.45 s one word group early.
+    Duration cannot see it and gap length cannot see it; only the words either side of the
+    boundary can. That is why a row with no first token is not paperwork debt: it is the
+    place a fifth defect can sit.
+19. **A gate fault can wear a row fault's message.** The normaliser knew `first_heard` and
+    not `first`/`exp_first`, so a correct table was counted as 100 percent backfill and the
+    pair test screened zero of its rows - and the coverage number in two reports was wrong
+    because of it. When a worker's own run disagrees with the gate's, the disagreement is
+    the finding; do not average it away.
