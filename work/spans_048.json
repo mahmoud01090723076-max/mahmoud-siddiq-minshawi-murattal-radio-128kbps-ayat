@@ -403,7 +403,41 @@
      "transcript": "whole-file",
      "tail_class": "negative",
      "verdict": "clean",
-     "note": "The count is 19 in both editions, not 23. The stored 23 came from a whole-file read whose closing-phrase repeat was a hallucination: its own last segment ran 7.0 s past the file's duration (tail_gap -7.02), and the audio it claimed was not there. Settled by the tail-window read from the start of the suspect audio: windows from 26.0 s and from 27.0 s both return only عليما حكيمة, this ayah's own last two words, with no closing phrase, and the envelope is silent from 29.0 s to the end of the 29.980 s file (rms 0.0002). A whole-file read today gives 19 in both editions, and the 64k file of the same span read 19 of 19 when it was first graded. So the row's count and its own note disagreed - the note called the repeat a hallucination while the count kept it - and the count is what was wrong. Read duplication, not a cut; audio not touched."
+     "note": "The count is 19 in both editions, not 23. The stored 23 came from a whole-file read whose closing-phrase repeat was a hallucination: its own last segment ran 7.0 s past the file's duration (tail_gap -7.02), and the audio it claimed was not there. Settled by the tail-window read from the start of the suspect audio: windows from 26.0 s and from 27.0 s both return only عليما حكيمة, this ayah's own last two words, with no closing phrase, and the envelope is silent from 29.0 s to the end of the 29.980 s file (rms 0.0002). A whole-file read today gives 19 in both editions, and the 64k file of the same span read 19 of 19 when it was first graded. So the row's count and its own note disagreed - the note called the repeat a hallucination while the count kept it - and the count is what was wrong. Read duplication, not a cut; audio not touched.",
+     "tail_measurement": {
+      "span_s": 7.02,
+      "tail_window_s": [
+       262.4,
+       269.42
+      ],
+      "f0_median_hz": 156.1,
+      "f0_sd_hz": 24.0,
+      "flatness_median": 0.0025,
+      "voiced_frac": 0.604,
+      "control_f0_median_hz": 168.42,
+      "control_f0_sd_hz": 21.91,
+      "control_window_s": [
+       254.38,
+       261.4
+      ],
+      "instrument": "f0 by autocorrelation and spectral flatness per 100 ms frame (50 ms hop) over the tail span, and the same over a same-file speech control; calibrated on synthetic input (pure tone sd 0.00, vibrato 1.13, white noise unvoiced)",
+      "master": "/tmp/minshawi-parts/11483201.mp3"
+     },
+     "tail_correlation": {
+      "peak_cc": 0.117,
+      "matched_at_s": 192.46,
+      "search_window_s": 82.96,
+      "instrument": "normalised cross-correlation of the tail against the part before it (fftconvolve, valid lags, window-energy normalised); calibrated on a sample-exact splice in real audio (1.000 at the pasted offset) against unrelated audio (0.104)",
+      "finding": "no near-exact duplicate"
+     },
+     "tail_transcription": {
+      "text": "وكان الله عليما حكيما",
+      "tokens": 4,
+      "ayah_token_fraction": 1.0,
+      "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
+     },
+     "tail_direction": "repetition",
+     "tail_direction_note": "repetition: the tail transcribes words the row already covers, its first matched reference token at 15 against the row last stored token at 18, so the read looped over the tail and n counts a repeat"
     },
     "64": {
      "n": 19,
@@ -427,7 +461,35 @@
      "transcript": "whole-file",
      "tail_class": "normal",
      "verdict": "clean",
-     "note": "Count 19 against 19 expected, and the confirmation from the re-read: a whole-file pass today returns 20 here because it appends مرحباً at 28.78-29.96, which is the tail hallucination class - the envelope is 0.0002 rms from 29.0 s, so the word sits on silence, and a tail window from 27.0 s returns only حكيمة. The 19 stands and the extra token is the reader's."
+     "note": "Count 19 against 19 expected, and the confirmation from the re-read: a whole-file pass today returns 20 here because it appends مرحباً at 28.78-29.96, which is the tail hallucination class - the envelope is 0.0002 rms from 29.0 s, so the word sits on silence, and a tail window from 27.0 s returns only حكيمة. The 19 stands and the extra token is the reader's.",
+     "tail_measurement": {
+      "span_s": null,
+      "tail_window_s": null,
+      "f0_median_hz": null,
+      "f0_sd_hz": null,
+      "flatness_median": null,
+      "voiced_frac": null,
+      "control_f0_median_hz": null,
+      "control_f0_sd_hz": null,
+      "control_window_s": null,
+      "instrument": "f0 by autocorrelation and spectral flatness per 100 ms frame (50 ms hop) over the tail span, and the same over a same-file speech control; calibrated on synthetic input (pure tone sd 0.00, vibrato 1.13, white noise unvoiced)",
+      "master": null
+     },
+     "tail_correlation": {
+      "peak_cc": 0.117,
+      "matched_at_s": 192.46,
+      "search_window_s": 82.96,
+      "instrument": "normalised cross-correlation of the tail against the part before it (fftconvolve, valid lags, window-energy normalised); calibrated on a sample-exact splice in real audio (1.000 at the pasted offset) against unrelated audio (0.104)",
+      "finding": "no near-exact duplicate"
+     },
+     "tail_transcription": {
+      "text": "وكان الله عليما حكيما",
+      "tokens": 4,
+      "ayah_token_fraction": 1.0,
+      "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
+     },
+     "tail_direction": "repetition",
+     "tail_direction_note": "repetition: the tail transcribes words the row already covers, its first matched reference token at 15 against the row last stored token at 18, so the read looped over the tail and n counts a repeat"
     }
    }
   },
