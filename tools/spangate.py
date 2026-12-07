@@ -985,6 +985,7 @@ def _records(doc):
 
 def versions_mode(paths):
     tot = 0; withv = 0; triples = {}
+    tot_docs = 0; docs_with = 0
     per_table = []
     for p in paths:
         try:
@@ -1000,18 +1001,29 @@ def versions_mode(paths):
                 triples[t] = triples.get(t, 0) + 1
             if any(blk.get(x) is not None for x in MASTER_KEYS):
                 m += 1
+        # The four master-evidence keys are written once per TABLE, not once per read record: a
+        # part has one master, and the evidence is that this table was cut from a whole one. The
+        # per-record count below is therefore structurally 0 and reads as "no table carries it",
+        # which is the opposite of the truth on a table cut after wJ-fetchpart-guard.
+        dhas = (any(doc.get(x) is not None for x in MASTER_KEYS)
+                or any(any(isinstance(r, dict) and r.get(x) is not None for x in MASTER_KEYS)
+                       for r in (doc.get('files') or [])))
+        tot_docs += 1; docs_with += 1 if dhas else 0
         tot += n; withv += k
-        per_table.append((os.path.basename(p), n, k, m))
-    print('  %-22s %6s %8s %10s' % ('table', 'records', 'identity', 'master-evidence'))
-    for name, n, k, m in per_table:
-        if n and (k < n or m < n):
-            print('  %-22s %6d %8d %10d' % (name, n, k, m))
+        per_table.append((os.path.basename(p), n, k, m, dhas))
+    print('  %-22s %6s %8s' % ('table', 'records', 'identity'))
+    for name, n, k, m, dhas in per_table:
+        if n and k < n:
+            print('  %-22s %6d %8d' % (name, n, k))
     print('records: %d, carrying faster_whisper + ctranslate2 + model sha256 + intra_threads: %d of %d (%.1f%%)'
           % (tot, withv, tot, (100.0 * withv / tot) if tot else 0.0))
-    print('records carrying any of catalogue_s / master_measured_s / master_probed_s /')
-    print('master_tolerance_s: %d of %d. These are recognised fields, not unknown ones: a table cut'
-          % (sum(x[3] for x in per_table), tot))
-    print('before wJ-fetchpart-guard has none, and that absence is one column, not a second number.')
+    print('tables carrying catalogue_s / master_measured_s / master_probed_s / master_tolerance_s:')
+    print('  %d of %d at the table level. These are recognised fields, not unknown ones, and the'
+          % (docs_with, tot_docs))
+    print('  evidence is one master per part, so it is written once per table; a table cut before')
+    print('  wJ-fetchpart-guard has none, and that absence is one column, not a second number.')
+    for name, n, k, m, dhas in per_table:
+        print('  %-22s %s' % (name, 'carries the master evidence' if dhas else 'no master evidence'))
     if not triples:
         print('no install identity recorded anywhere: every cross-worker comparison in this tree is')
         print('a comparison of unnamed installs. That is a state, not a pass.')
