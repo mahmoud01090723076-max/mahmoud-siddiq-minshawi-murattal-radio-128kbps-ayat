@@ -96,6 +96,21 @@ def _download(ref):
         raise RuntimeError('ffmpeg: '+r.stderr.strip()[-200:])
     return out,var
 
+TRUNC_BYTES_TAIL = 429   # a truncated master's byte count ends in 429: four for four on S6's slice
+                         # (25,444,429 bytes decoding 1523.989 s of 1740; 24,384,429 decoding 1188.997 of 1758)
+
+
+def byte_signature_truncated(path):
+    """A cheap screen in front of an expensive one. A truncated MP3 decodes cleanly and exits 0, so the
+    duration gate is the only thing that catches it - and that gate has to decode the whole file. The
+    byte signature costs one stat() call: a master whose byte count ends in 429 is refused before it is
+    even decoded. It is a screen and not a verdict: the duration gate still runs on whatever passes."""
+    try:
+        return os.path.getsize(path) % 1000 == TRUNC_BYTES_TAIL
+    except OSError:
+        return False
+
+
 def fetch(ref):
     os.makedirs(CACHE,exist_ok=True)
     cat=catalogue_seconds(ref)
@@ -118,6 +133,12 @@ def fetch(ref):
     last=None
     for attempt in (1,2):
         out,var=_download(ref)
+        if byte_signature_truncated(out):
+            print(f'  refused before decoding {os.path.basename(out)}: byte count ends in 429, the truncation signature')
+            try: os.unlink(out)
+            except OSError: pass
+            last=f'byte signature 429 on {os.path.basename(out)}'
+            continue
         d=duration(out)
         if cat is None:
             _write_meta(ref,out,None,d,var)
