@@ -195,3 +195,12 @@ The masters are 48000 Hz from misrquran.gov.eg.
     One file read twice and reported as 29 and 33 heard words, both rows cleared, is the same
     fault seen from the other side: two reads of one file cannot both describe what was heard,
     and the gate now fails a heard-count split between editions as its own class.
+
+52. Coverage counts row-editions whose record carries the tokens a boundary test can use, and it has
+    three states, not two: measured (the tokens are there), recorded not measured (a per-row record
+    exists and its numbers are empty, and the empty field is itself the evidence that nobody wrote
+    down what was heard), and unrecorded (no per-row record at all). A conversion pass that turns a
+    table-level prose sentence into per-row records with empty numbers moves rows from unrecorded to
+    recorded not measured. It does not move one row into measured, and it must not be read as if it
+    had. The honest gain is that each row's absence becomes visible instead of hiding inside a
+    sentence like "129 files read, 120 clean, 9 flagged".
