@@ -837,6 +837,86 @@ def exit11_selftest():
                   'divergence, and a changed work file is still reported naming the path')
 
 
+
+def tail_forms(b):
+    """Is the audio after the last transcribed word accounted for by a record the gate can check?
+
+    Three accepted forms: a chunked or windowed pass that covered the tail; a hallucination on a sustained tone,
+    measured (span, f0 median and sd, spectral flatness, the ident template named); a repetition of the ayah's own
+    text, measured with the repeated edges named. Returns (ok, reasons). A claim that does not carry its
+    measurement is refused with its reason, because a refused claim and no claim are different facts and only one
+    of them needs a reader.
+    """
+    if (b.get('chunked') is True) or ('window' in str(b.get('transcript') or '')) \
+            or (b.get('covered_to_s') is not None):
+        return True, []
+    reasons = []
+    hal = b.get('tail_hallucination')
+    if isinstance(hal, dict):
+        span = hal.get('span_s')
+        f0m, f0sd = hal.get('f0_median_hz'), hal.get('f0_sd_hz')
+        flat, tpl = hal.get('flatness'), hal.get('template')
+        if not (isinstance(span, list) and len(span) == 2
+                and all(isinstance(x, (int, float)) for x in span) and span[1] - span[0] > 1.5):
+            reasons.append('a hallucination record whose span is missing or shorter than 1.5 s')
+        elif not all(isinstance(x, (int, float)) for x in (f0m, f0sd)):
+            reasons.append('a hallucination record with no f0 median and sd')
+        elif f0sd > 6.0:
+            reasons.append('a hallucination record whose f0 sd is %.1f Hz, so the tone is not held' % f0sd)
+        elif not isinstance(flat, (int, float)) or flat > 0.05:
+            reasons.append('a hallucination record with flatness %s, which is not a sustained tone' % flat)
+        elif not isinstance(tpl, str) or not tpl.strip():
+            reasons.append('a hallucination record that does not name the template')
+        elif not isinstance(hal.get('instrument'), str) or not hal['instrument'].strip():
+            reasons.append('a hallucination record with no instrument')
+        else:
+            return True, []
+    rep = b.get('tail_repetition')
+    if isinstance(rep, dict):
+        span, edges = rep.get('span_s'), rep.get('edges')
+        if not (isinstance(span, list) and len(span) == 2
+                and all(isinstance(x, (int, float)) for x in span) and span[1] - span[0] > 1.5):
+            reasons.append('a repetition record whose span is missing or shorter than 1.5 s')
+        elif not (isinstance(edges, list) and len(edges) >= 2
+                  and all(isinstance(x, str) and x.strip() for x in edges)):
+            reasons.append('a repetition record without both edges named')
+        elif not isinstance(rep.get('instrument'), str) or not rep['instrument'].strip():
+            reasons.append('a repetition record with no instrument')
+        else:
+            return True, []
+    return False, reasons
+
+
+TAIL_SELFTEST = [
+    ('a measured hallucination on a held tone leaves the list',
+     {'tail_gap': -9.0, 'tail_hallucination': {'span_s': [40.0, 49.0], 'f0_median_hz': 152.0,
+      'f0_sd_hz': 1.4, 'flatness': 0.021, 'template': 'اشتركوا في القناة',
+      'instrument': 'f0 and spectral flatness per 100 ms frame over the tail span'}}, True),
+    ('a measured repetition with both edges named leaves the list',
+     {'tail_gap': -9.0, 'tail_repetition': {'span_s': [40.0, 49.0], 'edges': ['مسلمون', 'مسلمون'],
+      'instrument': 'windowed read of the tail span'}}, True),
+    ('a hallucination claim with no measurement stays on the list',
+     {'tail_gap': -9.0, 'tail_hallucination': {'span_s': [40.0, 49.0], 'template': 'اشتركوا في القناة'}}, False),
+    ('a tail with nothing recorded stays on the list', {'tail_gap': -9.0}, False),
+]
+
+
+def exit38_selftest():
+    """The third and fourth accepted forms must accept a measured record and refuse an unmeasured claim."""
+    bad = []
+    for label, b, want in TAIL_SELFTEST:
+        got, why = tail_forms(b)
+        if bool(got) != want:
+            bad.append('%s: got %s, wanted %s' % (label, got, want))
+        if want is False and not why and label.startswith('a hallucination claim'):
+            bad.append('%s: refused with no reason recorded' % label)
+    if bad:
+        return False, '%d of %d case(s) wrong: %s' % (len(bad), len(TAIL_SELFTEST), '; '.join(bad))
+    return True, ('%d of %d cases matched: a measured hallucination on a held tone and a measured repetition with '
+                  'both edges leave the list, while an unmeasured hallucination claim and a bare tail stay on it'
+                  % (len(TAIL_SELFTEST), len(TAIL_SELFTEST)))
+
+
 def gate(repo):
     """Refuse a push that lowers a part's closed count or edits a verdict without a new read.
 
@@ -2222,6 +2302,7 @@ def gate(repo):
     # 1.5 s, or when the block records a windowed pass that reached the end. Nothing here decides whether the
     # audio is short: this is the precondition a positive verdict has to satisfy before anything else is read.
     _tail_bad, _tail_ok, _tail_nogap = [], 0, 0
+    _tail_refused = []
     _int_bad, _int_ok, _int_noread = [], 0, 0
     for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
         d38 = json.load(open(tbl))
@@ -2233,8 +2314,10 @@ def gate(repo):
                 if not isinstance(b38, dict) or b38.get('verdict') not in GOOD_SET:
                     continue
                 tg = b38.get('tail_gap')
-                win = (b38.get('chunked') is True) or ('window' in str(b38.get('transcript') or '')) \
-                    or (b38.get('covered_to_s') is not None)
+                win, _why38 = tail_forms(b38)
+                if isinstance(b38.get('tail_hallucination'), dict) or isinstance(b38.get('tail_repetition'), dict):
+                    if not win and _why38:
+                        _tail_refused.append((os.path.basename(tbl), r38.get('file'), ed, '; '.join(_why38)))
                 if isinstance(tg, (int, float)):
                     if tg < -1.5 and not win:
                         _tail_bad.append((os.path.basename(tbl), r38.get('file'), ed, tg, b38.get('n'),
@@ -2260,6 +2343,13 @@ def gate(repo):
         print('   migration: %d row-edition(s) would move from a positive verdict to unexamined until a pass '
               'that reaches the end gives them a count' % len(_tail_bad))
         print('   first: %s' % '; '.join('%s %s [%s] tail_gap %.2f s, %s of %s' % x for x in _tail_bad[:8]))
+        rc = rc or 38
+    if _tail_refused:
+        print('GATE note exit 38: %d row-edition(s) claim a tail form the check refuses, and each stays on the list: '
+              '%s' % (len(_tail_refused), '; '.join('%s %s [%s] %s' % x for x in _tail_refused[:6])))
+    _st38_ok, _st38_msg = exit38_selftest()
+    print('GATE %s exit 38 self-test: %s' % ('ok' if _st38_ok else 'FAIL', _st38_msg))
+    if not _st38_ok:
         rc = rc or 38
     print('GATE %s exit 39: interior coverage - %d row-edition(s) carry a positive verdict and a count BELOW '
           'the ayah with a whole-file pass only, so words were missed mid-file and the count is a floor; %d '
