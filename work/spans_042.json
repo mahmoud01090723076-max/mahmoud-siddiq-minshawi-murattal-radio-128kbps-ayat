@@ -3898,20 +3898,26 @@
  "read": {
   "edition": "128",
   "files_read": 54,
-  "clean": 37,
+  "clean": 39,
   "flagged": 17,
   "chunked": 0,
   "method": "readall.py own reader, whole-file and windowed passes, calibrated count",
-  "flagged_note": "see per-row read_counts"
+  "flagged_note": "see per-row read_counts",
+  "cleared": 15,
+  "recomputed_from_rows": true,
+  "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)"
  },
  "read_64": {
   "edition": "64",
   "files_read": 54,
-  "clean": 38,
+  "clean": 40,
   "flagged": 16,
   "chunked": 0,
   "method": "same",
-  "flagged_note": "see per-row read_counts"
+  "flagged_note": "see per-row read_counts",
+  "cleared": 14,
+  "recomputed_from_rows": true,
+  "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)"
  },
  "file_count": {
   "canonical_ayat": 53,
