@@ -590,3 +590,25 @@ The masters are 48000 Hz from misrquran.gov.eg.
     remains - it removes a real variance between boxes, three workers independently measured peak 5
     on a container reporting one core - but it is not the explanation for an edition disagreement
     and must never be recorded as one.
+
+91. A table write is made against that repo's own copy of the table; never copy a table across the
+    two clones. Code files are safe to copy, tables are not. The two repos' copies of a table diverge
+    by edition - each carries only its own edition's read block and the gate unions them - so a copied
+    table arrives with the other edition's block missing. Measured the hard way: of the five tables
+    that took a part-final row note, three were byte-identical across the two mains (spans_035
+    ad2a03b17b20, spans_052 253f9c9a31f5, spans_063 f659b760b3c4) and copying them cost nothing, and
+    two were not (spans_068 8b0cd8794f35 at 128k against 5d11f5510008 at 64k; spans_078 8604ee421324
+    against f6a3eb52b29b) and copying them replaced the 64k copy with the 128k one, so the commit read
+    +187/-186 and +175/-174 where it should have read +1. You cannot tell which is which by looking,
+    so the rule is not "check first", it is never copy a table. The signature is a table that moved by
+    hundreds of lines in a commit meant to add one line; the repair is to rebuild the file on that
+    repo's own copy and re-add the change, then confirm the two copies differ again where they
+    differed before. The three tools are identical across both mains (cut_part.py 708524afd1d9,
+    spangate.py e836deff9442, fetchpart.py 73975d19e518), which is why code can be copied and why this
+    rule is about tables.
+92. A check that prints is not a check that blocks. A push conditioned on the spangate exit code alone
+    went out with stale 2 and two D lines in its own name-status output - 002285.mp3 and 002286.mp3,
+    files main had added after the branch's base, which a merge would have deleted - and the numbers
+    were printed by the command that pushed. Whatever a push is conditioned on must include the stale
+    count and the D count in the condition itself, not only in the output beside it. A check whose
+    result is not in the condition is a comment.
