@@ -1155,5 +1155,22 @@
   "chunked": 1,
   "method": "whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checked against the file own ayah",
   "flagged_note": "recogniser mangling of the edge word at a correct boundary; 014001 is the muqatta at الر read as الف لا مري, 014041 opens on ربنا read as رب نغفر لي, 014004 read hallucinates a repeat over its tail while the master shows the cut sits right after الحكيم"
- }
+ },
+ "duration_check": {
+  "test": "decoded sample count per file against its own plan span, both editions",
+  "result": {
+   "128": {
+    "files": 53,
+    "worst_abs_delta": 43,
+    "beyond_48": 0
+   },
+   "64": {
+    "files": 53,
+    "worst_abs_delta": 43,
+    "beyond_48": 0
+   }
+  },
+  "verdict": "every file carries exactly the audio its span plans, within the 48-sample tolerance, and the two editions agree file for file"
+ },
+ "over_report_note": "over-report classification (transcript inventing speech past the file end) is not available for this surah: the reader stored only the first and last three tokens, so excess words cannot be separated from recogniser splitting after the fact. The duration check above settles the question that matters - the audio is exactly the planned audio, so any excess in a transcript is reader-side."
 }
