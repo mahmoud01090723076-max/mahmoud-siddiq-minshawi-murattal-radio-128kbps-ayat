@@ -7194,15 +7194,15 @@
    "file": "003153.mp3",
    "start_s": 193.01,
    "end_s": 266.835,
-   "plan_span": 3255683,
-   "samples_44100_plan": 3255683,
+   "plan_span": 1334907,
+   "samples_44100_plan": 1334907,
    "score": 0.99,
    "128": {
     "sr": "44100",
     "ch": 2,
     "br": "128000",
     "samples": 1334907,
-    "delta": -1920776,
+    "delta": 0,
     "read": {
      "expected": 25,
      "chunked": false,
@@ -7214,7 +7214,8 @@
      "note": "diff +1: the recogniser split or fused words, strict_edge letter flags empty (extra and missing head and tail 0) with tail_gap 0.4 s, so every word of the ayah is in the file and both edges are right",
      "score_note": "score recomputed 2026-12-07 from the current file, not from the superseded cut: letter-F1 seg_score of a whole-file read of this mp3 (26 tokens) against the ayah's 25 words = 0.990. Windows: 0-8 s hears \"إذ تصعدون ولا تلون على أحد والرسول يدعو\", 24-30.3 s hears \"والله خبير بما تعملون\". The old 0.644 priced a 73.83 s cut that no longer exists: the 153/154 boundary moved 1920776 samples (43.56 s) into 003154, so this file is 30.27 s and its plan_span/samples now record that move.",
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap (longest stored transcript 390 chars, so readcheck.read_file's 300-char archive cap never applied and that reader was not used); reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "delta_rule": "delta 0 against the corrected plan; a delta past 48 samples fails the row whatever the transcript says"
     }
    },
    "64": {
@@ -7222,7 +7223,7 @@
     "ch": 2,
     "br": "64000",
     "samples": 1334907,
-    "delta": -1920776,
+    "delta": 0,
     "read": {
      "expected": 25,
      "chunked": false,
@@ -7234,24 +7235,34 @@
      "note": "diff +1: the recogniser split or fused words, strict_edge letter flags empty (extra and missing head and tail 0) with tail_gap 0.4 s, so every word of the ayah is in the file and both edges are right",
      "score_note": "score recomputed 2026-12-07 from the current file, not from the superseded cut: letter-F1 seg_score of a whole-file read of this mp3 (26 tokens) against the ayah's 25 words = 0.990. Windows: 0-8 s hears \"إذ تصعدون ولا تلون على أحد والرسول يدعو\", 24-30.3 s hears \"والله خبير بما تعملون\". The old 0.644 priced a 73.83 s cut that no longer exists: the 153/154 boundary moved 1920776 samples (43.56 s) into 003154, so this file is 30.27 s and its plan_span/samples now record that move.",
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap (longest stored transcript 390 chars, so readcheck.read_file's 300-char archive cap never applied and that reader was not used); reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "delta_rule": "delta 0 against the corrected plan; a delta past 48 samples fails the row whatever the transcript says"
     }
    },
-   "part": 8
+   "part": 8,
+   "plan_correction": {
+    "old_plan_span": 3255683,
+    "new_plan_span": 1334907,
+    "old_samples_44100_plan": 3255683,
+    "new_samples_44100_plan": 1334907,
+    "evidence": "25.0-30.3 s hears \"الله خبير بما تعملون\", its own last words",
+    "word_rate": "the plan read 2.95 s per word against the delivered 1.21",
+    "note": "The plan was the merged-boundary one: it put the 003153|003154 seam 43.56 s (1,920,776 samples) later than the delivered audio. The audio was NOT touched and was not re-cut. Both delivered files sit on their own ayah at both ends in both editions - 003153 ends on 003:153's last word and 003154 opens on 003:154's first word - so the plan was corrected to the delivered length, delta 0. Anyone regenerating plans for part 3 must not \"fix\" this pair back to the old values."
+   }
   },
   {
    "file": "003154.mp3",
    "start_s": 266.835,
    "end_s": 321.31,
-   "plan_span": 2402347,
-   "samples_44100_plan": 2402347,
+   "plan_span": 4323123,
+   "samples_44100_plan": 4323123,
    "score": 0.995,
    "128": {
     "sr": "44100",
     "ch": 2,
     "br": "128000",
     "samples": 4323123,
-    "delta": 1920776,
+    "delta": 0,
     "read": {
      "expected": 75,
      "chunked": false,
@@ -7263,7 +7274,8 @@
      "note": "diff +2: the recogniser split or fused words, strict_edge letter flags empty (extra and missing head and tail 0) with tail_gap 0.03 s, so every word of the ayah is in the file and both edges are right",
      "score_note": "score recomputed 2026-12-07 from the current file: letter-F1 seg_score of a whole-file read (76 tokens) against the ayah's 75 words = 0.995; the read reaches 97.0 s of a 98.03 s file and ends on the ayah's own last words. The old 0.766 priced the 54.5 s cut from before the 153/154 boundary moved 1920776 samples (43.56 s) into this file.",
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap (longest stored transcript 390 chars, so readcheck.read_file's 300-char archive cap never applied and that reader was not used); reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "delta_rule": "delta 0 against the corrected plan; a delta past 48 samples fails the row whatever the transcript says"
     }
    },
    "64": {
@@ -7271,7 +7283,7 @@
     "ch": 2,
     "br": "64000",
     "samples": 4323123,
-    "delta": 1920776,
+    "delta": 0,
     "read": {
      "expected": 75,
      "chunked": false,
@@ -7283,10 +7295,20 @@
      "note": "",
      "score_note": "score recomputed 2026-12-07 from the current file: letter-F1 seg_score of a whole-file read (76 tokens) against the ayah's 75 words = 0.991; the read reaches 97.0 s of a 98.03 s file and ends on the ayah's own last words. The old 0.766 priced the 54.5 s cut from before the 153/154 boundary moved 1920776 samples (43.56 s) into this file.",
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap (longest stored transcript 390 chars, so readcheck.read_file's 300-char archive cap never applied and that reader was not used); reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "delta_rule": "delta 0 against the corrected plan; a delta past 48 samples fails the row whatever the transcript says"
     }
    },
-   "part": 8
+   "part": 8,
+   "plan_correction": {
+    "old_plan_span": 2402347,
+    "new_plan_span": 4323123,
+    "old_samples_44100_plan": 2402347,
+    "new_samples_44100_plan": 4323123,
+    "evidence": "0-6 s hears \"ثم أنزل عليكم من بعد الغم\", its own first words",
+    "word_rate": "the plan read 0.73 s per word against the delivered 1.31",
+    "note": "The plan was the merged-boundary one: it put the 003153|003154 seam 43.56 s (1,920,776 samples) later than the delivered audio. The audio was NOT touched and was not re-cut. Both delivered files sit on their own ayah at both ends in both editions - 003153 ends on 003:153's last word and 003154 opens on 003:154's first word - so the plan was corrected to the delivered length, delta 0. Anyone regenerating plans for part 3 must not \"fix\" this pair back to the old values."
+   }
   },
   {
    "file": "003155.mp3",
