@@ -902,3 +902,20 @@ Read this before writing a table.
     catches either - the header still exists, it is just smaller. Read your own diff before you commit a
     recompute, and prefer update-into over build-from-scratch.
 
+124. An edge grade compares the heard word against the reader's own rendering of the reference word, or by
+    soft comparison, and never by exact equality against the uthmani spelling. Measured three times
+    independently - 263 of 541 in 086-114, 2,436 of 12,471 on wF's pass, 44 percent strict on Mansour - the
+    failures are the recogniser spelling one word differently: مطارق for الطارق, المرعه for المرعي, ذافق
+    for دافق, حافه for حافظ, on files whose word count is exactly right. An exact-match edge grade
+    over-reports by roughly half on this ASR family, and a grade that reports half a block as failing edges
+    is reporting its own instrument, not the cuts. A split edge is a separate class and is recognised by
+    concatenation: فسن + يسره is فسنيسره, يا + ايتها is يايتها.
+125. A count from a VAD-on read is not comparable with a count from a VAD-off read. The setting goes in the
+    instrument string on every row, including when it is False; 12,453 read blocks in this build record
+    nothing about it, which is why the affected reads cannot be listed.
+126. Note, not a rule: a windowed read is only a second instrument when the file is longer than the window.
+    On the 24 worst edge rows of surahs 086-114 every file is between 1.94 s and 6.6 s, shorter than the
+    window itself, so a window there would have been the whole-file read. vad_filter=False was the second
+    instrument instead, and six rows came out identical both ways. "Window the disputed row" is not a
+    universal instruction; it has a lower bound on file length.
+
