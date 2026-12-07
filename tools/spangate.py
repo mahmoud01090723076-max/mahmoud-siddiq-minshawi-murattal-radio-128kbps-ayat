@@ -35,6 +35,16 @@ Boundary rules, from three real cut defects in one night (033:53|54 early, 063:4
   A cut defect loses a CONTIGUOUS head or tail; a gap in the MIDDLE of an ayah with the file
   fully covered is a recogniser gap, not a cut.
   A duration-per-word screen divides by the EXPECTED token count, never by the read's own.
+  A DURATION ARGUMENT IS DECISIVE ONLY WHEN THE IMPLIED WORDS PER SECOND EXCEEDS THE
+  FASTEST EXACT READ IN THE SAME SURAH. Otherwise it is a screen, not a proof: a file that
+  could hold the words says nothing about whether it does. Rates for the surahs where this was
+  applied: 014 0.838 words/s (014038), 015 0.823 (015032), 016 0.848 (016073).
+  INSTRUMENT IDENTITY. A read record must carry the reader's faster_whisper version, its
+  ctranslate2 version and the model.bin sha256, as fields or inside the instrument string.
+  A comparison between two records whose three values differ is refused (--compare, exit 13),
+  because two installs are two instruments: ctranslate2 4.9.x changed the int8 CPU path, so the
+  same script on the same audio decodes differently across builds. A record that carries no
+  versions cannot be compared with anything (exit 14) - it is unversioned, not equal.
 Run it with --pair.
 
 Exits non-zero when any violation is found. With --require-reads, a file carrying no
@@ -920,10 +930,155 @@ def br_survey(paths):
     return tot, blind
 
 
+
+# ---------------------------------------------------------------- instrument identity (versions)
+# Added after the determinism control: 41 of 41 re-reads identical on one box, while two workers'
+# counts on the same rows differed by a word on a third of them. The reader is deterministic given
+# one install; a cross-install comparison compares two instruments. So the version triple travels
+# with the record and a comparison across differing triples is refused rather than averaged.
+
+_V_FW = re.compile(r'faster[-_ ]whisper\s*[:=]?\s*([0-9][0-9A-Za-z.+-]*)', re.I)
+_V_CT = re.compile(r'ctranslate2\s*[:=]?\s*([0-9][0-9A-Za-z.+-]*)', re.I)
+_V_SHA = re.compile(r'sha256\s*[:=]?\s*([0-9a-f]{64})', re.I)
+
+
+def _version_triple(blk):
+    """(faster_whisper, ctranslate2, model_sha256) from fields or from the instrument string."""
+    if not isinstance(blk, dict):
+        return (None, None, None)
+    inst = ' '.join(str(blk.get(k) or '') for k in ('instrument', 'reader', 'method', 'note'))
+    def pick(field, rx, text):
+        v = blk.get(field)
+        if v:
+            return str(v)
+        m = rx.search(text)
+        return m.group(1) if m else None
+    return (pick('faster_whisper', _V_FW, inst), pick('ctranslate2', _V_CT, inst),
+            pick('model_sha256', _V_SHA, inst))
+
+
+def _records(doc):
+    """(file, edition, block) for every row-edition that carries a verdict."""
+    for r in doc.get('files') or []:
+        for holder in (r.get('read_counts'), r.get('read')):
+            if not isinstance(holder, dict):
+                continue
+            for ed in ('128', '64'):
+                blk = holder.get(ed)
+                if isinstance(blk, dict) and blk.get('verdict'):
+                    yield r.get('file'), ed, blk
+
+
+def versions_mode(paths):
+    tot = 0; withv = 0; triples = {}
+    per_table = []
+    for p in paths:
+        try:
+            doc = json.load(open(p))
+        except Exception as e:
+            print('FAIL: %s could not be parsed (%s)' % (p, e)); return 1
+        n = k = 0
+        for f, ed, blk in _records(doc):
+            n += 1
+            t = _version_triple(blk)
+            if all(t):
+                k += 1
+                triples[t] = triples.get(t, 0) + 1
+        tot += n; withv += k
+        per_table.append((os.path.basename(p), n, k))
+    for name, n, k in per_table:
+        if n and k < n:
+            print('  %-22s %4d records, %4d carry all three versions' % (name, n, k))
+    print('records: %d, carrying faster_whisper + ctranslate2 + model sha256: %d of %d (%.1f%%)'
+          % (tot, withv, tot, (100.0 * withv / tot) if tot else 0.0))
+    if not triples:
+        print('no install identity recorded anywhere: every cross-worker comparison in this tree is')
+        print('a comparison of unnamed installs. That is a state, not a pass.')
+    for t, c in sorted(triples.items(), key=lambda x: -x[1]):
+        print('  install fw=%s ct2=%s model=%s  on %d records' % (t[0], t[1], (t[2] or '')[:12], c))
+    return 0
+
+
+def require_version_mode(paths):
+    bad = []
+    for p in paths:
+        doc = json.load(open(p))
+        for f, ed, blk in _records(doc):
+            if blk.get('verdict') not in ('clean', 'cleared', 'stands'):
+                continue
+            t = _version_triple(blk)
+            if not all(t):
+                bad.append((os.path.basename(p), f, ed, t))
+    if bad:
+        print('FAIL: %d read record(s) name no install identity (faster_whisper / ctranslate2 / model sha256):'
+              % len(bad))
+        for b in bad[:20]:
+            print('  %s %s %s missing=%s' % (b[0], b[1], b[2],
+                  [n for n, v in zip(('fw', 'ct2', 'sha256'), b[3]) if not v]))
+        if len(bad) > 20:
+            print('  ... and %d more' % (len(bad) - 20))
+        return 12
+    print('PASS: every clean or cleared record names its install')
+    return 0
+
+
+def compare_mode(a, b):
+    """Refuse a cross-record comparison whose instrument identities differ."""
+    da, db = json.load(open(a)), json.load(open(b))
+    ra = {(f, ed): _version_triple(blk) for f, ed, blk in _records(da)}
+    rb = {(f, ed): _version_triple(blk) for f, ed, blk in _records(db)}
+    both = sorted(set(ra) & set(rb))
+    if not both:
+        print('FAIL: %s and %s share no row-edition with a verdict; nothing was compared' % (a, b))
+        return 15
+    unversioned = [k for k in both if not all(ra[k]) or not all(rb[k])]
+    differ = [k for k in both if all(ra[k]) and all(rb[k]) and ra[k] != rb[k]]
+    print('compared %d shared row-editions between %s and %s' % (len(both), a, b))
+    if unversioned:
+        print('REFUSED (unversioned): %d of %d row-editions carry no install identity on at least one side.'
+              % (len(unversioned), len(both)))
+        for k in unversioned[:10]:
+            print('  %s %s  A=%s  B=%s' % (k[0], k[1], ra[k], rb[k]))
+        print('An unversioned record is not equal to a versioned one; it is unknown. Write the three values')
+        print('into the record (faster_whisper, ctranslate2, model_sha256) before comparing across boxes.')
+        return 14
+    if differ:
+        print('REFUSED (different installs): %d of %d row-editions were read by different instruments.'
+              % (len(differ), len(both)))
+        ta = {}; tb = {}
+        for k in differ:
+            ta[ra[k]] = ta.get(ra[k], 0) + 1; tb[rb[k]] = tb.get(rb[k], 0) + 1
+        for t, c in ta.items():
+            print('  %s: fw=%s ct2=%s model=%s on %d rows' % (os.path.basename(a), t[0], t[1], (t[2] or '')[:12], c))
+        for t, c in tb.items():
+            print('  %s: fw=%s ct2=%s model=%s on %d rows' % (os.path.basename(b), t[0], t[1], (t[2] or '')[:12], c))
+        print('Two installs are two instruments. The disagreement is about the readers, not the recitation,')
+        print('until one install re-reads both records.')
+        return 13
+    print('PASS: same install identity on all %d shared row-editions' % len(both))
+    return 0
+
 def main():
     av = sys.argv[1:]
     if not _selftest():
         return 3
+
+    if '--versions' in av:
+        paths = [a for a in av if a.endswith('.json')]
+        if '--sweep' in av or not paths:
+            paths = sorted(glob.glob(os.path.join('.', 'work', 'spans_*.json')))
+        return versions_mode(paths)
+    if '--require-version' in av:
+        paths = [a for a in av if a.endswith('.json')]
+        if '--sweep' in av or not paths:
+            paths = sorted(glob.glob(os.path.join('.', 'work', 'spans_*.json')))
+        return require_version_mode(paths)
+    if '--compare' in av:
+        i = av.index('--compare')
+        rest = [a for a in av[i + 1:] if a.endswith('.json')]
+        if len(rest) < 2:
+            print('FAIL: --compare needs two tables'); return 3
+        return compare_mode(rest[0], rest[1])
     if '--files' in av:
         def opt(name, default=None):
             if name not in av:
