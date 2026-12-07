@@ -961,7 +961,13 @@ def gate(repo):
         except Exception:
             continue
         for i, line in enumerate(src, 1):
-            if 'transcribe(' not in line or line.strip().startswith('#'):
+            if line.strip().startswith('#') or 'def transcribe(' in line:
+                continue
+            if '_re3.search' in line or 'transcribe(' not in line:
+                continue
+            # only a call to the MODEL counts: readcheck.transcribe is this tree's own wrapper and the
+            # wrapper is where the argument is decided
+            if not _re3.search(r'\.transcribe\s*\(', line):
                 continue
             m = _re3.search(r'vad_filter\s*=\s*(True|False)', line)
             calls.append((os.path.basename(f), i, m.group(1) if m else 'not passed (library default)'))
