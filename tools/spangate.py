@@ -114,6 +114,8 @@ def rows_of(doc):
                     yield name, ed, blk['read']
 
 
+BACKFILL = [0]
+
 def check(path):
     doc = json.load(open(path))
     shape, judge, prov, seen = [], [], [], 0
@@ -198,6 +200,17 @@ def _classify(path, require):
     if not isinstance(doc, dict):
         return 'error', 0, [], [], [], '%s is not a span table object' % path
     seen, shape, judge, prov = check(path)
+    if seen:
+        notok = 0
+        for r in doc.get('files') or []:
+            rd = r.get('read')
+            if not isinstance(rd, dict):
+                continue
+            for ed, b in rd.items():
+                if isinstance(b, dict) and (b.get('n') is not None) and not b.get('first_heard'):
+                    notok += 1
+        if notok:
+            BACKFILL[0] += notok
     if seen and not prov and not any(isinstance(r.get('instrument'), str) for r in (doc.get('files') or [])):
         pass
     nbool = _bool_reads(doc)
@@ -428,6 +441,7 @@ def main():
     files_shape = files_judge = files_both = 0
     n_shape = n_judge = n_prov = prov_files = 0
     prov_required = '--require-provenance' in av
+    firsttok_required = '--require-first-token' in av
     for p in args:
         total += 1
         status, seen, shape, judge, prov, why = _classify(p, require)
@@ -478,10 +492,15 @@ def main():
     print('%d files: %d pass, %d shape-only, %d judgement-only, %d both, %d no per-row read record, %d unreadable'
           % (total, passed, files_shape, files_judge, files_both, noread, errors))
     print('violations: %d shape (spelling), %d judgement (a decision missing)' % (n_shape, n_judge))
+    print('backfill: %d row-edition(s) carry a count but no first heard token, so the pair test cannot read them  [%s]'
+          % (BACKFILL[0], 'BLOCKING (--require-first-token)' if firsttok_required else 'tracked, not blocking'))
     print('provenance: %d row(s) in %d file(s) name no instrument or no transcript  [%s]'
           % (n_prov, prov_files, 'BLOCKING (--require-provenance)' if prov_required else 'reported, not blocking'))
     if errors:
         print('FAIL: %d file(s) could not be opened or parsed' % errors)
+        return 2
+    if firsttok_required and BACKFILL[0]:
+        print('FAIL: %d row-edition(s) carry a count but no first heard token' % BACKFILL[0])
         return 2
     if prov_required and n_prov:
         print('FAIL: %d row(s) carry a count with no named instrument or transcript' % n_prov)
