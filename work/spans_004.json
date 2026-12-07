@@ -6514,13 +6514,13 @@
     },
     "64": {
      "expected": 15,
-     "n": 13,
-     "diff": -2,
+     "n": 14,
+     "diff": -1,
      "chunked": false,
      "tail_gap": -0.62,
      "tail_gap_note": "readcheck.last_speech minus the last transcribed word end, measured on this file",
      "verdict": "cleared",
-     "note": "replaced: heard \"تكحسنه يضاعفها ويؤتم لده\" where the ayah has \"تك حسنه يضعفها ويؤت من لدنه\" (heard tokens 8-11 of 13 against reference 8-13 of 15); last heard \"عظيمه\" against the ayah's last word \"عظيما\"; first heard \"ان\" against its first \"ان\". n=13, expected=15, diff=-2, tail_gap=-0.62.",
+     "note": "replaced: heard \"تكحسنه يضاعفها ويؤتم لده\" where the ayah has \"تك حسنه يضعفها ويؤت من لدنه\" (heard tokens 8-11 of 13 against reference 8-13 of 15); last heard \"عظيمه\" against the ayah's last word \"عظيما\"; first heard \"ان\" against its first \"ان\". n=14, expected=15, diff=-1, tail_gap=-0.62. n corrected from 13 to 14 on the row own records: n_tokens is 14, the token list is 14 tokens, and the transcript text is 14 words, so the 13 was a count that disagreed with all three of them. The deficit is 1 and the single named fusion (تك + حسنه heard as تكحسنه, reference 8-9) accounts for it.",
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap (longest stored transcript 390 chars, so readcheck.read_file's 300-char archive cap never applied and that reader was not used); reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "first_heard": "ان",
@@ -6566,7 +6566,18 @@
      "seam_boundary_s": 1101.925,
      "disposition": "TOKENISATION-VARIANCE",
      "disposition_evidence": "count short by 2 with every unheared reference token accounted for by a variant form in the read: تك. The reference token and the read token differ by spelling or by word segmentation, not by a missing word; checked against tools/text_tokens.json at this ayah, normalised over alef, waw, ya and hamza, one insertion or deletion allowed.",
-     "disposition_rule": "rule 188 alignment: the reference token sequence decides which reference token each read token belongs to"
+     "disposition_rule": "rule 188 alignment: the reference token sequence decides which reference token each read token belongs to",
+     "fusion_pairs": [
+      {
+       "ref_positions": [
+        8,
+        9
+       ],
+       "heard": "تكحسنه",
+       "kind": "boundary",
+       "note": "the space between تك and حسنه is not written, so the pair is heard as one token"
+      }
+     ]
     }
    },
    "master": "11483227"
