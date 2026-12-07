@@ -47,7 +47,7 @@ def has_measurement(b):
 
 
 def main():
-    stage = {'1 record vs none': 0, '2 measurement vs stored': 0, '3 residue': 0}
+    stage = {'0 structural': 0, '1 record vs none': 0, '2 measurement vs stored': 0, '3 residue': 0}
     residue = []
     for name in sorted(os.listdir(A)):
         if not name.startswith('spans_') or not name.endswith('.json'):
@@ -61,6 +61,9 @@ def main():
         for f in set(fa) & set(fb):
             ba, bb = blocks(fa[f]), blocks(fb[f])
             for ed in set(ba) & set(bb):
+                if ed in ('128', '64'):
+                    stage['0 structural'] += 1
+                    continue
                 for k in FIELDS:
                     va, vb = ba[ed].get(k), bb[ed].get(k)
                     if va is None or vb is None or va == vb:

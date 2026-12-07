@@ -338,3 +338,17 @@ The masters are 48000 Hz from misrquran.gov.eg.
     because on a flagged row a silent failure shows up as a disagreement with the energy onset and
     the row stays flagged, while in the forward path it would produce thousands of heads that look
     clean and are not. A narrowing instrument is only safe where its input is already suspect.
+
+66. Editions agreeing rules out an encode fault and says nothing else; editions disagreeing convicts
+    the read. wA put the first half: the two editions are separate encodes of one span, so the same
+    recogniser on the same words fails the same way, and agreement is evidence that the AUDIO is the
+    same, not that the transcript is right. wJ put the second, from 013025: the 64k read ends "ولهم
+    سوء الدار أقدار" where the 128k read of the same span ends "ولهم سوء الدار وقدار". Two different
+    invented words at one seam from two encodes of one cut proves at least one read is wrong, and
+    where both candidates are invented it proves both. A reader who learns only the first half will
+    think edition comparison is useless; a reader who learns only the second will think agreement is
+    corroboration. The one place agreement does inform: 013001 and 014001 heads fail identically in
+    both editions, same scores and same heard text, and they are the muqatta'at false positives - a
+    spelled-out letter sequence is hard to read in any encode, while a loop does not fail identically
+    in two, as 013025 shows. This sits with the duration and frame-count rules because all three are
+    one error: a comparison whose two sides are not independent, read as corroboration.
