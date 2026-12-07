@@ -19,6 +19,14 @@ FIELDS = ['n', 'expected', 'diff', 'chunked', 'tail_gap', 'verdict', 'note']
 
 
 def rows_of(doc):
+    """Yield (file, edition, record) for every per-row read record in the table.
+
+    Three shapes are accepted, because three have been written:
+      row['read'][ed] / row[ed]['read']  a per-edition read block with a verdict
+      row['read_counts'][ed]             heard_words, expected_tokens, diff, chunked, tail_gap
+    A row with read_counts but no verdict is clean by implication when diff is 0:
+    demanding a verdict string nobody writes only teaches people to invent one.
+    """
     for r in doc.get('files') or []:
         name = r.get('file', '?')
         if isinstance(r.get('read'), dict) and 'verdict' in r['read']:
@@ -27,6 +35,27 @@ def rows_of(doc):
             for ed, rd in r['read'].items():
                 if isinstance(rd, dict):
                     yield name, ed, rd
+        elif isinstance(r.get('read_counts'), dict) or 'read_expected_tokens' in r:
+            adj = r.get('adjudication') if isinstance(r.get('adjudication'), dict) else {}
+            expected = r.get('read_expected_tokens')
+            blocks = r.get('read_counts') if isinstance(r.get('read_counts'), dict) else {}
+            if not blocks:
+                blocks = {'row': {}}
+            for ed, blk in blocks.items():
+                blk = blk if isinstance(blk, dict) else {}
+                diff = blk.get('diff')
+                verdict = blk.get('verdict') or adj.get('verdict')
+                if verdict is None and diff == 0:
+                    verdict = 'clean'
+                yield name, ed, {
+                    'n': blk.get('heard_words'),
+                    'expected': blk.get('expected_tokens', expected),
+                    'diff': diff,
+                    'chunked': blk.get('chunked'),
+                    'tail_gap': blk.get('tail_gap'),
+                    'verdict': verdict,
+                    'note': blk.get('note') or r.get('read_note') or '',
+                }
         else:
             for ed in ('128', '64'):
                 blk = r.get(ed)
@@ -43,6 +72,9 @@ def check(path):
         if missing:
             shape.append((name, ed, 'missing ' + ','.join(missing)))
         v = rd.get('verdict')
+        if diff_is_nonzero := (rd.get('diff') not in (0, None)):
+            if v is None:
+                judge.append((name, ed, 'non-zero diff %s with no verdict' % rd.get('diff')))
         if v is not None and v not in VERDICTS:
             judge.append((name, ed, 'verdict %r not one of the four' % (v,)))
         diff = rd.get('diff')
@@ -54,14 +86,125 @@ def check(path):
     return seen, shape, judge
 
 
+def _classify(path, require):
+    """Return (status, seen, shape, judge, why). status: pass/fail/noread/error."""
+    try:
+        doc = json.load(open(path))
+    except FileNotFoundError:
+        return 'error', 0, [], [], 'cannot open %s: no such file' % path
+    except Exception as e:
+        return 'error', 0, [], [], 'cannot parse %s: %s' % (path, e)
+    if not isinstance(doc, dict):
+        return 'error', 0, [], [], '%s is not a span table object' % path
+    seen, shape, judge = check(path)
+    covered = len({n for n, _e, _r in rows_of(doc)})
+    if seen == 0:
+        return 'noread', 0, shape, judge, 'no per-row read record (0 rows read)'
+    fc = doc.get('file_count')
+    nfiles = fc if isinstance(fc, int) else (len(doc['files']) if isinstance(doc.get('files'), list) else None)
+    if nfiles is not None and covered != nfiles:
+        return 'noread', covered, shape, judge, '%d of %d file(s) carry a read record' % (covered, nfiles)
+    return ('fail' if (shape or judge) else 'pass'), seen, shape, judge, ''
+
+
+def _selftest():
+    """Four cases, run on every invocation: missing, zero rows, short rows, good table."""
+    import tempfile
+    d = tempfile.mkdtemp()
+    good_row = {'file': '000000.mp3', 'read': {'128': dict(n=4, expected=4, diff=0, chunked=False,
+                tail_gap=0.1, verdict='clean', note='')}}
+    cases = []
+    cases.append(('missing file', os.path.join(d, 'nope.json'), 'error'))
+    cases.append(('zero rows', os.path.join(d, 'zero.json'), 'noread'))
+    short = os.path.join(d, 'short.json')
+    json.dump({'files': [good_row, {'file': '000001.mp3', 'read': {'128': {'expected': 4, 'verdict': 'clean'}}}]},
+              open(short, 'w'))
+    cases.append(('short rows', short, 'fail'))
+    good = os.path.join(d, 'good.json')
+    json.dump({'file_count': 1, 'files': [good_row]}, open(good, 'w'))
+    cases.append(('good table', good, 'pass'))
+    zero = os.path.join(d, 'zero.json')
+    json.dump({'files': []}, open(zero, 'w'))
+    bad = []
+    for label, path, want in cases:
+        got = _classify(path, True)[0]
+        if got != want:
+            bad.append('%s: wanted %s got %s' % (label, want, got))
+    if bad:
+        print('SELF-TEST FAILED - the gate cannot be trusted: ' + '; '.join(bad))
+        return False
+    print('SELF-TEST ok (4 cases: missing file, zero rows, short rows, good table)')
+    return True
+
+
 def main():
-    if '--ledger' in sys.argv[1:]:
-        av = sys.argv[1:]
+    av = sys.argv[1:]
+    if '--ledger' in av:
         def opt(name, default=None):
-            return av[av.index(name) + 1] if name in av else default
-        return ledger_mode(opt('--ledger'), opt('--repo', '.'), opt('--tree', 'HEAD'))
-    args = [a for a in sys.argv[1:] if a != '--require-reads']
-    require = '--require-reads' in sys.argv[1:]
+            if name not in av:
+                return default
+            k = av.index(name) + 1
+            if k >= len(av) or av[k].startswith('-'):
+                return default
+            return av[k]
+        lp = opt('--ledger')
+        if lp is None or lp.startswith('-'):
+            lp = 'work/sweep_ledger.json'
+        return ledger_mode(lp, opt('--repo', '.'), opt('--tree', 'HEAD'))
+    require = '--require-reads' in av
+    if not _selftest():
+        return 3
+    args = [a for a in av if a != '--require-reads']
+    if not args:
+        print('usage: spangate.py WORK/spans_NNN.json [...] [--require-reads]')
+        print('       spangate.py --ledger [work/sweep_ledger.json] [--repo .] [--tree SHA]')
+        return 3
+    total = passed = noread = errors = 0
+    files_shape = files_judge = files_both = 0
+    n_shape = n_judge = 0
+    for p in args:
+        total += 1
+        status, seen, shape, judge, why = _classify(p, require)
+        base = os.path.basename(p)
+        if status == 'error':
+            errors += 1
+            print('ERROR     %s  %s' % (base, why))
+            continue
+        if status == 'noread':
+            noread += 1
+            print('NO-READ   %s  %s' % (base, why))
+            continue
+        if status == 'pass':
+            passed += 1
+            print('PASS      %s  %d read(s)' % (base, seen))
+            continue
+        if shape and judge:
+            files_both += 1
+        elif shape:
+            files_shape += 1
+        else:
+            files_judge += 1
+        n_shape += len(shape)
+        n_judge += len(judge)
+        print('FAIL      %s  shape %d  judgement %d' % (base, len(shape), len(judge)))
+        for name, ed, why2 in shape[:3]:
+            print('            SHAPE     %s [%s] %s' % (name, ed, why2))
+        for name, ed, why2 in judge[:3]:
+            print('            JUDGEMENT %s [%s] %s' % (name, ed, why2))
+        if len(shape) > 3 or len(judge) > 3:
+            print('            ... %d shape, %d judgement in total' % (len(shape), len(judge)))
+    print('')
+    print('%d files: %d pass, %d shape-only, %d judgement-only, %d both, %d no per-row read record, %d unreadable'
+          % (total, passed, files_shape, files_judge, files_both, noread, errors))
+    print('violations: %d shape (spelling), %d judgement (a decision missing)' % (n_shape, n_judge))
+    if errors:
+        print('FAIL: %d file(s) could not be opened or parsed' % errors)
+        return 2
+    if require and noread:
+        print('FAIL: %d file(s) carry no usable per-row read record, and --require-reads was given' % noread)
+        return 2
+    return 1 if (files_shape or files_judge or files_both) else 0
+
 
 # ---------------------------------------------------------------- sweep ledger
 # A sweep is a fact in the tree, not a claim in a message. An entry is good only for
