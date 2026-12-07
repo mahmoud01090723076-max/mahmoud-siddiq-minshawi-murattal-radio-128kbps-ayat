@@ -850,3 +850,10 @@ Read this before writing a table.
     051867f1 and deletes the letter instead of converting it, and a block graded against it is not a
     measurement. Every row records the sha256 of the reference beside its decode setting, and a grader checks
     the hash before it grades a row, not after.
+
+129. Two screens, two classes, and neither replaces the other. The duration screen catches a lost span: a file
+    too short for its ayah's tokens, as 007092 is at 9.6 s for an ayah that needs 19.6. The seam test catches a
+    moved or missing word: the word absent here and present at the head of the next file, allowing that head to
+    be a recognised split of its own first word. A reader who runs only the seam test will clear 007092, because
+    ten seconds of audio are absent from both files and there is nothing at the neighbour's head to find; a
+    reader who runs only durations will clear every wrong word. Run both before a row is called sound.
