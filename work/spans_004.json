@@ -18517,7 +18517,12 @@
        }
       ],
       "note": "the whole-file pass ends its first segment at 16.00 s and starts its second at 30.00 s; that stretch carries speech louder than either control window, and a window at 18-38 s hears the clause the whole-file pass dropped"
-     }
+     },
+     "window_s": [
+      16.0,
+      30.0
+     ],
+     "windowed_read": "a window at 18-38 s hears the whole ayah in order, including the second ولأامرنهم فليغيرن خلق الله, so the clause is in the audio and the whole-file pass dropped it; the 20 s / 2 s chunked pass over the whole file stitches 21 of 21 tokens"
     },
     "64": {
      "expected": 21,
