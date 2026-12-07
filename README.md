@@ -842,7 +842,9 @@ Read this before writing a table.
 
 116. Complete means one line: 6,348 (surah, ayah) pairs = 6,236 ayahs + 112 basmala rows, every ayah
     appears exactly once across every table, and no pair appears twice. A part is closed when every one
-    of its ayahs has a row and both editions carry a positive verdict; the tree's closed count is 42.
+    of its ayahs has a row and both editions carry a positive verdict; the tree's closed count was 42 when this
+    was written and is 44 as of 06:23, when part 23 closed after 023092 and 023105 stopped being stamps and
+    carried their own reads. A number in a rule goes stale like any other, so a rule that quotes one says when.
     Anyone can check the whole of it in one gate run, and that is the point of stating it this way.
 117. After a field-loss hold, rebuild the branch by taking main's copy of each table and re-applying only
     your own rows. Do not rebase: a rebase replays your body over main's and the merge then has to choose
