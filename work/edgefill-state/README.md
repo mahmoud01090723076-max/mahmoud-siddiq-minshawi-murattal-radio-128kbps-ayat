@@ -151,9 +151,16 @@ reports 10 downward movements and names them (022018 first edge both editions ex
 below-threshold, 043053 at 64k last edge containment to below-threshold).
 
 So where the regrade differs, it claims improvement, not agreement. What that leaves unmeasured is
-agreement itself, and the only agreement measurement in the tree is agree.py comparing two independent
-graders - which reports zero rows because it is unexercised on this spans layout. A tree that says
-"0 downward" while its only cross-grader check reports nothing has measured one of the two claims.
+agreement itself, and where that measurement exists matters by tree. On the Mansour tree (S6's, surah
+files) agree.py now exits 2 with "nothing compared - NOT a pass" when it compares nothing, and a
+companion work/tools/agree_reads.py compares graders against the rows that tree actually stores, the
+whole-file reads under work/<READSRC>/<ED>/ with expected words from the reference: its clean run is 9
+read files and 18 edge comparisons with 0 mismatches, and --inject breaks one of the graders rather than
+the heard word - the only form that proves anything - printing MISMATCH on 018001 and exiting 1. That is a
+sample, not the fleet. On this tree (Minshawi parts) there is no cross-grader agreement measurement at
+all. So the sentence this README can support is: improvement is measured here, agreement is measured on
+18 comparisons in the Mansour tree, and neither tree may claim agreement where no second grader has been
+compared.
 
 ## A count derived from prose is a count of prose
 The cleared population of the seven other-lane tables is 153 row-editions: spans_022 52,
@@ -167,3 +174,9 @@ A row whose edge passes only on the letter names of a muqatta'at opening is mark
 read_counts block, and its note says the pass rests on rule 152. spans_040 has two such row-editions
 (040001 both editions), so its clean total is 129 on the ordinary ladder plus 2 on rule 152, not 131
 flat.
+
+## Which tree a row belongs to
+Every row, table and count in this README is the Minshawi murattal (parts 39-47 here, cut from the part
+files p45-p51). The Mansour tree's files are spans_NNN over surahs and are S6's and w13's. Two trees
+number their files spans_NNN, so a number written without its tree is the same failure as a number
+written without its instrument.
