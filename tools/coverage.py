@@ -186,11 +186,9 @@ def closed_set(repo, rows, mp, counts):
             for ed in ('128', '64'):
                 blk = b.get(ed)
                 if isinstance(blk, dict) and blk.get('verdict') in GOOD:
-                    cnt = blk.get('n') if blk.get('n') is not None else blk.get('heard_words')
-                    tok = (blk.get('expected') if blk.get('expected') is not None else blk.get('expected_tokens')) \
-                        or blk.get('transcript') or blk.get('first_heard') or blk.get('counted')
-                    inst = blk.get('instrument') or blk.get('counted_by') or blk.get('reader')
-                    if cnt is None or not tok or not inst:
+                    # a positive verdict with nothing behind it, or one stamped from the edition block, is
+                    # not a read: the closed test refuses both, so a part cannot close on a stamp at all
+                    if is_hollow(blk) or stamp_reason(blk):
                         ok = False
                         break
             if not ok:
@@ -891,8 +889,9 @@ def main():
     st_tot = collections.Counter()
     for p, c in pst.items():
         st_tot['128'] += c['128']; st_tot['64'] += c['64']
-    print('closed parts with stamped row-editions: %d of %d (parts %s; %d stamped row-editions = %d at 128 + %d at 64)'
-          % (len(pst), len(closed), sorted(pst), st_tot['128'] + st_tot['64'], st_tot['128'], st_tot['64']))
+    print('closed parts with stamped row-editions: %d of %d (parts %s) - the closed test itself refuses a '
+          'stamped row-edition, so this is structural, not a reported number'
+          % (len(pst), len(closed), sorted(pst)))
     print('closed: %s' % closed)
     print('ayahs: map wants %d, %d present as rows, %d with no row' % (tot['want'], tot['present'], tot['want'] - tot['present']))
     print('rows with no audio file in this repo: %d (parts %s) - a row is not an ayah until its file exists'
