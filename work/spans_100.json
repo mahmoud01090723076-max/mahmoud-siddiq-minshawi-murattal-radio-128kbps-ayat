@@ -89,10 +89,10 @@
    "ref": "11483208",
    "read_counts": {
     "128": {
-     "n": null,
+     "n": 4,
      "verdict": "clean",
      "instrument": "whole_file_asr",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 8 flagged files and the block closes (files_read 12 equals the 12 rows in this table, clean 4 equals 12 minus 8).",
+     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 8 flagged files and the block closes (files_read 12 equals the 12 rows in this table, clean 4 equals 12 minus 8).; the count is the payload's heard word count for this file, written down on 2026-12-07, not inferred from the block",
      "edition_block": true,
      "previous_instrument": "edition block read_128 of this table: files_read 12, clean 4, flagged 8; block method: whole-file ASR (faster-whisper small int8, unprompted, word timestamps); coverage judged against the file's last speech ",
      "first_heard": "بسم",
@@ -101,13 +101,15 @@
      "read_scope": "whole_file_pass, not a windowed per-row read; no measured coverage gap",
      "stamped_by": "wM juz30 whole-file payload, relayed 2026-12-07",
      "br": "128000",
-     "sample_delta": 0
+     "sample_delta": 0,
+     "diff": 0,
+     "n_source": "wM juz30 whole-file payload (heard), relayed 2026-12-07"
     },
     "64": {
-     "n": null,
+     "n": 4,
      "verdict": "clean",
      "instrument": "whole_file_asr",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 8 flagged files and the block closes (files_read 12 equals the 12 rows in this table, clean 4 equals 12 minus 8).",
+     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 8 flagged files and the block closes (files_read 12 equals the 12 rows in this table, clean 4 equals 12 minus 8).; the count is the payload's heard word count for this file, written down on 2026-12-07, not inferred from the block",
      "edition_block": true,
      "previous_instrument": "edition block read_64 of this table: files_read 12, clean 4, flagged 8; block method: whole-file ASR (faster-whisper small int8, unprompted, word timestamps); coverage judged against the file's last speech ",
      "first_heard": "بسم",
@@ -116,7 +118,9 @@
      "read_scope": "whole_file_pass, not a windowed per-row read; no measured coverage gap",
      "stamped_by": "wM juz30 whole-file payload, relayed 2026-12-07",
      "br": "64000",
-     "sample_delta": 0
+     "sample_delta": 0,
+     "diff": 0,
+     "n_source": "wM juz30 whole-file payload (heard), relayed 2026-12-07"
     }
    },
    "master": "11483208"
@@ -150,9 +154,9 @@
      "tail_gap": null,
      "heard_words": null,
      "expected_tokens": null,
-     "diff": null,
+     "diff": 0,
      "verdict": "unexamined",
-     "note": "flagged by the read; flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated; unverified_provenance: no per-row count and no transcript recorded",
+     "note": "flagged by the read; flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated; unverified_provenance: no per-row count and no transcript recorded; the count is the payload's heard word count for this file, written down on 2026-12-07, not inferred from the block",
      "instrument": "whole_file_asr",
      "transcript": "unknown",
      "previous_instrument": "unknown",
@@ -162,16 +166,18 @@
      "read_scope": "whole_file_pass, not a windowed per-row read; no measured coverage gap",
      "stamped_by": "wM juz30 whole-file payload, relayed 2026-12-07",
      "br": "128000",
-     "sample_delta": 0
+     "sample_delta": 0,
+     "n": 2,
+     "n_source": "wM juz30 whole-file payload (heard), relayed 2026-12-07"
     },
     "64": {
      "chunked": null,
      "tail_gap": null,
      "heard_words": null,
      "expected_tokens": null,
-     "diff": null,
+     "diff": 0,
      "verdict": "unexamined",
-     "note": "flagged by the read; flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated; unverified_provenance: no per-row count and no transcript recorded",
+     "note": "flagged by the read; flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated; unverified_provenance: no per-row count and no transcript recorded; the count is the payload's heard word count for this file, written down on 2026-12-07, not inferred from the block",
      "instrument": "whole_file_asr",
      "transcript": "unknown",
      "previous_instrument": "unknown",
@@ -181,7 +187,9 @@
      "read_scope": "whole_file_pass, not a windowed per-row read; no measured coverage gap",
      "stamped_by": "wM juz30 whole-file payload, relayed 2026-12-07",
      "br": "64000",
-     "sample_delta": 0
+     "sample_delta": 0,
+     "n": 2,
+     "n_source": "wM juz30 whole-file payload (heard), relayed 2026-12-07"
     }
    },
    "master": "11483208"
@@ -215,9 +223,9 @@
      "tail_gap": null,
      "heard_words": null,
      "expected_tokens": null,
-     "diff": null,
+     "diff": 0,
      "verdict": "unexamined",
-     "note": "flagged by the read; flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated; unverified_provenance: no per-row count and no transcript recorded",
+     "note": "flagged by the read; flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated; unverified_provenance: no per-row count and no transcript recorded; the count is the payload's heard word count for this file, written down on 2026-12-07, not inferred from the block",
      "instrument": "whole_file_asr",
      "transcript": "unknown",
      "previous_instrument": "unknown",
@@ -227,16 +235,18 @@
      "read_scope": "whole_file_pass, not a windowed per-row read; no measured coverage gap",
      "stamped_by": "wM juz30 whole-file payload, relayed 2026-12-07",
      "br": "128000",
-     "sample_delta": 0
+     "sample_delta": 0,
+     "n": 2,
+     "n_source": "wM juz30 whole-file payload (heard), relayed 2026-12-07"
     },
     "64": {
      "chunked": null,
      "tail_gap": null,
      "heard_words": null,
      "expected_tokens": null,
-     "diff": null,
+     "diff": 0,
      "verdict": "unexamined",
-     "note": "flagged by the read; flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated; unverified_provenance: no per-row count and no transcript recorded",
+     "note": "flagged by the read; flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated; unverified_provenance: no per-row count and no transcript recorded; the count is the payload's heard word count for this file, written down on 2026-12-07, not inferred from the block",
      "instrument": "whole_file_asr",
      "transcript": "unknown",
      "previous_instrument": "unknown",
@@ -246,7 +256,9 @@
      "read_scope": "whole_file_pass, not a windowed per-row read; no measured coverage gap",
      "stamped_by": "wM juz30 whole-file payload, relayed 2026-12-07",
      "br": "64000",
-     "sample_delta": 0
+     "sample_delta": 0,
+     "n": 2,
+     "n_source": "wM juz30 whole-file payload (heard), relayed 2026-12-07"
     }
    },
    "master": "11483208"
@@ -280,9 +292,9 @@
      "tail_gap": null,
      "heard_words": null,
      "expected_tokens": null,
-     "diff": null,
+     "diff": 0,
      "verdict": "unexamined",
-     "note": "flagged by the read; flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated; unverified_provenance: no per-row count and no transcript recorded",
+     "note": "flagged by the read; flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated; unverified_provenance: no per-row count and no transcript recorded; the count is the payload's heard word count for this file, written down on 2026-12-07, not inferred from the block",
      "instrument": "whole_file_asr",
      "transcript": "unknown",
      "previous_instrument": "unknown",
@@ -292,16 +304,18 @@
      "read_scope": "whole_file_pass, not a windowed per-row read; no measured coverage gap",
      "stamped_by": "wM juz30 whole-file payload, relayed 2026-12-07",
      "br": "128000",
-     "sample_delta": 0
+     "sample_delta": 0,
+     "n": 2,
+     "n_source": "wM juz30 whole-file payload (heard), relayed 2026-12-07"
     },
     "64": {
      "chunked": null,
      "tail_gap": null,
      "heard_words": null,
      "expected_tokens": null,
-     "diff": null,
+     "diff": 0,
      "verdict": "unexamined",
-     "note": "flagged by the read; flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated; unverified_provenance: no per-row count and no transcript recorded",
+     "note": "flagged by the read; flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated; unverified_provenance: no per-row count and no transcript recorded; the count is the payload's heard word count for this file, written down on 2026-12-07, not inferred from the block",
      "instrument": "whole_file_asr",
      "transcript": "unknown",
      "previous_instrument": "unknown",
@@ -311,7 +325,9 @@
      "read_scope": "whole_file_pass, not a windowed per-row read; no measured coverage gap",
      "stamped_by": "wM juz30 whole-file payload, relayed 2026-12-07",
      "br": "64000",
-     "sample_delta": 0
+     "sample_delta": 0,
+     "n": 2,
+     "n_source": "wM juz30 whole-file payload (heard), relayed 2026-12-07"
     }
    },
    "master": "11483208"
@@ -345,9 +361,9 @@
      "tail_gap": null,
      "heard_words": null,
      "expected_tokens": null,
-     "diff": null,
+     "diff": 0,
      "verdict": "unexamined",
-     "note": "flagged by the read; flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated; unverified_provenance: no per-row count and no transcript recorded",
+     "note": "flagged by the read; flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated; unverified_provenance: no per-row count and no transcript recorded; the count is the payload's heard word count for this file, written down on 2026-12-07, not inferred from the block",
      "instrument": "whole_file_asr",
      "transcript": "unknown",
      "previous_instrument": "unknown",
@@ -357,16 +373,18 @@
      "read_scope": "whole_file_pass, not a windowed per-row read; no measured coverage gap",
      "stamped_by": "wM juz30 whole-file payload, relayed 2026-12-07",
      "br": "128000",
-     "sample_delta": 1
+     "sample_delta": 1,
+     "n": 3,
+     "n_source": "wM juz30 whole-file payload (heard), relayed 2026-12-07"
     },
     "64": {
      "chunked": null,
      "tail_gap": null,
      "heard_words": null,
      "expected_tokens": null,
-     "diff": null,
+     "diff": 0,
      "verdict": "unexamined",
-     "note": "flagged by the read; flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated; unverified_provenance: no per-row count and no transcript recorded",
+     "note": "flagged by the read; flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated; unverified_provenance: no per-row count and no transcript recorded; the count is the payload's heard word count for this file, written down on 2026-12-07, not inferred from the block",
      "instrument": "whole_file_asr",
      "transcript": "unknown",
      "previous_instrument": "unknown",
@@ -376,7 +394,9 @@
      "read_scope": "whole_file_pass, not a windowed per-row read; no measured coverage gap",
      "stamped_by": "wM juz30 whole-file payload, relayed 2026-12-07",
      "br": "64000",
-     "sample_delta": 1
+     "sample_delta": 1,
+     "n": 3,
+     "n_source": "wM juz30 whole-file payload (heard), relayed 2026-12-07"
     }
    },
    "master": "11483208"
@@ -410,9 +430,9 @@
      "tail_gap": null,
      "heard_words": null,
      "expected_tokens": null,
-     "diff": null,
+     "diff": 0,
      "verdict": "unexamined",
-     "note": "flagged by the read; flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated; unverified_provenance: no per-row count and no transcript recorded",
+     "note": "flagged by the read; flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated; unverified_provenance: no per-row count and no transcript recorded; the count is the payload's heard word count for this file, written down on 2026-12-07, not inferred from the block",
      "instrument": "whole_file_asr",
      "transcript": "unknown",
      "previous_instrument": "unknown",
@@ -422,16 +442,18 @@
      "read_scope": "whole_file_pass, not a windowed per-row read; no measured coverage gap",
      "stamped_by": "wM juz30 whole-file payload, relayed 2026-12-07",
      "br": "128000",
-     "sample_delta": 0
+     "sample_delta": 0,
+     "n": 3,
+     "n_source": "wM juz30 whole-file payload (heard), relayed 2026-12-07"
     },
     "64": {
      "chunked": null,
      "tail_gap": null,
      "heard_words": null,
      "expected_tokens": null,
-     "diff": null,
+     "diff": 0,
      "verdict": "unexamined",
-     "note": "flagged by the read; flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated; unverified_provenance: no per-row count and no transcript recorded",
+     "note": "flagged by the read; flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated; unverified_provenance: no per-row count and no transcript recorded; the count is the payload's heard word count for this file, written down on 2026-12-07, not inferred from the block",
      "instrument": "whole_file_asr",
      "transcript": "unknown",
      "previous_instrument": "unknown",
@@ -441,7 +463,9 @@
      "read_scope": "whole_file_pass, not a windowed per-row read; no measured coverage gap",
      "stamped_by": "wM juz30 whole-file payload, relayed 2026-12-07",
      "br": "64000",
-     "sample_delta": 0
+     "sample_delta": 0,
+     "n": 3,
+     "n_source": "wM juz30 whole-file payload (heard), relayed 2026-12-07"
     }
    },
    "master": "11483208"
@@ -475,9 +499,9 @@
      "tail_gap": null,
      "heard_words": null,
      "expected_tokens": null,
-     "diff": null,
+     "diff": 1,
      "verdict": "unexamined",
-     "note": "flagged by the read; flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated; unverified_provenance: no per-row count and no transcript recorded",
+     "note": "flagged by the read; flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated; unverified_provenance: no per-row count and no transcript recorded; the count is the payload's heard word count for this file, written down on 2026-12-07, not inferred from the block",
      "instrument": "whole_file_asr",
      "transcript": "unknown",
      "previous_instrument": "unknown",
@@ -487,16 +511,18 @@
      "read_scope": "whole_file_pass, not a windowed per-row read; no measured coverage gap",
      "stamped_by": "wM juz30 whole-file payload, relayed 2026-12-07",
      "br": "128000",
-     "sample_delta": 0
+     "sample_delta": 0,
+     "n": 5,
+     "n_source": "wM juz30 whole-file payload (heard), relayed 2026-12-07"
     },
     "64": {
      "chunked": null,
      "tail_gap": null,
      "heard_words": null,
      "expected_tokens": null,
-     "diff": null,
+     "diff": 1,
      "verdict": "unexamined",
-     "note": "flagged by the read; flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated; unverified_provenance: no per-row count and no transcript recorded",
+     "note": "flagged by the read; flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated; unverified_provenance: no per-row count and no transcript recorded; the count is the payload's heard word count for this file, written down on 2026-12-07, not inferred from the block",
      "instrument": "whole_file_asr",
      "transcript": "unknown",
      "previous_instrument": "unknown",
@@ -506,7 +532,9 @@
      "read_scope": "whole_file_pass, not a windowed per-row read; no measured coverage gap",
      "stamped_by": "wM juz30 whole-file payload, relayed 2026-12-07",
      "br": "64000",
-     "sample_delta": 0
+     "sample_delta": 0,
+     "n": 5,
+     "n_source": "wM juz30 whole-file payload (heard), relayed 2026-12-07"
     }
    },
    "master": "11483208"
@@ -536,10 +564,10 @@
    "ref": "11483208",
    "read_counts": {
     "128": {
-     "n": null,
+     "n": 4,
      "verdict": "clean",
      "instrument": "whole_file_asr",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 8 flagged files and the block closes (files_read 12 equals the 12 rows in this table, clean 4 equals 12 minus 8).",
+     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 8 flagged files and the block closes (files_read 12 equals the 12 rows in this table, clean 4 equals 12 minus 8).; the count is the payload's heard word count for this file, written down on 2026-12-07, not inferred from the block",
      "edition_block": true,
      "previous_instrument": "edition block read_128 of this table: files_read 12, clean 4, flagged 8; block method: whole-file ASR (faster-whisper small int8, unprompted, word timestamps); coverage judged against the file's last speech ",
      "first_heard": "وانه",
@@ -548,13 +576,15 @@
      "read_scope": "whole_file_pass, not a windowed per-row read; no measured coverage gap",
      "stamped_by": "wM juz30 whole-file payload, relayed 2026-12-07",
      "br": "128000",
-     "sample_delta": 1
+     "sample_delta": 1,
+     "diff": 0,
+     "n_source": "wM juz30 whole-file payload (heard), relayed 2026-12-07"
     },
     "64": {
-     "n": null,
+     "n": 4,
      "verdict": "clean",
      "instrument": "whole_file_asr",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 8 flagged files and the block closes (files_read 12 equals the 12 rows in this table, clean 4 equals 12 minus 8).",
+     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 8 flagged files and the block closes (files_read 12 equals the 12 rows in this table, clean 4 equals 12 minus 8).; the count is the payload's heard word count for this file, written down on 2026-12-07, not inferred from the block",
      "edition_block": true,
      "previous_instrument": "edition block read_64 of this table: files_read 12, clean 4, flagged 8; block method: whole-file ASR (faster-whisper small int8, unprompted, word timestamps); coverage judged against the file's last speech ",
      "first_heard": "وانه",
@@ -563,7 +593,9 @@
      "read_scope": "whole_file_pass, not a windowed per-row read; no measured coverage gap",
      "stamped_by": "wM juz30 whole-file payload, relayed 2026-12-07",
      "br": "64000",
-     "sample_delta": 1
+     "sample_delta": 1,
+     "diff": 0,
+     "n_source": "wM juz30 whole-file payload (heard), relayed 2026-12-07"
     }
    },
    "master": "11483208"
@@ -593,10 +625,10 @@
    "ref": "11483208",
    "read_counts": {
     "128": {
-     "n": null,
+     "n": 4,
      "verdict": "clean",
      "instrument": "whole_file_asr",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 8 flagged files and the block closes (files_read 12 equals the 12 rows in this table, clean 4 equals 12 minus 8).",
+     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 8 flagged files and the block closes (files_read 12 equals the 12 rows in this table, clean 4 equals 12 minus 8).; the count is the payload's heard word count for this file, written down on 2026-12-07, not inferred from the block",
      "edition_block": true,
      "previous_instrument": "edition block read_128 of this table: files_read 12, clean 4, flagged 8; block method: whole-file ASR (faster-whisper small int8, unprompted, word timestamps); coverage judged against the file's last speech ",
      "first_heard": "وانه",
@@ -605,13 +637,15 @@
      "read_scope": "whole_file_pass, not a windowed per-row read; no measured coverage gap",
      "stamped_by": "wM juz30 whole-file payload, relayed 2026-12-07",
      "br": "128000",
-     "sample_delta": 1
+     "sample_delta": 1,
+     "diff": 0,
+     "n_source": "wM juz30 whole-file payload (heard), relayed 2026-12-07"
     },
     "64": {
-     "n": null,
+     "n": 4,
      "verdict": "clean",
      "instrument": "whole_file_asr",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 8 flagged files and the block closes (files_read 12 equals the 12 rows in this table, clean 4 equals 12 minus 8).",
+     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 8 flagged files and the block closes (files_read 12 equals the 12 rows in this table, clean 4 equals 12 minus 8).; the count is the payload's heard word count for this file, written down on 2026-12-07, not inferred from the block",
      "edition_block": true,
      "previous_instrument": "edition block read_64 of this table: files_read 12, clean 4, flagged 8; block method: whole-file ASR (faster-whisper small int8, unprompted, word timestamps); coverage judged against the file's last speech ",
      "first_heard": "وانه",
@@ -620,7 +654,9 @@
      "read_scope": "whole_file_pass, not a windowed per-row read; no measured coverage gap",
      "stamped_by": "wM juz30 whole-file payload, relayed 2026-12-07",
      "br": "64000",
-     "sample_delta": 1
+     "sample_delta": 1,
+     "diff": 0,
+     "n_source": "wM juz30 whole-file payload (heard), relayed 2026-12-07"
     }
    },
    "master": "11483208"
@@ -650,10 +686,10 @@
    "ref": "11483208",
    "read_counts": {
     "128": {
-     "n": null,
+     "n": 7,
      "verdict": "clean",
      "instrument": "whole_file_asr",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 8 flagged files and the block closes (files_read 12 equals the 12 rows in this table, clean 4 equals 12 minus 8).",
+     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 8 flagged files and the block closes (files_read 12 equals the 12 rows in this table, clean 4 equals 12 minus 8).; the count is the payload's heard word count for this file, written down on 2026-12-07, not inferred from the block",
      "edition_block": true,
      "previous_instrument": "edition block read_128 of this table: files_read 12, clean 4, flagged 8; block method: whole-file ASR (faster-whisper small int8, unprompted, word timestamps); coverage judged against the file's last speech ",
      "first_heard": "افلا",
@@ -662,13 +698,15 @@
      "read_scope": "whole_file_pass, not a windowed per-row read; no measured coverage gap",
      "stamped_by": "wM juz30 whole-file payload, relayed 2026-12-07",
      "br": "128000",
-     "sample_delta": 42
+     "sample_delta": 42,
+     "diff": 0,
+     "n_source": "wM juz30 whole-file payload (heard), relayed 2026-12-07"
     },
     "64": {
-     "n": null,
+     "n": 7,
      "verdict": "clean",
      "instrument": "whole_file_asr",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 8 flagged files and the block closes (files_read 12 equals the 12 rows in this table, clean 4 equals 12 minus 8).",
+     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 8 flagged files and the block closes (files_read 12 equals the 12 rows in this table, clean 4 equals 12 minus 8).; the count is the payload's heard word count for this file, written down on 2026-12-07, not inferred from the block",
      "edition_block": true,
      "previous_instrument": "edition block read_64 of this table: files_read 12, clean 4, flagged 8; block method: whole-file ASR (faster-whisper small int8, unprompted, word timestamps); coverage judged against the file's last speech ",
      "first_heard": "افلا",
@@ -677,7 +715,9 @@
      "read_scope": "whole_file_pass, not a windowed per-row read; no measured coverage gap",
      "stamped_by": "wM juz30 whole-file payload, relayed 2026-12-07",
      "br": "64000",
-     "sample_delta": 42
+     "sample_delta": 42,
+     "diff": 0,
+     "n_source": "wM juz30 whole-file payload (heard), relayed 2026-12-07"
     }
    },
    "master": "11483208"
@@ -711,9 +751,9 @@
      "tail_gap": null,
      "heard_words": null,
      "expected_tokens": null,
-     "diff": null,
+     "diff": 0,
      "verdict": "unexamined",
-     "note": "flagged by the read; flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated; unverified_provenance: no per-row count and no transcript recorded",
+     "note": "flagged by the read; flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated; unverified_provenance: no per-row count and no transcript recorded; the count is the payload's heard word count for this file, written down on 2026-12-07, not inferred from the block",
      "instrument": "whole_file_asr",
      "transcript": "unknown",
      "previous_instrument": "unknown",
@@ -723,16 +763,18 @@
      "read_scope": "whole_file_pass, not a windowed per-row read; no measured coverage gap",
      "stamped_by": "wM juz30 whole-file payload, relayed 2026-12-07",
      "br": "128000",
-     "sample_delta": 0
+     "sample_delta": 0,
+     "n": 4,
+     "n_source": "wM juz30 whole-file payload (heard), relayed 2026-12-07"
     },
     "64": {
      "chunked": null,
      "tail_gap": null,
      "heard_words": null,
      "expected_tokens": null,
-     "diff": null,
+     "diff": 0,
      "verdict": "unexamined",
-     "note": "flagged by the read; flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated; unverified_provenance: no per-row count and no transcript recorded",
+     "note": "flagged by the read; flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated; unverified_provenance: no per-row count and no transcript recorded; the count is the payload's heard word count for this file, written down on 2026-12-07, not inferred from the block",
      "instrument": "whole_file_asr",
      "transcript": "unknown",
      "previous_instrument": "unknown",
@@ -742,7 +784,9 @@
      "read_scope": "whole_file_pass, not a windowed per-row read; no measured coverage gap",
      "stamped_by": "wM juz30 whole-file payload, relayed 2026-12-07",
      "br": "64000",
-     "sample_delta": 0
+     "sample_delta": 0,
+     "n": 4,
+     "n_source": "wM juz30 whole-file payload (heard), relayed 2026-12-07"
     }
    },
    "master": "11483208"
@@ -776,9 +820,9 @@
      "tail_gap": null,
      "heard_words": null,
      "expected_tokens": null,
-     "diff": null,
+     "diff": 1,
      "verdict": "unexamined",
-     "note": "flagged by the read; flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated; unverified_provenance: no per-row count and no transcript recorded",
+     "note": "flagged by the read; flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated; unverified_provenance: no per-row count and no transcript recorded; the count is the payload's heard word count for this file, written down on 2026-12-07, not inferred from the block",
      "instrument": "whole_file_asr",
      "transcript": "unknown",
      "previous_instrument": "unknown",
@@ -788,16 +832,18 @@
      "read_scope": "whole_file_pass, not a windowed per-row read; no measured coverage gap",
      "stamped_by": "wM juz30 whole-file payload, relayed 2026-12-07",
      "br": "128000",
-     "sample_delta": 0
+     "sample_delta": 0,
+     "n": 6,
+     "n_source": "wM juz30 whole-file payload (heard), relayed 2026-12-07"
     },
     "64": {
      "chunked": null,
      "tail_gap": null,
      "heard_words": null,
      "expected_tokens": null,
-     "diff": null,
+     "diff": 1,
      "verdict": "unexamined",
-     "note": "flagged by the read; flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated; unverified_provenance: no per-row count and no transcript recorded",
+     "note": "flagged by the read; flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated; unverified_provenance: no per-row count and no transcript recorded; the count is the payload's heard word count for this file, written down on 2026-12-07, not inferred from the block",
      "instrument": "whole_file_asr",
      "transcript": "unknown",
      "previous_instrument": "unknown",
@@ -807,7 +853,9 @@
      "read_scope": "whole_file_pass, not a windowed per-row read; no measured coverage gap",
      "stamped_by": "wM juz30 whole-file payload, relayed 2026-12-07",
      "br": "64000",
-     "sample_delta": 0
+     "sample_delta": 0,
+     "n": 6,
+     "n_source": "wM juz30 whole-file payload (heard), relayed 2026-12-07"
     }
    },
    "master": "11483208"
