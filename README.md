@@ -833,3 +833,10 @@ Read this before writing a table.
     other case, a file of 9.6 s for an ayah that needs 19.6 s. An ear on the delivered file outranks
     every read we have. When the owner settles a row that way it is recorded as cleared-on-ear, with the
     read kept beside it as the record of what the reader missed.
+
+121. The opening hamza can come back as a separate word. A window over the first six seconds of 023055 hears
+    هل يحسبون where the ayah opens أيحسبون, and the rest of that window matches the ayah word for word: the
+    audio opens on the ayah's own first word, and the recogniser rendered the opening hamza as a word of its
+    own and split the next. So an opening that differs by one short word, with the remainder of the window
+    matching, is this class and not a cut fault; the row keeps the window and its timings in the note. The
+    evidence that separates it from a real opening mismatch is the window, not the count.
