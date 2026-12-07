@@ -61,6 +61,56 @@ def gaps(segs, words, minlen=2.0):
     return out
 
 
+def _splice(words, a0, b0, got):
+    """Splice a repaired window into a read with ONE predicate for both tests.
+
+    A word belongs to the window if its MIDPOINT falls inside [a0-0.25, b0+0.25] - the same test for
+    the delete and for the insert. The line this replaces deleted by START and inserted by MIDPOINT,
+    so a word starting inside the window whose midpoint fell outside was deleted and never put back
+    (the 033-041 lane lost seven words that way, all at right edges), and a word starting outside
+    whose midpoint fell inside got a second copy inserted beside it (the 074-079 lane got 8 and 7
+    adjacent duplicate pairs that way).
+
+    An empty pass is not a repair. If the window heard nothing the read is returned untouched and
+    the caller records the pass as a log line only; deleting first and inserting nothing is how a
+    second, wider pass shrinks a read.
+    """
+    if not got:
+        return list(words), False
+
+    def _in_win(w):
+        mid = (w['s'] + w['e']) / 2.0
+        return a0 - 0.25 <= mid <= b0 + 0.25
+
+    kept = [w for w in words if not _in_win(w)]
+    return sorted(kept + list(got), key=lambda w: w['s']), True
+
+
+def _splice_old(words, a0, b0, got):
+    """The line as it stood, kept verbatim for the fixture that has to fail on it."""
+    words = [w for w in words if not (a0 - 0.25 <= w['s'] <= b0 + 0.25)] + list(got)
+    return sorted(words, key=lambda w: w['s'])
+
+
+def _read_window(m, audio, surah, w0, w1, a0, b0, beam):
+    """Re-read [w0, w1] and keep the words whose midpoint falls inside the gap window."""
+    tmp = '/tmp/%s_gap_%.1f_beam%d.wav' % (surah, a0, beam)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', audio, '-ss', '%.3f' % w0,
+                    '-t', '%.3f' % (w1 - w0), '-ac', '1', '-ar', '16000', '-c:a', 'pcm_s16le', tmp],
+                   check=True, capture_output=True)
+    segs2, _info = m.transcribe(tmp, language='ar', beam_size=beam, condition_on_previous_text=False,
+                                word_timestamps=True, vad_filter=False)
+    got = []
+    for sg in segs2:
+        for w in (sg.words or []):
+            st, en = w.start + w0, w.end + w0
+            if (st + en) / 2 < a0 - 0.25 or (st + en) / 2 > b0 + 0.25:
+                continue
+            got.append({'w': w.word, 's': round(st, 2), 'e': round(en, 2)})
+    os.remove(tmp)
+    return got
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--surah', required=True)
@@ -79,31 +129,28 @@ def main():
     from faster_whisper import WhisperModel
     m = WhisperModel('small', device='cpu', compute_type='int8')
     spliced = []
-    for a0, b0, _ in g:
+    for a0, b0, mm in g:
         w0, w1 = max(0.0, a0 - a.pad), b0 + a.pad
-        tmp = '/tmp/%s_gap_%.1f.wav' % (a.surah, a0)
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', a.audio, '-ss', '%.3f' % w0,
-                        '-t', '%.3f' % (w1 - w0), '-ac', '1', '-ar', '16000', '-c:a', 'pcm_s16le', tmp],
-                       check=True, capture_output=True)
-        segs2, info = m.transcribe(tmp, language='ar', beam_size=1, condition_on_previous_text=False,
-                                   word_timestamps=True, vad_filter=False)
-        got = []
-        for sg in segs2:
-            for w in (sg.words or []):
-                st, en = w.start + w0, w.end + w0
-                if (st + en) / 2 < a0 - 0.25 or (st + en) / 2 > b0 + 0.25:
-                    continue
-                got.append({'w': w.word, 's': round(st, 2), 'e': round(en, 2)})
-        os.remove(tmp)
+        got = _read_window(m, a.audio, a.surah, w0, w1, a0, b0, 1)
         if not got:
-            print('  %.3f-%.3f: window %.3f-%.3f returned nothing' % (a0, b0, w0, w1))
-        else:
+            # a loud hole can be too narrow for the window (pad 3 s, beam 1 hears nothing on a stretch
+            # sitting at rms 0.5), so widen once before concluding the read cannot be repaired here.
+            print('  %.3f-%.3f: window %.3f-%.3f returned nothing (peak rms %.4f) - retrying wide'
+                  % (a0, b0, w0, w1, mm))
+            w0, w1 = max(0.0, a0 - max(6.0, a.pad)), b0 + max(6.0, a.pad)
+            got = _read_window(m, a.audio, a.surah, w0, w1, a0, b0, 5)
+        words, applied = _splice(words, a0, b0, got)
+        if applied:
             print('  %.3f-%.3f: %d words from window %.3f-%.3f' % (a0, b0, len(got), w0, w1))
-        words = [w for w in words if not (a0 - 0.25 <= w['s'] <= b0 + 0.25)] + got
+        else:
+            print('  %.3f-%.3f: wide window %.3f-%.3f also returned nothing - READ LEFT UNTOUCHED, '
+                  'pass recorded as a log line only' % (a0, b0, w0, w1))
         spliced.append({'gap': [round(a0, 3), round(b0, 3)], 'window': [round(w0, 3), round(w1, 3)],
-                        'words': len(got), 'audio': a.audio,
-                        'instrument': 'same as the read: faster-whisper small int8, ar, beam 1, '
-                                      'word_timestamps, condition_on_previous_text off, vad off'})
+                        'words': len(got), 'applied': applied, 'peak_rms': round(mm, 4),
+                        'audio': a.audio,
+                        'instrument': 'same as the read: faster-whisper small int8, ar, beam %d, '
+                                      'word_timestamps, condition_on_previous_text off, vad off'
+                                      % (5 if not got and applied else 1)})
     words.sort(key=lambda w: w['s'])
     d['words'] = words
     d['spliced'] = spliced
