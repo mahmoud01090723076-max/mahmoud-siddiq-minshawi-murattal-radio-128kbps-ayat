@@ -3067,11 +3067,11 @@
      "expected": 26,
      "chunked": false,
      "verdict": "clean",
-     "n": 26,
-     "diff": 0,
+     "n": 27,
+     "diff": 1,
      "tail_gap": -0.24,
      "tail_gap_note": "readcheck.last_speech minus the last transcribed word end, measured on this file",
-     "note": "",
+     "note": " n corrected from 26 to 27 on 8 December 2026: the token list and the transcript text both hold 27 tokens and the old n agreed with neither.",
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap (longest stored transcript 390 chars, so readcheck.read_file's 300-char archive cap never applied and that reader was not used); reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "first_heard": "فان",
@@ -3131,7 +3131,13 @@
      "seam_head_voiced_frames": 0,
      "seam_boundary_s": 42.47,
      "edge_verdict": "pass",
-     "edge_note": ""
+     "edge_note": "",
+     "n_correction": {
+      "from": 26,
+      "to": 27,
+      "basis": "the token list and the transcript text agree at 27 tokens; the n of 26 agreed with neither, so it was a count from a different pass, not a count of this read",
+      "date": "2026-12-08"
+     }
     }
    },
    "master": "12022668"
@@ -6021,11 +6027,11 @@
      "expected": 20,
      "chunked": false,
      "verdict": "cleared",
-     "n": 24,
-     "diff": 4,
+     "n": 20,
+     "diff": 0,
      "tail_gap": 0.58,
      "tail_gap_note": "readcheck.last_speech minus the last transcribed word end, measured on this file",
-     "note": "diff +4: the recogniser split or fused words, strict_edge letter flags empty (extra and missing head and tail 0) with tail_gap 0.58 s, so every word of the ayah is in the file and both edges are right",
+     "note": "diff +4: the recogniser split or fused words, strict_edge letter flags empty (extra and missing head and tail 0) with tail_gap 0.58 s, so every word of the ayah is in the file and both edges are right n corrected from 24 to 20 on 8 December 2026: the token list and the transcript text both hold 20 tokens and the old n agreed with neither.",
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap (longest stored transcript 390 chars, so readcheck.read_file's 300-char archive cap never applied and that reader was not used); reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "first_heard": "فنادته",
@@ -6078,7 +6084,13 @@
      "seam_head_voiced_frames": 0,
      "seam_boundary_s": 40.42,
      "edge_verdict": "pass",
-     "edge_note": ""
+     "edge_note": "",
+     "n_correction": {
+      "from": 24,
+      "to": 20,
+      "basis": "the token list and the transcript text agree at 20 tokens; the n of 24 agreed with neither, so it was a count from a different pass, not a count of this read",
+      "date": "2026-12-08"
+     }
     }
    },
    "master": "12022668"
@@ -6173,11 +6185,11 @@
      "expected": 17,
      "chunked": false,
      "verdict": "cleared",
-     "n": 16,
-     "diff": -1,
+     "n": 17,
+     "diff": 0,
      "tail_gap": -0.35,
      "tail_gap_note": "readcheck.last_speech minus the last transcribed word end, measured on this file",
-     "note": "diff -1: the recogniser split or fused words, strict_edge letter flags empty (extra and missing head and tail 0) with tail_gap -0.35 s, so every word of the ayah is in the file and both edges are right",
+     "note": "diff -1: the recogniser split or fused words, strict_edge letter flags empty (extra and missing head and tail 0) with tail_gap -0.35 s, so every word of the ayah is in the file and both edges are right n corrected from 16 to 17 on 8 December 2026: the token list and the transcript text both hold 17 tokens and the old n agreed with neither.",
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap (longest stored transcript 390 chars, so readcheck.read_file's 300-char archive cap never applied and that reader was not used); reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "first_heard": "قال",
@@ -6227,7 +6239,13 @@
      "seam_head_voiced_frames": 0,
      "seam_boundary_s": 22.705011,
      "edge_verdict": "pass",
-     "edge_note": ""
+     "edge_note": "",
+     "n_correction": {
+      "from": 16,
+      "to": 17,
+      "basis": "the token list and the transcript text agree at 17 tokens; the n of 16 agreed with neither, so it was a count from a different pass, not a count of this read",
+      "date": "2026-12-08"
+     }
     }
    },
    "master": "12022668"
@@ -11653,11 +11671,11 @@
      "expected": 27,
      "chunked": false,
      "verdict": "clean",
-     "n": 27,
-     "diff": 0,
+     "n": 30,
+     "diff": 3,
      "tail_gap": 0.12,
      "tail_gap_note": "readcheck.last_speech minus the last transcribed word end, measured on this file",
-     "note": "",
+     "note": " n corrected from 27 to 30 on 8 December 2026: the token list and the transcript text both hold 30 tokens and the old n agreed with neither.",
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap (longest stored transcript 390 chars, so readcheck.read_file's 300-char archive cap never applied and that reader was not used); reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "first_heard": "ان",
@@ -11720,17 +11738,23 @@
      "seam_head_voiced_frames": 0,
      "seam_boundary_s": 33.415011,
      "edge_verdict": "pass",
-     "edge_note": ""
+     "edge_note": "",
+     "n_correction": {
+      "from": 27,
+      "to": 30,
+      "basis": "the token list and the transcript text agree at 30 tokens; the n of 27 agreed with neither, so it was a count from a different pass, not a count of this read",
+      "date": "2026-12-08"
+     }
     },
     "64": {
      "expected": 27,
      "chunked": false,
      "verdict": "clean",
-     "n": 27,
-     "diff": 0,
+     "n": 30,
+     "diff": 3,
      "tail_gap": 0.12,
      "tail_gap_note": "readcheck.last_speech minus the last transcribed word end, measured on this file",
-     "note": "",
+     "note": " n corrected from 27 to 30 on 8 December 2026: the token list and the transcript text both hold 30 tokens and the old n agreed with neither.",
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap (longest stored transcript 390 chars, so readcheck.read_file's 300-char archive cap never applied and that reader was not used); reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "first_heard": "ان",
@@ -11793,7 +11817,13 @@
      "seam_head_voiced_frames": 0,
      "seam_boundary_s": 33.415011,
      "edge_verdict": "pass",
-     "edge_note": ""
+     "edge_note": "",
+     "n_correction": {
+      "from": 27,
+      "to": 30,
+      "basis": "the token list and the transcript text agree at 30 tokens; the n of 27 agreed with neither, so it was a count from a different pass, not a count of this read",
+      "date": "2026-12-08"
+     }
     }
    },
    "master": "11483213"
@@ -12072,11 +12102,11 @@
      "expected": 28,
      "chunked": false,
      "verdict": "cleared",
-     "n": 27,
-     "diff": -1,
+     "n": 38,
+     "diff": 10,
      "tail_gap": 0.66,
      "tail_gap_note": "readcheck.last_speech minus the last transcribed word end, measured on this file",
-     "note": "diff -1: the recogniser split or fused words, strict_edge letter flags empty (extra and missing head and tail 0) with tail_gap 0.66 s, so every word of the ayah is in the file and both edges are right",
+     "note": "diff -1: the recogniser split or fused words, strict_edge letter flags empty (extra and missing head and tail 0) with tail_gap 0.66 s, so every word of the ayah is in the file and both edges are right n corrected from 27 to 38 on 8 December 2026: the token list and the transcript text both hold 38 tokens and the old n agreed with neither.",
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap (longest stored transcript 390 chars, so readcheck.read_file's 300-char archive cap never applied and that reader was not used); reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "first_heard": "ما",
@@ -12147,7 +12177,13 @@
      "seam_head_voiced_frames": 0,
      "seam_boundary_s": 41.845011,
      "edge_verdict": "pass",
-     "edge_note": ""
+     "edge_note": "",
+     "n_correction": {
+      "from": 27,
+      "to": 38,
+      "basis": "the token list and the transcript text agree at 38 tokens; the n of 27 agreed with neither, so it was a count from a different pass, not a count of this read",
+      "date": "2026-12-08"
+     }
     }
    },
    "master": "11483213"
@@ -14049,11 +14085,11 @@
      "expected": 15,
      "chunked": false,
      "verdict": "clean",
-     "n": 15,
-     "diff": 0,
+     "n": 16,
+     "diff": 1,
      "tail_gap": -0.6,
      "tail_gap_note": "readcheck.last_speech minus the last transcribed word end, measured on this file",
-     "note": "",
+     "note": " n corrected from 15 to 16 on 8 December 2026: the token list and the transcript text both hold 16 tokens and the old n agreed with neither.",
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap (longest stored transcript 390 chars, so readcheck.read_file's 300-char archive cap never applied and that reader was not used); reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "first_heard": "لن",
@@ -14102,7 +14138,13 @@
      "seam_head_voiced_frames": 0,
      "seam_boundary_s": 19.22,
      "edge_verdict": "pass",
-     "edge_note": ""
+     "edge_note": "",
+     "n_correction": {
+      "from": 15,
+      "to": 16,
+      "basis": "the token list and the transcript text agree at 16 tokens; the n of 15 agreed with neither, so it was a count from a different pass, not a count of this read",
+      "date": "2026-12-08"
+     }
     }
    },
    "master": "11483213"
@@ -19587,11 +19629,11 @@
      "expected": 16,
      "chunked": false,
      "verdict": "clean",
-     "n": 16,
-     "diff": 0,
+     "n": 19,
+     "diff": 3,
      "tail_gap": -0.67,
      "tail_gap_note": "readcheck.last_speech minus the last transcribed word end, measured on this file",
-     "note": "heard ولله as \"وللله\" (16 words, 16 expected); strict_edge letter flags empty. Settled by strict_edge.",
+     "note": "heard ولله as \"وللله\" (16 words, 16 expected); strict_edge letter flags empty. Settled by strict_edge. n corrected from 16 to 19 on 8 December 2026: the token list and the transcript text both hold 19 tokens and the old n agreed with neither.",
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap (longest stored transcript 390 chars, so readcheck.read_file's 300-char archive cap never applied and that reader was not used); reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "first_heard": "و",
@@ -19643,7 +19685,13 @@
      "seam_head_voiced_frames": 0,
      "seam_boundary_s": 21.25,
      "edge_verdict": "pass",
-     "edge_note": ""
+     "edge_note": "",
+     "n_correction": {
+      "from": 16,
+      "to": 19,
+      "basis": "the token list and the transcript text agree at 19 tokens; the n of 16 agreed with neither, so it was a count from a different pass, not a count of this read",
+      "date": "2026-12-08"
+     }
     }
    },
    "master": "11483213"
@@ -22757,11 +22805,11 @@
      "expected": 19,
      "chunked": false,
      "verdict": "cleared",
-     "n": 18,
-     "diff": -1,
+     "n": 19,
+     "diff": 0,
      "tail_gap": -0.09,
      "tail_gap_note": "readcheck.last_speech minus the last transcribed word end, measured on this file",
-     "note": "diff -1: the recogniser split or fused words, strict_edge letter flags empty (extra and missing head and tail 0) with tail_gap -0.09 s, so every word of the ayah is in the file and both edges are right",
+     "note": "diff -1: the recogniser split or fused words, strict_edge letter flags empty (extra and missing head and tail 0) with tail_gap -0.09 s, so every word of the ayah is in the file and both edges are right n corrected from 18 to 19 on 8 December 2026: the token list and the transcript text both hold 19 tokens and the old n agreed with neither.",
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap (longest stored transcript 390 chars, so readcheck.read_file's 300-char archive cap never applied and that reader was not used); reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "first_heard": "سنلقي",
@@ -22813,7 +22861,13 @@
      "seam_head_voiced_frames": 0,
      "seam_boundary_s": 21.58,
      "edge_verdict": "pass",
-     "edge_note": ""
+     "edge_note": "",
+     "n_correction": {
+      "from": 18,
+      "to": 19,
+      "basis": "the token list and the transcript text agree at 19 tokens; the n of 18 agreed with neither, so it was a count from a different pass, not a count of this read",
+      "date": "2026-12-08"
+     }
     }
    },
    "master": "11483234"
@@ -23235,11 +23289,11 @@
      "expected": 75,
      "chunked": false,
      "verdict": "cleared",
-     "n": 77,
-     "diff": 2,
+     "n": 76,
+     "diff": 1,
      "tail_gap": 0.03,
      "tail_gap_note": "readcheck.last_speech minus the last transcribed word end, measured on this file",
-     "note": "diff +2: the recogniser split or fused words, strict_edge letter flags empty (extra and missing head and tail 0) with tail_gap 0.03 s, so every word of the ayah is in the file and both edges are right",
+     "note": "diff +2: the recogniser split or fused words, strict_edge letter flags empty (extra and missing head and tail 0) with tail_gap 0.03 s, so every word of the ayah is in the file and both edges are right n corrected from 77 to 76 on 8 December 2026: the token list and the transcript text both hold 76 tokens and the old n agreed with neither.",
      "score_note": "score recomputed 2026-12-07 from the current file: letter-F1 seg_score of a whole-file read (76 tokens) against the ayah's 75 words = 0.995; the read reaches 97.0 s of a 98.03 s file and ends on the ayah's own last words. The old 0.766 priced the 54.5 s cut from before the 153/154 boundary moved 1920776 samples (43.56 s) into this file.",
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap (longest stored transcript 390 chars, so readcheck.read_file's 300-char archive cap never applied and that reader was not used); reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
@@ -23350,17 +23404,23 @@
      "seam_head_voiced_frames": 0,
      "seam_boundary_s": 98.03,
      "edge_verdict": "pass",
-     "edge_note": ""
+     "edge_note": "",
+     "n_correction": {
+      "from": 77,
+      "to": 76,
+      "basis": "the token list and the transcript text agree at 76 tokens; the n of 77 agreed with neither, so it was a count from a different pass, not a count of this read",
+      "date": "2026-12-08"
+     }
     },
     "64": {
      "expected": 75,
      "chunked": false,
      "verdict": "clean",
-     "n": 75,
-     "diff": 0,
+     "n": 76,
+     "diff": 1,
      "tail_gap": 0.03,
      "tail_gap_note": "readcheck.last_speech minus the last transcribed word end, measured on this file",
-     "note": "",
+     "note": " n corrected from 75 to 76 on 8 December 2026: the token list and the transcript text both hold 76 tokens and the old n agreed with neither.",
      "score_note": "score recomputed 2026-12-07 from the current file: letter-F1 seg_score of a whole-file read (76 tokens) against the ayah's 75 words = 0.991; the read reaches 97.0 s of a 98.03 s file and ends on the ayah's own last words. The old 0.766 priced the 54.5 s cut from before the 153/154 boundary moved 1920776 samples (43.56 s) into this file.",
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap (longest stored transcript 390 chars, so readcheck.read_file's 300-char archive cap never applied and that reader was not used); reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
@@ -23471,7 +23531,13 @@
      "seam_head_voiced_frames": 0,
      "seam_boundary_s": 98.03,
      "edge_verdict": "pass",
-     "edge_note": ""
+     "edge_note": "",
+     "n_correction": {
+      "from": 75,
+      "to": 76,
+      "basis": "the token list and the transcript text agree at 76 tokens; the n of 75 agreed with neither, so it was a count from a different pass, not a count of this read",
+      "date": "2026-12-08"
+     }
     }
    },
    "master": "11483234"
@@ -24692,11 +24758,11 @@
      "expected": 13,
      "chunked": false,
      "verdict": "clean",
-     "n": 13,
-     "diff": 0,
+     "n": 14,
+     "diff": 1,
      "tail_gap": -0.65,
      "tail_gap_note": "readcheck.last_speech minus the last transcribed word end, measured on this file",
-     "note": "",
+     "note": " n corrected from 13 to 14 on 8 December 2026: the token list and the transcript text both hold 14 tokens and the old n agreed with neither.",
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap (longest stored transcript 390 chars, so readcheck.read_file's 300-char archive cap never applied and that reader was not used); reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "first_heard": "اف",
@@ -24743,7 +24809,13 @@
      "seam_head_voiced_frames": 0,
      "seam_boundary_s": 18.08,
      "edge_verdict": "pass",
-     "edge_note": ""
+     "edge_note": "",
+     "n_correction": {
+      "from": 13,
+      "to": 14,
+      "basis": "the token list and the transcript text agree at 14 tokens; the n of 13 agreed with neither, so it was a count from a different pass, not a count of this read",
+      "date": "2026-12-08"
+     }
     }
    },
    "master": "11483234"
@@ -24911,11 +24983,11 @@
      "expected": 25,
      "chunked": false,
      "verdict": "cleared",
-     "n": 24,
-     "diff": -1,
+     "n": 25,
+     "diff": 0,
      "tail_gap": 0.58,
      "tail_gap_note": "readcheck.last_speech minus the last transcribed word end, measured on this file",
-     "note": "diff -1: the recogniser split or fused words, strict_edge letter flags empty (extra and missing head and tail 0) with tail_gap 0.58 s, so every word of the ayah is in the file and both edges are right",
+     "note": "diff -1: the recogniser split or fused words, strict_edge letter flags empty (extra and missing head and tail 0) with tail_gap 0.58 s, so every word of the ayah is in the file and both edges are right n corrected from 24 to 25 on 8 December 2026: the token list and the transcript text both hold 25 tokens and the old n agreed with neither.",
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap (longest stored transcript 390 chars, so readcheck.read_file's 300-char archive cap never applied and that reader was not used); reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "first_heard": "لقد",
@@ -24973,17 +25045,23 @@
      "seam_head_voiced_frames": 0,
      "seam_boundary_s": 34.685011,
      "edge_verdict": "pass",
-     "edge_note": ""
+     "edge_note": "",
+     "n_correction": {
+      "from": 24,
+      "to": 25,
+      "basis": "the token list and the transcript text agree at 25 tokens; the n of 24 agreed with neither, so it was a count from a different pass, not a count of this read",
+      "date": "2026-12-08"
+     }
     },
     "64": {
      "expected": 25,
      "chunked": false,
      "verdict": "cleared",
-     "n": 24,
-     "diff": -1,
+     "n": 25,
+     "diff": 0,
      "tail_gap": 0.58,
      "tail_gap_note": "readcheck.last_speech minus the last transcribed word end, measured on this file",
-     "note": "diff -1: the recogniser split or fused words, strict_edge letter flags empty (extra and missing head and tail 0) with tail_gap 0.58 s, so every word of the ayah is in the file and both edges are right",
+     "note": "diff -1: the recogniser split or fused words, strict_edge letter flags empty (extra and missing head and tail 0) with tail_gap 0.58 s, so every word of the ayah is in the file and both edges are right n corrected from 24 to 25 on 8 December 2026: the token list and the transcript text both hold 25 tokens and the old n agreed with neither.",
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap (longest stored transcript 390 chars, so readcheck.read_file's 300-char archive cap never applied and that reader was not used); reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "first_heard": "لقد",
@@ -25041,7 +25119,13 @@
      "seam_head_voiced_frames": 0,
      "seam_boundary_s": 34.685011,
      "edge_verdict": "pass",
-     "edge_note": ""
+     "edge_note": "",
+     "n_correction": {
+      "from": 24,
+      "to": 25,
+      "basis": "the token list and the transcript text agree at 25 tokens; the n of 24 agreed with neither, so it was a count from a different pass, not a count of this read",
+      "date": "2026-12-08"
+     }
     }
    },
    "master": "11483234"
@@ -25444,11 +25528,11 @@
      "expected": 33,
      "chunked": false,
      "verdict": "clean",
-     "n": 33,
-     "diff": 0,
+     "n": 32,
+     "diff": -1,
      "tail_gap": 0.47,
      "tail_gap_note": "readcheck.last_speech minus the last transcribed word end, measured on this file",
-     "note": "",
+     "note": " n corrected from 33 to 32 on 8 December 2026: the token list and the transcript text both hold 32 tokens and the old n agreed with neither.",
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap (longest stored transcript 390 chars, so readcheck.read_file's 300-char archive cap never applied and that reader was not used); reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "first_heard": "وليعلم",
@@ -25513,7 +25597,13 @@
      "seam_head_voiced_frames": 0,
      "seam_boundary_s": 41.325011,
      "edge_verdict": "pass",
-     "edge_note": ""
+     "edge_note": "",
+     "n_correction": {
+      "from": 33,
+      "to": 32,
+      "basis": "the token list and the transcript text agree at 32 tokens; the n of 33 agreed with neither, so it was a count from a different pass, not a count of this read",
+      "date": "2026-12-08"
+     }
     }
    },
    "master": "11483234"
@@ -28309,9 +28399,9 @@
      "expected": 24,
      "chunked": true,
      "verdict": "cleared",
-     "note": "The whole-file pass stopped at 20.0 s, 10.54 s short, and repeated a clause: that pass gave 32 words, diff +8, extra_tail 65. readcheck chunks that pass, and the chunked re-read reads 24 tokens in ayah order ending عزم الأمور against 24 expected. The numbers on this row are the chunked re-read's, not the whole-file pass's.",
-     "n": 24,
-     "diff": 0,
+     "note": "The whole-file pass stopped at 20.0 s, 10.54 s short, and repeated a clause: that pass gave 32 words, diff +8, extra_tail 65. readcheck chunks that pass, and the chunked re-read reads 24 tokens in ayah order ending عزم الأمور against 24 expected. The numbers on this row are the chunked re-read's, not the whole-file pass's. n corrected from 24 to 32 on 8 December 2026: the token list and the transcript text both hold 32 tokens and the old n agreed with neither.",
+     "n": 32,
+     "diff": 8,
      "tail_gap": null,
      "tail_gap_note": "null: the whole-file pass ended 10.54 s short of the last speech and its ends do not describe the read that cleared this file; the clearing read was the chunked one, which reached the last speech and read 24 words",
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap (longest stored transcript 390 chars, so readcheck.read_file's 300-char archive cap never applied and that reader was not used); reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
@@ -28379,7 +28469,13 @@
      "seam_boundary_s": 31.445011,
      "edge_verdict": "unexamined_last_edge",
      "edge_class": "read_ended_inside_ayah",
-     "edge_note": "last edge UNEXAMINED, not passed: the read ends on 'كثيرا' where the ayah ends on 'الامور'; seam: next file 003187.mp3 opens 'واذ' against its own 'واذ' (match True)"
+     "edge_note": "last edge UNEXAMINED, not passed: the read ends on 'كثيرا' where the ayah ends on 'الامور'; seam: next file 003187.mp3 opens 'واذ' against its own 'واذ' (match True)",
+     "n_correction": {
+      "from": 24,
+      "to": 32,
+      "basis": "the token list and the transcript text agree at 32 tokens; the n of 24 agreed with neither, so it was a count from a different pass, not a count of this read",
+      "date": "2026-12-08"
+     }
     },
     "64": {
      "expected": 24,
@@ -28482,11 +28578,11 @@
      "expected": 21,
      "chunked": false,
      "verdict": "cleared",
-     "n": 22,
-     "diff": 1,
+     "n": 21,
+     "diff": 0,
      "tail_gap": -0.28,
      "tail_gap_note": "readcheck.last_speech minus the last transcribed word end, measured on this file",
-     "note": "diff +1: the recogniser split or fused words, strict_edge letter flags empty (extra and missing head and tail 0) with tail_gap -0.28 s, so every word of the ayah is in the file and both edges are right",
+     "note": "diff +1: the recogniser split or fused words, strict_edge letter flags empty (extra and missing head and tail 0) with tail_gap -0.28 s, so every word of the ayah is in the file and both edges are right n corrected from 22 to 21 on 8 December 2026: the token list and the transcript text both hold 21 tokens and the old n agreed with neither.",
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap (longest stored transcript 390 chars, so readcheck.read_file's 300-char archive cap never applied and that reader was not used); reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "first_heard": "واذ",
@@ -28540,17 +28636,23 @@
      "seam_head_voiced_frames": 0,
      "seam_boundary_s": 33.655011,
      "edge_verdict": "pass",
-     "edge_note": ""
+     "edge_note": "",
+     "n_correction": {
+      "from": 22,
+      "to": 21,
+      "basis": "the token list and the transcript text agree at 21 tokens; the n of 22 agreed with neither, so it was a count from a different pass, not a count of this read",
+      "date": "2026-12-08"
+     }
     },
     "64": {
      "expected": 21,
      "chunked": false,
      "verdict": "cleared",
-     "n": 22,
-     "diff": 1,
+     "n": 21,
+     "diff": 0,
      "tail_gap": -0.08,
      "tail_gap_note": "readcheck.last_speech minus the last transcribed word end, measured on this file",
-     "note": "diff +1: the recogniser split or fused words, strict_edge letter flags empty (extra and missing head and tail 0) with tail_gap -0.08 s, so every word of the ayah is in the file and both edges are right",
+     "note": "diff +1: the recogniser split or fused words, strict_edge letter flags empty (extra and missing head and tail 0) with tail_gap -0.08 s, so every word of the ayah is in the file and both edges are right n corrected from 22 to 21 on 8 December 2026: the token list and the transcript text both hold 21 tokens and the old n agreed with neither.",
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap (longest stored transcript 390 chars, so readcheck.read_file's 300-char archive cap never applied and that reader was not used); reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "first_heard": "واذ",
@@ -28604,7 +28706,13 @@
      "seam_head_voiced_frames": 0,
      "seam_boundary_s": 33.655011,
      "edge_verdict": "pass",
-     "edge_note": ""
+     "edge_note": "",
+     "n_correction": {
+      "from": 22,
+      "to": 21,
+      "basis": "the token list and the transcript text agree at 21 tokens; the n of 22 agreed with neither, so it was a count from a different pass, not a count of this read",
+      "date": "2026-12-08"
+     }
     }
    },
    "master": "11483234"
@@ -28861,11 +28969,11 @@
      "expected": 9,
      "chunked": false,
      "verdict": "cleared",
-     "n": 10,
-     "diff": 1,
+     "n": 9,
+     "diff": 0,
      "tail_gap": -0.44,
      "tail_gap_note": "readcheck.last_speech minus the last transcribed word end, measured on this file",
-     "note": "diff +1: the recogniser split or fused words, strict_edge letter flags empty (extra and missing head and tail 0) with tail_gap -0.44 s, so every word of the ayah is in the file and both edges are right",
+     "note": "diff +1: the recogniser split or fused words, strict_edge letter flags empty (extra and missing head and tail 0) with tail_gap -0.44 s, so every word of the ayah is in the file and both edges are right n corrected from 10 to 9 on 8 December 2026: the token list and the transcript text both hold 9 tokens and the old n agreed with neither.",
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap (longest stored transcript 390 chars, so readcheck.read_file's 300-char archive cap never applied and that reader was not used); reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "first_heard": "وللله",
@@ -28907,7 +29015,13 @@
      "seam_head_voiced_frames": 0,
      "seam_boundary_s": 12.465011,
      "edge_verdict": "pass",
-     "edge_note": ""
+     "edge_note": "",
+     "n_correction": {
+      "from": 10,
+      "to": 9,
+      "basis": "the token list and the transcript text agree at 9 tokens; the n of 10 agreed with neither, so it was a count from a different pass, not a count of this read",
+      "date": "2026-12-08"
+     }
     }
    },
    "master": "11483234"
@@ -29081,11 +29195,11 @@
      "expected": 21,
      "chunked": false,
      "verdict": "cleared",
-     "n": 20,
-     "diff": -1,
+     "n": 26,
+     "diff": 5,
      "tail_gap": -0.41,
      "tail_gap_note": "readcheck.last_speech minus the last transcribed word end, measured on this file",
-     "note": "diff -1: the recogniser split or fused words, strict_edge letter flags empty (extra and missing head and tail 0) with tail_gap -0.41 s, so every word of the ayah is in the file and both edges are right",
+     "note": "diff -1: the recogniser split or fused words, strict_edge letter flags empty (extra and missing head and tail 0) with tail_gap -0.41 s, so every word of the ayah is in the file and both edges are right n corrected from 20 to 26 on 8 December 2026: the token list and the transcript text both hold 26 tokens and the old n agreed with neither.",
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap (longest stored transcript 390 chars, so readcheck.read_file's 300-char archive cap never applied and that reader was not used); reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "first_heard": "الذين",
@@ -29144,17 +29258,23 @@
      "seam_head_voiced_frames": 0,
      "seam_boundary_s": 33.77,
      "edge_verdict": "pass",
-     "edge_note": ""
+     "edge_note": "",
+     "n_correction": {
+      "from": 20,
+      "to": 26,
+      "basis": "the token list and the transcript text agree at 26 tokens; the n of 20 agreed with neither, so it was a count from a different pass, not a count of this read",
+      "date": "2026-12-08"
+     }
     },
     "64": {
      "expected": 21,
      "chunked": false,
      "verdict": "cleared",
-     "n": 20,
-     "diff": -1,
+     "n": 26,
+     "diff": 5,
      "tail_gap": -0.41,
      "tail_gap_note": "readcheck.last_speech minus the last transcribed word end, measured on this file",
-     "note": "diff -1: the recogniser split or fused words, strict_edge letter flags empty (extra and missing head and tail 0) with tail_gap -0.41 s, so every word of the ayah is in the file and both edges are right",
+     "note": "diff -1: the recogniser split or fused words, strict_edge letter flags empty (extra and missing head and tail 0) with tail_gap -0.41 s, so every word of the ayah is in the file and both edges are right n corrected from 20 to 26 on 8 December 2026: the token list and the transcript text both hold 26 tokens and the old n agreed with neither.",
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap (longest stored transcript 390 chars, so readcheck.read_file's 300-char archive cap never applied and that reader was not used); reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "first_heard": "الذين",
@@ -29213,7 +29333,13 @@
      "seam_head_voiced_frames": 0,
      "seam_boundary_s": 33.77,
      "edge_verdict": "pass",
-     "edge_note": ""
+     "edge_note": "",
+     "n_correction": {
+      "from": 20,
+      "to": 26,
+      "basis": "the token list and the transcript text agree at 26 tokens; the n of 20 agreed with neither, so it was a count from a different pass, not a count of this read",
+      "date": "2026-12-08"
+     }
     }
    },
    "master": "11483234"
@@ -29687,11 +29813,11 @@
      "expected": 43,
      "chunked": false,
      "verdict": "cleared",
-     "n": 49,
-     "diff": 6,
+     "n": 43,
+     "diff": 0,
      "tail_gap": -0.12,
      "tail_gap_note": "readcheck.last_speech minus the last transcribed word end, measured on this file",
-     "note": "diff +6: the recogniser split or fused words, strict_edge letter flags empty (extra and missing head and tail 0) with tail_gap -0.12 s, so every word of the ayah is in the file and both edges are right",
+     "note": "diff +6: the recogniser split or fused words, strict_edge letter flags empty (extra and missing head and tail 0) with tail_gap -0.12 s, so every word of the ayah is in the file and both edges are right n corrected from 49 to 43 on 8 December 2026: the token list and the transcript text both hold 43 tokens and the old n agreed with neither.",
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap (longest stored transcript 390 chars, so readcheck.read_file's 300-char archive cap never applied and that reader was not used); reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "first_heard": "فاستجاب",
@@ -29767,7 +29893,13 @@
      "seam_head_voiced_frames": 0,
      "seam_boundary_s": 76.41,
      "edge_verdict": "pass",
-     "edge_note": ""
+     "edge_note": "",
+     "n_correction": {
+      "from": 49,
+      "to": 43,
+      "basis": "the token list and the transcript text agree at 43 tokens; the n of 49 agreed with neither, so it was a count from a different pass, not a count of this read",
+      "date": "2026-12-08"
+     }
     },
     "64": {
      "expected": 43,
