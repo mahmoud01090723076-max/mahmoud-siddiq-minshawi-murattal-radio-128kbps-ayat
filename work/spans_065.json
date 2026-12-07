@@ -779,7 +779,7 @@
   "128": {
    "edition": "128",
    "files_read": 13,
-   "clean": 11,
+   "clean": 8,
    "flagged": [
     "065001.mp3",
     "065004.mp3"
@@ -788,12 +788,15 @@
    "method": "whole-file ASR via the repo readcheck; coverage judged against the file's last speech end; word count reconciled with tools/wordcount.py against text_tokens.json",
    "wordcount_histogram": "-1:1 +0:8 +1:2 +2:2",
    "count_gate": "flag at diff <= -2; nothing in this surah reaches it",
-   "_source": "128k repo"
+   "_source": "128k repo",
+   "cleared": 5,
+   "recomputed_from_rows": true,
+   "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)"
   },
   "64": {
    "edition": "64",
    "files_read": 13,
-   "clean": 11,
+   "clean": 9,
    "flagged": [
     "065001.mp3",
     "065004.mp3"
@@ -802,7 +805,10 @@
    "method": "whole-file ASR via the repo readcheck; coverage judged against the file's last speech end; word count reconciled with tools/wordcount.py against text_tokens.json",
    "wordcount_histogram": "-1:1 +0:9 +1:2 +2:1",
    "count_gate": "flag at diff <= -2; nothing in this surah reaches it",
-   "_source": "64k repo"
+   "_source": "64k repo",
+   "cleared": 4,
+   "recomputed_from_rows": true,
+   "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)"
   }
  }
 }
