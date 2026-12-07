@@ -544,6 +544,44 @@ def gate(repo):
     else:
         print('GATE ok every row carries its read state under exactly one key')
 
+    # the read-state key is a property of the row, not of the table: 41 tables key their rows read only,
+    # 74 read_counts only, and two carry both. A header that names one key while its rows use the other
+    # sends the next writer to the wrong field, so the header and its rows are compared directly. This is
+    # a separate defect from a row carrying both keys.
+    key_split = []
+    for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+        d = json.load(open(tbl))
+        name = os.path.basename(tbl)
+        top = 'read_counts' if isinstance(d.get('read_counts'), (dict, list)) else (
+            'read' if isinstance(d.get('read'), (dict, list)) else None)
+        row_keys = collections.Counter()
+        for r in d.get('files') or []:
+            if isinstance(r.get('read_counts'), dict) and isinstance(r.get('read'), dict):
+                row_keys['both'] += 1
+            elif isinstance(r.get('read_counts'), dict):
+                row_keys['read_counts'] += 1
+            elif isinstance(r.get('read'), dict):
+                row_keys['read'] += 1
+            else:
+                row_keys['none'] += 1
+        if top and (row_keys['read_counts'] or row_keys['read']):
+            main_key = 'read_counts' if row_keys['read_counts'] >= row_keys['read'] else 'read'
+            if top != main_key:
+                key_split.append((name, top, main_key, dict(row_keys)))
+    if key_split:
+        print('GATE FAIL exit 19: %d table(s) name one read-state key at the top and use the other in their '
+              'rows (the key belongs to the row, so the header misleads the next writer):' % len(key_split))
+        for name, top, main_key, rk in key_split[:40]:
+            print('   %-26s top %s, rows %s (%s)' % (name, top, main_key,
+                  ', '.join('%d %s' % (v, k) for k, v in sorted(rk.items()) if k != 'none')))
+        rc = rc or 19
+        print('   (%d more table(s) make no top-level key claim, so they cannot mislead a writer)'
+              % (len([1 for t in glob.glob(os.path.join(repo, 'work', 'spans_*.json'))
+                      if not isinstance(json.load(open(t)).get('read_counts'), (dict, list))
+                      and not isinstance(json.load(open(t)).get('read'), (dict, list))])))
+    else:
+        print('GATE ok every table names the same read-state key at the top as its rows use')
+
     # a header is a stamp, not evidence: recompute every count from the rows. Two clean conventions exist
     # in the tree - clean means the rows whose verdict is clean, or clean means every row the block did not
     # flag (clean + cleared) - so a header is judged against both and fails only when it matches neither.

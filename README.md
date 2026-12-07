@@ -733,3 +733,13 @@ Read this before writing a table.
     compare the count of every non-canonical field across the tables that carry one - tail_note here, and
     whatever else a writer does not know about - and treat a count that fell as a loss until the base the
     rewrite started from accounts for it. A writer's schema says what it writes, never what it erased.
+103. A header that carries its own verdict breakdown is compared verdict by verdict, never against a
+    convention. The header check allowed two readings of "clean" - clean rows only, or clean plus cleared -
+    and spans_057's header said 24 clean where its rows said 17 clean, 7 cleared and 1 stands. 24 also
+    equalled its own clean plus cleared (17 + 7), so a check with two allowed answers passed a stale
+    header. A breakdown is a count of each verdict; compare each verdict to the rows' count of that
+    verdict, and let no coincidence stand in for agreement.
+
+104. No exit code is set outside a failure branch. A green line that sets one is a check that reports
+    success and fails, the mirror of a check that reports success and does nothing. It is cheap to
+    audit: every assignment to the exit code must sit inside a branch that has already printed a failure.
