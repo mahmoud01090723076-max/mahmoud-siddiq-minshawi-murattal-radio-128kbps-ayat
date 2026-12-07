@@ -1,17 +1,17 @@
 {
  "41": {
-  "as_of": "9a7843fc6ffe4adc5b1c8920d5b76615f7b03c52",
+  "as_of": "75547ee",
   "code": 41,
-  "count": 1,
-  "reason": "introduced with the check: one row, 004119[128], n 17 against a window that heard 21 of 21. The row is wB's and the fix is wB's; the baseline holds the count at one until the row is written.",
+  "count": 0,
+  "reason": "lowered from 1: the one row this check was born on, 004119[128], was written to n 21 on wB commits e3fb429/f73402a (a windowed pass heard 21 of 21) and its 64k twin with it, so the correction that overruled the audio is gone and the refusal has no row. A check at zero is a check that holds the tree where it is.",
   "unit": "row-edition",
   "what": "a count correction that puts n below a heard count the row itself records (rule 196)"
  },
  "42": {
-  "as_of": "9a7843fc6ffe4adc5b1c8920d5b76615f7b03c52",
+  "as_of": "75547ee",
   "code": 42,
-  "count": 44,
-  "reason": "introduced with the check: 44 statements over 35 row-editions, 7 a stated diff and 37 a heard-token count quoted from before a recount. All are wB's recount leaving prose behind; the baseline holds the count at 44 until the notes are rewritten.",
+  "count": 36,
+  "reason": "lowered from 44: seven statements closed with wB commit 75547ee/c69a9f9, which rewrote the seven spans_003 notes that opened diff -1 to the diff their own numbers give (003040, 003079, 003151, 003164 x2, 003191 x2 at 64k), and one more closed with 004119[128] note rewrite. The remaining 36 are all a heard-token count quoted from the pass before a recount, e.g. 004003[64] states 32 beside an n of 33. Also part of the drop is the check no longer reading a quoted stale figure as a fault: 003079[64] corrects its own diff and has to quote the old one to say what it replaced.",
   "unit": "statement",
   "what": "a statement in a note that the row own numbers contradict (rule 197)"
  },
