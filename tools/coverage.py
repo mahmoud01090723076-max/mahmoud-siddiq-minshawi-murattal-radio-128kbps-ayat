@@ -899,6 +899,58 @@ def gate(repo):
         print('GATE repeated ayahs: tools/text_tokens.json is missing, so the repeated-ayah census could '
               'not run')
 
+    # wD found a count taken from a 160-character excerpt: 009040 read 33 where the ayah has 43, because
+    # the excerpt stopped mid-ayah. The excerpt field itself is not in the tree, so the check cannot look
+    # for it - but a count that stopped early is visible against the reference, whatever produced it.
+    short = []
+    if os.path.exists(ttok):
+        for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+            d = json.load(open(tbl))
+            name = os.path.basename(tbl)
+            for r in d.get('files') or []:
+                f = str(r.get('file') or '')
+                try:
+                    k_ = (int(f[:3]), int(f[3:6]))
+                except (ValueError, IndexError):
+                    continue
+                ref_n = len(ay.get(k_) or [])
+                if not ref_n:
+                    continue
+                for ed in ('128', '64'):
+                    b = row_block(r, ed)
+                    if not isinstance(b, dict) or b.get('verdict') not in GOOD_SET:
+                        continue
+                    cnt = b.get('n') if b.get('n') is not None else b.get('heard_words')
+                    if isinstance(cnt, int) and cnt <= ref_n - 3:
+                        short.append((name, f, ed, cnt, ref_n))
+        print('GATE short counts: %d row-edition(s) with a positive verdict and a count at least 3 below '
+              'the ayah token count (the excerpt-count shape wD found - the excerpt field is not in the '
+              'tree, so this is the shape, not the field)' % len(short))
+        for x in short[:12]:
+            print('   %-24s %s [%s] counts %d, the ayah has %d' % x)
+    # order decides and score only confirms: a matcher that resolves by best score can take a later
+    # occurrence of a repeated ayah and jump. This screen reads start_s within one master; it cannot catch
+    # a jump whose cuts were re-timed afterwards, which is why it is a screen and not a proof.
+    resets = []
+    gaps = []
+    for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+        d = json.load(open(tbl))
+        name = os.path.basename(tbl)
+        prev = None
+        for r in d.get('files') or []:
+            if not isinstance(r.get('start_s'), (int, float)):
+                continue
+            if prev is not None and r.get('master') == prev.get('master'):
+                if r['start_s'] < prev['start_s']:
+                    resets.append((name, prev['file'], r['file']))
+                elif r['start_s'] - prev['end_s'] > 0.5:
+                    gaps.append((name, prev['file'], r['file'], round(r['start_s'] - prev['end_s'], 3)))
+            prev = r
+    print('GATE monotonicity: %d reset(s) and %d gap(s) over 0.5 s inside one master%s. A screen only: a '
+          'jump whose cuts were re-timed after the matcher moved does not show here'
+          % (len(resets), len(gaps),
+             (' (%s)' % '; '.join('%s %s->%s' % x for x in resets[:8])) if resets else ''))
+
     # a table write that drops a read block the ref already had is the hand-written-table hazard:
     # it nulls the other edition or wipes a decision, and no verdict "changed" so the checks above miss it
     lost = []
