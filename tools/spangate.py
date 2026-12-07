@@ -974,17 +974,24 @@ def pair_mode(paths, repo):
         print('FAIL: --pair was given no span table to screen. A screen that reads nothing is not a pass.')
         return 1
     tables = screened = total = ortho = 0
-    defects, opens = [], []
+    defects, opens, unattributed = [], [], []
     for path in paths:
         try:
             doc = json.load(open(path))
         except Exception:
             continue
         tables += 1
-        surah = os.path.basename(path).split('_')[-1].split('.')[0]
+        # A part-named table (spans_043_part56.json) is still surah 043. Parsing the
+        # name with split('_')[-1] gave "part56", int() raised, and the table was
+        # dropped WHOLE - 158 rows, 148 of them carrying a first heard token, never
+        # screened, with the result printed as if it were the tree. Rule 34: attribute
+        # every table to a surah or fail; never narrow the input and pass.
+        _m = _re.search(r'_(\d{3})', os.path.basename(path))
+        surah = _m.group(1) if _m else ''
         try:
             ayahs = ref[str(int(surah))]
         except Exception:
+            unattributed.append(os.path.basename(path))
             continue
         # Screen every row shape, not just rows whose record sits under "read".
         # Reading only "read" made the pair test blind to every table written with
@@ -1035,6 +1042,10 @@ def pair_mode(paths, repo):
         print('    %s %s [%s] first heard %r against its own %r; matched %r in the previous ayah (%.2f vs %.2f), diff %s: %s'
               % (d[0], d[1], d[2], d[3], d[4], d[5], d[6], d[7], d[8], d[9]))
     print('  excluded as recogniser orthography or a fused clitic: %d' % ortho)
+    if unattributed:
+        print('FAIL: %d table(s) could not be attributed to a surah and were NOT screened: %s'
+              % (len(unattributed), ', '.join(unattributed)))
+        return 1
     print('  OPEN CANDIDATES (near-miss, not adjudicated): %d' % len(opens))
     for c in opens[:20]:
         print('    %s %s [%s] first heard %r against its own %r (%.2f vs %.2f), diff %s'
