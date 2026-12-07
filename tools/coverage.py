@@ -132,7 +132,7 @@ _TOKSPAN = _re.compile(r'[\u0600-\u06FF]{2,}')
 _RANGE = _re.compile(r'(\d+(?:\.\d+)?)\s*(?:-|to|\u2013)\s*(\d+(?:\.\d+)?)\s*s\b')
 
 
-def explained_short(r, b):
+def explained_short(r, b, deficit=None):
     """A cleared row with a short count closes only when the reader's collapse is NAMED and independently checked.
 
     The owner accepted one part going 42 to 41 rather than a worker writing clean on a short count, and asked for a
@@ -141,7 +141,17 @@ def explained_short(r, b):
     duration against the median, or a windowed read hearing the interior in order). A cleared row that says "count
     short" with no name and no independent check is a rubber stamp, so the note is read mechanically rather than
     trusting the verdict word.
+
+    A named fusion at a reference position is the second route to the same state, added on the owner's condition of
+    8 December 2026, and it carries its own arithmetic instead of a time range.
     """
+    # Second route, first in the code, the owner's condition of 8 December 2026: a named fusion at a reference
+    # position stands in for the time range, because a fused word has no stretch of audio to name. A time range
+    # proves WHERE the words went; the arithmetic proves HOW MANY, and the arithmetic is the one a fusion can
+    # supply. So the fusions must account for the whole deficit exactly - a pair heard as one token accounts for
+    # one - and a row that sits two short while naming one fusion stays unexplained.
+    if isinstance(deficit, int) and deficit > 0 and fusion_accounted(b) == deficit:
+        return True
     note = b.get('note') if isinstance(b.get('note'), str) else ''
     if not note:
         return False
@@ -155,6 +165,99 @@ def explained_short(r, b):
     if not indep:
         indep = any(k in (r or {}) for k in ('s_per_word', 'per_token_s', 'windowed_read', 'window'))
     return bool(indep)
+
+
+def _fold_ar(s):
+    """Fold a token for comparison only: no diacritics, alef variants to alef, alef maqsura to ya, ta marbuta
+    to ha, hamza dropped. The same folding asrblock.norm uses, so a fusion is judged on letters."""
+    s = _re.sub(r'[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]', '', s)
+    s = _re.sub(r'[\u0622\u0623\u0625\u0671]', '\u0627', s)
+    return s.replace('\u0649', '\u064A').replace('\u0629', '\u0647').replace('\u0621', '')
+
+
+def _edit1(a, b):
+    """True when a and b are within one insertion, deletion or substitution of each other."""
+    if abs(len(a) - len(b)) > 1:
+        return False
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i] + [0] * len(b)
+        for j, cb in enumerate(b, 1):
+            cur[j] = min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb))
+        prev = cur
+    return prev[-1] <= 1
+
+
+def fusion_accounted(b):
+    """How many tokens of deficit a row's named fusions account for, or 0 when any of them is not a real one.
+
+    A fusion is named as fusion_pairs: a list of {ref_positions: [i, j, ...], heard: token}, reference positions
+    1-based and consecutive, the pair heard as one token. It accounts for len(ref_positions) - 1 tokens. It is
+    refused - the whole row accounts for nothing - when the positions are not consecutive, when the heard token
+    is not in the row's own read, or when the heard token is not the concatenation of those reference tokens
+    within one letter (a boundary the reciter fuses, which is why one letter may be lost or assimilated).
+    """
+    fps = b.get('fusion_pairs')
+    if not isinstance(fps, list) or not fps:
+        return 0
+    heard = [_fold_ar(t) for t in (b.get('tokens') or []) if isinstance(t, str)]
+    acc = 0
+    for fp in fps:
+        if not isinstance(fp, dict):
+            return 0
+        pos = fp.get('ref_positions')
+        h = fp.get('heard')
+        if not isinstance(pos, list) or len(pos) < 2 or not isinstance(h, str):
+            return 0
+        if not all(isinstance(p, int) for p in pos):
+            return 0
+        if sorted(pos) != list(range(min(pos), min(pos) + len(pos))):
+            return 0
+        if _fold_ar(h) not in heard:
+            return 0
+        acc += len(pos) - 1
+    return acc
+
+
+EXIT34_SELFTEST = [
+    # A fusion row whose named fusions account for the whole deficit leaves the list.
+    ('a fusion row with matching arithmetic leaves the list',
+     {'file': 'A.mp3'},
+     {'verdict': 'cleared', 'n': 22, 'expected': 23, 'tokens': ['اظظلموا', 'انفسهم'],
+      'fusion_pairs': [{'ref_positions': [11, 12], 'heard': 'اظظلموا'}],
+      'note': 'heard اظظلموا where the ayah has اذ ظلموا at reference 11-12'},
+     1, True),
+    # A bare short count with nothing named stays on the list.
+    ('a bare short count stays on the list',
+     {'file': 'B.mp3'},
+     {'verdict': 'cleared', 'n': 21, 'expected': 23, 'tokens': ['ان', 'الله'],
+      'note': 'count short by 2, no collapse named'},
+     2, False),
+    # The case that matters most: a fusion is named but it does not cover the deficit, so the row stays.
+    ('a row naming one fusion while two short stays on the list',
+     {'file': 'C.mp3'},
+     {'verdict': 'cleared', 'n': 13, 'expected': 15, 'tokens': ['تكحسنه', 'يضاعفها'],
+      'fusion_pairs': [{'ref_positions': [8, 9], 'heard': 'تكحسنه'}],
+      'note': 'heard تكحسنه for تك + حسنه at reference 8-9'},
+     2, False),
+]
+
+
+def exit34_selftest():
+    """The third state must accept a named fusion and refuse one that does not cover the deficit.
+
+    Two cases show the new path accepting and the old path refusing; the third shows the new path refusing, which
+    is the case a fixture that only proves acceptance would miss.
+    """
+    bad = []
+    for label, r, b, deficit, want in EXIT34_SELFTEST:
+        got = bool(explained_short(r, b, deficit))
+        if got != want:
+            bad.append('%s: got %s, wanted %s' % (label, got, want))
+    if bad:
+        return False, '%d of %d case(s) wrong: %s' % (len(bad), len(EXIT34_SELFTEST), '; '.join(bad))
+    return True, ('%d of %d cases matched: a fusion that covers the deficit leaves the list, a bare short count '
+                  'stays, and a row naming one fusion while two short stays' % (len(EXIT34_SELFTEST), len(EXIT34_SELFTEST)))
 
 
 def pair_verdict(prev, r):
@@ -2463,12 +2566,17 @@ def gate(repo):
                 n = b.get('n') if b.get('n') is not None else b.get('heard_words')
                 e = b.get('expected') if b.get('expected') is not None else b.get('expected_tokens')
                 if isinstance(n, int) and isinstance(e, int) and n < e:
-                    (_ex if explained_short(r, b) else _unex).append((os.path.basename(tbl), r.get('file'), ed, n, e))
+                    (_ex if explained_short(r, b, e - n) else _unex).append((os.path.basename(tbl), r.get('file'), ed, n, e))
     print('GATE exit 34 short counts: %d explained (cleared, count short, named collapse plus an independent '
-          'check) and %d short without an explanation - the unexplained ones are reader findings that do not '
+          'check, or named fusions that account for the whole deficit) and %d short without an explanation - the unexplained ones are reader findings that do not '
           'close a part and do not open one either, and they are the list to work through: %s'
           % (len(_ex), len(_unex),
              ', '.join('%s %s [%s] %d/%d' % x for x in _unex[:8]) if _unex else 'none'))
+
+    _st_ok, _st_msg = exit34_selftest()
+    print('GATE %s exit 34 self-test: %s' % ('ok' if _st_ok else 'FAIL', _st_msg))
+    if not _st_ok:
+        rc = rc or 34
 
     # the unexplained list is written as a record, the same way the exit 20 population is: a count in a gate
     # line cannot be handed to a reader, and a list that lives only in a scrollback is a list nobody works
