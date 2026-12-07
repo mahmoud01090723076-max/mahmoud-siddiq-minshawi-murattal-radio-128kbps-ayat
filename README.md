@@ -1301,3 +1301,14 @@ Read this before writing a table.
     15.0 s returns 21 of 21 with every token, and the whole-file pass returns 39 because the decoder loops the last
     clause twice. So before a windowed count is allowed to settle a row, move the boundary and read again: a boundary
     that falls inside a word pair manufactures the same minus one as a fusion and looks identical in the total.
+
+154. THE EDGE STANDARD IS A NORMALISER LADDER, NOT A STRING COMPARISON. (wL's measurement, wI's corrected bar, adopted for
+    every lane.) A heard edge is graded in rungs: exact match; then the same word under a light normaliser - definite
+    article, alef insertion, ta marbuta, the ض/ظ fold; then skeleton, containment, and edit distance at or below the
+    threshold. Passing ANY rung is CLEAN, with the variant named in the note. Passing none is where a hearing variant
+    lives, and that row stays cleared. The reason is a measurement, not a preference: comparing last_heard to exp_last
+    as strings flagged 747 rows, 40 per cent of wL's lane, and the ladder took it to 1. A spelling variant is the word
+    being there, and a writer that requires both edges exact or prefix-split will clear rows whose last word the
+    recogniser merely spells differently. Every lane grades on this ladder or says in its report that it did not,
+    because otherwise a clean in one lane is not a clean in another and the pass rates across surahs are not comparable
+    - the same disease as two readers wearing one instrument string.
