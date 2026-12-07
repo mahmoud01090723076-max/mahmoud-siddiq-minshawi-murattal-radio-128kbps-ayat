@@ -138,3 +138,32 @@ Settings: 15 s before the end first, 25 s only if the 15 s window does not carry
 condition_on_previous_text=False. It is applied only to a row whose last edge is below every rung - a
 window on a passing rung proves nothing the whole-file read did not already say. A tail miss with no
 window stays unexamined (rule 149), and the note says so.
+
+## Improvement is not agreement, and this lane can only measure the first
+The regrade with rule 151 re-reads a table with a better instrument. It cannot measure agreement: best_run
+always evaluates the single heard token as a run of length one, which is the token-by-token candidate
+itself, and the seat fold is applied to both sides of every comparison, so it can create a match and
+cannot destroy one. rank_new is therefore less than or equal to rank_old by construction, and "0 downward"
+is a guard on the implementation rather than a finding about the data. That guard is live: with the run
+form deliberately broken so it no longer tries a single token, the same loop over the same transcripts
+reports 10 downward movements and names them (022018 first edge both editions exact to below-threshold,
+022034 at 64k last edge edit-distance to below-threshold, 022065 at 64k first edge exact to
+below-threshold, 043053 at 64k last edge containment to below-threshold).
+
+So where the regrade differs, it claims improvement, not agreement. What that leaves unmeasured is
+agreement itself, and the only agreement measurement in the tree is agree.py comparing two independent
+graders - which reports zero rows because it is unexercised on this spans layout. A tree that says
+"0 downward" while its only cross-grader check reports nothing has measured one of the two claims.
+
+## A count derived from prose is a count of prose
+The cleared population of the seven other-lane tables is 153 row-editions: spans_022 52,
+spans_043_part56 24, spans_044 16, spans_045 6, spans_045_part56 18, spans_046 25, spans_047 12. Every
+one of them carries a note; 0 carry none. An earlier note-count of 6 "split" rows in this README
+described what the notes happened to say, not the population, and it was wrong by a factor of nine. State
+the population as the rows read, per table, and say how many carry no note.
+
+## Rule 152 is kept out of the plain clean total
+A row whose edge passes only on the letter names of a muqatta'at opening is marked passes_on in its
+read_counts block, and its note says the pass rests on rule 152. spans_040 has two such row-editions
+(040001 both editions), so its clean total is 129 on the ordinary ladder plus 2 on rule 152, not 131
+flat.
