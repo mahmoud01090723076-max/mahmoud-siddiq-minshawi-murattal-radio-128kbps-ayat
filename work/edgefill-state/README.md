@@ -54,3 +54,18 @@ default True. The lane's evidence that the setting does not move verdicts here i
 3 cleared or flagged (039009, 039059, 039071), 1 more clean. Re-read with the flag False, verdicts
 compared rather than token counts: 0 verdict moves, 20 of 20 identical, 039009 and 039071 cleared on
 both settings. A sample of clean files only would have proved nothing.
+
+## The count-cleared rows of spans_039, accounted token by token
+47 row-editions are cleared on the token count with both edges passing a rung (the 45 count-clears plus
+039038 in both editions, which is also an edge clear). Each delta was aligned token by token against the
+reference with difflib and classified as fusion (one heard token covering several reference words),
+splitting (one reference word heard as several tokens), or substitution (count-neutral).
+
+Result: residual 0 on all 47. Not most - all. 22 fusion tokens, 46 split tokens and 106 count-neutral
+substitutions across the 47, and every delta is fully accounted for by the named classes. Examples:
+أفمن heard اف من (split, 8 rows), ياعباد heard يا عباد (split), فسلكه heard فسلك هو (split),
+الا لله heard الال الله (fusion), الا هو فانيا heard فاننا (fusion). The largest delta, +6 on 039071 at
+128k, is six splits.
+
+So part 39 has two edge files (039009 and 039038) and no count problem: the deltas are the reader's
+tokenisation, not missing or extra recitation.
