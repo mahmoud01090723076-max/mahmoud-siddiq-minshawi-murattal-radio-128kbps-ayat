@@ -1,0 +1,1416 @@
+{
+ "surah": "058",
+ "name": "المجادلة",
+ "surah_name": "المجادلة",
+ "edition": "128 and 64",
+ "ayah_count": 22,
+ "ayahs": 22,
+ "file_count": 23,
+ "part": 62,
+ "parts": [
+  62
+ ],
+ "ref": "11483228",
+ "master": "11483228",
+ "grid_s": 0.45,
+ "split_edges": [],
+ "dropped_opening": [
+  {
+   "block": [
+    0.67,
+    5.58
+   ],
+   "heard": "اعوذ بالله من الشيطان الرجيم",
+   "isti": 1.0,
+   "basm": 0.65
+  },
+  {
+   "block": [
+    6.89,
+    11.11
+   ],
+   "heard": "بسم الله الرحمن الرحيم",
+   "isti": 0.65,
+   "basm": 1.0
+  }
+ ],
+ "edge_bad": [
+  {
+   "ayah": "057029",
+   "tail": 1.0,
+   "head": 0.286,
+   "tail_heard": "والله ذ الفضل العظيم",
+   "ref_tail": "الفضل العظيم"
+  },
+  {
+   "ayah": "058001",
+   "tail": 1.0,
+   "head": 0.2,
+   "tail_heard": "ان الله سميع بصير",
+   "ref_tail": "سميع بصير"
+  },
+  {
+   "ayah": "058007",
+   "tail": 1.0,
+   "head": 0.333,
+   "tail_heard": "الله بكل شي عليم",
+   "ref_tail": "شي عليم"
+  },
+  {
+   "ayah": "058014",
+   "tail": 1.0,
+   "head": 0.333,
+   "tail_heard": "علي الكذب وهم يعلمون",
+   "ref_tail": "وهم يعلمون"
+  },
+  {
+   "ayah": "058017",
+   "tail": 0.857,
+   "head": 0.4,
+   "tail_heard": "هم فيها خالدون",
+   "ref_tail": "فيها خلدون"
+  },
+  {
+   "ayah": "059011",
+   "tail": 0.833,
+   "head": 0.333,
+   "tail_heard": "والله يشهد انهم لكاذبون",
+   "ref_tail": "انهم لكذبون"
+  },
+  {
+   "ayah": "059012",
+   "tail": 1.0,
+   "head": 0.333,
+   "tail_heard": "الادبار ثم لا ينصرون",
+   "ref_tail": "لا ينصرون"
+  },
+  {
+   "ayah": "059022",
+   "tail": 1.0,
+   "head": 0.2,
+   "tail_heard": "هو الرحمن الرحيم",
+   "ref_tail": "الرحمن الرحيم"
+  },
+  {
+   "ayah": "059024",
+   "tail": 1.0,
+   "head": 0.2,
+   "tail_heard": "وهو العزيز الحكيم",
+   "ref_tail": "العزيز الحكيم"
+  }
+ ],
+ "delivered_rate": 44100,
+ "note": "058 المجادلة, all 23 files (058000 basmala + 058001-058022), from part 62 (ref 11483228, 1823.928 s), the surah's whole extent inside the part. Grid 0.45 s. The part opens with the isti'adha at 0.67-5.58 and the basmala at 6.89-11.11; both belong to no file, so 058000 is the surah's own basmala cut from inside the part. The part's closing line (letters 0.92, region ends 1818.890) was dropped and belongs to 059. No file in this table was cut from the truncated master: the master was rebuilt and probed at 1823.917 s before this cut ran. 058009 at 64k needed a windowed re-read: the whole-file pass dropped 'وتناجوا بالبر والتقوي', the windows hear it at 25.5-39.8 s, and the audio is the same recitation as the 128k edition which heard it. Nine files carry a non-zero count at one or both editions, all from word splitting, repetition or orthographic merge, all ending on their own last words.",
+ "read_128": {
+  "edition": "128",
+  "files_read": 23,
+  "clean": 14,
+  "flagged": 9,
+  "chunked": 0,
+  "method": "whole-file pass, readcheck.py read_file",
+  "flagged_note": "every flagged row carries its heard text and cause in read.128.note"
+ },
+ "read_64": {
+  "edition": "64",
+  "files_read": 23,
+  "clean": 14,
+  "flagged": 9,
+  "chunked": 0,
+  "method": "whole-file pass, readcheck.py read_file; 058009 windowed re-read",
+  "flagged_note": "every flagged row carries its heard text and cause in read.64.note"
+ },
+ "read_editions": {
+  "128": 23,
+  "64": 23
+ },
+ "files": [
+  {
+   "file": "058000.mp3",
+   "start_s": 245.94,
+   "end_s": 252.83,
+   "plan_span": 303849,
+   "samples_44100_plan": 303849,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 303849,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 303849,
+    "delta": 0
+   },
+   "ref_tokens": 4,
+   "read_words": {
+    "128": 4,
+    "64": 4
+   },
+   "windowed_reread": false,
+   "read": {
+    "128": {
+     "n": 4,
+     "expected": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.07,
+     "dur": 6.89,
+     "last_word_end": 6.0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 4,
+     "expected": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.07,
+     "dur": 6.89,
+     "last_word_end": 6.0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "058001.mp3",
+   "start_s": 252.83,
+   "end_s": 277.93,
+   "plan_span": 1106910,
+   "samples_44100_plan": 1106910,
+   "score": 0.966,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1106910,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1106910,
+    "delta": 0
+   },
+   "ref_tokens": 18,
+   "read_words": {
+    "128": 18,
+    "64": 18
+   },
+   "windowed_reread": false,
+   "read": {
+    "128": {
+     "n": 18,
+     "expected": 18,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.12,
+     "dur": 25.1,
+     "last_word_end": 24.0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 18,
+     "expected": 18,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.12,
+     "dur": 25.1,
+     "last_word_end": 24.0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "058002.mp3",
+   "start_s": 277.93,
+   "end_s": 322.21,
+   "plan_span": 1952748,
+   "samples_44100_plan": 1952748,
+   "score": 0.97,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1952748,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1952748,
+    "delta": 0
+   },
+   "ref_tokens": 23,
+   "read_words": {
+    "128": 22,
+    "64": 22
+   },
+   "windowed_reread": false,
+   "read": {
+    "128": {
+     "n": 22,
+     "expected": 23,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": -0.51,
+     "dur": 44.28,
+     "last_word_end": 44.0,
+     "verdict": "cleared",
+     "note": "058002.mp3 at 128k: whole-file count 22 against 23 expected, -1; orthographic merge (\"ما هن\" heard as \"ماهن\", \"منكرا\" as \"مكرم\"), count unaffected in substance. Last speech 43.49 s of 44.28 s.",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 22,
+     "expected": 23,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": -0.52,
+     "dur": 44.28,
+     "last_word_end": 44.0,
+     "verdict": "cleared",
+     "note": "058002.mp3 at 64k: whole-file count 22 against 23 expected, -1; orthographic merge (\"ما هن\" heard as \"ماهن\", \"منكرا\" as \"مكرم\"), count unaffected in substance. Last speech 43.48 s of 44.28 s.",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "058003.mp3",
+   "start_s": 322.21,
+   "end_s": 359.305,
+   "plan_span": 1635889,
+   "samples_44100_plan": 1635889,
+   "score": 0.994,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1635890,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1635890,
+    "delta": 1
+   },
+   "ref_tokens": 21,
+   "read_words": {
+    "128": 21,
+    "64": 21
+   },
+   "windowed_reread": false,
+   "read": {
+    "128": {
+     "n": 21,
+     "expected": 21,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.44,
+     "dur": 37.095,
+     "last_word_end": 35.24,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 21,
+     "expected": 21,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.44,
+     "dur": 37.095,
+     "last_word_end": 36.12,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "058004.mp3",
+   "start_s": 359.305,
+   "end_s": 401.81,
+   "plan_span": 1874471,
+   "samples_44100_plan": 1874471,
+   "score": 0.951,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1874471,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1874471,
+    "delta": 0
+   },
+   "ref_tokens": 26,
+   "read_words": {
+    "128": 27,
+    "64": 27
+   },
+   "windowed_reread": false,
+   "read": {
+    "128": {
+     "n": 27,
+     "expected": 26,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": 0.46,
+     "dur": 42.505,
+     "last_word_end": 41.32,
+     "verdict": "cleared",
+     "note": "058004.mp3 at 128k: whole-file count 27 against 26 expected, +1; the recogniser splits one word (\"وان الله\" heard as \"و ان الله\"). Last speech 41.78 s of 42.51 s.",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 27,
+     "expected": 26,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.3,
+     "dur": 42.505,
+     "last_word_end": 42.08,
+     "verdict": "cleared",
+     "note": "058004.mp3 at 64k: whole-file count 27 against 26 expected, +1; the recogniser splits one word (\"وان الله\" heard as \"و ان الله\"). Last speech 41.78 s of 42.51 s.",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "058005.mp3",
+   "start_s": 401.81,
+   "end_s": 434.755,
+   "plan_span": 1452875,
+   "samples_44100_plan": 1452875,
+   "score": 0.981,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1452875,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1452875,
+    "delta": 0
+   },
+   "ref_tokens": 18,
+   "read_words": {
+    "128": 18,
+    "64": 18
+   },
+   "windowed_reread": false,
+   "read": {
+    "128": {
+     "n": 18,
+     "expected": 18,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.31,
+     "dur": 32.945,
+     "last_word_end": 32.0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 18,
+     "expected": 18,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.21,
+     "dur": 32.945,
+     "last_word_end": 31.9,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "058006.mp3",
+   "start_s": 434.755,
+   "end_s": 459.02,
+   "plan_span": 1070086,
+   "samples_44100_plan": 1070086,
+   "score": 0.976,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1070087,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1070087,
+    "delta": 1
+   },
+   "ref_tokens": 15,
+   "read_words": {
+    "128": 15,
+    "64": 15
+   },
+   "windowed_reread": false,
+   "read": {
+    "128": {
+     "n": 15,
+     "expected": 15,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.64,
+     "dur": 24.265,
+     "last_word_end": 24.0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 15,
+     "expected": 15,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.64,
+     "dur": 24.265,
+     "last_word_end": 24.0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "058007.mp3",
+   "start_s": 459.02,
+   "end_s": 522.715,
+   "plan_span": 2808950,
+   "samples_44100_plan": 2808950,
+   "score": 0.929,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 2808950,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 2808950,
+    "delta": 0
+   },
+   "ref_tokens": 47,
+   "read_words": {
+    "128": 52,
+    "64": 52
+   },
+   "windowed_reread": false,
+   "read": {
+    "128": {
+     "n": 52,
+     "expected": 47,
+     "diff": 5,
+     "chunked": false,
+     "tail_gap": 0.06,
+     "dur": 63.695,
+     "last_word_end": 63.0,
+     "verdict": "cleared",
+     "note": "058007.mp3 at 128k: whole-file count 52 against 47 expected, +5; the recogniser repeats \"ولا خمسه الا هو سادسهم\" twice. Last speech 63.06 s of 63.7 s.",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 52,
+     "expected": 47,
+     "diff": 5,
+     "chunked": false,
+     "tail_gap": 0.38,
+     "dur": 63.695,
+     "last_word_end": 62.68,
+     "verdict": "cleared",
+     "note": "058007.mp3 at 64k: whole-file count 52 against 47 expected, +5; the recogniser repeats \"ولا خمسه الا هو سادسهم\" twice. Last speech 63.06 s of 63.7 s.",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "058008.mp3",
+   "start_s": 522.715,
+   "end_s": 589.235,
+   "plan_span": 2933532,
+   "samples_44100_plan": 2933532,
+   "score": 0.894,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 2933532,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 2933532,
+    "delta": 0
+   },
+   "ref_tokens": 38,
+   "read_words": {
+    "128": 42,
+    "64": 42
+   },
+   "windowed_reread": false,
+   "read": {
+    "128": {
+     "n": 42,
+     "expected": 38,
+     "diff": 4,
+     "chunked": false,
+     "tail_gap": 0.68,
+     "dur": 66.52,
+     "last_word_end": 65.0,
+     "verdict": "cleared",
+     "note": "058008.mp3 at 128k: whole-file count 42 against 38 expected, +4; the recogniser repeats \"ويتناجون بالاثم والعدوان\" twice. Last speech 65.68 s of 66.52 s.",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 42,
+     "expected": 38,
+     "diff": 4,
+     "chunked": false,
+     "tail_gap": -0.32,
+     "dur": 66.52,
+     "last_word_end": 66.0,
+     "verdict": "cleared",
+     "note": "058008.mp3 at 64k: whole-file count 42 against 38 expected, +4; the recogniser repeats \"ويتناجون بالاثم والعدوان\" twice. Last speech 65.68 s of 66.52 s.",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "058009.mp3",
+   "start_s": 589.235,
+   "end_s": 629.04,
+   "plan_span": 1755400,
+   "samples_44100_plan": 1755400,
+   "score": 0.837,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1755401,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1755401,
+    "delta": 1
+   },
+   "ref_tokens": 19,
+   "read_words": {
+    "128": 26,
+    "64": 18
+   },
+   "windowed_reread": true,
+   "read": {
+    "128": {
+     "n": 26,
+     "expected": 19,
+     "diff": 7,
+     "chunked": false,
+     "tail_gap": 0.17,
+     "dur": 39.805,
+     "last_word_end": 39.0,
+     "verdict": "cleared",
+     "note": "058009.mp3 at 128k: whole-file count 26 against 19 expected, +7; 128k repeats \"فلا تتناجوا بالاثم والعدوان ومعصيه الرسول\"; 64k merges \"وتناجوا بالبر والتقوي\" into \"واتقوا\" in the whole-file pass, and the windowed re-read hears \"وتناجع بالبر والتقوى والتقوا الله\" at 25.5-39.8 s, so the words are in the audio and only the whole-file pass lost them. Last speech 39.17 s of 39.8 s.",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 18,
+     "expected": 19,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": 0.17,
+     "dur": 39.805,
+     "last_word_end": 39.0,
+     "verdict": "cleared",
+     "note": "058009.mp3 at 64k: whole-file count 18 against 19 expected, -1; 128k repeats \"فلا تتناجوا بالاثم والعدوان ومعصيه الرسول\"; 64k merges \"وتناجوا بالبر والتقوي\" into \"واتقوا\" in the whole-file pass, and the windowed re-read hears \"وتناجع بالبر والتقوى والتقوا الله\" at 25.5-39.8 s, so the words are in the audio and only the whole-file pass lost them. Last speech 39.17 s of 39.8 s.",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "058010.mp3",
+   "start_s": 629.04,
+   "end_s": 663.995,
+   "plan_span": 1541516,
+   "samples_44100_plan": 1541516,
+   "score": 0.93,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1541516,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1541516,
+    "delta": 0
+   },
+   "ref_tokens": 17,
+   "read_words": {
+    "128": 21,
+    "64": 18
+   },
+   "windowed_reread": false,
+   "read": {
+    "128": {
+     "n": 21,
+     "expected": 17,
+     "diff": 4,
+     "chunked": false,
+     "tail_gap": 0.14,
+     "dur": 34.955,
+     "last_word_end": 34.08,
+     "verdict": "cleared",
+     "note": "058010.mp3 at 128k: whole-file count 21 against 17 expected, +4; 128k repeats \"وليس بضارهم شيئا\"; 64k splits \"فليتوكل\" into \"فليه وكل\". Last speech 34.22 s of 34.95 s.",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 18,
+     "expected": 17,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": 0.22,
+     "dur": 34.955,
+     "last_word_end": 34.0,
+     "verdict": "cleared",
+     "note": "058010.mp3 at 64k: whole-file count 18 against 17 expected, +1; 128k repeats \"وليس بضارهم شيئا\"; 64k splits \"فليتوكل\" into \"فليه وكل\". Last speech 34.22 s of 34.95 s.",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "058011.mp3",
+   "start_s": 663.995,
+   "end_s": 705.485,
+   "plan_span": 1829708,
+   "samples_44100_plan": 1829708,
+   "score": 0.993,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1829709,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1829709,
+    "delta": 1
+   },
+   "ref_tokens": 30,
+   "read_words": {
+    "128": 31,
+    "64": 31
+   },
+   "windowed_reread": false,
+   "read": {
+    "128": {
+     "n": 31,
+     "expected": 30,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.8,
+     "dur": 41.49,
+     "last_word_end": 41.0,
+     "verdict": "cleared",
+     "note": "058011.mp3 at 128k: whole-file count 31 against 30 expected, +1; the recogniser splits one word. Last speech 40.2 s of 41.49 s.",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 31,
+     "expected": 30,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.8,
+     "dur": 41.49,
+     "last_word_end": 41.0,
+     "verdict": "cleared",
+     "note": "058011.mp3 at 64k: whole-file count 31 against 30 expected, +1; the recogniser splits one word. Last speech 40.2 s of 41.49 s.",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "058012.mp3",
+   "start_s": 705.485,
+   "end_s": 738.165,
+   "plan_span": 1441188,
+   "samples_44100_plan": 1441188,
+   "score": 0.967,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1441199,
+    "delta": 11
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1441199,
+    "delta": 11
+   },
+   "ref_tokens": 22,
+   "read_words": {
+    "128": 23,
+    "64": 23
+   },
+   "windowed_reread": false,
+   "read": {
+    "128": {
+     "n": 23,
+     "expected": 22,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": 0.38,
+     "dur": 32.68,
+     "last_word_end": 31.04,
+     "verdict": "cleared",
+     "note": "058012.mp3 at 128k: whole-file count 23 against 22 expected, +1; the recogniser splits one word. Last speech 31.42 s of 32.68 s.",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 23,
+     "expected": 22,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": 0.28,
+     "dur": 32.68,
+     "last_word_end": 31.14,
+     "verdict": "cleared",
+     "note": "058012.mp3 at 64k: whole-file count 23 against 22 expected, +1; the recogniser splits one word. Last speech 31.42 s of 32.68 s.",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "058013.mp3",
+   "start_s": 738.165,
+   "end_s": 775.01,
+   "plan_span": 1624865,
+   "samples_44100_plan": 1624865,
+   "score": 0.954,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1624865,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1624865,
+    "delta": 0
+   },
+   "ref_tokens": 24,
+   "read_words": {
+    "128": 24,
+    "64": 24
+   },
+   "windowed_reread": false,
+   "read": {
+    "128": {
+     "n": 24,
+     "expected": 24,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.35,
+     "dur": 36.845,
+     "last_word_end": 36.2,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 24,
+     "expected": 24,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.35,
+     "dur": 36.845,
+     "last_word_end": 36.2,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "058014.mp3",
+   "start_s": 775.01,
+   "end_s": 800.465,
+   "plan_span": 1122565,
+   "samples_44100_plan": 1122565,
+   "score": 0.929,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1122566,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1122566,
+    "delta": 1
+   },
+   "ref_tokens": 19,
+   "read_words": {
+    "128": 19,
+    "64": 19
+   },
+   "windowed_reread": false,
+   "read": {
+    "128": {
+     "n": 19,
+     "expected": 19,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.24,
+     "dur": 25.455,
+     "last_word_end": 25.0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 19,
+     "expected": 19,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.24,
+     "dur": 25.455,
+     "last_word_end": 25.0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "058015.mp3",
+   "start_s": 800.465,
+   "end_s": 816.705,
+   "plan_span": 716184,
+   "samples_44100_plan": 716184,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 716184,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 716184,
+    "delta": 0
+   },
+   "ref_tokens": 10,
+   "read_words": {
+    "128": 10,
+    "64": 10
+   },
+   "windowed_reread": false,
+   "read": {
+    "128": {
+     "n": 10,
+     "expected": 10,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.84,
+     "dur": 16.24,
+     "last_word_end": 16.0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 10,
+     "expected": 10,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.84,
+     "dur": 16.24,
+     "last_word_end": 16.0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "058016.mp3",
+   "start_s": 816.705,
+   "end_s": 832.905,
+   "plan_span": 714420,
+   "samples_44100_plan": 714420,
+   "score": 0.988,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 714420,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 714420,
+    "delta": 0
+   },
+   "ref_tokens": 10,
+   "read_words": {
+    "128": 10,
+    "64": 10
+   },
+   "windowed_reread": false,
+   "read": {
+    "128": {
+     "n": 10,
+     "expected": 10,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.46,
+     "dur": 16.2,
+     "last_word_end": 16.0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 10,
+     "expected": 10,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.46,
+     "dur": 16.2,
+     "last_word_end": 16.0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "058017.mp3",
+   "start_s": 832.905,
+   "end_s": 857.145,
+   "plan_span": 1068984,
+   "samples_44100_plan": 1068984,
+   "score": 0.943,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1068984,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1068984,
+    "delta": 0
+   },
+   "ref_tokens": 15,
+   "read_words": {
+    "128": 15,
+    "64": 15
+   },
+   "windowed_reread": false,
+   "read": {
+    "128": {
+     "n": 15,
+     "expected": 15,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.57,
+     "dur": 24.24,
+     "last_word_end": 24.0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 15,
+     "expected": 15,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.57,
+     "dur": 24.24,
+     "last_word_end": 24.0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "058018.mp3",
+   "start_s": 857.145,
+   "end_s": 889.93,
+   "plan_span": 1445819,
+   "samples_44100_plan": 1445819,
+   "score": 0.866,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1445819,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1445819,
+    "delta": 0
+   },
+   "ref_tokens": 17,
+   "read_words": {
+    "128": 17,
+    "64": 17
+   },
+   "windowed_reread": false,
+   "read": {
+    "128": {
+     "n": 17,
+     "expected": 17,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.08,
+     "dur": 32.785,
+     "last_word_end": 32.0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 17,
+     "expected": 17,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.08,
+     "dur": 32.785,
+     "last_word_end": 32.0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "058019.mp3",
+   "start_s": 889.93,
+   "end_s": 915.065,
+   "plan_span": 1108453,
+   "samples_44100_plan": 1108453,
+   "score": 0.957,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1108454,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1108454,
+    "delta": 1
+   },
+   "ref_tokens": 15,
+   "read_words": {
+    "128": 15,
+    "64": 15
+   },
+   "windowed_reread": false,
+   "read": {
+    "128": {
+     "n": 15,
+     "expected": 15,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.44,
+     "dur": 25.135,
+     "last_word_end": 24.0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 15,
+     "expected": 15,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.44,
+     "dur": 25.135,
+     "last_word_end": 24.0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "058020.mp3",
+   "start_s": 915.065,
+   "end_s": 931.715,
+   "plan_span": 734266,
+   "samples_44100_plan": 734266,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 734265,
+    "delta": -1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 734265,
+    "delta": -1
+   },
+   "ref_tokens": 8,
+   "read_words": {
+    "128": 8,
+    "64": 8
+   },
+   "windowed_reread": false,
+   "read": {
+    "128": {
+     "n": 8,
+     "expected": 8,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.51,
+     "dur": 16.65,
+     "last_word_end": 16.0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 8,
+     "expected": 8,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.51,
+     "dur": 16.65,
+     "last_word_end": 16.0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "058021.mp3",
+   "start_s": 931.715,
+   "end_s": 946.22,
+   "plan_span": 639670,
+   "samples_44100_plan": 639670,
+   "score": 0.971,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 639671,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 639671,
+    "delta": 1
+   },
+   "ref_tokens": 9,
+   "read_words": {
+    "128": 9,
+    "64": 9
+   },
+   "windowed_reread": false,
+   "read": {
+    "128": {
+     "n": 9,
+     "expected": 9,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.3,
+     "dur": 14.505,
+     "last_word_end": 14.0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 9,
+     "expected": 9,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.3,
+     "dur": 14.505,
+     "last_word_end": 14.0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "058022.mp3",
+   "start_s": 946.22,
+   "end_s": 1037.24,
+   "plan_span": 4013982,
+   "samples_44100_plan": 4013982,
+   "score": 0.957,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 4013982,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 4013982,
+    "delta": 0
+   },
+   "ref_tokens": 51,
+   "read_words": {
+    "128": 53,
+    "64": 53
+   },
+   "windowed_reread": false,
+   "read": {
+    "128": {
+     "n": 53,
+     "expected": 51,
+     "diff": 2,
+     "chunked": false,
+     "tail_gap": -0.26,
+     "dur": 91.02,
+     "last_word_end": 90.0,
+     "verdict": "cleared",
+     "note": "058022.mp3 at 128k: whole-file count 53 against 51 expected, +2; the recogniser repeats \"ولو كانوا\" twice. Last speech 89.74 s of 91.02 s.",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 53,
+     "expected": 51,
+     "diff": 2,
+     "chunked": false,
+     "tail_gap": -0.26,
+     "dur": 91.02,
+     "last_word_end": 90.0,
+     "verdict": "cleared",
+     "note": "058022.mp3 at 64k: whole-file count 53 against 51 expected, +2; the recogniser repeats \"ولو كانوا\" twice. Last speech 89.74 s of 91.02 s.",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap. 058009 at 64k also has a windowed re-read",
+     "transcript": "whole-file"
+    }
+   }
+  }
+ ]
+}
