@@ -666,7 +666,26 @@ def main():
                        'samples': round(d * 44100), 'delta': round(d * 44100) - plan}
         rows.append(row)
 
+    # The catalogue duration and the measured one travel with the table. A cut made from a short
+    # master looks exactly like a cut made from a whole one once the rows are written, so the two
+    # numbers are recorded here rather than left in a fetch log somebody has to go and find.
+    try:
+        cat_s = float(p['sec']) if p.get('sec') else None
+    except (TypeError, ValueError):
+        cat_s = None
+    meas_s = round(fetchpart.duration(a.part), 3)
+    if cat_s is not None and abs(meas_s - cat_s) > fetchpart.TOL:
+        json.dump({'refused': 'master decoded duration does not match map.json',
+                   'master': os.path.basename(a.part), 'decoded_s': meas_s,
+                   'catalogue_s': cat_s, 'diff_s': round(meas_s - cat_s, 3)},
+                  open(os.path.join(a.out, 'refuse.json'), 'w'))
+        print(f'REFUSE master decoded {meas_s:.3f}s against catalogue {cat_s}s')
+        return 2
+    print(f'master check: catalogue {cat_s}s, decoded {meas_s:.3f}s, '
+          f'diff {meas_s - cat_s:+.3f}s' if cat_s is not None else f'master check: decoded {meas_s:.3f}s, no catalogue entry')
     doc = {'part': a.part_index, 'ref': p['ref'], 'surah_range': [p['s1'], p['s2']],
+           'catalogue_s': cat_s, 'master_measured_s': meas_s,
+           'master_probed_s': round(dur, 2), 'master_tolerance_s': fetchpart.TOL,
            'grid_s': gap,
            'note': 'boundaries are midpoints of measured quiet runs; gap_used_s is the quiet-run '
                    'width the block splitter needed (0.8 is the default, below that the part was '
