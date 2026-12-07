@@ -7,6 +7,10 @@ Two failures this catches, both seen on wL's branches on 2026-12-07:
               arrives as 8,347 changed lines. A reviewer cannot see the change inside that, and anything
               else in the same commit hides in it. Each table is written in its own canonical form
               (indent 1, key order kept), so changed lines stay proportional to changed rows.
+  header-loss a header or a row field that main carries with a value and the branch has dropped or nulled.
+              Rule 102's field loss arrives this way through a merge: a branch that deletes a header looks
+              like a clean merge, and the tables that carry read_by_edition, tail_note, master_ref_note or
+              an edition_note lose it with nothing in the diff to see.
   regression  a table taken from the other clone's copy, or an older snapshot, carries the other tree's
               rows: stamped or hollow row-editions go UP against origin/main. A branch may leave main's
               debt where it is or reduce it; a write that increases it is a revert wearing a commit.
@@ -29,6 +33,13 @@ def load_gate():
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
+
+
+# exact renames only: read and read_counts are one slot under two names, and read_by_edition, read_64 and
+# read_128 are each their own header - a table that swaps read_by_edition for read_editions has dropped the
+# by-edition block, not renamed it
+READSTATE = ('read', 'read_counts')
+ROW_READSTATE = ('read', 'read_counts')
 
 
 def git(*args):
@@ -74,6 +85,9 @@ def main():
     if not changed:
         print('DIFFGUARD ok no table changed against %s' % ref)
         return 0
+    base = (git('merge-base', ref, 'HEAD') or '').strip() or ref
+    if base != ref:
+        print('diffguard: header loss is judged against the merge base %s, not %s' % (base[:8], ref))
     bad = []
     for path, add, dele in sorted(changed):
         try:
@@ -90,6 +104,44 @@ def main():
         if lines > allowance:
             bad.append(('churn', path, '%d changed lines for %d changed row(s) (allowance %d): the table was '
                                        're-serialised, not edited' % (lines, len(touched), int(allowance))))
+        # a header or row field the MERGE BASE carries and the branch has dropped is a deletion, not an edit.
+        # Compared against the base and not against main's tip: a key main added after the branch forked is
+        # not the branch's loss, and judging against the tip made every stale branch look like a deleter.
+        # The read-state keys are aliases of one slot (a table may carry read, read_counts, read_64,
+        # read_128 or read_by_edition), so a rename is not a loss; losing the slot entirely is.
+        base_txt = git('show', '%s:%s' % (base, path))
+        base_doc = json.loads(base_txt) if base_txt.strip() else {'files': []}
+        bb = blocks(base_doc)
+        lost = []
+        for k in base_doc:
+            if k == 'files':
+                continue
+            if base_doc.get(k) is None:
+                continue
+            if k in now and now.get(k) is not None:
+                continue
+            if k in READSTATE and any(now.get(x) is not None for x in READSTATE):
+                continue
+            lost.append(k)
+        row_fields = {}
+        for f, rb_ in bb.items():
+            nb_ = nb.get(f)
+            if not isinstance(nb_, dict):
+                continue
+            for k in rb_:
+                if rb_.get(k) is None:
+                    continue
+                if k in nb_ and nb_.get(k) is not None:
+                    continue
+                if k in ROW_READSTATE and any(nb_.get(x) is not None for x in ROW_READSTATE):
+                    continue
+                row_fields[k] = row_fields.get(k, 0) + 1
+        if lost:
+            bad.append(('header-loss', path, 'header(s) the merge base carries and this branch drops or nulls: %s'
+                        % ', '.join(sorted(lost))))
+        if row_fields:
+            bad.append(('header-loss', path, 'row field(s) the merge base carries and this branch drops: %s'
+                        % ', '.join('%s on %d row(s)' % (k, v) for k, v in sorted(row_fields.items()))))
         s_now, h_now = counts(gate, now)
         s_old, h_old = counts(gate, old)
         if s_now > s_old:
