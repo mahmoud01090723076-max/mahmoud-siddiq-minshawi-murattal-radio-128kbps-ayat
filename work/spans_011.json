@@ -4489,7 +4489,24 @@
       "window_n": 3,
       "record_decision": "edges_ok",
       "note": "the row block records a count and a transcript mode but no word list, so the last stored token was recovered from the read record; the stored last word is not this ayah last word, which is why the tail test could not place it"
-     }
+     },
+     "tail_voicing": {
+      "window_s": [
+       752.69,
+       774.06
+      ],
+      "duration_s": 21.37,
+      "voiced_fraction": 0.744,
+      "longest_voiced_run_s": 3.85,
+      "tail_rms_voiced": 0.0484,
+      "control_rms_last_200ms": 0.0117,
+      "level_ratio": 4.13,
+      "harmonicity_voiced": 0.883,
+      "control_harmonicity": 0.915,
+      "instrument": "100 ms frames at 50 ms hop over the window; per-frame rms and peak-normalised autocorrelation over 60-400 Hz as harmonicity; voiced where harmonicity>0.5 and rms>0.5x the control rms; control is the last 200 ms of the ayah own speech before the window",
+      "editions_note": "both editions are the same master segment re-encoded, so this measures the audio they share; the edition difference in the stored last token is a difference in the read, not in the audio"
+     },
+     "tail_voicing_conclusion": "the file has voiced, harmonic speech after the ayah last stored word - 74 per cent of frames voiced, a 3.85 s continuous run, at 4.1 times the control level - so the template token sits in a region that is genuinely voiced and the tail is a content defect whichever word the recogniser chose; the window transcribes as this ayah own text rather than the ident, so the ident is unconfirmed in the audio and the earlier reading that it was absent stands with that qualification"
     },
     "64": {
      "read": true,
@@ -4558,7 +4575,24 @@
       "window_n": 3,
       "record_decision": "edges_ok",
       "note": "the row block records a count and a transcript mode but no word list, so the last stored token was recovered from the read record; the stored last word is not this ayah last word, which is why the tail test could not place it"
-     }
+     },
+     "tail_voicing": {
+      "window_s": [
+       752.69,
+       774.06
+      ],
+      "duration_s": 21.37,
+      "voiced_fraction": 0.744,
+      "longest_voiced_run_s": 3.85,
+      "tail_rms_voiced": 0.0484,
+      "control_rms_last_200ms": 0.0117,
+      "level_ratio": 4.13,
+      "harmonicity_voiced": 0.883,
+      "control_harmonicity": 0.915,
+      "instrument": "100 ms frames at 50 ms hop over the window; per-frame rms and peak-normalised autocorrelation over 60-400 Hz as harmonicity; voiced where harmonicity>0.5 and rms>0.5x the control rms; control is the last 200 ms of the ayah own speech before the window",
+      "editions_note": "both editions are the same master segment re-encoded, so this measures the audio they share; the edition difference in the stored last token is a difference in the read, not in the audio"
+     },
+     "tail_voicing_conclusion": "the file has voiced, harmonic speech after the ayah last stored word - 74 per cent of frames voiced, a 3.85 s continuous run, at 4.1 times the control level - so the template token sits in a region that is genuinely voiced and the tail is a content defect whichever word the recogniser chose; the window transcribes as this ayah own text rather than the ident, so the ident is unconfirmed in the audio and the earlier reading that it was absent stands with that qualification"
     }
    }
   },
