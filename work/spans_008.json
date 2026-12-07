@@ -87,7 +87,8 @@
     "008070.mp3"
    ],
    "chunked": 1,
-   "method": "whole-file ASR with coverage control; every file checked against its own ayah first and last word"
+   "method": "whole-file ASR with coverage control; every file checked against its own ayah first and last word",
+   "_source": "128k repo"
   },
   "64": {
    "edition": "64",
@@ -124,7 +125,8 @@
     "008074.mp3"
    ],
    "chunked": 0,
-   "method": "whole-file ASR with coverage control; every file checked against its own ayah first and last word"
+   "method": "whole-file ASR with coverage control; every file checked against its own ayah first and last word",
+   "_source": "128k repo"
   }
  },
  "count_check": {
@@ -1056,7 +1058,7 @@
      "expected": 22,
      "diff": 8,
      "chunked": false,
-     "tail_gap": 1.24,
+     "tail_gap": 1.235,
      "first_ok": true,
      "last_ok": true,
      "first": "اذ",
@@ -1067,13 +1069,13 @@
      "first_expected": "اذ",
      "last_heard": "الاقدام",
      "last_expected": "الاقدام",
-     "file_dur": 52.24,
+     "file_dur": 52.235,
      "last_word_end": 51.0,
-     "instrument": "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file token list joined from the model's own segments - it never reads an archived text field, so no stored-text cap applies",
+     "instrument": "r9g.py (whole-file reader, faster-whisper small int8, vad_filter=False); the full segment token list is stored per file and the count is taken from it, never from a stored or excerpted text field",
      "transcript": "whole-file",
      "tail_class": "normal",
      "verdict": "cleared",
-     "note": "whole-file read repeats وينزل عليكم من السما ما ليطهركم به twice in the middle of the ayah (+8); the rest is in order and both ends are exact in both editions."
+     "note": "VAD screen flagged this row and the stored count is 8 over the ayah's 22. Both clauses are repeated in the audio, not in the read: the part's cut cache over the same span repeats وينزل عليكم من السما ما ليطهركم به and وليربط علي قلوبكم as well. A VAD-off whole-file read agrees word for word. Every reference word present, opens اذ, closes الاقدام."
     },
     "64": {
      "n": 30,
@@ -1130,7 +1132,7 @@
      "expected": 23,
      "diff": 0,
      "chunked": false,
-     "tail_gap": 1.37,
+     "tail_gap": 1.365,
      "first_ok": true,
      "last_ok": true,
      "first": "اذ",
@@ -1141,9 +1143,9 @@
      "first_expected": "اذ",
      "last_heard": "بنان",
      "last_expected": "بنان",
-     "file_dur": 31.37,
+     "file_dur": 31.365,
      "last_word_end": 30.0,
-     "instrument": "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file token list joined from the model's own segments - it never reads an archived text field, so no stored-text cap applies",
+     "instrument": "r9g.py (whole-file reader, faster-whisper small int8, vad_filter=False); the full segment token list is stored per file and the count is taken from it, never from a stored or excerpted text field",
      "transcript": "whole-file",
      "tail_class": "normal",
      "verdict": "clean",
@@ -1217,7 +1219,7 @@
      "last_expected": "العقاب",
      "file_dur": 22.13,
      "last_word_end": 21.0,
-     "instrument": "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file token list joined from the model's own segments - it never reads an archived text field, so no stored-text cap applies",
+     "instrument": "r9g.py (whole-file reader, faster-whisper small int8, vad_filter=False); the full segment token list is stored per file and the count is taken from it, never from a stored or excerpted text field",
      "transcript": "whole-file",
      "tail_class": "normal",
      "verdict": "clean",
@@ -1944,7 +1946,7 @@
      "expected": 11,
      "diff": -1,
      "chunked": false,
-     "tail_gap": 1.06,
+     "tail_gap": 0.76,
      "first_ok": true,
      "last_ok": true,
      "first": "ولو",
@@ -1956,12 +1958,12 @@
      "last_heard": "معرضون",
      "last_expected": "معرضون",
      "file_dur": 16.06,
-     "last_word_end": 15.0,
-     "instrument": "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file token list joined from the model's own segments - it never reads an archived text field, so no stored-text cap applies",
+     "last_word_end": 15.3,
+     "instrument": "r9g.py (whole-file reader, faster-whisper small int8, vad_filter=False); the full segment token list is stored per file and the count is taken from it, never from a stored or excerpted text field",
      "transcript": "whole-file",
      "tail_class": "normal",
      "verdict": "cleared",
-     "note": "fused words: ولو اسمعهم لتولوا is heard as ولو اسمعهم لتولوهم, which is the -1; both ends match in both editions."
+     "note": "VAD-off whole-file read, 10 against 11: لتولوا وهم is heard as one token لتولوهم, so وهم has no token of its own. The cut cache over the same span has the same fusion. Opens ولو, closes معرضون."
     },
     "64": {
      "n": 10,
@@ -3350,7 +3352,7 @@
      "expected": 35,
      "diff": 1,
      "chunked": false,
-     "tail_gap": 1.42,
+     "tail_gap": 1.38,
      "first_ok": true,
      "last_ok": true,
      "first": "اذ",
@@ -3362,12 +3364,12 @@
      "last_heard": "عليم",
      "last_expected": "عليم",
      "file_dur": 46.82,
-     "last_word_end": 45.4,
-     "instrument": "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file token list joined from the model's own segments - it never reads an archived text field, so no stored-text cap applies",
+     "last_word_end": 45.44,
+     "instrument": "r9g.py (whole-file reader, faster-whisper small int8, vad_filter=False); the full segment token list is stored per file and the count is taken from it, never from a stored or excerpted text field",
      "transcript": "whole-file",
      "tail_class": "normal",
      "verdict": "cleared",
-     "note": "token split: في الميعاد is heard as في المي عادي, which is the +1; both ends match in both editions."
+     "note": "VAD-off whole-file read, 36 against 35: الميعد is heard المي عادي, one reference word split into two tokens, and the cut cache over the same span splits it the same way. Opens اذ, closes عليم."
     },
     "64": {
      "n": 36,
@@ -3868,7 +3870,7 @@
      "expected": 18,
      "diff": -1,
      "chunked": false,
-     "tail_gap": 1.03,
+     "tail_gap": 1.025,
      "first_ok": true,
      "last_ok": true,
      "first": "اذ",
@@ -3879,20 +3881,20 @@
      "first_expected": "اذ",
      "last_heard": "حكيم",
      "last_expected": "حكيم",
-     "file_dur": 25.03,
+     "file_dur": 25.025,
      "last_word_end": 24.0,
-     "instrument": "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file token list joined from the model's own segments - it never reads an archived text field, so no stored-text cap applies",
+     "instrument": "r9g.py (whole-file reader, faster-whisper small int8, vad_filter=False); the full segment token list is stored per file and the count is taken from it, never from a stored or excerpted text field",
      "transcript": "whole-file",
      "tail_class": "normal",
      "verdict": "cleared",
-     "note": "fused word: أولئك هم المؤمنون is heard as اولائدينهم, which is the -1; both ends match in both editions."
+     "note": "VAD-off whole-file read, 17 against 18: غر هؤلاء is heard غرها اولاء, هؤلاء carried as one token اولاء, and the cut cache over the same span reads it the same way. Opens اذ, closes حكيم."
     },
     "64": {
      "n": 17,
      "expected": 18,
      "diff": -1,
      "chunked": false,
-     "tail_gap": 1.03,
+     "tail_gap": 1.025,
      "first_ok": true,
      "last_ok": true,
      "first": "اذ",
@@ -3903,13 +3905,13 @@
      "first_expected": "اذ",
      "last_heard": "حكيم",
      "last_expected": "حكيم",
-     "file_dur": 25.03,
+     "file_dur": 25.025,
      "last_word_end": 24.0,
-     "instrument": "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file token list joined from the model's own segments - it never reads an archived text field, so no stored-text cap applies",
+     "instrument": "r9g.py (whole-file reader, faster-whisper small int8, vad_filter=False); the full segment token list is stored per file and the count is taken from it, never from a stored or excerpted text field",
      "transcript": "whole-file",
      "tail_class": "normal",
      "verdict": "cleared",
-     "note": "fused word: أولئك هم المؤمنون is heard as اولائدينهم, which is the -1; both ends match in both editions."
+     "note": "the same غرها اولاء fusion in the 64 edition, 17 against 18, matching the cut cache; opens اذ, closes حكيم."
     }
    }
   },
@@ -3942,7 +3944,7 @@
      "expected": 13,
      "diff": 0,
      "chunked": false,
-     "tail_gap": 1.13,
+     "tail_gap": 1.125,
      "first_ok": true,
      "last_ok": true,
      "first": "ولو",
@@ -3953,9 +3955,9 @@
      "first_expected": "ولو",
      "last_heard": "الحريق",
      "last_expected": "الحريق",
-     "file_dur": 18.13,
+     "file_dur": 18.125,
      "last_word_end": 17.0,
-     "instrument": "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file token list joined from the model's own segments - it never reads an archived text field, so no stored-text cap applies",
+     "instrument": "r9g.py (whole-file reader, faster-whisper small int8, vad_filter=False); the full segment token list is stored per file and the count is taken from it, never from a stored or excerpted text field",
      "transcript": "whole-file",
      "tail_class": "normal",
      "verdict": "clean",
@@ -3966,7 +3968,7 @@
      "expected": 13,
      "diff": 0,
      "chunked": false,
-     "tail_gap": 1.13,
+     "tail_gap": 1.125,
      "first_ok": true,
      "last_ok": true,
      "first": "ولو",
@@ -3977,9 +3979,9 @@
      "first_expected": "ولو",
      "last_heard": "الحريق",
      "last_expected": "الحريق",
-     "file_dur": 18.13,
+     "file_dur": 18.125,
      "last_word_end": 17.0,
-     "instrument": "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file token list joined from the model's own segments - it never reads an archived text field, so no stored-text cap applies",
+     "instrument": "r9g.py (whole-file reader, faster-whisper small int8, vad_filter=False); the full segment token list is stored per file and the count is taken from it, never from a stored or excerpted text field",
      "transcript": "whole-file",
      "tail_class": "normal",
      "verdict": "clean",
@@ -4012,7 +4014,11 @@
    "s_per_word_expected": 1.456,
    "read": {
     "128": {
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 2},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 2
+     },
      "n": 9,
      "expected": 9,
      "diff": 0,
@@ -4037,7 +4043,11 @@
      "note": ""
     },
     "64": {
-     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 2},
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 2
+     },
      "n": 9,
      "expected": 9,
      "diff": 0,
