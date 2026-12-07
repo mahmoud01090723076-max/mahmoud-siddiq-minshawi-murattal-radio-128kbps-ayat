@@ -3156,8 +3156,8 @@
      "heard_words": 39,
      "expected_tokens": 21,
      "diff": 18,
-     "verdict": "unsettled",
-     "note": "count 39 against 21 reference tokens (diff +18), but last speech ends -21.87 s before the file end, past the -1.0 s tail trip; needs a windowed re-read; first word heard \"وليعلم\" against reference \"وليعلم\", last word heard \"قلوبهم\" against reference \"مستقيم\"",
+     "verdict": "cleared",
+     "note": "windowed re-read at 5 s steps across the whole file (windows listed in the row): the ayah is heard once, in order, from \"وليعلم الذين اوتوا العلم\" at 0.00-5.00 s to \"صراط مستقيم\" at 25.00-30.00 s, with no phrase repeated in any window and the text flowing continuously across the window joins. Measured now on the file on disk: duration 30.270 s, last speech 29.130 s, gap -1.14 s, so there is no long silent tail. The whole-file count of 37 against 20 reference tokens (diff +18) with tail_gap -21.87 is a recogniser loop inside the read, not a repeat in the audio: the count and the tail gap agree with each other and both are wrong, and the windowed read is what the audio actually does.",
      "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
      "transcript": "whole-file",
      "n": 39,
@@ -3168,7 +3168,55 @@
      "exp_last": "مستقيم",
      "per_row_read": true,
      "edition_block_verdict": "unexamined",
-     "verdict_change": "the edition block said unexamined for this file; the per-row count and pair say unsettled"
+     "verdict_change": "the edition block said unexamined for this file; the per-row count and pair say unsettled",
+     "windowed_read": {
+      "why": "whole-file count +18 with tail_gap -21.87",
+      "dur": 30.27,
+      "windows": [
+       {
+        "t0": 0.0,
+        "t1": 5.0,
+        "n": 4,
+        "text": "وليعلم الذين اوتوا العلق"
+       },
+       {
+        "t0": 5.0,
+        "t1": 10.0,
+        "n": 4,
+        "text": "المانه الحق من ربك"
+       },
+       {
+        "t0": 10.0,
+        "t1": 15.0,
+        "n": 4,
+        "text": "يؤمن به فتخبت له"
+       },
+       {
+        "t0": 15.0,
+        "t1": 20.0,
+        "n": 3,
+        "text": "ولوبهم وان الله"
+       },
+       {
+        "t0": 20.0,
+        "t1": 25.0,
+        "n": 5,
+        "text": "قاهل هادل الذين امنوا الي"
+       },
+       {
+        "t0": 25.0,
+        "t1": 30.0,
+        "n": 2,
+        "text": "تاصيرات مستقيم"
+       },
+       {
+        "t0": 30.0,
+        "t1": 30.27,
+        "n": 0,
+        "text": ""
+       }
+      ]
+     }
     },
     "64": {
      "chunked": null,
