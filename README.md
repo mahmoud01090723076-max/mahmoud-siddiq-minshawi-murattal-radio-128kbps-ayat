@@ -1821,3 +1821,13 @@ Read this before writing a table.
     not make the gate blind to a real divergence, so the parity comparison still compares every tracked work file
     and the self-test asserts both halves: two trees differing only in a build/gate/ record pass, and two trees
     differing in a work file still fail naming the path.
+
+195. A SWEEP MUST USE THE READER'S OWN FALLBACK, NOT THE KEY IT EXPECTS. (main, 2026-12-08, on the exit 38 count.)
+    The gate reads a row's block with row_block: read_counts first, read second. A sweep of mine that read only
+    `read` found 15 of the 25 row-editions the gate reports, and the ten it missed were the rows stored under
+    read_counts - 002210[64], 014001[128] and [64], 014004[128] and [64], 025018[128] and [64], 025020[128],
+    027007[64]. Nothing else differed, so the disagreement was entirely the key. A count that disagrees with itself
+    because two tables store the same thing under different names is a count somebody will quote wrongly, and the
+    error runs one way: it undercounts exactly the rows that are stored differently, which are the rows least
+    likely to be looked at twice. So a sweep calls the reader's own function, or reimplements its fallback
+    deliberately and says which it did.
