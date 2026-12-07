@@ -209,7 +209,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "بسم",
+     "last_heard": "الرحيم",
+     "n_tokens": 4,
+     "tokens": [
+      "بسم",
+      "الله",
+      "الرحمن",
+      "الرحيم"
+     ],
+     "transcript_text": "بسم الله الرحمن الرحيم",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 6.0,
+     "last_speech_end": 5.54,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 4,
@@ -221,7 +240,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "بسم",
+     "last_heard": "الرحيم",
+     "n_tokens": 4,
+     "tokens": [
+      "بسم",
+      "الله",
+      "الرحمن",
+      "الرحيم"
+     ],
+     "transcript_text": "بسم الله الرحمن الرحيم",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 6.0,
+     "last_speech_end": 5.54,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -258,7 +296,24 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "count matched (n=2, expected=2) and the flagged edge is the recogniser's spelling of the ayah's own word: replaced: heard \"وصافه تصافه\" where the ayah has \"والصفت صفا\" (heard 1-2 of 2 against reference 1-2 of 2); last heard \"تصافه\" against the ayah's last word \"صفا\"; first heard \"وصافه\" against its first \"والصفت\"; head_ok False tail_ok False prev_leak False next_leak False"
+     "note": "count matched (n=2, expected=2) and the flagged edge is the recogniser's spelling of the ayah's own word: replaced: heard \"وصافه تصافه\" where the ayah has \"والصفت صفا\" (heard 1-2 of 2 against reference 1-2 of 2); last heard \"تصافه\" against the ayah's last word \"صفا\"; first heard \"وصافه\" against its first \"والصفت\"; head_ok False tail_ok False prev_leak False next_leak False",
+     "first_heard": "وصافه",
+     "last_heard": "تصافه",
+     "n_tokens": 2,
+     "tokens": [
+      "وصافه",
+      "تصافه"
+     ],
+     "transcript_text": "وصافة تصافة",
+     "head_ok": false,
+     "tail_ok": false,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 6.0,
+     "last_speech_end": 5.7700000000000005,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 2,
@@ -270,7 +325,24 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "count matched (n=2, expected=2) and the flagged edge is the recogniser's spelling of the ayah's own word: replaced: heard \"وصافه وصافه\" where the ayah has \"والصفت صفا\" (heard 1-2 of 2 against reference 1-2 of 2); last heard \"وصافه\" against the ayah's last word \"صفا\"; first heard \"وصافه\" against its first \"والصفت\"; head_ok False tail_ok False prev_leak False next_leak False"
+     "note": "count matched (n=2, expected=2) and the flagged edge is the recogniser's spelling of the ayah's own word: replaced: heard \"وصافه وصافه\" where the ayah has \"والصفت صفا\" (heard 1-2 of 2 against reference 1-2 of 2); last heard \"وصافه\" against the ayah's last word \"صفا\"; first heard \"وصافه\" against its first \"والصفت\"; head_ok False tail_ok False prev_leak False next_leak False",
+     "first_heard": "وصافه",
+     "last_heard": "وصافه",
+     "n_tokens": 2,
+     "tokens": [
+      "وصافه",
+      "وصافه"
+     ],
+     "transcript_text": "وصافة وصافة",
+     "head_ok": false,
+     "tail_ok": false,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 6.0,
+     "last_speech_end": 5.7700000000000005,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -307,7 +379,24 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "count matched (n=2, expected=2) and the flagged edge is the recogniser's spelling of the ayah's own word: replaced: heard \"فزاجرات\" where the ayah has \"فالزجرت\" (heard 1-1 of 2 against reference 1-1 of 2); last heard \"زجرا\" against the ayah's last word \"زجرا\"; first heard \"فزاجرات\" against its first \"فالزجرت\"; head_ok False tail_ok True prev_leak False next_leak False"
+     "note": "count matched (n=2, expected=2) and the flagged edge is the recogniser's spelling of the ayah's own word: replaced: heard \"فزاجرات\" where the ayah has \"فالزجرت\" (heard 1-1 of 2 against reference 1-1 of 2); last heard \"زجرا\" against the ayah's last word \"زجرا\"; first heard \"فزاجرات\" against its first \"فالزجرت\"; head_ok False tail_ok True prev_leak False next_leak False",
+     "first_heard": "فزاجرات",
+     "last_heard": "زجرا",
+     "n_tokens": 2,
+     "tokens": [
+      "فزاجرات",
+      "زجرا"
+     ],
+     "transcript_text": "فزاجرات زجراء",
+     "head_ok": false,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 4.0,
+     "last_speech_end": 3.74,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 2,
@@ -319,7 +408,24 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "فالزاجرات",
+     "last_heard": "زجره",
+     "n_tokens": 2,
+     "tokens": [
+      "فالزاجرات",
+      "زجره"
+     ],
+     "transcript_text": "فَالزَّاجِرَاتِ زَجِرَةِ",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 4.0,
+     "last_speech_end": 3.74,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -356,7 +462,24 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "فالتاليات",
+     "last_heard": "ذكري",
+     "n_tokens": 2,
+     "tokens": [
+      "فالتاليات",
+      "ذكري"
+     ],
+     "transcript_text": "فالتاليات ذكرى",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 4.0,
+     "last_speech_end": 3.73,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 2,
@@ -368,7 +491,24 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "فالتاليات",
+     "last_heard": "ذكري",
+     "n_tokens": 2,
+     "tokens": [
+      "فالتاليات",
+      "ذكري"
+     ],
+     "transcript_text": "فالتاليات ذكرى",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 4.0,
+     "last_speech_end": 3.73,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -405,7 +545,25 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "ان",
+     "last_heard": "لوحد",
+     "n_tokens": 3,
+     "tokens": [
+      "ان",
+      "الهكم",
+      "لوحد"
+     ],
+     "transcript_text": "إن إلهكم لوحد",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 5.0,
+     "last_speech_end": 4.67,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 3,
@@ -417,7 +575,25 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "ان",
+     "last_heard": "لوحد",
+     "n_tokens": 3,
+     "tokens": [
+      "ان",
+      "الهكم",
+      "لوحد"
+     ],
+     "transcript_text": "إن إلهكم لوحد",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 5.0,
+     "last_speech_end": 4.67,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -454,7 +630,29 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "رب",
+     "last_heard": "المشارق",
+     "n_tokens": 7,
+     "tokens": [
+      "رب",
+      "السماوات",
+      "والارض",
+      "وما",
+      "بينهما",
+      "ورب",
+      "المشارق"
+     ],
+     "transcript_text": "رب السماوات والأرض وما بينهما ورب المشارق",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 9.0,
+     "last_speech_end": 9.24,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 7,
@@ -466,7 +664,29 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "رب",
+     "last_heard": "المشارق",
+     "n_tokens": 7,
+     "tokens": [
+      "رب",
+      "السماوات",
+      "والارض",
+      "وما",
+      "بينهما",
+      "ورب",
+      "المشارق"
+     ],
+     "transcript_text": "رب السماوات والأرض وما بينهما ورب المشارق",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 9.0,
+     "last_speech_end": 9.24,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -503,7 +723,28 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "ان",
+     "last_heard": "الكواكب",
+     "n_tokens": 6,
+     "tokens": [
+      "ان",
+      "زين",
+      "السما",
+      "الدنيا",
+      "بزينه",
+      "الكواكب"
+     ],
+     "transcript_text": "إن زين السماء الدنيا بزينة الكواكب",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 11.0,
+     "last_speech_end": 10.91,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 6,
@@ -515,7 +756,28 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "ان",
+     "last_heard": "الكواكب",
+     "n_tokens": 6,
+     "tokens": [
+      "ان",
+      "زينا",
+      "السما",
+      "الدنيا",
+      "بزينه",
+      "الكواكب"
+     ],
+     "transcript_text": "إن زينا السماء الدنيا بزينة الكواكب",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 11.0,
+     "last_speech_end": 10.91,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -552,7 +814,27 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "count matched (n=5, expected=5) and the flagged edge is the recogniser's spelling of the ayah's own word: replaced: heard \"وحظم\" where the ayah has \"وحفظا\" (heard 1-1 of 5 against reference 1-1 of 5); last heard \"مارد\" against the ayah's last word \"مارد\"; first heard \"وحظم\" against its first \"وحفظا\"; head_ok False tail_ok True prev_leak False next_leak False"
+     "note": "count matched (n=5, expected=5) and the flagged edge is the recogniser's spelling of the ayah's own word: replaced: heard \"وحظم\" where the ayah has \"وحفظا\" (heard 1-1 of 5 against reference 1-1 of 5); last heard \"مارد\" against the ayah's last word \"مارد\"; first heard \"وحظم\" against its first \"وحفظا\"; head_ok False tail_ok True prev_leak False next_leak False",
+     "first_heard": "وحظم",
+     "last_heard": "مارد",
+     "n_tokens": 5,
+     "tokens": [
+      "وحظم",
+      "من",
+      "كل",
+      "شيطان",
+      "مارد"
+     ],
+     "transcript_text": "وحظم من كل شيطان مارد",
+     "head_ok": false,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 7.0,
+     "last_speech_end": 7.23,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 5,
@@ -564,7 +846,27 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "count matched (n=5, expected=5) and the flagged edge is the recogniser's spelling of the ayah's own word: replaced: heard \"وحظم\" where the ayah has \"وحفظا\" (heard 1-1 of 5 against reference 1-1 of 5); last heard \"مارد\" against the ayah's last word \"مارد\"; first heard \"وحظم\" against its first \"وحفظا\"; head_ok False tail_ok True prev_leak False next_leak False"
+     "note": "count matched (n=5, expected=5) and the flagged edge is the recogniser's spelling of the ayah's own word: replaced: heard \"وحظم\" where the ayah has \"وحفظا\" (heard 1-1 of 5 against reference 1-1 of 5); last heard \"مارد\" against the ayah's last word \"مارد\"; first heard \"وحظم\" against its first \"وحفظا\"; head_ok False tail_ok True prev_leak False next_leak False",
+     "first_heard": "وحظم",
+     "last_heard": "مارد",
+     "n_tokens": 5,
+     "tokens": [
+      "وحظم",
+      "من",
+      "كل",
+      "شيطان",
+      "مارد"
+     ],
+     "transcript_text": "وحظم من كل شيطان مارد",
+     "head_ok": false,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 8.0,
+     "last_speech_end": 7.23,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -601,7 +903,31 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "لا",
+     "last_heard": "جانب",
+     "n_tokens": 9,
+     "tokens": [
+      "لا",
+      "يسمعون",
+      "الي",
+      "الملا",
+      "الاعلي",
+      "ويقذفون",
+      "من",
+      "كل",
+      "جانب"
+     ],
+     "transcript_text": "لا يسمعون إلى الملأ الأعلى ويقذفون من كل جانب",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 11.0,
+     "last_speech_end": 10.91,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 9,
@@ -613,7 +939,31 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "لا",
+     "last_heard": "جانب",
+     "n_tokens": 9,
+     "tokens": [
+      "لا",
+      "يسمعون",
+      "الي",
+      "الملا",
+      "الاعلي",
+      "ويقذفون",
+      "من",
+      "كل",
+      "جانب"
+     ],
+     "transcript_text": "لا يسمعون إلى الملأ الأعلى ويقذفون من كل جانب",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 11.0,
+     "last_speech_end": 10.91,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -650,7 +1000,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "دحورا",
+     "last_heard": "وصب",
+     "n_tokens": 4,
+     "tokens": [
+      "دحورا",
+      "ولهم",
+      "عذاب",
+      "وصب"
+     ],
+     "transcript_text": "دُحُورا ولهم عذاب وصب",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 7.0,
+     "last_speech_end": 6.25,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 4,
@@ -662,7 +1031,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "دحورا",
+     "last_heard": "وصب",
+     "n_tokens": 4,
+     "tokens": [
+      "دحورا",
+      "ولهم",
+      "عذاب",
+      "وصب"
+     ],
+     "transcript_text": "دحورا ولهم عذاب وصب",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 7.0,
+     "last_speech_end": 6.25,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -699,7 +1087,29 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "الا",
+     "last_heard": "ثاقب",
+     "n_tokens": 7,
+     "tokens": [
+      "الا",
+      "من",
+      "خطف",
+      "الخطفه",
+      "فاتبعه",
+      "شهاب",
+      "ثاقب"
+     ],
+     "transcript_text": "إلا من خطف الخطفة فأتبعه شهاب ثاقب",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 9.6,
+     "last_speech_end": 9.13,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 7,
@@ -711,7 +1121,29 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "الا",
+     "last_heard": "ثاقب",
+     "n_tokens": 7,
+     "tokens": [
+      "الا",
+      "من",
+      "خطف",
+      "الخطفه",
+      "فاتبعه",
+      "شهاب",
+      "ثاقب"
+     ],
+     "transcript_text": "إلا من خطف الخطفة فأتبعه شهاب ثاقب",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 9.6,
+     "last_speech_end": 9.13,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -748,7 +1180,32 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "short by 2 is أم من fused into \"أما\": 0-12 s hears \"فاستفتهم أهم أشد خلقا أما خلقنا إنا خلقنا\" and 10 s to the end \"نا خلقناهم من طين اللازب\", so every word is present and both edges are right (whole-file n=10, expected=12, diff=-2)"
+     "note": "short by 2 is أم من fused into \"أما\": 0-12 s hears \"فاستفتهم أهم أشد خلقا أما خلقنا إنا خلقنا\" and 10 s to the end \"نا خلقناهم من طين اللازب\", so every word is present and both edges are right (whole-file n=10, expected=12, diff=-2)",
+     "first_heard": "فاستفتهم",
+     "last_heard": "اللازب",
+     "n_tokens": 10,
+     "tokens": [
+      "فاستفتهم",
+      "اهم",
+      "اشد",
+      "خلقا",
+      "اما",
+      "خلقنا",
+      "انا",
+      "خلقناهم",
+      "منطين",
+      "اللازب"
+     ],
+     "transcript_text": "فاستفتهم أهم أشد خلقا أما خلقنا إنا خلقناهم منطين اللازب",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 16.0,
+     "last_speech_end": 15.97,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 12,
@@ -760,7 +1217,32 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "short by 2 is أم من fused into \"أما\": 0-12 s hears \"فاستفتهم أهم أشد خلقا أما خلقنا إنا خلقنا\" and 10 s to the end \"نا خلقناهم من طين اللازب\", so every word is present and both edges are right (whole-file n=10, expected=12, diff=-2)"
+     "note": "short by 2 is أم من fused into \"أما\": 0-12 s hears \"فاستفتهم أهم أشد خلقا أما خلقنا إنا خلقنا\" and 10 s to the end \"نا خلقناهم من طين اللازب\", so every word is present and both edges are right (whole-file n=10, expected=12, diff=-2)",
+     "first_heard": "فاستفتهم",
+     "last_heard": "اللازب",
+     "n_tokens": 10,
+     "tokens": [
+      "فاستفتهم",
+      "اهم",
+      "اشد",
+      "خلقا",
+      "اما",
+      "خلقنا",
+      "انا",
+      "خلقناهم",
+      "منطين",
+      "اللازب"
+     ],
+     "transcript_text": "فاستفتهم أهم أشد خلقا أما خلقنا إنا خلقناهم منطين اللازب",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 16.0,
+     "last_speech_end": 15.97,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -797,7 +1279,25 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "بل",
+     "last_heard": "ويسخرون",
+     "n_tokens": 3,
+     "tokens": [
+      "بل",
+      "عجيبه",
+      "ويسخرون"
+     ],
+     "transcript_text": "بل عجيبة ويسخرون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 4.0,
+     "last_speech_end": 4.1,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 3,
@@ -809,7 +1309,25 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "بل",
+     "last_heard": "ويسخرون",
+     "n_tokens": 3,
+     "tokens": [
+      "بل",
+      "عجيبه",
+      "ويسخرون"
+     ],
+     "transcript_text": "بل عجيبة ويسخرون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 4.0,
+     "last_speech_end": 4.1,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -846,7 +1364,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "واذا",
+     "last_heard": "يذكرون",
+     "n_tokens": 4,
+     "tokens": [
+      "واذا",
+      "ذكروا",
+      "لا",
+      "يذكرون"
+     ],
+     "transcript_text": "وإذا ذكروا لا يذكرون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 5.0,
+     "last_speech_end": 5.08,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 4,
@@ -858,7 +1395,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "واذا",
+     "last_heard": "يذكرون",
+     "n_tokens": 4,
+     "tokens": [
+      "واذا",
+      "ذكروا",
+      "لا",
+      "يذكرون"
+     ],
+     "transcript_text": "وإذا ذكروا لا يذكرون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 5.0,
+     "last_speech_end": 5.08,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -895,7 +1451,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "واذا",
+     "last_heard": "يستسخرون",
+     "n_tokens": 4,
+     "tokens": [
+      "واذا",
+      "راوا",
+      "ايه",
+      "يستسخرون"
+     ],
+     "transcript_text": "وإذا رأوا آية يستسخرون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 6.3,
+     "last_speech_end": 6.13,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 4,
@@ -907,7 +1482,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "واذا",
+     "last_heard": "يستسخرون",
+     "n_tokens": 4,
+     "tokens": [
+      "واذا",
+      "راوا",
+      "ايه",
+      "يستسخرون"
+     ],
+     "transcript_text": "وإذا رأوا آية يستسخرون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 6.3,
+     "last_speech_end": 6.12,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -944,7 +1538,28 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "وقالوا",
+     "last_heard": "مبين",
+     "n_tokens": 6,
+     "tokens": [
+      "وقالوا",
+      "ان",
+      "هذا",
+      "الا",
+      "سحر",
+      "مبين"
+     ],
+     "transcript_text": "وقالوا إن هذا إلا سحر مبين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 7.0,
+     "last_speech_end": 6.98,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 6,
@@ -956,7 +1571,28 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "وقالوا",
+     "last_heard": "مبين",
+     "n_tokens": 6,
+     "tokens": [
+      "وقالوا",
+      "ان",
+      "هذا",
+      "الا",
+      "سحر",
+      "مبين"
+     ],
+     "transcript_text": "وقالوا إن هذا إلا سحر مبين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 7.24,
+     "last_speech_end": 6.98,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -993,7 +1629,29 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "اذا",
+     "last_heard": "لمبعوثون",
+     "n_tokens": 7,
+     "tokens": [
+      "اذا",
+      "متنا",
+      "وكننا",
+      "ترابا",
+      "وعظاما",
+      "انا",
+      "لمبعوثون"
+     ],
+     "transcript_text": "إذا متنا وكننا ترابا وعظاما أنا لمبعوثون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 11.8,
+     "last_speech_end": 11.47,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 7,
@@ -1005,7 +1663,29 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "اذا",
+     "last_heard": "لمبعوثون",
+     "n_tokens": 7,
+     "tokens": [
+      "اذا",
+      "متنا",
+      "وكننا",
+      "ترابا",
+      "وعظاما",
+      "انا",
+      "لمبعوثون"
+     ],
+     "transcript_text": "إذا متنا وكننا ترابا وعظاما أنا لمبعوثون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 11.8,
+     "last_speech_end": 11.47,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -1042,7 +1722,25 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "diff +1 (n=3, expected=2): replaced: heard \"او ابا\" where the ayah has \"اواباؤنا\" (heard 1-2 of 3 against reference 1-1 of 2); last heard \"الاولون\" against the ayah's last word \"الاولون\"; first heard \"او\" against its first \"اواباؤنا\""
+     "note": "diff +1 (n=3, expected=2): replaced: heard \"او ابا\" where the ayah has \"اواباؤنا\" (heard 1-2 of 3 against reference 1-1 of 2); last heard \"الاولون\" against the ayah's last word \"الاولون\"; first heard \"او\" against its first \"اواباؤنا\"",
+     "first_heard": "او",
+     "last_heard": "الاولون",
+     "n_tokens": 3,
+     "tokens": [
+      "او",
+      "ابا",
+      "الاولون"
+     ],
+     "transcript_text": "أو أباء الأولون",
+     "head_ok": false,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 6.0,
+     "last_speech_end": 5.64,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 2,
@@ -1054,7 +1752,25 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "diff +1 (n=3, expected=2): replaced: heard \"او ابا\" where the ayah has \"اواباؤنا\" (heard 1-2 of 3 against reference 1-1 of 2); last heard \"الاولون\" against the ayah's last word \"الاولون\"; first heard \"او\" against its first \"اواباؤنا\""
+     "note": "diff +1 (n=3, expected=2): replaced: heard \"او ابا\" where the ayah has \"اواباؤنا\" (heard 1-2 of 3 against reference 1-1 of 2); last heard \"الاولون\" against the ayah's last word \"الاولون\"; first heard \"او\" against its first \"اواباؤنا\"",
+     "first_heard": "او",
+     "last_heard": "الاولون",
+     "n_tokens": 3,
+     "tokens": [
+      "او",
+      "ابا",
+      "الاولون"
+     ],
+     "transcript_text": "أو أباء الأولون",
+     "head_ok": false,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 6.0,
+     "last_speech_end": 5.64,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -1091,7 +1807,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "قل",
+     "last_heard": "داخرون",
+     "n_tokens": 4,
+     "tokens": [
+      "قل",
+      "نعم",
+      "وانتم",
+      "داخرون"
+     ],
+     "transcript_text": "قل نعم وأنتم داخرون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 5.5,
+     "last_speech_end": 5.21,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 4,
@@ -1103,7 +1838,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "قل",
+     "last_heard": "داخرون",
+     "n_tokens": 4,
+     "tokens": [
+      "قل",
+      "نعم",
+      "وانتم",
+      "داخرون"
+     ],
+     "transcript_text": "قل نعم وأنتم داخرون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 5.5,
+     "last_speech_end": 5.21,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -1140,7 +1894,29 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "فانما",
+     "last_heard": "ينظرون",
+     "n_tokens": 7,
+     "tokens": [
+      "فانما",
+      "هي",
+      "زجره",
+      "واحده",
+      "فاذا",
+      "هم",
+      "ينظرون"
+     ],
+     "transcript_text": "فإنما هي زجرة واحدة فإذا هم ينظرون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 11.0,
+     "last_speech_end": 10.92,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 7,
@@ -1152,7 +1928,29 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "فانما",
+     "last_heard": "ينظرون",
+     "n_tokens": 7,
+     "tokens": [
+      "فانما",
+      "هي",
+      "زجره",
+      "واحده",
+      "فاذا",
+      "هم",
+      "ينظرون"
+     ],
+     "transcript_text": "فإنما هي زجرة واحدة فإذا هم ينظرون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 11.0,
+     "last_speech_end": 10.92,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -1189,7 +1987,28 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "diff +1 (n=6, expected=5): replaced: heard \"يا ويلنا\" where the ayah has \"يويلنا\" (heard 2-3 of 6 against reference 2-2 of 5); last heard \"الدين\" against the ayah's last word \"الدين\"; first heard \"وقالوا\" against its first \"وقالوا\""
+     "note": "diff +1 (n=6, expected=5): replaced: heard \"يا ويلنا\" where the ayah has \"يويلنا\" (heard 2-3 of 6 against reference 2-2 of 5); last heard \"الدين\" against the ayah's last word \"الدين\"; first heard \"وقالوا\" against its first \"وقالوا\"",
+     "first_heard": "وقالوا",
+     "last_heard": "الدين",
+     "n_tokens": 6,
+     "tokens": [
+      "وقالوا",
+      "يا",
+      "ويلنا",
+      "هذا",
+      "يوم",
+      "الدين"
+     ],
+     "transcript_text": "وقالوا يا ويلنا هذا يوم الدين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 7.0,
+     "last_speech_end": 6.7700000000000005,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 5,
@@ -1201,7 +2020,28 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "diff +1 (n=6, expected=5): replaced: heard \"يا ويلنا\" where the ayah has \"يويلنا\" (heard 2-3 of 6 against reference 2-2 of 5); last heard \"الدين\" against the ayah's last word \"الدين\"; first heard \"وقالوا\" against its first \"وقالوا\""
+     "note": "diff +1 (n=6, expected=5): replaced: heard \"يا ويلنا\" where the ayah has \"يويلنا\" (heard 2-3 of 6 against reference 2-2 of 5); last heard \"الدين\" against the ayah's last word \"الدين\"; first heard \"وقالوا\" against its first \"وقالوا\"",
+     "first_heard": "وقالوا",
+     "last_heard": "الدين",
+     "n_tokens": 6,
+     "tokens": [
+      "وقالوا",
+      "يا",
+      "ويلنا",
+      "هذا",
+      "يوم",
+      "الدين"
+     ],
+     "transcript_text": "وقالوا يا ويلنا هذا يوم الدين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 7.0,
+     "last_speech_end": 6.7700000000000005,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -1238,7 +2078,29 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "هذا",
+     "last_heard": "تكذبون",
+     "n_tokens": 7,
+     "tokens": [
+      "هذا",
+      "يوم",
+      "الفصل",
+      "الذي",
+      "كنت",
+      "به",
+      "تكذبون"
+     ],
+     "transcript_text": "هذا يوم الفصل الذي كنت به تكذبون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 9.6,
+     "last_speech_end": 9.31,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 7,
@@ -1250,7 +2112,29 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "هذا",
+     "last_heard": "تكذبون",
+     "n_tokens": 7,
+     "tokens": [
+      "هذا",
+      "يوم",
+      "الفصل",
+      "الذي",
+      "كنت",
+      "به",
+      "تكذبون"
+     ],
+     "transcript_text": "هذا يوم الفصل الذي كنت به تكذبون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 9.6,
+     "last_speech_end": 9.31,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -1287,7 +2171,29 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "احشر",
+     "last_heard": "يعبدون",
+     "n_tokens": 7,
+     "tokens": [
+      "احشر",
+      "الذين",
+      "ظلموا",
+      "وازواجهم",
+      "وما",
+      "كانوا",
+      "يعبدون"
+     ],
+     "transcript_text": "أحشر الذين ظلموا وأزواجهم وما كانوا يعبدون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 9.0,
+     "last_speech_end": 9.15,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 7,
@@ -1299,7 +2205,29 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "احشر",
+     "last_heard": "يعبدون",
+     "n_tokens": 7,
+     "tokens": [
+      "احشر",
+      "الذين",
+      "ظلموا",
+      "وازواجهم",
+      "وما",
+      "كانوا",
+      "يعبدون"
+     ],
+     "transcript_text": "أحشر الذين ظلموا وأزواجهم وما كانوا يعبدون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 9.0,
+     "last_speech_end": 9.15,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -1336,7 +2264,29 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "من",
+     "last_heard": "الجحيم",
+     "n_tokens": 7,
+     "tokens": [
+      "من",
+      "دون",
+      "الله",
+      "فهدوهم",
+      "الي",
+      "صراط",
+      "الجحيم"
+     ],
+     "transcript_text": "من دون الله فهدوهم إلى صراط الجحيم",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 9.6,
+     "last_speech_end": 9.35,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 7,
@@ -1348,7 +2298,29 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "من",
+     "last_heard": "الجحيم",
+     "n_tokens": 7,
+     "tokens": [
+      "من",
+      "دون",
+      "الله",
+      "فهدوهم",
+      "الي",
+      "صراط",
+      "الجحيم"
+     ],
+     "transcript_text": "من دون الله فهدوهم إلى صراط الجحيم",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 9.6,
+     "last_speech_end": 9.35,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -1385,7 +2357,25 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "وقفوهم",
+     "last_heard": "مسؤولون",
+     "n_tokens": 3,
+     "tokens": [
+      "وقفوهم",
+      "انهم",
+      "مسؤولون"
+     ],
+     "transcript_text": "وقفوهم إنهم مسؤولون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 8.0,
+     "last_speech_end": 8.06,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 3,
@@ -1397,7 +2387,25 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "وقفوهم",
+     "last_heard": "مسؤولون",
+     "n_tokens": 3,
+     "tokens": [
+      "وقفوهم",
+      "انهم",
+      "مسؤولون"
+     ],
+     "transcript_text": "وقفوهم إنهم مسؤولون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 8.0,
+     "last_speech_end": 8.06,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -1434,7 +2442,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "ما",
+     "last_heard": "تناصرون",
+     "n_tokens": 4,
+     "tokens": [
+      "ما",
+      "لكم",
+      "لا",
+      "تناصرون"
+     ],
+     "transcript_text": "ما لكم لا تناصرون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 4.0,
+     "last_speech_end": 4.16,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 4,
@@ -1446,7 +2473,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "ما",
+     "last_heard": "تناصرون",
+     "n_tokens": 4,
+     "tokens": [
+      "ما",
+      "لكم",
+      "لا",
+      "تناصرون"
+     ],
+     "transcript_text": "ما لكم لا تناصرون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 5.0,
+     "last_speech_end": 4.16,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -1483,7 +2529,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "بل",
+     "last_heard": "مستسلمون",
+     "n_tokens": 4,
+     "tokens": [
+      "بل",
+      "هم",
+      "اليوم",
+      "مستسلمون"
+     ],
+     "transcript_text": "بل هم اليوم مستسلمون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 5.0,
+     "last_speech_end": 4.98,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 4,
@@ -1495,7 +2560,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "بل",
+     "last_heard": "مستسلمون",
+     "n_tokens": 4,
+     "tokens": [
+      "بل",
+      "هم",
+      "اليوم",
+      "مستسلمون"
+     ],
+     "transcript_text": "بل هم اليوم مستسلمون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 5.0,
+     "last_speech_end": 4.98,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -1532,7 +2616,27 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "واقبل",
+     "last_heard": "سالون",
+     "n_tokens": 5,
+     "tokens": [
+      "واقبل",
+      "بعضهم",
+      "علي",
+      "بعضيه",
+      "سالون"
+     ],
+     "transcript_text": "وأقبل بعضهم على بعضية ساءلون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 9.0,
+     "last_speech_end": 8.700000000000001,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 5,
@@ -1544,7 +2648,27 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "واقبل",
+     "last_heard": "سالون",
+     "n_tokens": 5,
+     "tokens": [
+      "واقبل",
+      "بعضهم",
+      "علي",
+      "بعضيه",
+      "سالون"
+     ],
+     "transcript_text": "وأقبل بعضهم على بعضية ساءلون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 9.0,
+     "last_speech_end": 8.700000000000001,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -1581,7 +2705,28 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "قالوا",
+     "last_heard": "اليمين",
+     "n_tokens": 6,
+     "tokens": [
+      "قالوا",
+      "انكم",
+      "كنتم",
+      "تاتوننا",
+      "عن",
+      "اليمين"
+     ],
+     "transcript_text": "قالوا إنكم كنتم تأتوننا عن اليمين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 9.0,
+     "last_speech_end": 8.64,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 6,
@@ -1593,7 +2738,28 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "قالوا",
+     "last_heard": "اليمين",
+     "n_tokens": 6,
+     "tokens": [
+      "قالوا",
+      "انكم",
+      "كنتم",
+      "تاتوننا",
+      "عن",
+      "اليمين"
+     ],
+     "transcript_text": "قالوا إنكم كنتم تأتوننا عن اليمين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 9.0,
+     "last_speech_end": 8.64,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -1630,7 +2796,27 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "قالوا",
+     "last_heard": "مؤمنين",
+     "n_tokens": 5,
+     "tokens": [
+      "قالوا",
+      "بل",
+      "لم",
+      "تكونوا",
+      "مؤمنين"
+     ],
+     "transcript_text": "قالوا بل لم تكونوا مؤمنين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 6.0,
+     "last_speech_end": 5.63,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 5,
@@ -1642,7 +2828,27 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "قالوا",
+     "last_heard": "مؤمنين",
+     "n_tokens": 5,
+     "tokens": [
+      "قالوا",
+      "بل",
+      "لم",
+      "تكونوا",
+      "مؤمنين"
+     ],
+     "transcript_text": "قالوا بل لم تكونوا مؤمنين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 6.0,
+     "last_speech_end": 5.63,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -1679,7 +2885,32 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "وما",
+     "last_heard": "طاغين",
+     "n_tokens": 10,
+     "tokens": [
+      "وما",
+      "كان",
+      "لنا",
+      "عليكم",
+      "من",
+      "سلطان",
+      "بل",
+      "كنتم",
+      "قوما",
+      "طاغين"
+     ],
+     "transcript_text": "وما كان لنا عليكم من سلطان بل كنتم قوما طاغين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 13.6,
+     "last_speech_end": 13.17,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 10,
@@ -1691,7 +2922,32 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "وما",
+     "last_heard": "طاغين",
+     "n_tokens": 10,
+     "tokens": [
+      "وما",
+      "كان",
+      "لنا",
+      "عليكم",
+      "من",
+      "سلطان",
+      "بل",
+      "كنتم",
+      "قوما",
+      "طاغين"
+     ],
+     "transcript_text": "وما كان لنا عليكم من سلطان بل كنتم قوما طاغين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 13.0,
+     "last_speech_end": 13.17,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -1728,7 +2984,28 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "فحق",
+     "last_heard": "لذاقون",
+     "n_tokens": 6,
+     "tokens": [
+      "فحق",
+      "علينا",
+      "قول",
+      "ربنا",
+      "اننا",
+      "لذاقون"
+     ],
+     "transcript_text": "فحق علينا قول ربنا إننا لذاقون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 11.0,
+     "last_speech_end": 10.28,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 6,
@@ -1740,7 +3017,28 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "فحق",
+     "last_heard": "لذاقون",
+     "n_tokens": 6,
+     "tokens": [
+      "فحق",
+      "علينا",
+      "قول",
+      "ربنا",
+      "اننا",
+      "لذاقون"
+     ],
+     "transcript_text": "فحق علينا قول ربنا إننا لذاقون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 11.0,
+     "last_speech_end": 10.28,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -1777,7 +3075,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "فاغوينكم",
+     "last_heard": "غاوين",
+     "n_tokens": 4,
+     "tokens": [
+      "فاغوينكم",
+      "ان",
+      "كنا",
+      "غاوين"
+     ],
+     "transcript_text": "فأغوينكم إن كنا غاوين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 9.0,
+     "last_speech_end": 8.64,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 4,
@@ -1789,7 +3106,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "فاغوينك",
+     "last_heard": "غاوين",
+     "n_tokens": 4,
+     "tokens": [
+      "فاغوينك",
+      "ان",
+      "كنا",
+      "غاوين"
+     ],
+     "transcript_text": "فأغوينك إن كنا غاوين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 9.0,
+     "last_speech_end": 8.64,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -1826,7 +3162,27 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "فانهم",
+     "last_heard": "مشتركون",
+     "n_tokens": 5,
+     "tokens": [
+      "فانهم",
+      "يومئذ",
+      "في",
+      "العذاب",
+      "مشتركون"
+     ],
+     "transcript_text": "فإنهم يومئذ في العذاب مشتركون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 8.5,
+     "last_speech_end": 8.2,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 5,
@@ -1838,7 +3194,27 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "فانهم",
+     "last_heard": "مشتركون",
+     "n_tokens": 5,
+     "tokens": [
+      "فانهم",
+      "يومئذ",
+      "في",
+      "العذاب",
+      "مشتركون"
+     ],
+     "transcript_text": "فإنهم يومئذ في العذاب مشتركون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 8.5,
+     "last_speech_end": 8.2,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -1875,7 +3251,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "ان",
+     "last_heard": "بالمجرمين",
+     "n_tokens": 4,
+     "tokens": [
+      "ان",
+      "كذلك",
+      "نفعل",
+      "بالمجرمين"
+     ],
+     "transcript_text": "إن كذلك نفعل بالمجرمين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 7.0,
+     "last_speech_end": 6.890000000000001,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 4,
@@ -1887,7 +3282,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "ان",
+     "last_heard": "بالمجرمين",
+     "n_tokens": 4,
+     "tokens": [
+      "ان",
+      "كذلك",
+      "نفعل",
+      "بالمجرمين"
+     ],
+     "transcript_text": "إن كذلك نفعل بالمجرمين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 7.0,
+     "last_speech_end": 6.890000000000001,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -1924,7 +3338,32 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "انهم",
+     "last_heard": "يستكبرون",
+     "n_tokens": 10,
+     "tokens": [
+      "انهم",
+      "كانوا",
+      "اذا",
+      "قيل",
+      "لهم",
+      "لا",
+      "اله",
+      "الا",
+      "الله",
+      "يستكبرون"
+     ],
+     "transcript_text": "إنهم كانوا إذا قيل لهم لا إله إلا الله يستكبرون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 11.24,
+     "last_speech_end": 11.28,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 10,
@@ -1936,7 +3375,32 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "انهم",
+     "last_heard": "يستكبرون",
+     "n_tokens": 10,
+     "tokens": [
+      "انهم",
+      "كانوا",
+      "اذا",
+      "قيل",
+      "لهم",
+      "لا",
+      "اله",
+      "الا",
+      "الله",
+      "يستكبرون"
+     ],
+     "transcript_text": "إنهم كانوا إذا قيل لهم لا إله إلا الله يستكبرون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 11.24,
+     "last_speech_end": 11.28,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -1973,7 +3437,28 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "ويقولون",
+     "last_heard": "مجنون",
+     "n_tokens": 6,
+     "tokens": [
+      "ويقولون",
+      "ائنا",
+      "لتارك",
+      "الهتنا",
+      "لشاعر",
+      "مجنون"
+     ],
+     "transcript_text": "ويقولون أئنا لتارك آلهتنا لشاعر مجنون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 11.8,
+     "last_speech_end": 11.48,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 6,
@@ -1985,7 +3470,28 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "ويقولون",
+     "last_heard": "مجنون",
+     "n_tokens": 6,
+     "tokens": [
+      "ويقولون",
+      "ائنا",
+      "لتارك",
+      "الهتنا",
+      "لشاعر",
+      "مجنون"
+     ],
+     "transcript_text": "ويقولون أئنا لتارك آلهتنا لشاعر مجنون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 11.8,
+     "last_speech_end": 11.48,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -2022,7 +3528,27 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "بل",
+     "last_heard": "المرسلين",
+     "n_tokens": 5,
+     "tokens": [
+      "بل",
+      "جا",
+      "بالحق",
+      "وصدق",
+      "المرسلين"
+     ],
+     "transcript_text": "بل جاء بالحق وصدق المرسلين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 7.74,
+     "last_speech_end": 7.48,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 5,
@@ -2034,7 +3560,27 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "بل",
+     "last_heard": "المرسلين",
+     "n_tokens": 5,
+     "tokens": [
+      "بل",
+      "جا",
+      "بالحق",
+      "وصدق",
+      "المرسلين"
+     ],
+     "transcript_text": "بل جاء بالحق وصدق المرسلين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 7.74,
+     "last_speech_end": 7.48,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -2071,7 +3617,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "انكم",
+     "last_heard": "الاليم",
+     "n_tokens": 4,
+     "tokens": [
+      "انكم",
+      "لذائق",
+      "العذاب",
+      "الاليم"
+     ],
+     "transcript_text": "إنكم لذائق العذاب الأليم",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 7.0,
+     "last_speech_end": 6.8100000000000005,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 4,
@@ -2083,7 +3648,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "انكم",
+     "last_heard": "الاليم",
+     "n_tokens": 4,
+     "tokens": [
+      "انكم",
+      "لذائق",
+      "العذاب",
+      "الاليم"
+     ],
+     "transcript_text": "إنكم لذائق العذاب الأليم",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 7.0,
+     "last_speech_end": 6.8100000000000005,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -2120,7 +3704,28 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "وما",
+     "last_heard": "تعملون",
+     "n_tokens": 6,
+     "tokens": [
+      "وما",
+      "تجزون",
+      "الا",
+      "ما",
+      "كنتم",
+      "تعملون"
+     ],
+     "transcript_text": "وما تجزون إلا ما كنتم تعملون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 7.6,
+     "last_speech_end": 7.3100000000000005,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 6,
@@ -2132,7 +3737,28 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "وما",
+     "last_heard": "تعملون",
+     "n_tokens": 6,
+     "tokens": [
+      "وما",
+      "تجزون",
+      "الا",
+      "ما",
+      "كنتم",
+      "تعملون"
+     ],
+     "transcript_text": "وما تجزون إلا ما كنتم تعملون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 7.6,
+     "last_speech_end": 7.3100000000000005,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -2169,7 +3795,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "الا",
+     "last_heard": "المخلصين",
+     "n_tokens": 4,
+     "tokens": [
+      "الا",
+      "عباد",
+      "الله",
+      "المخلصين"
+     ],
+     "transcript_text": "إلا عباد الله المخلصين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 5.7,
+     "last_speech_end": 5.46,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 4,
@@ -2181,7 +3826,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "الا",
+     "last_heard": "المخلصين",
+     "n_tokens": 4,
+     "tokens": [
+      "الا",
+      "عباد",
+      "الله",
+      "المخلصين"
+     ],
+     "transcript_text": "إلا عباد الله المخلصين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 5.8,
+     "last_speech_end": 5.46,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -2218,7 +3882,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "اولئك",
+     "last_heard": "معلوم",
+     "n_tokens": 4,
+     "tokens": [
+      "اولئك",
+      "لهم",
+      "رزق",
+      "معلوم"
+     ],
+     "transcript_text": "أولئك لهم رزق معلوم",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 6.5,
+     "last_speech_end": 6.33,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 4,
@@ -2230,7 +3913,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "اولئك",
+     "last_heard": "معلوم",
+     "n_tokens": 4,
+     "tokens": [
+      "اولئك",
+      "لهم",
+      "رزق",
+      "معلوم"
+     ],
+     "transcript_text": "أولئك لهم رزق معلوم",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 6.5,
+     "last_speech_end": 6.33,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -2267,7 +3969,25 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "فواكه",
+     "last_heard": "مكرمون",
+     "n_tokens": 3,
+     "tokens": [
+      "فواكه",
+      "وهم",
+      "مكرمون"
+     ],
+     "transcript_text": "فواكه وهم مكرمون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 5.5,
+     "last_speech_end": 5.15,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 3,
@@ -2279,7 +3999,25 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "فواكه",
+     "last_heard": "مكرمون",
+     "n_tokens": 3,
+     "tokens": [
+      "فواكه",
+      "وهم",
+      "مكرمون"
+     ],
+     "transcript_text": "فواكه وهم مكرمون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 5.5,
+     "last_speech_end": 5.15,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -2316,7 +4054,25 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "في",
+     "last_heard": "النعيم",
+     "n_tokens": 3,
+     "tokens": [
+      "في",
+      "جنات",
+      "النعيم"
+     ],
+     "transcript_text": "في جنات النعيم",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 5.0,
+     "last_speech_end": 4.4,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 3,
@@ -2328,7 +4084,25 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "في",
+     "last_heard": "النعيم",
+     "n_tokens": 3,
+     "tokens": [
+      "في",
+      "جنات",
+      "النعيم"
+     ],
+     "transcript_text": "في جنات النعيم",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 4.8,
+     "last_speech_end": 4.38,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -2365,7 +4139,25 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "علي",
+     "last_heard": "متقابلين",
+     "n_tokens": 3,
+     "tokens": [
+      "علي",
+      "سر",
+      "متقابلين"
+     ],
+     "transcript_text": "على سر متقابلين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 5.6,
+     "last_speech_end": 5.3100000000000005,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 3,
@@ -2377,7 +4169,25 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "علي",
+     "last_heard": "متقابلين",
+     "n_tokens": 3,
+     "tokens": [
+      "علي",
+      "سر",
+      "متقابلين"
+     ],
+     "transcript_text": "على سر متقابلين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 5.5,
+     "last_speech_end": 5.3100000000000005,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -2414,7 +4224,27 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "يطاف",
+     "last_heard": "معين",
+     "n_tokens": 5,
+     "tokens": [
+      "يطاف",
+      "عليهم",
+      "بكاس",
+      "من",
+      "معين"
+     ],
+     "transcript_text": "يطاف عليهم بكأس من معين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 7.56,
+     "last_speech_end": 7.43,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 5,
@@ -2426,7 +4256,27 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "يطاف",
+     "last_heard": "معين",
+     "n_tokens": 5,
+     "tokens": [
+      "يطاف",
+      "عليهم",
+      "بكاس",
+      "من",
+      "معين"
+     ],
+     "transcript_text": "يطاف عليهم بكأس من معين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 7.74,
+     "last_speech_end": 7.43,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -2463,7 +4313,25 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "بيضا",
+     "last_heard": "للشاربين",
+     "n_tokens": 3,
+     "tokens": [
+      "بيضا",
+      "لذه",
+      "للشاربين"
+     ],
+     "transcript_text": "بيضاء لذة للشاربين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 6.74,
+     "last_speech_end": 6.58,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 3,
@@ -2475,7 +4343,25 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "بيضا",
+     "last_heard": "للشاربين",
+     "n_tokens": 3,
+     "tokens": [
+      "بيضا",
+      "لذه",
+      "للشاربين"
+     ],
+     "transcript_text": "بيضاء لذة للشاربين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 6.8,
+     "last_speech_end": 6.58,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -2512,7 +4398,29 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "لا",
+     "last_heard": "ينزفون",
+     "n_tokens": 7,
+     "tokens": [
+      "لا",
+      "فيها",
+      "غول",
+      "ولا",
+      "هم",
+      "عنها",
+      "ينزفون"
+     ],
+     "transcript_text": "لا فيها غول ولا هم عنها ينزفون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 8.4,
+     "last_speech_end": 8.48,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 7,
@@ -2524,7 +4432,28 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "diff -1 (n=6, expected=7): replaced: heard \"ولاهم\" where the ayah has \"ولا هم\" (heard 4-4 of 6 against reference 4-5 of 7); last heard \"ينزفون\" against the ayah's last word \"ينزفون\"; first heard \"لا\" against its first \"لا\""
+     "note": "diff -1 (n=6, expected=7): replaced: heard \"ولاهم\" where the ayah has \"ولا هم\" (heard 4-4 of 6 against reference 4-5 of 7); last heard \"ينزفون\" against the ayah's last word \"ينزفون\"; first heard \"لا\" against its first \"لا\"",
+     "first_heard": "لا",
+     "last_heard": "ينزفون",
+     "n_tokens": 6,
+     "tokens": [
+      "لا",
+      "فيها",
+      "غول",
+      "ولاهم",
+      "عنها",
+      "ينزفون"
+     ],
+     "transcript_text": "لا فيها غول ولاهم عنها ينزفون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 8.4,
+     "last_speech_end": 8.48,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -2561,7 +4490,25 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "diff -1 (n=3, expected=4): replaced: heard \"قاصرات الطرفعين\" where the ayah has \"قصرت الطرف عين\" (heard 2-3 of 3 against reference 2-4 of 4); last heard \"الطرفعين\" against the ayah's last word \"عين\"; first heard \"وعندهم\" against its first \"وعندهم\""
+     "note": "diff -1 (n=3, expected=4): replaced: heard \"قاصرات الطرفعين\" where the ayah has \"قصرت الطرف عين\" (heard 2-3 of 3 against reference 2-4 of 4); last heard \"الطرفعين\" against the ayah's last word \"عين\"; first heard \"وعندهم\" against its first \"وعندهم\"",
+     "first_heard": "وعندهم",
+     "last_heard": "الطرفعين",
+     "n_tokens": 3,
+     "tokens": [
+      "وعندهم",
+      "قاصرات",
+      "الطرفعين"
+     ],
+     "transcript_text": "وعندهم قاصرات الطرفعين",
+     "head_ok": true,
+     "tail_ok": false,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 7.0,
+     "last_speech_end": 6.640000000000001,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 4,
@@ -2573,7 +4520,25 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "diff -1 (n=3, expected=4): replaced: heard \"قاصرات الطرفعين\" where the ayah has \"قصرت الطرف عين\" (heard 2-3 of 3 against reference 2-4 of 4); last heard \"الطرفعين\" against the ayah's last word \"عين\"; first heard \"وعندهم\" against its first \"وعندهم\""
+     "note": "diff -1 (n=3, expected=4): replaced: heard \"قاصرات الطرفعين\" where the ayah has \"قصرت الطرف عين\" (heard 2-3 of 3 against reference 2-4 of 4); last heard \"الطرفعين\" against the ayah's last word \"عين\"; first heard \"وعندهم\" against its first \"وعندهم\"",
+     "first_heard": "وعندهم",
+     "last_heard": "الطرفعين",
+     "n_tokens": 3,
+     "tokens": [
+      "وعندهم",
+      "قاصرات",
+      "الطرفعين"
+     ],
+     "transcript_text": "وعندهم قاصرات الطرفعين",
+     "head_ok": true,
+     "tail_ok": false,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 7.0,
+     "last_speech_end": 6.640000000000001,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -2610,7 +4575,25 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "كانهم",
+     "last_heard": "مكمون",
+     "n_tokens": 3,
+     "tokens": [
+      "كانهم",
+      "بيض",
+      "مكمون"
+     ],
+     "transcript_text": "كأنهم بيض مكمون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 6.74,
+     "last_speech_end": 6.46,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 3,
@@ -2622,7 +4605,25 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "كانهم",
+     "last_heard": "مكمون",
+     "n_tokens": 3,
+     "tokens": [
+      "كانهم",
+      "بيض",
+      "مكمون"
+     ],
+     "transcript_text": "كأنهم بيض مكمون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 6.8,
+     "last_speech_end": 6.46,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -2659,7 +4660,27 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "فاقبل",
+     "last_heard": "سالون",
+     "n_tokens": 5,
+     "tokens": [
+      "فاقبل",
+      "بعضهم",
+      "علي",
+      "بعضيه",
+      "سالون"
+     ],
+     "transcript_text": "فأقبل بعضهم على بعضية سألون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 9.24,
+     "last_speech_end": 8.98,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 5,
@@ -2671,7 +4692,27 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "فاقبل",
+     "last_heard": "سالون",
+     "n_tokens": 5,
+     "tokens": [
+      "فاقبل",
+      "بعضهم",
+      "علي",
+      "بعضيه",
+      "سالون"
+     ],
+     "transcript_text": "فأقبل بعضهم على بعضية سألون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 9.0,
+     "last_speech_end": 8.98,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -2708,7 +4749,29 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "قال",
+     "last_heard": "قرين",
+     "n_tokens": 7,
+     "tokens": [
+      "قال",
+      "قائل",
+      "منهم",
+      "اني",
+      "كان",
+      "لي",
+      "قرين"
+     ],
+     "transcript_text": "قال قائل منهم إني كان لي قرين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 9.6,
+     "last_speech_end": 9.27,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 7,
@@ -2720,7 +4783,29 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "قال",
+     "last_heard": "قرين",
+     "n_tokens": 7,
+     "tokens": [
+      "قال",
+      "قائل",
+      "منهم",
+      "اني",
+      "كان",
+      "لي",
+      "قرين"
+     ],
+     "transcript_text": "قال قائل منهم إني كان لي قرين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 9.6,
+     "last_speech_end": 9.27,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -2757,7 +4842,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "يقول",
+     "last_heard": "المصدقين",
+     "n_tokens": 4,
+     "tokens": [
+      "يقول",
+      "ائنك",
+      "لمن",
+      "المصدقين"
+     ],
+     "transcript_text": "يقول أئنك لمن المصدقين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 6.74,
+     "last_speech_end": 6.53,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 4,
@@ -2769,7 +4873,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "يقول",
+     "last_heard": "المصدقين",
+     "n_tokens": 4,
+     "tokens": [
+      "يقول",
+      "ائنك",
+      "لمن",
+      "المصدقين"
+     ],
+     "transcript_text": "يقول أئنك لمن المصدقين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 6.74,
+     "last_speech_end": 6.53,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -2806,7 +4929,29 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "اذا",
+     "last_heard": "لمدينون",
+     "n_tokens": 7,
+     "tokens": [
+      "اذا",
+      "مثنا",
+      "وكننا",
+      "ترابا",
+      "وعظاما",
+      "انا",
+      "لمدينون"
+     ],
+     "transcript_text": "اذا مثنا وكننا ترابا وعظاما انا لمدينون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 11.8,
+     "last_speech_end": 11.43,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 7,
@@ -2818,7 +4963,29 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "ائذا",
+     "last_heard": "لمدينون",
+     "n_tokens": 7,
+     "tokens": [
+      "ائذا",
+      "مثنا",
+      "وكننا",
+      "ترابا",
+      "وعظاما",
+      "ائنا",
+      "لمدينون"
+     ],
+     "transcript_text": "أئذا مثنا وكننا ترابا وعظاما أئنا لمدينون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 11.8,
+     "last_speech_end": 11.43,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -2855,7 +5022,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "قال",
+     "last_heard": "مطلعون",
+     "n_tokens": 4,
+     "tokens": [
+      "قال",
+      "هل",
+      "انتم",
+      "مطلعون"
+     ],
+     "transcript_text": "قال هل أنتم مطلعون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 6.0,
+     "last_speech_end": 5.86,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 4,
@@ -2867,7 +5053,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "قال",
+     "last_heard": "مضطلعون",
+     "n_tokens": 4,
+     "tokens": [
+      "قال",
+      "هل",
+      "انتم",
+      "مضطلعون"
+     ],
+     "transcript_text": "قال هل أنتم مضطلعون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 6.0,
+     "last_speech_end": 5.86,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -2904,7 +5109,27 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "فطلع",
+     "last_heard": "الجحيم",
+     "n_tokens": 5,
+     "tokens": [
+      "فطلع",
+      "فراه",
+      "في",
+      "سوا",
+      "الجحيم"
+     ],
+     "transcript_text": "فطلع فرآه في سواء الجحيم",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 7.0,
+     "last_speech_end": 7.09,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 5,
@@ -2916,7 +5141,27 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "فطلع",
+     "last_heard": "الجحيم",
+     "n_tokens": 5,
+     "tokens": [
+      "فطلع",
+      "فراه",
+      "في",
+      "سوا",
+      "الجحيم"
+     ],
+     "transcript_text": "فطلع فرآه في سواء الجحيم",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 7.0,
+     "last_speech_end": 7.09,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -2953,7 +5198,27 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "قالت",
+     "last_heard": "تردين",
+     "n_tokens": 5,
+     "tokens": [
+      "قالت",
+      "الله",
+      "ان",
+      "كتل",
+      "تردين"
+     ],
+     "transcript_text": "قالت الله إن كتل تردين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 6.3,
+     "last_speech_end": 6.23,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 5,
@@ -2965,7 +5230,27 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "قالت",
+     "last_heard": "تردين",
+     "n_tokens": 5,
+     "tokens": [
+      "قالت",
+      "الله",
+      "ان",
+      "كتل",
+      "تردين"
+     ],
+     "transcript_text": "قالت الله إن كتل تردين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 6.3,
+     "last_speech_end": 6.23,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -3002,7 +5287,28 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "ولولا",
+     "last_heard": "المحضرين",
+     "n_tokens": 6,
+     "tokens": [
+      "ولولا",
+      "نعمه",
+      "ربي",
+      "لكنت",
+      "من",
+      "المحضرين"
+     ],
+     "transcript_text": "ولولا نعمة ربي لكنت من المحضرين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 8.0,
+     "last_speech_end": 7.82,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 6,
@@ -3014,7 +5320,28 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "ولولا",
+     "last_heard": "المحضرين",
+     "n_tokens": 6,
+     "tokens": [
+      "ولولا",
+      "نعمه",
+      "ربي",
+      "لكنت",
+      "من",
+      "المحضرين"
+     ],
+     "transcript_text": "ولولا نعمة ربي لكنت من المحضرين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 8.0,
+     "last_speech_end": 7.82,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -3051,7 +5378,25 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "افما",
+     "last_heard": "بميتين",
+     "n_tokens": 3,
+     "tokens": [
+      "افما",
+      "نحن",
+      "بميتين"
+     ],
+     "transcript_text": "أفما نحن بميتين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 4.4,
+     "last_speech_end": 4.25,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 3,
@@ -3063,7 +5408,25 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "افما",
+     "last_heard": "بميتين",
+     "n_tokens": 3,
+     "tokens": [
+      "افما",
+      "نحن",
+      "بميتين"
+     ],
+     "transcript_text": "أفما نحن بميتين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 5.0,
+     "last_speech_end": 4.25,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -3100,7 +5463,28 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "الا",
+     "last_heard": "بمعذبين",
+     "n_tokens": 6,
+     "tokens": [
+      "الا",
+      "موتتنا",
+      "الاولي",
+      "وما",
+      "نحن",
+      "بمعذبين"
+     ],
+     "transcript_text": "إلا موتتنا الأولى وما نحن بمعذبين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 8.0,
+     "last_speech_end": 7.8,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 6,
@@ -3112,7 +5496,28 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "الا",
+     "last_heard": "بمعذبين",
+     "n_tokens": 6,
+     "tokens": [
+      "الا",
+      "موتتنا",
+      "الاولي",
+      "وما",
+      "نحن",
+      "بمعذبين"
+     ],
+     "transcript_text": "إلا موتتنا الأولى وما نحن بمعذبين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 8.1,
+     "last_speech_end": 7.8,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -3149,7 +5554,27 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "ان",
+     "last_heard": "العظيم",
+     "n_tokens": 5,
+     "tokens": [
+      "ان",
+      "هذا",
+      "له",
+      "والفوز",
+      "العظيم"
+     ],
+     "transcript_text": "إن هذا له والفوز العظيم",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 6.74,
+     "last_speech_end": 6.29,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 5,
@@ -3161,7 +5586,27 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "ان",
+     "last_heard": "العظيم",
+     "n_tokens": 5,
+     "tokens": [
+      "ان",
+      "هذا",
+      "له",
+      "والفوز",
+      "العظيم"
+     ],
+     "transcript_text": "إن هذا له والفوز العظيم",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 6.74,
+     "last_speech_end": 6.29,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -3198,7 +5643,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "لمثل",
+     "last_heard": "العاملون",
+     "n_tokens": 4,
+     "tokens": [
+      "لمثل",
+      "هذا",
+      "فليعمل",
+      "العاملون"
+     ],
+     "transcript_text": "لمثل هذا فليعمل العاملون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 6.0,
+     "last_speech_end": 6.13,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 4,
@@ -3210,7 +5674,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "لمثل",
+     "last_heard": "العاملون",
+     "n_tokens": 4,
+     "tokens": [
+      "لمثل",
+      "هذا",
+      "فليعمل",
+      "العاملون"
+     ],
+     "transcript_text": "لمثل هذا فليعمل العاملون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 6.3,
+     "last_speech_end": 6.13,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -3247,7 +5730,28 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "اذلك",
+     "last_heard": "الزقوم",
+     "n_tokens": 6,
+     "tokens": [
+      "اذلك",
+      "خي",
+      "نزلا",
+      "ام",
+      "شجره",
+      "الزقوم"
+     ],
+     "transcript_text": "أذلك خي نزلا أم شجرة الزقوم",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 8.0,
+     "last_speech_end": 7.76,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 6,
@@ -3259,7 +5763,28 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "اذلك",
+     "last_heard": "الزقوم",
+     "n_tokens": 6,
+     "tokens": [
+      "اذلك",
+      "خي",
+      "نزلا",
+      "ام",
+      "شجره",
+      "الزقوم"
+     ],
+     "transcript_text": "أذلك خي نزلا أم شجرة الزقوم",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 8.0,
+     "last_speech_end": 7.76,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -3296,7 +5821,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "انا",
+     "last_heard": "للظالمين",
+     "n_tokens": 4,
+     "tokens": [
+      "انا",
+      "جعلناها",
+      "فتنه",
+      "للظالمين"
+     ],
+     "transcript_text": "إنا جعلناها فتنة للظالمين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 7.6,
+     "last_speech_end": 7.45,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 4,
@@ -3308,7 +5852,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "انا",
+     "last_heard": "للظالمين",
+     "n_tokens": 4,
+     "tokens": [
+      "انا",
+      "جعلناها",
+      "فتنه",
+      "للظالمين"
+     ],
+     "transcript_text": "إنا جعلناها فتنة للظالمين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 7.6,
+     "last_speech_end": 7.45,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -3345,7 +5908,28 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "انها",
+     "last_heard": "الجحيم",
+     "n_tokens": 6,
+     "tokens": [
+      "انها",
+      "شجره",
+      "تخرج",
+      "في",
+      "اصل",
+      "الجحيم"
+     ],
+     "transcript_text": "إنها شجرة تخرج في أصل الجحيم",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 8.0,
+     "last_speech_end": 7.83,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 6,
@@ -3357,7 +5941,28 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "انها",
+     "last_heard": "الجحيم",
+     "n_tokens": 6,
+     "tokens": [
+      "انها",
+      "شجره",
+      "تخرج",
+      "في",
+      "اصل",
+      "الجحيم"
+     ],
+     "transcript_text": "إنها شجرة تخرج في أصل الجحيم",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 8.1,
+     "last_speech_end": 7.83,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -3394,7 +5999,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "طلعها",
+     "last_heard": "الشياطين",
+     "n_tokens": 4,
+     "tokens": [
+      "طلعها",
+      "كانه",
+      "رؤوس",
+      "الشياطين"
+     ],
+     "transcript_text": "طلعها كأنه رؤوس الشياطين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 7.24,
+     "last_speech_end": 7.01,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 4,
@@ -3406,7 +6030,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "طلعها",
+     "last_heard": "الشياطين",
+     "n_tokens": 4,
+     "tokens": [
+      "طلعها",
+      "كانه",
+      "رؤوس",
+      "الشياطين"
+     ],
+     "transcript_text": "طلعها كأنه رؤوس الشياطين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 7.24,
+     "last_speech_end": 7.01,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -3443,7 +6086,28 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "فانهم",
+     "last_heard": "البطون",
+     "n_tokens": 6,
+     "tokens": [
+      "فانهم",
+      "لاكلون",
+      "منها",
+      "فمالعون",
+      "منها",
+      "البطون"
+     ],
+     "transcript_text": "فإنهم لاكلون منها فمالعون منها البطون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 10.0,
+     "last_speech_end": 9.6,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 6,
@@ -3455,7 +6119,28 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "فانهم",
+     "last_heard": "البطون",
+     "n_tokens": 6,
+     "tokens": [
+      "فانهم",
+      "لاكلون",
+      "منها",
+      "فمالعون",
+      "منها",
+      "البطون"
+     ],
+     "transcript_text": "فإنهم لآكلون منها فمالعون منها البطون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 10.0,
+     "last_speech_end": 9.6,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -3492,7 +6177,29 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "ثم",
+     "last_heard": "حميم",
+     "n_tokens": 7,
+     "tokens": [
+      "ثم",
+      "ان",
+      "لهم",
+      "عليها",
+      "لشوبا",
+      "من",
+      "حميم"
+     ],
+     "transcript_text": "ثم إن لهم عليها لشوبا من حميم",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 9.0,
+     "last_speech_end": 8.85,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 7,
@@ -3504,7 +6211,29 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "ثم",
+     "last_heard": "حميم",
+     "n_tokens": 7,
+     "tokens": [
+      "ثم",
+      "ان",
+      "لهم",
+      "عليها",
+      "لشوبا",
+      "من",
+      "حميم"
+     ],
+     "transcript_text": "ثم إن لهم عليها لشوبا من حميم",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 9.0,
+     "last_speech_end": 8.85,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -3541,7 +6270,27 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "ثم",
+     "last_heard": "الجحيم",
+     "n_tokens": 5,
+     "tokens": [
+      "ثم",
+      "ان",
+      "مرجعهم",
+      "لال",
+      "الجحيم"
+     ],
+     "transcript_text": "ثم إن مرجعهم لإل الجحيم",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 7.0,
+     "last_speech_end": 6.83,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 5,
@@ -3553,7 +6302,27 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "ثم",
+     "last_heard": "الجحيم",
+     "n_tokens": 5,
+     "tokens": [
+      "ثم",
+      "انما",
+      "رجعهم",
+      "لالي",
+      "الجحيم"
+     ],
+     "transcript_text": "ثم إنما رجعهم لإلى الجحيم",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 7.0,
+     "last_speech_end": 6.83,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -3590,7 +6359,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "انهم",
+     "last_heard": "ضالين",
+     "n_tokens": 4,
+     "tokens": [
+      "انهم",
+      "الفو",
+      "اباهم",
+      "ضالين"
+     ],
+     "transcript_text": "إنهم الفو آباءهم ضالين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 11.0,
+     "last_speech_end": 10.69,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 4,
@@ -3602,7 +6390,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "انهم",
+     "last_heard": "ظالين",
+     "n_tokens": 4,
+     "tokens": [
+      "انهم",
+      "الفو",
+      "اباهم",
+      "ظالين"
+     ],
+     "transcript_text": "إنهم الفو آباءهم ظالين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 11.0,
+     "last_speech_end": 10.69,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -3639,7 +6446,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "فهم",
+     "last_heard": "يهرعون",
+     "n_tokens": 4,
+     "tokens": [
+      "فهم",
+      "علي",
+      "اثارهم",
+      "يهرعون"
+     ],
+     "transcript_text": "فهم على آثارهم يهرعون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 6.0,
+     "last_speech_end": 5.74,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 4,
@@ -3651,7 +6477,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "فهم",
+     "last_heard": "يهرعون",
+     "n_tokens": 4,
+     "tokens": [
+      "فهم",
+      "علي",
+      "افارهم",
+      "يهرعون"
+     ],
+     "transcript_text": "فهم على آفارهم يهرعون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 6.0,
+     "last_speech_end": 5.74,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -3688,7 +6533,27 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "ولقد",
+     "last_heard": "الاولين",
+     "n_tokens": 5,
+     "tokens": [
+      "ولقد",
+      "ظل",
+      "قبلهم",
+      "اكثر",
+      "الاولين"
+     ],
+     "transcript_text": "ولقد ظل قبلهم أكثر الأولين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 7.0,
+     "last_speech_end": 6.7700000000000005,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 5,
@@ -3700,7 +6565,27 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "ولقد",
+     "last_heard": "الاولين",
+     "n_tokens": 5,
+     "tokens": [
+      "ولقد",
+      "ظل",
+      "قبلهم",
+      "اكثر",
+      "الاولين"
+     ],
+     "transcript_text": "ولقد ظل قبلهم أكثر الأولين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 7.0,
+     "last_speech_end": 6.7700000000000005,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -3737,7 +6622,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "ولقد",
+     "last_heard": "منذرين",
+     "n_tokens": 4,
+     "tokens": [
+      "ولقد",
+      "ارسلنا",
+      "فيهم",
+      "منذرين"
+     ],
+     "transcript_text": "ولقد أرسلنا فيهم منذرين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 7.24,
+     "last_speech_end": 7.09,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 4,
@@ -3749,7 +6653,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "ولقد",
+     "last_heard": "منذرين",
+     "n_tokens": 4,
+     "tokens": [
+      "ولقد",
+      "ارسلنا",
+      "فيهم",
+      "منذرين"
+     ],
+     "transcript_text": "ولقد أرسلنا فيهم منذرين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 7.24,
+     "last_speech_end": 7.09,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -3786,7 +6709,27 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "فانظر",
+     "last_heard": "المنذرين",
+     "n_tokens": 5,
+     "tokens": [
+      "فانظر",
+      "كيف",
+      "كان",
+      "عاقبه",
+      "المنذرين"
+     ],
+     "transcript_text": "فانظر كيف كان عاقبة المنذرين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 7.0,
+     "last_speech_end": 7.08,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 5,
@@ -3798,7 +6741,27 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "فانظر",
+     "last_heard": "المنذرين",
+     "n_tokens": 5,
+     "tokens": [
+      "فانظر",
+      "كيف",
+      "كان",
+      "عاقبه",
+      "المنذرين"
+     ],
+     "transcript_text": "فانظر كيف كان عاقبة المنذرين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 7.0,
+     "last_speech_end": 7.08,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -3835,7 +6798,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "الا",
+     "last_heard": "المخلصين",
+     "n_tokens": 4,
+     "tokens": [
+      "الا",
+      "عباد",
+      "الله",
+      "المخلصين"
+     ],
+     "transcript_text": "إلا عباد الله المخلصين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 5.8,
+     "last_speech_end": 5.55,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 4,
@@ -3847,7 +6829,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "الا",
+     "last_heard": "المخلصين",
+     "n_tokens": 4,
+     "tokens": [
+      "الا",
+      "عباد",
+      "الله",
+      "المخلصين"
+     ],
+     "transcript_text": "إلا عباد الله المخلصين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 5.8,
+     "last_speech_end": 5.55,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -3884,7 +6885,27 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "ولقد",
+     "last_heard": "المجيبون",
+     "n_tokens": 5,
+     "tokens": [
+      "ولقد",
+      "نادان",
+      "نوح",
+      "فلنعم",
+      "المجيبون"
+     ],
+     "transcript_text": "ولقد نادان نوح فلنعم المجيبون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 8.0,
+     "last_speech_end": 7.890000000000001,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 5,
@@ -3896,7 +6917,27 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "ولقد",
+     "last_heard": "المجيبون",
+     "n_tokens": 5,
+     "tokens": [
+      "ولقد",
+      "نادان",
+      "نوح",
+      "فلنعم",
+      "المجيبون"
+     ],
+     "transcript_text": "ولقد نادان نوح فلنعم المجيبون",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 8.0,
+     "last_speech_end": 7.890000000000001,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -3933,7 +6974,27 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "ونجيناه",
+     "last_heard": "العظيم",
+     "n_tokens": 5,
+     "tokens": [
+      "ونجيناه",
+      "واهله",
+      "من",
+      "الكرب",
+      "العظيم"
+     ],
+     "transcript_text": "ونجيناه وأهله من الكرب العظيم",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 7.56,
+     "last_speech_end": 7.11,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 5,
@@ -3945,7 +7006,27 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "ونجيناه",
+     "last_heard": "العظيم",
+     "n_tokens": 5,
+     "tokens": [
+      "ونجيناه",
+      "واهله",
+      "من",
+      "الكرب",
+      "العظيم"
+     ],
+     "transcript_text": "ونجيناه وأهله من الكرب العظيم",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 7.56,
+     "last_speech_end": 7.12,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -3982,7 +7063,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "وجعلنا",
+     "last_heard": "الباقين",
+     "n_tokens": 4,
+     "tokens": [
+      "وجعلنا",
+      "ذريته",
+      "هم",
+      "الباقين"
+     ],
+     "transcript_text": "وجعلنا ذريته هم الباقين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 6.74,
+     "last_speech_end": 6.54,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 4,
@@ -3994,7 +7094,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "وجعلنا",
+     "last_heard": "الباقين",
+     "n_tokens": 4,
+     "tokens": [
+      "وجعلنا",
+      "ذريته",
+      "هم",
+      "الباقين"
+     ],
+     "transcript_text": "وجعلنا ذريته هم الباقين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 6.74,
+     "last_speech_end": 6.54,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -4031,7 +7150,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "وتركنا",
+     "last_heard": "الاخرين.",
+     "n_tokens": 4,
+     "tokens": [
+      "وتركنا",
+      "عليه",
+      "في",
+      "الاخرين."
+     ],
+     "transcript_text": "وتركنا عليه في الآخرين.",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 5.5,
+     "last_speech_end": 5.41,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 4,
@@ -4043,7 +7181,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "وتركنا",
+     "last_heard": "الاخرين",
+     "n_tokens": 4,
+     "tokens": [
+      "وتركنا",
+      "عليه",
+      "في",
+      "الاخرين"
+     ],
+     "transcript_text": "وتركنا عليه في الآخرين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 5.74,
+     "last_speech_end": 5.41,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -4080,7 +7237,27 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "سلام",
+     "last_heard": "العالمين",
+     "n_tokens": 5,
+     "tokens": [
+      "سلام",
+      "علي",
+      "نوح",
+      "في",
+      "العالمين"
+     ],
+     "transcript_text": "سلامٌ على نوحٍ في العالمين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 6.0,
+     "last_speech_end": 6.0200000000000005,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 5,
@@ -4092,7 +7269,27 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "سلام",
+     "last_heard": "العالمين",
+     "n_tokens": 5,
+     "tokens": [
+      "سلام",
+      "علي",
+      "نوح",
+      "في",
+      "العالمين"
+     ],
+     "transcript_text": "سلام على نوح في العالمين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 6.0,
+     "last_speech_end": 6.0200000000000005,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -4129,7 +7326,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "count matched (n=4, expected=4) and the flagged edge is the recogniser's spelling of the ayah's own word: replaced: heard \"انك ذلك نجز\" where the ayah has \"انا كذلك نجزي\" (heard 1-3 of 4 against reference 1-3 of 4); last heard \"المحسنين\" against the ayah's last word \"المحسنين\"; first heard \"انك\" against its first \"انا\"; head_ok False tail_ok True prev_leak False next_leak False"
+     "note": "count matched (n=4, expected=4) and the flagged edge is the recogniser's spelling of the ayah's own word: replaced: heard \"انك ذلك نجز\" where the ayah has \"انا كذلك نجزي\" (heard 1-3 of 4 against reference 1-3 of 4); last heard \"المحسنين\" against the ayah's last word \"المحسنين\"; first heard \"انك\" against its first \"انا\"; head_ok False tail_ok True prev_leak False next_leak False",
+     "first_heard": "انك",
+     "last_heard": "المحسنين",
+     "n_tokens": 4,
+     "tokens": [
+      "انك",
+      "ذلك",
+      "نجز",
+      "المحسنين"
+     ],
+     "transcript_text": "إنك ذلك نجز المحسنين",
+     "head_ok": false,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 7.0,
+     "last_speech_end": 6.63,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 4,
@@ -4141,7 +7357,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "count matched (n=4, expected=4) and the flagged edge is the recogniser's spelling of the ayah's own word: replaced: heard \"انك ذلك نجز\" where the ayah has \"انا كذلك نجزي\" (heard 1-3 of 4 against reference 1-3 of 4); last heard \"المحسنين\" against the ayah's last word \"المحسنين\"; first heard \"انك\" against its first \"انا\"; head_ok False tail_ok True prev_leak False next_leak False"
+     "note": "count matched (n=4, expected=4) and the flagged edge is the recogniser's spelling of the ayah's own word: replaced: heard \"انك ذلك نجز\" where the ayah has \"انا كذلك نجزي\" (heard 1-3 of 4 against reference 1-3 of 4); last heard \"المحسنين\" against the ayah's last word \"المحسنين\"; first heard \"انك\" against its first \"انا\"; head_ok False tail_ok True prev_leak False next_leak False",
+     "first_heard": "انك",
+     "last_heard": "المحسنين",
+     "n_tokens": 4,
+     "tokens": [
+      "انك",
+      "ذلك",
+      "نجز",
+      "المحسنين"
+     ],
+     "transcript_text": "إنك ذلك نجز المحسنين",
+     "head_ok": false,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 7.0,
+     "last_speech_end": 6.63,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -4178,7 +7413,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "انه",
+     "last_heard": "المؤمنين",
+     "n_tokens": 4,
+     "tokens": [
+      "انه",
+      "من",
+      "عبادنا",
+      "المؤمنين"
+     ],
+     "transcript_text": "إنه من عبادنا المؤمنين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 6.74,
+     "last_speech_end": 6.24,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 4,
@@ -4190,7 +7444,26 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "انه",
+     "last_heard": "المؤمنين",
+     "n_tokens": 4,
+     "tokens": [
+      "انه",
+      "من",
+      "عبادنا",
+      "المؤمنين"
+     ],
+     "transcript_text": "إنه من عبادنا المؤمنين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 6.74,
+     "last_speech_end": 6.24,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   },
@@ -4227,7 +7500,25 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "ثم",
+     "last_heard": "الاخرين",
+     "n_tokens": 3,
+     "tokens": [
+      "ثم",
+      "اغرقنا",
+      "الاخرين"
+     ],
+     "transcript_text": "ثم أغرقنا الآخرين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 5.5,
+     "last_speech_end": 5.23,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     },
     "64": {
      "expected": 3,
@@ -4239,7 +7530,25 @@
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap; reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "first_heard": "ثم",
+     "last_heard": "الاخرين",
+     "n_tokens": 3,
+     "tokens": [
+      "ثم",
+      "اغرقنا",
+      "الاخرين"
+     ],
+     "transcript_text": "ثم أغرقنا الآخرين",
+     "head_ok": true,
+     "tail_ok": true,
+     "prev_leak": false,
+     "next_leak": false,
+     "covered_to_s": 5.5,
+     "last_speech_end": 5.23,
+     "chunked_read": false,
+     "tokeniser": "asrblock.norm",
+     "read_record": "read_p50.json"
     }
    }
   }
