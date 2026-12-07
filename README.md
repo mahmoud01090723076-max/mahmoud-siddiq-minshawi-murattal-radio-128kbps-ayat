@@ -786,3 +786,14 @@ Read this before writing a table.
     mismatch in a part that currently passes. Anything that looks like a missing letter here is checked
     against stored heard text before it is "fixed", and the dagger alif is the one case where the
     recogniser writes the letter and the old reference did not.
+109. Every read records its vad_filter setting in the instrument string, True or False, and a read
+    whose instrument does not say cannot be screened afterwards. Two readers in this build disagreed
+    about it for a night: mainread.py passed no vad_filter (library default False) and another reader
+    passed True, and no line in the tree compared them, so 12,453 read blocks carry no record of the
+    setting at all. The gate now prints every model.transcribe call site with the argument it passes and
+    fails (exit 23) when two sites disagree. A positive tail_gap - last audible speech above -45 dB
+    minus the recogniser's last word end - is a screen and not a verdict: it has three causes (a
+    VAD-trimmed read, a reader that drops the tail by itself, audio that really is short) and one
+    procedure separates them, in work/vad_reread.json with 018055 as the worked example. The duration
+    test, file end minus last word end, is not a truncation test: every cut lands in a pause, so every
+    file ends in up to 1.7 s of silence and the test counts it.
