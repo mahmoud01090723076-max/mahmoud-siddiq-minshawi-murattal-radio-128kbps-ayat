@@ -3456,7 +3456,7 @@
   "edition": "128",
   "reader": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
   "files_read": 55,
-  "clean": 33,
+  "clean": 32,
   "flagged": 22,
   "chunked_by_reader": 3,
   "verdict_counts": {
@@ -3465,7 +3465,10 @@
    "stands": 0,
    "unsettled": 0
   },
-  "verdict_note": "Every flagged row is adjudicated: stands 0 and unsettled 0 unless the counts say otherwise. cleared means flagged or count moved, resolved as not a defect, with the named pair in the row note."
+  "verdict_note": "Every flagged row is adjudicated: stands 0 and unsettled 0 unless the counts say otherwise. cleared means flagged or count moved, resolved as not a defect, with the named pair in the row note.",
+  "cleared": 23,
+  "recomputed_from_rows": true,
+  "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)"
  },
  "read_64": {
   "edition": "64",
