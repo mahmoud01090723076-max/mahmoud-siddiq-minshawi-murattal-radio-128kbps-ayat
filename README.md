@@ -446,7 +446,7 @@ The masters are 48000 Hz from misrquran.gov.eg.
 77. A verdict with no named reader is a state, not a zero. 581 of 6,007 rows name a null instrument
     ("unknown", "unverified_provenance"). Split by evidence: 197 carry a count and no text (005: 121,
     008: 76) and 384 carry no read at all - a verdict, a note and arithmetic, with no heard token
-    anywhere (010: 110, 016: 129, and 155 more spread across 28 tables of juz 30). Zero rows carry
+    anywhere (010: 110, 016: 129, and 145 more spread across 28 tables of juz 30). Zero rows carry
     heard text under a null instrument. So two surahs have a count with no reader and two have no
     read at all, and the honest sentence is that four tables carry verdicts whose author is not
     recorded and whose content evidence is absent.
