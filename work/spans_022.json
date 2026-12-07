@@ -585,14 +585,23 @@
      }
     },
     "64": {
-     "n": null,
+     "n": 77,
      "verdict": "unsettled",
-     "instrument": "edition block read_64 of this table: files_read 79, clean 72, flagged 7; block method: whole-file ASR with word timestamps, small model; flagged last words re-read in 3 chunks with 1 s overlap; word counts (",
-     "note": "missing tokens, unrepairable from any record on the cutting box: the 64k evidence for this row exists only in work/read_022.json as booleans (first_word_match, last_word_match) with n, expected and diff. A boolean that says the last word matched does not say what the last word was, so the tokens cannot be recovered from it and must not be inferred. This row needs a fresh 64k whole-file read before it can be cleared.",
-     "edition_block": true,
-     "missing_token_marker": true,
-     "repairable_from_record": false,
-     "has_tokens": false
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+     "note": "count 77 against 69 reference tokens (diff +8), outside the -1..+4 shoulder, which needs a windowed re-read; first word heard \"يا\" against reference \"يايها\", last word heard \"بهج\" against reference \"بهيج\"",
+     "heard_words": 77,
+     "expected": 69,
+     "expected_tokens": 69,
+     "diff": 8,
+     "chunked": false,
+     "tail_gap": -0.11,
+     "first": "يا",
+     "exp_first": "يايها",
+     "last": "بهج",
+     "exp_last": "بهيج",
+     "transcript": "whole-file",
+     "per_row_read": true,
+     "read_run": "rc022_64"
     }
    },
    "samples_source": "main: ffprobe on the file on disk at the record branch head",
@@ -1206,18 +1215,23 @@
      }
     },
     "64": {
-     "chunked": null,
-     "tail_gap": null,
-     "heard_words": null,
-     "expected_tokens": null,
-     "diff": null,
+     "chunked": false,
+     "tail_gap": 0.3,
+     "heard_words": 28,
+     "expected_tokens": 22,
+     "diff": 6,
      "verdict": "unsettled",
-     "note": "missing tokens, unrepairable from any record on the cutting box: the 64k evidence for this row exists only in work/read_022.json as booleans (first_word_match, last_word_match) with n, expected and diff. A boolean that says the last word matched does not say what the last word was, so the tokens cannot be recovered from it and must not be inferred. This row needs a fresh 64k whole-file read before it can be cleared.",
-     "instrument": "unknown",
-     "transcript": "unknown",
-     "missing_token_marker": true,
-     "repairable_from_record": false,
-     "has_tokens": false
+     "note": "count 28 against 22 reference tokens (diff +6), outside the -1..+4 shoulder, which needs a windowed re-read; first word heard \"من\" against reference \"من\", last word heard \"يغير\" against reference \"يغيظ\"",
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+     "transcript": "whole-file",
+     "n": 28,
+     "expected": 22,
+     "first": "من",
+     "exp_first": "من",
+     "last": "يغير",
+     "exp_last": "يغيظ",
+     "per_row_read": true,
+     "read_run": "rc022_64"
     }
    },
    "samples_source": "main: ffprobe on the file on disk at the record branch head"
@@ -1853,14 +1867,23 @@
      }
     },
     "64": {
-     "n": null,
+     "n": 30,
      "verdict": "unsettled",
-     "instrument": "edition block read_64 of this table: files_read 79, clean 72, flagged 7; block method: whole-file ASR with word timestamps, small model; flagged last words re-read in 3 chunks with 1 s overlap; word counts (",
-     "note": "missing tokens, unrepairable from any record on the cutting box: the 64k evidence for this row exists only in work/read_022.json as booleans (first_word_match, last_word_match) with n, expected and diff. A boolean that says the last word matched does not say what the last word was, so the tokens cannot be recovered from it and must not be inferred. This row needs a fresh 64k whole-file read before it can be cleared.",
-     "edition_block": true,
-     "missing_token_marker": true,
-     "repairable_from_record": false,
-     "has_tokens": false
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+     "note": "count 30 against 25 reference tokens (diff +5), outside the -1..+4 shoulder, which needs a windowed re-read; first word heard \"ان\" against reference \"ان\", last word heard \"اليم\" against reference \"اليم\"",
+     "heard_words": 30,
+     "expected": 25,
+     "expected_tokens": 25,
+     "diff": 5,
+     "chunked": false,
+     "tail_gap": -0.2,
+     "first": "ان",
+     "exp_first": "ان",
+     "last": "اليم",
+     "exp_last": "اليم",
+     "transcript": "whole-file",
+     "per_row_read": true,
+     "read_run": "rc022_64"
     }
    },
    "samples_source": "main: ffprobe on the file on disk at the record branch head"
@@ -1951,14 +1974,23 @@
      }
     },
     "64": {
-     "n": null,
+     "n": 14,
      "verdict": "unsettled",
-     "instrument": "edition block read_64 of this table: files_read 79, clean 72, flagged 7; block method: whole-file ASR with word timestamps, small model; flagged last words re-read in 3 chunks with 1 s overlap; word counts (",
-     "note": "missing tokens, unrepairable from any record on the cutting box: the 64k evidence for this row exists only in work/read_022.json as booleans (first_word_match, last_word_match) with n, expected and diff. A boolean that says the last word matched does not say what the last word was, so the tokens cannot be recovered from it and must not be inferred. This row needs a fresh 64k whole-file read before it can be cleared.",
-     "edition_block": true,
-     "missing_token_marker": true,
-     "repairable_from_record": false,
-     "has_tokens": false
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+     "note": "count 14 against 16 reference tokens (diff -2), outside the -1..+4 shoulder, which needs a windowed re-read; first word heard \"واذ\" against reference \"واذ\", last word heard \"السجود\" against reference \"السجود\"",
+     "heard_words": 14,
+     "expected": 16,
+     "expected_tokens": 16,
+     "diff": -2,
+     "chunked": false,
+     "tail_gap": -0.1,
+     "first": "واذ",
+     "exp_first": "واذ",
+     "last": "السجود",
+     "exp_last": "السجود",
+     "transcript": "whole-file",
+     "per_row_read": true,
+     "read_run": "rc022_64"
     }
    },
    "samples_source": "main: ffprobe on the file on disk at the record branch head"
@@ -3468,14 +3500,23 @@
      }
     },
     "64": {
-     "n": null,
+     "n": 32,
      "verdict": "unsettled",
-     "instrument": "edition block read_64 of this table: files_read 79, clean 72, flagged 7; block method: whole-file ASR with word timestamps, small model; flagged last words re-read in 3 chunks with 1 s overlap; word counts (",
-     "note": "missing tokens, unrepairable from any record on the cutting box: the 64k evidence for this row exists only in work/read_022.json as booleans (first_word_match, last_word_match) with n, expected and diff. A boolean that says the last word matched does not say what the last word was, so the tokens cannot be recovered from it and must not be inferred. This row needs a fresh 64k whole-file read before it can be cleared.",
-     "edition_block": true,
-     "missing_token_marker": true,
-     "repairable_from_record": false,
-     "has_tokens": false
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+     "note": "count 32 against 27 reference tokens (diff +5), outside the -1..+4 shoulder, which needs a windowed re-read; first word heard \"وما\" against reference \"وما\", last word heard \"حكيم\" against reference \"حكيم\"",
+     "heard_words": 32,
+     "expected": 27,
+     "expected_tokens": 27,
+     "diff": 5,
+     "chunked": false,
+     "tail_gap": 0.04,
+     "first": "وما",
+     "exp_first": "وما",
+     "last": "حكيم",
+     "exp_last": "حكيم",
+     "transcript": "whole-file",
+     "per_row_read": true,
+     "read_run": "rc022_64"
     }
    },
    "samples_source": "main: ffprobe on the file on disk at the record branch head"
@@ -5083,14 +5124,23 @@
      }
     },
     "64": {
-     "n": null,
+     "n": 49,
      "verdict": "unsettled",
-     "instrument": "edition block read_64 of this table: files_read 79, clean 72, flagged 7; block method: whole-file ASR with word timestamps, small model; flagged last words re-read in 3 chunks with 1 s overlap; word counts (",
-     "note": "missing tokens, unrepairable from any record on the cutting box: the 64k evidence for this row exists only in work/read_022.json as booleans (first_word_match, last_word_match) with n, expected and diff. A boolean that says the last word matched does not say what the last word was, so the tokens cannot be recovered from it and must not be inferred. This row needs a fresh 64k whole-file read before it can be cleared.",
-     "edition_block": true,
-     "missing_token_marker": true,
-     "repairable_from_record": false,
-     "has_tokens": false
+     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
+     "note": "count 49 against 44 reference tokens (diff +5), outside the -1..+4 shoulder, which needs a windowed re-read; first word heard \"وجاهدوا\" against reference \"وجهدوا\", last word heard \"نصير\" against reference \"النصير\"",
+     "heard_words": 49,
+     "expected": 44,
+     "expected_tokens": 44,
+     "diff": 5,
+     "chunked": false,
+     "tail_gap": -0.26,
+     "first": "وجاهدوا",
+     "exp_first": "وجهدوا",
+     "last": "نصير",
+     "exp_last": "النصير",
+     "transcript": "whole-file",
+     "per_row_read": true,
+     "read_run": "rc022_64"
     }
    },
    "samples_source": "main: ffprobe on the file on disk at the record branch head",
@@ -5227,5 +5277,606 @@
   "37": "11483160",
   "38": "11483203"
  },
- "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured."
+ "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured.",
+ "read_by_edition": {
+  "128": {
+   "edition": "128",
+   "files_read": 79,
+   "clean": 71,
+   "flagged": [
+    "022013.mp3",
+    "022015.mp3",
+    "022022.mp3",
+    "022043.mp3",
+    "022045.mp3",
+    "022046.mp3",
+    "022054.mp3",
+    "022064.mp3"
+   ],
+   "chunked": 2,
+   "method": "whole-file ASR with word timestamps, small model; flagged last words re-read in 3 chunks with 1 s overlap; word counts (heard vs ayah tokens) recorded only on the 64k reads of part 38 and part 37 files after 022010 and on the 4 override files",
+   "flagged_note": "022015, 022022, 022043, 022045, 022046, 022064, 022013 (128k) are recogniser spellings of correct words (يغيظ, كلما, لوط, فكاين, افلم, له, يدعو). 022054 was truncated ASR: a chunked word-timestamp read of the file ends \"وإن الله لهاد الذين آمنوا إلى صراط مستقيم\" at 29.0 s of 30.27 s. 022026 heard 14 words against 16 tokens (ان لا and بي شيا merged by the recogniser), all words present in the chunked read. The 128k reads and 64k reads of the four override files were re-read after the re-cut.",
+   "_source": "128k repo"
+  },
+  "64": {
+   "edition": "64",
+   "files_read": 79,
+   "clean": 72,
+   "flagged": [
+    "022015.mp3",
+    "022022.mp3",
+    "022043.mp3",
+    "022045.mp3",
+    "022046.mp3",
+    "022054.mp3",
+    "022064.mp3"
+   ],
+   "chunked": 1,
+   "method": "whole-file ASR with word timestamps, small model; flagged last words re-read in 3 chunks with 1 s overlap; word counts (heard vs ayah tokens) recorded only on the 64k reads of part 38 and part 37 files after 022010 and on the 4 override files",
+   "flagged_note": "022015, 022022, 022043, 022045, 022046, 022064, 022013 (128k) are recogniser spellings of correct words (يغيظ, كلما, لوط, فكاين, افلم, له, يدعو). 022054 was truncated ASR: a chunked word-timestamp read of the file ends \"وإن الله لهاد الذين آمنوا إلى صراط مستقيم\" at 29.0 s of 30.27 s. 022026 heard 14 words against 16 tokens (ان لا and بي شيا merged by the recogniser), all words present in the chunked read. The 128k reads and 64k reads of the four override files were re-read after the re-cut.",
+   "_source": "128k repo"
+  }
+ },
+ "union_conflicts": [
+  {
+   "file": "022000.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022001.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "cleared",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022002.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "cleared",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022003.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022004.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022005.mp3",
+   "edition": "128",
+   "local": "cleared",
+   "other": "unsettled",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022006.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022007.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022008.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022009.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "cleared",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022010.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022011.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "cleared",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022012.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022013.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022014.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022015.mp3",
+   "edition": "128",
+   "local": "cleared",
+   "other": "unsettled",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022016.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022017.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022018.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "cleared",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022019.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022020.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022021.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022022.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "cleared",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022023.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022024.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022025.mp3",
+   "edition": "128",
+   "local": "cleared",
+   "other": "unsettled",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022026.mp3",
+   "edition": "128",
+   "local": "cleared",
+   "other": "unsettled",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022027.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022028.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022029.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022030.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022031.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022032.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022033.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022034.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "cleared",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022035.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "cleared",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022036.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022037.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022038.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022039.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022040.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "cleared",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022041.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022042.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022043.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022044.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022045.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022046.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "cleared",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022047.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022048.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022049.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "cleared",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022050.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022051.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022052.mp3",
+   "edition": "128",
+   "local": "cleared",
+   "other": "unsettled",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022053.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022054.mp3",
+   "edition": "128",
+   "local": "cleared",
+   "other": "unsettled",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022054.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022055.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022056.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "cleared",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022057.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022058.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022059.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022060.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022061.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022062.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022063.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022064.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "cleared",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022065.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "cleared",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022066.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022067.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "cleared",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022068.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "cleared",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022069.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022070.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022071.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022072.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "cleared",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022073.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "cleared",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022074.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022075.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022076.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022077.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "cleared",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "022078.mp3",
+   "edition": "128",
+   "local": "cleared",
+   "other": "unsettled",
+   "other_label": "64k repo"
+  }
+ ]
 }
