@@ -243,3 +243,24 @@ The masters are 48000 Hz from misrquran.gov.eg.
     and 013, are md5-identical between the directories with bit_rate 128k in the 64k copy, while
     5,940 files are genuinely half size and 64 parts hold two real encodes. Pick the quantity that
     could have varied, and if it cannot vary, do not count its agreement as evidence.
+
+57. A threshold is calibrated against the instrument difference observed in the population it
+    screens, and a threshold borrowed across populations is an assumption, not a measurement. wG's
+    1 s tail-gap split came from 379 files and 679 row-editions in parts 019-024, where a good row's
+    reader-versus-energy difference never exceeded 1.79 s: 633 rows within 1 s, 43 between 1.02 and
+    1.79 s on healthy rows, one loop, two whose stored +3.92 measured out at -1.10. On other ranges,
+    with other readers, the split may sit elsewhere and must be measured there. The positive side of
+    the band is a screening device whose output is always resolved by an energy measurement, never a
+    verdict: 020080's +3.92 was the reader's last-segment timestamp overshooting, six times the
+    magnitude of the 0.06-0.63 s overshoot on clean rows, and it measured out at a -1.10 s gap. The
+    43-row instrument-difference class is the standing cost of using the reader's timestamp as
+    evidence at all, and it is why rule 50 exists.
+58. Recorded-not-measured collapses to measured only where the row carries the tokens, and it is
+    worth being precise about which table moved. wB's token merge stamped first_heard and last_heard
+    on all 736 row-editions of 003, 036 and 037_part50, with the tokeniser named on every row
+    (asrblock.norm, proven on 20 of 20 re-read rows before anything was stamped). Re-split here from
+    each row's own token list, first and last heard match on 736 of 736. So the pair test now screens
+    those three tables: 724 of 736 rows carry a first heard token, against a zero an hour earlier.
+    What did not move is the row's expected side: none of the 736 carries first_expected, so a
+    coverage census that requires both tokens in the row still counts them as recorded-not-measured.
+    Two different questions, and a table can answer one while leaving the other open.
