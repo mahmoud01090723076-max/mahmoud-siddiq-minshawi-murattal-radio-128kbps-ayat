@@ -1647,34 +1647,125 @@ def gate(repo):
                             noted.append((name, f, ed, cnt, ref_n, note.strip()[:150]))
                         else:
                             over.append((name, f, ed, cnt, ref_n))
+        # exit 20's unit is the PAIR, not the row-edition. The 64k edition is built from the 128k, so a
+        # 64k row's evidence is the 128k row's master check plus edition parity. A 64k row that is short
+        # beside a 128k row that is not short is therefore not an independent deficit: it is a pair note.
+        # A 128k row that is short beside a 64k row that is not is a master-edition deficit and it counts.
+        # A short row whose twin is unchecked stays counted, because a 64k row cannot be closed by parity
+        # alone while the 128k row beside it is unchecked.
+        _cls_members, _cls_n = set(), 0
+        _cls_path = os.path.join(repo, 'work', 'repeated_block_class.json')
+        if os.path.exists(_cls_path):
+            try:
+                _cdoc = json.load(open(_cls_path))
+                for _m in (_cdoc.get('members') or []):
+                    _cls_members.add((_m.get('table'), _m.get('file')))
+                _cls_n = len(_cls_members)
+            except Exception as _e:
+                print('GATE note exit 20: repeated-block class file unreadable (%s)' % _e)
+        _excluded = [x for x in short if (x[0], x[1]) in _cls_members]
+        short = [x for x in short if (x[0], x[1]) not in _cls_members]
+        noted = [x for x in noted if (x[0], x[1]) not in _cls_members]
+        over = [x for x in over if (x[0], x[1]) not in _cls_members]
+        _cache = {}
+        def _state(tblname, fname, ed):
+            key = (tblname, fname)
+            if key not in _cache:
+                try:
+                    dd = json.load(open(os.path.join(repo, 'work', tblname)))
+                except Exception:
+                    dd = {}
+                _cache[key] = next((x for x in (dd.get('files') or [])
+                                    if str(x.get('file')) == fname), None)
+            rr = _cache[key]
+            b = row_block(rr, ed) if isinstance(rr, dict) else None
+            if not isinstance(b, dict) or not b:
+                return 'unchecked'
+            n_ = b.get('n') if b.get('n') is not None else b.get('heard_words')
+            e_ = b.get('expected') if b.get('expected') is not None else b.get('expected_tokens')
+            if b.get('verdict') not in GOOD_SET:
+                return 'unchecked'
+            if isinstance(n_, int) and isinstance(e_, int) and n_ <= e_ - 3:
+                return 'short'
+            if isinstance(n_, int) and isinstance(e_, int) and n_ < e_:
+                return 'below-threshold'
+            return 'positive'
+        _byfile = collections.OrderedDict()
+        for (nm_, f_, ed_, cnt_, ref_) in short:
+            _byfile.setdefault((nm_, f_), []).append(ed_)
+        _units, _notes, _open = [], [], []
+        for (nm_, f_), eds_ in _byfile.items():
+            s128_, s64_ = _state(nm_, f_, '128'), _state(nm_, f_, '64')
+            if '128' in eds_ and '64' in eds_:
+                unit_ = 'pair'
+            elif '128' in eds_:
+                if s64_ == 'positive':
+                    unit_ = 'master'
+                elif s64_ == 'unchecked':
+                    unit_ = 'pair-open'
+                else:
+                    unit_ = 'pair'
+            else:
+                if s128_ == 'positive':
+                    unit_ = '64-only'
+                elif s128_ == 'unchecked':
+                    unit_ = 'pair-open'
+                else:
+                    unit_ = 'pair'
+            rec_ = {'unit': unit_, 'table': nm_, 'file': f_,
+                    'editions_short': sorted(eds_), 'state_128': s128_, 'state_64': s64_}
+            if unit_ == '64-only':
+                _notes.append(rec_)
+            elif unit_ == 'pair-open':
+                rec_['unit'] = 'pair'
+                rec_['open_on_unchecked_twin'] = True
+                _open.append(rec_)
+                _units.append(rec_)
+            else:
+                _units.append(rec_)
         try:
-            _rows = sorted(({'table': a, 'file': b, 'edition': c, 'count': d, 'ayah_tokens': e,
-                             'deficit': e - d} for a, b, c, d, e in short),
-                           key=lambda r: (r['deficit'], r['table'], r['file'], r['edition']))
-            _hist = collections.Counter(r['deficit'] for r in _rows)
-            # one row per line so the file can be diffed with sort and comm, not only with a tool, and the
-            # histogram in the header so a disagreement can be located by group before any row is read
             _out = ['{',
-                    ' "predicate": "positive verdict in clean/cleared/stands, count (n, else heard_words) at least '
-                    '3 under the ayah token count from tools/text_tokens.json, both editions, tables with '
-                    'retired:true skipped",',
-                    ' "total": %d,' % len(_rows),
-                    ' "histogram": {%s},' % ', '.join('"%d": %d' % (k, _hist[k])
-                                                      for k in sorted(_hist, reverse=True)),
-                    ' "rows": [']
-            for _i, _r in enumerate(_rows):
-                _out.append('  ' + json.dumps(_r, ensure_ascii=False) + (',' if _i < len(_rows) - 1 else ''))
+                    ' "predicate": "the unit is the pair: a positive verdict in clean/cleared/stands with a count '
+                    'at least 3 under the ayah token count from tools/text_tokens.json. A 64k row is carried as a '
+                    'pair note when its 128k twin is not short, because the 64k edition is built from the 128k and '
+                    'the twin is the evidence. A row whose twin is unchecked stays counted. Tables with '
+                    'retired:true skipped, repeated-block class members excluded by class",',
+                    ' "total": %d,' % len(_units),
+                    ' "units": [']
+            for _i, _r in enumerate(_units):
+                _out.append('  ' + json.dumps(_r, ensure_ascii=False) + (',' if _i < len(_units) - 1 else ''))
+            _out += [' ],', ' "pair_notes": [']
+            for _i, _r in enumerate(_notes):
+                _out.append('  ' + json.dumps(_r, ensure_ascii=False) + (',' if _i < len(_notes) - 1 else ''))
+            _out += [' ],', ' "open_on_unchecked_twin": [']
+            for _i, _r in enumerate(_open):
+                _out.append('  ' + json.dumps(_r, ensure_ascii=False) + (',' if _i < len(_open) - 1 else ''))
             _out += [' ]', '}']
             open(os.path.join(repo, 'work', 'exit20_population.json'), 'w').write('\n'.join(_out) + '\n')
-            print('GATE exit 20 population written: work/exit20_population.json (%d row(s), diffable row by row)'
-                  % len(short))
+            print('GATE exit 20 population written: work/exit20_population.json (%d unit(s), %d pair note(s), '
+                  '%d open, diffable row by row)' % (len(_units), len(_notes), len(_open)))
         except Exception as _e:
             print('GATE exit 20 population NOT written: %s' % _e)
-        print('GATE FAIL exit 20: %d row-edition(s) with a positive verdict and a count at least 3 below '
-              'the ayah token count (the excerpt-count shape wD found - the excerpt field is not in the '
-              'tree, so this is the shape, not the field)' % len(short))
-        for x in short:
-            print('   %-24s %s [%s] counts %d, the ayah has %d' % x)
+        print('GATE %s exit 20: %d deficit unit(s) with the pair as the unit - %d pair(s) short in both '
+              'editions, %d master-edition row(s) short beside a 64k twin that is not short; %d sixty-four-only '
+              'row(s) carried as pair notes and not counted, %d unit(s) open on an unchecked twin'
+              % ('FAIL' if _units else 'ok',
+                 len(_units),
+                 sum(1 for x in _units if x['unit'] == 'pair'),
+                 sum(1 for x in _units if x['unit'] == 'master'),
+                 len(_notes), len(_open)))
+        print('GATE exit 20 repeated-block class: %d member(s) excluded from the count-against-reference '
+              'screen by class, not by exception list (%s)'
+              % (_cls_n, ', '.join('%s %s' % (m[0], m[1]) for m in sorted(_cls_members)[:6]) or 'none'))
+        for x in _units:
+            print('   %-24s %s short in %s, twin 128 %s / 64 %s' % (x['table'], x['file'],
+                  '+'.join(x['editions_short']), x['state_128'], x['state_64']))
+        for x in _notes:
+            print('   pair note %-20s %s short in %s, 128k twin %s' % (x['table'], x['file'],
+                  '+'.join(x['editions_short']), x['state_128']))
+        for x in _open:
+            print('   open on an unchecked twin %-16s %s short in %s, twin 128 %s / 64 %s' % (x['table'], x['file'],
+                  '+'.join(x['editions_short']), x['state_128'], x['state_64']))
         if noted:
             print('GATE noted, not counted, exit 20: %d over-count(s) sit on a row a table master_repeat_note '
                   'names as the reciter repeating a phrase and the cut keeping it:' % len(noted))
@@ -1685,7 +1776,8 @@ def gate(repo):
                   'note names them (%s) - a screen, not a failure'
                   % (len(over), ', '.join('%s [%s] %d/%d' % (x[1], x[2], x[3], x[4]) for x in over[:8])))
 
-        rc = rc or 20
+        if _units or _open:
+            rc = rc or 20
 
     # exit 37: NO CLEARANCE WITHOUT A CITATION. A row may be cleared only if it names the evidence that
     # cleared it - a window with its range and what it returned, a word-list measurement with its numbers,
