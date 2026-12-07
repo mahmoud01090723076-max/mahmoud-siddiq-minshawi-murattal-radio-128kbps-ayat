@@ -1012,3 +1012,25 @@ Read this before writing a table.
     clear 007092, because ten seconds of audio are absent from both files and there is nothing at the neighbour's
     head to find; a reader who runs only durations will clear every wrong word. The two cover different failure
     classes: a block is not verified until both have run, and neither result implies the other.
+
+135. THE SHARED-EDGE CONTROL. (wB.) A failing edge that sits on a boundary shared with a neighbour, where the
+    neighbour's opposite edge reads clean, is the reader's and not the cut's. A misplaced boundary spoils both
+    sides at once: a file that starts late loses its own first word and leaves the previous file's last word
+    trailing; a file that starts early opens on the tail of the previous word and robs that file of its ending. So
+    one clean read on the other side of the same timestamp proves the boundary and leaves the word to the reader.
+    It costs nothing, because the neighbour's read already exists. Worked examples, all spans_004 at 128k: 634.895
+    (004139 tail جميعا clean, 004140 head وقر for وقد), 1133.32 (004157 tail يقينا clean, 004158 head برفعه for بل),
+    1144.305 (004158 tail حكيمه pausal, 004159 head وام for وان). The limit: this settles the boundary, not the
+    word, and says nothing about the first file of a surah or the last file of a part, which have no neighbour
+    read on one side. Those are the seam test's, and the seam test is the one that decides defect.
+
+136. CHECK THE INSTRUMENT'S SHA AT CLONE TIME, NOT WHEN YOU GRADE. (wB.) A clone inherits whatever tree it was made
+    from, so a clone made from a working tree that held an uncommitted experiment carries the experiment into
+    tools/. That is how wB's reference came to be contaminated inside its own clone's tools directory. There are
+    two distinct reference files in circulation and only one of them is read: tools/text_tokens.json at sha256
+    8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c, 987,774 bytes, generated with --dagger-alif;
+    and the same generator without that flag at 051867f1, 968,322 bytes, which deletes the superscript alef. Copies
+    of the second were found in fourteen clones on this box tonight, including the retired tools/pipeline clone, and
+    every one of them was replaced with the canonical file and its old bytes kept beside it as
+    .BAD-051867f1-DO-NOT-USE. Run the hash check when you clone, before you have graded anything, so the discovery
+    costs a second instead of a whole block.
