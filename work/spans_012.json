@@ -589,7 +589,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +2 (n 7 vs expected 5); \"الر\" heard as \"الف لا مرا\", opened into 3; \"ايت الكتب\" heard \"ايات الكتاب\"; heard in full: الف لا مرا تلك ايات الكتاب المبين"
+     "note": "128k read: count +2 (n 7 vs expected 5); \"الر\" heard as \"الف لا مرا\", opened into 3; \"ايت الكتب\" heard \"ايات الكتاب\"; heard in full: الف لا مرا تلك ايات الكتاب المبين",
+     "rule149_class": "could_not_check_no_token_list"
     },
     "64": {
      "read": true,
@@ -613,7 +614,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +2 (n 7 vs expected 5); \"الر\" heard as \"الف لا مرا\", opened into 3; \"ايت الكتب\" heard \"ايات الكتاب\"; heard in full: الف لا مرا تلك ايات الكتاب المبين"
+     "note": "64k read: count +2 (n 7 vs expected 5); \"الر\" heard as \"الف لا مرا\", opened into 3; \"ايت الكتب\" heard \"ايات الكتاب\"; heard in full: الف لا مرا تلك ايات الكتاب المبين",
+     "rule149_class": "could_not_check_no_token_list"
     }
    }
   },
@@ -913,7 +915,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +1 (n 16 vs expected 15); \"يبني\" heard as \"يا بني\", opened into 2; \"رياك\" heard \"رؤيك\"; \"فيكيدوا\" heard \"فيكيد\"; \"الشيطن للانسن عدو\" heard \"الشيطان للانسان عدوا\"; heard in full: قال يا بني لا تقصص رؤيك علي اخوتك فيكيد لك كيدا ان الشيطان للانسان عدوا مبين"
+     "note": "128k read: count +1 (n 16 vs expected 15); \"يبني\" heard as \"يا بني\", opened into 2; \"رياك\" heard \"رؤيك\"; \"فيكيدوا\" heard \"فيكيد\"; \"الشيطن للانسن عدو\" heard \"الشيطان للانسان عدوا\"; heard in full: قال يا بني لا تقصص رؤيك علي اخوتك فيكيد لك كيدا ان الشيطان للانسان عدوا مبين",
+     "rule149_class": "could_not_check_no_token_list"
     },
     "64": {
      "read": true,
@@ -937,7 +940,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +1 (n 16 vs expected 15); \"يبني\" heard as \"يا بني\", opened into 2; \"رياك\" heard \"رؤيك\"; \"فيكيدوا\" heard \"فيكيد\"; \"الشيطن للانسن عدو\" heard \"الشيطان للانسان عدوا\"; heard in full: قال يا بني لا تقصص رؤيك علي اخوتك فيكيد لك كيدا ان الشيطان للانسان عدوا مبين"
+     "note": "64k read: count +1 (n 16 vs expected 15); \"يبني\" heard as \"يا بني\", opened into 2; \"رياك\" heard \"رؤيك\"; \"فيكيدوا\" heard \"فيكيد\"; \"الشيطن للانسن عدو\" heard \"الشيطان للانسان عدوا\"; heard in full: قال يا بني لا تقصص رؤيك علي اخوتك فيكيد لك كيدا ان الشيطان للانسان عدوا مبين",
+     "rule149_class": "could_not_check_no_token_list"
     }
    }
   },
@@ -994,7 +998,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +6 (n 31 vs expected 25); \"كما\" heard as \"ويتم نعمته عليك وعلي ال يعقوبك ما\", opened into 7; \"ابرهيم واسحق\" heard \"ابراهيم واسحاق\"; heard in full: وكذلك يجتبيك ربك ويعلمك من تاويل الاحاديث ويتم نعمته عليك وعلي ال يعقوب ويتم نعمته عليك وعلي ال يعقوبك ما اتمها علي ابويك من قبل ابراهيم واسحاق ان ربك عليم حكيم"
+     "note": "128k read: count +6 (n 31 vs expected 25); \"كما\" heard as \"ويتم نعمته عليك وعلي ال يعقوبك ما\", opened into 7; \"ابرهيم واسحق\" heard \"ابراهيم واسحاق\"; heard in full: وكذلك يجتبيك ربك ويعلمك من تاويل الاحاديث ويتم نعمته عليك وعلي ال يعقوب ويتم نعمته عليك وعلي ال يعقوبك ما اتمها علي ابويك من قبل ابراهيم واسحاق ان ربك عليم حكيم",
+     "rule149_class": "could_not_check_no_token_list"
     },
     "64": {
      "read": true,
@@ -1018,7 +1023,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +6 (n 31 vs expected 25); \"كما\" heard as \"ويتم نعمته عليك وعلي ال يعقوبك ما\", opened into 7; \"ابرهيم واسحق\" heard \"ابراهيم واسحاق\"; heard in full: وكذلك يجتبيك ربك ويعلمك من تاويل الاحاديث ويتم نعمته عليك وعلي ال يعقوب ويتم نعمته عليك وعلي ال يعقوبك ما اتمها علي ابويك من قبل ابراهيم واسحاق ان ربك عليم حكيم"
+     "note": "64k read: count +6 (n 31 vs expected 25); \"كما\" heard as \"ويتم نعمته عليك وعلي ال يعقوبك ما\", opened into 7; \"ابرهيم واسحق\" heard \"ابراهيم واسحاق\"; heard in full: وكذلك يجتبيك ربك ويعلمك من تاويل الاحاديث ويتم نعمته عليك وعلي ال يعقوب ويتم نعمته عليك وعلي ال يعقوبك ما اتمها علي ابويك من قبل ابراهيم واسحاق ان ربك عليم حكيم",
+     "rule149_class": "could_not_check_no_token_list"
     }
    }
   },
@@ -1399,7 +1405,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +2 (n 13 vs expected 11); \"يابانا\" heard as \"يا ابانا\", opened into 2; \"تامنا\" heard \"تامننا\"; \"وانا\" heard \"وان\"; \"لنصحون\" heard as \"لنا صحون\", opened into 2; heard in full: قالوا يا ابانا ما لك لا تامننا علي يوسف وان له لنا صحون"
+     "note": "128k read: count +2 (n 13 vs expected 11); \"يابانا\" heard as \"يا ابانا\", opened into 2; \"تامنا\" heard \"تامننا\"; \"وانا\" heard \"وان\"; \"لنصحون\" heard as \"لنا صحون\", opened into 2; heard in full: قالوا يا ابانا ما لك لا تامننا علي يوسف وان له لنا صحون",
+     "rule149_class": "could_not_check_no_token_list"
     },
     "64": {
      "read": true,
@@ -1423,7 +1430,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +2 (n 13 vs expected 11); \"يابانا\" heard as \"يا ابانا\", opened into 2; \"تامنا\" heard \"تامننا\"; \"وانا\" heard \"وان\"; \"لنصحون\" heard as \"لنا صحون\", opened into 2; heard in full: قالوا يا ابانا ما لك لا تامننا علي يوسف وان له لنا صحون"
+     "note": "64k read: count +2 (n 13 vs expected 11); \"يابانا\" heard as \"يا ابانا\", opened into 2; \"تامنا\" heard \"تامننا\"; \"وانا\" heard \"وان\"; \"لنصحون\" heard as \"لنا صحون\", opened into 2; heard in full: قالوا يا ابانا ما لك لا تامننا علي يوسف وان له لنا صحون",
+     "rule149_class": "could_not_check_no_token_list"
     }
    }
   },
@@ -1723,7 +1731,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +1 (n 18 vs expected 17); \"غيبت\" heard \"غيابه\"; \"لتنبئنهم\" heard as \"لتنب انهم\", opened into 2; heard in full: فلما ذهبوا به واجمعوا ان يجعلوه في غيابه الجب واوحينا اليه لتنب انهم بامرهم هذا وهم لا يشعرون"
+     "note": "128k read: count +1 (n 18 vs expected 17); \"غيبت\" heard \"غيابه\"; \"لتنبئنهم\" heard as \"لتنب انهم\", opened into 2; heard in full: فلما ذهبوا به واجمعوا ان يجعلوه في غيابه الجب واوحينا اليه لتنب انهم بامرهم هذا وهم لا يشعرون",
+     "rule149_class": "could_not_check_no_token_list"
     },
     "64": {
      "read": true,
@@ -1747,7 +1756,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +1 (n 18 vs expected 17); \"غيبت\" heard \"غيابه\"; \"لتنبئنهم\" heard as \"لتنب انهم\", opened into 2; heard in full: فلما ذهبوا به واجمعوا ان يجعلوه في غيابه الجب واوحينا اليه لتنب انهم بامرهم هذا وهم لا يشعرون"
+     "note": "64k read: count +1 (n 18 vs expected 17); \"غيبت\" heard \"غيابه\"; \"لتنبئنهم\" heard as \"لتنب انهم\", opened into 2; heard in full: فلما ذهبوا به واجمعوا ان يجعلوه في غيابه الجب واوحينا اليه لتنب انهم بامرهم هذا وهم لا يشعرون",
+     "rule149_class": "could_not_check_no_token_list"
     }
    }
   },
@@ -1885,7 +1895,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +1 (n 19 vs expected 18); \"يابانا\" heard as \"يا ابانا\", opened into 2; \"متعنا\" heard \"متاعنا\"; \"الذئب\" heard \"الزئب\"; \"صدقين\" heard as \"صادقين وما انت بمؤمن لنا\", opened into 5; heard in full: قالوا يا ابانا انا ذهبنا نستبق وتركنا يوسف عند متاعنا فاكله الزئب وما انت بمؤمن لنا ولو كنا صادقين وما انت بمؤمن لنا"
+     "note": "128k read: count +1 (n 19 vs expected 18); \"يابانا\" heard as \"يا ابانا\", opened into 2; \"متعنا\" heard \"متاعنا\"; \"الذئب\" heard \"الزئب\"; \"صدقين\" heard as \"صادقين وما انت بمؤمن لنا\", opened into 5; heard in full: قالوا يا ابانا انا ذهبنا نستبق وتركنا يوسف عند متاعنا فاكله الزئب وما انت بمؤمن لنا ولو كنا صادقين وما انت بمؤمن لنا",
+     "rule149_class": "could_not_check_no_token_list"
     },
     "64": {
      "read": true,
@@ -1909,7 +1920,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +5 (n 23 vs expected 18); \"يابانا\" heard as \"يا ابانا\", opened into 2; \"متعنا\" heard \"متاعنا\"; \"الذئب\" heard \"الزئب\"; \"صدقين\" heard as \"صادقين وما انت بمؤمن لنا\", opened into 5; heard in full: قالوا يا ابانا انا ذهبنا نستبق وتركنا يوسف عند متاعنا فاكله الزئب وما انت بمؤمن لنا ولو كنا صادقين وما انت بمؤمن لنا"
+     "note": "64k read: count +5 (n 23 vs expected 18); \"يابانا\" heard as \"يا ابانا\", opened into 2; \"متعنا\" heard \"متاعنا\"; \"الذئب\" heard \"الزئب\"; \"صدقين\" heard as \"صادقين وما انت بمؤمن لنا\", opened into 5; heard in full: قالوا يا ابانا انا ذهبنا نستبق وتركنا يوسف عند متاعنا فاكله الزئب وما انت بمؤمن لنا ولو كنا صادقين وما انت بمؤمن لنا",
+     "rule149_class": "could_not_check_no_token_list"
     }
    }
   },
@@ -1990,7 +2002,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +1 (n 19 vs expected 18); \"وجاو\" heard \"وجاوا\"; \"بدم\" heard as \"بد من\", opened into 2; heard in full: وجاوا علي قميصه بد من كذب قال بل سولت لكم انفسكم امرا فصبر جميل والله المستعان علي ما تصفون"
+     "note": "64k read: count +1 (n 19 vs expected 18); \"وجاو\" heard \"وجاوا\"; \"بدم\" heard as \"بد من\", opened into 2; heard in full: وجاوا علي قميصه بد من كذب قال بل سولت لكم انفسكم امرا فصبر جميل والله المستعان علي ما تصفون",
+     "rule149_class": "could_not_check_no_token_list"
     }
    }
   },
@@ -2047,7 +2060,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +1 (n 17 vs expected 16); \"فارسلوا\" heard \"فارسل\"; \"فادلي دلوه\" heard \"فادلاد الوه\"; \"يبشري\" heard as \"يا بشري\", opened into 2; \"غلم واسروه بضعه\" heard \"غلام واسره بضاعه\"; heard in full: وجات سياره فارسل واردهم فادلاد الوه قال يا بشري هذا غلام واسره بضاعه والله عليم بما يعملون"
+     "note": "128k read: count +1 (n 17 vs expected 16); \"فارسلوا\" heard \"فارسل\"; \"فادلي دلوه\" heard \"فادلاد الوه\"; \"يبشري\" heard as \"يا بشري\", opened into 2; \"غلم واسروه بضعه\" heard \"غلام واسره بضاعه\"; heard in full: وجات سياره فارسل واردهم فادلاد الوه قال يا بشري هذا غلام واسره بضاعه والله عليم بما يعملون",
+     "rule149_class": "could_not_check_no_token_list"
     },
     "64": {
      "read": true,
@@ -2071,7 +2085,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +1 (n 17 vs expected 16); \"فارسلوا\" heard \"فارسل\"; \"فادلي دلوه\" heard \"فادلاد الوه\"; \"يبشري\" heard as \"يا بشري\", opened into 2; \"غلم واسروه بضعه\" heard \"غلام واسره بضاعه\"; heard in full: وجات سياره فارسل واردهم فادلاد الوه قال يا بشري هذا غلام واسره بضاعه والله عليم بما يعملون"
+     "note": "64k read: count +1 (n 17 vs expected 16); \"فارسلوا\" heard \"فارسل\"; \"فادلي دلوه\" heard \"فادلاد الوه\"; \"يبشري\" heard as \"يا بشري\", opened into 2; \"غلم واسروه بضعه\" heard \"غلام واسره بضاعه\"; heard in full: وجات سياره فارسل واردهم فادلاد الوه قال يا بشري هذا غلام واسره بضاعه والله عليم بما يعملون",
+     "rule149_class": "could_not_check_no_token_list"
     }
    }
   },
@@ -2209,7 +2224,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +6 (n 38 vs expected 32); \"اشتريه\" heard \"اشتراه\"; \"لامراته\" heard \"لمراته\"; \"مثويه\" heard \"مثواه\"; \"ولدا\" heard \"ولدي\"; heard in full: وقال الذي اشتراه من مصر لمراته اكرمي مثواه عسي ان ينفعنا او نتخذه ولدي وكذلك مكنا ليوسف في الارض ولنعلمه من تاويل الاحاديث والله غالب علي امره ولكن اكثر الناس لا يعلمون"
+     "note": "128k read: count +6 (n 38 vs expected 32); \"اشتريه\" heard \"اشتراه\"; \"لامراته\" heard \"لمراته\"; \"مثويه\" heard \"مثواه\"; \"ولدا\" heard \"ولدي\"; heard in full: وقال الذي اشتراه من مصر لمراته اكرمي مثواه عسي ان ينفعنا او نتخذه ولدي وكذلك مكنا ليوسف في الارض ولنعلمه من تاويل الاحاديث والله غالب علي امره ولكن اكثر الناس لا يعلمون",
+     "rule149_class": "could_not_check_no_token_list"
     },
     "64": {
      "read": true,
@@ -2533,7 +2549,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +1 (n 24 vs expected 23); \"واستبقا\" heard \"واستبقي\"; \"دبر والفيا\" heard as \"دبور والف يا\", opened into 3; \"لدا\" heard \"لدي\"; heard in full: واستبقي الباب وقدت قميصه من دبور والف يا سيدها لدي الباب قالت ما جزا من اراد باهلك سوا الا ان يسجن او عذاب اليم"
+     "note": "128k read: count +1 (n 24 vs expected 23); \"واستبقا\" heard \"واستبقي\"; \"دبر والفيا\" heard as \"دبور والف يا\", opened into 3; \"لدا\" heard \"لدي\"; heard in full: واستبقي الباب وقدت قميصه من دبور والف يا سيدها لدي الباب قالت ما جزا من اراد باهلك سوا الا ان يسجن او عذاب اليم",
+     "rule149_class": "could_not_check_no_token_list"
     },
     "64": {
      "read": true,
@@ -2557,7 +2574,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +1 (n 24 vs expected 23); \"واستبقا\" heard \"واستبقي\"; \"دبر والفيا\" heard as \"دبور والف يا\", opened into 3; \"لدا\" heard \"لدي\"; heard in full: واستبقي الباب وقدت قميصه من دبور والف يا سيدها لدي الباب قالت ما جزا من اراد باهلك سوا الا ان يسجن او عذاب اليم"
+     "note": "64k read: count +1 (n 24 vs expected 23); \"واستبقا\" heard \"واستبقي\"; \"دبر والفيا\" heard as \"دبور والف يا\", opened into 3; \"لدا\" heard \"لدي\"; heard in full: واستبقي الباب وقدت قميصه من دبور والف يا سيدها لدي الباب قالت ما جزا من اراد باهلك سوا الا ان يسجن او عذاب اليم",
+     "rule149_class": "could_not_check_no_token_list"
     }
    }
   },
@@ -2614,7 +2632,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +7 (n 26 vs expected 19); \"قال هي رودتني\" heard \"قاله يا راودتني\"; the read repeats \"ان كان قميصه قد من قبل فصدقت\"; \"الكذبين\" heard \"الكاذبين\"; heard in full: قاله يا راودتني عن نفسي وشهد شاهد من اهلها ان كان قميصه قد من قبل فصدقت ان كان قميصه قد من قبل فصدقت وهو من الكاذبين"
+     "note": "128k read: count +7 (n 26 vs expected 19); \"قال هي رودتني\" heard \"قاله يا راودتني\"; the read repeats \"ان كان قميصه قد من قبل فصدقت\"; \"الكذبين\" heard \"الكاذبين\"; heard in full: قاله يا راودتني عن نفسي وشهد شاهد من اهلها ان كان قميصه قد من قبل فصدقت ان كان قميصه قد من قبل فصدقت وهو من الكاذبين",
+     "rule149_class": "could_not_check_no_token_list"
     },
     "64": {
      "read": true,
@@ -2638,7 +2657,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +7 (n 26 vs expected 19); \"قال هي رودتني\" heard \"قاله يا راودتني\"; the read repeats \"ان كان قميصه قد من قبل فصدقت\"; \"الكذبين\" heard \"الكاذبين\"; heard in full: قاله يا راودتني عن نفسي وشهد شاهد من اهلها ان كان قميصه قد من قبل فصدقت ان كان قميصه قد من قبل فصدقت وهو من الكاذبين"
+     "note": "64k read: count +7 (n 26 vs expected 19); \"قال هي رودتني\" heard \"قاله يا راودتني\"; the read repeats \"ان كان قميصه قد من قبل فصدقت\"; \"الكذبين\" heard \"الكاذبين\"; heard in full: قاله يا راودتني عن نفسي وشهد شاهد من اهلها ان كان قميصه قد من قبل فصدقت ان كان قميصه قد من قبل فصدقت وهو من الكاذبين",
+     "rule149_class": "could_not_check_no_token_list"
     }
    }
   },
@@ -3181,7 +3201,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +1 (n 18 vs expected 17); \"مما\" heard as \"من ما\", opened into 2; \"اليه\" heard \"الي\"; \"واكن\" heard \"واكم\"; \"الجهلين\" heard \"الجاهلين\"; heard in full: قال رب السجن احب الي من ما يدعونني الي والا تصرف عني كيدهن اصب اليهن واكم من الجاهلين"
+     "note": "128k read: count +1 (n 18 vs expected 17); \"مما\" heard as \"من ما\", opened into 2; \"اليه\" heard \"الي\"; \"واكن\" heard \"واكم\"; \"الجهلين\" heard \"الجاهلين\"; heard in full: قال رب السجن احب الي من ما يدعونني الي والا تصرف عني كيدهن اصب اليهن واكم من الجاهلين",
+     "rule149_class": "could_not_check_no_token_list"
     },
     "64": {
      "read": true,
@@ -3205,7 +3226,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +1 (n 18 vs expected 17); \"مما\" heard as \"من ما\", opened into 2; \"اليه\" heard \"الي\"; \"واكن\" heard \"واكم\"; \"الجهلين\" heard \"الجاهلين\"; heard in full: قال رب السجن احب الي من ما يدعونني الي والا تصرف عني كيدهن اصب اليهن واكم من الجاهلين"
+     "note": "64k read: count +1 (n 18 vs expected 17); \"مما\" heard as \"من ما\", opened into 2; \"اليه\" heard \"الي\"; \"واكن\" heard \"واكم\"; \"الجهلين\" heard \"الجاهلين\"; heard in full: قال رب السجن احب الي من ما يدعونني الي والا تصرف عني كيدهن اصب اليهن واكم من الجاهلين",
+     "rule149_class": "could_not_check_no_token_list"
     }
    }
   },
@@ -3667,7 +3689,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +1 (n 10 vs expected 9); \"يصيحبي السجن\" heard as \"يا صاحبين السجنئ\", opened into 3; \"الوحد\" heard \"الواحد\"; heard in full: يا صاحبين السجنئ ارباب متفرقون خير ام الله الواحد القهار"
+     "note": "128k read: count +1 (n 10 vs expected 9); \"يصيحبي السجن\" heard as \"يا صاحبين السجنئ\", opened into 3; \"الوحد\" heard \"الواحد\"; heard in full: يا صاحبين السجنئ ارباب متفرقون خير ام الله الواحد القهار",
+     "rule149_class": "could_not_check_no_token_list"
     },
     "64": {
      "read": true,
@@ -3691,7 +3714,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +1 (n 10 vs expected 9); \"يصيحبي السجن\" heard as \"يا صاحبين السجنئ\", opened into 3; \"الوحد\" heard \"الواحد\"; heard in full: يا صاحبين السجنئ ارباب متفرقون خير ام الله الواحد القهار"
+     "note": "64k read: count +1 (n 10 vs expected 9); \"يصيحبي السجن\" heard as \"يا صاحبين السجنئ\", opened into 3; \"الوحد\" heard \"الواحد\"; heard in full: يا صاحبين السجنئ ارباب متفرقون خير ام الله الواحد القهار",
+     "rule149_class": "could_not_check_no_token_list"
     }
    }
   },
@@ -3748,7 +3772,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +4 (n 36 vs expected 32); \"واباؤكم\" heard as \"واباكم سميتموها انتم واباكم\", opened into 4; \"سلطن\" heard \"سلطان\"; \"امر الا\" heard \"امرا لا\"; heard in full: ما تعبدون من دونه الا اسما سميتموها انتم واباكم سميتموها انتم واباكم ما انزل الله بها من سلطان ان الحكم الا لله امرا لا تعبدوا الا اياه ذلك الدين القيم ولكن اكثر الناس لا يعلمون"
+     "note": "128k read: count +4 (n 36 vs expected 32); \"واباؤكم\" heard as \"واباكم سميتموها انتم واباكم\", opened into 4; \"سلطن\" heard \"سلطان\"; \"امر الا\" heard \"امرا لا\"; heard in full: ما تعبدون من دونه الا اسما سميتموها انتم واباكم سميتموها انتم واباكم ما انزل الله بها من سلطان ان الحكم الا لله امرا لا تعبدوا الا اياه ذلك الدين القيم ولكن اكثر الناس لا يعلمون",
+     "rule149_class": "could_not_check_no_token_list"
     },
     "64": {
      "read": true,
@@ -3772,7 +3797,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +3 (n 35 vs expected 32); \"واباؤكم\" heard as \"واباكم سميتموها انتم واباكم\", opened into 4; \"سلطن\" heard \"سلطان\"; \"امر الا\" heard \"امرا لا\"; heard in full: ما تعبدون من دونه الا اسما سميتموها انتم واباكم سميتموها انتم واباكم ما انزل الله بها من سلطان ان الحكم الا لله امرا لا تعبدوا الا اياه ذلك الدين القيم ولكن اكثر الناس لا يعلمون"
+     "note": "64k read: count +3 (n 35 vs expected 32); \"واباؤكم\" heard as \"واباكم سميتموها انتم واباكم\", opened into 4; \"سلطن\" heard \"سلطان\"; \"امر الا\" heard \"امرا لا\"; heard in full: ما تعبدون من دونه الا اسما سميتموها انتم واباكم سميتموها انتم واباكم ما انزل الله بها من سلطان ان الحكم الا لله امرا لا تعبدوا الا اياه ذلك الدين القيم ولكن اكثر الناس لا يعلمون",
+     "rule149_class": "could_not_check_no_token_list"
     }
    }
   },
@@ -3829,7 +3855,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +1 (n 20 vs expected 19); \"يصيحبي\" heard as \"يا صاحبي\", opened into 2; \"خمرا\" heard \"خمري\"; \"تستفتيان\" heard \"تستفتين\"; heard in full: يا صاحبي السجن اما احدكما فيسقي ربه خمري واما الاخر فيصلب فتاكل الطير من راسه قضي الامر الذي فيه تستفتين"
+     "note": "128k read: count +1 (n 20 vs expected 19); \"يصيحبي\" heard as \"يا صاحبي\", opened into 2; \"خمرا\" heard \"خمري\"; \"تستفتيان\" heard \"تستفتين\"; heard in full: يا صاحبي السجن اما احدكما فيسقي ربه خمري واما الاخر فيصلب فتاكل الطير من راسه قضي الامر الذي فيه تستفتين",
+     "rule149_class": "could_not_check_no_token_list"
     },
     "64": {
      "read": true,
@@ -3853,7 +3880,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +1 (n 20 vs expected 19); \"يصيحبي\" heard as \"يا صاحبي\", opened into 2; \"خمرا\" heard \"خمري\"; \"تستفتيان\" heard \"تستفتين\"; heard in full: يا صاحبي السجن اما احدكما فيسقي ربه خمري واما الاخر فيصلب فتاكل الطير من راسه قضي الامر الذي فيه تستفتين"
+     "note": "64k read: count +1 (n 20 vs expected 19); \"يصيحبي\" heard as \"يا صاحبي\", opened into 2; \"خمرا\" heard \"خمري\"; \"تستفتيان\" heard \"تستفتين\"; heard in full: يا صاحبي السجن اما احدكما فيسقي ربه خمري واما الاخر فيصلب فتاكل الطير من راسه قضي الامر الذي فيه تستفتين",
+     "rule149_class": "could_not_check_no_token_list"
     }
    }
   },
@@ -3991,7 +4019,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +3 (n 27 vs expected 24); \"بقرت\" heard \"بقرات\"; the read repeats \"ياكلهن سبع نجاف وسبع سنبلات\"; \"سنبلت\" heard \"سنبلات\"; \"يابست يايها\" heard as \"يا بسات يا ايها\", opened into 4; \"ريي\" heard as \"رؤيا يا\", opened into 2; \"للريا\" heard \"للرؤيا\"; heard in full: وقال الملك اني اري سبع بقرات سمان ياكلهن سبع نجاف وسبع سنبلات ياكلهن سبع عجاف وسبع سنبلات خضر واخر يا بسات يا ايها الملا افتوني في رؤيا يا ان كنتم للرؤيا تعبرون"
+     "note": "128k read: count +3 (n 27 vs expected 24); \"بقرت\" heard \"بقرات\"; the read repeats \"ياكلهن سبع نجاف وسبع سنبلات\"; \"سنبلت\" heard \"سنبلات\"; \"يابست يايها\" heard as \"يا بسات يا ايها\", opened into 4; \"ريي\" heard as \"رؤيا يا\", opened into 2; \"للريا\" heard \"للرؤيا\"; heard in full: وقال الملك اني اري سبع بقرات سمان ياكلهن سبع نجاف وسبع سنبلات ياكلهن سبع عجاف وسبع سنبلات خضر واخر يا بسات يا ايها الملا افتوني في رؤيا يا ان كنتم للرؤيا تعبرون",
+     "rule149_class": "could_not_check_no_token_list"
     },
     "64": {
      "read": true,
@@ -4015,7 +4044,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +1 (n 25 vs expected 24); \"بقرت\" heard \"بقرات\"; the read repeats \"ياكلهن سبع نجاف وسبع سنبلات\"; \"سنبلت\" heard \"سنبلات\"; \"يابست يايها\" heard as \"يا بسات يا ايها\", opened into 4; \"ريي\" heard as \"رؤيا يا\", opened into 2; \"للريا\" heard \"للرؤيا\"; heard in full: وقال الملك اني اري سبع بقرات سمان ياكلهن سبع نجاف وسبع سنبلات ياكلهن سبع عجاف وسبع سنبلات خضر واخر يا بسات يا ايها الملا افتوني في رؤيا يا ان كنتم للرؤيا تعبرون"
+     "note": "64k read: count +1 (n 25 vs expected 24); \"بقرت\" heard \"بقرات\"; the read repeats \"ياكلهن سبع نجاف وسبع سنبلات\"; \"سنبلت\" heard \"سنبلات\"; \"يابست يايها\" heard as \"يا بسات يا ايها\", opened into 4; \"ريي\" heard as \"رؤيا يا\", opened into 2; \"للريا\" heard \"للرؤيا\"; heard in full: وقال الملك اني اري سبع بقرات سمان ياكلهن سبع نجاف وسبع سنبلات ياكلهن سبع عجاف وسبع سنبلات خضر واخر يا بسات يا ايها الملا افتوني في رؤيا يا ان كنتم للرؤيا تعبرون",
+     "rule149_class": "could_not_check_no_token_list"
     }
    }
   },
@@ -4234,7 +4264,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +1 (n 23 vs expected 22); \"بقرت\" heard \"بقرات\"; \"سنبلت\" heard as \"سنبلات ياكلهن سبع عجاف وسبع سنبلات\", opened into 6; \"يابست\" heard \"يابسات\"; heard in full: يوسف ايها الصديق افتنا في سبع بقرات سمان ياكلهن سبع عجاف وسبع سنبلات ياكلهن سبع عجاف وسبع سنبلات خضر واخر يابسات لعلي ارجع الي الناس لعلهم يعلمون"
+     "note": "128k read: count +1 (n 23 vs expected 22); \"بقرت\" heard \"بقرات\"; \"سنبلت\" heard as \"سنبلات ياكلهن سبع عجاف وسبع سنبلات\", opened into 6; \"يابست\" heard \"يابسات\"; heard in full: يوسف ايها الصديق افتنا في سبع بقرات سمان ياكلهن سبع عجاف وسبع سنبلات ياكلهن سبع عجاف وسبع سنبلات خضر واخر يابسات لعلي ارجع الي الناس لعلهم يعلمون",
+     "rule149_class": "could_not_check_no_token_list"
     },
     "64": {
      "read": true,
@@ -4258,7 +4289,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +5 (n 27 vs expected 22); \"بقرت\" heard \"بقرات\"; \"سنبلت\" heard as \"سنبلات ياكلهن سبع عجاف وسبع سنبلات\", opened into 6; \"يابست\" heard \"يابسات\"; heard in full: يوسف ايها الصديق افتنا في سبع بقرات سمان ياكلهن سبع عجاف وسبع سنبلات ياكلهن سبع عجاف وسبع سنبلات خضر واخر يابسات لعلي ارجع الي الناس لعلهم يعلمون"
+     "note": "64k read: count +5 (n 27 vs expected 22); \"بقرت\" heard \"بقرات\"; \"سنبلت\" heard as \"سنبلات ياكلهن سبع عجاف وسبع سنبلات\", opened into 6; \"يابست\" heard \"يابسات\"; heard in full: يوسف ايها الصديق افتنا في سبع بقرات سمان ياكلهن سبع عجاف وسبع سنبلات ياكلهن سبع عجاف وسبع سنبلات خضر واخر يابسات لعلي ارجع الي الناس لعلهم يعلمون",
+     "rule149_class": "could_not_check_no_token_list"
     }
    }
   },
@@ -4315,7 +4347,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +1 (n 15 vs expected 14); \"حصدتم\" heard \"حصتم\"; \"مما\" heard as \"من ما\", opened into 2; heard in full: قال تزرعون سبع سنين دابا فما حصتم فذروه في سنبله الا قليلا من ما تاكلون"
+     "note": "128k read: count +1 (n 15 vs expected 14); \"حصدتم\" heard \"حصتم\"; \"مما\" heard as \"من ما\", opened into 2; heard in full: قال تزرعون سبع سنين دابا فما حصتم فذروه في سنبله الا قليلا من ما تاكلون",
+     "rule149_class": "could_not_check_no_token_list"
     },
     "64": {
      "read": true,
@@ -4339,7 +4372,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +1 (n 15 vs expected 14); \"حصدتم\" heard \"حصتم\"; \"مما\" heard as \"من ما\", opened into 2; heard in full: قال تزرعون سبع سنين دابا فما حصتم فذروه في سنبله الا قليلا من ما تاكلون"
+     "note": "64k read: count +1 (n 15 vs expected 14); \"حصدتم\" heard \"حصتم\"; \"مما\" heard as \"من ما\", opened into 2; heard in full: قال تزرعون سبع سنين دابا فما حصتم فذروه في سنبله الا قليلا من ما تاكلون",
+     "rule149_class": "could_not_check_no_token_list"
     }
    }
   },
@@ -4396,7 +4430,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +1 (n 16 vs expected 15); \"ياكلن\" heard \"ياكل\"; \"مما\" heard as \"من ما\", opened into 2; heard in full: ثم ياتي من بعد ذلك سبع شداد ياكل ما قدمتم لهن الا قليلا من ما تحصنون"
+     "note": "128k read: count +1 (n 16 vs expected 15); \"ياكلن\" heard \"ياكل\"; \"مما\" heard as \"من ما\", opened into 2; heard in full: ثم ياتي من بعد ذلك سبع شداد ياكل ما قدمتم لهن الا قليلا من ما تحصنون",
+     "rule149_class": "could_not_check_no_token_list"
     },
     "64": {
      "read": true,
@@ -4420,7 +4455,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +1 (n 16 vs expected 15); \"ياكلن\" heard \"ياكل\"; \"مما\" heard as \"من ما\", opened into 2; heard in full: ثم ياتي من بعد ذلك سبع شداد ياكل ما قدمتم لهن الا قليلا من ما تحصنون"
+     "note": "64k read: count +1 (n 16 vs expected 15); \"ياكلن\" heard \"ياكل\"; \"مما\" heard as \"من ما\", opened into 2; heard in full: ثم ياتي من بعد ذلك سبع شداد ياكل ما قدمتم لهن الا قليلا من ما تحصنون",
+     "rule149_class": "could_not_check_no_token_list"
     }
    }
   },
@@ -4558,7 +4594,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +1 (n 23 vs expected 22); \"ائتوني\" heard \"اتوني\"; \"ارجع\" heard \"رجع\"; \"فسله\" heard \"فساله\"; \"قطعن ايديهن\" heard \"قطعنا ايديهم\"; \"بكيدهن عليم\" heard \"بكيده نعليم\"; heard in full: وقال الملك اتوني به فلما جاه الرسول قال رجع الي ربك فساله ما بال النسوه التي قطعنا ايديهم ان ربي بكيده نعليم"
+     "note": "128k read: count +1 (n 23 vs expected 22); \"ائتوني\" heard \"اتوني\"; \"ارجع\" heard \"رجع\"; \"فسله\" heard \"فساله\"; \"قطعن ايديهن\" heard \"قطعنا ايديهم\"; \"بكيدهن عليم\" heard \"بكيده نعليم\"; heard in full: وقال الملك اتوني به فلما جاه الرسول قال رجع الي ربك فساله ما بال النسوه التي قطعنا ايديهم ان ربي بكيده نعليم",
+     "rule149_class": "could_not_check_no_token_list"
     },
     "64": {
      "read": true,
@@ -4639,7 +4676,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +3 (n 32 vs expected 29); \"خطبكن\" heard as \"خطب كن\", opened into 2; \"رودتن\" heard as \"راوت تن\", opened into 2; \"قلن حش\" heard \"قل نحاش\"; \"سو\" heard \"سوق\"; \"امرات\" heard \"مراه\"; \"الن حصحص الحق\" heard as \"الان حص حصل حق\", opened into 4; \"رودته\" heard \"راوتته\"; \"الصدقين\" heard \"الصادقين\"; heard in full: قال ما خطب كن اذ راوت تن يوسف عن نفسه قل نحاش لله ما علمنا عليه من سوق قالت مراه العزيز الان حص حصل حق انا راوتته عن نفسه وانه لمن الصادقين"
+     "note": "128k read: count +3 (n 32 vs expected 29); \"خطبكن\" heard as \"خطب كن\", opened into 2; \"رودتن\" heard as \"راوت تن\", opened into 2; \"قلن حش\" heard \"قل نحاش\"; \"سو\" heard \"سوق\"; \"امرات\" heard \"مراه\"; \"الن حصحص الحق\" heard as \"الان حص حصل حق\", opened into 4; \"رودته\" heard \"راوتته\"; \"الصدقين\" heard \"الصادقين\"; heard in full: قال ما خطب كن اذ راوت تن يوسف عن نفسه قل نحاش لله ما علمنا عليه من سوق قالت مراه العزيز الان حص حصل حق انا راوتته عن نفسه وانه لمن الصادقين",
+     "rule149_class": "could_not_check_no_token_list"
     },
     "64": {
      "read": true,
@@ -4663,7 +4701,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +3 (n 32 vs expected 29); \"خطبكن\" heard as \"خطب كن\", opened into 2; \"رودتن\" heard as \"راوت تن\", opened into 2; \"قلن حش\" heard \"قل نحاش\"; \"سو\" heard \"سوق\"; \"امرات\" heard \"مراه\"; \"الن حصحص الحق\" heard as \"الان حص حصل حق\", opened into 4; \"رودته\" heard \"راوتته\"; \"الصدقين\" heard \"الصادقين\"; heard in full: قال ما خطب كن اذ راوت تن يوسف عن نفسه قل نحاش لله ما علمنا عليه من سوق قالت مراه العزيز الان حص حصل حق انا راوتته عن نفسه وانه لمن الصادقين"
+     "note": "64k read: count +3 (n 32 vs expected 29); \"خطبكن\" heard as \"خطب كن\", opened into 2; \"رودتن\" heard as \"راوت تن\", opened into 2; \"قلن حش\" heard \"قل نحاش\"; \"سو\" heard \"سوق\"; \"امرات\" heard \"مراه\"; \"الن حصحص الحق\" heard as \"الان حص حصل حق\", opened into 4; \"رودته\" heard \"راوتته\"; \"الصدقين\" heard \"الصادقين\"; heard in full: قال ما خطب كن اذ راوت تن يوسف عن نفسه قل نحاش لله ما علمنا عليه من سوق قالت مراه العزيز الان حص حصل حق انا راوتته عن نفسه وانه لمن الصادقين",
+     "rule149_class": "could_not_check_no_token_list"
     }
    }
   },
@@ -5611,7 +5650,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +1 (n 17 vs expected 16); \"يابانا\" heard as \"يا ابانا\", opened into 2; \"منا\" heard \"من\"; \"لحفظون\" heard \"لحافظون\"; heard in full: فلما رجعوا الي ابيهم قالوا يا ابانا منع من الكيل فارسل معنا اخانا نكتل وانا له لحافظون"
+     "note": "128k read: count +1 (n 17 vs expected 16); \"يابانا\" heard as \"يا ابانا\", opened into 2; \"منا\" heard \"من\"; \"لحفظون\" heard \"لحافظون\"; heard in full: فلما رجعوا الي ابيهم قالوا يا ابانا منع من الكيل فارسل معنا اخانا نكتل وانا له لحافظون",
+     "rule149_class": "could_not_check_no_token_list"
     },
     "64": {
      "read": true,
@@ -5635,7 +5675,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +20 (n 36 vs expected 16); \"يابانا\" heard as \"يا ابانا\", opened into 2; \"منا\" heard \"من\"; \"لحفظون\" heard \"لحافظون\"; heard in full: فلما رجعوا الي ابيهم قالوا يا ابانا منع من الكيل فارسل معنا اخانا نكتل وانا له لحافظون"
+     "note": "64k read: count +20 (n 36 vs expected 16); \"يابانا\" heard as \"يا ابانا\", opened into 2; \"منا\" heard \"من\"; \"لحفظون\" heard \"لحافظون\"; heard in full: فلما رجعوا الي ابيهم قالوا يا ابانا منع من الكيل فارسل معنا اخانا نكتل وانا له لحافظون",
+     "rule149_class": "could_not_check_no_token_list"
     }
    }
   },
@@ -5773,7 +5814,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +1 (n 26 vs expected 25); \"فتحوا متعهم\" heard \"فتحو متاعهم\"; \"بضعتهم\" heard \"بضاعتهم\"; \"يابانا\" heard as \"يا ابانا\", opened into 2; \"بضعتنا\" heard \"بضاعتنا\"; \"بعير\" heard \"باعير\"; heard in full: ولما فتحو متاعهم وجدوا بضاعتهم ردت اليهم قالوا يا ابانا ما نبغي هذه بضاعتنا ردت الينا ونمير اهلنا ونحفظ اخانا ونزداد كيل باعير ذلك كيل يسير"
+     "note": "128k read: count +1 (n 26 vs expected 25); \"فتحوا متعهم\" heard \"فتحو متاعهم\"; \"بضعتهم\" heard \"بضاعتهم\"; \"يابانا\" heard as \"يا ابانا\", opened into 2; \"بضعتنا\" heard \"بضاعتنا\"; \"بعير\" heard \"باعير\"; heard in full: ولما فتحو متاعهم وجدوا بضاعتهم ردت اليهم قالوا يا ابانا ما نبغي هذه بضاعتنا ردت الينا ونمير اهلنا ونحفظ اخانا ونزداد كيل باعير ذلك كيل يسير",
+     "rule149_class": "could_not_check_no_token_list"
     },
     "64": {
      "read": true,
@@ -5797,7 +5839,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +1 (n 26 vs expected 25); \"فتحوا متعهم\" heard \"فتحو متاعهم\"; \"بضعتهم\" heard \"بضاعتهم\"; \"يابانا\" heard as \"يا ابانا\", opened into 2; \"بضعتنا\" heard \"بضاعتنا\"; \"بعير\" heard \"باعير\"; heard in full: ولما فتحو متاعهم وجدوا بضاعتهم ردت اليهم قالوا يا ابانا ما نبغي هذه بضاعتنا ردت الينا ونمير اهلنا ونحفظ اخانا ونزداد كيل باعير ذلك كيل يسير"
+     "note": "64k read: count +1 (n 26 vs expected 25); \"فتحوا متعهم\" heard \"فتحو متاعهم\"; \"بضعتهم\" heard \"بضاعتهم\"; \"يابانا\" heard as \"يا ابانا\", opened into 2; \"بضعتنا\" heard \"بضاعتنا\"; \"بعير\" heard \"باعير\"; heard in full: ولما فتحو متاعهم وجدوا بضاعتهم ردت اليهم قالوا يا ابانا ما نبغي هذه بضاعتنا ردت الينا ونمير اهلنا ونحفظ اخانا ونزداد كيل باعير ذلك كيل يسير",
+     "rule149_class": "could_not_check_no_token_list"
     }
    }
   },
@@ -5935,7 +5978,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +2 (n 29 vs expected 27); \"يبني\" heard as \"يا بني\", opened into 2; \"وحد وادخلوا\" heard \"واحد ودخلوا\"; \"ابوب\" heard \"ابواب\"; \"فليتوكل\" heard as \"فلي توكل\", opened into 2; heard in full: وقال يا بني لا تدخلوا من باب واحد ودخلوا من ابواب متفرقه وما اغني عنكم من الله من شي ان الحكم الا لله عليه توكلت وعليه فلي توكل المتوكلون"
+     "note": "128k read: count +2 (n 29 vs expected 27); \"يبني\" heard as \"يا بني\", opened into 2; \"وحد وادخلوا\" heard \"واحد ودخلوا\"; \"ابوب\" heard \"ابواب\"; \"فليتوكل\" heard as \"فلي توكل\", opened into 2; heard in full: وقال يا بني لا تدخلوا من باب واحد ودخلوا من ابواب متفرقه وما اغني عنكم من الله من شي ان الحكم الا لله عليه توكلت وعليه فلي توكل المتوكلون",
+     "rule149_class": "could_not_check_no_token_list"
     },
     "64": {
      "read": true,
@@ -5959,7 +6003,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +2 (n 29 vs expected 27); \"يبني\" heard as \"يا بني\", opened into 2; \"وحد وادخلوا\" heard \"واحد ودخلوا\"; \"ابوب\" heard \"ابواب\"; \"فليتوكل\" heard as \"فلي توكل\", opened into 2; heard in full: وقال يا بني لا تدخلوا من باب واحد ودخلوا من ابواب متفرقه وما اغني عنكم من الله من شي ان الحكم الا لله عليه توكلت وعليه فلي توكل المتوكلون"
+     "note": "64k read: count +2 (n 29 vs expected 27); \"يبني\" heard as \"يا بني\", opened into 2; \"وحد وادخلوا\" heard \"واحد ودخلوا\"; \"ابوب\" heard \"ابواب\"; \"فليتوكل\" heard as \"فلي توكل\", opened into 2; heard in full: وقال يا بني لا تدخلوا من باب واحد ودخلوا من ابواب متفرقه وما اغني عنكم من الله من شي ان الحكم الا لله عليه توكلت وعليه فلي توكل المتوكلون",
+     "rule149_class": "could_not_check_no_token_list"
     }
    }
   },
@@ -6016,7 +6061,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +3 (n 33 vs expected 30); \"قضيها\" heard \"قضاها\"; \"علمنه\" heard \"علمناه\"; heard in full: ولما دخلوا من حيث امرهم ابوهم ما كان يغني عنهم من الله من شي الا حاجه في نفس يعقوب قضاها وانه لذو علم لما علمناه ولكن اكثر الناس لا يعلمون"
+     "note": "128k read: count +3 (n 33 vs expected 30); \"قضيها\" heard \"قضاها\"; \"علمنه\" heard \"علمناه\"; heard in full: ولما دخلوا من حيث امرهم ابوهم ما كان يغني عنهم من الله من شي الا حاجه في نفس يعقوب قضاها وانه لذو علم لما علمناه ولكن اكثر الناس لا يعلمون",
+     "rule149_class": "could_not_check_no_token_list"
     },
     "64": {
      "read": true,
@@ -6178,7 +6224,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +1 (n 16 vs expected 15); \"ايتها\" heard as \"ان يتها\", opened into 2; \"لسرقون\" heard \"لسارقون\"; heard in full: فلما جهزهم بجهازهم جعل السقايه في رحل اخيه ثم اذن مؤذن ان يتها العير انكم لسارقون"
+     "note": "128k read: count +1 (n 16 vs expected 15); \"ايتها\" heard as \"ان يتها\", opened into 2; \"لسرقون\" heard \"لسارقون\"; heard in full: فلما جهزهم بجهازهم جعل السقايه في رحل اخيه ثم اذن مؤذن ان يتها العير انكم لسارقون",
+     "rule149_class": "could_not_check_no_token_list"
     },
     "64": {
      "read": true,
@@ -6202,7 +6249,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +1 (n 16 vs expected 15); \"ايتها\" heard as \"ان يتها\", opened into 2; \"لسرقون\" heard \"لسارقون\"; heard in full: فلما جهزهم بجهازهم جعل السقايه في رحل اخيه ثم اذن مؤذن ان يتها العير انكم لسارقون"
+     "note": "64k read: count +1 (n 16 vs expected 15); \"ايتها\" heard as \"ان يتها\", opened into 2; \"لسرقون\" heard \"لسارقون\"; heard in full: فلما جهزهم بجهازهم جعل السقايه في رحل اخيه ثم اذن مؤذن ان يتها العير انكم لسارقون",
+     "rule149_class": "could_not_check_no_token_list"
     }
    }
   },
@@ -6259,7 +6307,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +1 (n 6 vs expected 5); \"ماذا\" heard as \"ما ذا\", opened into 2; heard in full: قالوا واقبلوا عليهم ما ذا تفقدون"
+     "note": "128k read: count +1 (n 6 vs expected 5); \"ماذا\" heard as \"ما ذا\", opened into 2; heard in full: قالوا واقبلوا عليهم ما ذا تفقدون",
+     "rule149_class": "could_not_check_no_token_list"
     },
     "64": {
      "read": true,
@@ -6826,7 +6875,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +1 (n 16 vs expected 15); \"يايها\" heard as \"يا ايها\", opened into 2; \"شيخا\" heard \"شيخ\"; \"انا نريك\" heard \"اننا نراك\"; heard in full: قالوا يا ايها العزيز ان له ابا شيخ كبيرا فخذ احدنا مكانه اننا نراك من المحسنين"
+     "note": "128k read: count +1 (n 16 vs expected 15); \"يايها\" heard as \"يا ايها\", opened into 2; \"شيخا\" heard \"شيخ\"; \"انا نريك\" heard \"اننا نراك\"; heard in full: قالوا يا ايها العزيز ان له ابا شيخ كبيرا فخذ احدنا مكانه اننا نراك من المحسنين",
+     "rule149_class": "could_not_check_no_token_list"
     },
     "64": {
      "read": true,
@@ -6850,7 +6900,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +1 (n 16 vs expected 15); \"يايها\" heard as \"يا ايها\", opened into 2; \"شيخا\" heard \"شيخ\"; \"انا نريك\" heard \"اننا نراك\"; heard in full: قالوا يا ايها العزيز ان له ابا شيخ كبيرا فخذ احدنا مكانه اننا نراك من المحسنين"
+     "note": "64k read: count +1 (n 16 vs expected 15); \"يايها\" heard as \"يا ايها\", opened into 2; \"شيخا\" heard \"شيخ\"; \"انا نريك\" heard \"اننا نراك\"; heard in full: قالوا يا ايها العزيز ان له ابا شيخ كبيرا فخذ احدنا مكانه اننا نراك من المحسنين",
+     "rule149_class": "could_not_check_no_token_list"
     }
    }
   },
@@ -6988,7 +7039,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +6 (n 43 vs expected 37); \"استيسوا\" heard \"استياسوا\"; \"خلصوا نجيا\" heard \"خلصون جيا\"; the read repeats \"قد اخذ عليكم موثقا من الله\"; \"فرطتم\" heard \"فردتم\"; \"الحكمين\" heard \"الحاكمين\"; heard in full: فلما استياسوا منه خلصون جيا قال كبيرهم الم تعلموا ان اباكم قد اخذ عليكم موثقا من الله قد اخذ عليكم موثقا من الله ومن قبل ما فردتم في يوسف فلن ابرح الارض حتي ياذن لي ابي او يحكم الله لي وهو خير الحاكمين"
+     "note": "128k read: count +6 (n 43 vs expected 37); \"استيسوا\" heard \"استياسوا\"; \"خلصوا نجيا\" heard \"خلصون جيا\"; the read repeats \"قد اخذ عليكم موثقا من الله\"; \"فرطتم\" heard \"فردتم\"; \"الحكمين\" heard \"الحاكمين\"; heard in full: فلما استياسوا منه خلصون جيا قال كبيرهم الم تعلموا ان اباكم قد اخذ عليكم موثقا من الله قد اخذ عليكم موثقا من الله ومن قبل ما فردتم في يوسف فلن ابرح الارض حتي ياذن لي ابي او يحكم الله لي وهو خير الحاكمين",
+     "rule149_class": "could_not_check_no_token_list"
     },
     "64": {
      "read": true,
@@ -7012,7 +7064,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +6 (n 43 vs expected 37); \"استيسوا\" heard \"استياسوا\"; \"خلصوا نجيا\" heard \"خلصون جيا\"; the read repeats \"قد اخذ عليكم موثقا من الله\"; \"فرطتم\" heard \"فردتم\"; \"الحكمين\" heard \"الحاكمين\"; heard in full: فلما استياسوا منه خلصون جيا قال كبيرهم الم تعلموا ان اباكم قد اخذ عليكم موثقا من الله قد اخذ عليكم موثقا من الله ومن قبل ما فردتم في يوسف فلن ابرح الارض حتي ياذن لي ابي او يحكم الله لي وهو خير الحاكمين"
+     "note": "64k read: count +6 (n 43 vs expected 37); \"استيسوا\" heard \"استياسوا\"; \"خلصوا نجيا\" heard \"خلصون جيا\"; the read repeats \"قد اخذ عليكم موثقا من الله\"; \"فرطتم\" heard \"فردتم\"; \"الحكمين\" heard \"الحاكمين\"; heard in full: فلما استياسوا منه خلصون جيا قال كبيرهم الم تعلموا ان اباكم قد اخذ عليكم موثقا من الله قد اخذ عليكم موثقا من الله ومن قبل ما فردتم في يوسف فلن ابرح الارض حتي ياذن لي ابي او يحكم الله لي وهو خير الحاكمين",
+     "rule149_class": "could_not_check_no_token_list"
     }
    }
   },
@@ -7069,7 +7122,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +1 (n 18 vs expected 17); \"يابانا\" heard as \"يا ابانا\", opened into 2; \"حفظين\" heard \"حافظين\"; heard in full: ارجعوا الي ابيكم فقولوا يا ابانا ان ابنك سرق وما شهدنا الا بما علمنا وما كنا للغيب حافظين"
+     "note": "128k read: count +1 (n 18 vs expected 17); \"يابانا\" heard as \"يا ابانا\", opened into 2; \"حفظين\" heard \"حافظين\"; heard in full: ارجعوا الي ابيكم فقولوا يا ابانا ان ابنك سرق وما شهدنا الا بما علمنا وما كنا للغيب حافظين",
+     "rule149_class": "could_not_check_no_token_list"
     },
     "64": {
      "read": true,
@@ -7093,7 +7147,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +1 (n 18 vs expected 17); \"يابانا\" heard as \"يا ابانا\", opened into 2; \"حفظين\" heard \"حافظين\"; heard in full: ارجعوا الي ابيكم فقولوا يا ابانا ان ابنك سرق وما شهدنا الا بما علمنا وما كنا للغيب حافظين"
+     "note": "64k read: count +1 (n 18 vs expected 17); \"يابانا\" heard as \"يا ابانا\", opened into 2; \"حفظين\" heard \"حافظين\"; heard in full: ارجعوا الي ابيكم فقولوا يا ابانا ان ابنك سرق وما شهدنا الا بما علمنا وما كنا للغيب حافظين",
+     "rule149_class": "could_not_check_no_token_list"
     }
    }
   },
@@ -7312,7 +7367,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +1 (n 13 vs expected 12); \"ياسفي\" heard as \"يا اسفي\", opened into 2; \"وابيضت\" heard \"وبيضطت\"; heard in full: وتولي عنهم وقال يا اسفي علي يوسف وبيضطت عيناه من الحزن فهو كظيم"
+     "note": "128k read: count +1 (n 13 vs expected 12); \"ياسفي\" heard as \"يا اسفي\", opened into 2; \"وابيضت\" heard \"وبيضطت\"; heard in full: وتولي عنهم وقال يا اسفي علي يوسف وبيضطت عيناه من الحزن فهو كظيم",
+     "rule149_class": "could_not_check_no_token_list"
     },
     "64": {
      "read": true,
@@ -7336,7 +7392,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +1 (n 13 vs expected 12); \"ياسفي\" heard as \"يا اسفي\", opened into 2; \"وابيضت\" heard \"وبيضطت\"; heard in full: وتولي عنهم وقال يا اسفي علي يوسف وبيضطت عيناه من الحزن فهو كظيم"
+     "note": "64k read: count +1 (n 13 vs expected 12); \"ياسفي\" heard as \"يا اسفي\", opened into 2; \"وابيضت\" heard \"وبيضطت\"; heard in full: وتولي عنهم وقال يا اسفي علي يوسف وبيضطت عيناه من الحزن فهو كظيم",
+     "rule149_class": "could_not_check_no_token_list"
     }
    }
   },
@@ -7555,7 +7612,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +1 (n 21 vs expected 20); \"يبني اذهبوا\" heard as \"يا بني يذهبوا\", opened into 3; \"تايسوا\" heard \"تئسوا\"; \"يايس\" heard \"يئسوا\"; \"الكفرون\" heard \"الكافرون\"; heard in full: يا بني يذهبوا فتحسسوا من يوسف واخيه ولا تئسوا من روح الله انه لا يئسوا من روح الله الا القوم الكافرون"
+     "note": "128k read: count +1 (n 21 vs expected 20); \"يبني اذهبوا\" heard as \"يا بني يذهبوا\", opened into 3; \"تايسوا\" heard \"تئسوا\"; \"يايس\" heard \"يئسوا\"; \"الكفرون\" heard \"الكافرون\"; heard in full: يا بني يذهبوا فتحسسوا من يوسف واخيه ولا تئسوا من روح الله انه لا يئسوا من روح الله الا القوم الكافرون",
+     "rule149_class": "could_not_check_no_token_list"
     },
     "64": {
      "read": true,
@@ -7579,7 +7637,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +1 (n 21 vs expected 20); \"يبني اذهبوا\" heard as \"يا بني يذهبوا\", opened into 3; \"تايسوا\" heard \"تئسوا\"; \"يايس\" heard \"يئسوا\"; \"الكفرون\" heard \"الكافرون\"; heard in full: يا بني يذهبوا فتحسسوا من يوسف واخيه ولا تئسوا من روح الله انه لا يئسوا من روح الله الا القوم الكافرون"
+     "note": "64k read: count +1 (n 21 vs expected 20); \"يبني اذهبوا\" heard as \"يا بني يذهبوا\", opened into 3; \"تايسوا\" heard \"تئسوا\"; \"يايس\" heard \"يئسوا\"; \"الكفرون\" heard \"الكافرون\"; heard in full: يا بني يذهبوا فتحسسوا من يوسف واخيه ولا تئسوا من روح الله انه لا يئسوا من روح الله الا القوم الكافرون",
+     "rule149_class": "could_not_check_no_token_list"
     }
    }
   },
@@ -7636,7 +7695,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +4 (n 25 vs expected 21); \"يايها\" heard as \"يا ايها\", opened into 2; \"مسنا\" heard as \"ما السنا\", opened into 2; \"ببضعه مزجيه فاوف لنا\" heard as \"ببضاعه مزجاه وجئنا ببضاعه مزجاه فاوفلنا\", opened into 6; \"يجزي\" heard \"يجذ\"; heard in full: فلما دخلوا عليه قالوا يا ايها العزيز ما السنا واهلنا الضر وجئنا ببضاعه مزجاه وجئنا ببضاعه مزجاه فاوفلنا الكيل وتصدق علينا ان الله يجذ المتصدقين"
+     "note": "128k read: count +4 (n 25 vs expected 21); \"يايها\" heard as \"يا ايها\", opened into 2; \"مسنا\" heard as \"ما السنا\", opened into 2; \"ببضعه مزجيه فاوف لنا\" heard as \"ببضاعه مزجاه وجئنا ببضاعه مزجاه فاوفلنا\", opened into 6; \"يجزي\" heard \"يجذ\"; heard in full: فلما دخلوا عليه قالوا يا ايها العزيز ما السنا واهلنا الضر وجئنا ببضاعه مزجاه وجئنا ببضاعه مزجاه فاوفلنا الكيل وتصدق علينا ان الله يجذ المتصدقين",
+     "rule149_class": "could_not_check_no_token_list"
     },
     "64": {
      "read": true,
@@ -7660,7 +7720,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +4 (n 25 vs expected 21); \"يايها\" heard as \"يا ايها\", opened into 2; \"مسنا\" heard as \"ما السنا\", opened into 2; \"ببضعه مزجيه فاوف لنا\" heard as \"ببضاعه مزجاه وجئنا ببضاعه مزجاه فاوفلنا\", opened into 6; \"يجزي\" heard \"يجذ\"; heard in full: فلما دخلوا عليه قالوا يا ايها العزيز ما السنا واهلنا الضر وجئنا ببضاعه مزجاه وجئنا ببضاعه مزجاه فاوفلنا الكيل وتصدق علينا ان الله يجذ المتصدقين"
+     "note": "64k read: count +4 (n 25 vs expected 21); \"يايها\" heard as \"يا ايها\", opened into 2; \"مسنا\" heard as \"ما السنا\", opened into 2; \"ببضعه مزجيه فاوف لنا\" heard as \"ببضاعه مزجاه وجئنا ببضاعه مزجاه فاوفلنا\", opened into 6; \"يجزي\" heard \"يجذ\"; heard in full: فلما دخلوا عليه قالوا يا ايها العزيز ما السنا واهلنا الضر وجئنا ببضاعه مزجاه وجئنا ببضاعه مزجاه فاوفلنا الكيل وتصدق علينا ان الله يجذ المتصدقين",
+     "rule149_class": "could_not_check_no_token_list"
     }
    }
   },
@@ -8065,7 +8126,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +1 (n 13 vs expected 12); \"يات\" heard as \"ياتي بصيرا فالقوه علي وجه ابي ياتي\", opened into 7; \"باهلكم\" heard \"باهلك\"; heard in full: اذهبوا بقميصي هذا فالقوه علي وجه ابي ياتي بصيرا فالقوه علي وجه ابي ياتي بصيرا واتوني باهلك اجمعين"
+     "note": "64k read: count +1 (n 13 vs expected 12); \"يات\" heard as \"ياتي بصيرا فالقوه علي وجه ابي ياتي\", opened into 7; \"باهلكم\" heard \"باهلك\"; heard in full: اذهبوا بقميصي هذا فالقوه علي وجه ابي ياتي بصيرا فالقوه علي وجه ابي ياتي بصيرا واتوني باهلك اجمعين",
+     "rule149_class": "could_not_check_no_token_list"
     }
    }
   },
@@ -8122,7 +8184,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +1 (n 13 vs expected 12); \"لولا ان تفندون\" heard as \"لو لا انت فندون\", opened into 4; heard in full: ولما فصلت العير قال ابوهم اني لاجد ريح يوسف لو لا انت فندون"
+     "note": "128k read: count +1 (n 13 vs expected 12); \"لولا ان تفندون\" heard as \"لو لا انت فندون\", opened into 4; heard in full: ولما فصلت العير قال ابوهم اني لاجد ريح يوسف لو لا انت فندون",
+     "rule149_class": "could_not_check_no_token_list"
     },
     "64": {
      "read": true,
@@ -8146,7 +8209,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +1 (n 13 vs expected 12); \"لولا ان تفندون\" heard as \"لو لا انت فندون\", opened into 4; heard in full: ولما فصلت العير قال ابوهم اني لاجد ريح يوسف لو لا انت فندون"
+     "note": "64k read: count +1 (n 13 vs expected 12); \"لولا ان تفندون\" heard as \"لو لا انت فندون\", opened into 4; heard in full: ولما فصلت العير قال ابوهم اني لاجد ريح يوسف لو لا انت فندون",
+     "rule149_class": "could_not_check_no_token_list"
     }
    }
   },
@@ -8308,7 +8372,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +1 (n 21 vs expected 20); \"القيه\" heard \"القاه\"; \"فارتد\" heard \"فرتد\"; \"اقل\" heard \"اقول\"; heard in full: فلما ان جا البشير القاه علي وجهه فرتد بصيرا قال الم اقول لكم اني اعلم من الله ما لا تعلمون"
+     "note": "64k read: count +1 (n 21 vs expected 20); \"القيه\" heard \"القاه\"; \"فارتد\" heard \"فرتد\"; \"اقل\" heard \"اقول\"; heard in full: فلما ان جا البشير القاه علي وجهه فرتد بصيرا قال الم اقول لكم اني اعلم من الله ما لا تعلمون",
+     "rule149_class": "could_not_check_no_token_list"
     }
    }
   },
@@ -8365,7 +8430,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +1 (n 9 vs expected 8); \"يابانا\" heard as \"يا ابان\", opened into 2; \"انا\" heard \"اننا\"; \"خطين\" heard \"خاطئين\"; heard in full: قالوا يا ابان استغفر لنا ذنوبنا اننا كنا خاطئين"
+     "note": "128k read: count +1 (n 9 vs expected 8); \"يابانا\" heard as \"يا ابان\", opened into 2; \"انا\" heard \"اننا\"; \"خطين\" heard \"خاطئين\"; heard in full: قالوا يا ابان استغفر لنا ذنوبنا اننا كنا خاطئين",
+     "rule149_class": "could_not_check_no_token_list"
     },
     "64": {
      "read": true,
@@ -8389,7 +8455,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +1 (n 9 vs expected 8); \"يابانا\" heard as \"يا ابان\", opened into 2; \"انا\" heard \"اننا\"; \"خطين\" heard \"خاطئين\"; heard in full: قالوا يا ابان استغفر لنا ذنوبنا اننا كنا خاطئين"
+     "note": "64k read: count +1 (n 9 vs expected 8); \"يابانا\" heard as \"يا ابان\", opened into 2; \"انا\" heard \"اننا\"; \"خطين\" heard \"خاطئين\"; heard in full: قالوا يا ابان استغفر لنا ذنوبنا اننا كنا خاطئين",
+     "rule149_class": "could_not_check_no_token_list"
     }
    }
   },
@@ -8608,7 +8675,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +1 (n 47 vs expected 46); \"يابت\" heard as \"يا ابت\", opened into 2; \"ريي من\" heard \"رؤيا يمن\"; \"الشيطن\" heard \"الشيطان\"; \"انه\" heard \"ان\"; heard in full: ورفع ابويه علي العرش وخروا له سجدا وقال يا ابت هذا تاويل رؤيا يمن قبل قد جعلها ربي حقا وقد احسن بي اذ اخرجني من السجن وجا بكم من البدو من بعد ان نزغ الشيطان بيني وبين اخوتي ان ربي لطيف لما يشا ان هو العليم الحكيم"
+     "note": "128k read: count +1 (n 47 vs expected 46); \"يابت\" heard as \"يا ابت\", opened into 2; \"ريي من\" heard \"رؤيا يمن\"; \"الشيطن\" heard \"الشيطان\"; \"انه\" heard \"ان\"; heard in full: ورفع ابويه علي العرش وخروا له سجدا وقال يا ابت هذا تاويل رؤيا يمن قبل قد جعلها ربي حقا وقد احسن بي اذ اخرجني من السجن وجا بكم من البدو من بعد ان نزغ الشيطان بيني وبين اخوتي ان ربي لطيف لما يشا ان هو العليم الحكيم",
+     "rule149_class": "could_not_check_no_token_list"
     },
     "64": {
      "read": true,
@@ -8632,7 +8700,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +1 (n 47 vs expected 46); \"يابت\" heard as \"يا ابت\", opened into 2; \"ريي من\" heard \"رؤيا يمن\"; \"الشيطن\" heard \"الشيطان\"; \"انه\" heard \"ان\"; heard in full: ورفع ابويه علي العرش وخروا له سجدا وقال يا ابت هذا تاويل رؤيا يمن قبل قد جعلها ربي حقا وقد احسن بي اذ اخرجني من السجن وجا بكم من البدو من بعد ان نزغ الشيطان بيني وبين اخوتي ان ربي لطيف لما يشا ان هو العليم الحكيم"
+     "note": "64k read: count +1 (n 47 vs expected 46); \"يابت\" heard as \"يا ابت\", opened into 2; \"ريي من\" heard \"رؤيا يمن\"; \"الشيطن\" heard \"الشيطان\"; \"انه\" heard \"ان\"; heard in full: ورفع ابويه علي العرش وخروا له سجدا وقال يا ابت هذا تاويل رؤيا يمن قبل قد جعلها ربي حقا وقد احسن بي اذ اخرجني من السجن وجا بكم من البدو من بعد ان نزغ الشيطان بيني وبين اخوتي ان ربي لطيف لما يشا ان هو العليم الحكيم",
+     "rule149_class": "could_not_check_no_token_list"
     }
    }
   },
@@ -9175,7 +9244,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +1 (n 15 vs expected 14); \"غشيه\" heard \"غاشيه\"; heard in full: افامنوا ان تاتيهم غاشيه من عذاب الله او تاتيهم الساعه بغته وهم لا يشعرون"
+     "note": "128k read: count +1 (n 15 vs expected 14); \"غشيه\" heard \"غاشيه\"; heard in full: افامنوا ان تاتيهم غاشيه من عذاب الله او تاتيهم الساعه بغته وهم لا يشعرون",
+     "rule149_class": "could_not_check_no_token_list"
     },
     "64": {
      "read": true,
@@ -9199,7 +9269,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +1 (n 15 vs expected 14); \"غشيه\" heard \"غاشيه\"; heard in full: افامنوا ان تاتيهم غاشيه من عذاب الله او تاتيهم الساعه بغته وهم لا يشعرون"
+     "note": "64k read: count +1 (n 15 vs expected 14); \"غشيه\" heard \"غاشيه\"; heard in full: افامنوا ان تاتيهم غاشيه من عذاب الله او تاتيهم الساعه بغته وهم لا يشعرون",
+     "rule149_class": "could_not_check_no_token_list"
     }
    }
   },
@@ -9361,7 +9432,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +2 (n 31 vs expected 29); \"يسيروا\" heard \"يسير\"; \"فينظروا\" heard \"فينظر\"; \"عقبه\" heard \"عاقبه\"; heard in full: وما ارسلنا من قبلك الا رجالا نوحي اليهم من اهل القري افلم يسير في الارض فينظر كيف كان عاقبه الذين من قبلهم ولدار الاخره خير للذين اتقوا افلا تعقلون"
+     "note": "64k read: count +2 (n 31 vs expected 29); \"يسيروا\" heard \"يسير\"; \"فينظروا\" heard \"فينظر\"; \"عقبه\" heard \"عاقبه\"; heard in full: وما ارسلنا من قبلك الا رجالا نوحي اليهم من اهل القري افلم يسير في الارض فينظر كيف كان عاقبه الذين من قبلهم ولدار الاخره خير للذين اتقوا افلا تعقلون",
+     "rule149_class": "could_not_check_no_token_list"
     }
    }
   },
@@ -9500,7 +9572,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +5 (n 28 vs expected 23); \"الالبب\" heard \"الالباب\"; \"حديثا\" heard \"حديث\"; the read repeats \"ولكن تصديق الذي بين يديه\"; \"وهدي\" heard \"وهود\"; heard in full: لقد كان في قصصهم عبره لاولي الالباب ما كان حديث يفتري ولكن تصديق الذي بين يديه ولكن تصديق الذي بين يديه وتفصيل كل شي وهود ورحمه لقوم يؤمنون"
+     "note": "128k read: count +5 (n 28 vs expected 23); \"الالبب\" heard \"الالباب\"; \"حديثا\" heard \"حديث\"; the read repeats \"ولكن تصديق الذي بين يديه\"; \"وهدي\" heard \"وهود\"; heard in full: لقد كان في قصصهم عبره لاولي الالباب ما كان حديث يفتري ولكن تصديق الذي بين يديه ولكن تصديق الذي بين يديه وتفصيل كل شي وهود ورحمه لقوم يؤمنون",
+     "rule149_class": "could_not_check_no_token_list"
     },
     "64": {
      "read": true,
@@ -9524,7 +9597,8 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count +5 (n 28 vs expected 23); \"الالبب\" heard \"الالباب\"; \"حديثا\" heard \"حديث\"; the read repeats \"ولكن تصديق الذي بين يديه\"; \"وهدي\" heard \"وهود\"; heard in full: لقد كان في قصصهم عبره لاولي الالباب ما كان حديث يفتري ولكن تصديق الذي بين يديه ولكن تصديق الذي بين يديه وتفصيل كل شي وهود ورحمه لقوم يؤمنون"
+     "note": "64k read: count +5 (n 28 vs expected 23); \"الالبب\" heard \"الالباب\"; \"حديثا\" heard \"حديث\"; the read repeats \"ولكن تصديق الذي بين يديه\"; \"وهدي\" heard \"وهود\"; heard in full: لقد كان في قصصهم عبره لاولي الالباب ما كان حديث يفتري ولكن تصديق الذي بين يديه ولكن تصديق الذي بين يديه وتفصيل كل شي وهود ورحمه لقوم يؤمنون",
+     "rule149_class": "could_not_check_no_token_list"
     }
    }
   }
