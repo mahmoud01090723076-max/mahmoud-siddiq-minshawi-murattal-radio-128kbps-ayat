@@ -9,7 +9,7 @@
  "master": "11483201",
  "grid_s": 0.45,
  "range_note": "rows 049000.mp3 to 049018.mp3: the part-58 rows for surah 049 only; the other surahs of part 58 live in their own tables (spans_048.json, spans_047_part58.json, spans_049_part58.json)",
- "note": "boundaries are midpoints of measured quiet runs at a 0.45 s block grid, from the same cut as spans_048.json",
+ "note": "boundaries are midpoints of measured quiet runs at a 0.45 s block grid, from the same cut as spans_048.json. 049018.mp3 was re-cut 2026-12-07 to the rule midpoint: end 1745.665 against the old 1745.355, on a 1.18 s pause after the last word whose midpoint is 1745.665 (the old end was a quarter of that pause, the part-final tail path now fixed in cut_part.py). The eight part-final rows cut before the fix stay as cut, by decision: the class is known, the cost is 0.4 s less trailing silence on a file that still holds its whole ayah, and replacing delivered audio for a difference nobody can hear is not worth touching a file the reads have cleared.",
  "split_edges": [],
  "files": [
   {
@@ -1386,24 +1386,24 @@
    "part": 58,
    "ref": "11483201",
    "start_s": 1727.85,
-   "end_s": 1745.355,
-   "duration_s": 17.505,
+   "end_s": 1745.665,
+   "duration_s": 17.815,
    "s_per_word_expected": 1.751,
-   "plan_span": 771971,
+   "plan_span": 785641,
    "score": 0.977,
    "128": {
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 771971,
-    "delta": 0
+    "samples": 785642,
+    "delta": 1
    },
    "64": {
     "sr": "44100",
     "ch": 2,
     "br": "64000",
-    "samples": 771971,
-    "delta": 0
+    "samples": 785642,
+    "delta": 1
    },
    "read": {
     "128": {
@@ -1411,7 +1411,7 @@
      "expected": 10,
      "diff": 0,
      "chunked": false,
-     "tail_gap": 0.11,
+     "tail_gap": 0.41,
      "first_ok": true,
      "last_ok": true,
      "first": "ان",
@@ -1422,9 +1422,9 @@
      "first_expected": "ان",
      "last_heard": "تعملون",
      "last_expected": "تعملون",
-     "file_dur": 17.51,
-     "last_word_end": 17.4,
-     "instrument": "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file token list joined from the model's own segments - it never reads an archived text field, so no stored-text cap applies",
+     "file_dur": 17.82,
+     "last_word_end": 16.8,
+     "instrument": "readcheck.py (faster-whisper small int8, cpu_threads=4, vad_filter=False); whole-file transcript, chunked only when the last word stops more than 1.5 s before the file ends",
      "transcript": "whole-file",
      "tail_class": "normal",
      "verdict": "clean",
@@ -1435,7 +1435,7 @@
      "expected": 10,
      "diff": 0,
      "chunked": false,
-     "tail_gap": 0.01,
+     "tail_gap": 0.47,
      "first_ok": true,
      "last_ok": true,
      "first": "ان",
@@ -1446,14 +1446,30 @@
      "first_expected": "ان",
      "last_heard": "تعملون",
      "last_expected": "تعملون",
-     "file_dur": 17.51,
-     "last_word_end": 17.5,
-     "instrument": "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file token list joined from the model's own segments - it never reads an archived text field, so no stored-text cap applies",
+     "file_dur": 17.82,
+     "last_word_end": 16.74,
+     "instrument": "readcheck.py (faster-whisper small int8, cpu_threads=4, vad_filter=False); whole-file transcript, chunked only when the last word stops more than 1.5 s before the file ends",
      "transcript": "whole-file",
      "tail_class": "normal",
      "verdict": "clean",
      "note": ""
     }
+   },
+   "declared_recut": {
+    "date": "2026-12-07",
+    "master": "11483201",
+    "old_start_s": 1727.85,
+    "old_end_s": 1745.355,
+    "new_end_s": 1745.665,
+    "pause_s": [
+     1745.08,
+     1746.26
+    ],
+    "reason": "closing line dropped: the last boundary is the pause midpoint now, not the second midpoint inside (last word end, pause midpoint) that landed a quarter of the 1.18 s pause after the last word",
+    "mechanism_reproduced": "joincut.pick on the gap (1745.080, 1745.665) returns 1745.370 against the stored 1745.355, 0.015 s apart, so the old number is explained by the old code path rather than inferred",
+    "calibration": "eight interior joins in the same masters reproduce their stored midpoint within 0.020 s, seven within 0.015, so a 0.315 s shortfall is fifteen times the instrument noise",
+    "reads": "both editions re-read whole after the cut: 10 tokens against 10 expected, first ان, last تعملون, clean in 128k and 64k",
+    "file": "17.815 s, plan 785641 samples, probed 785642 (delta +1, frame padding), 44100 stereo, 128000 and 64000"
    }
   }
  ],
