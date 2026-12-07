@@ -10261,7 +10261,7 @@
      "expected_tokens": 13,
      "diff": 4,
      "verdict": "cleared",
-     "note": "over-count of 17 against 13 ayah tokens: no adjacent repeat found; the recogniser re-rendered the tail as \"اشتركوا في القناه\"",
+     "note": "over-count of 17 against 13 ayah tokens: no adjacent repeat found; the recogniser re-rendered the tail as \"اشتركوا في القناه\" The four phantom tokens sit past the end of the file - tail_gap -1.69, so the last heard token ends 1.69 s beyond the audio - which means no cut boundary sits on a token with no audio behind it. Count defect only.",
      "instrument": "readcheck.read_file (tools/ main, whole-file pass; tokens from the full transcript)",
      "transcript": "whole-file"
     }
