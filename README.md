@@ -443,16 +443,17 @@ The masters are 48000 Hz from misrquran.gov.eg.
     work: wI-029-037 would have put 020080 back to 3.92 and deleted the owners map, and wC-005-006
     would have deleted it too. Neither worker did anything wrong; the branches were cut an hour
     earlier.
-77. A verdict with no named reader is a state, not a zero - and it has three states, not two.
-    read and recorded: the normal case. read and NOT recorded: the work exists on a box and the
-    table does not carry it (wE showed 010's 110 rows are fully read in read_128.jsonl and
-    read_64.jsonl, 110 distinct files per edition, and only the stamp is missing). not read at
-    all: 005 (121 rows) and 008 (76) carry a count and nothing else. 581 of 6,007 rows name a null
-    instrument and none of them carries heard text, so the table alone can see states two and
-    three and cannot separate them: "no read in the table" is a question to the owner, not a
-    verdict about the work. By table: 005 121 count-only, 008 76 count-only, 010 110 unrecorded,
-    016 129, 021 2, 038 1, and 142 across 28 tables of juz 30 - which is the 384, and 197 plus
-    384 is the 581.
+77. A verdict with no named reader is a state, not a zero, and the criterion must be applied the
+    same way every time: a block with no instrument field at all is unnamed, exactly as a block
+    whose instrument says "unknown". Counting only the explicit nulls made 005 look unread until
+    wC's stamp landed; counting absent as unnamed gives the honest split on the merged tree -
+    6,053 rows, 5,472 named, 197 with content and no named instrument (005: 120, 008: 76, 073: 1),
+    384 with neither content nor instrument (010: 110, 016: 129, 021: 2, 038: 1, and 142 across 28
+    tables of juz 30). Of those 384, owners report reads on disk for 381 (010 on wE's box, 016 on
+    wF's, juz 30 on wM's), so the rows with no read anywhere are 3: two in 021 and one in 038.
+    The distinction that must survive the good news: a whole-file ASR pass is not a windowed
+    per-row read with a measured coverage gap. wM's juz-30 ledgers support "every file was read
+    whole and the words are on disk"; they do not support "every row was windowed and stamped".
 78. A heard token that occurs nowhere in the normalised reference is a mishearing by
     construction. tools/nonword.py carries the reference (tools/text_tokens.json, sha256
     051867f1...) and prints both vocabularies on every run: 14,568 distinct raw, which is wB's
