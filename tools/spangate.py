@@ -426,6 +426,60 @@ def files_mode(paths, repo, tol=1):
         return 0
     return 1 if (unexplained or missing) else 0
 
+# ---------------------------------------------------------------- cross-edition check
+# The two editions are different audio, so their read data is SUPPOSED to differ. What must
+# not differ is the table's structure: the same files, in the same order, cut at the same
+# boundaries in the same masters. A byte comparison of the two repos refuses 60 correct
+# tables because 25 of them differ only in the edition label; this compares the facts.
+
+EDITION_TOP = ('surah', 'ayahs', 'parts', 'refs', 'grid_s', 'boundaries', 'split_edges')
+EDITION_ROW = ('start_s', 'end_s', 'duration_s', 'start_sample_48000', 'end_sample_48000',
+               'samples_44100_plan')
+
+
+def editions_mode(repo, other, pattern='work/spans_*.json'):
+    if not other:
+        print('FAIL: --editions needs --other PATH to the other edition checkout')
+        return 3
+    tables = sorted(glob.glob(os.path.join(repo, pattern)))
+    bad = 0
+    for p in tables:
+        name = os.path.basename(p)
+        q = os.path.join(other, os.path.relpath(p, repo))
+        if not os.path.exists(q):
+            print('MISSING   %s is in %s and not in %s' % (name, repo, other))
+            bad += 1
+            continue
+        try:
+            A, B = json.load(open(p)), json.load(open(q))
+        except Exception as e:
+            print('UNREADABLE %s: %s' % (name, e))
+            bad += 1
+            continue
+        diffs = ['top:' + k for k in EDITION_TOP
+                 if json.dumps(A.get(k), sort_keys=True) != json.dumps(B.get(k), sort_keys=True)]
+        ra, rb = A.get('files') or [], B.get('files') or []
+        if len(ra) != len(rb):
+            diffs.append('rows %d vs %d' % (len(ra), len(rb)))
+        for i, (x, y) in enumerate(zip(ra, rb)):
+            if x.get('file') != y.get('file'):
+                diffs.append('row[%d].file' % i)
+                break
+            for k in EDITION_ROW:
+                if (k in x or k in y) and x.get(k) != y.get(k):
+                    diffs.append('row[%d].%s' % (i, k))
+                    break
+        if diffs:
+            bad += 1
+            print('DIFF      %s  %s' % (name, ', '.join(diffs[:6])))
+    print('')
+    print('%d table(s) compared, %d with a structural difference between editions' % (len(tables), bad))
+    print('compared: file list and order, start_s, end_s, duration_s, the 48000 sample start and end,')
+    print('          planned 44100 samples, surah, ayahs, parts, refs, grid_s, boundaries, split_edges.')
+    print('excluded by design: per-edition read data and the edition label.')
+    return 1 if bad else 0
+
+
 def main():
     av = sys.argv[1:]
     if not _selftest():
@@ -452,6 +506,13 @@ def main():
         else:
             paths = [a for a in av if a.endswith('.json')]
         return pair_mode(paths, opt('--repo', '.'))
+    if '--editions' in av:
+        def opt(name, default=None):
+            if name not in av:
+                return default
+            k = av.index(name) + 1
+            return av[k] if k < len(av) else default
+        return editions_mode(opt('--repo', '.'), opt('--other'))
     if '--merge-check' in av:
         def opt(name, default=None):
             if name not in av:
