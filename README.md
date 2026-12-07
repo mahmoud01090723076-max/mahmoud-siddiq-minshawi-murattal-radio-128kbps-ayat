@@ -1576,3 +1576,12 @@ Read this before writing a table.
     the branch and on main, both editions, collect the code sets, and push when the branch's set is a subset of
     main's. A new code, or a number moved in the wrong direction, stops the push. The gate's job is to stop the tree
     getting worse; it is not a claim that the tree is already right.
+
+177. A NOTE MAY ONLY ASSERT WHAT THE BLOCK STORES. (wH, 2026-12-08, from the rule-149 regrade.) Two rows in the
+    surplus population carried notes no reader could check. 018016 at 64k says "Token list recorded" and the block
+    carries no token list at all, which is why it graded as could-not-check. 003016 at 128k says a 4 s tail read hears
+    the ayah's own last word - true, and re-measured today - but the block cannot support it, because the tokens were
+    never stored. The note is the only part of a row most readers will ever see, so a note that reads as evidence where
+    the block has none turns an unknown into a pass in every count downstream, which is the exact thing rule 149's
+    third condition exists to stop. A measurement taken and not stored is written as "measured, tokens not retained",
+    naming the window and the instrument, and the row's class stays could-not-check until the tokens sit on the row.
