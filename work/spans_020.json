@@ -3675,17 +3675,65 @@
     "64": {
      "chunked": true,
      "tail_gap": -1.1,
-     "heard_words": 17,
+     "heard_words": 15,
      "expected_tokens": 14,
-     "diff": 3,
+     "diff": 1,
      "verdict": "cleared",
      "note": "Measured now on the file on disk: duration 31.195 s, last speech 30.100 s, gap -1.10 s, so the stored tail_gap of +3.92 s is the reader end-of-speech estimate overshooting by nearly four seconds, the same phenomenon as the 0.06 to 0.63 s overshoot seen on clean rows in this range but at an unusual magnitude, and not a silent tail inside the file and not a cut that runs long. The row is settled on the windowed read recorded here: the ayah is heard end to end, \"يا بني اسرائيل\" at 0.00-5.00 s, \"ووعدناكم\" twice at 10.00-15.00 and 15.00-20.00 s, closing \"المن والسلوى\" at 25.20-31.20 s; the repeat is broadcast and stays.",
      "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
      "transcript": "whole-file",
      "first": "يا",
      "exp_first": "يبني",
-     "last": "السلوي",
+     "last": "والسلوات",
      "exp_last": "والسلوي",
+     "windowed_read": {
+      "why": "whole-file count outside the -1..+4 shoulder, or chunked, or a tail trip",
+      "dur": 31.195,
+      "windows": [
+       {
+        "t0": 0.0,
+        "t1": 5.0,
+        "n": 3,
+        "text": "يا بني اسرائيل"
+       },
+       {
+        "t0": 5.0,
+        "t1": 10.0,
+        "n": 3,
+        "text": "لقد انجيناكم من"
+       },
+       {
+        "t0": 10.0,
+        "t1": 15.0,
+        "n": 2,
+        "text": "وواعدوكم وواعدناكم"
+       },
+       {
+        "t0": 15.0,
+        "t1": 20.0,
+        "n": 2,
+        "text": "ووعدناكم جانبا"
+       },
+       {
+        "t0": 20.0,
+        "t1": 25.0,
+        "n": 4,
+        "text": "طور الايمن ونزلنا ع..."
+       },
+       {
+        "t0": 25.0,
+        "t1": 30.0,
+        "n": 3,
+        "text": "وليكم المن والسلوي"
+       },
+       {
+        "t0": 25.2,
+        "t1": 31.2,
+        "n": 4,
+        "text": "ايكم المن و السلوه"
+       }
+      ]
+     },
      "tail_gap_stored_read": 3.92,
      "measured_now": {
       "duration": 31.195,
@@ -3774,24 +3822,66 @@
     "64": {
      "chunked": false,
      "tail_gap": -1.04,
-     "heard_words": 12,
+     "heard_words": 26,
      "expected_tokens": 17,
-     "diff": -5,
+     "diff": 9,
      "verdict": "cleared",
-     "note": "Measured now on the file on disk: duration 30.050 s, last speech 29.010 s, gap -1.04 s, in both editions. The 64k read reported tail_gap -19.69 s, which is a tail-detection fault in that read and not a long tail: the audio has speech to 29.010 s of 30.050 s and the windows reach the file end. The row is settled on the windowed read recorded here: \"ولا تطغوا فيه\" heard twice inside 10.00-15.00 s, closing \"فقد هوي\" at 24.05-30.05 s; the repeat is broadcast and stays. The tail_gap field read -0.69 on this row until now: the field was not changed when the note was, so it contradicted both the note and the arithmetic (30.050 - 29.010 = 1.04). Measured now on the file on disk again: duration 30.050 s, last speech 29.010 s, gap -1.04 s. The old value is kept as tail_gap_superseded.",
+     "note": "Measured now on the file on disk: duration 30.050 s, last speech 29.010 s, gap -1.04 s, in both editions. The 64k read reported tail_gap -19.69 s, which is a tail-detection fault in that read and not a long tail: the audio has speech to 29.010 s of 30.050 s and the windows reach the file end. The row is settled on the windowed read recorded here: \"ولا تطغوا فيه\" heard twice inside 10.00-15.00 s, closing \"فقد هوي\" at 24.05-30.05 s; the repeat is broadcast and stays.",
      "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
      "transcript": "whole-file",
      "first": "كلوا",
      "exp_first": "كلوا",
      "last": "هوا",
      "exp_last": "هوي",
+     "windowed_read": {
+      "why": "whole-file count outside the -1..+4 shoulder, or chunked, or a tail trip",
+      "dur": 30.05,
+      "windows": [
+       {
+        "t0": 0.0,
+        "t1": 5.0,
+        "n": 3,
+        "text": "قلوا من طيباتي"
+       },
+       {
+        "t0": 5.0,
+        "t1": 10.0,
+        "n": 4,
+        "text": "ما رزقناكم ولا تطغوا"
+       },
+       {
+        "t0": 10.0,
+        "t1": 15.0,
+        "n": 7,
+        "text": "و لا تطغو فيه ولا تطغو فيه"
+       },
+       {
+        "t0": 15.0,
+        "t1": 20.0,
+        "n": 3,
+        "text": "فيحل عليكم غضبي"
+       },
+       {
+        "t0": 20.0,
+        "t1": 25.0,
+        "n": 3,
+        "text": "ومن يحل العرق"
+       },
+       {
+        "t0": 24.05,
+        "t1": 30.05,
+        "n": 5,
+        "text": "حل العليه غضبي فقاد هوا"
+       }
+      ]
+     },
+     "tail_gap_stored_read": -19.69,
      "measured_now": {
       "duration": 30.05,
       "last_speech": 29.01,
       "gap": -1.04,
       "source": "ffprobe duration and an energy pass on the file on disk"
-     },
-     "tail_gap_superseded": -0.69
+     }
     }
    },
    "part": 35
@@ -6175,5 +6265,112 @@
   "35": "11483169",
   "36": "11483158"
  },
- "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured."
+ "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured.",
+ "union_conflicts": [
+  {
+   "file": "020006.mp3",
+   "edition": "128",
+   "local": "cleared",
+   "other": "unsettled",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "020006.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "cleared",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "020041.mp3",
+   "edition": "128",
+   "local": "cleared",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "020041.mp3",
+   "edition": "64",
+   "local": "cleared",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "020053.mp3",
+   "edition": "128",
+   "local": "cleared",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "020053.mp3",
+   "edition": "64",
+   "local": "cleared",
+   "other": "clean",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "020058.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "cleared",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "020063.mp3",
+   "edition": "128",
+   "local": "cleared",
+   "other": "unsettled",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "020063.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "cleared",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "020085.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "cleared",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "020085.mp3",
+   "edition": "64",
+   "local": "clean",
+   "other": "cleared",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "020097.mp3",
+   "edition": "128",
+   "local": "cleared",
+   "other": "unsettled",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "020097.mp3",
+   "edition": "64",
+   "local": "unsettled",
+   "other": "cleared",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "020099.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "cleared",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "020099.mp3",
+   "edition": "64",
+   "local": "clean",
+   "other": "cleared",
+   "other_label": "64k repo"
+  }
+ ]
 }
