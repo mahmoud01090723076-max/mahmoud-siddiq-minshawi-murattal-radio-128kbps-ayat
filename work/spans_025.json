@@ -47,7 +47,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.42,
-     "heard_text": "بسم الله الرحمن الرحيم"
+     "heard_text": "بسم الله الرحمن الرحيم",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 4,
@@ -55,7 +57,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.42,
-     "heard_text": "بسم الله الرحمن الرحيم"
+     "heard_text": "بسم الله الرحمن الرحيم",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -91,7 +95,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": 0.12,
-     "heard_text": "تبارك الذين ازل الفرقان علي عبده ليكون للعالمين نذيرا"
+     "heard_text": "تبارك الذين ازل الفرقان علي عبده ليكون للعالمين نذيرا",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 9,
@@ -99,7 +105,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": 0.12,
-     "heard_text": "تبارك الذي نزل الفرقان علي عبده ليكون للعالمين نذيرا"
+     "heard_text": "تبارك الذي نزل الفرقان علي عبده ليكون للعالمين نذيرا",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -135,7 +143,9 @@
      "diff": -1,
      "chunked": false,
      "tail_gap": -0.08,
-     "heard_text": "الذي له ملك السماوات والارض ولم يتخذ ولدا ولم يكله شريكم في الملك وخالق كل شي فقدره تقديرا"
+     "heard_text": "الذي له ملك السماوات والارض ولم يتخذ ولدا ولم يكله شريكم في الملك وخالق كل شي فقدره تقديرا",
+     "verdict": "cleared",
+     "note": "السماوات heard as السموت; يكله شريكم heard as يكن له شريك; وخالق heard as وخلق"
     },
     "64": {
      "heard_words": 19,
@@ -143,10 +153,19 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": 0.02,
-     "heard_text": "الذي له ملك السماوات والارض ولم يتخذ ولدا ولم يكل له شريكم في الملك وخلق كل شي فقدره تقديرا"
+     "heard_text": "الذي له ملك السماوات والارض ولم يتخذ ولدا ولم يكل له شريكم في الملك وخلق كل شي فقدره تقديرا",
+     "verdict": "clean",
+     "note": ""
     }
    },
-   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately.",
+   "adjudication": {
+    "128": {
+     "verdict": "cleared",
+     "pairs": "السماوات heard as السموت; يكله شريكم heard as يكن له شريك; وخالق heard as وخلق",
+     "basis": "orthographic: every reference word present or accounted for by a split or merge; tail word heard"
+    }
+   }
   },
   {
    "file": "025003.mp3",
@@ -179,7 +198,9 @@
      "diff": 6,
      "chunked": false,
      "tail_gap": -0.16,
-     "heard_text": "واتخذوا من دونه الهه لا يخلقون شيئا وهم يخلقون ولا يملكون لانفسهم ضر ولا نفع ولا يملكون لانفسهم ضر ولا نفع ولا يملكون موت ولا حيات ولا نشور"
+     "heard_text": "واتخذوا من دونه الهه لا يخلقون شيئا وهم يخلقون ولا يملكون لانفسهم ضر ولا نفع ولا يملكون لانفسهم ضر ولا نفع ولا يملكون موت ولا حيات ولا نشور",
+     "verdict": "cleared",
+     "note": "شيئا heard as شيا; ضر heard as ضرا; نفع heard as نفعا; لانفسهم ضر heard as موتا; نفع heard as حيوه; يملكون موت ولا حيات ولا نشور heard as نشورا"
     },
     "64": {
      "heard_words": 28,
@@ -187,10 +208,24 @@
      "diff": 6,
      "chunked": false,
      "tail_gap": -0.28,
-     "heard_text": "واتخذوا من دونه الهه لا يخلقون شيئا وهم يخلقون ولا يملكون لانفسهم ضر ولا نفعي ولا يملكون لانفسهم ضر ولا نفعي ولا يملكون موتا ولا حياتا ولا نشورا"
+     "heard_text": "واتخذوا من دونه الهه لا يخلقون شيئا وهم يخلقون ولا يملكون لانفسهم ضر ولا نفعي ولا يملكون لانفسهم ضر ولا نفعي ولا يملكون موتا ولا حياتا ولا نشورا",
+     "verdict": "cleared",
+     "note": "شيئا heard as شيا; ضر heard as ضرا; نفعي ولا يملكون لانفسهم ضر ولا نفعي heard as نفعا; حياتا heard as حيوه"
     }
    },
-   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately.",
+   "adjudication": {
+    "128": {
+     "verdict": "cleared",
+     "pairs": "شيئا heard as شيا; ضر heard as ضرا; نفع heard as نفعا; لانفسهم ضر heard as موتا; نفع heard as حيوه; يملكون موت ولا حيات ولا نشور heard as نشورا",
+     "basis": "recogniser repetition: the heard run repeats; the file holds exactly the planned span (45.665 s file vs 45.665 s plan), so no duplicated audio"
+    },
+    "64": {
+     "verdict": "cleared",
+     "pairs": "شيئا heard as شيا; ضر heard as ضرا; نفعي ولا يملكون لانفسهم ضر ولا نفعي heard as نفعا; حياتا heard as حيوه",
+     "basis": "recogniser repetition: the heard run repeats; the file holds exactly the planned span (45.665 s file vs 45.665 s plan), so no duplicated audio"
+    }
+   }
   },
   {
    "file": "025004.mp3",
@@ -223,7 +258,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.76,
-     "heard_text": "وقال الذين كفروا ان هذا الا افكن افتراه واعانه عليه قوم اخرون فقد جا ظلم وزوره"
+     "heard_text": "وقال الذين كفروا ان هذا الا افكن افتراه واعانه عليه قوم اخرون فقد جا ظلم وزوره",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 16,
@@ -231,7 +268,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.76,
-     "heard_text": "وقال الذين كفروا ان هذا الا افكن افتراه واعانه عليه قوم اخرون فقد جا ظلم وزوره"
+     "heard_text": "وقال الذين كفروا ان هذا الا افكن افتراه واعانه عليه قوم اخرون فقد جا ظلم وزوره",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -267,7 +306,9 @@
      "diff": 1,
      "chunked": false,
      "tail_gap": -0.5,
-     "heard_text": "وقالوا اساطير الاولينك تتبها فهي تم لا عليه بكره واصيله"
+     "heard_text": "وقالوا اساطير الاولينك تتبها فهي تم لا عليه بكره واصيله",
+     "verdict": "cleared",
+     "note": "اساطير الاولينك تتبها heard as اسطير الاولين اكتتبها; تم لا heard as تملي; واصيله heard as واصيلا"
     },
     "64": {
      "heard_words": 10,
@@ -275,10 +316,24 @@
      "diff": 1,
      "chunked": false,
      "tail_gap": -0.5,
-     "heard_text": "وقالوا اساطير الاولينك تتبها فهي تم لا عليه بكره واصيله"
+     "heard_text": "وقالوا اساطير الاولينك تتبها فهي تم لا عليه بكره واصيله",
+     "verdict": "cleared",
+     "note": "اساطير الاولينك تتبها heard as اسطير الاولين اكتتبها; تم لا heard as تملي; واصيله heard as واصيلا"
     }
    },
-   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately.",
+   "adjudication": {
+    "128": {
+     "verdict": "cleared",
+     "pairs": "اساطير الاولينك تتبها heard as اسطير الاولين اكتتبها; تم لا heard as تملي; واصيله heard as واصيلا",
+     "basis": "orthographic: every reference word present or accounted for by a split or merge; tail word heard"
+    },
+    "64": {
+     "verdict": "cleared",
+     "pairs": "اساطير الاولينك تتبها heard as اسطير الاولين اكتتبها; تم لا heard as تملي; واصيله heard as واصيلا",
+     "basis": "orthographic: every reference word present or accounted for by a split or merge; tail word heard"
+    }
+   }
   },
   {
    "file": "025006.mp3",
@@ -311,7 +366,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": 0.2,
-     "heard_text": "قل انزله الذي يعلم السر في السماوات والارض ان كان غفور الرحيم"
+     "heard_text": "قل انزله الذي يعلم السر في السماوات والارض ان كان غفور الرحيم",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 12,
@@ -319,7 +376,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": 0.0,
-     "heard_text": "قل انزله الذي يعلم السر في السماوات والارض ان كان غفور الرحيم"
+     "heard_text": "قل انزله الذي يعلم السر في السماوات والارض ان كان غفور الرحيم",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -355,7 +414,9 @@
      "diff": 1,
      "chunked": false,
      "tail_gap": -0.32,
-     "heard_text": "وقالوا مال هذا الرسول ياكل الطعام ويمشي في الاسواق لو لا انزل اليه ملك فيكون معه نذيرا"
+     "heard_text": "وقالوا مال هذا الرسول ياكل الطعام ويمشي في الاسواق لو لا انزل اليه ملك فيكون معه نذيرا",
+     "verdict": "cleared",
+     "note": "لو لا heard as لولا"
     },
     "64": {
      "heard_words": 17,
@@ -363,10 +424,24 @@
      "diff": 1,
      "chunked": false,
      "tail_gap": -0.32,
-     "heard_text": "وقالوا مال هذا الرسول ياكل الطعام ويمشي في الاسواق لو لا انزل اليه ملك فيكون معه نذيرا"
+     "heard_text": "وقالوا مال هذا الرسول ياكل الطعام ويمشي في الاسواق لو لا انزل اليه ملك فيكون معه نذيرا",
+     "verdict": "cleared",
+     "note": "لو لا heard as لولا"
     }
    },
-   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately.",
+   "adjudication": {
+    "128": {
+     "verdict": "cleared",
+     "pairs": "لو لا heard as لولا",
+     "basis": "orthographic: every reference word present or accounted for by a split or merge; tail word heard"
+    },
+    "64": {
+     "verdict": "cleared",
+     "pairs": "لو لا heard as لولا",
+     "basis": "orthographic: every reference word present or accounted for by a split or merge; tail word heard"
+    }
+   }
   },
   {
    "file": "025008.mp3",
@@ -399,7 +474,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.5,
-     "heard_text": "او يلقي اليه كنز او تكون له جنه ياكل منها وقال الظالمون ان تتبعون الا رجل مسحوره"
+     "heard_text": "او يلقي اليه كنز او تكون له جنه ياكل منها وقال الظالمون ان تتبعون الا رجل مسحوره",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 17,
@@ -407,7 +484,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.5,
-     "heard_text": "او يلقي اليه كنز او تكون له جنه ياكل منها وقال الظالمون ان تتبعون الا رجل مسحوره"
+     "heard_text": "او يلقي اليه كنز او تكون له جنه ياكل منها وقال الظالمون ان تتبعون الا رجل مسحوره",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -443,7 +522,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.39,
-     "heard_text": "انظر كيف ضربوا لك الامثال فضلوا فلا يستطيعوا نسبيلا"
+     "heard_text": "انظر كيف ضربوا لك الامثال فضلوا فلا يستطيعوا نسبيلا",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 9,
@@ -451,7 +532,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.39,
-     "heard_text": "انظر كيف ضربوا لك الامثال فضلوا فلا يستطيعوا نسبيله"
+     "heard_text": "انظر كيف ضربوا لك الامثال فضلوا فلا يستطيعوا نسبيله",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -488,7 +571,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.13,
-     "heard_text": "تبارك الذي ان شا جعل لك خير من ذلك جنات تجري من تحتها الانهار ويجعل لك قصوره"
+     "heard_text": "تبارك الذي ان شا جعل لك خير من ذلك جنات تجري من تحتها الانهار ويجعل لك قصوره",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 17,
@@ -496,7 +581,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.13,
-     "heard_text": "تبارك الذي ان شا جعل لك خير من ذلك جنات تجري من تحتها الانهار ويجعل لك قصوره"
+     "heard_text": "تبارك الذي ان شا جعل لك خير من ذلك جنات تجري من تحتها الانهار ويجعل لك قصوره",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -533,7 +620,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.1,
-     "heard_text": "بل كذبوا بالساعه واعتدنا لمن كذب بالساعه سعيرا"
+     "heard_text": "بل كذبوا بالساعه واعتدنا لمن كذب بالساعه سعيرا",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 8,
@@ -541,7 +630,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.11,
-     "heard_text": "بل كذبوا بالساعه واعتدنا لمن كذب بالساعه سعيرا"
+     "heard_text": "بل كذبوا بالساعه واعتدنا لمن كذب بالساعه سعيرا",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -578,7 +669,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.42,
-     "heard_text": "اذا راتهم من مكان بعيد سمعوا لها تغيضا وزفيرا"
+     "heard_text": "اذا راتهم من مكان بعيد سمعوا لها تغيضا وزفيرا",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 9,
@@ -586,7 +679,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.42,
-     "heard_text": "اذا راتهم من مكان بعيد سمعوا لها تغيضا وزفيرا"
+     "heard_text": "اذا راتهم من مكان بعيد سمعوا لها تغيضا وزفيرا",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -623,7 +718,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.82,
-     "heard_text": "واذا القوا منها مكانا ضيقا مقرنين دعوه نالك ثبورا"
+     "heard_text": "واذا القوا منها مكانا ضيقا مقرنين دعوه نالك ثبورا",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 9,
@@ -631,7 +728,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.82,
-     "heard_text": "واذا القوا منها مكانا ضيقا مقرنين دعوهنا لك ثبورا"
+     "heard_text": "واذا القوا منها مكانا ضيقا مقرنين دعوهنا لك ثبورا",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -668,7 +767,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.33,
-     "heard_text": "لا تدع اليوم ثبورا واحدا ودعو ثبورا كثيرا"
+     "heard_text": "لا تدع اليوم ثبورا واحدا ودعو ثبورا كثيرا",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 8,
@@ -676,7 +777,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.33,
-     "heard_text": "لا تدع اليوم ثبورا واحدا ودعوا ثبورا كثيرا"
+     "heard_text": "لا تدع اليوم ثبورا واحدا ودعوا ثبورا كثيرا",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -713,7 +816,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.72,
-     "heard_text": "قل اذالك خير ام جنه الخلد التي وعد المتقون كانت لهم جزا ومصير"
+     "heard_text": "قل اذالك خير ام جنه الخلد التي وعد المتقون كانت لهم جزا ومصير",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 13,
@@ -721,7 +826,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.71,
-     "heard_text": "قل اذالك خير ام جنه الخلد التي وعد المتقون كانت لهم جزا ومصير"
+     "heard_text": "قل اذالك خير ام جنه الخلد التي وعد المتقون كانت لهم جزا ومصير",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -758,7 +865,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.7,
-     "heard_text": "لهم فيها ما يشاون خالدين كان علي ربك وعدا مسؤوله"
+     "heard_text": "لهم فيها ما يشاون خالدين كان علي ربك وعدا مسؤوله",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 10,
@@ -766,7 +875,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.7,
-     "heard_text": "لهم فيها ما يشاون خالدين كان علي ربك وعدا مسؤوله"
+     "heard_text": "لهم فيها ما يشاون خالدين كان علي ربك وعدا مسؤوله",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -803,7 +914,9 @@
      "diff": -1,
      "chunked": false,
      "tail_gap": 0.01,
-     "heard_text": "ويوم يحشرهم وما يعبدون من دون الله فيقول انتم اظللتم عبادي هؤلا امهم ضل السبيل"
+     "heard_text": "ويوم يحشرهم وما يعبدون من دون الله فيقول انتم اظللتم عبادي هؤلا امهم ضل السبيل",
+     "verdict": "cleared",
+     "note": "اظللتم heard as اضللتم; امهم ضل heard as ام هم ضلوا"
     },
     "64": {
      "heard_words": 15,
@@ -811,10 +924,24 @@
      "diff": -1,
      "chunked": false,
      "tail_gap": -0.31,
-     "heard_text": "ويوم يحشرهم وما يعبدون من دون الله فيقول انتم اظللتم عبادي هؤلا امهم ضل السبيل"
+     "heard_text": "ويوم يحشرهم وما يعبدون من دون الله فيقول انتم اظللتم عبادي هؤلا امهم ضل السبيل",
+     "verdict": "cleared",
+     "note": "اظللتم heard as اضللتم; امهم ضل heard as ام هم ضلوا"
     }
    },
-   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately.",
+   "adjudication": {
+    "128": {
+     "verdict": "cleared",
+     "pairs": "اظللتم heard as اضللتم; امهم ضل heard as ام هم ضلوا",
+     "basis": "orthographic: every reference word present or accounted for by a split or merge; tail word heard"
+    },
+    "64": {
+     "verdict": "cleared",
+     "pairs": "اظللتم heard as اضللتم; امهم ضل heard as ام هم ضلوا",
+     "basis": "orthographic: every reference word present or accounted for by a split or merge; tail word heard"
+    }
+   }
   },
   {
    "file": "025018.mp3",
@@ -848,7 +975,9 @@
      "diff": 8,
      "chunked": false,
      "tail_gap": -11.78,
-     "heard_text": "قالوا سبحانك ما كان ينبغي لنا ان نتخذ من دونك من اوليا ولكن ماتعتهم واباهم حتي نسوا الذكر وكانوا قوما بورا ماتعتهم واباهم حتي نسوا الذكر وكانوا قوما بورا"
+     "heard_text": "قالوا سبحانك ما كان ينبغي لنا ان نتخذ من دونك من اوليا ولكن ماتعتهم واباهم حتي نسوا الذكر وكانوا قوما بورا ماتعتهم واباهم حتي نسوا الذكر وكانوا قوما بورا",
+     "verdict": "cleared",
+     "note": "سبحانك heard as سبحنك; ماتعتهم heard as متعتهم; ماتعتهم واباهم حتي نسوا الذكر وكانوا قوما بورا heard as (nothing)"
     },
     "64": {
      "heard_words": 33,
@@ -856,10 +985,24 @@
      "diff": 12,
      "chunked": false,
      "tail_gap": -11.78,
-     "heard_text": "قالوا سبحانك ما كان ينبغي لنا ان نتخذ من دونك من اوليا ولكن ما اتعتهم واباهم حتي نسوا الذكر وكانوا قوما بورا سبحانك ما كان ينبغي لنا ان نسوا الذكر وكانوا قوما بورا"
+     "heard_text": "قالوا سبحانك ما كان ينبغي لنا ان نتخذ من دونك من اوليا ولكن ما اتعتهم واباهم حتي نسوا الذكر وكانوا قوما بورا سبحانك ما كان ينبغي لنا ان نسوا الذكر وكانوا قوما بورا",
+     "verdict": "cleared",
+     "note": "سبحانك heard as سبحنك; ما اتعتهم heard as متعتهم; سبحانك ما كان ينبغي لنا ان نسوا الذكر وكانوا قوما بورا heard as (nothing)"
     }
    },
-   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately.",
+   "adjudication": {
+    "128": {
+     "verdict": "cleared",
+     "pairs": "سبحانك heard as سبحنك; ماتعتهم heard as متعتهم; ماتعتهم واباهم حتي نسوا الذكر وكانوا قوما بورا heard as (nothing)",
+     "basis": "recogniser repetition: the heard run repeats; the file holds exactly the planned span (31.475 s file vs 31.475 s plan), so no duplicated audio"
+    },
+    "64": {
+     "verdict": "cleared",
+     "pairs": "سبحانك heard as سبحنك; ما اتعتهم heard as متعتهم; سبحانك ما كان ينبغي لنا ان نسوا الذكر وكانوا قوما بورا heard as (nothing)",
+     "basis": "recogniser repetition: the heard run repeats; the file holds exactly the planned span (31.475 s file vs 31.475 s plan), so no duplicated audio"
+    }
+   }
   },
   {
    "file": "025019.mp3",
@@ -893,7 +1036,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": 0.14,
-     "heard_text": "فقد كذبوكم بما تقولون فما تستطيعون صرفا ولا نصري ومن يظل منكم نذقه عذابا كبيرا"
+     "heard_text": "فقد كذبوكم بما تقولون فما تستطيعون صرفا ولا نصري ومن يظل منكم نذقه عذابا كبيرا",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 15,
@@ -901,7 +1046,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.66,
-     "heard_text": "فقد كذبوكم بما تقولون فما تستطيعون صرفا ولا نصري ومن يظل منكم نذقه عذابا كبيرا"
+     "heard_text": "فقد كذبوكم بما تقولون فما تستطيعون صرفا ولا نصري ومن يظل منكم نذقه عذابا كبيرا",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -938,7 +1085,9 @@
      "diff": 3,
      "chunked": false,
      "tail_gap": -2.04,
-     "heard_text": "وما ارسلنا قبلك من المرسلين الا انهم لياكلون الطعام ويمشون في الاسواق وجعلنا بعضكم لبعض فتنه اتصبرون وكان ربك بصير وكان ربك بصير"
+     "heard_text": "وما ارسلنا قبلك من المرسلين الا انهم لياكلون الطعام ويمشون في الاسواق وجعلنا بعضكم لبعض فتنه اتصبرون وكان ربك بصير وكان ربك بصير",
+     "verdict": "cleared",
+     "note": "بصير وكان ربك بصير heard as بصيرا"
     },
     "64": {
      "heard_words": 29,
@@ -946,10 +1095,24 @@
      "diff": 9,
      "chunked": false,
      "tail_gap": -15.04,
-     "heard_text": "وما ارسلنا قبلك من المرسلين الا انهم لياكلون الطعام ويمشون في الاسواق وجعلنا بعضكم لبعض فتنه اتصبرون وكان ربك بصير وما ارسلنا قبلك من المرسلين الا انهم لياكلون الطعام"
+     "heard_text": "وما ارسلنا قبلك من المرسلين الا انهم لياكلون الطعام ويمشون في الاسواق وجعلنا بعضكم لبعض فتنه اتصبرون وكان ربك بصير وما ارسلنا قبلك من المرسلين الا انهم لياكلون الطعام",
+     "verdict": "cleared",
+     "note": "بصير وما ارسلنا قبلك من المرسلين الا انهم لياكلون الطعام heard as بصيرا"
     }
    },
-   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately.",
+   "adjudication": {
+    "128": {
+     "verdict": "cleared",
+     "pairs": "بصير وكان ربك بصير heard as بصيرا",
+     "basis": "orthographic: every reference word present or accounted for by a split or merge; tail word heard"
+    },
+    "64": {
+     "verdict": "cleared",
+     "pairs": "بصير وما ارسلنا قبلك من المرسلين الا انهم لياكلون الطعام heard as بصيرا",
+     "basis": "recogniser repetition: the heard run repeats; the file holds exactly the planned span (29.935 s file vs 29.935 s plan), so no duplicated audio"
+    }
+   }
   },
   {
    "file": "025021.mp3",
@@ -983,7 +1146,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.66,
-     "heard_text": "وقال الذين لا يرجون لقانا لو لا انزل علينا الملائكه او نري ربنا لقد استكبروا في انفسهم وعتوعتوا كبيره"
+     "heard_text": "وقال الذين لا يرجون لقانا لو لا انزل علينا الملائكه او نري ربنا لقد استكبروا في انفسهم وعتوعتوا كبيره",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 19,
@@ -991,7 +1156,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.66,
-     "heard_text": "وقال الذين لا يرجون لقانا لو لا انزل علينا الملائكه او نري ربنا لقد استكبروا في انفسهم وعتوعتوا كبيره"
+     "heard_text": "وقال الذين لا يرجون لقانا لو لا انزل علينا الملائكه او نري ربنا لقد استكبروا في انفسهم وعتوعتوا كبيره",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -1028,7 +1195,9 @@
      "diff": 1,
      "chunked": false,
      "tail_gap": -0.87,
-     "heard_text": "يوم يرون الملائكه لا بشري يوم اذل المجرمين ويقولون حجرا محجوره"
+     "heard_text": "يوم يرون الملائكه لا بشري يوم اذل المجرمين ويقولون حجرا محجوره",
+     "verdict": "cleared",
+     "note": "الملائكه heard as الملئكه; يوم اذل المجرمين heard as يومئذ للمجرمين; محجوره heard as محجورا"
     },
     "64": {
      "heard_words": 11,
@@ -1036,10 +1205,24 @@
      "diff": 1,
      "chunked": false,
      "tail_gap": -0.87,
-     "heard_text": "يوم يرون الملائكه لا بشري يوم اذل المجرمين ويقولون حجرا محجوره"
+     "heard_text": "يوم يرون الملائكه لا بشري يوم اذل المجرمين ويقولون حجرا محجوره",
+     "verdict": "cleared",
+     "note": "الملائكه heard as الملئكه; يوم اذل المجرمين heard as يومئذ للمجرمين; محجوره heard as محجورا"
     }
    },
-   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately.",
+   "adjudication": {
+    "128": {
+     "verdict": "cleared",
+     "pairs": "الملائكه heard as الملئكه; يوم اذل المجرمين heard as يومئذ للمجرمين; محجوره heard as محجورا",
+     "basis": "orthographic: every reference word present or accounted for by a split or merge; tail word heard"
+    },
+    "64": {
+     "verdict": "cleared",
+     "pairs": "الملائكه heard as الملئكه; يوم اذل المجرمين heard as يومئذ للمجرمين; محجوره heard as محجورا",
+     "basis": "orthographic: every reference word present or accounted for by a split or merge; tail word heard"
+    }
+   }
   },
   {
    "file": "025023.mp3",
@@ -1073,7 +1256,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.83,
-     "heard_text": "وقدمنا الي ما عملو من عمل فجعلناه هبا منثوره"
+     "heard_text": "وقدمنا الي ما عملو من عمل فجعلناه هبا منثوره",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 9,
@@ -1081,7 +1266,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.63,
-     "heard_text": "وقدمنا الي ما عملوا من عمل فجعلناه هباما ثورا"
+     "heard_text": "وقدمنا الي ما عملوا من عمل فجعلناه هباما ثورا",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -1118,7 +1305,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.85,
-     "heard_text": "اصحاب الجنه يومئذ خير مستقرا واحسن مقيله"
+     "heard_text": "اصحاب الجنه يومئذ خير مستقرا واحسن مقيله",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 7,
@@ -1126,7 +1315,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.65,
-     "heard_text": "اصحاب الجنه يومئذ خير مستقرا واحسن مقيله"
+     "heard_text": "اصحاب الجنه يومئذ خير مستقرا واحسن مقيله",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -1163,7 +1354,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.41,
-     "heard_text": "ويوم تشقق السما بالغمام ونزيل الملائكه تنزيله"
+     "heard_text": "ويوم تشقق السما بالغمام ونزيل الملائكه تنزيله",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 7,
@@ -1171,7 +1364,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.41,
-     "heard_text": "ويوم تشقق السما بالغمام ونزيل الملائكه تنزيله"
+     "heard_text": "ويوم تشقق السما بالغمام ونزيل الملائكه تنزيله",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -1208,7 +1403,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.09,
-     "heard_text": "الملك يومئذن الحق للرحمن وكان يوما علي الكافرين عسيرا"
+     "heard_text": "الملك يومئذن الحق للرحمن وكان يوما علي الكافرين عسيرا",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 9,
@@ -1216,7 +1413,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.09,
-     "heard_text": "الملك يومئذن الحق للرحمن وكان يوما علي الكافرين عسيرا"
+     "heard_text": "الملك يومئذن الحق للرحمن وكان يوما علي الكافرين عسيرا",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -1253,7 +1452,9 @@
      "diff": 1,
      "chunked": false,
      "tail_gap": -0.09,
-     "heard_text": "ويوم يعض الظالم علي يديه يقول يا ليتن التخذت مع الرسول سبيل"
+     "heard_text": "ويوم يعض الظالم علي يديه يقول يا ليتن التخذت مع الرسول سبيل",
+     "verdict": "cleared",
+     "note": "يا ليتن التخذت heard as يليتني اتخذت; سبيل heard as سبيلا"
     },
     "64": {
      "heard_words": 12,
@@ -1261,10 +1462,24 @@
      "diff": 1,
      "chunked": false,
      "tail_gap": -0.41,
-     "heard_text": "ويوم يعض الظالم علي يديه يقول يا ليتن اتخذت مع الرسول سبيلا"
+     "heard_text": "ويوم يعض الظالم علي يديه يقول يا ليتن اتخذت مع الرسول سبيلا",
+     "verdict": "cleared",
+     "note": "يا ليتن heard as يليتني"
     }
    },
-   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately.",
+   "adjudication": {
+    "128": {
+     "verdict": "cleared",
+     "pairs": "يا ليتن التخذت heard as يليتني اتخذت; سبيل heard as سبيلا",
+     "basis": "orthographic: every reference word present or accounted for by a split or merge; tail word heard"
+    },
+    "64": {
+     "verdict": "cleared",
+     "pairs": "يا ليتن heard as يليتني",
+     "basis": "orthographic: every reference word present or accounted for by a split or merge; tail word heard"
+    }
+   }
   },
   {
    "file": "025028.mp3",
@@ -1298,7 +1513,9 @@
      "diff": 1,
      "chunked": false,
      "tail_gap": -0.02,
-     "heard_text": "يا ويله ليتني لم اتخذ فلانا خليلا"
+     "heard_text": "يا ويله ليتني لم اتخذ فلانا خليلا",
+     "verdict": "cleared",
+     "note": "يا ويله heard as يويلتي"
     },
     "64": {
      "heard_words": 7,
@@ -1306,10 +1523,24 @@
      "diff": 1,
      "chunked": false,
      "tail_gap": -0.02,
-     "heard_text": "يا ويله ليتني لم اتخذ فلانا خليلا"
+     "heard_text": "يا ويله ليتني لم اتخذ فلانا خليلا",
+     "verdict": "cleared",
+     "note": "يا ويله heard as يويلتي"
     }
    },
-   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately.",
+   "adjudication": {
+    "128": {
+     "verdict": "cleared",
+     "pairs": "يا ويله heard as يويلتي",
+     "basis": "orthographic: every reference word present or accounted for by a split or merge; tail word heard"
+    },
+    "64": {
+     "verdict": "cleared",
+     "pairs": "يا ويله heard as يويلتي",
+     "basis": "orthographic: every reference word present or accounted for by a split or merge; tail word heard"
+    }
+   }
   },
   {
    "file": "025029.mp3",
@@ -1343,7 +1574,9 @@
      "diff": -1,
      "chunked": false,
      "tail_gap": -0.14,
-     "heard_text": "لقد اضلني عن الذكر بعد اذياني وكان الشيطان للانسان خذوله"
+     "heard_text": "لقد اضلني عن الذكر بعد اذياني وكان الشيطان للانسان خذوله",
+     "verdict": "cleared",
+     "note": "اذياني heard as اذ جاني; الشيطان للانسان خذوله heard as الشيطن للانسن خذولا"
     },
     "64": {
      "heard_words": 10,
@@ -1351,10 +1584,24 @@
      "diff": -1,
      "chunked": false,
      "tail_gap": -0.14,
-     "heard_text": "لقد اضلني عن الذكر بعد اذياني وكان الشيطان للانسان خذوله"
+     "heard_text": "لقد اضلني عن الذكر بعد اذياني وكان الشيطان للانسان خذوله",
+     "verdict": "cleared",
+     "note": "اذياني heard as اذ جاني; الشيطان للانسان خذوله heard as الشيطن للانسن خذولا"
     }
    },
-   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately.",
+   "adjudication": {
+    "128": {
+     "verdict": "cleared",
+     "pairs": "اذياني heard as اذ جاني; الشيطان للانسان خذوله heard as الشيطن للانسن خذولا",
+     "basis": "orthographic: every reference word present or accounted for by a split or merge; tail word heard"
+    },
+    "64": {
+     "verdict": "cleared",
+     "pairs": "اذياني heard as اذ جاني; الشيطان للانسان خذوله heard as الشيطن للانسن خذولا",
+     "basis": "orthographic: every reference word present or accounted for by a split or merge; tail word heard"
+    }
+   }
   },
   {
    "file": "025030.mp3",
@@ -1388,7 +1635,9 @@
      "diff": 1,
      "chunked": false,
      "tail_gap": -0.23,
-     "heard_text": "وقال الرسول يا رب ان قوم اتخذوا هذا القران مهجورا"
+     "heard_text": "وقال الرسول يا رب ان قوم اتخذوا هذا القران مهجورا",
+     "verdict": "cleared",
+     "note": "يا رب heard as يرب; قوم heard as قومي"
     },
     "64": {
      "heard_words": 10,
@@ -1396,10 +1645,24 @@
      "diff": 1,
      "chunked": false,
      "tail_gap": -0.23,
-     "heard_text": "وقال الرسول يا رب ان قوم اتخذوا هذا القران مهجورا"
+     "heard_text": "وقال الرسول يا رب ان قوم اتخذوا هذا القران مهجورا",
+     "verdict": "cleared",
+     "note": "يا رب heard as يرب; قوم heard as قومي"
     }
    },
-   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately.",
+   "adjudication": {
+    "128": {
+     "verdict": "cleared",
+     "pairs": "يا رب heard as يرب; قوم heard as قومي",
+     "basis": "orthographic: every reference word present or accounted for by a split or merge; tail word heard"
+    },
+    "64": {
+     "verdict": "cleared",
+     "pairs": "يا رب heard as يرب; قوم heard as قومي",
+     "basis": "orthographic: every reference word present or accounted for by a split or merge; tail word heard"
+    }
+   }
   },
   {
    "file": "025031.mp3",
@@ -1433,7 +1696,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.83,
-     "heard_text": "وكذلك جعلنا لكل نبي عدو من المجرمين وكفاب ربك هاديا ونصيرا"
+     "heard_text": "وكذلك جعلنا لكل نبي عدو من المجرمين وكفاب ربك هاديا ونصيرا",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 11,
@@ -1441,7 +1706,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -1.03,
-     "heard_text": "وكذلك جعلنا لكل نبي عدو من المجرمين وكفاب ربك هاديا ونصيرا"
+     "heard_text": "وكذلك جعلنا لكل نبي عدو من المجرمين وكفاب ربك هاديا ونصيرا",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -1478,7 +1745,9 @@
      "diff": 1,
      "chunked": false,
      "tail_gap": -0.02,
-     "heard_text": "وقال الذين كفروا لن نزل عليه القران جمله واحده كذلك لنسبت به فؤادك وردت لناه ترتيله"
+     "heard_text": "وقال الذين كفروا لن نزل عليه القران جمله واحده كذلك لنسبت به فؤادك وردت لناه ترتيله",
+     "verdict": "cleared",
+     "note": "لن heard as لولا; واحده heard as وحده; لنسبت heard as لنثبت; وردت لناه ترتيله heard as ورتلنه ترتيلا"
     },
     "64": {
      "heard_words": 17,
@@ -1486,10 +1755,24 @@
      "diff": 2,
      "chunked": false,
      "tail_gap": -0.46,
-     "heard_text": "وقال الذين كفروا لو لا نزل عليه القران جمله واحده كذلك لنسبت به فؤادك وردت لناه ترتيله"
+     "heard_text": "وقال الذين كفروا لو لا نزل عليه القران جمله واحده كذلك لنسبت به فؤادك وردت لناه ترتيله",
+     "verdict": "cleared",
+     "note": "لو لا heard as لولا; واحده heard as وحده; لنسبت heard as لنثبت; وردت لناه ترتيله heard as ورتلنه ترتيلا"
     }
    },
-   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately.",
+   "adjudication": {
+    "128": {
+     "verdict": "cleared",
+     "pairs": "لن heard as لولا; واحده heard as وحده; لنسبت heard as لنثبت; وردت لناه ترتيله heard as ورتلنه ترتيلا",
+     "basis": "orthographic: every reference word present or accounted for by a split or merge; tail word heard"
+    },
+    "64": {
+     "verdict": "cleared",
+     "pairs": "لو لا heard as لولا; واحده heard as وحده; لنسبت heard as لنثبت; وردت لناه ترتيله heard as ورتلنه ترتيلا",
+     "basis": "orthographic: every reference word present or accounted for by a split or merge; tail word heard"
+    }
+   }
   },
   {
    "file": "025033.mp3",
@@ -1523,7 +1806,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.59,
-     "heard_text": "ولا ياتونك بمثل الا جئناك بالحق واحسن تفسيرا"
+     "heard_text": "ولا ياتونك بمثل الا جئناك بالحق واحسن تفسيرا",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 8,
@@ -1531,7 +1816,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.59,
-     "heard_text": "ولا ياتونك بمثل الا جئناك بالحق واحسن تفسيرا"
+     "heard_text": "ولا ياتونك بمثل الا جئناك بالحق واحسن تفسيرا",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -1568,7 +1855,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.21,
-     "heard_text": "الذين يحشرون علي وجوههم الي جهن مؤولائك شر مكانا واضل سبيلا"
+     "heard_text": "الذين يحشرون علي وجوههم الي جهن مؤولائك شر مكانا واضل سبيلا",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 11,
@@ -1576,7 +1865,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.13,
-     "heard_text": "الذين يحشرون علي وجوههم الي جهن مؤولائك شر مكانا واضل سبيل"
+     "heard_text": "الذين يحشرون علي وجوههم الي جهن مؤولائك شر مكانا واضل سبيل",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -1613,7 +1904,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.66,
-     "heard_text": "ولقد اتينا موسي الكتاب وجعلنا معه اخاه هارون وزيرا"
+     "heard_text": "ولقد اتينا موسي الكتاب وجعلنا معه اخاه هارون وزيرا",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 9,
@@ -1621,7 +1914,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.66,
-     "heard_text": "ولقد اتينا موسي الكتاب وجعلنا معه اخاه هارون وزيرا"
+     "heard_text": "ولقد اتينا موسي الكتاب وجعلنا معه اخاه هارون وزيرا",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -1658,7 +1953,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.66,
-     "heard_text": "فقل نذهب الي القوم الذين كذبوا باياتنا فدمرناهم تدميرا"
+     "heard_text": "فقل نذهب الي القوم الذين كذبوا باياتنا فدمرناهم تدميرا",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 9,
@@ -1666,7 +1963,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.66,
-     "heard_text": "فقل نذهب الي القوم الذين كذبوا باياتنا فدمرناهم تدميرا"
+     "heard_text": "فقل نذهب الي القوم الذين كذبوا باياتنا فدمرناهم تدميرا",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -1703,7 +2002,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.87,
-     "heard_text": "وقوم نوح لما كذب الرسل اغرقناهم وجعلناهم للناس ايه واعتدنا للظالمين عذابا اليما"
+     "heard_text": "وقوم نوح لما كذب الرسل اغرقناهم وجعلناهم للناس ايه واعتدنا للظالمين عذابا اليما",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 13,
@@ -1711,7 +2012,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.87,
-     "heard_text": "وقوم نوح لما كذب الرسل اغرقناهم وجعلناهم للناس ايه واعتدنا للظالمين عذابا اليما"
+     "heard_text": "وقوم نوح لما كذب الرسل اغرقناهم وجعلناهم للناس ايه واعتدنا للظالمين عذابا اليما",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -1748,7 +2051,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.46,
-     "heard_text": "وعادا وثمود واصحاب الرسس وقرونا بين ذلك كثيرا"
+     "heard_text": "وعادا وثمود واصحاب الرسس وقرونا بين ذلك كثيرا",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 8,
@@ -1756,7 +2061,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.46,
-     "heard_text": "وعادا وثمود واصحاب الرسس وقرون بين ذلك كثيرا"
+     "heard_text": "وعادا وثمود واصحاب الرسس وقرون بين ذلك كثيرا",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -1793,7 +2100,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.53,
-     "heard_text": "وكل ضربنا له الامثال وكل تبرنا تتبيرا"
+     "heard_text": "وكل ضربنا له الامثال وكل تبرنا تتبيرا",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 7,
@@ -1801,7 +2110,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.53,
-     "heard_text": "وكل ضربنا له الامثال وكل تبرنا تتبير"
+     "heard_text": "وكل ضربنا له الامثال وكل تبرنا تتبير",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -1838,7 +2149,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": 0.08,
-     "heard_text": "ولقد اتوا علي القريه التي امطرت مطر السو افلم يكونوا يرونها بل كانوا لا يرجون نشوره"
+     "heard_text": "ولقد اتوا علي القريه التي امطرت مطر السو افلم يكونوا يرونها بل كانوا لا يرجون نشوره",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 16,
@@ -1846,7 +2159,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.92,
-     "heard_text": "ولقد اتوا علي القريه التي امطرت مطر السوق. افلم يكونوا يرونها؟ بل كانوا لا يرجون نشورا."
+     "heard_text": "ولقد اتوا علي القريه التي امطرت مطر السوق. افلم يكونوا يرونها؟ بل كانوا لا يرجون نشورا.",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -1883,7 +2198,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.2,
-     "heard_text": "واذا راوك ان يتخذونك الا هزوا اهاذ الذي بعث الله رسولا"
+     "heard_text": "واذا راوك ان يتخذونك الا هزوا اهاذ الذي بعث الله رسولا",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 11,
@@ -1891,7 +2208,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.2,
-     "heard_text": "واذا راوك ان يتخذونك الا هزوا اهذا الذي بعث الله رسولا"
+     "heard_text": "واذا راوك ان يتخذونك الا هزوا اهذا الذي بعث الله رسولا",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -1928,7 +2247,9 @@
      "diff": 1,
      "chunked": false,
      "tail_gap": 0.07,
-     "heard_text": "ان كاد لا يضلنا عن الهتنا لو لا انصبرنا عليها وسوف يعلمون حين يرون العذاب من اضل سبيل"
+     "heard_text": "ان كاد لا يضلنا عن الهتنا لو لا انصبرنا عليها وسوف يعلمون حين يرون العذاب من اضل سبيل",
+     "verdict": "cleared",
+     "note": "لا يضلنا heard as ليضلنا; لو لا انصبرنا heard as لولا ان صبرنا; سبيل heard as سبيلا"
     },
     "64": {
      "heard_words": 18,
@@ -1936,10 +2257,24 @@
      "diff": 1,
      "chunked": false,
      "tail_gap": -0.01,
-     "heard_text": "ان كاد لا يضلنا عن الهتنا لو لا انصبرنا عليها وسوف يعلمون حين يرون العذاب من اضل سبيل"
+     "heard_text": "ان كاد لا يضلنا عن الهتنا لو لا انصبرنا عليها وسوف يعلمون حين يرون العذاب من اضل سبيل",
+     "verdict": "cleared",
+     "note": "لا يضلنا heard as ليضلنا; لو لا انصبرنا heard as لولا ان صبرنا; سبيل heard as سبيلا"
     }
    },
-   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately.",
+   "adjudication": {
+    "128": {
+     "verdict": "cleared",
+     "pairs": "لا يضلنا heard as ليضلنا; لو لا انصبرنا heard as لولا ان صبرنا; سبيل heard as سبيلا",
+     "basis": "orthographic: every reference word present or accounted for by a split or merge; tail word heard"
+    },
+    "64": {
+     "verdict": "cleared",
+     "pairs": "لا يضلنا heard as ليضلنا; لو لا انصبرنا heard as لولا ان صبرنا; سبيل heard as سبيلا",
+     "basis": "orthographic: every reference word present or accounted for by a split or merge; tail word heard"
+    }
+   }
   },
   {
    "file": "025043.mp3",
@@ -1973,7 +2308,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.5,
-     "heard_text": "ارايت من اتخذ اله هواه وافانت تكون عليه وكيله"
+     "heard_text": "ارايت من اتخذ اله هواه وافانت تكون عليه وكيله",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 9,
@@ -1981,7 +2318,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.5,
-     "heard_text": "ارايت من اتخذ اله هواه وافانت تكون عليه وكيله"
+     "heard_text": "ارايت من اتخذ اله هواه وافانت تكون عليه وكيله",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -2018,7 +2357,9 @@
      "diff": -2,
      "chunked": false,
      "tail_gap": -0.48,
-     "heard_text": "ام تحسب ان اكثرهم يسمعون او يعقلون؟ انهم الا كالانعام بلهم اضل سبيلا"
+     "heard_text": "ام تحسب ان اكثرهم يسمعون او يعقلون؟ انهم الا كالانعام بلهم اضل سبيلا",
+     "verdict": "cleared",
+     "note": "يعقلون؟ انهم heard as يعقلون ان هم; كالانعام بلهم heard as كالانعم بل هم"
     },
     "64": {
      "heard_words": 13,
@@ -2026,7 +2367,9 @@
      "diff": -2,
      "chunked": false,
      "tail_gap": -0.48,
-     "heard_text": "ام تحسب ان اكثرهم يسمعون او يعقلون؟ انهم الا كالانعام بلهم اضل سبيلا"
+     "heard_text": "ام تحسب ان اكثرهم يسمعون او يعقلون؟ انهم الا كالانعام بلهم اضل سبيلا",
+     "verdict": "cleared",
+     "note": "يعقلون؟ انهم heard as يعقلون ان هم; كالانعام بلهم heard as كالانعم بل هم"
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately.",
@@ -2037,7 +2380,17 @@
      "بل هم heard as بلهم"
     ],
     "tail_word_heard": "سبيلا",
-    "note": "expected 15 heard 13, tail word present so the boundary is right and the shortfall is interior"
+    "note": "expected 15 heard 13, tail word present so the boundary is right and the shortfall is interior",
+    "128": {
+     "verdict": "cleared",
+     "pairs": "يعقلون؟ انهم heard as يعقلون ان هم; كالانعام بلهم heard as كالانعم بل هم",
+     "basis": "orthographic: every reference word present or accounted for by a split or merge; tail word heard"
+    },
+    "64": {
+     "verdict": "cleared",
+     "pairs": "يعقلون؟ انهم heard as يعقلون ان هم; كالانعام بلهم heard as كالانعم بل هم",
+     "basis": "orthographic: every reference word present or accounted for by a split or merge; tail word heard"
+    }
    }
   },
   {
@@ -2072,7 +2425,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.1,
-     "heard_text": "الم تري الي ربك كيف مد الظل ولو شا لجعله ساكنا ثم جعلنا الشمس عليه دليل"
+     "heard_text": "الم تري الي ربك كيف مد الظل ولو شا لجعله ساكنا ثم جعلنا الشمس عليه دليل",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 16,
@@ -2080,7 +2435,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.1,
-     "heard_text": "الم تري الي ربك كيف مد الظل ولو شا لجعله ساكنا ثم جعلنا الشمس عليه دليل"
+     "heard_text": "الم تري الي ربك كيف مد الظل ولو شا لجعله ساكنا ثم جعلنا الشمس عليه دليل",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -2117,7 +2474,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.14,
-     "heard_text": "ثم قبضناه الينا قبضا يسيرا"
+     "heard_text": "ثم قبضناه الينا قبضا يسيرا",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 5,
@@ -2125,7 +2484,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.13,
-     "heard_text": "ثم قبضناه الينا قبضا يسيرا"
+     "heard_text": "ثم قبضناه الينا قبضا يسيرا",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -2162,7 +2523,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -1.01,
-     "heard_text": "وهو الذي جعل لكم الليل لباسا والنوم سباه وجعل النهار نشور"
+     "heard_text": "وهو الذي جعل لكم الليل لباسا والنوم سباه وجعل النهار نشور",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 11,
@@ -2170,7 +2533,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -1.01,
-     "heard_text": "وهو الذي جعل لكم الليل لباسا والنوم سباه وجعل النهار نشور"
+     "heard_text": "وهو الذي جعل لكم الليل لباسا والنوم سباه وجعل النهار نشور",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -2207,7 +2572,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.52,
-     "heard_text": "وهو الذي ارسل الرياح بشرا بين يدي رحمته وانزلنا من السما ما طهوره"
+     "heard_text": "وهو الذي ارسل الرياح بشرا بين يدي رحمته وانزلنا من السما ما طهوره",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 13,
@@ -2215,7 +2582,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.64,
-     "heard_text": "وهو الذي ارسل الرياح بشرا بين يدي رحمته وانزلنا من السما ما انطهور"
+     "heard_text": "وهو الذي ارسل الرياح بشرا بين يدي رحمته وانزلنا من السما ما انطهور",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -2252,7 +2621,9 @@
      "diff": 2,
      "chunked": false,
      "tail_gap": -0.43,
-     "heard_text": "لنحي به بلده ميت ونسق يه مما خلقنا ان عاما واناسي كثيرا"
+     "heard_text": "لنحي به بلده ميت ونسق يه مما خلقنا ان عاما واناسي كثيرا",
+     "verdict": "cleared",
+     "note": "ميت ونسق يه heard as ميتا ونسقيه; ان عاما heard as انعما"
     },
     "64": {
      "heard_words": 11,
@@ -2260,10 +2631,24 @@
      "diff": 1,
      "chunked": false,
      "tail_gap": -0.43,
-     "heard_text": "لنحي به بلده ميتا ونسق يه مما خلقنا انعاما واناسي كثيرا"
+     "heard_text": "لنحي به بلده ميتا ونسق يه مما خلقنا انعاما واناسي كثيرا",
+     "verdict": "cleared",
+     "note": "ونسق يه heard as ونسقيه; انعاما heard as انعما"
     }
    },
-   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately.",
+   "adjudication": {
+    "128": {
+     "verdict": "cleared",
+     "pairs": "ميت ونسق يه heard as ميتا ونسقيه; ان عاما heard as انعما",
+     "basis": "orthographic: every reference word present or accounted for by a split or merge; tail word heard"
+    },
+    "64": {
+     "verdict": "cleared",
+     "pairs": "ونسق يه heard as ونسقيه; انعاما heard as انعما",
+     "basis": "orthographic: every reference word present or accounted for by a split or merge; tail word heard"
+    }
+   }
   },
   {
    "file": "025050.mp3",
@@ -2297,7 +2682,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.31,
-     "heard_text": "ولقد صرفناه بينهم ليذكروا فابا اكثر الناس الا كفوره"
+     "heard_text": "ولقد صرفناه بينهم ليذكروا فابا اكثر الناس الا كفوره",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 9,
@@ -2305,7 +2692,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.31,
-     "heard_text": "ولقد صرفناه بينهم ليذكروا فابا اكثر الناس الا كفوره"
+     "heard_text": "ولقد صرفناه بينهم ليذكروا فابا اكثر الناس الا كفوره",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -2342,7 +2731,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.48,
-     "heard_text": "ولو شئنا لبعثنا في كل قريه النذير"
+     "heard_text": "ولو شئنا لبعثنا في كل قريه النذير",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 7,
@@ -2350,7 +2741,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.48,
-     "heard_text": "ولو شئنا لبعثنا في كل قريه النذير"
+     "heard_text": "ولو شئنا لبعثنا في كل قريه النذير",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -2387,7 +2780,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.06,
-     "heard_text": "فلا تطع الكافرين وجاهدهم به جهادا كبيرا"
+     "heard_text": "فلا تطع الكافرين وجاهدهم به جهادا كبيرا",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 7,
@@ -2395,7 +2790,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.36,
-     "heard_text": "فلا تطع الكافرين وجاهدهم به جهادا كبيرا"
+     "heard_text": "فلا تطع الكافرين وجاهدهم به جهادا كبيرا",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -2432,7 +2829,9 @@
      "diff": 1,
      "chunked": false,
      "tail_gap": -0.44,
-     "heard_text": "وهو الذي مرجي البحرين هذا عذب فرات وهذا من الحن اجاج وجعل بينهما برزخ وحجرا محجوره"
+     "heard_text": "وهو الذي مرجي البحرين هذا عذب فرات وهذا من الحن اجاج وجعل بينهما برزخ وحجرا محجوره",
+     "verdict": "cleared",
+     "note": "مرجي heard as مرج; من الحن heard as ملح; برزخ heard as برزخا; محجوره heard as محجورا"
     },
     "64": {
      "heard_words": 16,
@@ -2440,10 +2839,24 @@
      "diff": 1,
      "chunked": false,
      "tail_gap": -0.64,
-     "heard_text": "وهو الذي مرجي البحرين هذا عذب فرات وهذا من الحن اجاج وجعل بينهما برزخ وحجرا محجوره"
+     "heard_text": "وهو الذي مرجي البحرين هذا عذب فرات وهذا من الحن اجاج وجعل بينهما برزخ وحجرا محجوره",
+     "verdict": "cleared",
+     "note": "مرجي heard as مرج; من الحن heard as ملح; برزخ heard as برزخا; محجوره heard as محجورا"
     }
    },
-   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately.",
+   "adjudication": {
+    "128": {
+     "verdict": "cleared",
+     "pairs": "مرجي heard as مرج; من الحن heard as ملح; برزخ heard as برزخا; محجوره heard as محجورا",
+     "basis": "orthographic: every reference word present or accounted for by a split or merge; tail word heard"
+    },
+    "64": {
+     "verdict": "cleared",
+     "pairs": "مرجي heard as مرج; من الحن heard as ملح; برزخ heard as برزخا; محجوره heard as محجورا",
+     "basis": "orthographic: every reference word present or accounted for by a split or merge; tail word heard"
+    }
+   }
   },
   {
    "file": "025054.mp3",
@@ -2477,7 +2890,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.76,
-     "heard_text": "وهو الذي خلق من الما بشرا فجعله نسبا وصهرا وكان ربك قديرا"
+     "heard_text": "وهو الذي خلق من الما بشرا فجعله نسبا وصهرا وكان ربك قديرا",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 12,
@@ -2485,7 +2900,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.76,
-     "heard_text": "وهو الذي خلق من الما بشرا فجعله نسبا وصهرا وكان ربك قديرا"
+     "heard_text": "وهو الذي خلق من الما بشرا فجعله نسبا وصهرا وكان ربك قديرا",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -2522,7 +2939,9 @@
      "diff": -1,
      "chunked": false,
      "tail_gap": -0.26,
-     "heard_text": "ويعبدون من دون اللهما لا ينفعهم ولا يضرهم وكان الكافر علي ربه ظهيرا"
+     "heard_text": "ويعبدون من دون اللهما لا ينفعهم ولا يضرهم وكان الكافر علي ربه ظهيرا",
+     "verdict": "cleared",
+     "note": "اللهما heard as الله ما"
     },
     "64": {
      "heard_words": 13,
@@ -2530,10 +2949,24 @@
      "diff": -1,
      "chunked": false,
      "tail_gap": -0.26,
-     "heard_text": "ويعبدون من دون اللهما لا ينفعهم ولا يضرهم وكان الكافر علي ربه ظهيرا"
+     "heard_text": "ويعبدون من دون اللهما لا ينفعهم ولا يضرهم وكان الكافر علي ربه ظهيرا",
+     "verdict": "cleared",
+     "note": "اللهما heard as الله ما"
     }
    },
-   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately.",
+   "adjudication": {
+    "128": {
+     "verdict": "cleared",
+     "pairs": "اللهما heard as الله ما",
+     "basis": "orthographic: every reference word present or accounted for by a split or merge; tail word heard"
+    },
+    "64": {
+     "verdict": "cleared",
+     "pairs": "اللهما heard as الله ما",
+     "basis": "orthographic: every reference word present or accounted for by a split or merge; tail word heard"
+    }
+   }
   },
   {
    "file": "025056.mp3",
@@ -2567,7 +3000,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.45,
-     "heard_text": "وما ارسلناك الا مبشرا ونذيرا"
+     "heard_text": "وما ارسلناك الا مبشرا ونذيرا",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 5,
@@ -2575,7 +3010,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.45,
-     "heard_text": "وما ارسلناك الا مبشرا ونذيرا"
+     "heard_text": "وما ارسلناك الا مبشرا ونذيرا",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -2612,7 +3049,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": 0.01,
-     "heard_text": "قل ما اسالكم عليه من اجر الا من شا ان يتخذ الي ربه سبيل"
+     "heard_text": "قل ما اسالكم عليه من اجر الا من شا ان يتخذ الي ربه سبيل",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 14,
@@ -2620,7 +3059,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": 0.01,
-     "heard_text": "قل ما اسالكم عليه من اجر الا من شا ان يتخذ الي ربه سبيل"
+     "heard_text": "قل ما اسالكم عليه من اجر الا من شا ان يتخذ الي ربه سبيل",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -2657,7 +3098,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.16,
-     "heard_text": "وتوكل علي الحي الذي لا يموت وسبح بحمده وكفي به بذنوب عباده خبيرا"
+     "heard_text": "وتوكل علي الحي الذي لا يموت وسبح بحمده وكفي به بذنوب عباده خبيرا",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 13,
@@ -2665,7 +3108,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.16,
-     "heard_text": "وتوكل علي الحي الذي لا يموت وسبح بحمده وكفي به بذنوب عباده خبيرا"
+     "heard_text": "وتوكل علي الحي الذي لا يموت وسبح بحمده وكفي به بذنوب عباده خبيرا",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -2702,7 +3147,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.41,
-     "heard_text": "الذي خلق السماوات والارض وما بينهما في سبته ايام ثم استوي علي العرش الرحمن فسال به خبيرا"
+     "heard_text": "الذي خلق السماوات والارض وما بينهما في سبته ايام ثم استوي علي العرش الرحمن فسال به خبيرا",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 17,
@@ -2710,7 +3157,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.41,
-     "heard_text": "الذي خلق السماوات والارض وما بينهما في سبته ايام ثم استوي علي العرش الرحمن فسال به خبيرا"
+     "heard_text": "الذي خلق السماوات والارض وما بينهما في سبته ايام ثم استوي علي العرش الرحمن فسال به خبيرا",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -2747,7 +3196,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.12,
-     "heard_text": "واذا قيل لهم اسجدوا للرحمان قالوا ومررحمان انا اسجدوا لما تامرنا وزادهم نفوره"
+     "heard_text": "واذا قيل لهم اسجدوا للرحمان قالوا ومررحمان انا اسجدوا لما تامرنا وزادهم نفوره",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 13,
@@ -2755,7 +3206,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.12,
-     "heard_text": "واذا قيل لهم اسجدوا للرحمان قالوا ومررحمان انا اسجدوا لما تامرنا وزادهم نفوره"
+     "heard_text": "واذا قيل لهم اسجدوا للرحمان قالوا ومررحمان انا اسجدوا لما تامرنا وزادهم نفوره",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -2792,7 +3245,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.09,
-     "heard_text": "تبارك الذي جعل في السما بروجا وجعل فيها سراجا وقمر منيرا"
+     "heard_text": "تبارك الذي جعل في السما بروجا وجعل فيها سراجا وقمر منيرا",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 11,
@@ -2800,7 +3255,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.09,
-     "heard_text": "تبارك الذي جعل في السما بروجا وجعل فيها سراجا وقمر منيرا"
+     "heard_text": "تبارك الذي جعل في السما بروجا وجعل فيها سراجا وقمر منيرا",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -2837,7 +3294,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.78,
-     "heard_text": "وهو الذي جعل الليل والنهار خلفه لمن اراد ان يذكر او اراد شكوره"
+     "heard_text": "وهو الذي جعل الليل والنهار خلفه لمن اراد ان يذكر او اراد شكوره",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 13,
@@ -2845,7 +3304,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.78,
-     "heard_text": "وهو الذي جعل الليل والنهار خلفه لمن اراد ان يذكر او اراد شكورا"
+     "heard_text": "وهو الذي جعل الليل والنهار خلفه لمن اراد ان يذكر او اراد شكورا",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -2882,7 +3343,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": 0.18,
-     "heard_text": "وعباد الرحمن الذين يمشون علي الارض هونا واذا خاطبهم الجاهلون قالوا سلاما"
+     "heard_text": "وعباد الرحمن الذين يمشون علي الارض هونا واذا خاطبهم الجاهلون قالوا سلاما",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 12,
@@ -2890,7 +3353,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": 0.18,
-     "heard_text": "وعباد الرحمن الذين يمشون علي الارض هونا واذا خاقبهم الجاهلون قالوا سلاما"
+     "heard_text": "وعباد الرحمن الذين يمشون علي الارض هونا واذا خاقبهم الجاهلون قالوا سلاما",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -2927,7 +3392,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.22,
-     "heard_text": "والذين يبيتون لربهم سجدا وقياما"
+     "heard_text": "والذين يبيتون لربهم سجدا وقياما",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 5,
@@ -2935,7 +3402,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.22,
-     "heard_text": "والذين يبيتون لربهم سجدا وقياما"
+     "heard_text": "والذين يبيتون لربهم سجدا وقياما",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -2972,7 +3441,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.04,
-     "heard_text": "والذين يقولون رب نصرف عن عذاب جهنم ان عذابها كان غراما"
+     "heard_text": "والذين يقولون رب نصرف عن عذاب جهنم ان عذابها كان غراما",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 11,
@@ -2980,7 +3451,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.04,
-     "heard_text": "والذين يقولون رب نصرف عن عذاب جهنم ان عذابها كان غراما"
+     "heard_text": "والذين يقولون رب نصرف عن عذاب جهنم ان عذابها كان غراما",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -3017,7 +3490,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.6,
-     "heard_text": "انها سات مستقرا ومقاما"
+     "heard_text": "انها سات مستقرا ومقاما",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 4,
@@ -3025,7 +3500,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.6,
-     "heard_text": "انها سات مستقرا ومقاما"
+     "heard_text": "انها سات مستقرا ومقاما",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -3062,7 +3539,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.05,
-     "heard_text": "والذين اذا انفقوا لم يسرفوا ولم يقتروا وكان بين ذلك قواما"
+     "heard_text": "والذين اذا انفقوا لم يسرفوا ولم يقتروا وكان بين ذلك قواما",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 11,
@@ -3070,7 +3549,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.05,
-     "heard_text": "والذين اذا انفقوا لم يسرفوا ولم يقتروا وكان بين ذلك قواما"
+     "heard_text": "والذين اذا انفقوا لم يسرفوا ولم يقتروا وكان بين ذلك قواما",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -3107,7 +3588,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.69,
-     "heard_text": "والذين لا يدعون مع الله اله اخر ولا يقتلون النفس التي حرم الله الا بالحق ولا يزنون ومن يفعل ذلك يلق اثاما"
+     "heard_text": "والذين لا يدعون مع الله اله اخر ولا يقتلون النفس التي حرم الله الا بالحق ولا يزنون ومن يفعل ذلك يلق اثاما",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 22,
@@ -3115,7 +3598,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.69,
-     "heard_text": "والذين لا يدعون مع الله اله اخر ولا يقتلون النفس التي حرم الله الا بالحق ولا يزنون ومن يفعل ذلك يلقي اثاما"
+     "heard_text": "والذين لا يدعون مع الله اله اخر ولا يقتلون النفس التي حرم الله الا بالحق ولا يزنون ومن يفعل ذلك يلقي اثاما",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -3152,7 +3637,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": 0.17,
-     "heard_text": "يضاعف له العذاب يوم القيامه ويخلد فيه مهانا"
+     "heard_text": "يضاعف له العذاب يوم القيامه ويخلد فيه مهانا",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 8,
@@ -3160,7 +3647,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.63,
-     "heard_text": "يضاعف له العذاب يوم القيامه ويخلد فيه مهانا"
+     "heard_text": "يضاعف له العذاب يوم القيامه ويخلد فيه مهانا",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -3197,7 +3686,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.15,
-     "heard_text": "الا من تاب وامن وعمل عمل صالحا فاولئك يبدل الله سيئاتهم حسنات وكان الله غفور الرحيم"
+     "heard_text": "الا من تاب وامن وعمل عمل صالحا فاولئك يبدل الله سيئاتهم حسنات وكان الله غفور الرحيم",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 16,
@@ -3205,7 +3696,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.15,
-     "heard_text": "الا من تاب وامن وعمل عمل صالحا فاولئك يبدل الله سيئاتهم حسنات وكان الله غفورا الرحيم"
+     "heard_text": "الا من تاب وامن وعمل عمل صالحا فاولئك يبدل الله سيئاتهم حسنات وكان الله غفورا الرحيم",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -3242,7 +3735,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.03,
-     "heard_text": "ومن تاب وعمل صالحا فانه يتوب الي الله متاب"
+     "heard_text": "ومن تاب وعمل صالحا فانه يتوب الي الله متاب",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 9,
@@ -3250,7 +3745,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.03,
-     "heard_text": "ومن تاب وعمل صالحا فانه يتوب الي الله متاب"
+     "heard_text": "ومن تاب وعمل صالحا فانه يتوب الي الله متاب",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -3287,7 +3784,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": 0.04,
-     "heard_text": "والذين لا يشهدون الزور واذا مروا باللغوا يمروا كراما"
+     "heard_text": "والذين لا يشهدون الزور واذا مروا باللغوا يمروا كراما",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 9,
@@ -3295,7 +3794,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": 0.04,
-     "heard_text": "والذين لا يشهدون الزور واذا مروا باللغوا يمروا كراما"
+     "heard_text": "والذين لا يشهدون الزور واذا مروا باللغوا يمروا كراما",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -3332,7 +3833,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": 0.05,
-     "heard_text": "والذين اذا ذكروا بايات ربهم لم يخروا عليها سما وعميانا"
+     "heard_text": "والذين اذا ذكروا بايات ربهم لم يخروا عليها سما وعميانا",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 10,
@@ -3340,7 +3843,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": 0.05,
-     "heard_text": "والذين اذا ذكروا بايات ربهم لم يخروا عليها سما وعميانا"
+     "heard_text": "والذين اذا ذكروا بايات ربهم لم يخروا عليها سما وعميانا",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -3377,7 +3882,9 @@
      "diff": -1,
      "chunked": false,
      "tail_gap": -0.47,
-     "heard_text": "والذين يقولون ربنا هبلنا من ازواجنا وذرياتنا قره اعين وجعلنا للمتقين اماما"
+     "heard_text": "والذين يقولون ربنا هبلنا من ازواجنا وذرياتنا قره اعين وجعلنا للمتقين اماما",
+     "verdict": "cleared",
+     "note": "هبلنا heard as هب لنا; ازواجنا وذرياتنا heard as ازوجنا وذريتنا; وجعلنا heard as واجعلنا"
     },
     "64": {
      "heard_words": 12,
@@ -3385,10 +3892,24 @@
      "diff": -1,
      "chunked": false,
      "tail_gap": -0.47,
-     "heard_text": "والذين يقولون ربنا هبلنا من ازواجنا وذرياتنا قره اعين وجعلنا للمتقين اماما"
+     "heard_text": "والذين يقولون ربنا هبلنا من ازواجنا وذرياتنا قره اعين وجعلنا للمتقين اماما",
+     "verdict": "cleared",
+     "note": "هبلنا heard as هب لنا; ازواجنا وذرياتنا heard as ازوجنا وذريتنا; وجعلنا heard as واجعلنا"
     }
    },
-   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately.",
+   "adjudication": {
+    "128": {
+     "verdict": "cleared",
+     "pairs": "هبلنا heard as هب لنا; ازواجنا وذرياتنا heard as ازوجنا وذريتنا; وجعلنا heard as واجعلنا",
+     "basis": "orthographic: every reference word present or accounted for by a split or merge; tail word heard"
+    },
+    "64": {
+     "verdict": "cleared",
+     "pairs": "هبلنا heard as هب لنا; ازواجنا وذرياتنا heard as ازوجنا وذريتنا; وجعلنا heard as واجعلنا",
+     "basis": "orthographic: every reference word present or accounted for by a split or merge; tail word heard"
+    }
+   }
   },
   {
    "file": "025075.mp3",
@@ -3422,7 +3943,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.57,
-     "heard_text": "اولئك يجزون الغرفه بما صبروا ويلقون فيها تحيه وسلامه"
+     "heard_text": "اولئك يجزون الغرفه بما صبروا ويلقون فيها تحيه وسلامه",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 9,
@@ -3430,7 +3953,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.57,
-     "heard_text": "اولئك يجزون الغرفه بما صبروا ويلقون فيها تحيه وسلامه"
+     "heard_text": "اولئك يجزون الغرفه بما صبروا ويلقون فيها تحيه وسلامه",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -3467,7 +3992,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.44,
-     "heard_text": "خالدين فيها حسنت مستقرا ومقامه"
+     "heard_text": "خالدين فيها حسنت مستقرا ومقامه",
+     "verdict": "clean",
+     "note": ""
     },
     "64": {
      "heard_words": 5,
@@ -3475,7 +4002,9 @@
      "diff": 0,
      "chunked": false,
      "tail_gap": -0.44,
-     "heard_text": "خالدين فيها حسنت مستقرا ومقامه"
+     "heard_text": "خالدين فيها حسنت مستقرا ومقامه",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
@@ -3512,7 +4041,9 @@
      "diff": 1,
      "chunked": false,
      "tail_gap": -0.22,
-     "heard_text": "خل ما يعبا بكم ربي لو لا دعاكم فقد كذبتم فسوف يكون لزاما"
+     "heard_text": "خل ما يعبا بكم ربي لو لا دعاكم فقد كذبتم فسوف يكون لزاما",
+     "verdict": "cleared",
+     "note": "خل heard as قل; يعبا heard as يعبؤا; لو لا دعاكم heard as لولا دعاؤكم"
     },
     "64": {
      "heard_words": 13,
@@ -3520,10 +4051,24 @@
      "diff": 1,
      "chunked": false,
      "tail_gap": -0.22,
-     "heard_text": "قل ما يعبا بكم ربي لو لا دعاكم فقد كذبتم فسوف يكون لزام"
+     "heard_text": "قل ما يعبا بكم ربي لو لا دعاكم فقد كذبتم فسوف يكون لزام",
+     "verdict": "cleared",
+     "note": "يعبا heard as يعبؤا; لو لا دعاكم heard as لولا دعاؤكم; لزام heard as لزاما"
     }
    },
-   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately."
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately.",
+   "adjudication": {
+    "128": {
+     "verdict": "cleared",
+     "pairs": "خل heard as قل; يعبا heard as يعبؤا; لو لا دعاكم heard as لولا دعاؤكم",
+     "basis": "orthographic: every reference word present or accounted for by a split or merge; tail word heard"
+    },
+    "64": {
+     "verdict": "cleared",
+     "pairs": "يعبا heard as يعبؤا; لو لا دعاكم heard as لولا دعاؤكم; لزام heard as لزاما",
+     "basis": "orthographic: every reference word present or accounted for by a split or merge; tail word heard"
+    }
+   }
   }
  ],
  "read_editions": {
