@@ -1891,7 +1891,7 @@ Read this before writing a table.
     level or a per-token measurement, or an owner message id - and on today's tree it fails 0 of 3212 cleared
     row-editions: 2639 cite in the note, 573 in a field.
 
-196. A DUPLICATED PHRASE IN A TAIL WINDOW IS EVIDENCE ABOUT THE WINDOW BEFORE IT IS EVIDENCE ABOUT THE RECITATION.
+200. A DUPLICATED PHRASE IN A TAIL WINDOW IS EVIDENCE ABOUT THE WINDOW BEFORE IT IS EVIDENCE ABOUT THE RECITATION.
     (main, 2026-12-08, after 006044[64].) The tail read of 006044[64] covered 28.78 s of a 30.2 s file, the least room
     any row in this build gives, and it transcribed "بغته اخذناهم بغته" twice. A single pass over the whole file hears it
     once. The duplicate was the stitcher's overlap logic doubling a phrase at the seam, not something the reciter did, and
@@ -1911,6 +1911,18 @@ Read this before writing a table.
     manufactures findings three times in one night is a window to check before a row is written, and that is what the rule
     above now requires.
 
+201. A WINDOW MUST BE BOUNDED BY THE FILE IT DESCRIBES AT BOTH ENDS, AND ANCHORED ON SPEECH. (main, 2026-12-08, on 011056.) A
+    measurement that runs past the end of its audio is measuring the next file, and it looks exactly like a measurement of this one;
+    so is a measurement that starts before the file does, and so is one anchored on a token that sits in silence. 011056 is the third
+    variant of the same defect in one night, after a window at the start of a file and a search that clamps at its own anchor. The
+    window 752.69 to 774.06 in master time was 8.37 to 29.74 s of a 29.740 s file: its end was the file's end, and its start was a
+    phantom token inside an interior silence, so 21 s of it was the ayah's own second half at speech level and its 74 per cent voiced
+    frames were the ayah. Against a control taken on a word's decay edge that read as 4.1x the control level. Check every window
+    against the file's duration and its last speech island before believing any level, voicing or tail figure. And a reader that emits
+    words on room tone is emitting its own words: on this file's final second, at a median -66.2 dBFS with no frame above -55 dBFS,
+    this reader returns the station ident, which is where the stored last token on both editions came from. A token with no audio
+    behind it is never evidence of content.
+
     A CORRECTION, TWICE OVER (main, 2026-12-08, same night). It was reported that the ident template «اشتركوا في القناة» was absent
     from all 25 measured tails and that the hypothesis was dead, and then that 011056's 21.37 s tail was a content defect because 74 per
     cent of it is voiced. Both readings needed the audio read whole. The span 744.32 to 774.06 of part 25, read whole in both editions,
@@ -1922,86 +1934,3 @@ Read this before writing a table.
     the AUDIO carries, checked against level, never from the last token the read happened to emit; a token sitting inside digital silence
     is a phantom and no boundary question may be built on it. The 64 edition's count of 24 is corrected to 18 on the same pass, the six
     extra tokens being a repeated station line hallucinated past the ayah's last word.
-    A CORRECTION TO THE TEMPLATE READING (main, 2026-12-08, same night). It was reported that the ident template «اشتركوا في
-    القناة» was absent from all 25 measured tails and that the hypothesis was dead. Half of that stands and half does not.
-    Absent from those 25 tails: true. But 011056[64]'s stored window read ends on "القناه", the template word, in one edition
-    and on "بسيطه" in the other, and the tail of that file was then measured: 21.37 s from 752.69 s, 74 per cent of frames
-    voiced, a 3.85 s continuous voiced run, rms 0.0484 against a control of 0.0117 (4.1x), harmonicity 0.883. So there is
-    voiced harmonic speech after the ayah's last stored word and the tail is a content defect whichever word the recogniser
-    chose - but that window transcribes as the ayah's own text, not the ident, so the ident is unconfirmed in the audio and
-    the template is neither established nor excluded. The state to carry: absent from the 25 tails measured, present as a
-    stored window read in one edition, and the tail voicing measured at 4.1x the control level.
-200. THE BASELINE RATCHETS DOWN, AND LOWERING IT IS THE WORK. (main, 2026-12-08, for exits 38, 39, 40, 47, 48 and
-    49, and named in tools/baselines.json as the rule the file keeps.) A baseline is a count as of the commit it
-    names, and the gate fails only when a count EXCEEDS it, never when it equals it, so a check passes on the day it
-    is born. That alone would make every baseline a ceiling somebody raised once and forgot. The ratchet is the other
-    half: every time a lane closes rows under a baselined code, the baseline drops in that same commit and the commit
-    names the rows it closed. Raising a baseline needs a stated reason inside the entry, so a reviewer meets the
-    justification beside the number rather than in a message nobody will read again. Exit 44 enforces the shape on
-    every run - a count, the commit it was set in, a history, and no rise without its reason - and exit 45 makes a
-    baseline unsafe to fake from the other side, because a baselined block that stops running would otherwise look
-    exactly like one that found nothing. The working numbers tonight, with every step in the file: 20 at 24 units
-    (unsettled, named as an open question where it lives), 38 at 25, 39 at 686, 40 at 308, 42 at 0, 47 from 478 to
-    391 to 390 to 387, 48 at 161, 49 at 0.
-
-201. A CLEARANCE THAT EXPLAINS A DISCREPANCY FROM THE EDGES OF THE ARTEFACT RATHER THAN FROM THE THING THAT PRODUCED
-    IT CAN NEVER FAIL. (main, 2026-12-08, on Minshawi's 87 files, Khosht's ten voiced-cut rows and the stitcher's
-    window edge.) Three cases in one night, and they are one defect. 87 files were cleared as "split or fused" by a
-    rule that reads the file's own boundaries: the audio starts late or ends early relative to the plan, so the count
-    deficit is explained as a cut at a word edge. Khosht's ten rows were cleared the same way, from a voiced cut at
-    the head. And the tail duplicate on 006044[64] was explained by the stitcher's overlap at the window seam. In all
-    three the explanation is derived from the artefact's edge, and the artefact's edge is exactly what the
-    discrepancy is about, so there is no observation left that could contradict the clearance: it is true by
-    construction and can never fail. A rule that cannot fail is not a check, it is a verdict with a reason attached.
-    The fix is to the rule, not to the row: a clearance must be measured on the stretch that produced the
-    discrepancy, and where that measurement does not exist the row says so. Exit 48 counts the population rather
-    than trusting it - 161 row-editions over 87 files cleared by an edge rule with no measurement named anywhere in
-    the note, kept on a line of their own and apart from the 12137 positively-verdicted row-editions that carry no
-    non-recitation screen at all. The first number is a queue of rules to replace; the second is a gap in the
-    screening, and one number for both would hide whichever is larger.
-
-202. THE IDENT CLAIM IS WITHDRAWN, AND THE WAY IT FAILED IS THE FINDING. (main, 2026-12-08.) In the owner's words:
-    the ident claim rested on tail reads, tail audio lies outside the cut, the published files were then measured at
-    four offsets and contain no instance, and the claim is withdrawn. What happened, in order: two files were read
-    by their tails and the tail text carried a phrase that is not the ayah; the phrase was taken as an ident emitted
-    by the source; and it was on the wrong side of the cut, so it was never in the published audio at all. The
-    published files were then measured rather than argued with - 003026.mp3 and 003119.mp3 are single commits
-    (128k bb1e3ed, 64k d1a1247) and were never re-cut, and four whisper passes at 0.0, 0.4, 0.8 and 1.2 s offsets
-    transcribe the whole ayah at 98 to 100 per cent coverage with no ident in either file; 003026 at 16.9 to 18.5 s
-    is rms 0.0004, which is silence. So no ident code, no template, no negative control and no threshold was built,
-    and none is to be built: a matcher fitted to a phrase that does not exist would have been a measurement of the
-    author's belief. The tail is not evidence about the published file, and a read that starts before the cut is
-    measuring the master, not the artefact. Two questions survive the retraction because they were never about the
-    tail: whether 003027[64] and 031020[128] begin with the ident, which is a head measurement, and whether idents
-    sit at part joins at all - 68 parts make 67 joins, and the question is how many of those joins carry the ident
-    and how many carry any non-recitation audio whatsoever. "Non-recitation" remains the correct name for the class.
-    What closed it, found while answering the head question: the phrase was found again on a silent window of
-    031020[128] at rms 0.0001 and disappeared when the window moved into audio, so the tail reads that produced
-    the claim were reading silence. Neither file begins with the ident either: 003027[64] opens on its own
-    ayah's first word over the first 2.5 s (تولج ال, against a reference that opens تولج اليل في النهار) and
-    031020[128] opens on ألم تروا, the first two words of 31:20. The thread is closed at both ends - nothing
-    published carries the ident and nothing ever did - and rule 203 is what the mechanism generalises to.
-203. A READ THAT CAN RUN PAST THE END OF ITS AUDIO MUST PRINT THE WINDOW'S OWN LEVEL BESIDE ITS TRANSCRIPTION. (main,
-    2026-12-08, from the ident thread, and the mirror of exit 48.) A recogniser asked to transcribe silence does not
-    return nothing. It returns a sentence. On 031020[128] the first 1.0 s of the published file measures rms 0.0001
-    and a read of exactly that window returns «اشتركوا في القناة» whole; move the same window 0.3 s into the audio,
-    where the level is 0.0215, and it returns nothing, and at 0.6 s it returns ألم, the ayah's own first word. The
-    same instrument on 003027[64] invents different words on its quiet windows - "توقف" at rms 0.0122 and "شكرا لكم"
-    at rms 0.0243 - which is what makes it a mechanism rather than a phrase: the model fills quiet with speech and
-    the words it chooses are not stable. So a transcription is evidence only where the window carries a level, and a
-    read that can run past the end of its audio - a tail read, a padded window, a window that outlives the cut - must
-    print that level beside what it heard. Without the level the sentence is indistinguishable from a finding, and it
-    cannot be contradicted by anything in the record, which is the same defect as exit 48 with the sign reversed:
-    exit 48 counts a clearance that can never fail, and this is a finding that can never be false. Both come from one
-    place - a measurement that does not carry the information needed to contradict it. Caveats that travel with the
-    mechanism: one model and one config (small, int8, four threads, vad_filter off, condition_on_previous_text off),
-    one pass per window, three windows per file, the phrase on one probe in six. It is a mechanism demonstrated and
-    not a rate measured, and if it is a rate it is a rate on silence, which is the only place it matters. The rate is
-    the non-recitation lane's calibration, not a new search.
-    One pointer, so the two entries are read as answering different questions. The correction above closes the
-    template question with the same mechanism rule 203 records: the span read whole carries the ayah 18 tokens
-    once and then 1.2 s of silence, and the stored «القناه» / «بسيطه» token sits at 8.37 s inside a 0.82 s
-    digital silence where nothing is spoken, so it is a hallucinated word and not a heard one, and the ident is
-    absent from that audio as it is from every other. What this rule withdraws is the claim that the published
-    files carry the ident; what the correction supplies is the mechanism that produced the claim. No matcher, no
-    template cut, no threshold, and nothing left to search for.
