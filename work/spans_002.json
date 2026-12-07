@@ -13917,7 +13917,35 @@
      "first_heard": "هل",
      "first_expected": "هل",
      "last_heard": "الامور",
-     "last_expected": "الامور"
+     "last_expected": "الامور",
+     "tail_measurement": {
+      "span_s": null,
+      "tail_window_s": null,
+      "f0_median_hz": null,
+      "f0_sd_hz": null,
+      "flatness_median": null,
+      "voiced_frac": null,
+      "control_f0_median_hz": null,
+      "control_f0_sd_hz": null,
+      "control_window_s": null,
+      "instrument": "f0 by autocorrelation and spectral flatness per 100 ms frame (50 ms hop) over the tail span, and the same over a same-file speech control; calibrated on synthetic input (pure tone sd 0.00, vibrato 1.13, white noise unvoiced)",
+      "master": null
+     },
+     "tail_correlation": {
+      "peak_cc": 0.348,
+      "matched_at_s": 390.78,
+      "search_window_s": 79.19,
+      "instrument": "normalised cross-correlation of the tail against the part before it (fftconvolve, valid lags, window-energy normalised); calibrated on a sample-exact splice in real audio (1.000 at the pasted offset) against unrelated audio (0.104)",
+      "finding": "duplicate candidate, not disposed"
+     },
+     "tail_transcription": {
+      "text": "أمور",
+      "tokens": 1,
+      "ayah_token_fraction": 0.0,
+      "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
+     },
+     "tail_direction": "undetermined",
+     "tail_direction_note": "undetermined: the tail transcription could not be placed against the reference, or the row records no last stored token"
     },
     "64": {
      "chunked": false,
@@ -13928,7 +13956,41 @@
      "verdict": "clean",
      "note": "",
      "instrument": "readcheck.read_file (tools/ main, whole-file pass; tokens from the full transcript)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "tail_measurement": {
+      "span_s": 1.86,
+      "tail_window_s": [
+       443.955,
+       445.815
+      ],
+      "f0_median_hz": 216.22,
+      "f0_sd_hz": 7.27,
+      "flatness_median": 0.0008,
+      "voiced_frac": 0.528,
+      "control_f0_median_hz": 216.22,
+      "control_f0_sd_hz": 17.24,
+      "control_window_s": [
+       438.955,
+       442.955
+      ],
+      "instrument": "f0 by autocorrelation and spectral flatness per 100 ms frame (50 ms hop) over the tail span, and the same over a same-file speech control; calibrated on synthetic input (pure tone sd 0.00, vibrato 1.13, white noise unvoiced)",
+      "master": "/tmp/minshawi-parts/11483195.mp3"
+     },
+     "tail_correlation": {
+      "peak_cc": 0.348,
+      "matched_at_s": 390.78,
+      "search_window_s": 79.19,
+      "instrument": "normalised cross-correlation of the tail against the part before it (fftconvolve, valid lags, window-energy normalised); calibrated on a sample-exact splice in real audio (1.000 at the pasted offset) against unrelated audio (0.104)",
+      "finding": "duplicate candidate, not disposed"
+     },
+     "tail_transcription": {
+      "text": "أمور",
+      "tokens": 1,
+      "ayah_token_fraction": 0.0,
+      "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
+     },
+     "tail_direction": "undetermined",
+     "tail_direction_note": "undetermined: the tail transcription could not be placed against the reference, or the row records no last stored token"
     }
    },
    "master": "11483195"
