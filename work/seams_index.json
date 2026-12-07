@@ -1,0 +1,108 @@
+{
+ "instrument": "seam continuity screen, threshold -40 dBFS, frame 20 ms, minimum run 100 ms on each side",
+ "rule": "flagged when the tail voiced run of file N is at least 100 ms and the head voiced run of file N+1 is at least 100 ms",
+ "parts": {
+  "60": {
+   "seams_per_edition": 173,
+   "seam_readings": 346,
+   "flagged": 0,
+   "max_tail_run_ms": 0,
+   "max_head_run_ms": 0,
+   "closest": "054040|054041",
+   "closest_edition": "128"
+  },
+  "61": {
+   "seams_per_edition": 144,
+   "seam_readings": 288,
+   "flagged": 0,
+   "max_tail_run_ms": 0,
+   "max_head_run_ms": 0,
+   "closest": "055059|055060",
+   "closest_edition": "64"
+  },
+  "62": {
+   "seams_per_edition": 52,
+   "seam_readings": 104,
+   "flagged": 0,
+   "max_tail_run_ms": 0,
+   "max_head_run_ms": 0,
+   "closest": "059014|059015",
+   "closest_edition": "128"
+  },
+  "63": {
+   "seams_per_edition": 71,
+   "seam_readings": 142,
+   "flagged": 0,
+   "max_tail_run_ms": 0,
+   "max_head_run_ms": 0,
+   "closest": "064015|064016",
+   "closest_edition": "64"
+  },
+  "64": {
+   "seams_per_edition": 108,
+   "seam_readings": 216,
+   "flagged": 0,
+   "max_tail_run_ms": 0,
+   "max_head_run_ms": 0,
+   "closest": "065009|065010",
+   "closest_edition": "64"
+  },
+  "65": {
+   "seams_per_edition": 174,
+   "seam_readings": 348,
+   "flagged": 0,
+   "max_tail_run_ms": 0,
+   "max_head_run_ms": 0,
+   "closest": "072007|072008",
+   "closest_edition": "64"
+  },
+  "66": {
+   "seams_per_edition": 222,
+   "seam_readings": 444,
+   "flagged": 0,
+   "max_tail_run_ms": 0,
+   "max_head_run_ms": 0,
+   "closest": "074018|074019",
+   "closest_edition": "128"
+  },
+  "67": {
+   "seams_per_edition": 289,
+   "seam_readings": 578,
+   "flagged": 0,
+   "max_tail_run_ms": 0,
+   "max_head_run_ms": 0,
+   "closest": "082018|082019",
+   "closest_edition": "128"
+  },
+  "68": {
+   "seams_per_edition": 268,
+   "seam_readings": 536,
+   "flagged": 0,
+   "max_tail_run_ms": 0,
+   "max_head_run_ms": 0,
+   "closest": "091010|091011",
+   "closest_edition": "128"
+  }
+ },
+ "master_side_check": {
+  "61": {
+   "boundaries": 144,
+   "at_or_below_threshold": 144,
+   "flagged": 0
+  },
+  "68": {
+   "boundaries": 268,
+   "at_or_below_threshold": 268,
+   "flagged": 0
+  },
+  "note": "the masters for the other parts are not on this box, so their boundaries are screened on the files only"
+ },
+ "total_seam_readings": 3002,
+ "watch_row": {
+  "seam": "055059|055060",
+  "edition": "both",
+  "n_last_frame_db": -40.7,
+  "m_first_frame_db": -51.5,
+  "note": "named as the watch row, not left as a near miss: it is the closest seam in the sweep to the threshold and the first one a threshold change would move"
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "instrument": "the same screen applied to seams of known shape, so the record shows the screen fires",
+ "real_control": {
+  "case": "Mansour 011109|011110, the seam the owner caught by ear",
+  "n_tail_run_ms": 1860,
+  "n_last_frame_db": -33.1,
+  "m_head_run_ms": 820,
+  "m_first_frame_db": -39.5,
+  "flagged": true
+ },
+ "synthetic_controls_on_our_own_encode": {
+  "source": "056001.mp3, 128k, 4.535 s",
+  "ends_mid_sound": {
+   "how": "truncated to 55 per cent of its length, so the file stops inside the speech",
+   "tail_run_ms": 280,
+   "last_frame_db": -34.1,
+   "flagged": true
+  },
+  "starts_mid_sound": {
+   "how": "head trimmed by 0.8, 1.2 and 1.8 s, so the file opens inside the speech",
+   "head_run_ms": [
+    680,
+    280,
+    240
+   ],
+   "first_frame_db": [
+    -24.2,
+    -29.9,
+    -25.4
+   ],
+   "flagged": true
+  },
+  "note": "the 0.30 s head trim is the one case that does not fire, because that file opens with about 0.4 s of silence and 0.30 s still lands in it"
+ }
+}
