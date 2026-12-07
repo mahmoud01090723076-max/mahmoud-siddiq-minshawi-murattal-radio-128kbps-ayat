@@ -308,21 +308,57 @@
      "last_expected": "الابصر"
     },
     "64": {
-     "n": 31,
-     "expected": 40,
-     "diff": -9,
+     "heard_words": 33,
+     "expected_tokens": 40,
+     "diff": -7,
      "chunked": false,
-     "tail_gap": -0.72,
-     "dur": 67.165,
-     "last_word_end": 67.0,
-     "verdict": "cleared",
-     "note": "059002.mp3 at 64k: whole-file count 31 against 40 expected, -9; 128k repeats 'فاتاهم الله من حيث لم يحتسبوا'; the 64k whole-file pass drops the clause 'ما ظننتم ان يخرجوا وظنوا انهم مانعتهم حصونهم من الله' that the 128k pass hears in the same cut, so the words are in the audio and only the 64k whole-file pass lost them. First heard 'هو' against 'هو', last heard 'الابصار' against 'الابصر', last speech 66.28 s of 67.17 s.",
-     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list) + whole-file pass; no row here reaches the cap",
-     "transcript": "whole-file",
+     "counted": "whole",
+     "tail_gap": 0.16,
      "first_heard": "هو",
-     "first_expected": "هو",
      "last_heard": "الابصار",
-     "last_expected": "الابصر"
+     "first_expected": "هو",
+     "last_expected": "الابصار",
+     "dur_s": 67.165,
+     "last_word_end_s": 66.12,
+     "instrument": "exit-20 re-read: tools/readcheck.py read_file (faster-whisper 1.2.1, ctranslate2 4.9.2, model Systran/faster-whisper-small int8 cpu, cpu_threads 4 pinned in tools/asrblock.py, language ar, vad_filter False); whole-file pass with the tail test and the count guard, windowed and then chunked when either trips",
+     "transcript": "whole-file",
+     "verdict": "cleared",
+     "tokens": [
+      "هو",
+      "الذي",
+      "اخرج",
+      "الذين",
+      "كفروا",
+      "من",
+      "اهل",
+      "الكتاب",
+      "من",
+      "ديارهم",
+      "لاول",
+      "الحش",
+      "من",
+      "الله",
+      "فاتاهم",
+      "الله",
+      "من",
+      "حيث",
+      "لم",
+      "يحتسبوا",
+      "وقذف",
+      "في",
+      "قلوبهم",
+      "الرعب",
+      "يخربون",
+      "بيوتهم",
+      "بايديهم",
+      "وايدي",
+      "المؤمنين",
+      "فاعتبروا",
+      "يا",
+      "اولي",
+      "الابصار"
+     ],
+     "note": "exit-20 re-read: 33 heard against 40 reference tokens (the row carried 31). Both long passes agree on the short count - whole-file 33 and a 30 s windowed pass 33 - and both stop after the run \"ما ظننتم أن يخرجوا وظنوا أنهم مانعتهم حصونهم من الله\", which the reference has: the long-window reader drops it. A narrow window over that stretch hears 12-26 s أول الحش ما ظننتم أن يخرجوا وظنوا أنهم; 26-40 s اما نعتهم حسونهم من الله فأتاهم الله من حيث لم يحتسبوا. Duration 67.165 s equals the plan span to 0.001 s, first word \"هو\" and last word \"الابصار\" are the ayah's own, so the audio holds the ayah and the shortfall is the reader."
     }
    },
    "part": 62,
@@ -1784,5 +1820,49 @@
  "master_refs": {
   "62": "11483228"
  },
- "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured."
+ "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured.",
+ "read_by_edition": {
+  "128": {
+   "edition": "128",
+   "files_read": 25,
+   "clean": 12,
+   "flagged": [
+    "059002.mp3",
+    "059003.mp3",
+    "059006.mp3",
+    "059008.mp3",
+    "059011.mp3",
+    "059012.mp3",
+    "059015.mp3",
+    "059016.mp3",
+    "059018.mp3",
+    "059020.mp3",
+    "059022.mp3",
+    "059023.mp3",
+    "059024.mp3"
+   ],
+   "chunked": 0,
+   "_derived": "recomputed from the rows by tools/spanwrite.py"
+  },
+  "64": {
+   "edition": "64",
+   "files_read": 25,
+   "clean": 14,
+   "flagged": [
+    "059002.mp3",
+    "059003.mp3",
+    "059006.mp3",
+    "059008.mp3",
+    "059011.mp3",
+    "059012.mp3",
+    "059015.mp3",
+    "059018.mp3",
+    "059020.mp3",
+    "059023.mp3",
+    "059024.mp3"
+   ],
+   "chunked": 0,
+   "_derived": "recomputed from the rows by tools/spanwrite.py"
+  }
+ }
 }
