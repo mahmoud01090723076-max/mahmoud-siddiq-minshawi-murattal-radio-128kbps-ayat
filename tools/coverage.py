@@ -205,6 +205,27 @@ def gate(repo):
         for k, ed, got, want in bad_hash[:20]:
             print('   %s [%s] file has %s, row records %s' % (k, ed, got, want))
         rc = rc or 8
+    # a block that records the other edition's bitrate is a contradiction on its face: the copied-block
+    # fault wrote the 128k measurement into the 64 block, and no audio is needed to see it
+    br_bad = []
+    for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+        d = json.load(open(tbl))
+        for r in d.get('files') or []:
+            b = r.get('read_counts') or r.get('read') or {}
+            for ed, want in (('128', '128000'), ('64', '64000')):
+                blk = b.get(ed)
+                if not isinstance(blk, dict):
+                    continue
+                got = blk.get('br') or blk.get('bit_rate') or blk.get('audio_bit_rate')
+                if got is None:
+                    continue
+                if str(got) != want:
+                    br_bad.append((r['file'], ed, str(got), want))
+    if br_bad:
+        print('GATE FAIL %d block(s) record a bitrate that belongs to the other edition:' % len(br_bad))
+        for k, ed, got, want in br_bad[:20]:
+            print('   %s [%s] records br %s, the edition is %s' % (k, ed, got, want))
+        rc = rc or 10
     # a classification field that contradicts a positive verdict fails the row: the waiver lived in a
     # different field from the verdict, so the verdict check never saw it
     NEG = NEG_WORDS
