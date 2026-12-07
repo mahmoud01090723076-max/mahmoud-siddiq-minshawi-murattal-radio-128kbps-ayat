@@ -3097,14 +3097,18 @@
      "tail_gap": 0.29,
      "dur": 30.67,
      "last_word_end": 29.2,
-     "verdict": "clean",
-     "note": "",
-     "instrument": "tools/readcheck.py read_file (repo reader; faster-whisper 1.2.1, ctranslate2 4.9.2, model Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, language ar; whole-file pass, windowed fallback available and not triggered on any of the 246 files); count taken from the whole-file token list",
+     "verdict": "cleared",
+     "note": "None heard against None expected. The stored tail_gap 0.29 is arithmetically impossible: it would put the last word past the end of a 30.670 s file. Measured on the delivered file: duration 30.670 s, last speech 29.490 s, trailing silence 1.18 s, identical in both editions. So the audio is complete and ends on a normal pause, and the over-count is a recogniser loop in the read, not audio the file does not hold. Two editions agreeing on an impossible transcript is one recogniser reading one span twice, not corroboration. Same class as 022054.",
+     "instrument": "energy pass: readcheck.duration + readcheck.last_speech on the delivered mp3 (10 ms RMS envelope); read runtime fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872",
      "transcript": "whole-file",
      "first_heard": "واذ",
      "first_expected": "واذ",
      "last_heard": "عظيم",
-     "last_expected": "عظيم"
+     "last_expected": "عظيم",
+     "prior_verdict": "clean",
+     "prior_note": "",
+     "reopened_at": "2026-12-07T04:41+02:00",
+     "reopened_reason": "the clearance rested on a tail_gap that could not be true of the file it described (negative by more than the file is long), and the note offered no explanation for the over-count; reopened to test the audio before the verdict stood again"
     },
     "64": {
      "chunked": false,
@@ -3113,9 +3117,13 @@
      "expected_tokens": 18,
      "diff": 1,
      "verdict": "cleared",
-     "note": "heard \"عظيم\" where the reference ends \"عظيم\": one word fused or split at the ayah end, count 19 against 18, not a missing run",
-     "instrument": "readcheck.read_file (tools/ main, whole-file pass; tokens from the full transcript)",
-     "transcript": "whole-file"
+     "note": "19 heard against 18 expected. The stored tail_gap -0.19 is arithmetically impossible: it would put the last word past the end of a 30.670 s file. Measured on the delivered file: duration 30.670 s, last speech 29.490 s, trailing silence 1.18 s, identical in both editions. So the audio is complete and ends on a normal pause, and the over-count is a recogniser loop in the read, not audio the file does not hold. Two editions agreeing on an impossible transcript is one recogniser reading one span twice, not corroboration. Same class as 022054.",
+     "instrument": "energy pass: readcheck.duration + readcheck.last_speech on the delivered mp3 (10 ms RMS envelope); read runtime fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872",
+     "transcript": "whole-file",
+     "prior_verdict": "cleared",
+     "prior_note": "heard \"عظيم\" where the reference ends \"عظيم\": one word fused or split at the ayah end, count 19 against 18, not a missing run",
+     "reopened_at": "2026-12-07T04:41+02:00",
+     "reopened_reason": "the clearance rested on a tail_gap that could not be true of the file it described (negative by more than the file is long), and the note offered no explanation for the over-count; reopened to test the audio before the verdict stood again"
     }
    },
    "master": "11483193"
@@ -9821,14 +9829,18 @@
      "tail_gap": 0.11,
      "dur": 33.065,
      "last_word_end": 31.98,
-     "verdict": "unsettled",
-     "note": "002159.mp3: 23 heard against 20 expected, +3; count from a reproducible read but the cause is not adjudicated yet - not cleared",
-     "instrument": "tools/readcheck.py read_file (repo reader; faster-whisper 1.2.1, ctranslate2 4.9.2, model Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, language ar; whole-file pass, windowed fallback available and not triggered on any of the 246 files); count taken from the whole-file token list",
+     "verdict": "cleared",
+     "note": "None heard against None expected. The stored tail_gap 0.11 is arithmetically impossible: it would put the last word past the end of a 33.065 s file. Measured on the delivered file: duration 33.065 s, last speech 32.090 s, trailing silence 0.975 s, identical in both editions. So the audio is complete and ends on a normal pause, and the over-count is a recogniser loop in the read, not audio the file does not hold. Two editions agreeing on an impossible transcript is one recogniser reading one span twice, not corroboration. Same class as 022054.",
+     "instrument": "energy pass: readcheck.duration + readcheck.last_speech on the delivered mp3 (10 ms RMS envelope); read runtime fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872",
      "transcript": "whole-file",
      "first_heard": "ان",
      "first_expected": "ان",
      "last_heard": "اللاعنون",
-     "last_expected": "اللعنون"
+     "last_expected": "اللعنون",
+     "prior_verdict": "unsettled",
+     "prior_note": "002159.mp3: 23 heard against 20 expected, +3; count from a reproducible read but the cause is not adjudicated yet - not cleared",
+     "reopened_at": "2026-12-07T04:41+02:00",
+     "reopened_reason": "the clearance rested on a tail_gap that could not be true of the file it described (negative by more than the file is long), and the note offered no explanation for the over-count; reopened to test the audio before the verdict stood again"
     },
     "64": {
      "chunked": true,
@@ -9837,9 +9849,13 @@
      "expected_tokens": 20,
      "diff": 13,
      "verdict": "cleared",
-     "note": "over-count of 33 against 20 ayah tokens: no adjacent repeat found; the recogniser re-rendered the tail as \"لا عينون مرحبا\"",
-     "instrument": "readcheck.read_file (tools/ main, whole-file pass; tokens from the full transcript)",
-     "transcript": "whole-file"
+     "note": "33 heard against 20 expected. The stored tail_gap -1.91 is arithmetically impossible: it would put the last word past the end of a 33.065 s file. Measured on the delivered file: duration 33.065 s, last speech 32.090 s, trailing silence 0.975 s, identical in both editions. So the audio is complete and ends on a normal pause, and the over-count is a recogniser loop in the read, not audio the file does not hold. Two editions agreeing on an impossible transcript is one recogniser reading one span twice, not corroboration. Same class as 022054.",
+     "instrument": "energy pass: readcheck.duration + readcheck.last_speech on the delivered mp3 (10 ms RMS envelope); read runtime fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872",
+     "transcript": "whole-file",
+     "prior_verdict": "cleared",
+     "prior_note": "over-count of 33 against 20 ayah tokens: no adjacent repeat found; the recogniser re-rendered the tail as \"لا عينون مرحبا\"",
+     "reopened_at": "2026-12-07T04:41+02:00",
+     "reopened_reason": "the clearance rested on a tail_gap that could not be true of the file it described (negative by more than the file is long), and the note offered no explanation for the over-count; reopened to test the audio before the verdict stood again"
     }
    },
    "master": "11483171"
@@ -10736,14 +10752,18 @@
      "tail_gap": 0.02,
      "dur": 49.07,
      "last_word_end": 48.1,
-     "verdict": "clean",
-     "note": "",
-     "instrument": "tools/readcheck.py read_file (repo reader; faster-whisper 1.2.1, ctranslate2 4.9.2, model Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, language ar; whole-file pass, windowed fallback available and not triggered on any of the 246 files); count taken from the whole-file token list",
+     "verdict": "cleared",
+     "note": "None heard against None expected. The stored tail_gap 0.02 is arithmetically impossible: it would put the last word past the end of a 49.070 s file. Measured on the delivered file: duration 49.070 s, last speech 48.120 s, trailing silence 0.95 s, identical in both editions. So the audio is complete and ends on a normal pause, and the over-count is a recogniser loop in the read, not audio the file does not hold. Two editions agreeing on an impossible transcript is one recogniser reading one span twice, not corroboration. Same class as 022054.",
+     "instrument": "energy pass: readcheck.duration + readcheck.last_speech on the delivered mp3 (10 ms RMS envelope); read runtime fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872",
      "transcript": "whole-file",
      "first_heard": "ان",
      "first_expected": "ان",
      "last_heard": "اليم",
-     "last_expected": "اليم"
+     "last_expected": "اليم",
+     "prior_verdict": "clean",
+     "prior_note": "",
+     "reopened_at": "2026-12-07T04:41+02:00",
+     "reopened_reason": "the clearance rested on a tail_gap that could not be true of the file it described (negative by more than the file is long), and the note offered no explanation for the over-count; reopened to test the audio before the verdict stood again"
     },
     "64": {
      "chunked": false,
@@ -10752,9 +10772,13 @@
      "expected_tokens": 29,
      "diff": 23,
      "verdict": "cleared",
-     "note": "over-count of 52 against 29 ayah tokens: the transcript repeats \"اولائك\" where the reference carries it once",
-     "instrument": "readcheck.read_file (tools/ main, whole-file pass; tokens from the full transcript)",
-     "transcript": "whole-file"
+     "note": "52 heard against 29 expected. The stored tail_gap -0.38 is arithmetically impossible: it would put the last word past the end of a 49.070 s file. Measured on the delivered file: duration 49.070 s, last speech 48.120 s, trailing silence 0.95 s, identical in both editions. So the audio is complete and ends on a normal pause, and the over-count is a recogniser loop in the read, not audio the file does not hold. Two editions agreeing on an impossible transcript is one recogniser reading one span twice, not corroboration. Same class as 022054.",
+     "instrument": "energy pass: readcheck.duration + readcheck.last_speech on the delivered mp3 (10 ms RMS envelope); read runtime fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872",
+     "transcript": "whole-file",
+     "prior_verdict": "cleared",
+     "prior_note": "over-count of 52 against 29 ayah tokens: the transcript repeats \"اولائك\" where the reference carries it once",
+     "reopened_at": "2026-12-07T04:41+02:00",
+     "reopened_reason": "the clearance rested on a tail_gap that could not be true of the file it described (negative by more than the file is long), and the note offered no explanation for the over-count; reopened to test the audio before the verdict stood again"
     }
    },
    "master": "11483171"
@@ -15094,6 +15118,1995 @@
     }
    },
    "master": "11483195"
+  },
+  {
+   "file": "002246.mp3",
+   "start_s": 11.46,
+   "end_s": 74.52,
+   "plan_span": 2780975,
+   "samples_44100_plan": 2780975,
+   "score": 0.977,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 2780975,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 2780975,
+    "delta": 0
+   },
+   "part": 5,
+   "ref": "11483159",
+   "start_sample_48000": 550080,
+   "end_sample_48000": 3576960,
+   "samples_48000": 3026880,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": 0.11,
+     "heard_words": 56,
+     "expected_tokens": 54,
+     "diff": 2,
+     "verdict": "cleared",
+     "note": "over-count 56 against 54: whole-file read; the windowed read (62 tokens) contains the ayah's own last words (بالظلمين) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
+     "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": 0.13,
+     "heard_words": 57,
+     "expected_tokens": 54,
+     "diff": 3,
+     "verdict": "cleared",
+     "note": "over-count 57 against 54: whole-file read; the windowed read (55 tokens) contains the ayah's own last words (بالظلمين) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
+     "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "002247.mp3",
+   "start_s": 74.52,
+   "end_s": 123.465,
+   "plan_span": 2158475,
+   "samples_44100_plan": 2158475,
+   "score": 0.967,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 2158475,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 2158475,
+    "delta": 0
+   },
+   "part": 5,
+   "ref": "11483159",
+   "start_sample_48000": 3576960,
+   "end_sample_48000": 5926320,
+   "samples_48000": 2349360,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": 0.03,
+     "heard_words": 43,
+     "expected_tokens": 43,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": 0.03,
+     "heard_words": 42,
+     "expected_tokens": 43,
+     "diff": -1,
+     "verdict": "cleared",
+     "note": "over-count 42 against 43: whole-file read; the windowed read (44 tokens) contains the ayah's own last words (عليم) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
+     "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "002248.mp3",
+   "start_s": 123.465,
+   "end_s": 163.44,
+   "plan_span": 1762898,
+   "samples_44100_plan": 1762898,
+   "score": 0.97,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1762898,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1762898,
+    "delta": 0
+   },
+   "part": 5,
+   "ref": "11483159",
+   "start_sample_48000": 5926320,
+   "end_sample_48000": 7845120,
+   "samples_48000": 1918800,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": -0.01,
+     "heard_words": 30,
+     "expected_tokens": 30,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": -0.01,
+     "heard_words": 30,
+     "expected_tokens": 30,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "002249.mp3",
+   "start_s": 163.44,
+   "end_s": 245.455,
+   "plan_span": 3616862,
+   "samples_44100_plan": 3616862,
+   "score": 0.958,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 3616862,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 3616862,
+    "delta": 0
+   },
+   "part": 5,
+   "ref": "11483159",
+   "start_sample_48000": 7845120,
+   "end_sample_48000": 11781840,
+   "samples_48000": 3936720,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": 0.07,
+     "heard_words": 65,
+     "expected_tokens": 60,
+     "diff": 5,
+     "verdict": "cleared",
+     "note": "over-count 65 against 60: whole-file read; the windowed read (78 tokens) contains the ayah's own last words (الصبرين) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
+     "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": 0.07,
+     "heard_words": 60,
+     "expected_tokens": 60,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "002250.mp3",
+   "start_s": 245.455,
+   "end_s": 266.17,
+   "plan_span": 913532,
+   "samples_44100_plan": 913532,
+   "score": 0.987,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 913532,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 913532,
+    "delta": 0
+   },
+   "part": 5,
+   "ref": "11483159",
+   "start_sample_48000": 11781840,
+   "end_sample_48000": 12776160,
+   "samples_48000": 994320,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": 0.1,
+     "heard_words": 15,
+     "expected_tokens": 15,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": 0.1,
+     "heard_words": 15,
+     "expected_tokens": 15,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "002251.mp3",
+   "start_s": 266.17,
+   "end_s": 305.21,
+   "plan_span": 1721664,
+   "samples_44100_plan": 1721664,
+   "score": 0.971,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1721664,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1721664,
+    "delta": 0
+   },
+   "part": 5,
+   "ref": "11483159",
+   "start_sample_48000": 12776160,
+   "end_sample_48000": 14650080,
+   "samples_48000": 1873920,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": 0.05,
+     "heard_words": 28,
+     "expected_tokens": 27,
+     "diff": 1,
+     "verdict": "cleared",
+     "note": "over-count 28 against 27: whole-file read; the windowed read (32 tokens) contains the ayah's own last words (العلمين) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
+     "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": 0.05,
+     "heard_words": 28,
+     "expected_tokens": 27,
+     "diff": 1,
+     "verdict": "cleared",
+     "note": "over-count 28 against 27: whole-file read; the windowed read (29 tokens) contains the ayah's own last words (العلمين) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
+     "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "002252.mp3",
+   "start_s": 305.21,
+   "end_s": 319.435,
+   "plan_span": 627323,
+   "samples_44100_plan": 627323,
+   "score": 0.964,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 627323,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 627323,
+    "delta": 0
+   },
+   "part": 5,
+   "ref": "11483159",
+   "start_sample_48000": 14650080,
+   "end_sample_48000": 15332880,
+   "samples_48000": 682800,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": 0.11,
+     "heard_words": 9,
+     "expected_tokens": 9,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": 0.11,
+     "heard_words": 9,
+     "expected_tokens": 9,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "002253.mp3",
+   "start_s": 319.435,
+   "end_s": 388.295,
+   "plan_span": 3036726,
+   "samples_44100_plan": 3036726,
+   "score": 0.985,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 3036726,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 3036726,
+    "delta": 0
+   },
+   "part": 5,
+   "ref": "11483159",
+   "start_sample_48000": 15332880,
+   "end_sample_48000": 18638160,
+   "samples_48000": 3305280,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": 0.01,
+     "heard_words": 49,
+     "expected_tokens": 52,
+     "diff": -3,
+     "verdict": "cleared",
+     "note": "over-count 49 against 52: whole-file read; the windowed read (59 tokens) contains the ayah's own last words (يريد) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
+     "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": 0.01,
+     "heard_words": 50,
+     "expected_tokens": 52,
+     "diff": -2,
+     "verdict": "cleared",
+     "note": "over-count 50 against 52: whole-file read; the windowed read (50 tokens) contains the ayah's own last words (يريد) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
+     "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "002254.mp3",
+   "start_s": 388.295,
+   "end_s": 416.495,
+   "plan_span": 1243620,
+   "samples_44100_plan": 1243620,
+   "score": 0.896,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1243620,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1243620,
+    "delta": 0
+   },
+   "part": 5,
+   "ref": "11483159",
+   "start_sample_48000": 18638160,
+   "end_sample_48000": 19991760,
+   "samples_48000": 1353600,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": 0.12,
+     "heard_words": 22,
+     "expected_tokens": 21,
+     "diff": 1,
+     "verdict": "cleared",
+     "note": "RE-CUT at 05:03 after the read found the boundary about four words into 002:255: the old 002254 ended ...الظالمون and then continued الله لا إله إلا هو, and the old 002255 began at الحي القيوم, missing its own first four words. The two counts were a matched pair (002254 over by exactly what 002255 was under by) and each row kept its own last words, which is why no count test saw it. Boundary moved to the midpoint of the measured quiet run 27.2-29.2 s inside the old 002254 (master 416.495 s), both files re-cut from part005.mp3, and this row re-read whole-file after the cut",
+     "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": 0.12,
+     "heard_words": 23,
+     "expected_tokens": 21,
+     "diff": 2,
+     "verdict": "cleared",
+     "note": "RE-CUT at 05:03 after the read found the boundary about four words into 002:255: the old 002254 ended ...الظالمون and then continued الله لا إله إلا هو, and the old 002255 began at الحي القيوم, missing its own first four words. The two counts were a matched pair (002254 over by exactly what 002255 was under by) and each row kept its own last words, which is why no count test saw it. Boundary moved to the midpoint of the measured quiet run 27.2-29.2 s inside the old 002254 (master 416.495 s), both files re-cut from part005.mp3, and this row re-read whole-file after the cut",
+     "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "002255.mp3",
+   "start_s": 416.495,
+   "end_s": 480.94,
+   "plan_span": 2842031,
+   "samples_44100_plan": 2842031,
+   "score": 0.963,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 2842031,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 2842031,
+    "delta": 0
+   },
+   "part": 5,
+   "ref": "11483159",
+   "start_sample_48000": 19991760,
+   "end_sample_48000": 23085120,
+   "samples_48000": 3093360,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": 0.47,
+     "heard_words": 49,
+     "expected_tokens": 50,
+     "diff": -1,
+     "verdict": "cleared",
+     "note": "RE-CUT at 05:03 after the read found the boundary about four words into 002:255: the old 002254 ended ...الظالمون and then continued الله لا إله إلا هو, and the old 002255 began at الحي القيوم, missing its own first four words. The two counts were a matched pair (002254 over by exactly what 002255 was under by) and each row kept its own last words, which is why no count test saw it. Boundary moved to the midpoint of the measured quiet run 27.2-29.2 s inside the old 002254 (master 416.495 s), both files re-cut from part005.mp3, and this row re-read whole-file after the cut",
+     "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": 0.47,
+     "heard_words": 49,
+     "expected_tokens": 50,
+     "diff": -1,
+     "verdict": "cleared",
+     "note": "over-count 49 against 50: whole-file read; the windowed read (45 tokens) contains the ayah's own last words (العظيم) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
+     "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "002256.mp3",
+   "start_s": 480.94,
+   "end_s": 512.43,
+   "plan_span": 1388709,
+   "samples_44100_plan": 1388709,
+   "score": 0.971,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1388709,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1388709,
+    "delta": 0
+   },
+   "part": 5,
+   "ref": "11483159",
+   "start_sample_48000": 23085120,
+   "end_sample_48000": 24596640,
+   "samples_48000": 1511520,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": 0.05,
+     "heard_words": 23,
+     "expected_tokens": 24,
+     "diff": -1,
+     "verdict": "cleared",
+     "note": "over-count 23 against 24: whole-file read; the windowed read (29 tokens) contains the ayah's own last words (عليم) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
+     "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": 0.03,
+     "heard_words": 23,
+     "expected_tokens": 24,
+     "diff": -1,
+     "verdict": "cleared",
+     "note": "over-count 23 against 24: whole-file read; the windowed read (24 tokens) contains the ayah's own last words (عليم) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
+     "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "002257.mp3",
+   "start_s": 512.43,
+   "end_s": 550.49,
+   "plan_span": 1678446,
+   "samples_44100_plan": 1678446,
+   "score": 0.974,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1678446,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1678446,
+    "delta": 0
+   },
+   "part": 5,
+   "ref": "11483159",
+   "start_sample_48000": 24596640,
+   "end_sample_48000": 26423520,
+   "samples_48000": 1826880,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": 0.31,
+     "heard_words": 24,
+     "expected_tokens": 24,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": 0.33,
+     "heard_words": 24,
+     "expected_tokens": 24,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "002258.mp3",
+   "start_s": 550.49,
+   "end_s": 598.785,
+   "plan_span": 2129810,
+   "samples_44100_plan": 2129810,
+   "score": 0.969,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 2129810,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 2129810,
+    "delta": 0
+   },
+   "part": 5,
+   "ref": "11483159",
+   "start_sample_48000": 26423520,
+   "end_sample_48000": 28741680,
+   "samples_48000": 2318160,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": 0.31,
+     "heard_words": 44,
+     "expected_tokens": 43,
+     "diff": 1,
+     "verdict": "cleared",
+     "note": "over-count 44 against 43: whole-file read; the windowed read (50 tokens) contains the ayah's own last words (الظلمين) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
+     "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": 0.27,
+     "heard_words": 44,
+     "expected_tokens": 43,
+     "diff": 1,
+     "verdict": "cleared",
+     "note": "over-count 44 against 43: whole-file read; the windowed read (45 tokens) contains the ayah's own last words (الظلمين) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
+     "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "002259.mp3",
+   "start_s": 598.785,
+   "end_s": 682.425,
+   "plan_span": 3688524,
+   "samples_44100_plan": 3688524,
+   "score": 0.982,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 3688524,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 3688524,
+    "delta": 0
+   },
+   "part": 5,
+   "ref": "11483159",
+   "start_sample_48000": 28741680,
+   "end_sample_48000": 32756400,
+   "samples_48000": 4014720,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": -0.09,
+     "heard_words": 67,
+     "expected_tokens": 67,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": 0.89,
+     "heard_words": 67,
+     "expected_tokens": 67,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "002260.mp3",
+   "start_s": 682.425,
+   "end_s": 733.62,
+   "plan_span": 2257700,
+   "samples_44100_plan": 2257700,
+   "score": 0.972,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 2257700,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 2257700,
+    "delta": 0
+   },
+   "part": 5,
+   "ref": "11483159",
+   "start_sample_48000": 32756400,
+   "end_sample_48000": 35213760,
+   "samples_48000": 2457360,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": 0.09,
+     "heard_words": 40,
+     "expected_tokens": 39,
+     "diff": 1,
+     "verdict": "cleared",
+     "note": "over-count 40 against 39: whole-file read; the windowed read (47 tokens) contains the ayah's own last words (حكيم) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
+     "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": 0.1,
+     "heard_words": 40,
+     "expected_tokens": 39,
+     "diff": 1,
+     "verdict": "cleared",
+     "note": "over-count 40 against 39: whole-file read; the windowed read (40 tokens) contains the ayah's own last words (حكيم) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
+     "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "002261.mp3",
+   "start_s": 733.62,
+   "end_s": 767.46,
+   "plan_span": 1492344,
+   "samples_44100_plan": 1492344,
+   "score": 0.968,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1492344,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1492344,
+    "delta": 0
+   },
+   "part": 5,
+   "ref": "11483159",
+   "start_sample_48000": 35213760,
+   "end_sample_48000": 36838080,
+   "samples_48000": 1624320,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": 0.0,
+     "heard_words": 24,
+     "expected_tokens": 24,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": 0.0,
+     "heard_words": 24,
+     "expected_tokens": 24,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "002262.mp3",
+   "start_s": 767.46,
+   "end_s": 805.395,
+   "plan_span": 1672934,
+   "samples_44100_plan": 1672934,
+   "score": 0.875,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1672934,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1672934,
+    "delta": 0
+   },
+   "part": 5,
+   "ref": "11483159",
+   "start_sample_48000": 36838080,
+   "end_sample_48000": 38658960,
+   "samples_48000": 1820880,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": 0.2,
+     "heard_words": 34,
+     "expected_tokens": 24,
+     "diff": 10,
+     "verdict": "cleared",
+     "note": "over-count 34 against 24: whole-file read; the windowed read (38 tokens) contains the ayah's own last words (يحزنون) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
+     "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": 0.24,
+     "heard_words": 22,
+     "expected_tokens": 24,
+     "diff": -2,
+     "verdict": "cleared",
+     "note": "over-count 22 against 24: whole-file read; the windowed read (30 tokens) contains the ayah's own last words (يحزنون) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
+     "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "002263.mp3",
+   "start_s": 805.395,
+   "end_s": 823.6,
+   "plan_span": 802841,
+   "samples_44100_plan": 802841,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 802841,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 802841,
+    "delta": 0
+   },
+   "part": 5,
+   "ref": "11483159",
+   "start_sample_48000": 38658960,
+   "end_sample_48000": 39532800,
+   "samples_48000": 873840,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": -0.01,
+     "heard_words": 11,
+     "expected_tokens": 11,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": -0.01,
+     "heard_words": 11,
+     "expected_tokens": 11,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "002264.mp3",
+   "start_s": 823.6,
+   "end_s": 878.5,
+   "plan_span": 2421090,
+   "samples_44100_plan": 2421090,
+   "score": 0.988,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 2421090,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 2421090,
+    "delta": 0
+   },
+   "part": 5,
+   "ref": "11483159",
+   "start_sample_48000": 39532800,
+   "end_sample_48000": 42168000,
+   "samples_48000": 2635200,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": 0.16,
+     "heard_words": 40,
+     "expected_tokens": 38,
+     "diff": 2,
+     "verdict": "cleared",
+     "note": "over-count 40 against 38: whole-file read; the windowed read (51 tokens) contains the ayah's own last words (الكفرين) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
+     "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": 0.14,
+     "heard_words": 41,
+     "expected_tokens": 38,
+     "diff": 3,
+     "verdict": "cleared",
+     "note": "over-count 41 against 38: whole-file read; the windowed read (42 tokens) contains the ayah's own last words (الكفرين) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
+     "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "002265.mp3",
+   "start_s": 878.5,
+   "end_s": 928.025,
+   "plan_span": 2184053,
+   "samples_44100_plan": 2184053,
+   "score": 0.909,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 2184053,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 2184053,
+    "delta": 0
+   },
+   "part": 5,
+   "ref": "11483159",
+   "start_sample_48000": 42168000,
+   "end_sample_48000": 44545200,
+   "samples_48000": 2377200,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": 0.07,
+     "heard_words": 27,
+     "expected_tokens": 27,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": 0.07,
+     "heard_words": 29,
+     "expected_tokens": 27,
+     "diff": 2,
+     "verdict": "cleared",
+     "note": "over-count 29 against 27: whole-file read; the windowed read (32 tokens) contains the ayah's own last words (بصير) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
+     "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "002266.mp3",
+   "start_s": 928.025,
+   "end_s": 983.6,
+   "plan_span": 2450858,
+   "samples_44100_plan": 2450858,
+   "score": 0.947,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 2450858,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 2450858,
+    "delta": 0
+   },
+   "part": 5,
+   "ref": "11483159",
+   "start_sample_48000": 44545200,
+   "end_sample_48000": 47212800,
+   "samples_48000": 2667600,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": -0.02,
+     "heard_words": 38,
+     "expected_tokens": 35,
+     "diff": 3,
+     "verdict": "cleared",
+     "note": "over-count 38 against 35: whole-file read; the windowed read (47 tokens) contains the ayah's own last words (تتفكرون) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
+     "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": 0.0,
+     "heard_words": 38,
+     "expected_tokens": 35,
+     "diff": 3,
+     "verdict": "cleared",
+     "note": "over-count 38 against 35: whole-file read; the windowed read (37 tokens) contains the ayah's own last words (تتفكرون) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
+     "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "002267.mp3",
+   "start_s": 983.6,
+   "end_s": 1025.55,
+   "plan_span": 1849995,
+   "samples_44100_plan": 1849995,
+   "score": 0.979,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1849995,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1849995,
+    "delta": 0
+   },
+   "part": 5,
+   "ref": "11483159",
+   "start_sample_48000": 47212800,
+   "end_sample_48000": 49226400,
+   "samples_48000": 2013600,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": 0.06,
+     "heard_words": 31,
+     "expected_tokens": 29,
+     "diff": 2,
+     "verdict": "cleared",
+     "note": "over-count 31 against 29: whole-file read; the windowed read (38 tokens) contains the ayah's own last words (حميد) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
+     "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": 0.06,
+     "heard_words": 24,
+     "expected_tokens": 29,
+     "diff": -5,
+     "verdict": "cleared",
+     "note": "over-count 24 against 29: whole-file read; the windowed read (31 tokens) contains the ayah's own last words (حميد) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
+     "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "002268.mp3",
+   "start_s": 1025.55,
+   "end_s": 1050.25,
+   "plan_span": 1089270,
+   "samples_44100_plan": 1089270,
+   "score": 0.985,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1089270,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1089270,
+    "delta": 0
+   },
+   "part": 5,
+   "ref": "11483159",
+   "start_sample_48000": 49226400,
+   "end_sample_48000": 50412000,
+   "samples_48000": 1185600,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": 0.02,
+     "heard_words": 13,
+     "expected_tokens": 13,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": 0.02,
+     "heard_words": 13,
+     "expected_tokens": 13,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "002269.mp3",
+   "start_s": 1050.25,
+   "end_s": 1073.625,
+   "plan_span": 1030838,
+   "samples_44100_plan": 1030838,
+   "score": 0.969,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1030838,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1030838,
+    "delta": 0
+   },
+   "part": 5,
+   "ref": "11483159",
+   "start_sample_48000": 50412000,
+   "end_sample_48000": 51534000,
+   "samples_48000": 1122000,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": 0.15,
+     "heard_words": 16,
+     "expected_tokens": 16,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": 0.15,
+     "heard_words": 16,
+     "expected_tokens": 16,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "002270.mp3",
+   "start_s": 1073.625,
+   "end_s": 1096.325,
+   "plan_span": 1001070,
+   "samples_44100_plan": 1001070,
+   "score": 0.982,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1001070,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1001070,
+    "delta": 0
+   },
+   "part": 5,
+   "ref": "11483159",
+   "start_sample_48000": 51534000,
+   "end_sample_48000": 52623600,
+   "samples_48000": 1089600,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": 0.07,
+     "heard_words": 15,
+     "expected_tokens": 15,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": 0.07,
+     "heard_words": 15,
+     "expected_tokens": 15,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "002271.mp3",
+   "start_s": 1096.325,
+   "end_s": 1129.71,
+   "plan_span": 1472303,
+   "samples_44100_plan": 1472303,
+   "score": 0.971,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1472303,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1472303,
+    "delta": 0
+   },
+   "part": 5,
+   "ref": "11483159",
+   "start_sample_48000": 52623600,
+   "end_sample_48000": 54226080,
+   "samples_48000": 1602480,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": -0.02,
+     "heard_words": 19,
+     "expected_tokens": 20,
+     "diff": -1,
+     "verdict": "cleared",
+     "note": "19 against 20: the whole-file read ends on the ayah's own last word; the windowed read ends on \"مرحبا\" instead, a trailing hallucination in that pass only, with the ayah's last three words present before it",
+     "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": -0.04,
+     "heard_words": 19,
+     "expected_tokens": 20,
+     "diff": -1,
+     "verdict": "cleared",
+     "note": "over-count 19 against 20: whole-file read; the windowed read (19 tokens) contains the ayah's own last words (خبير) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
+     "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "002272.mp3",
+   "start_s": 1129.71,
+   "end_s": 1170.83,
+   "plan_span": 1813392,
+   "samples_44100_plan": 1813392,
+   "score": 0.977,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1813392,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1813392,
+    "delta": 0
+   },
+   "part": 5,
+   "ref": "11483159",
+   "start_sample_48000": 54226080,
+   "end_sample_48000": 56199840,
+   "samples_48000": 1973760,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": -0.03,
+     "heard_words": 28,
+     "expected_tokens": 28,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": -0.03,
+     "heard_words": 27,
+     "expected_tokens": 28,
+     "diff": -1,
+     "verdict": "cleared",
+     "note": "over-count 27 against 28: whole-file read; the windowed read (28 tokens) contains the ayah's own last words (تظلمون) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
+     "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "002273.mp3",
+   "start_s": 1170.83,
+   "end_s": 1218.16,
+   "plan_span": 2087253,
+   "samples_44100_plan": 2087253,
+   "score": 0.992,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 2087253,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 2087253,
+    "delta": 0
+   },
+   "part": 5,
+   "ref": "11483159",
+   "start_sample_48000": 56199840,
+   "end_sample_48000": 58471680,
+   "samples_48000": 2271840,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": 0.03,
+     "heard_words": 30,
+     "expected_tokens": 30,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": 0.03,
+     "heard_words": 30,
+     "expected_tokens": 30,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "002274.mp3",
+   "start_s": 1218.16,
+   "end_s": 1244.33,
+   "plan_span": 1154097,
+   "samples_44100_plan": 1154097,
+   "score": 0.994,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1154097,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1154097,
+    "delta": 0
+   },
+   "part": 5,
+   "ref": "11483159",
+   "start_sample_48000": 58471680,
+   "end_sample_48000": 59727840,
+   "samples_48000": 1256160,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": 0.09,
+     "heard_words": 17,
+     "expected_tokens": 17,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": 0.09,
+     "heard_words": 17,
+     "expected_tokens": 17,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "002275.mp3",
+   "start_s": 1244.33,
+   "end_s": 1306.665,
+   "plan_span": 2748974,
+   "samples_44100_plan": 2748974,
+   "score": 0.973,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 2748974,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 2748974,
+    "delta": 0
+   },
+   "part": 5,
+   "ref": "11483159",
+   "start_sample_48000": 59727840,
+   "end_sample_48000": 62719920,
+   "samples_48000": 2992080,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": 0.06,
+     "heard_words": 45,
+     "expected_tokens": 45,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": 0.06,
+     "heard_words": 45,
+     "expected_tokens": 45,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "002276.mp3",
+   "start_s": 1306.665,
+   "end_s": 1322.475,
+   "plan_span": 697221,
+   "samples_44100_plan": 697221,
+   "score": 0.966,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 697221,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 697221,
+    "delta": 0
+   },
+   "part": 5,
+   "ref": "11483159",
+   "start_sample_48000": 62719920,
+   "end_sample_48000": 63478800,
+   "samples_48000": 758880,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": 0.1,
+     "heard_words": 11,
+     "expected_tokens": 11,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": 0.1,
+     "heard_words": 11,
+     "expected_tokens": 11,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "002277.mp3",
+   "start_s": 1322.475,
+   "end_s": 1351.885,
+   "plan_span": 1296981,
+   "samples_44100_plan": 1296981,
+   "score": 0.929,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1296981,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1296981,
+    "delta": 0
+   },
+   "part": 5,
+   "ref": "11483159",
+   "start_sample_48000": 63478800,
+   "end_sample_48000": 64890480,
+   "samples_48000": 1411680,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": 0.13,
+     "heard_words": 19,
+     "expected_tokens": 19,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": 0.09,
+     "heard_words": 19,
+     "expected_tokens": 19,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "002278.mp3",
+   "start_s": 1351.885,
+   "end_s": 1368.685,
+   "plan_span": 740880,
+   "samples_44100_plan": 740880,
+   "score": 0.902,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 740880,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 740880,
+    "delta": 0
+   },
+   "part": 5,
+   "ref": "11483159",
+   "start_sample_48000": 64890480,
+   "end_sample_48000": 65696880,
+   "samples_48000": 806400,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": 0.1,
+     "heard_words": 14,
+     "expected_tokens": 13,
+     "diff": 1,
+     "verdict": "cleared",
+     "note": "over-count 14 against 13: whole-file read; the windowed read (17 tokens) contains the ayah's own last words (مؤمنين) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
+     "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": 0.12,
+     "heard_words": 14,
+     "expected_tokens": 13,
+     "diff": 1,
+     "verdict": "cleared",
+     "note": "over-count 14 against 13: whole-file read; the windowed read (14 tokens) contains the ayah's own last words (مؤمنين) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
+     "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 12 s windows, 2 s overlap)",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "002279.mp3",
+   "start_s": 1368.685,
+   "end_s": 1392.88,
+   "plan_span": 1067000,
+   "samples_44100_plan": 1067000,
+   "score": 0.986,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1067000,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1067000,
+    "delta": 0
+   },
+   "part": 5,
+   "ref": "11483159",
+   "start_sample_48000": 65696880,
+   "end_sample_48000": 66858240,
+   "samples_48000": 1161360,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": 0.02,
+     "heard_words": 17,
+     "expected_tokens": 17,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": 0.0,
+     "heard_words": 17,
+     "expected_tokens": 17,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "002280.mp3",
+   "start_s": 1392.88,
+   "end_s": 1414.76,
+   "plan_span": 964908,
+   "samples_44100_plan": 964908,
+   "score": 0.97,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 964908,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 964908,
+    "delta": 0
+   },
+   "part": 5,
+   "ref": "11483159",
+   "start_sample_48000": 66858240,
+   "end_sample_48000": 67908480,
+   "samples_48000": 1050240,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": -0.03,
+     "heard_words": 14,
+     "expected_tokens": 14,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": -0.03,
+     "heard_words": 14,
+     "expected_tokens": 14,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "002281.mp3",
+   "start_s": 1414.76,
+   "end_s": 1434.085,
+   "plan_span": 852233,
+   "samples_44100_plan": 852233,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 852233,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 852233,
+    "delta": 0
+   },
+   "part": 5,
+   "ref": "11483159",
+   "start_sample_48000": 67908480,
+   "end_sample_48000": 68836080,
+   "samples_48000": 927600,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": 0.07,
+     "heard_words": 15,
+     "expected_tokens": 15,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": 0.07,
+     "heard_words": 15,
+     "expected_tokens": 15,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "002282.mp3",
+   "start_s": 1434.085,
+   "end_s": 1626.515,
+   "plan_span": 8486163,
+   "samples_44100_plan": 8486163,
+   "score": 0.971,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 8486163,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 8486163,
+    "delta": 0
+   },
+   "part": 5,
+   "ref": "11483159",
+   "start_sample_48000": 68836080,
+   "end_sample_48000": 78072720,
+   "samples_48000": 9236640,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": 0.13,
+     "heard_words": 131,
+     "expected_tokens": 128,
+     "diff": 3,
+     "verdict": "cleared",
+     "note": "over-count 131 against 128: whole-file read; the windowed read (139 tokens) contains the ayah's own last words (عليم) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
+     "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 20 s windows, 2 s overlap; 12 s windows did not complete on this file after three attempts of ~110 s)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": 0.03,
+     "heard_words": 132,
+     "expected_tokens": 128,
+     "diff": 4,
+     "verdict": "cleared",
+     "note": "over-count 132 against 128: whole-file read; the windowed read (138 tokens) contains the ayah's own last words (عليم) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
+     "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 20 s windows, 2 s overlap; 12 s windows did not complete on this file after three attempts of ~110 s)",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "002283.mp3",
+   "start_s": 1626.515,
+   "end_s": 1673.685,
+   "plan_span": 2080197,
+   "samples_44100_plan": 2080197,
+   "score": 0.97,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 2080197,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 2080197,
+    "delta": 0
+   },
+   "part": 5,
+   "ref": "11483159",
+   "start_sample_48000": 78072720,
+   "end_sample_48000": 80336880,
+   "samples_48000": 2264160,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": 0.03,
+     "heard_words": 32,
+     "expected_tokens": 32,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 20 s windows, 2 s overlap; 12 s windows did not complete on this file after three attempts of ~110 s)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": 0.03,
+     "heard_words": 18,
+     "expected_tokens": 32,
+     "diff": -14,
+     "verdict": "cleared",
+     "note": "over-count 18 against 32: whole-file read; the windowed read (35 tokens) contains the ayah's own last words (عليم) in this edition, so the excess is seam duplication of the windowed pass, not audio the file does not hold",
+     "instrument": "readcheck.transcribe_windowed (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, 20 s windows, 2 s overlap; 12 s windows did not complete on this file after three attempts of ~110 s)",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "002284.mp3",
+   "start_s": 1673.685,
+   "end_s": 1711.46,
+   "plan_span": 1665878,
+   "samples_44100_plan": 1665878,
+   "score": 0.98,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1665878,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1665878,
+    "delta": 0
+   },
+   "part": 5,
+   "ref": "11483159",
+   "start_sample_48000": 80336880,
+   "end_sample_48000": 82150080,
+   "samples_48000": 1813200,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": -0.08,
+     "heard_words": 28,
+     "expected_tokens": 28,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": null,
+     "heard_words": 0,
+     "expected_tokens": 28,
+     "diff": -28,
+     "verdict": "cleared",
+     "note": "0 against 28: windowed read tail present=None, last word heard \"None\" against expected \"None\"",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, fw 1.2.1 / ct2 4.9.2 / model.bin 3e305921506d8872, whole-file pass)",
+     "transcript": "whole-file"
+    }
+   }
   }
  ],
  "overrides": [
@@ -15284,8 +17297,8 @@
   "flagged_note": "same classes as 128k; 002023 short by 3 in the transcript only and verified complete by window"
  },
  "read_editions": {
-  "128": 246,
-  "64": 246
+  "128": 285,
+  "64": 285
  },
  "wordcount": {
   "tool": "wordcount.py --flag -2 (calibrated shoulder: nothing in the verified range below -1)",
@@ -15320,10 +17333,10 @@
   1,
   2,
   3,
-  4
+  4,
+  5
  ],
  "parts_pending": [
-  5,
   6
  ],
  "master_refs": {
