@@ -1728,6 +1728,62 @@ def gate(repo):
         print('   first rows with no citation: %s'
               % '; '.join('%s %s @%s %r' % (a, b, c, dt[:90]) for a, b, c, dt, _ok in nocite[:8]))
         rc = rc or 37
+
+    # exit 38: TAIL COVERAGE IS A PRECONDITION, NOT A NOTE BESIDE THE COUNT. A pass that stops before the end
+    # of the audio has heard less than the file holds, so its count is a floor. The floor is not wrong about
+    # what was heard; it is wrong as a claim about the ayah. The test reads the block's own tail_gap (seconds
+    # between the last heard word and the end of the audio) and accepts the block only when it closes within
+    # 1.5 s, or when the block records a windowed pass that reached the end. Nothing here decides whether the
+    # audio is short: this is the precondition a positive verdict has to satisfy before anything else is read.
+    _tail_bad, _tail_ok, _tail_nogap = [], 0, 0
+    _int_bad, _int_ok, _int_noread = [], 0, 0
+    for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+        d38 = json.load(open(tbl))
+        if d38.get('retired'):
+            continue
+        for r38 in d38.get('files') or []:
+            for ed in ('128', '64'):
+                b38 = row_block(r38, ed)
+                if not isinstance(b38, dict) or b38.get('verdict') not in GOOD_SET:
+                    continue
+                tg = b38.get('tail_gap')
+                win = (b38.get('chunked') is True) or ('window' in str(b38.get('transcript') or '')) \
+                    or (b38.get('covered_to_s') is not None)
+                if isinstance(tg, (int, float)):
+                    if tg < -1.5 and not win:
+                        _tail_bad.append((os.path.basename(tbl), r38.get('file'), ed, tg, b38.get('n'),
+                                          b38.get('expected')))
+                    else:
+                        _tail_ok += 1
+                else:
+                    _tail_nogap += 1
+                n38 = b38.get('n') if b38.get('n') is not None else b38.get('heard_words')
+                e38 = b38.get('expected') if b38.get('expected') is not None else b38.get('expected_tokens')
+                if isinstance(n38, int) and isinstance(e38, int) and n38 < e38:
+                    if not win:
+                        _int_bad.append((os.path.basename(tbl), r38.get('file'), ed, n38, e38, e38 - n38))
+                    else:
+                        _int_ok += 1
+                elif isinstance(n38, int):
+                    _int_noread += 1
+    print('GATE %s exit 38: tail coverage - %d row-edition(s) carry a positive verdict on a pass that stops '
+          'more than 1.5 s before the end of the audio with no windowed recovery recorded; %d close within '
+          '1.5 s; %d record no tail_gap at all (could-not-check, not a pass)'
+          % ('FAIL' if _tail_bad else 'ok', len(_tail_bad), _tail_ok, _tail_nogap))
+    if _tail_bad:
+        print('   migration: %d row-edition(s) would move from a positive verdict to unexamined until a pass '
+              'that reaches the end gives them a count' % len(_tail_bad))
+        print('   first: %s' % '; '.join('%s %s [%s] tail_gap %.2f s, %s of %s' % x for x in _tail_bad[:8]))
+        rc = rc or 38
+    print('GATE %s exit 39: interior coverage - %d row-edition(s) carry a positive verdict and a count BELOW '
+          'the ayah with a whole-file pass only, so words were missed mid-file and the count is a floor; %d '
+          'short rows record a chunked or windowed pass; %d are not short'
+          % ('FAIL' if _int_bad else 'ok', len(_int_bad), _int_ok, _int_noread))
+    if _int_bad:
+        print('   migration: %d row-edition(s) would move to unexamined until a chunked pass covers the middle'
+              % len(_int_bad))
+        print('   first: %s' % '; '.join('%s %s [%s] %d of %d, %d short' % x for x in _int_bad[:8]))
+        rc = rc or 39
     # exit 31: a gate protects the tree; nothing protects the reading. The pre-push hook refuses the unfixed
     # reference, but a worker can grade a whole surah range against that file and push no rows at all, which
     # is what happened to 086-114. So a table that names the reference it was graded against must name its
@@ -2459,6 +2515,8 @@ CODES = {
     12: 'a stored header count does not match the rows',
     13: 'a positive verdict with no per-row count',
     14: 'a row carries both read keys, or a table mixes them',
+    38: 'a positive verdict on a pass that stops before the end of the audio, no windowed recovery',
+    39: 'a positive verdict and a short count from a whole-file pass only - the count is a floor',
     16: 'a pair appears twice or an ayah appears nowhere',
     17: 'a changed file whose duration is not end_s minus start_s (a declared re-cut is a note)',
     18: 'a per-row count with no named instrument',
