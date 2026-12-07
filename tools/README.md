@@ -787,3 +787,19 @@ that cries wolf gets ignored on the night it is right.
 So the repo instrument is the only instrument, and a flag raised anywhere else is not evidence.
 Import from the repo, print the commit the tool came from alongside the numbers, and if a flag
 cannot be reproduced from the repo instrument, the flag is withdrawn rather than investigated.
+
+## Two shapes that look like flags and are not
+
+**The يا / يايها split.** The token table holds "يايها" as one token; the reader returns "يا"
+then "أيها". Nine flagged rows in 008 across both editions are this and nothing else - a
+tokenisation mismatch between the table and the reader, the same shape as "the transcript
+mangles a word". If a canon or letter-recall check ever compares token counts instead of words,
+this class fires on every one of those nine files in both editions. Name it here so nobody
+re-cuts them: it is not a boundary fault and the audio is right.
+
+**A lone high count with quiet neighbours.** 008070 reads +8 while its neighbours read -1 and 0,
+and the transcript runs the full ayah to "والله غفور الرحيم". That is over-production, not a
+boundary error. A boundary error shows on both sides of a join - the file that lost the audio
+and the file that gained it - so a single high file with quiet neighbours on both sides cannot be
+one. Read the whole ayah in the transcript before calling it a fault; if the closing words are
+there and the neighbours are clean, the file is long and correct.
