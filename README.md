@@ -1144,3 +1144,9 @@ Read this before writing a table.
     insertions and 0 deletions. A stamp write does not need a re-serialisation, and a re-serialisation is what makes a
     diff unreadable; a locator that walks the text must track brace depth and array indices, because a row's audio
     blocks also carry 128 and 64 keys and a name match without depth lands the stamp in the table's own header.
+
+    For whoever opens spans_019-024 next, in wG's own words: read the rows and not the header, because every count
+    in these six tables was re-derived from the rows at write time; count edge words by what a block stores rather
+    than by the field name it stores them under, since 1,076 of these rows say first and last while the newer ones
+    say first_heard and last_heard; and check edge_ref_sha256 on the row itself before quoting any rate from it, so
+    the reference a number was measured against travels with the number.
