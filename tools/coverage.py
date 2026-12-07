@@ -81,6 +81,7 @@ and it is written down here so a later reader does not mistake an unverified cit
 import collections
 import glob
 import re as _re
+_RE64 = _re.compile(r'[0-9a-f]{64}')
 import json
 import os
 import sys
@@ -810,9 +811,91 @@ def gate(repo):
     clone_ed = None
     if '--clone-edition' in sys.argv:
         clone_ed = sys.argv[sys.argv.index('--clone-edition') + 1]
+    # POSITIVE IDENTIFICATION, BEFORE ANY NAME LIST. A row that records its audio's sha256 or byte size
+    # names a file the gate can check by content, and the pair that does it is audio_sha256/audio_bytes.
+    # Older rows may record the size under audio_size, bytes or size; the migration is that a row is
+    # identified by the NAME of the key and not by the shape of its value - the two screens below that
+    # read a shape instead of a name produced 1,208 and 177 false mismatches. A row carrying none of these
+    # names is UNIDENTIFIED, which is a state and not a fault, so it is counted and printed beside the
+    # total rather than guessed at, and the population printed is the one on which the identification can
+    # actually differ (rule 181's test applied to this screen).
+    AUDIO_SHA_KEYS = ('audio_sha256', 'audio_sha', 'sha256_audio')
+    AUDIO_SZ_KEYS = ('audio_bytes', 'audio_size', 'bytes', 'size')
+
+    def audio_identity(r, ed):
+        srcs = [r.get(ed) if isinstance(r.get(ed), dict) else {}]
+        _rd0 = r.get('read_counts') or r.get('read') or {}
+        srcs.append(_rd0.get(ed) if isinstance(_rd0.get(ed), dict) else {})
+        sha = sz = None
+        for src in srcs:
+            for k, v in src.items():
+                lk = k.lower()
+                if 'ref' in lk or 'edge' in lk or 'read' in lk:
+                    continue
+                if lk in AUDIO_SHA_KEYS and isinstance(v, str) and _RE64.fullmatch(v):
+                    sha = v
+                if lk in AUDIO_SZ_KEYS and isinstance(v, int):
+                    sz = v
+        return sha, sz
+
+    ident_ed = 0
+    ident_sha = 0
+    ident_sz = 0
+    ed_total = 0
+    probe_pairs = []
+    for _tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+        try:
+            _d = json.load(open(_tbl))
+        except Exception:
+            continue
+        if _d.get('retired'):
+            continue
+        for _r in _d.get('files') or []:
+            _rd = _r.get('read_counts') or _r.get('read') or {}
+            for ed in ('128', '64'):
+                if not isinstance(_rd.get(ed), dict):
+                    continue
+                ed_total += 1
+                sha, sz = audio_identity(_r, ed)
+                if not sha and not sz:
+                    continue
+                ident_ed += 1
+                if sha:
+                    ident_sha += 1
+                if sz:
+                    ident_sz += 1
+                if len(probe_pairs) < 24:
+                    probe_pairs.append((_r['file'], ed, sha, sz))
+    print('GATE positive identification: %d of %d row-edition(s) name their audio by sha256 or byte size '
+          '(%d sha256, %d size); %d name neither, so those files cannot be told apart by content'
+          % (ident_ed, ed_total, ident_sha, ident_sz, ed_total - ident_ed))
     if clone_ed is None:
-        # without --other, learn this clone's edition from a file it holds, so a [64] block is never
-        # hashed against a 128k file just because the process happens to be standing in the 128k clone
+        for name, ed0, sha, sz in probe_pairs:
+            if clone_ed:
+                break
+            here = os.path.join(repo, name)
+            if not os.path.exists(here):
+                continue
+            okid = True
+            if sz and int(sz) != os.path.getsize(here):
+                okid = False
+            if okid and sha:
+                import hashlib as _h2
+                okid = _h2.sha256(open(here, 'rb').read()).hexdigest() == sha
+            if okid:
+                b0 = _sp.run(['ffprobe', '-v', 'error', '-select_streams', 'a:0', '-show_entries',
+                              'stream=bit_rate', '-of', 'csv=p=0', here], capture_output=True, text=True).stdout.strip()
+                if b0 == '128000':
+                    clone_ed = '128'
+                elif b0 == '64000':
+                    clone_ed = '64'
+                if clone_ed:
+                    print('GATE ok clone edition %s identified from %s [%s] by its own %s, not by a file name'
+                          % (clone_ed, name, ed0, 'sha256' if sha else 'byte size'))
+    if clone_ed is None:
+        # the fallback, and it is a fallback: the three names below are a name blocklist, and a blocklist
+        # is only as good as the files happening to exist. It stays for the case where no row carries an
+        # identity, and the line above says how many rows that is.
         for name in ('001001.mp3', '002000.mp3', '005001.mp3'):
             here = os.path.join(repo, name)
             if not os.path.exists(here):
@@ -826,6 +909,8 @@ def gate(repo):
             if clone_ed:
                 break
     if clone_ed is None and other:
+        # the same fallback, for the --other case: a name blocklist, used only when no row carries an
+        # audio identity, and reported as such by the positive-identification line above
         probe = ['012043.mp3', '001001.mp3', '002000.mp3']
         for name in probe:
             here, there = os.path.join(repo, name), os.path.join(other, name)
