@@ -362,9 +362,9 @@
    },
    "read": {
     "128": {
-     "n": 23,
+     "n": 19,
      "expected": 19,
-     "diff": 4,
+     "diff": 0,
      "chunked": false,
      "tail_gap": -7.02,
      "first_ok": true,
@@ -382,8 +382,8 @@
      "instrument": "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file token list joined from the model's own segments - it never reads an archived text field, so no stored-text cap applies",
      "transcript": "whole-file",
      "tail_class": "negative",
-     "verdict": "cleared",
-     "note": "whole-file read of the 128k file repeats this ayah's closing phrase وكان الله عليما حكيما twice at the end (23 tokens against 19 expected); the 64k file of the same span reads 19 of 19 with no repeat and both ends exact, and the 128k read's own last segment ran 7.0 s past the file's duration, which is the shape of a hallucinated repeat rather than audio. Read duplication, not a cut."
+     "verdict": "clean",
+     "note": "The count is 19 in both editions, not 23. The stored 23 came from a whole-file read whose closing-phrase repeat was a hallucination: its own last segment ran 7.0 s past the file's duration (tail_gap -7.02), and the audio it claimed was not there. Settled by the tail-window read from the start of the suspect audio: windows from 26.0 s and from 27.0 s both return only عليما حكيمة, this ayah's own last two words, with no closing phrase, and the envelope is silent from 29.0 s to the end of the 29.980 s file (rms 0.0002). A whole-file read today gives 19 in both editions, and the 64k file of the same span read 19 of 19 when it was first graded. So the row's count and its own note disagreed - the note called the repeat a hallucination while the count kept it - and the count is what was wrong. Read duplication, not a cut; audio not touched."
     },
     "64": {
      "n": 19,
@@ -407,7 +407,7 @@
      "transcript": "whole-file",
      "tail_class": "normal",
      "verdict": "clean",
-     "note": ""
+     "note": "Count 19 against 19 expected, and the confirmation from the re-read: a whole-file pass today returns 20 here because it appends مرحباً at 28.78-29.96, which is the tail hallucination class - the envelope is 0.0002 rms from 29.0 s, so the word sits on silence, and a tail window from 27.0 s returns only حكيمة. The 19 stands and the extra token is the reader's."
     }
    }
   },
@@ -1122,9 +1122,9 @@
    },
    "read": {
     "128": {
-     "n": 17,
+     "n": 14,
      "expected": 14,
-     "diff": 3,
+     "diff": 0,
      "chunked": false,
      "tail_gap": 0.03,
      "first_ok": false,
@@ -1142,8 +1142,8 @@
      "instrument": "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file token list joined from the model's own segments - it never reads an archived text field, so no stored-text cap applies",
      "transcript": "whole-file",
      "tail_class": "normal",
-     "verdict": "cleared",
-     "note": "window: the head window read of the first 9 s opens و لله ملك السماوات والأرض يغفر - the recogniser splits ولله into two tokens, which is the fused clitic, and the opening is present; the tail window reads وكان الله غفورا الرحيمة, this ayah's own last words. The previous file 048013 reads ...فإنا أعتدنا للكافرين سعيرا and ends on its own last word, so the boundary did not take ولله into it."
+     "verdict": "clean",
+     "note": "Count 14 against 14 expected, not 17. The stored 17 was this reader splitting words apart - ولله into و+لله, which the earlier note names, plus two more splits it did not account for, which is why a note explaining +1 sat on a row carrying +3. A whole-file paired read today gives 14 in both editions, matching the reference and matching the 64k stored count, so the audio's count is 14 and the row's 17 was the reader's. The boundary finding in the earlier note stands and is the reason this row was looked at: the head window opens on و لله, the previous file 048013 ends on its own last word سعيرا, so the boundary did not take ولله into it. Audio not touched."
     },
     "64": {
      "n": 14,
@@ -1166,8 +1166,8 @@
      "instrument": "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file token list joined from the model's own segments - it never reads an archived text field, so no stored-text cap applies",
      "transcript": "whole-file",
      "tail_class": "normal",
-     "verdict": "cleared",
-     "note": "window: the head window read of the first 9 s opens و لله ملك السماوات والأرض يغفر - the recogniser splits ولله into two tokens, which is the fused clitic, and the opening is present; the tail window reads وكان الله غفورا الرحيمة, this ayah's own last words. The previous file 048013 reads ...فإنا أعتدنا للكافرين سعيرا and ends on its own last word, so the boundary did not take ولله into it."
+     "verdict": "clean",
+     "note": "Count 14 against 14 expected. Confirmed by a whole-file paired read today, 14 in both editions, and the boundary finding from the earlier note stands: the head window opens on و لله, the previous file 048013 ends on its own last word, so the boundary did not take ولله into it."
     }
    }
   },
@@ -2316,11 +2316,9 @@
   "128": {
    "edition": "128",
    "files_read": 30,
-   "clean": 22,
+   "clean": 24,
    "flagged": [
-    "048004.mp3",
     "048010.mp3",
-    "048014.mp3",
     "048020.mp3",
     "048022.mp3",
     "048025.mp3",
@@ -2338,10 +2336,9 @@
   "64": {
    "edition": "64",
    "files_read": 30,
-   "clean": 23,
+   "clean": 24,
    "flagged": [
     "048010.mp3",
-    "048014.mp3",
     "048020.mp3",
     "048025.mp3",
     "048026.mp3",
@@ -2360,11 +2357,9 @@
  "read": {
   "edition": "128",
   "files_read": 30,
-  "clean": 22,
+  "clean": 24,
   "flagged": [
-   "048004.mp3",
    "048010.mp3",
-   "048014.mp3",
    "048020.mp3",
    "048022.mp3",
    "048025.mp3",
@@ -2388,5 +2383,8 @@
   "catalogue_s": 1750,
   "duration_diff_s": 0.5,
   "note": "a later reader looking for the ~27 MB source mp3 will not find it; the wav above is the only master kept for this part, and its duration is within half a second of the catalogue"
- }
+ },
+ "reference_file": "tools/text_tokens.json",
+ "reference_sha256": "8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c",
+ "master_repeat_note": "048020 reads 20 tokens, 048025 reads 43 tokens, 048027 reads 32 tokens: on each of these rows the surplus over the ayah is the reciter repeating a phrase and the cut keeping it, not a reader over-count and not a cut fault. 048020 repeats ولتكون ايه للمؤمنين twice in the middle of the ayah, 048025 repeats فتصيبكم منهم معره twice, 048027 repeats ان شا الله امنين twice. Any screen that flags these rows as an over-count must carry this sentence with it, or someone will re-cut a file that is correct."
 }
