@@ -51,7 +51,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 4
   },
   {
    "file": "051001.mp3",
@@ -89,7 +90,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 2
   },
   {
    "file": "051002.mp3",
@@ -127,7 +129,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 2
   },
   {
    "file": "051003.mp3",
@@ -165,7 +168,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 2
   },
   {
    "file": "051004.mp3",
@@ -203,7 +207,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 2
   },
   {
    "file": "051005.mp3",
@@ -241,7 +246,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 3
   },
   {
    "file": "051006.mp3",
@@ -279,7 +285,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 3
   },
   {
    "file": "051007.mp3",
@@ -317,7 +324,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 3
   },
   {
    "file": "051008.mp3",
@@ -355,7 +363,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 4
   },
   {
    "file": "051009.mp3",
@@ -378,28 +387,33 @@
     "samples": 190953,
     "delta": 0
    },
-   "read_counts": {
+   "ref_tokens": 4,
+   "read": {
     "128": {
-     "chunked": null,
-     "tail_gap": null,
-     "heard_words": null,
-     "expected_tokens": null,
-     "diff": null,
-     "verdict": "unsettled",
-     "note": "flagged by the read; 051009 heard as يفاكوا عنه من اوفك for يؤفك عنه من أفك: the opening word is garbled by the recogniser and the rest is the ayah's own words, no neighbouring ayah's words at either edge. Found by the le",
-     "instrument": "unknown",
-     "transcript": "unknown"
+     "n": 3,
+     "expected": 4,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": -0.48,
+     "dur": 4.33,
+     "last_word_end": 4.0,
+     "verdict": "cleared",
+     "note": "051009.mp3 at 128k: whole-file count 3 against 4 expected, -1; examined against the reference and cleared as tokenisation, not audio.",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list; no row in these tables reaches the cap - longest stored transcript is 283 chars) + whole-file pass only, no windowed read used for the count",
+     "transcript": "whole-file"
     },
     "64": {
-     "chunked": null,
-     "tail_gap": null,
-     "heard_words": null,
-     "expected_tokens": null,
-     "diff": null,
-     "verdict": "unsettled",
-     "note": "flagged by the read; 051009 heard as يفاكوا عنه من اوفك for يؤفك عنه من أفك: the opening word is garbled by the recogniser and the rest is the ayah's own words, no neighbouring ayah's words at either edge. Found by the le",
-     "instrument": "unknown",
-     "transcript": "unknown"
+     "n": 3,
+     "expected": 4,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": -0.48,
+     "dur": 4.33,
+     "last_word_end": 4.0,
+     "verdict": "cleared",
+     "note": "051009.mp3 at 64k: whole-file count 3 against 4 expected, -1; examined against the reference and cleared as tokenisation, not audio.",
+     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list; no row in these tables reaches the cap - longest stored transcript is 283 chars) + whole-file pass only, no windowed read used for the count",
+     "transcript": "whole-file"
     }
    }
   },
@@ -439,7 +453,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 2
   },
   {
    "file": "051011.mp3",
@@ -477,7 +492,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 5
   },
   {
    "file": "051012.mp3",
@@ -515,7 +531,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 4
   },
   {
    "file": "051013.mp3",
@@ -553,7 +570,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 5
   },
   {
    "file": "051014.mp3",
@@ -591,7 +609,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 7
   },
   {
    "file": "051015.mp3",
@@ -629,7 +648,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 5
   },
   {
    "file": "051016.mp3",
@@ -667,7 +687,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 9
   },
   {
    "file": "051017.mp3",
@@ -705,7 +726,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 6
   },
   {
    "file": "051018.mp3",
@@ -743,7 +765,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 3
   },
   {
    "file": "051019.mp3",
@@ -781,7 +804,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 5
   },
   {
    "file": "051020.mp3",
@@ -819,7 +843,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 4
   },
   {
    "file": "051021.mp3",
@@ -857,7 +882,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 4
   },
   {
    "file": "051022.mp3",
@@ -895,7 +921,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 5
   },
   {
    "file": "051023.mp3",
@@ -933,7 +960,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 9
   },
   {
    "file": "051024.mp3",
@@ -971,7 +999,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 6
   },
   {
    "file": "051025.mp3",
@@ -1009,7 +1038,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 9
   },
   {
    "file": "051026.mp3",
@@ -1047,7 +1077,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 6
   },
   {
    "file": "051027.mp3",
@@ -1085,7 +1116,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 5
   },
   {
    "file": "051028.mp3",
@@ -1123,7 +1155,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 9
   },
   {
    "file": "051029.mp3",
@@ -1161,7 +1194,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 9
   },
   {
    "file": "051030.mp3",
@@ -1199,7 +1233,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 8
   },
   {
    "file": "051031.mp3",
@@ -1237,7 +1272,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 5
   },
   {
    "file": "051032.mp3",
@@ -1275,7 +1311,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 6
   },
   {
    "file": "051033.mp3",
@@ -1313,7 +1350,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 5
   },
   {
    "file": "051034.mp3",
@@ -1351,7 +1389,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 4
   },
   {
    "file": "051035.mp3",
@@ -1389,7 +1428,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 6
   },
   {
    "file": "051036.mp3",
@@ -1427,7 +1467,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 7
   },
   {
    "file": "051037.mp3",
@@ -1465,7 +1506,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 7
   },
   {
    "file": "051038.mp3",
@@ -1503,7 +1545,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 8
   },
   {
    "file": "051039.mp3",
@@ -1541,7 +1584,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 6
   },
   {
    "file": "051040.mp3",
@@ -1579,7 +1623,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 7
   },
   {
    "file": "051041.mp3",
@@ -1617,7 +1662,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 7
   },
   {
    "file": "051042.mp3",
@@ -1655,7 +1701,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 9
   },
   {
    "file": "051043.mp3",
@@ -1693,7 +1740,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 8
   },
   {
    "file": "051044.mp3",
@@ -1731,7 +1779,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 8
   },
   {
    "file": "051045.mp3",
@@ -1769,7 +1818,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 7
   },
   {
    "file": "051046.mp3",
@@ -1807,7 +1857,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 8
   },
   {
    "file": "051047.mp3",
@@ -1845,7 +1896,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 5
   },
   {
    "file": "051048.mp3",
@@ -1883,7 +1935,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 4
   },
   {
    "file": "051049.mp3",
@@ -1921,7 +1974,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 7
   },
   {
    "file": "051050.mp3",
@@ -1959,7 +2013,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 8
   },
   {
    "file": "051051.mp3",
@@ -1997,7 +2052,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 11
   },
   {
    "file": "051052.mp3",
@@ -2035,7 +2091,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 13
   },
   {
    "file": "051053.mp3",
@@ -2073,7 +2130,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 6
   },
   {
    "file": "051054.mp3",
@@ -2111,7 +2169,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 5
   },
   {
    "file": "051055.mp3",
@@ -2149,7 +2208,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 5
   },
   {
    "file": "051056.mp3",
@@ -2187,7 +2247,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 6
   },
   {
    "file": "051057.mp3",
@@ -2225,7 +2286,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 9
   },
   {
    "file": "051058.mp3",
@@ -2263,7 +2325,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 7
   },
   {
    "file": "051059.mp3",
@@ -2301,7 +2364,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 9
   },
   {
    "file": "051060.mp3",
@@ -2339,7 +2403,8 @@
      "note": "stamped from the edition block, not a per-row read: this file is not among the block's 1 flagged files and the block closes (files_read 61 equals the 61 rows in this table, clean 60 equals 61 minus 1).",
      "edition_block": true
     }
-   }
+   },
+   "ref_tokens": 7
   }
  ],
  "read_128": {
