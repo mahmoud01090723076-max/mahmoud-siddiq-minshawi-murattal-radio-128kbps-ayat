@@ -1150,3 +1150,10 @@ Read this before writing a table.
     than by the field name it stores them under, since 1,076 of these rows say first and last while the newer ones
     say first_heard and last_heard; and check edge_ref_sha256 on the row itself before quoting any rate from it, so
     the reference a number was measured against travels with the number.
+
+    Worked example, and the cleanest one in this file: after wG's edge stamp, 1,222 blocks carried edge_ref_sha256 and the
+    audio check took the first 64-hex string on each row and compared the mp3 against it. It reported 1,208 files as not
+    matching their recorded sha256. Every one was false. The two values are both sha256s, both 64 hex characters, both on
+    the same row, so no check can tell them apart by shape - only by name. Compare a field you have named, never a string
+    that looks like the right kind of value. This replaced nothing: the word-timestamped case above stays, because that one
+    is a substring in a word and this one is a different fact in the same shape, and a reader meets both.
