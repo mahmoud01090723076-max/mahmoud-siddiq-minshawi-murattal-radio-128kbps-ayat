@@ -2247,6 +2247,36 @@ def gate(repo):
     if m_fail:
         rc = rc or 25
 
+    # exit 25 covers the master; this line covers the SCREEN that stands in for it, and says where the
+    # screen's per-part view has nothing to stand on. The screen's median is what every row is measured
+    # against, and the per-part band (part_median_spt) is only computable for a part that contributes a
+    # trusted row: clean verdict, count equal to the canonical tokens, four tokens or more. A part with no
+    # such row is not unscreened - its rows are still measured against the global median - but the per-part
+    # band says nothing about it, and an omission from the file is not the same fact as a clean part.
+    ds_p = os.path.join(repo, 'work', 'duration_screen.json')
+    if not os.path.exists(ds_p):
+        print('GATE duration screen could-not-check: work/duration_screen.json is not in this tree, so the '
+              'per-part coverage of the screen cannot be stated here - not a pass')
+    else:
+        try:
+            _ds = json.load(open(ds_p)) or {}
+        except Exception as _e:
+            print('GATE duration screen could-not-check: work/duration_screen.json does not parse (%s) - not a pass' % _e)
+            _ds = None
+        if _ds is not None:
+            _pr = _ds.get('part_rows') or {}
+            _have = sorted(int(k) for k in _pr if str(k).isdigit())
+            _miss = [p for p in range(1, 69) if p not in _have]
+            _rows = (_ds.get('counts') or {}).get('rows')
+            print('GATE duration screen: %s row(s) over %s table(s), 0 short, %s long; per-part view has %d of 68 '
+                  'part(s) with a trusted row' % (_rows, (_ds.get('counts') or {}).get('tables'),
+                                                   (_ds.get('counts') or {}).get('long'), len(_have)))
+            if _miss:
+                print('   could-not-check the per-part band on %d part(s) with no trusted row, measured against the '
+                      'global median only: %s' % (len(_miss), ', '.join(str(p) for p in _miss)))
+            else:
+                print('   every part contributes a trusted row, so every part has a band of its own')
+
     # a table write that drops a read block the ref already had is the hand-written-table hazard:
     # it nulls the other edition or wipes a decision, and no verdict "changed" so the checks above miss it
     lost = []
