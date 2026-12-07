@@ -119,6 +119,33 @@ def gate(repo):
     # a note that describes work the tree does not contain is worse than no note
     bad_audio = []
     import subprocess as _sp
+    # which edition this clone holds, so a [64] claim is checked against the 64k clone's file and a
+    # [128] claim against the 128k clone's. Without --other the local clone is used for both, which is
+    # only correct when the clone holds the edition in question.
+    other = sys.argv[sys.argv.index('--other') + 1] if '--other' in sys.argv else None
+    clone_ed = None
+    if '--clone-edition' in sys.argv:
+        clone_ed = sys.argv[sys.argv.index('--clone-edition') + 1]
+    elif other:
+        probe = ['012043.mp3', '001001.mp3', '002000.mp3']
+        for name in probe:
+            here, there = os.path.join(repo, name), os.path.join(other, name)
+            if os.path.exists(here) and os.path.exists(there):
+                bh = _sp.run(['ffprobe', '-v', 'error', '-select_streams', 'a:0', '-show_entries',
+                              'stream=bit_rate', '-of', 'csv=p=0', here], capture_output=True, text=True).stdout.strip()
+                bt = _sp.run(['ffprobe', '-v', 'error', '-select_streams', 'a:0', '-show_entries',
+                              'stream=bit_rate', '-of', 'csv=p=0', there], capture_output=True, text=True).stdout.strip()
+                if (bh, bt) == ('128000', '64000'):
+                    clone_ed = '128'
+                elif (bh, bt) == ('64000', '128000'):
+                    clone_ed = '64'
+                if clone_ed:
+                    break
+    def audio_path(name, ed):
+        if other and clone_ed and ed != clone_ed:
+            return os.path.join(other, name)
+        return os.path.join(repo, name)
+    import hashlib
     for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
         d = json.load(open(tbl))
         note = str(d.get('edition_note') or '')
@@ -129,7 +156,7 @@ def gate(repo):
             continue
         want_br = '64000' if ed == '64' else '128000'
         for r in d.get('files') or []:
-            path = os.path.join(repo, r['file'])
+            path = audio_path(r['file'], ed)
             if not os.path.exists(path):
                 continue
             out = _sp.run(['ffprobe', '-v', 'error', '-select_streams', 'a:0',
@@ -137,6 +164,64 @@ def gate(repo):
                           capture_output=True, text=True).stdout.strip()
             if out and out != want_br:
                 bad_audio.append((r['file'], ed, out, want_br))
+    # where a row records the file's own sha256 and size, the file in that edition's clone must match:
+    # a re-encode that merely probes at the right bitrate still fails this, and a clobbered file that
+    # was never re-encoded fails it too
+    bad_hash = []
+    for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+        d = json.load(open(tbl))
+        for r in d.get('files') or []:
+            b = r.get('read_counts') or r.get('read') or {}
+            for ed in ('128', '64'):
+                blk = b.get(ed)
+                if not isinstance(blk, dict):
+                    continue
+                want_sha = blk.get('sha256') or blk.get('sha')
+                want_sz = blk.get('bytes') or blk.get('byte_size') or blk.get('size')
+                if not want_sha and not want_sz:
+                    continue
+                path = audio_path(r['file'], ed)
+                if not os.path.exists(path):
+                    continue
+                if want_sz and int(want_sz) != os.path.getsize(path):
+                    bad_hash.append((r['file'], ed, 'size %d' % os.path.getsize(path), str(want_sz)))
+                    continue
+                if want_sha:
+                    h = hashlib.sha256(open(path, 'rb').read()).hexdigest()
+                    if not h.startswith(str(want_sha)[:16]):
+                        bad_hash.append((r['file'], ed, 'sha ' + h[:16], str(want_sha)[:16]))
+    if bad_hash:
+        print('GATE FAIL %d file(s) do not match the sha256/size their row records:' % len(bad_hash))
+        for k, ed, got, want in bad_hash[:20]:
+            print('   %s [%s] file has %s, row records %s' % (k, ed, got, want))
+        rc = rc or 8
+    # a classification field that contradicts a positive verdict fails the row: the waiver lived in a
+    # different field from the verdict, so the verdict check never saw it
+    NEG = {'waivered', 'waived', 'unresolved', 'unexamined', 'unsettled', 'pending', 'open'}
+    contra = []
+    for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+        d = json.load(open(tbl))
+        for r in d.get('files') or []:
+            b = r.get('read_counts') or r.get('read') or {}
+            for ed in ('128', '64'):
+                blk = b.get(ed)
+                if not isinstance(blk, dict) or blk.get('verdict') not in GOOD:
+                    continue
+                words = set()
+                for fld in ('head_class', 'class', 'classification', 'count_status', 'token_status'):
+                    if isinstance(r.get(fld), str):
+                        words.add(r[fld])
+                hw = r.get('head_waiver')
+                if isinstance(hw, dict) and isinstance(hw.get('class'), str):
+                    words.add(hw['class'])
+                bad = sorted(w for w in words if w.lower() in NEG)
+                if bad:
+                    contra.append((r['file'], ed, blk.get('verdict'), ','.join(bad)))
+    if contra:
+        print('GATE FAIL %d row-edition(s) carry a positive verdict beside a contradicting classification:' % len(contra))
+        for k, ed, v, w in contra[:20]:
+            print('   %s [%s] verdict %s beside %s' % (k, ed, v, w))
+        rc = rc or 9
     for k, r in now.items():
         b = r.get('read_counts') or r.get('read') or {}
         for ed, want_br in (('128', '128000'), ('64', '64000')):
@@ -181,6 +266,7 @@ def gate(repo):
         rc = rc or 3
     else:
         print('GATE ok no verdict changed without a new read')
+    print('EXIT %d' % rc)
     return rc
 
 
