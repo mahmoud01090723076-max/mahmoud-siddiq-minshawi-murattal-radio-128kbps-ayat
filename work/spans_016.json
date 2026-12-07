@@ -7772,8 +7772,8 @@
    "master": "11483176"
   }
  ],
- "read_counts": [
-  {
+ "read_counts": {
+  "128": {
    "edition": "128",
    "files_read": 129,
    "clean": 120,
@@ -7792,7 +7792,7 @@
    "method": "whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checked against the file own ayah",
    "flagged_note": "all are recogniser mangling of the edge word at a correct boundary; each was re-read as a direct 3 s head and 3 s tail and opens on its own ayah first word and closes on its last"
   },
-  {
+  "64": {
    "edition": "64",
    "files_read": 129,
    "clean": 120,
@@ -7811,7 +7811,7 @@
    "method": "whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checked against the file own ayah",
    "flagged_note": "all are recogniser mangling of the edge word at a correct boundary; each was re-read as a direct 3 s head and 3 s tail and opens on its own ayah first word and closes on its last"
   }
- ],
+ },
  "duration_check": {
   "test": "decoded sample count per file against its own plan span, both editions",
   "result": {
@@ -7834,5 +7834,8 @@
   "31": "11483176"
  },
  "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured.",
- "note": " What happened to this table: the reads existed on the worker disk from an earlier run (129 files x 2 editions) and were never committed, so the table carried a block-stamped verdict with a null instrument for a surah that had 258 reads behind it. This version transcribes those records into the rows, re-reads the five chunked rows in a single whole-file pass, and names the instrument and transcript on every row. A duration argument is decisive only when the implied words per second exceeds the fastest exact read in the same surah. Otherwise it is a screen, not a proof. Fastest exact read in each table, so the test can be applied without recomputing it: 014 0.838 words per second (014038), 015 0.823 (015032), 016 0.848 (016073)."
+ "note": " What happened to this table: the reads existed on the worker disk from an earlier run (129 files x 2 editions) and were never committed, so the table carried a block-stamped verdict with a null instrument for a surah that had 258 reads behind it. This version transcribes those records into the rows, re-reads the five chunked rows in a single whole-file pass, and names the instrument and transcript on every row. A duration argument is decisive only when the implied words per second exceeds the fastest exact read in the same surah. Otherwise it is a screen, not a proof. Fastest exact read in each table, so the test can be applied without recomputing it: 014 0.838 words per second (014038), 015 0.823 (015032), 016 0.848 (016073).",
+ "open_items": [
+  "normalised the header: the top-level `read_counts` was a list of edition blocks while every row records its read under a dict keyed by edition. It is now a dict keyed by edition too, so the header and the rows speak one convention; the list form is in git history at the commit before this one. The keys and values are unchanged, only the container."
+ ]
 }

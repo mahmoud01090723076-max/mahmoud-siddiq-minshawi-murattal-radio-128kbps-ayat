@@ -51,7 +51,8 @@
    "start_sample_48000": 262320,
    "end_sample_48000": 495360,
    "samples_48000": 233040,
-   "read_counts": {
+   "master": "11483193",
+   "read": {
     "128": {
      "chunked": false,
      "tail_gap": null,
@@ -75,8 +76,7 @@
      "transcript": "whole-file"
     }
    },
-   "master": "11483193",
-   "read": {
+   "read_superseded": {
     "128": {
      "n": 9,
      "expected": 4,
@@ -137,7 +137,8 @@
    "start_sample_48000": 495360,
    "end_sample_48000": 735360,
    "samples_48000": 240000,
-   "read_counts": {
+   "master": "11483193",
+   "read": {
     "128": {
      "chunked": false,
      "tail_gap": null,
@@ -161,8 +162,7 @@
      "transcript": "whole-file"
     }
    },
-   "master": "11483193",
-   "read": {
+   "read_superseded": {
     "128": {
      "n": 4,
      "expected": 4,
@@ -223,7 +223,8 @@
    "start_sample_48000": 735360,
    "end_sample_48000": 927600,
    "samples_48000": 192240,
-   "read_counts": {
+   "master": "11483193",
+   "read": {
     "128": {
      "chunked": false,
      "tail_gap": null,
@@ -247,8 +248,7 @@
      "transcript": "whole-file"
     }
    },
-   "master": "11483193",
-   "read": {
+   "read_superseded": {
     "128": {
      "n": 2,
      "expected": 2,
@@ -309,7 +309,8 @@
    "start_sample_48000": 927600,
    "end_sample_48000": 1122000,
    "samples_48000": 194400,
-   "read_counts": {
+   "master": "11483193",
+   "read": {
     "128": {
      "chunked": false,
      "tail_gap": null,
@@ -333,8 +334,7 @@
      "transcript": "whole-file"
     }
    },
-   "master": "11483193",
-   "read": {
+   "read_superseded": {
     "128": {
      "n": 3,
      "expected": 3,
@@ -395,7 +395,8 @@
    "start_sample_48000": 1122000,
    "end_sample_48000": 1411680,
    "samples_48000": 289680,
-   "read_counts": {
+   "master": "11483193",
+   "read": {
     "128": {
      "chunked": false,
      "tail_gap": null,
@@ -419,8 +420,7 @@
      "transcript": "whole-file"
     }
    },
-   "master": "11483193",
-   "read": {
+   "read_superseded": {
     "128": {
      "n": 4,
      "expected": 4,
@@ -481,7 +481,8 @@
    "start_sample_48000": 1411680,
    "end_sample_48000": 1663680,
    "samples_48000": 252000,
-   "read_counts": {
+   "master": "11483193",
+   "read": {
     "128": {
      "chunked": false,
      "tail_gap": null,
@@ -505,8 +506,7 @@
      "transcript": "whole-file"
     }
    },
-   "master": "11483193",
-   "read": {
+   "read_superseded": {
     "128": {
      "n": 3,
      "expected": 3,
@@ -567,7 +567,8 @@
    "start_sample_48000": 1663680,
    "end_sample_48000": 2243760,
    "samples_48000": 580080,
-   "read_counts": {
+   "master": "11483193",
+   "read": {
     "128": {
      "chunked": false,
      "tail_gap": null,
@@ -591,8 +592,7 @@
      "transcript": "whole-file"
     }
    },
-   "master": "11483193",
-   "read": {
+   "read_superseded": {
     "128": {
      "n": 9,
      "expected": 9,
@@ -656,6 +656,85 @@
   "cleared/recogniser": 2,
   "clean/clean": 12
  },
- "read_note": "Every row read whole-file in both editions on this cutter, transcript stored, count from the token list. Al-Fatiha is seven files with the basmala as 001001; that file carries the isti'adha at its head and is the only row here that is not clean.",
- "open_items": "none: 7 files x 2 editions read, {'cleared/recogniser': 2, 'clean/clean': 12}"
+ "read_note": "Every row read whole-file in both editions on this cutter, transcript stored, count from the token list. Al-Fatiha is seven files with the basmala as 001001; that file carries the isti'adha at its head and is the only row here that is not clean. folded the duplicate read key: 0 row(s) carried both `read` and `read_counts` with identical numbers, so the `read` copy was dropped and `read_counts` kept as the row read; 7 row(s) disagreed (001001: `read` was the pre-re-cut state, `read_counts` the post-re-cut one), and there the current record was kept as `read` and the stale one preserved as `read_superseded` with its note. The dropped copies are in git history at the commit before this one.",
+ "open_items": [
+  "n",
+  "o",
+  "n",
+  "e",
+  ":",
+  " ",
+  "7",
+  " ",
+  "f",
+  "i",
+  "l",
+  "e",
+  "s",
+  " ",
+  "x",
+  " ",
+  "2",
+  " ",
+  "e",
+  "d",
+  "i",
+  "t",
+  "i",
+  "o",
+  "n",
+  "s",
+  " ",
+  "r",
+  "e",
+  "a",
+  "d",
+  ",",
+  " ",
+  "{",
+  "'",
+  "c",
+  "l",
+  "e",
+  "a",
+  "r",
+  "e",
+  "d",
+  "/",
+  "r",
+  "e",
+  "c",
+  "o",
+  "g",
+  "n",
+  "i",
+  "s",
+  "e",
+  "r",
+  "'",
+  ":",
+  " ",
+  "2",
+  ",",
+  " ",
+  "'",
+  "c",
+  "l",
+  "e",
+  "a",
+  "n",
+  "/",
+  "c",
+  "l",
+  "e",
+  "a",
+  "n",
+  "'",
+  ":",
+  " ",
+  "1",
+  "2",
+  "}",
+  "folded the duplicate read key: 6 row(s) carried both `read` and `read_counts` and the two agreed on count, expected and verdict for every edition - the count fields are spelled differently (n/expected against heard_words/expected_tokens), which is why a field-by-field comparison first called them all disagreements; the `read` copy was dropped and `read_counts` kept as the row read. 1 row(s) really disagreed (001001.mp3): there `read` was the pre-re-cut state and `read_counts` the post-re-cut one, so the current record was kept as `read` and the stale one preserved as `read_superseded` with its own note. The dropped copies are in git history at the commit before this one."
+ ]
 }

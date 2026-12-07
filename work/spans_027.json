@@ -33,8 +33,8 @@
    "decision": "dropped: part 43 opens mid-surah 27, so this basmala is not a file"
   }
  ],
- "read_counts": [
-  {
+ "read_counts": {
+  "128": {
    "edition": "128",
    "files_read": 94,
    "clean": 90,
@@ -48,7 +48,7 @@
    "method": "whole-file ASR, every file; truncation judged against the file's last speech end",
    "flagged_note": "027060/61/63 heard amma where the ayah opens amman, first-word 0.67 last word 1.00; 027001 tasin heard as tasin, the muqattaat transcription limit"
   },
-  {
+  "64": {
    "edition": "64",
    "files_read": 94,
    "clean": 90,
@@ -62,7 +62,7 @@
    "method": "whole-file ASR, every file; truncation judged against the file's last speech end",
    "flagged_note": "027060/61/63 heard amma where the ayah opens amman, first-word 0.67 last word 1.00; 027001 tasin heard as tasin, the muqattaat transcription limit"
   }
- ],
+ },
  "files": [
   {
    "file": "027000.mp3",
@@ -6904,5 +6904,8 @@
  },
  "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured.",
  "reference_file": "tools/text_tokens.json",
- "reference_sha256": "8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c"
+ "reference_sha256": "8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c",
+ "open_items": [
+  "normalised the header: the top-level `read_counts` was a list of edition blocks while every row records its read under a dict keyed by edition. It is now a dict keyed by edition too, so the header and the rows speak one convention; the list form is in git history at the commit before this one. The keys and values are unchanged, only the container."
+ ]
 }
