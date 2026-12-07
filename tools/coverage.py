@@ -241,6 +241,67 @@ def fusion_accounted(b, ref=None):
     return fusion_claims(b, ref)[0]
 
 
+_CORR = _re.compile(r'n\s+corrected\s+from\s+(\d+)\s+to\s+(\d+)', _re.I)
+
+
+def count_corrected(b):
+    """(True, detail) when a row's n was brought into agreement with the row's own records, (False, reason) when a
+    correction is claimed but the records do not now agree.
+
+    The owner's split of 8 December 2026: a row whose deficit is covered after its count was corrected is not the
+    same good news as a row the audio closed. The correction is an audio-neutral fact about the records, so it gets
+    its own bucket rather than being added into a total that then reads as if the read had been checked. The claim
+    is verified against the row rather than believed: n, n_tokens, the token list and the transcript text must all
+    read the corrected number, or the correction is refused and the row keeps whatever other ground it has.
+    """
+    note = b.get('note') if isinstance(b.get('note'), str) else ''
+    m = _CORR.search(note)
+    if not m:
+        return False, None
+    old, new = int(m.group(1)), int(m.group(2))
+    n = b.get('n')
+    ntok = b.get('n_tokens')
+    toks = b.get('tokens')
+    txt = b.get('transcript_text')
+    why = []
+    if n != new:
+        why.append('n is %s and the note says the correction made it %s' % (n, new))
+    if not isinstance(ntok, int) or ntok != n:
+        why.append('n_tokens is %s against n %s' % (ntok, n))
+    if not isinstance(toks, list) or len(toks) != n:
+        why.append('the token list holds %s against n %s'
+                   % (len(toks) if isinstance(toks, list) else 'no list', n))
+    if not isinstance(txt, str) or len(txt.split()) != n:
+        why.append('the transcript text holds %s word(s) against n %s'
+                   % (len(txt.split()) if isinstance(txt, str) else 'no text', n))
+    if why:
+        return False, 'claimed and refused: ' + '; '.join(why)
+    return True, ('n corrected from %d to %d, and n_tokens, the token list and the transcript text all read %d'
+                  % (old, new, n))
+
+
+def explained_grounds(b, ref=None, deficit=None):
+    """The grounds on which a short row is explained, as a list, so the count can be split rather than summed.
+
+    Three grounds, and a row can carry more than one:
+      fusion            a named fusion whose reference positions and heard token check out accounts for the whole
+                        deficit. A statement about the audio.
+      count_correction  the row's n was brought into agreement with its own records and the deficit left over is
+                        covered. A statement about the records.
+      named_collapse    the note names the collapse by its tokens and its time range and an independent check sits
+                        beside it. A statement about the audio, on the route that predates fusions.
+    A total that adds these together says the audio closed rows it never touched, so the gate prints them apart.
+    """
+    g = []
+    if isinstance(deficit, int) and deficit > 0 and fusion_accounted(b, ref) == deficit:
+        g.append('fusion')
+    if count_corrected(b)[0]:
+        g.append('count_correction')
+    if 'fusion' not in g and explained_short({}, b, deficit, ref):
+        g.append('named_collapse')
+    return g
+
+
 EXIT34_SELFTEST = [
     # A fusion row whose named fusions account for the whole deficit leaves the list.
     ('a fusion row with matching arithmetic leaves the list',
@@ -298,6 +359,49 @@ def exit34_selftest():
                   'stays, a row naming one fusion while two short stays, and a claim that is not the concatenation '
                   'is refused with a reason instead of passing as a bare short count'
                   % (len(EXIT34_SELFTEST), len(EXIT34_SELFTEST)))
+
+
+GROUNDS_SELFTEST = [
+    # 004040[64] on the tree of 8 December 2026: one fusion covers the deficit, and the n it covers was corrected
+    # from 13 to 14 against the row's own records. Both grounds, and the row has to say so.
+    ('a row carried by a fusion and a count correction reports both',
+     {'n': 14, 'n_tokens': 14, 'expected': 15,
+      'tokens': ['ان'] * 7 + ['تكحسنه'] + ['ان'] * 6,
+      'transcript_text': ' '.join(['ان'] * 7 + ['تكحسنه'] + ['ان'] * 6),
+      'fusion_pairs': [{'ref_positions': [8, 9], 'heard': 'تكحسنه'}],
+      'note': 'n corrected from 13 to 14 on the row own records: n_tokens is 14, the token list is 14 tokens'},
+     1, ['ا'] * 7 + ['تك', 'حسنه'] + ['ا'] * 6, ['fusion', 'count_correction']),
+    # A fusion with no correction claim is one ground, not two.
+    ('a fusion row with no correction claim reports one ground',
+     {'n': 22, 'expected': 23, 'tokens': ['اظظلموا'],
+      'fusion_pairs': [{'ref_positions': [11, 12], 'heard': 'اظظلموا'}],
+      'note': 'heard اظظلموا where the ayah has اذ ظلموا'},
+     1, ['ا'] * 10 + ['اذ', 'ظلموا'], ['fusion']),
+    # The refusal: a correction is claimed but the row's own records still disagree, so the claim is not a ground.
+    ('a claimed correction the records do not support is refused',
+     {'n': 14, 'n_tokens': 13, 'expected': 15,
+      'tokens': ['ان'] * 7 + ['تكحسنه'] + ['ان'] * 6,
+      'transcript_text': ' '.join(['ان'] * 7 + ['تكحسنه'] + ['ان'] * 6),
+      'fusion_pairs': [{'ref_positions': [8, 9], 'heard': 'تكحسنه'}],
+      'note': 'n corrected from 13 to 14 on the row own records'},
+     1, ['ا'] * 7 + ['تك', 'حسنه'] + ['ا'] * 6, ['fusion']),
+]
+
+
+def exit34_grounds_selftest():
+    """The split must accept both grounds, report one where only one holds, and refuse a correction the row's own
+    records do not support. A fixture that proved only the both-grounds case would let a claimed correction through
+    as a records fact without the records."""
+    bad = []
+    for label, b, deficit, ref, want in GROUNDS_SELFTEST:
+        got = explained_grounds(b, ref, deficit)
+        if got != want:
+            bad.append('%s: got %s, wanted %s' % (label, got, want))
+    if bad:
+        return False, '%d of %d case(s) wrong: %s' % (len(bad), len(GROUNDS_SELFTEST), '; '.join(bad))
+    return True, ('%d of %d cases matched: a fusion plus a supported correction reports both grounds, a fusion '
+                  'alone reports one, and a claimed correction the records contradict is refused'
+                  % (len(GROUNDS_SELFTEST), len(GROUNDS_SELFTEST)))
 
 
 
@@ -2627,16 +2731,52 @@ def gate(repo):
                 e = b.get('expected') if b.get('expected') is not None else b.get('expected_tokens')
                 if isinstance(n, int) and isinstance(e, int) and n < e:
                     _ref34 = _ref_for34(r.get('file'))
-                    (_ex if explained_short(r, b, e - n, _ref34) else _unex).append((os.path.basename(tbl), r.get('file'), ed, n, e))
+                    if explained_short(r, b, e - n, _ref34):
+                        _g34 = explained_grounds(b, _ref34, e - n)
+                        _d34 = {}
+                        if 'fusion' in _g34:
+                            _d34['fusion'] = ('named fusions account for %d of a deficit of %d'
+                                              % (fusion_accounted(b, _ref34), e - n))
+                        if 'count_correction' in _g34:
+                            _d34['count_correction'] = count_corrected(b)[1]
+                        if 'named_collapse' in _g34:
+                            _d34['named_collapse'] = ('the note names the collapse by its tokens and its time '
+                                                      'range with an independent check beside it')
+                        _ex.append((os.path.basename(tbl), r.get('file'), ed, n, e, _g34, _d34))
+                    else:
+                        _unex.append((os.path.basename(tbl), r.get('file'), ed, n, e))
                     if isinstance(b.get('fusion_pairs'), list) and b.get('fusion_pairs'):
                         _acc34, _why34 = fusion_claims(b, _ref34)
                         if _why34:
                             _refused34.append((os.path.basename(tbl), r.get('file'), ed, '; '.join(_why34)))
-    print('GATE exit 34 short counts: %d explained (cleared, count short, named collapse plus an independent '
-          'check, or named fusions that account for the whole deficit) and %d short without an explanation - the unexplained ones are reader findings that do not '
-          'close a part and do not open one either, and they are the list to work through: %s'
-          % (len(_ex), len(_unex),
+    # The explained count is SPLIT, not summed, on the owner's correction of 8 December 2026: a row carried by a
+    # fusion is a statement about the audio and a row carried by a count correction is a statement about the
+    # records, and a total that adds them says the audio closed rows it never touched. 004040[64] carries both and
+    # is counted in both, with the overlap named, so the parts never silently exceed the whole.
+    _byf = [x for x in _ex if 'fusion' in x[5]]
+    _byc = [x for x in _ex if 'count_correction' in x[5]]
+    _byk = [x for x in _ex if 'named_collapse' in x[5]]
+    _both = [x for x in _ex if len(x[5]) > 1]
+    _nog = [x for x in _ex if not x[5]]
+    print('GATE exit 34 short counts: %d explained, split by ground - %d by fusion arithmetic (the deficit covered '
+          'by a named fusion whose reference positions and heard token check out: a statement about the audio), '
+          '%d by a count correction (n brought into agreement with the row own token list and transcript and the '
+          'deficit left over covered: a statement about the records, which says nothing about whether the read is '
+          'complete), %d by a named collapse with a time range and an independent check; %d row-edition(s) carry '
+          'more than one ground and are counted in each, %d carry none and are counted nowhere; %d short without '
+          'any explanation - those are reader findings that do not close a part and do not open one either, and '
+          'they are the list to work through: %s'
+          % (len(_ex), len(_byf), len(_byc), len(_byk), len(_both), len(_nog), len(_unex),
              ', '.join('%s %s [%s] %d/%d' % x for x in _unex[:8]) if _unex else 'none'))
+    if _both:
+        print('GATE note exit 34: %d explained row-edition(s) rest on more than one ground and are counted under '
+              'each, so the split adds to more than %d: %s'
+              % (len(_both), len(_ex),
+                 '; '.join('%s %s [%s] %s' % (x[1], x[0], x[2], '+'.join(x[5])) for x in _both[:6])))
+    if _byc:
+        print('GATE note exit 34: the count-correction ground is a records fact, not an audio fact, and these rows '
+              'tell you nothing about whether their reads are complete: %s'
+              % '; '.join('%s %s [%s] %d/%d' % (x[1], x[0], x[2], x[3], x[4]) for x in _byc[:6]))
 
     if _refused34:
         print('GATE note exit 34: %d row-edition(s) claim a fusion the check refuses, and each stays on the list - '
@@ -2647,6 +2787,10 @@ def gate(repo):
     _st_ok, _st_msg = exit34_selftest()
     print('GATE %s exit 34 self-test: %s' % ('ok' if _st_ok else 'FAIL', _st_msg))
     if not _st_ok:
+        rc = rc or 34
+    _gr_ok, _gr_msg = exit34_grounds_selftest()
+    print('GATE %s exit 34 grounds self-test: %s' % ('ok' if _gr_ok else 'FAIL', _gr_msg))
+    if not _gr_ok:
         rc = rc or 34
 
     # the unexplained list is written as a record, the same way the exit 20 population is: a count in a gate
@@ -2696,6 +2840,34 @@ def gate(repo):
               'range)' % len(_outrows))
     except Exception as _e34:
         print('GATE exit 34 list NOT written: %s' % _e34)
+
+    # the explained rows are written too, with their grounds, because the split above is only auditable if the
+    # rows behind each part can be listed: a count that merges two kinds of explanation overstates the audio, and
+    # a count whose rows cannot be shown is a number nobody can check.
+    _pe34 = os.path.join(repo, 'build', 'gate', 'short_explained.json')
+    try:
+        _exrows = [{'table': x[0], 'file': x[1], 'edition': x[2], 'count': x[3], 'expected': x[4],
+                    'deficit': x[4] - x[3], 'grounds': x[5], 'ground_detail': x[6]}
+                   for x in _ex]
+        _exrows.sort(key=lambda x: (x['file'], x['edition']))
+        with open(_pe34, 'w') as _f:
+            _f.write('{\n')
+            _f.write(' "predicate": %s,\n' % json.dumps(
+                'a short count with a positive verdict that is explained on at least one ground; the grounds are '
+                'kept apart because a fusion is a statement about the audio and a count correction is a statement '
+                'about the records'))
+            _f.write(' "total": %d,\n' % len(_exrows))
+            _f.write(' "by_ground": %s,\n' % json.dumps({'fusion': len(_byf), 'count_correction': len(_byc),
+                                                          'named_collapse': len(_byk), 'more_than_one': len(_both),
+                                                          'none': len(_nog)}, sort_keys=True))
+            _f.write(' "rows": [\n')
+            for _i, _r in enumerate(_exrows):
+                _f.write('  ' + json.dumps(_r, ensure_ascii=False, sort_keys=True) + (',' if _i + 1 < len(_exrows) else '') + '\n')
+            _f.write(' ]\n}\n')
+        print('GATE exit 34 explained list written: build/gate/short_explained.json (%d row(s), with the ground(s) '
+              'each rests on)' % len(_exrows))
+    except Exception as _e34x:
+        print('GATE exit 34 explained list NOT written: %s' % _e34x)
 
     # exit 25: a master that arrived truncated cuts audio that is short at an arbitrary point, and nothing
     # downstream can see it - the cut is legal, the span is legal, only the audio is not the ayah's length.
