@@ -532,6 +532,36 @@ def gate(repo):
     else:
         print('GATE ok every positive verdict carries a per-row count and a named instrument')
 
+    # a stamp with no count is the quietest form of a claim: it says the row was handled without saying
+    # what was found. It is counted in the hollow class above - hollow means no per-row count, whatever
+    # the tokens and the instrument say - and printed here on its own line so the number is never implied.
+    # Mechanism worth knowing when a writer sees it: three tables carry a top-level "read" summary object,
+    # and a writer that reads the top-level key writes into that summary and leaves the rows hollow. A
+    # top-level read object is a summary and is never writable.
+    no_n = collections.Counter()
+    no_n_unexam = collections.Counter()
+    for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+        d = json.load(open(tbl))
+        for r in d.get('files') or []:
+            for ed in ('128', '64'):
+                b = row_block(r, ed)
+                if not isinstance(b, dict):
+                    continue
+                cnt = b.get('n') if b.get('n') is not None else b.get('heard_words')
+                if cnt is not None or not stamp_reason(b):
+                    continue
+                if b.get('verdict') in GOOD_SET:
+                    no_n[ed] += 1
+                else:
+                    no_n_unexam[ed] += 1
+    print('GATE stamps without a count: %d row-edition(s) carry a stamp and no per-row count '
+          '(%d at 128 + %d at 64), all counted in the hollow class above; %d more carry a stamp and no '
+          'count under a verdict that asserts nothing (unexamined)'
+          % (sum(no_n.values()), no_n['128'], no_n['64'], sum(no_n_unexam.values())))
+    if sum(no_n.values()) != n_h:
+        print('GATE FAIL exit 13: %d stamp-with-no-count row-edition(s) are not in the hollow class'
+              % (sum(no_n.values()) - n_h))
+        rc = rc or 13
     both, mixed = key_defects(repo)
     if both or mixed:
         print('GATE FAIL exit 14: %d row(s) carry both read keys and %d table(s) mix them '
