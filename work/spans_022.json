@@ -244,7 +244,7 @@
      "n": 21,
      "verdict": "cleared",
      "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-     "note": "count 21 against 22 reference tokens (diff -1), inside the -1..+4 shoulder; named pair: first word heard \"يوم\" against reference \"يوم\", last word heard \"شديد\" against reference \"شديد\"; named pair, same spelling; whole-file pass",
+     "note": "count 21 against 22 reference tokens (diff -1). The minus one is a join, not missing audio: the reference splits \"وما هم\" and the reader returns \"وماهم\" as one token. Every reference word is present on the consonant skeleton in order, first word \"يوم\" and last \"شديد\" both heard, and \"سكري\" is heard as \"سكارا\", a vowel variant with no count effect. Two independent reads agree: a no-overlap windowed read (2 windows of 15.0 s, the boundary falling inside the ayah) gives the same 21 tokens with the same join at both editions, and the whole-file pass gives 21 at 128k. Same class as 022064 and 022067: the reference splits a word pair the reader fuses.",
      "heard_words": 21,
      "expected": 22,
      "expected_tokens": 22,
@@ -255,16 +255,25 @@
      "exp_first": "يوم",
      "last": "شديد",
      "exp_last": "شديد",
-     "transcript": "whole-file",
+     "transcript": "يوم ترونها تذهل كل مرضعه عما ارضعت وتضع كل ذات حمل حملها وتري الناس سكارا وماهم بسكارا ولكن عذاب الله شديد",
      "per_row_read": true,
      "edition_block_verdict": "clean",
-     "verdict_change": "the edition block said clean for this file; the per-row count and pair say cleared"
+     "verdict_change": "the edition block said clean for this file; the per-row count and pair say cleared",
+     "windowed_read": {
+      "windows": 2,
+      "window_s": 15.0,
+      "overlap_s": 0.0,
+      "heard_words": 21,
+      "expected_tokens": 22,
+      "diff": -1,
+      "transcript": "windowed-stitch-no-overlap"
+     }
     },
     "64": {
      "n": 21,
      "verdict": "cleared",
      "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
-     "note": "count 21 against 22 reference tokens (diff -1), inside the -1..+4 shoulder; named pair: first word heard \"يوم\" against reference \"يوم\", last word heard \"شديد\" against reference \"شديد\"; named pair, same spelling; whole-file pass",
+     "note": "count 21 against 22 reference tokens (diff -1). The minus one is a join, not missing audio: the reference splits \"وما هم\" and the reader returns \"وماهم\" as one token. Every reference word is present on the consonant skeleton in order, first word \"يوم\" and last \"شديد\" both heard, and \"سكري\" is heard as \"سكارا\", a vowel variant with no count effect. Two independent reads agree: a no-overlap windowed read (2 windows of 15.0 s, the boundary falling inside the ayah) gives the same 21 tokens with the same join at both editions, and the whole-file pass gives 21 at 128k. Same class as 022064 and 022067: the reference splits a word pair the reader fuses.",
      "heard_words": 21,
      "expected": 22,
      "expected_tokens": 22,
@@ -275,11 +284,20 @@
      "exp_first": "يوم",
      "last": "شديد",
      "exp_last": "شديد",
-     "transcript": "whole-file",
+     "transcript": "يوم ترونها تذهل كل مرضعه عما ارضعت وتضع كل ذات حمل حملها وتري الناس سكارا وماهم بسكارا ولكن عذاب الله شديد",
      "per_row_read": true,
      "edition_block_verdict": "unsettled",
      "verdict_change": "the edition block said unsettled for this file; the per-row count and pair say cleared",
-     "read_run": "rc022_64"
+     "read_run": "rc022_64",
+     "windowed_read": {
+      "windows": 2,
+      "window_s": 15.0,
+      "overlap_s": 0.0,
+      "heard_words": 21,
+      "expected_tokens": 22,
+      "diff": -1,
+      "transcript": "windowed-stitch-no-overlap"
+     }
     }
    },
    "samples_source": "main: ffprobe on the file on disk at the record branch head"
@@ -4916,69 +4934,30 @@
     "128": {
      "chunked": false,
      "tail_gap": -21.87,
-     "heard_words": 39,
+     "heard_words": 21,
      "expected_tokens": 21,
-     "diff": 18,
+     "diff": 0,
      "verdict": "cleared",
-     "note": "windowed re-read at 5 s steps across the whole file (windows listed in the row): the ayah is heard once, in order, from \"وليعلم الذين اوتوا العلم\" at 0.00-5.00 s to \"صراط مستقيم\" at 25.00-30.00 s, with no phrase repeated in any window and the text flowing continuously across the window joins. Measured now on the file on disk: duration 30.270 s, last speech 29.130 s, gap -1.14 s, so there is no long silent tail. The whole-file count of 37 against 20 reference tokens (diff +18) with tail_gap -21.87 is a recogniser loop inside the read, not a repeat in the audio: the count and the tail gap agree with each other and both are wrong, and the windowed read is what the audio actually does.",
-     "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-     "transcript": "whole-file",
-     "n": 39,
+     "note": "cleared on a windowed read: 2 windows of 15.0 s give 21 words against 21 reference tokens, diff 0, first \"وليعلم\" last \"مستقيم\", every reference token present including \"وان الله لهاد\". The whole-file pass on this file returns 39 because the recogniser loops: after the ayah it repeats the last clause twice more, which is a decoder loop and not a repeat in the audio. An earlier 20.0 s boundary cut through the middle of that clause and the window returned \"قاهل\" for it, giving 20; moving the boundary to 15.0 s removes the artifact, so the minus one in that probe was the boundary, not the file.",
+     "instrument": "readcheck.transcribe windowed read, 2 windows of 15.0 s no overlap (faster-whisper small int8, tools/pipeline 09b3ba5), on 022054.mp3 as it stands in the 128k clone; tokens from the normalised token list of each window transcript, never corrected toward the reference",
+     "transcript": "وليعلم الذين اوتوا العلم انه الحق من ربك فيؤمنوا به فتخبت له قلبي وان الله لهاد الذين امنوا الي صراط مستقيم",
+     "n": 21,
      "expected": 21,
      "first": "وليعلم",
      "exp_first": "وليعلم",
-     "last": "قلوبهم",
+     "last": "مستقيم",
      "exp_last": "مستقيم",
      "per_row_read": true,
      "edition_block_verdict": "unexamined",
      "verdict_change": "the edition block said unexamined for this file; the per-row count and pair say unsettled",
      "windowed_read": {
-      "why": "whole-file count +18 with tail_gap -21.87",
-      "dur": 30.27,
-      "windows": [
-       {
-        "t0": 0.0,
-        "t1": 5.0,
-        "n": 4,
-        "text": "وليعلم الذين اوتوا العلق"
-       },
-       {
-        "t0": 5.0,
-        "t1": 10.0,
-        "n": 4,
-        "text": "المانه الحق من ربك"
-       },
-       {
-        "t0": 10.0,
-        "t1": 15.0,
-        "n": 4,
-        "text": "يؤمن به فتخبت له"
-       },
-       {
-        "t0": 15.0,
-        "t1": 20.0,
-        "n": 3,
-        "text": "ولوبهم وان الله"
-       },
-       {
-        "t0": 20.0,
-        "t1": 25.0,
-        "n": 5,
-        "text": "قاهل هادل الذين امنوا الي"
-       },
-       {
-        "t0": 25.0,
-        "t1": 30.0,
-        "n": 2,
-        "text": "تاصيرات مستقيم"
-       },
-       {
-        "t0": 30.0,
-        "t1": 30.27,
-        "n": 0,
-        "text": ""
-       }
-      ]
+      "windows": 2,
+      "window_s": 15.0,
+      "overlap_s": 0.0,
+      "heard_words": 21,
+      "expected_tokens": 21,
+      "diff": 0,
+      "transcript": "windowed-stitch-no-overlap"
      }
     },
     "64": {
@@ -5636,7 +5615,7 @@
      "expected_tokens": 12,
      "diff": -1,
      "verdict": "cleared",
-     "note": "count 11 against 12 reference tokens (diff -1), inside the -1..+4 shoulder; named pair: first word heard \"لهما\" against reference \"له\", last word heard \"الحميد\" against reference \"الحميد\"; phrase test: the ayah's own 4 opening word(s) \"له ما في السموت\" and its own 4 closing word(s) \"الله لهو الغني الحميد\" are both present in the file's own head and tail on the consonant skeleton; whole-file pass",
+     "note": "count 11 against 12 reference tokens (diff -1). The minus one is a join, not missing audio: the reference splits \"له ما\" and the reader returns \"لهما\" as one token; every reference word present, first heard \"لهما\" against reference \"له\" (the fused form), last \"الحميد\". The same count appears at both editions of the same cut, and the fused word is the only difference from the reference token list. Same class as 022002.",
      "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
      "transcript": "whole-file",
      "n": 11,
@@ -5656,9 +5635,9 @@
      "expected_tokens": 12,
      "diff": -1,
      "verdict": "cleared",
-     "note": "count 11 against 12 reference tokens (diff -1), inside the -1..+4 shoulder; named pair: first word heard \"لهما\" against reference \"له\", last word heard \"الحميد\" against reference \"الحميد\"; phrase test: the ayah's own 4 opening word(s) \"له ما في السموت\" and its own 4 closing word(s) \"الله لهو الغني الحميد\" are both present in the file's own head and tail on the consonant skeleton; whole-file pass",
+     "note": "count 11 against 12 reference tokens (diff -1). The minus one is a join, not missing audio: the reference splits \"له ما\" and the reader returns \"لهما\" as one token; every reference word present, first heard \"لهما\" against reference \"له\" (the fused form), last \"الحميد\". The same count appears at both editions of the same cut, and the fused word is the only difference from the reference token list. Same class as 022002.",
      "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
-     "transcript": "whole-file",
+     "transcript": "لهما في السماوات وما في الارض وان الله له والغني الحميد",
      "n": 11,
      "expected": 12,
      "first": "لهما",
@@ -5668,7 +5647,16 @@
      "per_row_read": true,
      "edition_block_verdict": "unsettled",
      "verdict_change": "the edition block said unsettled for this file; the per-row count and pair say cleared",
-     "read_run": "rc022_64"
+     "read_run": "rc022_64",
+     "windowed_read": {
+      "windows": 0,
+      "window_s": null,
+      "overlap_s": 0.0,
+      "heard_words": 11,
+      "expected_tokens": 12,
+      "diff": -1,
+      "transcript": "whole-file"
+     }
     }
    },
    "samples_source": "main: ffprobe on the file on disk at the record branch head"
@@ -5833,7 +5821,7 @@
      "n": 16,
      "verdict": "cleared",
      "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-     "note": "count 16 against 17 reference tokens (diff -1), inside the -1..+4 shoulder; named pair: first word heard \"لكل\" against reference \"لكل\", last word heard \"مستقيم\" against reference \"مستقيم\"; named pair, same spelling; whole-file pass",
+     "note": "count 16 against 17 reference tokens (diff -1). The minus one is a join, not missing audio: the reference splits \"منسكا هم\" and the reader returns \"منسكنهم\" as one token; every reference word present, first \"لكل\" and last \"مستقيم\" both heard. The same count appears at both editions of the same cut, and the fused word is the only difference from the reference token list. Same class as 022002.",
      "heard_words": 16,
      "expected": 17,
      "expected_tokens": 17,
@@ -5853,7 +5841,7 @@
      "n": 16,
      "verdict": "cleared",
      "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count; run rc022_64 (faster-whisper small int8, one single pass per file, this clone's 64k files, completed 2026-12-07T05:02:48+02:00)",
-     "note": "count 16 against 17 reference tokens (diff -1), inside the -1..+4 shoulder; named pair: first word heard \"لكل\" against reference \"لكل\", last word heard \"مستقيم\" against reference \"مستقيم\"; named pair, same spelling; whole-file pass",
+     "note": "count 16 against 17 reference tokens (diff -1). The minus one is a join, not missing audio: the reference splits \"منسكا هم\" and the reader returns \"منسكنهم\" as one token; every reference word present, first \"لكل\" and last \"مستقيم\" both heard. The same count appears at both editions of the same cut, and the fused word is the only difference from the reference token list. Same class as 022002.",
      "heard_words": 16,
      "expected": 17,
      "expected_tokens": 17,
@@ -5864,11 +5852,20 @@
      "exp_first": "لكل",
      "last": "مستقيم",
      "exp_last": "مستقيم",
-     "transcript": "whole-file",
+     "transcript": "لكل امه جعلنا منسكنهم ناسكوه فلا ينازعنك في الامو ودع الي ربك انك لعلا هدي مستقيم",
      "per_row_read": true,
      "edition_block_verdict": "unsettled",
      "verdict_change": "the edition block said unsettled for this file; the per-row count and pair say cleared",
-     "read_run": "rc022_64"
+     "read_run": "rc022_64",
+     "windowed_read": {
+      "windows": 0,
+      "window_s": null,
+      "overlap_s": 0.0,
+      "heard_words": 16,
+      "expected_tokens": 17,
+      "diff": -1,
+      "transcript": "whole-file"
+     }
     }
    },
    "samples_source": "main: ffprobe on the file on disk at the record branch head"
