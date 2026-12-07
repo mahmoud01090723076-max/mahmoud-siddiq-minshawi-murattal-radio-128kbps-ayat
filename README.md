@@ -834,9 +834,11 @@ Read this before writing a table.
     every read we have. When the owner settles a row that way it is recorded as cleared-on-ear, with the
     read kept beside it as the record of what the reader missed.
 
-121. The opening hamza can come back as a separate word. A window over the first six seconds of 023055 hears
+127. The opening hamza can come back as a separate word. A window over the first six seconds of 023055 hears
     هل يحسبون where the ayah opens أيحسبون, and the rest of that window matches the ayah word for word: the
     audio opens on the ayah's own first word, and the recogniser rendered the opening hamza as a word of its
     own and split the next. So an opening that differs by one short word, with the remainder of the window
     matching, is this class and not a cut fault; the row keeps the window and its timings in the note. The
-    evidence that separates it from a real opening mismatch is the window, not the count.
+    evidence that separates it from a real opening mismatch is the window, not the count. wK met the same
+    shape in 050015, هل for أفعيينا, windowed it over 0 to 6 s, heard افعينا with the next two words in
+    order and cleared it, so the class is confirmed in two surahs by two readers.
