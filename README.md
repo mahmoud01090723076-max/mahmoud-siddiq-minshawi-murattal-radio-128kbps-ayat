@@ -21,3 +21,9 @@ The masters are 48000 Hz from misrquran.gov.eg.
     cut or a stale plan. The words either side decide which, and the gate names
     the one it believes. A stale plan whose delta lands INSIDE tolerance is
     invisible to this rule; nothing in the build currently detects it.
+
+24. A whole surah's table is work/spans_<surah>.json. A slice of a surah cut
+    from one part and completed by another is work/spans_<surah>_part<NN>.json.
+    A table never takes a name that already exists on main; if the name is
+    taken, the table is a slice and its name says which part it came from.
+    Every row carries its own surah field regardless of the file name.
