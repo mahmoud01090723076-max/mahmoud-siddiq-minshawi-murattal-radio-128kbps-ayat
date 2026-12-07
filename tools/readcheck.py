@@ -47,55 +47,107 @@ def last_speech(path):
 WIN_SHORT = 5.0
 OVERLAP_SHORT = 1.0
 
+def transcribe_words(model, path, t0=0.0, t1=None):
+    """Return ([(tokens, start_abs, end_abs)], last_word_end_absolute, raw_text).
+
+    Word-level timings are what the windowed merge needs: a token that was spoken inside audio an
+    earlier window already covered is a duplicate, and a token spoken after that boundary is real
+    audio even when it happens to repeat what came before it."""
+    wav = tempfile.mktemp(suffix='.wav')
+    dur = (t1 - t0) if t1 is not None else duration(path)
+    subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{t0:.3f}', '-i', path,
+                    '-t', f'{max(0.2, dur):.3f}', '-ac', '1', '-ar', '16000', wav, '-y'],
+                   capture_output=True)
+    try:
+        segs, _ = model.transcribe(wav, language='ar', vad_filter=False, word_timestamps=True)
+        segs = list(segs)
+        words, txts, last = [], [], 0.0
+        for s in segs:
+            txts.append(s.text.strip())
+            if s.end > last:
+                last = s.end
+            ws = getattr(s, 'words', None) or []
+            for w in ws:
+                tk = asrblock.norm(w.word.strip())
+                if tk:
+                    words.append((tk, t0 + w.start, t0 + w.end))
+            if not ws:
+                tk = asrblock.norm(s.text.strip())
+                if tk:
+                    words.append((tk, t0 + s.start, t0 + s.end))
+        return words, t0 + last, ' '.join(txts)
+    finally:
+        try: os.unlink(wav)
+        except OSError: pass
+
 def transcribe_windowed(model, path, t0=0.0, t1=None, win=WIN_SHORT, ov=OVERLAP_SHORT):
     """Read in short windows with overlap and merge the tokens.
 
     A whole-file decode collapses on some files: it emits a handful of words and stops, silently.
     029029 read 9 of 23 words whole-file and 22 of 23 windowed; 029039 read 3 of 13 whole-file and
     13 of 13 windowed; a 22 s file collapsed entirely. No window sees more than `win` seconds, so
-    no window can collapse that way. Overlap is merged by dropping the longest run of tokens at
-    the head of the new window that repeats the tail of what is already held."""
+    no window can collapse that way.
+
+    Overlap is merged by time, not by string: the new window starts at prev_end - ov, so any word
+    that ends inside audio the previous window already covered is a duplicate and is dropped. The
+    old rule compared the head tokens to the tail already held and dropped them only when they were
+    identical; a re-transcription of the same audio almost never is, so the whole repeated run
+    survived (part 4: 002228 read 59 tokens against 40 expected, 002233 82 against 64).
+    A string match is also unsafe the other way: the reciter repeats phrases in the audio (004094
+    repeats a whole phrase), and eating a real repetition turns a true positive into a clean row.
+    Time is the discriminator, so a genuine repeat after the boundary is kept."""
     dur = (t1 - t0) if t1 is not None else duration(path)
     toks, txts, last_end, t = [], [], t0, t0
     end = t0 + dur
+    prev_e = None
     while t < end - 0.05:
         e = min(end, t + win)
-        tk, le, raw = transcribe(model, path, t, e)
-        if tk:
-            if toks and ov > 0:
-                k = 0
-                for L in range(min(len(tk), len(toks), 12), 0, -1):
-                    if toks[-L:] == tk[:L]:
-                        k = L
-                        break
-                tk = tk[k:]
-            toks += tk
+        words, le, raw = transcribe_words(model, path, t, e)
+        if words:
+            for tk, ws, we in words:
+                if prev_e is not None and ov > 0 and we <= prev_e - 0.15:
+                    continue
+                toks += tk
             txts.append(raw)
             last_end = le
+            prev_e = e
         t = e - ov if e < end else end
     return toks, last_end, ' '.join(txts)
 
-def read_file(model, path, tol=None, windowed=False, expected=None, over=5):
-    """Whole-file read first; the two-sided truncation test and the count are the verdict.
+def read_file(model, path, tol=None, windowed=True, expected=None, over=5, force_windowed=False):
+    """Read the file whole; fall back to overlapping windows only when the whole-file read collapsed.
 
-    A windowed read is the adjudication for a flag, not a default. It runs when the whole-file
-    read trips the two-sided tail test or the count. Windowing has its own cost: it adds fragment
-    tokens at the overlap seams, so its count is evidence about coverage, not a count."""
+    The counted transcript is the whole-file one whenever that read reaches the last speech, and the
+    windowed one only when it does not. It used to be the windowed one always, which made the count
+    an artefact of the window merge: part 4's 74 over-counted rows were duplicate runs the merge
+    kept, not audio.
+
+    A whole-file decode can collapse silently on a short file (029029: 9 of 23 words; 029039: 3 of
+    13; a 22 s file: nothing), which is what the windowed read exists for. Both transcripts are
+    stored, whole-file tokens and text untruncated, so the fallback stays auditable and the counted
+    one is always named in 'counted'."""
     dur = duration(path)
     ls = last_speech(path)
-    toks, last_end, txt = transcribe(model, path)
+    words, last_end, txt = transcribe_words(model, path)
+    toks = [tk for tks, _, _ in words for tk in tks]
     out = {'file': os.path.basename(path), 'dur': round(dur, 3), 'last_speech': round(ls, 3),
            'first_pass_words': len(toks), 'windowed': bool(windowed),
-           'chunked': False, 'chunks': 0, 'tokens': toks, 'text': txt[:300],
+           'chunked': False, 'chunks': 0, 'tokens': toks, 'text': txt,
+           'whole_tokens': toks, 'whole_text': txt, 'whole_last_end': round(last_end, 3),
+           'counted': 'whole',
            'last_word_end': round(last_end, 3), 'tail_gap': round(ls - last_end, 3)}
-    if windowed:
+    t = tol if tol is not None else TAIL_TOL
+    whole_reaches = abs(ls - last_end) <= t
+    if windowed and (force_windowed or not whole_reaches):
         wtoks, wend, wtxt = transcribe_windowed(model, path)
         out['windowed_words'] = len(wtoks)
         out['windowed_added'] = len(wtoks) - len(toks)
+        out['windowed_tokens'] = wtoks
+        out['windowed_text'] = wtxt
+        out['counted'] = 'windowed'
         toks, last_end, txt = wtoks, wend, wtxt
-        out.update({'tokens': toks, 'text': txt[:300], 'last_word_end': round(last_end, 3),
+        out.update({'tokens': toks, 'text': txt, 'last_word_end': round(last_end, 3),
                     'tail_gap': round(ls - last_end, 3)})
-    t = tol if tol is not None else TAIL_TOL
     # two-sided: a transcript that stops short and one that runs past the audio are both unread.
     # 022054 read 39 tokens against 21 expected with last_word_end 51.0 s on 30.27 s of audio and
     # a tail_gap of -21.87 s, and the one-sided test called it covered.
@@ -104,6 +156,7 @@ def read_file(model, path, tol=None, windowed=False, expected=None, over=5):
         return out
     out['trip'] = ('count' if expected is not None and len(toks) - expected > over else 'tail')
     # still short after the windowed read: read again in wider overlapping windows to the end
+    # (only reached on the fallback path, or when the count trips the two-sided test)
     out['chunked'] = True
     chunk_toks, t0 = [], 0.0
     while t0 < dur - 0.05:
