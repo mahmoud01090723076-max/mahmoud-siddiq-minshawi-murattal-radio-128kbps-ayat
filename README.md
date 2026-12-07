@@ -751,3 +751,27 @@ Read this before writing a table.
     only in the committed JSON, so a regeneration is a rewrite to be diffed ayah by ayah against this
     file, not a rerun of a command. Anyone changing the reference changes this file's hash in the same
     commit and re-runs every check against it.
+106. A count can be wrong on one edition and right on the other, so no row closes on its twin. wL filled 022's
+    seventy-three stamped 64k rows and 023's sixteen by reading each file, then compared every row against
+    its twin. Fourteen rows disagree, and two of them by more than twenty tokens: 022002 has 21 words at 128k
+    and 45 at 64k against a reference of 22, and 022054 has 39 at 128k and 21 at 64k against a reference of
+    21. Windowed reads on the offending file settle both, and both are whole-file decoding loops rather than
+    audio: 022002's 64k whole-file transcript runs the ayah twice and repeats حمل six times, while two
+    no-overlap windows give 21 words with the ayah once; 022054's 128k whole-file transcript gives the ayah
+    once and then repeats وإن الله لهاد الذين آمنوا به فتخبت له قلوبهم twice more, while two windows give 20
+    words. The other twelve are ±1 to +8 and clear on the named pair. A twin comparison is therefore the
+    cheapest detector of a bad count in the tree - fourteen rows in two surahs, two of them gross - and it is
+    evidence about the reader only. It never settles a row: each edition is judged on its own file, and where
+    the twin looks right the correct conclusion is that the other read is wrong, not that this row is fine.
+
+107. A minus one is a cause, not a number, and the two causes seen in 022 are different. Three rows read exactly one
+    short in both editions - 022002, 022064 and 022067 - and in each the missing word is not missing: the reference
+    splits a pair the reader fuses, "وما هم" heard as "وماهم", "له ما" heard as "لهما", "منسكا هم" heard as
+    "منسكنهم". Every reference word is present on the consonant skeleton, in order, with the right first and last
+    word, so the count is short by one and the audio is complete. Name the fused pair in the row and the row is
+    settled on its own evidence. 022054 was not that class at all: its minus one came from a probe boundary. A
+    no-overlap windowed read with the boundary at 20.0 s cut through the middle of one clause, that window returned a
+    garbled single token for the pair, and the count came out 20 against 21; the same file read with the boundary at
+    15.0 s returns 21 of 21 with every token, and the whole-file pass returns 39 because the decoder loops the last
+    clause twice. So before a windowed count is allowed to settle a row, move the boundary and read again: a boundary
+    that falls inside a word pair manufactures the same minus one as a fusion and looks identical in the total.
