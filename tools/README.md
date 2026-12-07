@@ -717,3 +717,13 @@ moved. There is nothing there for it to change, which is the right result and th
 proves nothing about the flag. The case it exists for is 6:73|74 in part 15, where the text score
 placed a boundary at an internal 1.41 s pause with a 2.32 s ayah-final pause nine and a half
 seconds away; the flag should place it at 562.68 without an override.
+
+## A branch is compared to its merge-base
+
+Gate a worker branch against its own merge-base with main, never against main's tip. Three
+wrong answers in one night came from comparing against a moving reference: a two-dot diff that
+showed main's newer files as the branch's deletions, a stale HEAD read as a branch tip, and a
+path gate that counted 965 deletions on a branch whose own changes were additions only. The
+branch's changes are `git diff --name-status $(git merge-base origin/main origin/<branch>) origin/<branch>`;
+whether it can merge is a separate question, answered by whether the merge-base is still main's
+tip. A branch behind main is rebased by its own cutter, never by the merger.
