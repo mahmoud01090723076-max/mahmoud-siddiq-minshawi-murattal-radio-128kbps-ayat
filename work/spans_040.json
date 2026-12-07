@@ -269,6 +269,7 @@
    },
    "read_counts": {
     "128": {
+     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 7},
      "heard_words": 1,
      "expected_tokens": 1,
      "diff": 0,
@@ -277,9 +278,15 @@
      "instrument": "readall.py own reader, whole-file pass for every file: faster-whisper small int8, transcript stored in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 7
+     }
     },
     "64": {
+     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 7},
      "heard_words": 1,
      "expected_tokens": 1,
      "diff": 0,
@@ -288,7 +295,12 @@
      "instrument": "readall.py own reader, whole-file pass for every file: faster-whisper small int8, transcript stored in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 7
+     }
     }
    },
    "part": 53,
@@ -1414,6 +1426,7 @@
    },
    "read_counts": {
     "128": {
+     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 2},
      "heard_words": 6,
      "expected_tokens": 6,
      "diff": 0,
@@ -1422,9 +1435,15 @@
      "instrument": "readall.py own reader, whole-file pass for every file: faster-whisper small int8, transcript stored in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 2
+     }
     },
     "64": {
+     "placement": {"decided_by": "order", "occurrence": 1, "candidates": 2},
      "heard_words": 6,
      "expected_tokens": 6,
      "diff": 0,
@@ -1433,7 +1452,12 @@
      "instrument": "readall.py own reader, whole-file pass for every file: faster-whisper small int8, transcript stored in full",
      "transcript": "whole-file",
      "verdict": "clean",
-     "note": ""
+     "note": "",
+     "placement": {
+      "decided_by": "order",
+      "occurrence": 1,
+      "candidates": 2
+     }
     }
    },
    "part": 53,
@@ -4704,5 +4728,69 @@
   "53": "11483186",
   "54": "11483205"
  },
- "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured."
+ "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured.",
+ "read_by_edition": {
+  "128": {
+   "edition": "128",
+   "files_read": 86,
+   "clean": 67,
+   "flagged": [
+    "040016.mp3",
+    "040018.mp3",
+    "040025.mp3",
+    "040028.mp3",
+    "040029.mp3",
+    "040030.mp3",
+    "040032.mp3",
+    "040033.mp3",
+    "040034.mp3",
+    "040038.mp3",
+    "040039.mp3",
+    "040040.mp3",
+    "040043.mp3",
+    "040047.mp3",
+    "040062.mp3",
+    "040069.mp3",
+    "040073.mp3",
+    "040077.mp3",
+    "040082.mp3"
+   ],
+   "chunked": 0,
+   "method": "whole-file ASR (faster-whisper small) plus calibrated word count; windowed re-reads (10 s, 3 s overlap) of every flagged file; decode: windowed for files over 22 s, whole-file otherwise",
+   "flagged_note": "040001 \"حاميم\" for حم: muqatta letters present. 040069 head \"هل لم ترى\" for \"أفلم يروا\": ASR mangle, tail matches its own ayah. 040082 head \"أف لم يسير\" for \"أفلم يسيروا\": ASR mangle, tail 1.0. Count flags 040033, 040021, 040025, 040043, 040047 cleared as above.",
+   "_source": "128k repo"
+  },
+  "64": {
+   "edition": "64",
+   "files_read": 86,
+   "clean": 65,
+   "flagged": [
+    "040016.mp3",
+    "040018.mp3",
+    "040021.mp3",
+    "040025.mp3",
+    "040028.mp3",
+    "040029.mp3",
+    "040030.mp3",
+    "040032.mp3",
+    "040033.mp3",
+    "040034.mp3",
+    "040035.mp3",
+    "040038.mp3",
+    "040039.mp3",
+    "040040.mp3",
+    "040043.mp3",
+    "040047.mp3",
+    "040061.mp3",
+    "040062.mp3",
+    "040069.mp3",
+    "040073.mp3",
+    "040077.mp3"
+   ],
+   "chunked": 0,
+   "method": "whole-file ASR for every file, windowed re-reads for flagged files",
+   "flagged_note": "040001 muqatta present. 040021 and 040061 flagged on truncated/looping whole-file decode, both clean in windowed reads. 040069 head mangle as in 128k.",
+   "_source": "128k repo"
+  }
+ }
 }
