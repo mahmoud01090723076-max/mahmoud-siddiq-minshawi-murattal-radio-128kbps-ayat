@@ -1,13 +1,25 @@
 #!/bin/sh
 # Refuse to push a commit that touches a span table unless spangate passes it.
 # Install once per clone:  git config core.hooksPath tools/hooks
-set -e
+# spangate is found beside this hook; if the repo does not carry tools/, it is read
+# from the tools/pipeline branch, so a data-only clone still gates.
+set -u
 repo=$(git rev-parse --show-toplevel)
+hookdir=$(cd "$(dirname "$0")" && pwd)
+spangate="$hookdir/../spangate.py"
+tmpgate=""
+if [ ! -f "$spangate" ]; then
+  tmpgate=$(mktemp)
+  if ! git show origin/tools/pipeline:tools/spangate.py > "$tmpgate" 2>/dev/null; then
+    echo "pre-push: cannot find spangate (no tools/spangate.py beside the hook and no origin/tools/pipeline). Refusing to push a span table ungated." >&2
+    rm -f "$tmpgate"; exit 1
+  fi
+  spangate="$tmpgate"
+fi
 fail=0
 while read -r local_ref local_sha remote_ref remote_sha; do
   [ "$local_sha" = "0000000000000000000000000000000000000000" ] && continue
   if [ "$remote_sha" = "0000000000000000000000000000000000000000" ]; then
-    base=$(git merge-base "$local_sha" HEAD 2>/dev/null || echo "")
     rng="$local_sha"
   else
     rng="$remote_sha..$local_sha"
@@ -17,15 +29,16 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   for s in $spans; do
     tmp=$(mktemp)
     if git show "$local_sha:$s" > "$tmp" 2>/dev/null; then
-      if ! python3 "$repo/tools/spangate.py" "$tmp" --require-reads > /tmp/spangate_hook.out 2>&1; then
-        rc=$?
+      out=$(python3 "$spangate" "$tmp" --require-reads 2>&1); rc=$?
+      if [ $rc -ne 0 ]; then
         echo "pre-push: REFUSED $s (spangate exit $rc)" >&2
-        cat /tmp/spangate_hook.out >&2
+        echo "$out" >&2
         fail=1
       fi
     fi
     rm -f "$tmp"
   done
 done
+[ -n "$tmpgate" ] && rm -f "$tmpgate"
 [ "$fail" = 0 ] || { echo "pre-push: fix the span record, then push. Do not push around the gate." >&2; exit 1; }
 exit 0
