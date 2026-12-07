@@ -2297,7 +2297,41 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "128k read: count +6 (n 38 vs expected 32); \"اشتريه\" heard \"اشتراه\"; \"لامراته\" heard \"لمراته\"; \"مثويه\" heard \"مثواه\"; \"ولدا\" heard \"ولدي\"; heard in full: وقال الذي اشتراه من مصر لمراته اكرمي مثواه عسي ان ينفعنا او نتخذه ولدي وكذلك مكنا ليوسف في الارض ولنعلمه من تاويل الاحاديث والله غالب علي امره ولكن اكثر الناس لا يعلمون"
+     "note": "128k read: count +6 (n 38 vs expected 32); \"اشتريه\" heard \"اشتراه\"; \"لامراته\" heard \"لمراته\"; \"مثويه\" heard \"مثواه\"; \"ولدا\" heard \"ولدي\"; heard in full: وقال الذي اشتراه من مصر لمراته اكرمي مثواه عسي ان ينفعنا او نتخذه ولدي وكذلك مكنا ليوسف في الارض ولنعلمه من تاويل الاحاديث والله غالب علي امره ولكن اكثر الناس لا يعلمون",
+     "tail_measurement": {
+      "span_s": 9.53,
+      "tail_window_s": [
+       1017.215,
+       1026.745
+      ],
+      "f0_median_hz": 188.24,
+      "f0_sd_hz": 15.22,
+      "flatness_median": 0.0028,
+      "voiced_frac": 0.831,
+      "control_f0_median_hz": 188.24,
+      "control_f0_sd_hz": 18.73,
+      "control_window_s": [
+       1006.685,
+       1016.215
+      ],
+      "instrument": "f0 by autocorrelation and spectral flatness per 100 ms frame (50 ms hop) over the tail span, and the same over a same-file speech control; calibrated on synthetic input (pure tone sd 0.00, vibrato 1.13, white noise unvoiced)",
+      "master": "/tmp/minshawi-parts/11483211.mp3"
+     },
+     "tail_correlation": {
+      "peak_cc": 0.145,
+      "matched_at_s": 952.6,
+      "search_window_s": 101.38,
+      "instrument": "normalised cross-correlation of the tail against the part before it (fftconvolve, valid lags, window-energy normalised); calibrated on a sample-exact splice in real audio (1.000 at the pasted offset) against unrelated audio (0.104)",
+      "finding": "no near-exact duplicate"
+     },
+     "tail_transcription": {
+      "text": "ولكن أكثر الناس لا يعلمون",
+      "tokens": 5,
+      "ayah_token_fraction": 0.8,
+      "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
+     },
+     "tail_direction": "undetermined",
+     "tail_direction_note": "undetermined: the tail transcription could not be placed against the reference, or the row records no last stored token"
     },
     "64": {
      "read": true,
@@ -2321,7 +2355,35 @@
      "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count -1 (n 31 vs expected 32); \"اشتريه\" heard \"اشتراه\"; \"لامراته\" heard \"لمراته\"; \"مثويه\" heard \"مثواه\"; \"ولدا\" heard \"ولدي\"; heard in full: وقال الذي اشتراه من مصر لمراته اكرمي مثواه عسي ان ينفعنا او نتخذه ولدي وكذلك مكنا ليوسف في الارض ولنعلمه من تاويل الاحاديث والله غالب علي امره ولكن اكثر الناس لا يعلمون"
+     "note": "64k read: count -1 (n 31 vs expected 32); \"اشتريه\" heard \"اشتراه\"; \"لامراته\" heard \"لمراته\"; \"مثويه\" heard \"مثواه\"; \"ولدا\" heard \"ولدي\"; heard in full: وقال الذي اشتراه من مصر لمراته اكرمي مثواه عسي ان ينفعنا او نتخذه ولدي وكذلك مكنا ليوسف في الارض ولنعلمه من تاويل الاحاديث والله غالب علي امره ولكن اكثر الناس لا يعلمون",
+     "tail_measurement": {
+      "span_s": null,
+      "tail_window_s": null,
+      "f0_median_hz": null,
+      "f0_sd_hz": null,
+      "flatness_median": null,
+      "voiced_frac": null,
+      "control_f0_median_hz": null,
+      "control_f0_sd_hz": null,
+      "control_window_s": null,
+      "instrument": "f0 by autocorrelation and spectral flatness per 100 ms frame (50 ms hop) over the tail span, and the same over a same-file speech control; calibrated on synthetic input (pure tone sd 0.00, vibrato 1.13, white noise unvoiced)",
+      "master": null
+     },
+     "tail_correlation": {
+      "peak_cc": 0.145,
+      "matched_at_s": 952.6,
+      "search_window_s": 101.38,
+      "instrument": "normalised cross-correlation of the tail against the part before it (fftconvolve, valid lags, window-energy normalised); calibrated on a sample-exact splice in real audio (1.000 at the pasted offset) against unrelated audio (0.104)",
+      "finding": "no near-exact duplicate"
+     },
+     "tail_transcription": {
+      "text": "ولكن أكثر الناس لا يعلمون",
+      "tokens": 5,
+      "ayah_token_fraction": 0.8,
+      "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
+     },
+     "tail_direction": "undetermined",
+     "tail_direction_note": "undetermined: the tail transcription could not be placed against the reference, or the row records no last stored token"
     }
    }
   },
