@@ -1225,3 +1225,15 @@ Read it with `spangate.py --ledger work/sweep_ledger.json --repo . --tree <sha>`
 It prints SWEPT / STALE / UNSWEPT per surah, exits 1 if any surah on that tree is
 unswept or stale or any entry is malformed, and exits 2 when the ledger is missing
 or unreadable - a missing ledger can never read as swept.
+
+## What spangate does and does not gate
+
+spangate gates RECORD branches. An AUDIO branch carries the audio gate and its record
+shape is reported, not enforced. Exit 2 on a record branch means the table has no
+per-row read record and is not adjudicated by this instrument - it is not a failure of
+the audio and must never be quoted as a pass.
+
+Every invocation runs a self-test over four cases (missing file, zero rows, short rows,
+good table) before it touches any file, and exits 3 if the self-test itself fails. The
+night this gate was vacuous, main() had lost its body and sys.exit(None) is exit 0, so
+every file "passed" because nothing ran. A gate has to prove it can fail.

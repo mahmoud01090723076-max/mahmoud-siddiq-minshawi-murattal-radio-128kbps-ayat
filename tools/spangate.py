@@ -6,6 +6,16 @@ Two violation classes, counted separately:
   JUDGEMENT  a verdict outside the four values, a non-zero diff with verdict clean,
              or a non-zero diff with no note. A decision that went missing.
 
+Classification, so nobody re-derives it:
+  spangate gates RECORD branches. An AUDIO branch carries the audio gate and its
+  record shape is reported, not enforced. Exit 2 on a record branch means the table
+  has no per-row read record and is not adjudicated by this instrument - it is not a
+  failure of the audio and must never be quoted as a pass.
+
+Every invocation runs a self-test over four cases (missing file, zero rows, short
+rows, good table) before it touches your files. If the self-test fails the gate exits
+3 and says so: an instrument that cannot fail is not an instrument.
+
 Exits non-zero when any violation is found. With --require-reads, a file carrying no
 per-row read record is also a failure (exit 2): a gate must not pass a file it never read.
 """
