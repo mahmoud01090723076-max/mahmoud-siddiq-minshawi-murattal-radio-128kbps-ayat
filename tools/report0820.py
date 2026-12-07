@@ -348,3 +348,27 @@ print('   same file, two editions, different heard count: %d file(s)' % len(sp_)
 print('   same file, two editions, different note text: %d file(s)' % len(ns_))
 print('   both counts are files with two numeric editions, not row-editions; 1,834 files in the tree carry'
       ' a numeric read in both editions.')
+
+print()
+print('11. DUPLICATED TRANSCRIPTS BY ARITHMETIC, tools/spangate.py --require-dup')
+print('   A row whose heard words, at its table\'s measured rate, need more seconds than the file has.')
+print('   Three numbers per row: heard words, the seconds they need, the seconds the file actually is.')
+try:
+    rt = json.load(open('tools/rates.json'))
+except Exception:
+    rt = {}
+du = spangate.dup_rows(paths, rt)
+print('   rows: %d; measured rates from tools/rates.json, %d tables' % (len(du), len(rt)))
+for t, f, ed, n, exp, need, dur, v in du:
+    print('      %-22s %s [%s] heard %s (expected %s), needs %s s, file %s s, verdict %s'
+          % (t, f, ed, n, exp, need, dur, v))
+ncl = sum(1 for x in du if x[7] == 'cleared')
+print('   of those, %d were already marked cleared and %d were not: the build\'s case-by-case reasoning'
+      % (ncl, len(du) - ncl))
+print('   and this arithmetic agree on those %d, which is a statement about the review and not only the audio.' % ncl)
+print('   The test is arithmetic on numbers the row already carries, not a threshold: a reader can redo it.')
+ch14 = spangate.chunked_rows(['work/spans_014.json'])
+ch15 = spangate.chunked_rows(['work/spans_015.json'])
+print('   chunked rows after wF-014 and wF-015: %d and %d. Twenty stitched reads were re-read in a single'
+      % (len(ch14), len(ch15)))
+print('   whole-file pass and none came back; a chunked row reappearing fails the gate (rule 40).')
