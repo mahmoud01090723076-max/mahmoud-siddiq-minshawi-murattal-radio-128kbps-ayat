@@ -167,10 +167,84 @@ def _selftest():
     return True
 
 
+
+# ---------------------------------------------------------------- file-length check
+# A row can describe a file that is not the file on disk: a boundary move shifts samples
+# out of one row and into its neighbour, and nothing else in this gate notices. Compare
+# every stated sample count to the actual file and fail on more than one sample of drift.
+
+def _probe_samples(path):
+    r = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'a:0',
+                        '-show_entries', 'stream=duration_ts,time_base',
+                        '-of', 'default=nw=1', path], capture_output=True, text=True)
+    if r.returncode != 0:
+        return None
+    ts = tb = None
+    for line in r.stdout.split('\n'):
+        if line.startswith('duration_ts='):
+            ts = int(line.split('=')[1])
+        elif line.startswith('time_base='):
+            tb = line.split('=')[1]
+    if ts is None or not tb or '/' not in tb:
+        return None
+    num, den = tb.split('/')
+    return int(round(ts * int(num) * 44100.0 / int(den)))
+
+
+def files_mode(paths, repo, tol=1):
+    rows_checked = drifted = missing = 0
+    for p in paths:
+        try:
+            doc = json.load(open(p))
+        except Exception as e:
+            print('ERROR     %s  %s' % (p, e))
+            missing += 1
+            continue
+        for r in doc.get('files') or []:
+            f = r.get('file')
+            # prefer the measured file length; plan_span can be kept as superseded
+            stated = None
+            for ed in ('128', '64'):
+                if isinstance(r.get(ed), dict) and r[ed].get('samples'):
+                    stated = r[ed]['samples']
+                    break
+            if not stated:
+                stated = r.get('samples_44100_plan') or r.get('plan_span')
+            if not f or not stated:
+                continue
+            fp = os.path.join(repo, f)
+            if not os.path.exists(fp):
+                print('NO-FILE   %s  stated %s samples, no such file in %s' % (f, stated, repo))
+                missing += 1
+                continue
+            actual = _probe_samples(fp)
+            if actual is None:
+                print('NO-PROBE  %s  could not read a sample count' % f)
+                missing += 1
+                continue
+            rows_checked += 1
+            if abs(actual - stated) > tol:
+                drifted += 1
+                print('DRIFT     %s  row says %s, file has %s (%+d)' % (f, stated, actual, actual - stated))
+    print('')
+    print('%d row(s) checked: %d drifted more than %d sample(s), %d unreadable'
+          % (rows_checked, drifted, tol, missing))
+    return 1 if (drifted or missing) else 0
+
 def main():
     av = sys.argv[1:]
     if not _selftest():
         return 3
+    if '--files' in av:
+        if not _selftest():
+            return 3
+        def opt(name, default=None):
+            if name not in av:
+                return default
+            k = av.index(name) + 1
+            return av[k] if k < len(av) else default
+        paths = [a for a in av if a.endswith('.json')]
+        return files_mode(paths, opt('--repo', '.'), int(opt('--tol', '1')))
     if '--ledger' in av:
         def opt(name, default=None):
             if name not in av:
