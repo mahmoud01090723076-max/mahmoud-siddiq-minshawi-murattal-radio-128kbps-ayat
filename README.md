@@ -953,3 +953,21 @@ Read this before writing a table.
     neighbour is itself short or on-count, and opens on its own reference first word, has nothing missing and is
     a reader finding. A pair that crosses a part boundary, or whose neighbour is not readable, is
     could-not-check, never a fault.
+
+130. GRADING BUG, and it invalidates any rate computed without the fix: the Uthmani reference writes ٱلْعَٰلَمِينَ and
+    ٱلرَّٰكِعينَ with a superscript (dagger) alef, U+0670. A normaliser that treats it as a diacritic DELETES a letter
+    the reference treats as a letter, and then every word carrying it is compared against a word the reference
+    does not spell. In data/quran-uthmani.json 9,418 of 83,161 words carry U+0670 - 11.3 percent of the text, which
+    is the size of the false-mismatch pool. The 001-002 worker measured it directly: 12.8 percent failing before
+    the fix, 4 to 5 percent after, so two thirds of its failures were its own normaliser. The fix is to map
+    U+0670 to ا BEFORE the marks are stripped, which is what mktext.py --dagger-alif does. mktext.py and
+    cut_surah.py carry it (cut_surah names the worked case: فاصحاب heard, فاصحب in the reference); asrblock.norm,
+    nonword.py, paircount.py, spangate.py, edge_effect.py, lastword.py and legal_effect.py still list U+0670 in
+    their strip set. Those are not automatically wrong: the bug only bites when the side being compared is RAW
+    Uthmani text. tools/text_tokens.json is the converted output and holds ZERO words with U+0670, so a reader
+    grading against it cannot lose a letter this way. The gate's numbers are count comparisons and its one
+    text-touching line (the repeated-ayah census) reads the converted file: recomputed both ways it prints
+    98 texts / 280 ayahs / largest 31 either way, so nothing in the gate moved. The rule for the next report: a
+    rate is only a measurement of the audio if it says which side was normalised, and a rate computed without
+    the fix is not one. Any character your normaliser drops that the reference treats as a letter is the same
+    bug waiting to be counted.
