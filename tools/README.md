@@ -1149,3 +1149,41 @@ what a merge produces when two workers land in the same hour. It is not for a br
 measurement it does not carry: wJ-040 was branched before the 014-016 duration record landed, and
 merging it as it stands would revert the three duration_check blocks, so it goes back for a rebase.
 One commit behind with disjoint files, or a rebase; there is no third option.
+
+## A declared null is not a defect, an unexplained one is
+
+017's rows carry `tail_gap: null` on all 224 of them. That reader recorded coverage as a chunked
+flag against last speech end rather than a gap in seconds, so the value is not recoverable without
+re-running the audio, and the file says so in `tail_gap_note`. That is a limit, declared. The gate
+does not fail it. A null with no note would fail, because a reader cannot tell it from a measurement
+that was never taken.
+
+The same applies to any field a reader could not produce. Say which field, say why, say from when
+it will be populated. Silence reads as a pass.
+
+## A short count is a boundary only if the first or last word moved
+
+For any file whose count comes up short, check whether the first and last words moved. If they did,
+it is a boundary and the file needs re-cutting. If they did not, it is a decode collapse and the
+file is fine.
+
+033053 is the worked example: windowed at 6 s with 1.5 s overlap on the 64k file, cover 0.652, 70
+tokens against 69 expected, and the transcript is the whole of 33:53 with يا first and حجاب last.
+Both editions read identically at 50 of 69 with the read ending at 68.00 against last speech at
+67.88. A shared decode failure looks like that. A boundary fault moves the first or last word, and
+neither moved. The -19 stays in the table as a cleared entry with the numbers and the transcript
+rather than vanishing.
+
+## A sweep records which version of a span table it saw
+
+spans_003.json changed at the tip after the audio it describes had been measured. The audio did not
+change; the table did. Any sweep, gate or audit that reports numbers against a tree should record
+the version of the span tables it read alongside the tree it read them from, or the next reader will
+assume the table in hand is the one the numbers were computed against.
+
+## The seam measurement is trusted because three instruments agree
+
+The 10 ms junction sweep, the sweeper's own join measurement at 10 ms across all 70 surahs (1692
+joins, 27 part boundaries verified individually, 0 defects), and the per-surah gate runs agree
+number for number on 003 and 023. Different code, different authors, same answer. That agreement,
+not the sweep's own green line, is why a clean seam run is taken as evidence.
