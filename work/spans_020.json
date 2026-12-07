@@ -3709,12 +3709,12 @@
    "read_counts": {
     "128": {
      "chunked": false,
-     "tail_gap": -0.69,
+     "tail_gap": -1.04,
      "heard_words": 12,
      "expected_tokens": 17,
      "diff": -5,
      "verdict": "cleared",
-     "note": "Measured now on the file on disk: duration 30.050 s, last speech 29.010 s, gap -1.04 s, in both editions. The 64k read reported tail_gap -19.69 s, which is a tail-detection fault in that read and not a long tail: the audio has speech to 29.010 s of 30.050 s and the windows reach the file end. The row is settled on the windowed read recorded here: \"ولا تطغوا فيه\" heard twice inside 10.00-15.00 s, closing \"فقد هوي\" at 24.05-30.05 s; the repeat is broadcast and stays.",
+     "note": "Measured now on the file on disk: duration 30.050 s, last speech 29.010 s, gap -1.04 s, in both editions. The 64k read reported tail_gap -19.69 s, which is a tail-detection fault in that read and not a long tail: the audio has speech to 29.010 s of 30.050 s and the windows reach the file end. The row is settled on the windowed read recorded here: \"ولا تطغوا فيه\" heard twice inside 10.00-15.00 s, closing \"فقد هوي\" at 24.05-30.05 s; the repeat is broadcast and stays. The tail_gap field read -0.69 on this row until now: the field was not changed when the note was, so it contradicted both the note and the arithmetic (30.050 - 29.010 = 1.04). Measured now on the file on disk again: duration 30.050 s, last speech 29.010 s, gap -1.04 s. The old value is kept as tail_gap_superseded.",
      "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
      "transcript": "whole-file",
      "first": "كلوا",
@@ -3768,16 +3768,17 @@
       "last_speech": 29.01,
       "gap": -1.04,
       "source": "ffprobe duration and an energy pass on the file on disk"
-     }
+     },
+     "tail_gap_superseded": -0.69
     },
     "64": {
      "chunked": false,
-     "tail_gap": -0.69,
+     "tail_gap": -1.04,
      "heard_words": 12,
      "expected_tokens": 17,
      "diff": -5,
      "verdict": "cleared",
-     "note": "Measured now on the file on disk: duration 30.050 s, last speech 29.010 s, gap -1.04 s, in both editions. The 64k read reported tail_gap -19.69 s, which is a tail-detection fault in that read and not a long tail: the audio has speech to 29.010 s of 30.050 s and the windows reach the file end. The row is settled on the windowed read recorded here: \"ولا تطغوا فيه\" heard twice inside 10.00-15.00 s, closing \"فقد هوي\" at 24.05-30.05 s; the repeat is broadcast and stays.",
+     "note": "Measured now on the file on disk: duration 30.050 s, last speech 29.010 s, gap -1.04 s, in both editions. The 64k read reported tail_gap -19.69 s, which is a tail-detection fault in that read and not a long tail: the audio has speech to 29.010 s of 30.050 s and the windows reach the file end. The row is settled on the windowed read recorded here: \"ولا تطغوا فيه\" heard twice inside 10.00-15.00 s, closing \"فقد هوي\" at 24.05-30.05 s; the repeat is broadcast and stays. The tail_gap field read -0.69 on this row until now: the field was not changed when the note was, so it contradicted both the note and the arithmetic (30.050 - 29.010 = 1.04). Measured now on the file on disk again: duration 30.050 s, last speech 29.010 s, gap -1.04 s. The old value is kept as tail_gap_superseded.",
      "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
      "transcript": "whole-file",
      "first": "كلوا",
@@ -3789,7 +3790,8 @@
       "last_speech": 29.01,
       "gap": -1.04,
       "source": "ffprobe duration and an energy pass on the file on disk"
-     }
+     },
+     "tail_gap_superseded": -0.69
     }
    },
    "part": 35
