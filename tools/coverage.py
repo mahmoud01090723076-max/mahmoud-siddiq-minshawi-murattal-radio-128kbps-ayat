@@ -132,7 +132,7 @@ _TOKSPAN = _re.compile(r'[\u0600-\u06FF]{2,}')
 _RANGE = _re.compile(r'(\d+(?:\.\d+)?)\s*(?:-|to|\u2013)\s*(\d+(?:\.\d+)?)\s*s\b')
 
 
-def explained_short(r, b, deficit=None):
+def explained_short(r, b, deficit=None, ref=None):
     """A cleared row with a short count closes only when the reader's collapse is NAMED and independently checked.
 
     The owner accepted one part going 42 to 41 rather than a worker writing clean on a short count, and asked for a
@@ -150,7 +150,7 @@ def explained_short(r, b, deficit=None):
     # proves WHERE the words went; the arithmetic proves HOW MANY, and the arithmetic is the one a fusion can
     # supply. So the fusions must account for the whole deficit exactly - a pair heard as one token accounts for
     # one - and a row that sits two short while naming one fusion stays unexplained.
-    if isinstance(deficit, int) and deficit > 0 and fusion_accounted(b) == deficit:
+    if isinstance(deficit, int) and deficit > 0 and fusion_accounted(b, ref) == deficit:
         return True
     note = b.get('note') if isinstance(b.get('note'), str) else ''
     if not note:
@@ -188,35 +188,57 @@ def _edit1(a, b):
     return prev[-1] <= 1
 
 
-def fusion_accounted(b):
-    """How many tokens of deficit a row's named fusions account for, or 0 when any of them is not a real one.
+def fusion_claims(b, ref=None):
+    """(tokens of deficit accounted for, reasons a claimed fusion is refused).
 
     A fusion is named as fusion_pairs: a list of {ref_positions: [i, j, ...], heard: token}, reference positions
     1-based and consecutive, the pair heard as one token. It accounts for len(ref_positions) - 1 tokens. It is
-    refused - the whole row accounts for nothing - when the positions are not consecutive, when the heard token
-    is not in the row's own read, or when the heard token is not the concatenation of those reference tokens
-    within one letter (a boundary the reciter fuses, which is why one letter may be lost or assimilated).
+    refused, and the whole row accounts for nothing, when the positions are not consecutive, when the heard token
+    is not in the row's own read, when a position falls outside the ayah, or when the heard token is not the
+    concatenation of those reference tokens within one letter. A refused claim is recorded with its reason: a
+    rejected fusion and no fusion claim are different facts, and only one of them needs a reader.
     """
     fps = b.get('fusion_pairs')
     if not isinstance(fps, list) or not fps:
-        return 0
+        return 0, []
     heard = [_fold_ar(t) for t in (b.get('tokens') or []) if isinstance(t, str)]
-    acc = 0
+    acc, reasons = 0, []
     for fp in fps:
         if not isinstance(fp, dict):
-            return 0
+            reasons.append('a fusion entry that is not an object')
+            continue
         pos = fp.get('ref_positions')
         h = fp.get('heard')
         if not isinstance(pos, list) or len(pos) < 2 or not isinstance(h, str):
-            return 0
+            reasons.append('a fusion entry without two or more reference positions and a heard token')
+            continue
         if not all(isinstance(p, int) for p in pos):
-            return 0
+            reasons.append('reference positions %s that are not integers' % (pos,))
+            continue
         if sorted(pos) != list(range(min(pos), min(pos) + len(pos))):
-            return 0
+            reasons.append('reference positions %s that are not consecutive' % (pos,))
+            continue
         if _fold_ar(h) not in heard:
-            return 0
+            reasons.append('the heard token %s is not in the row own read' % h)
+            continue
+        if ref is None:
+            reasons.append('no reference token list for this row, so %s cannot be checked' % h)
+            continue
+        if not all(1 <= p <= len(ref) for p in pos):
+            reasons.append('reference positions %s outside an ayah of %d token(s)' % (pos, len(ref)))
+            continue
+        want = ''.join(_fold_ar(ref[p - 1]) for p in pos)
+        if not _edit1(_fold_ar(h), want):
+            reasons.append('the heard token %s is not %s within one letter' % (h, want))
+            continue
         acc += len(pos) - 1
-    return acc
+    if reasons:
+        return 0, reasons
+    return acc, []
+
+
+def fusion_accounted(b, ref=None):
+    return fusion_claims(b, ref)[0]
 
 
 EXIT34_SELFTEST = [
@@ -226,38 +248,57 @@ EXIT34_SELFTEST = [
      {'verdict': 'cleared', 'n': 22, 'expected': 23, 'tokens': ['اظظلموا', 'انفسهم'],
       'fusion_pairs': [{'ref_positions': [11, 12], 'heard': 'اظظلموا'}],
       'note': 'heard اظظلموا where the ayah has اذ ظلموا at reference 11-12'},
-     1, True),
+     1, ['ا'] * 10 + ['اذ', 'ظلموا'], True),
     # A bare short count with nothing named stays on the list.
     ('a bare short count stays on the list',
      {'file': 'B.mp3'},
      {'verdict': 'cleared', 'n': 21, 'expected': 23, 'tokens': ['ان', 'الله'],
       'note': 'count short by 2, no collapse named'},
-     2, False),
+     2, ['ا'] * 23, False),
     # The case that matters most: a fusion is named but it does not cover the deficit, so the row stays.
     ('a row naming one fusion while two short stays on the list',
      {'file': 'C.mp3'},
      {'verdict': 'cleared', 'n': 13, 'expected': 15, 'tokens': ['تكحسنه', 'يضاعفها'],
       'fusion_pairs': [{'ref_positions': [8, 9], 'heard': 'تكحسنه'}],
       'note': 'heard تكحسنه for تك + حسنه at reference 8-9'},
-     2, False),
+     2, ['ا'] * 7 + ['تك', 'حسنه'] + ['ا'] * 6, False),
+    # A refused claim is not the same fact as no claim: the row stays AND the refusal is recorded with a reason.
+    ('a claimed fusion that is not the concatenation is refused with a reason',
+     {'file': 'D.mp3'},
+     {'verdict': 'cleared', 'n': 21, 'expected': 23, 'tokens': ['مبين', 'خسران'],
+      'fusion_pairs': [{'ref_positions': [11, 12], 'heard': 'مبين'}],
+      'note': 'claims مبين for two reference tokens at 11-12'},
+     2, ['ا'] * 10 + ['اذ', 'ظلموا'], False),
 ]
 
 
 def exit34_selftest():
-    """The third state must accept a named fusion and refuse one that does not cover the deficit.
+    """The third state must accept a named fusion, refuse one that does not cover the deficit, and say why it
+    refused a claim that is not a fusion at all.
 
     Two cases show the new path accepting and the old path refusing; the third shows the new path refusing, which
-    is the case a fixture that only proves acceptance would miss.
+    is the case a fixture that only proves acceptance would miss. The fourth is the owner's point that a rejected
+    claim and no claim are different facts: the row stays either way, but the refusal carries a reason.
     """
     bad = []
-    for label, r, b, deficit, want in EXIT34_SELFTEST:
-        got = bool(explained_short(r, b, deficit))
+    for label, r, b, deficit, ref, want in EXIT34_SELFTEST:
+        got = bool(explained_short(r, b, deficit, ref))
         if got != want:
             bad.append('%s: got %s, wanted %s' % (label, got, want))
+    refused = [t for t in EXIT34_SELFTEST if t[0].startswith('a claimed fusion that is not')]
+    if refused:
+        label, r, b, deficit, ref, want = refused[0]
+        acc, why = fusion_claims(b, ref)
+        if acc != 0 or not why:
+            bad.append('%s: accounted %d and gave %d reason(s), so a refused claim would read as a bare short '
+                       'count' % (label, acc, len(why)))
     if bad:
         return False, '%d of %d case(s) wrong: %s' % (len(bad), len(EXIT34_SELFTEST), '; '.join(bad))
     return True, ('%d of %d cases matched: a fusion that covers the deficit leaves the list, a bare short count '
-                  'stays, and a row naming one fusion while two short stays' % (len(EXIT34_SELFTEST), len(EXIT34_SELFTEST)))
+                  'stays, a row naming one fusion while two short stays, and a claim that is not the concatenation '
+                  'is refused with a reason instead of passing as a bare short count'
+                  % (len(EXIT34_SELFTEST), len(EXIT34_SELFTEST)))
+
 
 
 def pair_verdict(prev, r):
@@ -2553,6 +2594,25 @@ def gate(repo):
     # this into the closed count takes 43 to 0 on today's tree, which is a true statement about the notes and a
     # false one about the audio, so it is printed here for whoever owns the rows to close.
     _ex, _unex = [], []
+    _refused34 = []
+    try:
+        _t34 = json.load(open(os.path.join(repo, 'tools', 'text_tokens.json')))
+    except Exception:
+        _t34 = {}
+
+    def _ref_for34(fname):
+        """The ayah's reference tokens from the row's own file name, or None when it cannot be resolved."""
+        try:
+            s34, a34 = int(str(fname)[:3]), int(str(fname)[3:6])
+        except Exception:
+            return None
+        for k34, v34 in _t34.items():
+            try:
+                if int(k34) == s34 and isinstance(v34, list) and 0 < a34 <= len(v34):
+                    return v34[a34 - 1]
+            except Exception:
+                continue
+        return None
     for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
         d = json.load(open(tbl))
         if d.get('retired'):
@@ -2566,13 +2626,24 @@ def gate(repo):
                 n = b.get('n') if b.get('n') is not None else b.get('heard_words')
                 e = b.get('expected') if b.get('expected') is not None else b.get('expected_tokens')
                 if isinstance(n, int) and isinstance(e, int) and n < e:
-                    (_ex if explained_short(r, b, e - n) else _unex).append((os.path.basename(tbl), r.get('file'), ed, n, e))
+                    _ref34 = _ref_for34(r.get('file'))
+                    (_ex if explained_short(r, b, e - n, _ref34) else _unex).append((os.path.basename(tbl), r.get('file'), ed, n, e))
+                    if isinstance(b.get('fusion_pairs'), list) and b.get('fusion_pairs'):
+                        _acc34, _why34 = fusion_claims(b, _ref34)
+                        if _why34:
+                            _refused34.append((os.path.basename(tbl), r.get('file'), ed, '; '.join(_why34)))
     print('GATE exit 34 short counts: %d explained (cleared, count short, named collapse plus an independent '
           'check, or named fusions that account for the whole deficit) and %d short without an explanation - the unexplained ones are reader findings that do not '
           'close a part and do not open one either, and they are the list to work through: %s'
           % (len(_ex), len(_unex),
              ', '.join('%s %s [%s] %d/%d' % x for x in _unex[:8]) if _unex else 'none'))
 
+    if _refused34:
+        print('GATE note exit 34: %d row-edition(s) claim a fusion the check refuses, and each stays on the list - '
+              'a rejected claim is not the same fact as no claim: %s'
+              % (len(_refused34), '; '.join('%s %s [%s] %s' % x for x in _refused34[:6])))
+    else:
+        print('GATE note exit 34: 0 row-edition(s) claim a fusion the check refuses')
     _st_ok, _st_msg = exit34_selftest()
     print('GATE %s exit 34 self-test: %s' % ('ok' if _st_ok else 'FAIL', _st_msg))
     if not _st_ok:
