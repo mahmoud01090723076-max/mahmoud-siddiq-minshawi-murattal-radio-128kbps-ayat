@@ -1347,3 +1347,20 @@ Two cases where a whole-file read passes a rule and is still wrong:
 
 Both are the same shape as tail_gap: a test that looks one direction, read as if it
 looked both.
+
+## First qualifying pause, not best
+
+The cut must be the FIRST qualifying pause after the current ayah's last word. Any later
+pause is inside the next ayah by definition.
+
+Join 002219|002220: the cut landed at 811.065. 002:219's last word تتفكرون ends 805.92
+and the silence after it runs 805.89-807.52 at -78.3 dB. A second pause sits at
+810.24-811.91, and that is where the DP went - 4.37 s past the ayah end, carrying
+002:220's opening into 002:219's file and leaving 002:220 starting mid-ayah. No repeat
+was involved, so this is the same mechanism as the seam-inside-the-next-ayah class seen
+from the boundary side.
+
+A later pause will often score better than the first. That is why the DP prefers it and
+why no score floor can catch it, however the floor is tuned. A scorer that maximises will
+walk past the correct boundary to a better-scoring wrong one. The constraint is not a
+threshold, it is an ordering: first, not best.
