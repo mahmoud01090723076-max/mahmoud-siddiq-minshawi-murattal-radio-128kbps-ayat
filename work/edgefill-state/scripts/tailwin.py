@@ -12,8 +12,9 @@ import json, os, subprocess, sys, tempfile
 sys.path.insert(0, '/tmp/r64/tools')
 sys.path.insert(0, '/tmp/vo')
 import asrblock
-from rederive import best_run, toks
+from rederive import best_run, toks, muqatta_form
 from faster_whisper import WhisperModel
+from write_edges import raw_word
 
 WINS = (15.0, 25.0)
 OUT = '/tmp/vo/tailwin_analysis.json'
@@ -46,7 +47,8 @@ def main(table):
                 continue
             t = toks(rec.get('heard_text') or '')
             exp = rec['expected_last'][0] if rec['expected_last'] else ''
-            r, _, _ = best_run(t, exp, 'end')
+            allow = bool(muqatta_form(raw_word(rec, 'last')))
+            r, _, _ = best_run(t, exp, 'end', allow_letters=allow)
             if r is not None or k in res:   # a tail window is for a miss, not for a passing rung
                 continue
             todo.append((k, rec, exp))
@@ -62,7 +64,8 @@ def main(table):
             t0 = max(0.0, dur - w)
             got = read(m, p, t0, dur)
             if got:
-                r, name, cand = best_run(got, exp, 'end')
+                allow = bool(muqatta_form(raw_word(rec, 'last')))
+                r, name, cand = best_run(got, exp, 'end', allow_letters=allow)
                 if r:
                     used = (t0, dur, w)
                     break

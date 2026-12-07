@@ -12,8 +12,9 @@ import json, os, subprocess, sys, tempfile
 sys.path.insert(0, '/tmp/r64/tools')
 sys.path.insert(0, '/tmp/vo')
 import asrblock
-from rederive import best_run, toks
+from rederive import best_run, toks, muqatta_form
 from faster_whisper import WhisperModel
+from write_edges import raw_word
 
 WIN = (3.0, 6.0)
 OUT = '/tmp/vo/headwin_analysis.json'
@@ -46,8 +47,9 @@ def main(table):
                 continue
             t = toks(rec.get('heard_text') or '')
             exp = rec['expected_first'][0] if rec['expected_first'] else ''
-            r, _, _ = best_run(t, exp, 'start')
-            if r == 1:          # first edge already exact: no window needed
+            allow = bool(muqatta_form(raw_word(rec, 'first')))
+            r, _, _ = best_run(t, exp, 'start', allow_letters=allow)
+            if r is not None:   # the first edge already passes a rung: no window needed
                 continue
             if k in res:
                 continue
@@ -64,7 +66,8 @@ def main(table):
             if got:
                 used = secs
                 break
-        r, name, cand = best_run(got, exp, 'start') if got else (None, 'nothing heard', None)
+        allow = bool(muqatta_form(raw_word(rec, 'first')))
+        r, name, cand = best_run(got, exp, 'start', allow_letters=allow) if got else (None, 'nothing heard', None)
         res[k] = {'win_s': used, 'win_text': ' '.join(got), 'win_rung': name,
                   'win_ok': bool(r), 'expected_first': exp, 'instrument': INSTR}
         print('%-16s %-3s %-5s %-16s %r' % (rec['file'], rec['edition'], used, name, ' '.join(got)[:60]), flush=True)
