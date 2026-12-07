@@ -164,7 +164,10 @@ def exit21_selftest():
 
 
 def _sha(path):
-    import hashlib
+    import glob as _glob
+import json as _json
+import os as _os
+import hashlib
     h = hashlib.sha256()
     with open(path, 'rb') as f:
         for chunk in iter(lambda: f.read(1 << 20), b''):
@@ -420,6 +423,34 @@ def gate(repo):
         early_fail.append(30)
     elif note_ok:
         print('GATE ok exit 30: every count a master_repeat_note states matches its row (%d row-edition(s))' % note_ok)
+        # A header that states its own arithmetic must add up. The 64k copy of spans_053 said clean 56 of 63 files and
+        # listed one flagged file: 56 + 1 is not 63, and the six missing names were rows that had been flagged and then
+        # lost from the list, not rows that passed. Nothing caught it because every screen read the numbers it wanted
+        # and none of them added two of the header's own fields together.
+        _hb = []
+        _hn = 0
+        for _p in sorted(_glob.glob('work/spans_*.json')):
+            try:
+                _d = _json.load(open(_p))
+            except Exception:
+                continue
+            for _ed in ('read_128', 'read_64'):
+                _h = _d.get(_ed)
+                if not isinstance(_h, dict):
+                    continue
+                _fr, _cl, _fl = _h.get('files_read'), _h.get('clean'), _h.get('flagged')
+                if not (isinstance(_fr, int) and isinstance(_cl, int) and isinstance(_fl, list)):
+                    continue
+                _hn += 1
+                if _cl + len(_fl) != _fr:
+                    _hb.append((_os.path.basename(_p), _ed, _fr, _cl, len(_fl)))
+        if _hb:
+            print('GATE FAIL exit 35: %d header(s) state a clean count and a flagged list that do not add up to files_read:' % len(_hb))
+            for _k, _ed, _fr, _cl, _nf in _hb[:20]:
+                print('   %s %s: files_read %d, clean %d, flagged %d' % (_k, _ed, _fr, _cl, _nf))
+            rc = rc or 35
+        else:
+            print('GATE ok exit 35: every header that states clean and flagged adds up to files_read (%d header(s))' % _hn)
 
     # A repeat note says an over-count on that row is the reciter's own repeat, faithfully cut. It must not
     # suppress a SHORT count - a repeat note cannot explain a missing word - so this prints the rows the
