@@ -2076,5 +2076,38 @@
    "method": "whole-file ASR with word timestamps, small model; flagged last words re-read in 3 chunks with 1 s overlap; word counts (heard vs ayah tokens) recorded only on the 64k reads of part 38 and part 37 files after 022010 and on the 4 override files",
    "flagged_note": "022015, 022022, 022043, 022045, 022046, 022064, 022013 (128k) are recogniser spellings of correct words (يغيظ, كلما, لوط, فكاين, افلم, له, يدعو). 022054 was truncated ASR: a chunked word-timestamp read of the file ends \"وإن الله لهاد الذين آمنوا إلى صراط مستقيم\" at 29.0 s of 30.27 s. 022026 heard 14 words against 16 tokens (ان لا and بي شيا merged by the recogniser), all words present in the chunked read. The 128k reads and 64k reads of the four override files were re-read after the re-cut."
   }
+ },
+ "read_128_repo_reader": {
+  "edition": "128",
+  "reader": "repo readcheck.read_file and last_speech (pipeline 09b3ba5) via a wrapper that adds first/last-word match and word counts",
+  "files_read": 79,
+  "chunked": [],
+  "verdict_changed": [],
+  "flagged": [
+   "022013.mp3",
+   "022015.mp3",
+   "022022.mp3",
+   "022043.mp3",
+   "022045.mp3",
+   "022046.mp3",
+   "022054.mp3",
+   "022064.mp3"
+  ],
+  "count_diff_le_-2": [
+   {
+    "file": "022026.mp3",
+    "heard": 14,
+    "expected": 16
+   }
+  ],
+  "transcript_overrun": [
+   {
+    "file": "022054.mp3",
+    "tail_gap_s": -21.87,
+    "heard": 39,
+    "expected": 21
+   }
+  ],
+  "note": "022054: transcript looped 21.87 s past the audio (39 tokens vs 21); the repo tail test counts it covered. A chunked word-timestamp read of the file ends on its own last word مستقيم at 29.0 s of 30.27 s. 022026: 14 vs 16, two word merges, all words present when chunked."
  }
 }
