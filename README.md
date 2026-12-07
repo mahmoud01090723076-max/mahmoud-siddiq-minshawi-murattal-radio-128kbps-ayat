@@ -679,3 +679,11 @@ Read this before writing a table.
     different tables can project to the same number, so a gate that compares only the count can pass a
     tree that has diverged. The count is checked against the ref, the tables are checked against the
     other clone, and a green count never stands in for a green tree.
+
+98. Every gate run takes --other. A gate run against one clone's own main compares that clone with
+    itself, so the clone-versus-clone lines never execute and the run cannot see divergence by
+    construction: at 128k d322de8 and 64k b89bcf0 the closed sets were 33 and 31, parts 23 and 24 closed
+    in one clone and open in the other, and both clones printed "closed count ok". A run without --other
+    is not a gate and its lines do not count. With --other it prints the closed count for both clones at
+    the sha each is standing on, the tables that differ byte for byte, and exits 6 or 11 rather than
+    reporting agreement it did not check.
