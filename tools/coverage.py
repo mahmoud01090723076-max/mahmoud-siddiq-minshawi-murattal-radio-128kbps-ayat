@@ -1783,6 +1783,9 @@ def gate(repo):
         print('GATE exit 33 stale note: %d row-edition(s) whose note says it is not a per-row read while the block '
               'carries per_row_read, a count and edge words - a note-versus-row contradiction, reported and not '
               'rewritten: %s' % (len(_stale), ', '.join('%s %s [%s]' % x for x in _stale[:8])))
+    else:
+        print('GATE ok exit 33: no note calls a block stamped while the block carries its own read, count and '
+              'edge words (0 contradiction(s))')
 
     # exit 34: the owner's third state, as a census and not yet a gate on the closed count. A short count with a
     # positive verdict closes a part only when the collapse is named in the note by its tokens and its time range
