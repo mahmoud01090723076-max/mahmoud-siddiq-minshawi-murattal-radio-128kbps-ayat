@@ -73,11 +73,11 @@ def rows_of(doc):
     for r in doc.get('files') or []:
         name = r.get('file', '?')
         if isinstance(r.get('read'), dict) and 'verdict' in r['read']:
-            yield name, doc.get('edition', '?'), r['read']
+            yield name, doc.get('edition', '?'), _norm_first_tokens(r['read'])
         elif isinstance(r.get('read'), dict):
             for ed, rd in r['read'].items():
                 if isinstance(rd, dict):
-                    yield name, ed, rd
+                    yield name, ed, _norm_first_tokens(rd)
         elif isinstance(r.get('read_counts'), dict) or 'read_expected_tokens' in r:
             adj = r.get('adjudication') if isinstance(r.get('adjudication'), dict) else {}
             expected = r.get('read_expected_tokens')
@@ -117,7 +117,31 @@ def rows_of(doc):
             for ed in ('128', '64'):
                 blk = r.get(ed)
                 if isinstance(blk, dict) and isinstance(blk.get('read'), dict):
-                    yield name, ed, blk['read']
+                    yield name, ed, _norm_first_tokens(blk['read'])
+
+
+def _norm_first_tokens(rd):
+    """Three generations of field name for the same two facts.
+
+    first_heard / first_expected are canonical; first / exp_first and first_word /
+    expected_first are what earlier tables wrote. A normaliser that drops them makes the
+    pair test report "0 rows screened" on a table where every row carries its opening
+    token, and counts the whole table as backfill - a gate fault wearing a row fault's
+    message, which is the same fault this file already carries a comment about.
+    """
+    if not isinstance(rd, dict):
+        return rd
+    out = dict(rd)
+    for canon, aliases in (('first_heard', ('first', 'first_word', 'heard_first')),
+                           ('first_expected', ('exp_first', 'expected_first')),
+                           ('last_heard', ('last', 'last_word', 'heard_last')),
+                           ('last_expected', ('exp_last', 'expected_last'))):
+        if not out.get(canon):
+            for k in aliases:
+                if out.get(k):
+                    out[canon] = out[k]
+                    break
+    return out
 
 
 BACKFILL = [0]
@@ -224,6 +248,7 @@ def _classify(path, require, count_backfill=True):
             if not isinstance(rd, dict):
                 continue
             for ed, b in rd.items():
+                b = _norm_first_tokens(b)
                 if isinstance(b, dict) and (b.get('n') is not None) and not b.get('first_heard'):
                     notok += 1
         if notok and count_backfill:
@@ -437,11 +462,32 @@ EDITION_ROW = ('start_s', 'end_s', 'duration_s', 'start_sample_48000', 'end_samp
                'samples_44100_plan')
 
 
+def _other_edition(path):
+    """The sibling checkout of the other edition, derived from the path itself."""
+    ap = os.path.abspath(path)
+    for a, b in (('128kbps', '64kbps'), ('64kbps', '128kbps')):
+        if a in ap:
+            return ap.replace(a, b)
+    return None
+
+
 def editions_mode(repo, other, pattern='work/spans_*.json'):
+    """Compare the two editions' tables on the facts that must match.
+
+    One argument is enough: standing in either checkout, --repo . finds the other edition
+    from the directory name, and --repo work/spans_012.json compares just that table.
+    """
     if not other:
-        print('FAIL: --editions needs --other PATH to the other edition checkout')
-        return 3
-    tables = sorted(glob.glob(os.path.join(repo, pattern)))
+        other = _other_edition(repo)
+        if not other:
+            print('FAIL: cannot tell which edition this is from the path %r.' % repo)
+            print('      run it from a checkout whose directory is named ...-128kbps-ayat or ...-64kbps-ayat,')
+            print('      or pass --other PATH. Example: python3 tools/spangate.py --editions --repo .')
+            return 3
+    if repo.endswith('.json'):
+        tables = [repo]
+    else:
+        tables = sorted(glob.glob(os.path.join(repo, pattern)))
     bad = 0
     for p in tables:
         name = os.path.basename(p)
@@ -672,6 +718,7 @@ def pair_mode(paths, repo):
                 continue
             ay = int(m.group(2))
             for ed, b in rd.items():
+                b = _norm_first_tokens(b)
                 if not isinstance(b, dict) or not b.get('first_heard'):
                     continue
                 if ay < 2 or ay > len(ayahs):
