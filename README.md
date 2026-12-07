@@ -264,3 +264,16 @@ The masters are 48000 Hz from misrquran.gov.eg.
     What did not move is the row's expected side: none of the 736 carries first_expected, so a
     coverage census that requires both tokens in the row still counts them as recorded-not-measured.
     Two different questions, and a table can answer one while leaving the other open.
+
+59. A row can be cleared while one of its instruments is declared unusable, and that is a state worth
+    naming rather than folding into the verdict. 025018 was read twice on identical audio and the two
+    passes disagreed on the count and on the words, 29 against 33. Neither pass loses the ayah, and
+    the energy pass gives a real tail gap of +1.295 s on a 31.475 s file, so the audio ends normally.
+    The row clears on the energy pass plus the presence of the ayah's words, with the note saying the
+    count is unavailable because two passes on the same audio disagreed. Its count is then not
+    evidence and must not be counted as if it were. Same for 025020 (+0.975 s) and 027007 (+1.225 s),
+    where the recogniser duplicated words at seams - ينقص/ينبغي, اولياء, ولكن and حتى each twice in
+    025018, المرسل/المرسلين and وجعل/وجعلنا in 025020, ساتيكم منها بخبر twice in 027007 - which
+    inflates the count and pushes the end-of-speech estimate past the file end. Duplication is the
+    fingerprint here, not a missing span: the earlier reading of these notes as "heard as nothing"
+    was mine and it was wrong.
