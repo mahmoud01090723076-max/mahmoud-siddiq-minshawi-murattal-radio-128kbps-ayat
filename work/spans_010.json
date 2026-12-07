@@ -2033,7 +2033,41 @@
      "transcript": "whole-file",
      "source": "/home/sandbox/work/p23/read_128.jsonl",
      "verdict": "cleared",
-     "note": "128k read: count +8 (n 30 vs expected 22); the 128k whole-file read stopped at \"مكر\", the ayah's eleventh token, with 5.21 s of audio after its last word while the last speech sits at 28.79 s - the reader truncated, the file did not. A windowed tail read from 21.5 s hears \"ان رسلنا يكتبون ما تمكرون\" and reaches 29.50 s, the ayah's own last word, and the 64k read of the same span ends on تمكرون with a gap of -0.21; count +8; named pair, window"
+     "note": "128k read: count +8 (n 30 vs expected 22); the 128k whole-file read stopped at \"مكر\", the ayah's eleventh token, with 5.21 s of audio after its last word while the last speech sits at 28.79 s - the reader truncated, the file did not. A windowed tail read from 21.5 s hears \"ان رسلنا يكتبون ما تمكرون\" and reaches 29.50 s, the ayah's own last word, and the 64k read of the same span ends on تمكرون with a gap of -0.21; count +8; named pair, window",
+     "tail_measurement": {
+      "span_s": 5.21,
+      "tail_window_s": [
+       558.98,
+       564.19
+      ],
+      "f0_median_hz": 181.82,
+      "f0_sd_hz": 14.99,
+      "flatness_median": 0.0038,
+      "voiced_frac": 0.718,
+      "control_f0_median_hz": 205.13,
+      "control_f0_sd_hz": 10.8,
+      "control_window_s": [
+       552.77,
+       557.98
+      ],
+      "instrument": "f0 by autocorrelation and spectral flatness per 100 ms frame (50 ms hop) over the tail span, and the same over a same-file speech control; calibrated on synthetic input (pure tone sd 0.00, vibrato 1.13, white noise unvoiced)",
+      "master": "/tmp/minshawi-parts/11483219.mp3"
+     },
+     "tail_correlation": {
+      "peak_cc": 0.122,
+      "matched_at_s": 529.45,
+      "search_window_s": 84.7,
+      "instrument": "normalised cross-correlation of the tail against the part before it (fftconvolve, valid lags, window-energy normalised); calibrated on a sample-exact splice in real audio (1.000 at the pasted offset) against unrelated audio (0.104)",
+      "finding": "no near-exact duplicate"
+     },
+     "tail_transcription": {
+      "text": "لا يكتبون ما تمكرون",
+      "tokens": 4,
+      "ayah_token_fraction": 0.75,
+      "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
+     },
+     "tail_direction": "undetermined",
+     "tail_direction_note": "undetermined: the tail transcription could not be placed against the reference, or the row records no last stored token"
     },
     "64": {
      "read": true,
@@ -2055,7 +2089,35 @@
      "transcript": "whole-file",
      "source": "/home/sandbox/work/p23/read_64.jsonl",
      "verdict": "clean",
-     "note": "whole-file 22/22, first word \"واذا\" and last word \"تمكرون\" both matched"
+     "note": "whole-file 22/22, first word \"واذا\" and last word \"تمكرون\" both matched",
+     "tail_measurement": {
+      "span_s": null,
+      "tail_window_s": null,
+      "f0_median_hz": null,
+      "f0_sd_hz": null,
+      "flatness_median": null,
+      "voiced_frac": null,
+      "control_f0_median_hz": null,
+      "control_f0_sd_hz": null,
+      "control_window_s": null,
+      "instrument": "f0 by autocorrelation and spectral flatness per 100 ms frame (50 ms hop) over the tail span, and the same over a same-file speech control; calibrated on synthetic input (pure tone sd 0.00, vibrato 1.13, white noise unvoiced)",
+      "master": null
+     },
+     "tail_correlation": {
+      "peak_cc": 0.122,
+      "matched_at_s": 529.45,
+      "search_window_s": 84.7,
+      "instrument": "normalised cross-correlation of the tail against the part before it (fftconvolve, valid lags, window-energy normalised); calibrated on a sample-exact splice in real audio (1.000 at the pasted offset) against unrelated audio (0.104)",
+      "finding": "no near-exact duplicate"
+     },
+     "tail_transcription": {
+      "text": "لا يكتبون ما تمكرون",
+      "tokens": 4,
+      "ayah_token_fraction": 0.75,
+      "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
+     },
+     "tail_direction": "undetermined",
+     "tail_direction_note": "undetermined: the tail transcription could not be placed against the reference, or the row records no last stored token"
     }
    }
   },
