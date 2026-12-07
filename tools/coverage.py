@@ -279,6 +279,12 @@ def scan_row_editions(repo):
                 b = row_block(r, ed)
                 if not isinstance(b, dict) or b.get('verdict') not in GOOD_SET:
                     continue
+                if b.get('verdict_source') == 'inherited' and not carries_token_list(r, b):
+                    # carried, and says so: excluded here by identity, so no count is ever subtracted from
+                    # another count. Subtracting the inherited total from the stamped total zeroed the
+                    # stamps that were never inherited, which is how 12 real stamps passed as green.
+                    rec.setdefault('inherited', collections.Counter())[ed] += 1
+                    continue
                 cnt_b = b.get('n') if b.get('n') is not None else b.get('heard_words')
                 tok_b = (b.get('expected') if b.get('expected') is not None else b.get('expected_tokens')) \
                     or b.get('transcript') or b.get('first_heard') or b.get('counted')
@@ -453,6 +459,78 @@ def closed_set(repo, rows, mp, counts):
         if ok and str(m['part']) not in held:
             out.add(m['part'])
     return out
+
+
+PER_EDITION_FILES = ('read_',)
+PER_EDITION_PATHS = ('/edition', '/entries[]/edition', '/entries[]/tree_sha', '/entries[]/measured_at',
+                     '/read_by_edition/*/_source')
+
+
+def _diff_paths(a, b, path='', out=None):
+    """Every leaf path where two parsed work files disagree, in a shape the allowlist can name."""
+    if out is None:
+        out = []
+    if len(out) > 4000:
+        return out
+    if type(a) is not type(b):
+        out.append(path + ' (type)')
+        return out
+    if isinstance(a, dict):
+        for k in sorted(set(a) | set(b)):
+            if k not in a or k not in b:
+                out.append(path + '/' + k + ' (one side)')
+                continue
+            _diff_paths(a[k], b[k], path + '/' + k, out)
+    elif isinstance(a, list):
+        if len(a) != len(b):
+            out.append(path + ' (length %d vs %d)' % (len(a), len(b)))
+        for x, y in zip(a, b):
+            _diff_paths(x, y, path + '[]', out)
+    elif a != b:
+        out.append(path)
+    return out
+
+
+def edition_parity(repo, other):
+    """The two editions are two repositories with two histories, so no sha can ever match and the
+    same-commit rule can never be satisfied - which is why 45 work files diverged and no line said so.
+    Parity is about content: every work file must agree, apart from the files and fields that are
+    per-edition by construction, and those are named here rather than assumed."""
+    mine = {os.path.basename(p): p for p in glob.glob(os.path.join(repo, 'work', '*.json'))}
+    theirs = {os.path.basename(p): p for p in glob.glob(os.path.join(other, 'work', '*.json'))}
+    per_edition = sorted(f for f in mine if f.startswith(PER_EDITION_FILES))
+    one_side = sorted(set(mine) ^ set(theirs))
+    diffs = []
+    for f in sorted(set(mine) & set(theirs)):
+        if f.startswith(PER_EDITION_FILES):
+            continue
+        try:
+            a = json.load(open(mine[f]))
+            b = json.load(open(theirs[f]))
+        except Exception as e:
+            diffs.append((f, ['unparseable: %s' % e]))
+            continue
+        paths = [p for p in _diff_paths(a, b) if p not in PER_EDITION_PATHS]
+        if paths:
+            diffs.append((f, paths))
+    print('GATE editions: %d work file(s) here, %d there, %d per-edition by construction and not compared '
+          '(%s), %d per-edition field path(s) allowed'
+          % (len(mine), len(theirs), len(per_edition), ', '.join(per_edition) or 'none',
+             len(PER_EDITION_PATHS)))
+    if one_side:
+        print('GATE FAIL exit 11: %d file(s) exist in one edition and not the other: %s'
+              % (len(one_side), one_side[:12]))
+    if diffs:
+        print('GATE FAIL exit 11: %d work file(s) differ between the editions after the per-edition fields '
+              'are removed - the two editions are not the same build:' % len(diffs))
+        for f, paths in diffs[:12]:
+            print('   %-26s %4d differing path(s), first: %s' % (f, len(paths), ', '.join(paths[:3])))
+        if len(diffs) > 12:
+            print('   ... and %d more' % (len(diffs) - 12))
+    if one_side or diffs:
+        return 11
+    print('GATE ok both editions carry the same work tree (%d file(s) compared)' % (len(mine) - len(per_edition)))
+    return 0
 
 
 def gate(repo):
@@ -660,7 +738,15 @@ def gate(repo):
     # there are two states: different positions means byte-identity could not be checked and nothing is set;
     # same commit means a difference is a fault.
     _h_other = _head(_others[0]) if _others else None
-    if _others and _h_other and _h1 != _h_other:
+
+    def _origin(p):
+        return subprocess.run(['git', '-C', p, 'remote', 'get-url', 'origin'],
+                              capture_output=True, text=True).stdout.strip()
+
+    _two_editions = bool(_others) and _origin(repo) != _origin(_others[0])
+    if _two_editions:
+        rc = edition_parity(repo, _others[0]) or rc
+    elif _others and _h_other and _h1 != _h_other:
         print('GATE clones at different positions, byte-identity could not be checked: this repo %s, %s %s. '
               'Nothing is set by this line; re-run when both are at the same commit.'
               % (_h1, _others[0], _h_other))
@@ -931,13 +1017,19 @@ def gate(repo):
     print('GATE verdict sources: measured %d / inherited %d / unmarked %d%s'
           % (vs['measured'], n_inh, vs['unmarked'],
              '' if not n_inh else ' - inherited verdicts are carried, not counted as passes'))
-    n_h = max(0, n_h - n_inh)
-    n_s = max(0, n_s - n_inh)
     if n_h or n_s:
         print('GATE FAIL exit 13: %d row-edition(s) carry a positive verdict with no per-row count, '
               '%d carry a verdict stamped from an edition block (row-editions, both editions):' % (n_h, n_s))
         for line in lines:
             print(line)
+        shown_rows = 0
+        for name in sorted(scan):
+            for f_, ed_, v_, n_, why_ in scan[name]['stamp_rows']:
+                if shown_rows >= 20:
+                    break
+                print('   %-24s %s [%s] verdict %s n %s (%s)'
+                      % (name, f_, ed_, v_, n_, why_))
+                shown_rows += 1
         print('   sum hollow %d = %d at 128 + %d at 64; sum stamped %d = %d at 128 + %d at 64'
               % (n_h, h_tot['128'], h_tot['64'], n_s, s_tot['128'], s_tot['64']))
         print('   re-derive one table by hand: python3 tools/coverage.py --gate --dump13 %s'
@@ -2309,443 +2401,6 @@ def _m24(t):
 
 def _m12(t):
     """a stored header count that does not match the rows"""
-    t["read_128"] = {"clean": 99, "flagged": []}
-    return t
-
-
-def _m20(t):
-    """a count at least 3 below the ayah token count"""
-    t["files"][0]["read"]["128"].update({"n": 1, "diff": -3})
-    t["files"][0]["read"]["64"].update({"n": 1, "diff": -3})
-    return t
-
-
-FIXTURES = [
-    ("base", None, [], "the untouched fixture: nothing in it should fire"),
-    ("13-verdict-no-count", _m13, [13], "a positive verdict with no per-row count"),
-    ("14-both-read-keys", _m14, [14], "a row carrying both read keys"),
-    ("18-count-no-instrument", _m18, [18], "a count with no named instrument"),
-    ("24-key-in-wrong-block", _m24, [24], "a read key inside an audio block"),
-    ("12-header-count", _m12, [12], "a stored header count that does not match the rows"),
-    ("20-short-count", _m20, [20], "a count at least 3 below the ayah token count"),
-]
-
-NO_FIXTURE = {
-    3: "needs a prior read in the ref clone: the check compares this tree against a reference commit",
-    4: "same as 3, a read the ref already had",
-    5: "needs a second clone and a file missing in it",
-    6: "needs a second clone and a row present in only one",
-    8: "needs an audio file to probe and a re-encode note naming it",
-    9: "needs an audio file, a re-encode note and a disagreeing verdict",
-    10: "needs an audio file whose probe contradicts its edition bitrate",
-    11: "needs a second clone holding a different copy of a table",
-    16: "the base fixture always fires it: 6,347 ayahs appear in no table",
-    17: "needs a changed file against the ref clone",
-    19: "needs a header key convention the rows contradict (see 12 for the header shape)",
-    21: "needs a master with timed cuts",
-    22: "internal consistency: would need a hand-built hollow-class violation",
-    23: "needs a transcribe call site with a second vad_filter setting",
-    25: "needs a master to decode",
-    26: "needs both edition blocks disagreeing on a span",
-    27: "needs --other, a second clone to compare references against",
-    27: "needs --other",
-    28: "needs an audio file whose recorded measurement cannot be resolved",
-    29: "a table that does not parse is caught before the run; see the parse guard",
-    30: "needs a master_repeat_note and a row that disagrees with it",
-    31: "needs a recorded reference sha that is not the committed one",
-    32: "needs a short row whose next file opens on the missing word: an audio pair",
-    33: "needs a note that calls a block stamped while the block carries its read",
-    34: "a note class: fires on short counts, shown by the base fixture's silence",
-    35: "needs a header whose clean and flagged do not add to files_read",
-    36: "needs a transcribe call site naming condition_on_previous_text",
-}
-
-
-def gate_fixtures(repo='.'):
-    """Run one tiny broken tree per exit code and assert the code it prints."""
-    import json as _j
-    import os as _o
-    import shutil as _sh
-    import subprocess as _sp
-    import tempfile as _tf
-    repo = _o.path.abspath(repo)
-    need = ['tools/map.json', 'tools/ayah_counts.json', 'tools/held_out.json',
-            'tools/text_tokens.json', 'data/quran-uthmani.json', 'tools/coverage.py']
-    bad = [n for n in need if not _o.path.exists(_o.path.join(repo, n))]
-    if bad:
-        print('could-not-check: fixture inputs missing from %s: %s' % (repo, bad))
-        return 2
-    got_any = 0
-    fired = 0
-    for name, mut, expect, why in FIXTURES:
-        d = _tf.mkdtemp(prefix='fx-')
-        try:
-            for n in need:
-                dst = _o.path.join(d, n)
-                _o.makedirs(_o.path.dirname(dst), exist_ok=True)
-                _sh.copy(_o.path.join(repo, n), dst)
-            t = _fx_base()
-            if mut:
-                t = mut(t)
-            _j.dump(t, open(_o.path.join(d, 'work/spans_001.json'), 'w'),
-                    ensure_ascii=False) if _o.makedirs(_o.path.join(d, 'work'), exist_ok=True) is None else None
-            out = _sp.run(['python3', 'tools/coverage.py', '--gate', '--against', 'HEAD'],
-                          cwd=d, capture_output=True, text=True).stdout
-            codes = set(int(x) for x in re.findall(r'^GATE FAIL exit (\d+)', out, re.M))
-            got_any += 1
-            ok = set(expect) <= codes if expect else not (codes & set([12, 13, 14, 18, 24]))
-            fired += 1 if ok else 0
-            print('%-24s expected %-12s got %-20s %s  (%s)'
-                  % (name, sorted(expect) or 'none', sorted(codes) or 'none',
-                     'ok' if ok else 'MISMATCH', why))
-        finally:
-            _sh.rmtree(d, ignore_errors=True)
-    print('fixtures: %d run, %d matched, %d mismatched' % (got_any, fired, got_any - fired))
-    seen = set()
-    for c in sorted(NO_FIXTURE):
-        if c in seen:
-            continue
-        seen.add(c)
-        print('%-3d no fixture: %s' % (c, NO_FIXTURE[c]))
-    print('codes with a fixture: %s' % sorted(set(c for _, _, e, _ in FIXTURES for c in e) | set([16])))
-    print('codes taken on faith: %s' % sorted(set(NO_FIXTURE) - set(c for _, _, e, _ in FIXTURES for c in e)))
-    return 0 if got_any == fired else 1
-
-
-FIXTURE_BASE = {
-    "surah": 1, "parts": [1], "ref": "fixture", "note": "fixture table", "files": [
-        {"file": "001001.mp3", "start_s": 0.0, "end_s": 4.0, "plan_span": 176400, "score": 1.0,
-         "part": 1,
-         "128": {"sr": "44100", "ch": 2, "br": "128000", "samples": 176400, "delta": 0},
-         "64": {"sr": "44100", "ch": 2, "br": "64000", "samples": 176400, "delta": 0},
-         "read": {"128": {"expected": 4, "n": 4, "diff": 0, "verdict": "clean", "instrument": "fixture"},
-                  "64": {"expected": 4, "n": 4, "diff": 0, "verdict": "clean", "instrument": "fixture"}}}]}
-
-
-def _fx_base():
-    import copy
-    return copy.deepcopy(FIXTURE_BASE)
-
-
-def _m13(t):
-    """a positive verdict with no per-row count"""
-    b = t["files"][0]["read"]["128"]
-    b.pop("n", None)
-    return t
-
-
-def _m14(t):
-    """both read keys on one row"""
-    t["files"][0]["read_counts"] = t["files"][0]["read"]
-    return t
-
-
-def _m18(t):
-    """a per-row count with no named instrument"""
-    t["files"][0]["read"]["128"].pop("instrument", None)
-    return t
-
-
-def _m24(t):
-    """a read key in the audio block"""
-    t["files"][0]["128"]["verdict"] = "clean"
-    return t
-
-
-def _m12(t):
-    """a stored header count that does not match the rows"""
-    t["read_128"] = {"clean": 99, "flagged": []}
-    return t
-
-
-def _m20(t):
-    """a count at least 3 below the ayah token count"""
-    t["files"][0]["read"]["128"].update({"n": 1, "diff": -3})
-    t["files"][0]["read"]["64"].update({"n": 1, "diff": -3})
-    return t
-
-
-FIXTURES = [
-    ("base", None, [], "the untouched fixture: nothing in it should fire"),
-    ("13-verdict-no-count", _m13, [13], "a positive verdict with no per-row count"),
-    ("14-both-read-keys", _m14, [14], "a row carrying both read keys"),
-    ("18-count-no-instrument", _m18, [18], "a count with no named instrument"),
-    ("24-key-in-wrong-block", _m24, [24], "a read key inside an audio block"),
-    ("12-header-count", _m12, [12], "a stored header count that does not match the rows"),
-    ("20-short-count", _m20, [20], "a count at least 3 below the ayah token count"),
-]
-
-NO_FIXTURE = {
-    3: "needs a prior read in the ref clone: the check compares this tree against a reference commit",
-    4: "same as 3, a read the ref already had",
-    5: "needs a second clone and a file missing in it",
-    6: "needs a second clone and a row present in only one",
-    8: "needs an audio file to probe and a re-encode note naming it",
-    9: "needs an audio file, a re-encode note and a disagreeing verdict",
-    10: "needs an audio file whose probe contradicts its edition bitrate",
-    11: "needs a second clone holding a different copy of a table",
-    16: "the base fixture always fires it: 6,347 ayahs appear in no table",
-    17: "needs a changed file against the ref clone",
-    19: "needs a header key convention the rows contradict (see 12 for the header shape)",
-    21: "needs a master with timed cuts",
-    22: "internal consistency: would need a hand-built hollow-class violation",
-    23: "needs a transcribe call site with a second vad_filter setting",
-    25: "needs a master to decode",
-    26: "needs both edition blocks disagreeing on a span",
-    27: "needs --other, a second clone to compare references against",
-    27: "needs --other",
-    28: "needs an audio file whose recorded measurement cannot be resolved",
-    29: "a table that does not parse is caught before the run; see the parse guard",
-    30: "needs a master_repeat_note and a row that disagrees with it",
-    31: "needs a recorded reference sha that is not the committed one",
-    32: "needs a short row whose next file opens on the missing word: an audio pair",
-    33: "needs a note that calls a block stamped while the block carries its read",
-    34: "a note class: fires on short counts, shown by the base fixture's silence",
-    35: "needs a header whose clean and flagged do not add to files_read",
-    36: "needs a transcribe call site naming condition_on_previous_text",
-}
-
-
-def gate_fixtures(repo='.'):
-    """Run one tiny broken tree per exit code and assert the code it prints."""
-    import json as _j
-    import re as _j_re
-    import os as _o
-    import shutil as _sh
-    import subprocess as _sp
-    import tempfile as _tf
-    repo = _o.path.abspath(repo)
-    need = ['tools/map.json', 'tools/ayah_counts.json', 'tools/held_out.json',
-            'tools/text_tokens.json', 'data/quran-uthmani.json', 'tools/coverage.py']
-    bad = [n for n in need if not _o.path.exists(_o.path.join(repo, n))]
-    if bad:
-        print('could-not-check: fixture inputs missing from %s: %s' % (repo, bad))
-        return 2
-    got_any = 0
-    fired = 0
-    for name, mut, expect, why in FIXTURES:
-        d = _tf.mkdtemp(prefix='fx-')
-        try:
-            for n in need:
-                dst = _o.path.join(d, n)
-                _o.makedirs(_o.path.dirname(dst), exist_ok=True)
-                _sh.copy(_o.path.join(repo, n), dst)
-            t = _fx_base()
-            if mut:
-                t = mut(t)
-            _j.dump(t, open(_o.path.join(d, 'work/spans_001.json'), 'w'),
-                    ensure_ascii=False) if _o.makedirs(_o.path.join(d, 'work'), exist_ok=True) is None else None
-            out = _sp.run(['python3', 'tools/coverage.py', '--gate', '--against', 'HEAD'],
-                          cwd=d, capture_output=True, text=True).stdout
-            codes = set(int(x) for x in _j_re.findall(r'^GATE FAIL exit (\d+)', out, _j_re.M))
-            got_any += 1
-            ok = set(expect) <= codes if expect else not (codes & set([12, 13, 14, 18, 24]))
-            fired += 1 if ok else 0
-            print('%-24s expected %-12s got %-20s %s  (%s)'
-                  % (name, sorted(expect) or 'none', sorted(codes) or 'none',
-                     'ok' if ok else 'MISMATCH', why))
-        finally:
-            _sh.rmtree(d, ignore_errors=True)
-    print('fixtures: %d run, %d matched, %d mismatched' % (got_any, fired, got_any - fired))
-    seen = set()
-    for c in sorted(NO_FIXTURE):
-        if c in seen:
-            continue
-        seen.add(c)
-        print('%-3d no fixture: %s' % (c, NO_FIXTURE[c]))
-    print('codes with a fixture: %s' % sorted(set(c for _, _, e, _ in FIXTURES for c in e) | set([16])))
-    print('codes taken on faith: %s' % sorted(set(NO_FIXTURE) - set(c for _, _, e, _ in FIXTURES for c in e)))
-    return 0 if got_any == fired else 1
-
-
-FIXTURE_BASE = {
-    "surah": 1, "parts": [1], "ref": "fixture", "note": "fixture table", "files": [
-        {"file": "001001.mp3", "start_s": 0.0, "end_s": 4.0, "plan_span": 176400, "score": 1.0,
-         "part": 1,
-         "128": {"sr": "44100", "ch": 2, "br": "128000", "samples": 176400, "delta": 0},
-         "64": {"sr": "44100", "ch": 2, "br": "64000", "samples": 176400, "delta": 0},
-         "read": {"128": {"expected": 4, "n": 4, "diff": 0, "verdict": "clean", "instrument": "fixture"},
-                  "64": {"expected": 4, "n": 4, "diff": 0, "verdict": "clean", "instrument": "fixture"}}}]}
-
-
-def _fx_base():
-    import copy
-    return copy.deepcopy(FIXTURE_BASE)
-
-
-def _m13(t):
-    """a positive verdict with no per-row count"""
-    b = t["files"][0]["read"]["128"]
-    b.pop("n", None)
-    return t
-
-
-def _m14(t):
-    """both read keys on one row"""
-    t["files"][0]["read_counts"] = t["files"][0]["read"]
-    return t
-
-
-def _m18(t):
-    """a per-row count with no named instrument"""
-    t["files"][0]["read"]["128"].pop("instrument", None)
-    return t
-
-
-def _m24(t):
-    """a read key in the audio block"""
-    t["files"][0]["128"]["verdict"] = "clean"
-    return t
-
-
-def _m12(t):
-    """a stored header count that does not match the rows"""
-    t["read_128"] = {"files_read": 99, "clean": 0, "flagged": []}
-    return t
-
-
-def _m20(t):
-    """a count at least 3 below the ayah token count"""
-    t["files"][0]["read"]["128"].update({"n": 1, "diff": -3})
-    t["files"][0]["read"]["64"].update({"n": 1, "diff": -3})
-    return t
-
-
-FIXTURES = [
-    ("base", None, [], "the untouched fixture: nothing in it should fire"),
-    ("13-verdict-no-count", _m13, [13], "a positive verdict with no per-row count"),
-    ("14-both-read-keys", _m14, [14], "a row carrying both read keys"),
-    ("18-count-no-instrument", _m18, [18], "a count with no named instrument"),
-    ("24-key-in-wrong-block", _m24, [24], "a read key inside an audio block"),
-    ("12-header-count", _m12, [12], "a stored header count that does not match the rows"),
-    ("20-short-count", _m20, [20], "a count at least 3 below the ayah token count"),
-]
-
-NO_FIXTURE = {
-    3: "needs a prior read in the ref clone: the check compares this tree against a reference commit",
-    4: "same as 3, a read the ref already had",
-    5: "needs a second clone and a file missing in it",
-    6: "needs a second clone and a row present in only one",
-    8: "needs an audio file to probe and a re-encode note naming it",
-    9: "needs an audio file, a re-encode note and a disagreeing verdict",
-    10: "needs an audio file whose probe contradicts its edition bitrate",
-    11: "needs a second clone holding a different copy of a table",
-    16: "the base fixture always fires it: 6,347 ayahs appear in no table",
-    17: "needs a changed file against the ref clone",
-    19: "needs a header key convention the rows contradict (see 12 for the header shape)",
-    21: "needs a master with timed cuts",
-    22: "internal consistency: would need a hand-built hollow-class violation",
-    23: "needs a transcribe call site with a second vad_filter setting",
-    25: "needs a master to decode",
-    26: "needs both edition blocks disagreeing on a span",
-    27: "needs --other, a second clone to compare references against",
-    27: "needs --other",
-    28: "needs an audio file whose recorded measurement cannot be resolved",
-    29: "a table that does not parse is caught before the run; see the parse guard",
-    30: "needs a master_repeat_note and a row that disagrees with it",
-    31: "needs a recorded reference sha that is not the committed one",
-    32: "needs a short row whose next file opens on the missing word: an audio pair",
-    33: "needs a note that calls a block stamped while the block carries its read",
-    34: "a note class: fires on short counts, shown by the base fixture's silence",
-    35: "needs a header whose clean and flagged do not add to files_read",
-    36: "needs a transcribe call site naming condition_on_previous_text",
-}
-
-
-def gate_fixtures(repo='.'):
-    """Run one tiny broken tree per exit code and assert the code it prints."""
-    import json as _j
-    import re as _j_re
-    import os as _o
-    import shutil as _sh
-    import subprocess as _sp
-    import tempfile as _tf
-    repo = _o.path.abspath(repo)
-    need = ['tools/map.json', 'tools/ayah_counts.json', 'tools/held_out.json',
-            'tools/text_tokens.json', 'data/quran-uthmani.json', 'tools/coverage.py']
-    bad = [n for n in need if not _o.path.exists(_o.path.join(repo, n))]
-    if bad:
-        print('could-not-check: fixture inputs missing from %s: %s' % (repo, bad))
-        return 2
-    got_any = 0
-    fired = 0
-    for name, mut, expect, why in FIXTURES:
-        d = _tf.mkdtemp(prefix='fx-')
-        try:
-            for n in need:
-                dst = _o.path.join(d, n)
-                _o.makedirs(_o.path.dirname(dst), exist_ok=True)
-                _sh.copy(_o.path.join(repo, n), dst)
-            t = _fx_base()
-            if mut:
-                t = mut(t)
-            _j.dump(t, open(_o.path.join(d, 'work/spans_001.json'), 'w'),
-                    ensure_ascii=False) if _o.makedirs(_o.path.join(d, 'work'), exist_ok=True) is None else None
-            out = _sp.run(['python3', 'tools/coverage.py', '--gate', '--against', 'HEAD'],
-                          cwd=d, capture_output=True, text=True).stdout
-            codes = set(int(x) for x in _j_re.findall(r'^GATE FAIL exit (\d+)', out, _j_re.M))
-            got_any += 1
-            ok = set(expect) <= codes if expect else not (codes & set([12, 13, 14, 18, 24]))
-            fired += 1 if ok else 0
-            print('%-24s expected %-12s got %-20s %s  (%s)'
-                  % (name, sorted(expect) or 'none', sorted(codes) or 'none',
-                     'ok' if ok else 'MISMATCH', why))
-        finally:
-            _sh.rmtree(d, ignore_errors=True)
-    print('fixtures: %d run, %d matched, %d mismatched' % (got_any, fired, got_any - fired))
-    seen = set()
-    for c in sorted(NO_FIXTURE):
-        if c in seen:
-            continue
-        seen.add(c)
-        print('%-3d no fixture: %s' % (c, NO_FIXTURE[c]))
-    print('codes with a fixture: %s' % sorted(set(c for _, _, e, _ in FIXTURES for c in e) | set([16])))
-    print('codes taken on faith: %s' % sorted(set(NO_FIXTURE) - set(c for _, _, e, _ in FIXTURES for c in e)))
-    return 0 if got_any == fired else 1
-
-
-FIXTURE_BASE = {
-    "surah": 1, "parts": [1], "ref": "fixture", "note": "fixture table", "files": [
-        {"file": "001001.mp3", "start_s": 0.0, "end_s": 4.0, "plan_span": 176400, "score": 1.0,
-         "part": 1,
-         "128": {"sr": "44100", "ch": 2, "br": "128000", "samples": 176400, "delta": 0},
-         "64": {"sr": "44100", "ch": 2, "br": "64000", "samples": 176400, "delta": 0},
-         "read": {"128": {"expected": 4, "n": 4, "diff": 0, "verdict": "clean", "instrument": "fixture"},
-                  "64": {"expected": 4, "n": 4, "diff": 0, "verdict": "clean", "instrument": "fixture"}}}]}
-
-
-def _fx_base():
-    import copy
-    return copy.deepcopy(FIXTURE_BASE)
-
-
-def _m13(t):
-    """a positive verdict with no per-row count"""
-    b = t["files"][0]["read"]["128"]
-    b.pop("n", None)
-    return t
-
-
-def _m14(t):
-    """both read keys on one row"""
-    t["files"][0]["read_counts"] = t["files"][0]["read"]
-    return t
-
-
-def _m18(t):
-    """a per-row count with no named instrument"""
-    t["files"][0]["read"]["128"].pop("instrument", None)
-    return t
-
-
-def _m24(t):
-    """a read key in the audio block"""
-    t["files"][0]["128"]["verdict"] = "clean"
-    return t
-
-
-def _m12(t):
-    """a stored header count that does not match the rows"""
     t["read_128"] = {"files_read": 99, "clean": 0, "flagged": []}
     return t
 
@@ -2784,7 +2439,6 @@ NO_FIXTURE = {
     23: "needs a transcribe call site with a second vad_filter setting",
     25: "needs a master to decode",
     26: "needs both edition blocks disagreeing on a span",
-    27: "needs --other, a second clone to compare references against",
     27: "needs --other",
     28: "needs an audio file whose recorded measurement cannot be resolved",
     29: "a table that does not parse is caught before the run; see the parse guard",
@@ -2815,6 +2469,26 @@ def gate_fixtures(repo='.'):
         return 2
     got_any = 0
     fired = 0
+    # a code that also fires on the untouched base fixture is noticed by it, not demonstrated by it:
+    # the base has no fault of that kind, so its firing is an artefact of the fixture being tiny
+    base_codes = set()
+    for name, mut, expect, why in FIXTURES:
+        if name != 'base':
+            continue
+        d = _tf.mkdtemp(prefix='fx-base-')
+        try:
+            for n in need:
+                dst = _o.path.join(d, n)
+                _o.makedirs(_o.path.dirname(dst), exist_ok=True)
+                _sh.copy(_o.path.join(repo, n), dst)
+            _o.makedirs(_o.path.join(d, 'work'), exist_ok=True)
+            _j.dump(_fx_base(), open(_o.path.join(d, 'work/spans_001.json'), 'w'), ensure_ascii=False)
+            out = _sp.run(['python3', 'tools/coverage.py', '--gate', '--against', 'HEAD'],
+                          cwd=d, capture_output=True, text=True).stdout
+            base_codes = set(int(x) for x in _j_re.findall(r'^GATE FAIL exit (\d+)', out, _j_re.M))
+        finally:
+            _sh.rmtree(d, ignore_errors=True)
+    demo, noticed = set(), set()
     for name, mut, expect, why in FIXTURES:
         d = _tf.mkdtemp(prefix='fx-')
         try:
@@ -2830,9 +2504,13 @@ def gate_fixtures(repo='.'):
             out = _sp.run(['python3', 'tools/coverage.py', '--gate', '--against', 'HEAD'],
                           cwd=d, capture_output=True, text=True).stdout
             codes = set(int(x) for x in _j_re.findall(r'^GATE FAIL exit (\d+)', out, _j_re.M))
+            shown = codes - base_codes
             got_any += 1
-            ok = set(expect) <= codes if expect else not (codes & set([12, 13, 14, 18, 24]))
+            ok = set(expect) <= shown if expect else not (codes & set([12, 13, 14, 18, 24]))
             fired += 1 if ok else 0
+            if ok:
+                demo |= set(expect) & shown
+            noticed |= (set(expect) & base_codes)
             print('%-24s expected %-12s got %-20s %s  (%s)'
                   % (name, sorted(expect) or 'none', sorted(codes) or 'none',
                      'ok' if ok else 'MISMATCH', why))
@@ -2845,8 +2523,11 @@ def gate_fixtures(repo='.'):
             continue
         seen.add(c)
         print('%-3d no fixture: %s' % (c, NO_FIXTURE[c]))
-    print('codes with a fixture: %s' % sorted(set(c for _, _, e, _ in FIXTURES for c in e) | set([16])))
-    print('codes taken on faith: %s' % sorted(set(NO_FIXTURE) - set(c for _, _, e, _ in FIXTURES for c in e)))
+    print('codes demonstrated by their own fixture: %s' % sorted(demo))
+    print('codes noticed but not demonstrated (they also fire on the base fixture): %s' % sorted(noticed))
+    print('codes with a fixture that did not demonstrate it: %s'
+          % sorted(set(c for _, _, e, _ in FIXTURES for c in e) - demo))
+    print('codes with no fixture: %d, listed above' % len(NO_FIXTURE))
     return 0 if got_any == fired else 1
 
 
@@ -2854,15 +2535,6 @@ def main():
     repo = '.'
     if '--repo' in sys.argv:
         repo = sys.argv[sys.argv.index('--repo') + 1]
-    if '--gate-fixtures' in sys.argv:
-        _r = sys.argv[sys.argv.index('--repo') + 1] if '--repo' in sys.argv else '.'
-        return gate_fixtures(_r)
-    if '--gate-fixtures' in sys.argv:
-        _r = sys.argv[sys.argv.index('--repo') + 1] if '--repo' in sys.argv else '.'
-        return gate_fixtures(_r)
-    if '--gate-fixtures' in sys.argv:
-        _r = sys.argv[sys.argv.index('--repo') + 1] if '--repo' in sys.argv else '.'
-        return gate_fixtures(_r)
     if '--gate-fixtures' in sys.argv:
         _r = sys.argv[sys.argv.index('--repo') + 1] if '--repo' in sys.argv else '.'
         return gate_fixtures(_r)
