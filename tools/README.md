@@ -1315,3 +1315,15 @@ a test that only looks one direction, read as if it looked both.
 A loop in one recogniser run is a fact about that run, not a property of the file.
 over_report describes the file. wC reclassed 006044 and 006046 after a windowed re-read
 showed each ayah ending on its own last word.
+
+## The record debt, stated so it only goes one direction
+
+At the time of writing, of 85 span tables on main: 25 pass spangate, 5 fail with 193
+judgement violations (025-028), and 56 carry no per-row read record at all because they
+predate the schema. The 56 are the audio-branch class - their audio is verified by the
+audio gate and by the sweep, and their record cannot be checked by this instrument.
+
+Every new table is born in the schema, so the 56 can only shrink. State it in the same
+breath as the sweep sentence: "measured join by join" is a claim about the sound, not
+about the documentation, and a reader who takes it for the second thing will believe the
+record is as verified as the audio.
