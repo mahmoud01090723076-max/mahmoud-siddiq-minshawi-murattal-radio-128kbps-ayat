@@ -1105,3 +1105,12 @@ Read this before writing a table.
       second opinion on the same instrument, and a word that is genuinely there survives a change of reader.
     A rule read as "both editions failing means broken, one edition means fine" will be misused within a week, and the
     person who misuses it will be right about the words and wrong about the conclusion.
+
+144. ONE HEADER PER FACT. read_by_edition is the maintained header: it is derived from the rows on every recount and it
+    is the one a report reads. read, read_128 and read_64 are the legacy single-edition headers and they are SUPERSEDED -
+    two copies of the same fact diverge, and the divergence is what this build spent a night chasing. They are recounted
+    mechanically until they are removed, and a table that carries one should carry only one. Where a legacy header
+    cannot be derived from the rows at all - spans_010, 011, 012, 013, 031, 032, 033, 034 and three others store a
+    read.files_read of 220, 248, 224, 88, 35, 31, 74, 55 while their rows carry no readable blocks in that shape - the
+    sweep NAMES it and leaves it alone. A recompute that writes 0 over a real 248 is a content loss dressed as a fix,
+    and inventing a value is worse than carrying a stale one that a reader can see is stale.
