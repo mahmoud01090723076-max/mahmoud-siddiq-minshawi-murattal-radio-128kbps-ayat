@@ -2795,6 +2795,7 @@ def gate(repo):
     # no audio. Reported as a population with a baseline and never as a defect list: seven per cent of the corpus is
     # a work queue, and a gate that fails on a work queue is a gate people learn to ignore. A rise is a regression.
     _dis47 = []
+    _mix47 = []
     _both47 = 0
     for _t47 in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
         try:
@@ -2806,19 +2807,32 @@ def gate(repo):
             for _ed47 in ('128', '64'):
                 _b47 = ((_r47.get('read_counts') or {}).get(_ed47)
                         or (_r47.get('read') or {}).get(_ed47) or {})
-                _v47 = _b47.get('n') if _b47.get('n') is not None else _b47.get('heard_words')
-                if isinstance(_v47, int):
-                    _n47[_ed47] = _v47
+                # the FIELD is carried with the value: n and heard_words are two measures, so a comparison
+                # between one edition's n and the other's heard_words is a field mismatch and not two reads of
+                # the same audio disagreeing. Only like is compared with like here.
+                for _f47 in ('n', 'heard_words'):
+                    if isinstance(_b47.get(_f47), int):
+                        _n47[_ed47] = (_f47, _b47[_f47])
+                        break
             if len(_n47) == 2:
-                _both47 += 1
-                if _n47['128'] != _n47['64']:
-                    _dis47.append((os.path.basename(_t47), _r47.get('file'), _n47['128'], _n47['64']))
+                if _n47['128'][0] != _n47['64'][0]:
+                    _mix47.append((os.path.basename(_t47), _r47.get('file'), _n47['128'][0], _n47['64'][0]))
+                else:
+                    _both47 += 1
+                    if _n47['128'][1] != _n47['64'][1]:
+                        _dis47.append((os.path.basename(_t47), _r47.get('file'),
+                                       _n47['128'][1], _n47['64'][1]))
     _w47, _det47 = _baseline_word(47, len(_dis47))
     print('GATE %s exit 47: %d row(s) where the two editions read the same audio and disagree on n, of %d row(s) '
           'carrying a count in both editions (%.1f per cent) - a work queue, not a defect: %s'
           % (_w47, len(_dis47), _both47, (100.0 * len(_dis47) / _both47) if _both47 else 0.0, _det47))
     if _dis47:
         print('   first: %s' % '; '.join('%s %s 128 %d / 64 %d' % x for x in _dis47[:8]))
+    if _mix47:
+        print('GATE note exit 47: %d further row(s) carry n in one edition and heard_words in the other, so they are '
+              'a field mismatch and not two reads of the same audio disagreeing - counted nowhere above, and named '
+              'here so the two questions never merge into one number: %s'
+              % (len(_mix47), '; '.join('%s %s 128 %s / 64 %s' % x for x in _mix47[:6])))
     rc = _baseline_fail(47, len(_dis47), rc)
     # exit 31: a gate protects the tree; nothing protects the reading. The pre-push hook refuses the unfixed
     # reference, but a worker can grade a whole surah range against that file and push no rows at all, which
@@ -3845,10 +3859,12 @@ CODES = {
         'look exactly like one that found nothing, and the baseline would cover a silent block',
     46: 'the shared fields of work/ do not match the digest committed in work/.edition-shared.sha256, so one '
         'edition changed something both editions must agree on',
-    47: 'a row where the two editions read the same audio and disagree on n. A REPORTED POPULATION with a '
-        'baseline, not a defect list: it is the cheapest detector for the one count defect class proven to '
-        'corrupt counts (004119 lost four tokens to a repeated phrase collapsing), it needs no audio, and a rise '
-        'is a regression while a fall is a fixed row',
+    47: 'a row where the two editions read the same audio, carry the SAME count field, and disagree on its value. '
+        'A REPORTED POPULATION with a baseline, not a defect list: it is the cheapest detector for the one count '
+        'defect class proven to corrupt counts (004119 lost four tokens to a repeated phrase collapsing), it needs '
+        'no audio, and a rise is a regression while a fall is a fixed row. Rows carrying n in one edition and '
+        'heard_words in the other are a FIELD MISMATCH between two measures, not two reads disagreeing, and are '
+        'reported on a line of their own so the two questions never merge into one number',
 }
 
 def _code_class(c):

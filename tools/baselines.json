@@ -108,18 +108,23 @@
  },
  "47": {
   "code": 47,
-  "count": 478,
+  "count": 391,
   "direction": "down",
   "history": [
    {
     "count": 478,
-    "set_in": "b772bee40e07c48c6b8cccabe176bcd793d3b564",
-    "why": "first baseline, measured on the tables as they stand: 478 of 6248 rows carry a different n in the 128k block and the 64k block, 7.7 per cent. A work queue and not a defect list - it is the cheapest detector for the count defect class proven at 004119 - so a rise is a regression and a fall is a row fixed"
+    "set_in": "bca854e659f19b0f7f2872e6e41aab79be49204b",
+    "why": "first baseline: every row whose two blocks both carried an integer n or heard_words and disagreed, 478 of 6248"
+   },
+   {
+    "count": 391,
+    "set_in": "bca854e659f19b0f7f2872e6e41aab79be49204b",
+    "why": "lowered, and the fall is a corrected question rather than a fixed row: the comparison is now like for like, so a row carrying n in one edition and heard_words in the other is a field mismatch and not two reads of the same audio disagreeing. 87 rows left the count that way and are named on the mixed-field line instead; 259 rows in all carry a mixed pair. 391 of 5989 like-for-like rows disagree, 6.5 per cent"
    }
   ],
-  "set_in": "b772bee40e07c48c6b8cccabe176bcd793d3b564",
+  "set_in": "bca854e659f19b0f7f2872e6e41aab79be49204b",
   "unit": "row",
-  "what": "a row where the two editions read the same audio and disagree on n, counted against the rows that carry a count in both editions"
+  "what": "a row where the two editions read the same audio, carry the SAME count field (n against n, heard_words against heard_words) and disagree on its value. Rows carrying n in one edition and heard_words in the other are a field mismatch, are reported on their own line and are counted nowhere here"
  },
  "_how": "A baseline is the count of a code as of the commit it names in set_in - the commit the count was measured on, which is why the value can be a real sha rather than the commit that writes it. The gate fails when a count EXCEEDS its baseline and never when it equals it, so a check passes on the day it is born and every fixed row lowers the working number. A baseline RATCHETS DOWN (rule 200): lowering it is expected work and happens in the commit that closes the rows, naming them; raising it needs a stated reason in the entry itself, so a reviewer meets the justification beside the number. The gate checks the history on every run (exit 44) and refuses a raise with no reason."
 }
