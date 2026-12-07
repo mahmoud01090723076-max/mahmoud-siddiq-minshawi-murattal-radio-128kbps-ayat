@@ -743,3 +743,11 @@ Read this before writing a table.
 104. No exit code is set outside a failure branch. A green line that sets one is a check that reports
     success and fails, the mirror of a check that reports success and does nothing. It is cheap to
     audit: every assignment to the exit code must sit inside a branch that has already printed a failure.
+105. The pinned source of the reference text is committed at data/quran-uthmani.json, sha256
+    0df03e1d6da4fc8138208fec1688f2b416f0dd4ebbd514179f3e5e0fbaf4195f, 114 surahs, 6,236 ayahs,
+    edition quran-uthmani. tools/text_tokens.json is generated from this file and from nothing else, and
+    until this commit the only copy of the source lived in /tmp, so the reference could not be
+    regenerated from the tree at all. No generator script is committed either: the tokenising rules exist
+    only in the committed JSON, so a regeneration is a rewrite to be diffed ayah by ayah against this
+    file, not a rerun of a command. Anyone changing the reference changes this file's hash in the same
+    commit and re-runs every check against it.
