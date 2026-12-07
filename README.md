@@ -990,3 +990,25 @@ Read this before writing a table.
     the dagger-alef question became two thirds of one worker's failures. Where the two sides must be normalised
     separately, both functions are written down side by side and a difference between them is a fault in the
     comparison, not a finding about the audio.
+
+133. A REFERENCE FILE IS AN INSTRUMENT, AND AN INSTRUMENT WITHOUT A HASH IS A RUMOUR. (wF; written as 128 on its branch,
+    where 128 on main is the owner's no-recuts rule.) The reference this tree grades against is
+    tools/text_tokens.json at sha256 8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c, 987,774 bytes on
+    disk, generated with --dagger-alif so the superscript alef is a plain alef. The same generator run without that
+    flag writes a file whose sha256 is 051867f1, 968,322 bytes on disk, and it DELETES the letter instead of
+    converting it: العالمين is stored as العلمين. A block graded against that file is not a measurement of the audio.
+    Go by the sha256 and never by the size: mktext.py prints a logical token-text size (645,716 for the unfixed
+    output, 655,442 for the fixed one) that is not the size of the file it writes, which is how two different
+    numbers came to be quoted for the same file tonight. Every row records the sha256 of the reference beside its
+    decode setting, and a grader checks the hash before it grades a row, not after. The gate refuses to grade
+    against a reference whose sha is not the canonical one (exit 27), in whichever clone holds it. Only 8a864b98 is
+    read. Three workers graded against 051867f1 tonight and one of them got a clean result by luck rather than
+    method.
+
+134. TWO SCREENS, TWO CLASSES, AND NEITHER REPLACES THE OTHER. (wF; written as 129 on its branch.) The duration screen
+    catches a lost span: a file too short for its ayah's tokens, as 007092 is at 9.6 s for an ayah that needs 19.6.
+    The seam test catches a moved or missing word: the word absent here and present at the head of the next file,
+    allowing that head to be a recognised split of its own first word. A reader who runs only the seam test will
+    clear 007092, because ten seconds of audio are absent from both files and there is nothing at the neighbour's
+    head to find; a reader who runs only durations will clear every wrong word. The two cover different failure
+    classes: a block is not verified until both have run, and neither result implies the other.
