@@ -31,3 +31,26 @@ voiced audio is a late cut and goes to main.
 ## Rule 150
 Name the field you mean, read prose too when the fact is recorded as prose, and print could-not-check
 rather than a count when the screen cannot tell.
+
+## spans_039 as written (ladder applied)
+152 row-editions: 103 clean, 49 cleared, none failed, none negative.
+
+Clean, by the loosest rung the row needed: 68 exact on both edges, 26 skeleton, 3 containment,
+6 edit-distance. So 35 row-editions pass only at the skeleton rung or looser, named here so nobody has
+to re-derive how much of the clean total rests on the loose end: 039002 (both), 039005 (both), 039015
+(both), 039017 (64 only), 039018 (both), 039020 (128 only), 039045 (both), 039055 (both), 039058
+(both), 039059 (both), 039061 (both), 039063 (both), 039064 (both), 039065 (both), 039066 (both),
+039071 (64 only), 039072 (both), 039074 (both), 039075 (both).
+
+Cleared, split by what cleared it: 4 row-editions cleared on an edge - 039009 in both editions (first
+word heard اما against امن, below every rung) and 039038 in both editions (ولان against ولئن, ratio
+0.750, below the 0.8 edit-distance rung). The other 45 are cleared on the count alone, both edges
+passing a rung. That split is the answer to "how much of this is an edge problem": four, and two files.
+
+## Parameter evidence: condition_on_previous_text
+vadoff.py passes condition_on_previous_text=False explicitly. Before that it inherited the library
+default True. The lane's evidence that the setting does not move verdicts here is a 20-read sample
+(10 files x 2 editions) chosen for class spread: 3 clean, 3 whose last edge was a spelling variant,
+3 cleared or flagged (039009, 039059, 039071), 1 more clean. Re-read with the flag False, verdicts
+compared rather than token counts: 0 verdict moves, 20 of 20 identical, 039009 and 039071 cleared on
+both settings. A sample of clean files only would have proved nothing.
