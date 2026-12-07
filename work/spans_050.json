@@ -133,22 +133,22 @@
    "part": 59,
    "master": "11483181",
    "start_s": 6.4,
-   "end_s": 12.12,
+   "end_s": 11.34,
    "plan_span": 252252,
-   "samples_44100_plan": 252252,
+   "samples_44100_plan": 217854,
    "score": 1.0,
    "128": {
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 252252,
+    "samples": 217854,
     "delta": 0
    },
    "64": {
     "sr": "44100",
     "ch": 2,
     "br": "64000",
-    "samples": 252252,
+    "samples": 217854,
     "delta": 0
    },
    "read": {
@@ -194,7 +194,9 @@
      "verdict": "clean",
      "note": "whole-file 4/4, first word \"بسم\" and last word \"الرحيم\" both matched"
     }
-   }
+   },
+   "samples_44100_plan_superseded": 252252,
+   "duration_note": "Measured 217,854 samples at 44100 in both editions (4.940 s), decoded from the file on main; start_s 6.40 gives end_s 11.34. The row carried the DP figure 252,252 (5.72 s, ending 12.12) because the seam placed at cut time never reached samples_44100_plan; that figure is kept as samples_44100_plan_superseded. The audio is right, not short: the whole-file read hears بسم ... الرحيم complete, 4 of 4 words, tail_gap 0.15, in both editions. 050001 keeps start_s 12.12 and measures 405,720 samples exactly, so the 0.78 s between 11.34 and 12.12 is pause carried by no file. No re-cut."
   },
   {
    "surah": 50,
@@ -3301,5 +3303,41 @@
     }
    }
   }
- ]
+ ],
+ "read_by_edition": {
+  "128": {
+   "edition": "128",
+   "files_read": 46,
+   "clean": 38,
+   "flagged": [
+    "050001.mp3",
+    "050006.mp3",
+    "050015.mp3",
+    "050020.mp3",
+    "050025.mp3",
+    "050030.mp3",
+    "050036.mp3",
+    "050040.mp3"
+   ],
+   "chunked": 0,
+   "_derived": "recomputed from the rows by tools/spanwrite.py"
+  },
+  "64": {
+   "edition": "64",
+   "files_read": 46,
+   "clean": 38,
+   "flagged": [
+    "050001.mp3",
+    "050006.mp3",
+    "050015.mp3",
+    "050020.mp3",
+    "050025.mp3",
+    "050030.mp3",
+    "050036.mp3",
+    "050040.mp3"
+   ],
+   "chunked": 0,
+   "_derived": "recomputed from the rows by tools/spanwrite.py"
+  }
+ }
 }
