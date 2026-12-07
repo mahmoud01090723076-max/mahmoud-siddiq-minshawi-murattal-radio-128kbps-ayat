@@ -31,18 +31,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "بسم",
+     "first_expected": "بسم",
+     "last_heard": "الرحيم",
+     "last_expected": "الرحيم",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "note": ""
     },
     "64": {
-     "n": null,
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "بسم",
+     "first_expected": "بسم",
+     "last_heard": "الرحيم",
+     "last_expected": "الرحيم",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "note": ""
     }
    }
   },
@@ -68,18 +86,38 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
-     "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "heard_words": 36,
+     "expected_tokens": 16,
+     "diff": 20,
+     "chunked": false,
+     "tail_gap": -19.73,
+     "first_heard": "الف",
+     "first_expected": "الر",
+     "last_heard": "الحميد",
+     "last_expected": "الحميد",
+     "instrument": "single-pass whole-file re-read (faster-whisper small, one pass over the whole file, no chunking, no stitching); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 0.94,
+     "verdict": "cleared",
+     "note": "duplicated transcript, not a boundary: the single pass transcribed \"ألف لا مرى كتاب أنزلناه إليك لتخرج الناس\" twice inside a file of 30.71 s that carries one recitation of 16 words, and it still closes on the ayah last word الحميد; count 36 for 16 is that repetition (the other edge reads الف / الحميد, renderings of الر / الحميد)",
+     "seconds": 30.71
     },
     "64": {
-     "n": null,
-     "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "heard_words": 36,
+     "expected_tokens": 16,
+     "diff": 20,
+     "chunked": false,
+     "tail_gap": -19.73,
+     "first_heard": "الف",
+     "first_expected": "الر",
+     "last_heard": "الحميد",
+     "last_expected": "الحميد",
+     "instrument": "single-pass whole-file re-read (faster-whisper small, one pass over the whole file, no chunking, no stitching); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 0.94,
+     "verdict": "cleared",
+     "note": "duplicated transcript, not a boundary: the single pass transcribed \"ألف لا مرى كتاب أنزلناه إليك لتخرج الناس\" twice inside a file of 30.71 s that carries one recitation of 16 words, and it still closes on the ayah last word الحميد; count 36 for 16 is that repetition (the other edge reads الف / الحميد, renderings of الر / الحميد)",
+     "seconds": 30.71
     }
    }
   },
@@ -105,18 +143,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
+     "heard_words": 14,
+     "expected_tokens": 14,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "الله",
+     "first_expected": "الله",
+     "last_heard": "شديد",
+     "last_expected": "شديد",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "note": ""
     },
     "64": {
-     "n": null,
-     "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "heard_words": 13,
+     "expected_tokens": 14,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "الله",
+     "first_expected": "الله",
+     "last_heard": "شديد",
+     "last_expected": "شديد",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 0.93,
+     "verdict": "cleared",
+     "note": "moved count, never clean: the whole-file pass heard 13 words for 14 with both edges on their own words (الله ... شديد), a fused or split rendering inside the ayah"
     }
    }
   },
@@ -142,18 +198,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
-     "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "heard_words": 17,
+     "expected_tokens": 16,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "الذين",
+     "first_expected": "الذين",
+     "last_heard": "بعيد",
+     "last_expected": "بعيد",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 0.94,
+     "verdict": "cleared",
+     "note": "moved count, never clean: the whole-file pass heard 17 words for 16 with both edges on their own words (الذين ... بعيد), a fused or split rendering inside the ayah"
     },
     "64": {
-     "n": null,
+     "heard_words": 16,
+     "expected_tokens": 16,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "الذين",
+     "first_expected": "الذين",
+     "last_heard": "بعيد",
+     "last_expected": "بعيد",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "note": ""
     }
    }
   },
@@ -179,18 +253,38 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
-     "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "heard_words": 37,
+     "expected_tokens": 19,
+     "diff": 18,
+     "chunked": false,
+     "tail_gap": -24.02,
+     "first_heard": "وما",
+     "first_expected": "وما",
+     "last_heard": "لهم",
+     "last_expected": "الحكيم",
+     "instrument": "single-pass whole-file re-read (faster-whisper small, one pass over the whole file, no chunking, no stitching); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
+     "verdict": "cleared",
+     "note": "duplicated transcript, not a boundary: the single pass transcribed \"وما أرسلنا من رسول إلا بلسان قومه ليبيّن\" twice inside a file of 29.61 s that carries one recitation of 19 words, and it still opens on the ayah first word وما; count 37 for 19 is that repetition (the other edge reads وما / لهم, renderings of وما / الحكيم)",
+     "seconds": 29.61
     },
     "64": {
-     "n": null,
-     "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "heard_words": 37,
+     "expected_tokens": 19,
+     "diff": 18,
+     "chunked": false,
+     "tail_gap": -24.02,
+     "first_heard": "وما",
+     "first_expected": "وما",
+     "last_heard": "لهم",
+     "last_expected": "الحكيم",
+     "instrument": "single-pass whole-file re-read (faster-whisper small, one pass over the whole file, no chunking, no stitching); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
+     "verdict": "cleared",
+     "note": "duplicated transcript, not a boundary: the single pass transcribed \"وما أرسلنا من رسول إلا بلسان قومه ليبيّن\" twice inside a file of 29.61 s that carries one recitation of 19 words, and it still opens on the ayah first word وما; count 37 for 19 is that repetition (the other edge reads وما / لهم, renderings of وما / الحكيم)",
+     "seconds": 29.61
     }
    }
   },
@@ -216,18 +310,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
+     "heard_words": 21,
+     "expected_tokens": 21,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "ولقد",
+     "first_expected": "ولقد",
+     "last_heard": "شكور",
+     "last_expected": "شكور",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "note": ""
     },
     "64": {
-     "n": null,
-     "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "heard_words": 22,
+     "expected_tokens": 21,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "ولقد",
+     "first_expected": "ولقد",
+     "last_heard": "شكور",
+     "last_expected": "شكور",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 0.95,
+     "verdict": "cleared",
+     "note": "moved count, never clean: the whole-file pass heard 22 words for 21 with both edges on their own words (ولقد ... شكور), a fused or split rendering inside the ayah"
     }
    }
   },
@@ -253,18 +365,38 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
-     "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "heard_words": 30,
+     "expected_tokens": 26,
+     "diff": 4,
+     "chunked": false,
+     "tail_gap": 0.14,
+     "first_heard": "واذ",
+     "first_expected": "واذ",
+     "last_heard": "عظيم",
+     "last_expected": "عظيم",
+     "instrument": "single-pass whole-file re-read (faster-whisper small, one pass over the whole file, no chunking, no stitching); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 0.96,
+     "verdict": "cleared",
+     "note": "duplicated transcript, not a boundary: the single pass transcribed \"يسومونكم سوء العذاب\" twice inside a file of 51.57 s that carries one recitation of 26 words, and it still opens on the ayah first word واذ; count 30 for 26 is that repetition",
+     "seconds": 51.57
     },
     "64": {
-     "n": null,
-     "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "heard_words": 30,
+     "expected_tokens": 26,
+     "diff": 4,
+     "chunked": false,
+     "tail_gap": 0.14,
+     "first_heard": "واذ",
+     "first_expected": "واذ",
+     "last_heard": "عظيم",
+     "last_expected": "عظيم",
+     "instrument": "single-pass whole-file re-read (faster-whisper small, one pass over the whole file, no chunking, no stitching); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 0.96,
+     "verdict": "cleared",
+     "note": "duplicated transcript, not a boundary: the single pass transcribed \"يسومونكم سوء العذاب\" twice inside a file of 51.57 s that carries one recitation of 26 words, and it still opens on the ayah first word واذ; count 30 for 26 is that repetition",
+     "seconds": 51.57
     }
    }
   },
@@ -290,18 +422,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
-     "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "heard_words": 12,
+     "expected_tokens": 11,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "واذ",
+     "first_expected": "واذ",
+     "last_heard": "شديد",
+     "last_expected": "لشديد",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 0.73,
+     "verdict": "cleared",
+     "note": "moved count, never clean: the whole-file pass heard 12 words for 11 with both edges on their own words (واذ ... شديد), a fused or split rendering inside the ayah"
     },
     "64": {
-     "n": null,
-     "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "heard_words": 12,
+     "expected_tokens": 11,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "واذ",
+     "first_expected": "واذ",
+     "last_heard": "شديد",
+     "last_expected": "لشديد",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 0.73,
+     "verdict": "cleared",
+     "note": "moved count, never clean: the whole-file pass heard 12 words for 11 with both edges on their own words (واذ ... شديد), a fused or split rendering inside the ayah"
     }
    }
   },
@@ -327,18 +477,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
+     "heard_words": 13,
+     "expected_tokens": 13,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "وقال",
+     "first_expected": "وقال",
+     "last_heard": "حميد",
+     "last_expected": "حميد",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "note": ""
     },
     "64": {
-     "n": null,
+     "heard_words": 13,
+     "expected_tokens": 13,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "وقال",
+     "first_expected": "وقال",
+     "last_heard": "حميد",
+     "last_expected": "حميد",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "note": ""
     }
    }
   },
@@ -364,18 +532,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
-     "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "heard_words": 39,
+     "expected_tokens": 37,
+     "diff": 2,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "الم",
+     "first_expected": "الم",
+     "last_heard": "مريب",
+     "last_expected": "مريب",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
+     "verdict": "cleared",
+     "note": "moved count, never clean: the whole-file pass heard 39 words for 37 with both edges on their own words (الم ... مريب), a fused or split rendering inside the ayah"
     },
     "64": {
-     "n": null,
-     "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "heard_words": 39,
+     "expected_tokens": 37,
+     "diff": 2,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "الم",
+     "first_expected": "الم",
+     "last_heard": "مريب",
+     "last_expected": "مريب",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
+     "verdict": "cleared",
+     "note": "moved count, never clean: the whole-file pass heard 39 words for 37 with both edges on their own words (الم ... مريب), a fused or split rendering inside the ayah"
     }
    }
   },
@@ -401,18 +587,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
+     "heard_words": 33,
+     "expected_tokens": 33,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "قالت",
+     "first_expected": "قالت",
+     "last_heard": "مبين",
+     "last_expected": "مبين",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "note": ""
     },
     "64": {
-     "n": null,
+     "heard_words": 33,
+     "expected_tokens": 33,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "قالت",
+     "first_expected": "قالت",
+     "last_heard": "مبين",
+     "last_expected": "مبين",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "note": ""
     }
    }
   },
@@ -438,18 +642,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
+     "heard_words": 29,
+     "expected_tokens": 29,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "قالت",
+     "first_expected": "قالت",
+     "last_heard": "للمؤمنون",
+     "last_expected": "المؤمنون",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "note": ""
     },
     "64": {
-     "n": null,
+     "heard_words": 29,
+     "expected_tokens": 29,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "قالت",
+     "first_expected": "قالت",
+     "last_heard": "للمؤمنون",
+     "last_expected": "المؤمنون",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "note": ""
     }
    }
   },
@@ -475,18 +697,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
-     "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "heard_words": 20,
+     "expected_tokens": 17,
+     "diff": 3,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "وما",
+     "first_expected": "وما",
+     "last_heard": "المتوكلون",
+     "last_expected": "المتوكلون",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 0.88,
+     "verdict": "cleared",
+     "note": "moved count, never clean: the whole-file pass heard 20 words for 17 with both edges on their own words (وما ... المتوكلون), a fused or split rendering inside the ayah"
     },
     "64": {
-     "n": null,
-     "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "heard_words": 20,
+     "expected_tokens": 17,
+     "diff": 3,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "وما",
+     "first_expected": "وما",
+     "last_heard": "المتوكلون",
+     "last_expected": "المتوكلون",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 0.88,
+     "verdict": "cleared",
+     "note": "moved count, never clean: the whole-file pass heard 20 words for 17 with both edges on their own words (وما ... المتوكلون), a fused or split rendering inside the ayah"
     }
    }
   },
@@ -512,18 +752,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
+     "heard_words": 16,
+     "expected_tokens": 16,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "وقال",
+     "first_expected": "وقال",
+     "last_heard": "النظالمين",
+     "last_expected": "الظلمين",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "note": ""
     },
     "64": {
-     "n": null,
+     "heard_words": 16,
+     "expected_tokens": 16,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "وقال",
+     "first_expected": "وقال",
+     "last_heard": "النظالمين",
+     "last_expected": "الظلمين",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "note": ""
     }
    }
   },
@@ -549,18 +807,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
+     "heard_words": 10,
+     "expected_tokens": 10,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "ولنسكننكم",
+     "first_expected": "ولنسكننكم",
+     "last_heard": "وعيد",
+     "last_expected": "وعيد",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "note": ""
     },
     "64": {
-     "n": null,
+     "heard_words": 10,
+     "expected_tokens": 10,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "ولنسكننكم",
+     "first_expected": "ولنسكننكم",
+     "last_heard": "وعيد",
+     "last_expected": "وعيد",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "note": ""
     }
    }
   },
@@ -586,18 +862,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
+     "heard_words": 5,
+     "expected_tokens": 5,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "واستفتحوا",
+     "first_expected": "واستفتحوا",
+     "last_heard": "عنيد",
+     "last_expected": "عنيد",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "note": ""
     },
     "64": {
-     "n": null,
+     "heard_words": 5,
+     "expected_tokens": 5,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "واستفتحوا",
+     "first_expected": "واستفتحوا",
+     "last_heard": "عنيد",
+     "last_expected": "عنيد",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "note": ""
     }
    }
   },
@@ -623,18 +917,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
+     "heard_words": 7,
+     "expected_tokens": 7,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "من",
+     "first_expected": "من",
+     "last_heard": "صديد",
+     "last_expected": "صديد",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "note": ""
     },
     "64": {
-     "n": null,
+     "heard_words": 7,
+     "expected_tokens": 7,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "من",
+     "first_expected": "من",
+     "last_heard": "صديد",
+     "last_expected": "صديد",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "note": ""
     }
    }
   },
@@ -660,18 +972,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
-     "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "heard_words": 16,
+     "expected_tokens": 16,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "يتجرعه",
+     "first_expected": "يتجرعه",
+     "last_heard": "غليض",
+     "last_expected": "غليظ",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 0.94,
+     "verdict": "cleared",
+     "note": "named pair: the file closes غليض where the ayah closes غليظ, a recogniser rendering of the last word, and the transcript opens on the ayah first word يتجرعه; count 16 for 16"
     },
     "64": {
-     "n": null,
-     "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "heard_words": 16,
+     "expected_tokens": 16,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "يتجرعه",
+     "first_expected": "يتجرعه",
+     "last_heard": "غليض",
+     "last_expected": "غليظ",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 0.94,
+     "verdict": "cleared",
+     "note": "named pair: the file closes غليض where the ayah closes غليظ, a recogniser rendering of the last word, and the transcript opens on the ayah first word يتجرعه; count 16 for 16 | second 64k pass read the same words (ورائه عذاب غليض) but judged the last edge a hit where the first pass judged it a miss; the transcript is identical, so this is a matching-threshold difference, not a read difference"
     }
    }
   },
@@ -697,18 +1027,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
+     "heard_words": 22,
+     "expected_tokens": 22,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "مثل",
+     "first_expected": "مثل",
+     "last_heard": "البعيد",
+     "last_expected": "البعيد",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "note": ""
     },
     "64": {
-     "n": null,
+     "heard_words": 22,
+     "expected_tokens": 22,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "مثل",
+     "first_expected": "مثل",
+     "last_heard": "البعيد",
+     "last_expected": "البعيد",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "note": ""
     }
    }
   },
@@ -734,18 +1082,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
+     "heard_words": 14,
+     "expected_tokens": 14,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "الم",
+     "first_expected": "الم",
+     "last_heard": "جديد",
+     "last_expected": "جديد",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "note": ""
     },
     "64": {
-     "n": null,
+     "heard_words": 14,
+     "expected_tokens": 14,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "الم",
+     "first_expected": "الم",
+     "last_heard": "جديد",
+     "last_expected": "جديد",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "note": ""
     }
    }
   },
@@ -771,18 +1137,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
+     "heard_words": 5,
+     "expected_tokens": 5,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "وما",
+     "first_expected": "وما",
+     "last_heard": "بعزيز",
+     "last_expected": "بعزيز",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "note": ""
     },
     "64": {
-     "n": null,
+     "heard_words": 5,
+     "expected_tokens": 5,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "وما",
+     "first_expected": "وما",
+     "last_heard": "بعزيز",
+     "last_expected": "بعزيز",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "note": ""
     }
    }
   },
@@ -808,18 +1192,37 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
-     "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "heard_words": 42,
+     "expected_tokens": 34,
+     "diff": 8,
+     "chunked": false,
+     "tail_gap": -0.36,
+     "first_heard": "وبرزول",
+     "first_expected": "وبرزوا",
+     "last_heard": "محيص",
+     "last_expected": "محيص",
+     "instrument": "single-pass whole-file re-read (faster-whisper small, one pass over the whole file, no chunking, no stitching); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 0.94,
+     "verdict": "cleared",
+     "note": "duplicated transcript, not a boundary: the single pass transcribed \"فقال الضعفاء للذين استكبروا إننا كنا لكم تبعى\" twice inside a file of 63.07 s that carries one recitation of 34 words, and it still closes on the ayah last word محيص; count 42 for 34 is that repetition (the other edge reads وبرزول / محيص, renderings of وبرزوا / محيص)",
+     "seconds": 63.07
     },
     "64": {
-     "n": null,
+     "heard_words": 34,
+     "expected_tokens": 34,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "وبرزول",
+     "first_expected": "وبرزوا",
+     "last_heard": "محيص",
+     "last_expected": "محيص",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 0.94,
      "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "note": ""
     }
    }
   },
@@ -845,18 +1248,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
+     "heard_words": 44,
+     "expected_tokens": 44,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "وقال",
+     "first_expected": "وقال",
+     "last_heard": "اليم",
+     "last_expected": "اليم",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "note": ""
     },
     "64": {
-     "n": null,
+     "heard_words": 44,
+     "expected_tokens": 44,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "وقال",
+     "first_expected": "وقال",
+     "last_heard": "اليم",
+     "last_expected": "اليم",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "note": ""
     }
    }
   },
@@ -882,18 +1303,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
+     "heard_words": 17,
+     "expected_tokens": 17,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "وادخل",
+     "first_expected": "وادخل",
+     "last_heard": "سلام",
+     "last_expected": "سلم",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 0.94,
      "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "note": ""
     },
     "64": {
-     "n": null,
+     "heard_words": 17,
+     "expected_tokens": 17,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "وادخل",
+     "first_expected": "وادخل",
+     "last_heard": "سلام",
+     "last_expected": "سلم",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 0.94,
      "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "note": ""
     }
    }
   },
@@ -919,18 +1358,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
+     "heard_words": 15,
+     "expected_tokens": 15,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "الم",
+     "first_expected": "الم",
+     "last_heard": "السما",
+     "last_expected": "السما",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "note": ""
     },
     "64": {
-     "n": null,
+     "heard_words": 15,
+     "expected_tokens": 15,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "الم",
+     "first_expected": "الم",
+     "last_heard": "السما",
+     "last_expected": "السما",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "note": ""
     }
    }
   },
@@ -956,18 +1413,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
-     "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "heard_words": 12,
+     "expected_tokens": 12,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "تاتي",
+     "first_expected": "تؤتي",
+     "last_heard": "يتذكرون",
+     "last_expected": "يتذكرون",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 0.92,
+     "verdict": "cleared",
+     "note": "named pair: the file opens تاتي where the ayah opens تؤتي, a recogniser rendering of the opening word, and the transcript closes on the ayah last word يتذكرون; count 12 for 12"
     },
     "64": {
-     "n": null,
-     "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "heard_words": 12,
+     "expected_tokens": 12,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "تاتي",
+     "first_expected": "تؤتي",
+     "last_heard": "يتذكرون",
+     "last_expected": "يتذكرون",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 0.92,
+     "verdict": "cleared",
+     "note": "named pair: the file opens تاتي where the ayah opens تؤتي, a recogniser rendering of the opening word, and the transcript closes on the ayah last word يتذكرون; count 12 for 12"
     }
    }
   },
@@ -993,18 +1468,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
+     "heard_words": 13,
+     "expected_tokens": 13,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "ومثل",
+     "first_expected": "ومثل",
+     "last_heard": "قرار",
+     "last_expected": "قرار",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 0.92,
      "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "note": ""
     },
     "64": {
-     "n": null,
+     "heard_words": 13,
+     "expected_tokens": 13,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "ومثل",
+     "first_expected": "ومثل",
+     "last_heard": "قرار",
+     "last_expected": "قرار",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 0.92,
      "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "note": ""
     }
    }
   },
@@ -1030,18 +1523,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
-     "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "heard_words": 18,
+     "expected_tokens": 18,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "يسبت",
+     "first_expected": "يثبت",
+     "last_heard": "يشا",
+     "last_expected": "يشا",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 0.94,
+     "verdict": "cleared",
+     "note": "named pair: the file opens يسبت where the ayah opens يثبت, a recogniser rendering of the opening word, and the transcript closes on the ayah last word يشا; count 18 for 18"
     },
     "64": {
-     "n": null,
+     "heard_words": 18,
+     "expected_tokens": 18,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "يثبت",
+     "first_expected": "يثبت",
+     "last_heard": "يشا",
+     "last_expected": "يشا",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "note": ""
     }
    }
   },
@@ -1067,18 +1578,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
-     "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "heard_words": 13,
+     "expected_tokens": 12,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "هل",
+     "first_expected": "الم",
+     "last_heard": "البوار",
+     "last_expected": "البوار",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 0.92,
+     "verdict": "cleared",
+     "note": "moved count, never clean: the whole-file pass heard 13 words for 12 with both edges on their own words (هل ... البوار), a fused or split rendering inside the ayah"
     },
     "64": {
-     "n": null,
-     "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "heard_words": 13,
+     "expected_tokens": 12,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "هل",
+     "first_expected": "الم",
+     "last_heard": "البوار",
+     "last_expected": "البوار",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 0.92,
+     "verdict": "cleared",
+     "note": "moved count, never clean: the whole-file pass heard 13 words for 12 with both edges on their own words (هل ... البوار), a fused or split rendering inside the ayah"
     }
    }
   },
@@ -1104,18 +1633,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "جهنما",
+     "first_expected": "جهنم",
+     "last_heard": "القرار",
+     "last_expected": "القرار",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "note": ""
     },
     "64": {
-     "n": null,
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "جهنما",
+     "first_expected": "جهنم",
+     "last_heard": "القرار",
+     "last_expected": "القرار",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "note": ""
     }
    }
   },
@@ -1141,18 +1688,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
+     "heard_words": 12,
+     "expected_tokens": 12,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "وجعلوا",
+     "first_expected": "وجعلوا",
+     "last_heard": "النار",
+     "last_expected": "النار",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "note": ""
     },
     "64": {
-     "n": null,
+     "heard_words": 12,
+     "expected_tokens": 12,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "وجعلوا",
+     "first_expected": "وجعلوا",
+     "last_heard": "النار",
+     "last_expected": "النار",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "note": ""
     }
    }
   },
@@ -1178,18 +1743,38 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
-     "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "heard_words": 26,
+     "expected_tokens": 21,
+     "diff": 5,
+     "chunked": false,
+     "tail_gap": -0.14,
+     "first_heard": "قل",
+     "first_expected": "قل",
+     "last_heard": "خلال",
+     "last_expected": "خلل",
+     "instrument": "single-pass whole-file re-read (faster-whisper small, one pass over the whole file, no chunking, no stitching); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 0.95,
+     "verdict": "cleared",
+     "note": "duplicated transcript, not a boundary: the single pass transcribed \"من قبل أن يأتي يوم\" twice inside a file of 43.56 s that carries one recitation of 21 words, and it still opens on the ayah first word قل; count 26 for 21 is that repetition (the other edge reads قل / خلال, renderings of قل / خلل)",
+     "seconds": 43.56
     },
     "64": {
-     "n": null,
-     "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "heard_words": 26,
+     "expected_tokens": 21,
+     "diff": 5,
+     "chunked": false,
+     "tail_gap": -0.06,
+     "first_heard": "قل",
+     "first_expected": "قل",
+     "last_heard": "خلال",
+     "last_expected": "خلل",
+     "instrument": "single-pass whole-file re-read (faster-whisper small, one pass over the whole file, no chunking, no stitching); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 0.95,
+     "verdict": "cleared",
+     "note": "duplicated transcript, not a boundary: the single pass transcribed \"من قبل أن يأتي يوم\" twice inside a file of 43.56 s that carries one recitation of 21 words, and it still opens on the ayah first word قل; count 26 for 21 is that repetition (the other edge reads قل / خلال, renderings of قل / خلل)",
+     "seconds": 43.56
     }
    }
   },
@@ -1215,18 +1800,37 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
-     "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "heard_words": 25,
+     "expected_tokens": 25,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.59,
+     "first_heard": "اللهم",
+     "first_expected": "الله",
+     "last_heard": "الانهار",
+     "last_expected": "الانهر",
+     "instrument": "single-pass whole-file re-read (faster-whisper small, one pass over the whole file, no chunking, no stitching); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
+     "verdict": "cleared",
+     "note": "named pair: the single whole-file pass opens اللهم where the ayah opens الله and closes الانهار where the ayah closes الانهر, a recogniser rendering of the same words; count 25 for 25 exactly",
+     "seconds": 40.38
     },
     "64": {
-     "n": null,
+     "heard_words": 25,
+     "expected_tokens": 25,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "اللهم",
+     "first_expected": "الله",
+     "last_heard": "الانهار",
+     "last_expected": "الانهر",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "note": ""
     }
    }
   },
@@ -1252,18 +1856,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
+     "heard_words": 9,
+     "expected_tokens": 9,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "وسخر",
+     "first_expected": "وسخر",
+     "last_heard": "والنهار",
+     "last_expected": "والنهار",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "note": ""
     },
     "64": {
-     "n": null,
-     "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "heard_words": 11,
+     "expected_tokens": 9,
+     "diff": 2,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "و",
+     "first_expected": "وسخر",
+     "last_heard": "والنهار",
+     "last_expected": "والنهار",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
+     "verdict": "cleared",
+     "note": "moved count, never clean: the whole-file pass heard 11 words for 9 with both edges on their own words (و ... والنهار), a fused or split rendering inside the ayah"
     }
    }
   },
@@ -1289,18 +1911,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
+     "heard_words": 15,
+     "expected_tokens": 15,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "واتاكم",
+     "first_expected": "واتيكم",
+     "last_heard": "كفار",
+     "last_expected": "كفار",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 0.93,
      "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "note": ""
     },
     "64": {
-     "n": null,
+     "heard_words": 15,
+     "expected_tokens": 15,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "واتاكم",
+     "first_expected": "واتيكم",
+     "last_heard": "كفار",
+     "last_expected": "كفار",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 0.93,
      "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "note": ""
     }
    }
   },
@@ -1326,18 +1966,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
+     "heard_words": 13,
+     "expected_tokens": 13,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "واذ",
+     "first_expected": "واذ",
+     "last_heard": "الاصنام",
+     "last_expected": "الاصنام",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 0.92,
      "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "note": ""
     },
     "64": {
-     "n": null,
+     "heard_words": 13,
+     "expected_tokens": 13,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "واذ",
+     "first_expected": "واذ",
+     "last_heard": "الاصنام",
+     "last_expected": "الاصنام",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 0.92,
      "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "note": ""
     }
    }
   },
@@ -1363,18 +2021,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
+     "heard_words": 15,
+     "expected_tokens": 15,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "رب",
+     "first_expected": "رب",
+     "last_heard": "الرحيم",
+     "last_expected": "رحيم",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "note": ""
     },
     "64": {
-     "n": null,
+     "heard_words": 15,
+     "expected_tokens": 15,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "ربي",
+     "first_expected": "رب",
+     "last_heard": "الرحيم",
+     "last_expected": "رحيم",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "note": ""
     }
    }
   },
@@ -1400,18 +2076,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
+     "heard_words": 26,
+     "expected_tokens": 26,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "ربنا",
+     "first_expected": "ربنا",
+     "last_heard": "يشكرون",
+     "last_expected": "يشكرون",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 0.96,
      "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "note": ""
     },
     "64": {
-     "n": null,
-     "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "heard_words": 28,
+     "expected_tokens": 26,
+     "diff": 2,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "ربنا",
+     "first_expected": "ربنا",
+     "last_heard": "يشكرون",
+     "last_expected": "يشكرون",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 0.92,
+     "verdict": "cleared",
+     "note": "moved count, never clean: the whole-file pass heard 28 words for 26 with both edges on their own words (ربنا ... يشكرون), a fused or split rendering inside the ayah"
     }
    }
   },
@@ -1437,18 +2131,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
+     "heard_words": 18,
+     "expected_tokens": 18,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "ربنا",
+     "first_expected": "ربنا",
+     "last_heard": "السما",
+     "last_expected": "السما",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "note": ""
     },
     "64": {
-     "n": null,
+     "heard_words": 18,
+     "expected_tokens": 18,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "ربنا",
+     "first_expected": "ربنا",
+     "last_heard": "السما",
+     "last_expected": "السما",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "note": ""
     }
    }
   },
@@ -1474,18 +2186,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
-     "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "heard_words": 12,
+     "expected_tokens": 13,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "الحمد",
+     "first_expected": "الحمد",
+     "last_heard": "الدعا",
+     "last_expected": "الدعا",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 0.92,
+     "verdict": "cleared",
+     "note": "moved count, never clean: the whole-file pass heard 12 words for 13 with both edges on their own words (الحمد ... الدعا), a fused or split rendering inside the ayah"
     },
     "64": {
-     "n": null,
-     "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "heard_words": 12,
+     "expected_tokens": 13,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "الحمد",
+     "first_expected": "الحمد",
+     "last_heard": "الدعا",
+     "last_expected": "الدعا",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 0.92,
+     "verdict": "cleared",
+     "note": "moved count, never clean: the whole-file pass heard 12 words for 13 with both edges on their own words (الحمد ... الدعا), a fused or split rendering inside the ayah"
     }
    }
   },
@@ -1511,18 +2241,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
+     "heard_words": 9,
+     "expected_tokens": 9,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "رب",
+     "first_expected": "رب",
+     "last_heard": "دعا",
+     "last_expected": "دعا",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 0.89,
      "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "note": ""
     },
     "64": {
-     "n": null,
+     "heard_words": 9,
+     "expected_tokens": 9,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "رب",
+     "first_expected": "رب",
+     "last_heard": "دعا",
+     "last_expected": "دعا",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 0.89,
      "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "note": ""
     }
    }
   },
@@ -1548,18 +2296,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
-     "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "heard_words": 8,
+     "expected_tokens": 8,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "رب",
+     "first_expected": "ربنا",
+     "last_heard": "الحساب",
+     "last_expected": "الحساب",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 0.75,
+     "verdict": "cleared",
+     "note": "named pair: the file opens رب where the ayah opens ربنا, a recogniser rendering of the opening word, and the transcript closes on the ayah last word الحساب; count 8 for 8"
     },
     "64": {
-     "n": null,
-     "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "heard_words": 8,
+     "expected_tokens": 8,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "رب",
+     "first_expected": "ربنا",
+     "last_heard": "الحساب",
+     "last_expected": "الحساب",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 0.75,
+     "verdict": "cleared",
+     "note": "named pair: the file opens رب where the ayah opens ربنا, a recogniser rendering of the opening word, and the transcript closes on the ayah last word الحساب; count 8 for 8"
     }
    }
   },
@@ -1585,18 +2351,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
-     "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "heard_words": 14,
+     "expected_tokens": 13,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "ولا",
+     "first_expected": "ولا",
+     "last_heard": "الابصار",
+     "last_expected": "الابصر",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
+     "verdict": "cleared",
+     "note": "moved count, never clean: the whole-file pass heard 14 words for 13 with both edges on their own words (ولا ... الابصار), a fused or split rendering inside the ayah"
     },
     "64": {
-     "n": null,
-     "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "heard_words": 14,
+     "expected_tokens": 13,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "ولا",
+     "first_expected": "ولا",
+     "last_heard": "الابصار",
+     "last_expected": "الابصر",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
+     "verdict": "cleared",
+     "note": "moved count, never clean: the whole-file pass heard 14 words for 13 with both edges on their own words (ولا ... الابصار), a fused or split rendering inside the ayah"
     }
    }
   },
@@ -1622,18 +2406,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
+     "heard_words": 9,
+     "expected_tokens": 9,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "مهطعين",
+     "first_expected": "مهطعين",
+     "last_heard": "هوا",
+     "last_expected": "هوا",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "note": ""
     },
     "64": {
-     "n": null,
+     "heard_words": 9,
+     "expected_tokens": 9,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "مهطعين",
+     "first_expected": "مهطعين",
+     "last_heard": "هوا",
+     "last_expected": "هوا",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 0.89,
      "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "note": ""
     }
    }
   },
@@ -1659,18 +2461,37 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
-     "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "heard_words": 34,
+     "expected_tokens": 26,
+     "diff": 8,
+     "chunked": false,
+     "tail_gap": 0.11,
+     "first_heard": "وانذر",
+     "first_expected": "وانذر",
+     "last_heard": "زوال",
+     "last_expected": "زوال",
+     "instrument": "single-pass whole-file re-read (faster-whisper small, one pass over the whole file, no chunking, no stitching); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
+     "verdict": "cleared",
+     "note": "duplicated transcript, not a boundary: the single pass transcribed \"فيقول الذين ظلموا ربنا أخرنا إلى أجل قريب\" twice inside a file of 52.77 s that carries one recitation of 26 words, and it still opens on the ayah first word وانذر; count 34 for 26 is that repetition",
+     "seconds": 52.77
     },
     "64": {
-     "n": null,
-     "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "heard_words": 29,
+     "expected_tokens": 26,
+     "diff": 3,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "وانذر",
+     "first_expected": "وانذر",
+     "last_heard": "زوال",
+     "last_expected": "زوال",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
+     "verdict": "cleared",
+     "note": "moved count, never clean: the whole-file pass heard 29 words for 26 with both edges on their own words (وانذر ... زوال), a fused or split rendering inside the ayah"
     }
    }
   },
@@ -1696,18 +2517,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
+     "heard_words": 14,
+     "expected_tokens": 14,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "وسكنتم",
+     "first_expected": "وسكنتم",
+     "last_heard": "الامثال",
+     "last_expected": "الامثال",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "note": ""
     },
     "64": {
-     "n": null,
+     "heard_words": 14,
+     "expected_tokens": 14,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "وسكنتم",
+     "first_expected": "وسكنتم",
+     "last_heard": "الامثال",
+     "last_expected": "الامثال",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "note": ""
     }
    }
   },
@@ -1733,18 +2572,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
+     "heard_words": 12,
+     "expected_tokens": 12,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "وقد",
+     "first_expected": "وقد",
+     "last_heard": "الجبال",
+     "last_expected": "الجبال",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "note": ""
     },
     "64": {
-     "n": null,
+     "heard_words": 12,
+     "expected_tokens": 12,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "وقد",
+     "first_expected": "وقد",
+     "last_heard": "الجبال",
+     "last_expected": "الجبال",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "note": ""
     }
    }
   },
@@ -1770,18 +2627,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
+     "heard_words": 11,
+     "expected_tokens": 11,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "فلا",
+     "first_expected": "فلا",
+     "last_heard": "ذنتقام",
+     "last_expected": "انتقام",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 0.91,
      "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "note": ""
     },
     "64": {
-     "n": null,
+     "heard_words": 11,
+     "expected_tokens": 11,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "فلا",
+     "first_expected": "فلا",
+     "last_heard": "زنتقام",
+     "last_expected": "انتقام",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 0.91,
      "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "note": ""
     }
    }
   },
@@ -1807,18 +2682,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
+     "heard_words": 10,
+     "expected_tokens": 10,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "يوم",
+     "first_expected": "يوم",
+     "last_heard": "القهار",
+     "last_expected": "القهار",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "note": ""
     },
     "64": {
-     "n": null,
+     "heard_words": 10,
+     "expected_tokens": 10,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "يوم",
+     "first_expected": "يوم",
+     "last_heard": "القهار",
+     "last_expected": "القهار",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 0.9,
      "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "note": ""
     }
    }
   },
@@ -1844,18 +2737,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
+     "heard_words": 6,
+     "expected_tokens": 6,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "وتري",
+     "first_expected": "وتري",
+     "last_heard": "الاصفاد",
+     "last_expected": "الاصفاد",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "note": ""
     },
     "64": {
-     "n": null,
+     "heard_words": 6,
+     "expected_tokens": 6,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "وتري",
+     "first_expected": "وتري",
+     "last_heard": "الاصفاد",
+     "last_expected": "الاصفاد",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "note": ""
     }
    }
   },
@@ -1881,18 +2792,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
+     "heard_words": 6,
+     "expected_tokens": 6,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "سرابينهم",
+     "first_expected": "سرابيلهم",
+     "last_heard": "النار",
+     "last_expected": "النار",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "note": ""
     },
     "64": {
-     "n": null,
+     "heard_words": 6,
+     "expected_tokens": 6,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "سرابينهم",
+     "first_expected": "سرابيلهم",
+     "last_heard": "النار",
+     "last_expected": "النار",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "note": ""
     }
    }
   },
@@ -1918,18 +2847,36 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
+     "heard_words": 10,
+     "expected_tokens": 10,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "ليجزي",
+     "first_expected": "ليجزي",
+     "last_heard": "الحساب",
+     "last_expected": "الحساب",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "note": ""
     },
     "64": {
-     "n": null,
+     "heard_words": 10,
+     "expected_tokens": 10,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": null,
+     "first_heard": "ليجذي",
+     "first_expected": "ليجزي",
+     "last_heard": "الحساب",
+     "last_expected": "الحساب",
+     "instrument": "the whole-file ASR reader that wrote the per-row record file (faster-whisper small, whole file transcribed, coverage judged against the file last speech end, chunked re-read when the transcript stopped early); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 1.0,
      "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "note": ""
     }
    }
   },
@@ -1955,18 +2902,38 @@
    },
    "read_counts": {
     "128": {
-     "n": null,
-     "verdict": "clean",
-     "instrument": "edition block read_128 of this table: files_read 53, clean 46, flagged 7; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 7 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 46 equals 53 minus 7).",
-     "edition_block": true
+     "heard_words": 20,
+     "expected_tokens": 13,
+     "diff": 7,
+     "chunked": false,
+     "tail_gap": 0.06,
+     "first_heard": "هذا",
+     "first_expected": "هذا",
+     "last_heard": "الالباب",
+     "last_expected": "الالبب",
+     "instrument": "single-pass whole-file re-read (faster-whisper small, one pass over the whole file, no chunking, no stitching); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 0.85,
+     "verdict": "cleared",
+     "note": "duplicated transcript, not a boundary: the single pass transcribed \"وليعلموا أن ما هو إله واحد\" twice inside a file of 31.78 s that carries one recitation of 13 words, and it still opens on the ayah first word هذا; count 20 for 13 is that repetition (the other edge reads هذا / الالباب, renderings of هذا / الالبب)",
+     "seconds": 31.78
     },
     "64": {
-     "n": null,
-     "verdict": "clean",
-     "instrument": "edition block read_64 of this table: files_read 53, clean 47, flagged 6; block method: whole-file ASR; coverage judged against the file last speech end, chunked re-read when short; first and last word checke",
-     "note": "stamped from the edition block, not a per-row read: this file is not among the block's 6 flagged files and the block closes (files_read 53 equals the 53 rows in this table, clean 47 equals 53 minus 6).",
-     "edition_block": true
+     "heard_words": 20,
+     "expected_tokens": 13,
+     "diff": 7,
+     "chunked": false,
+     "tail_gap": 0.06,
+     "first_heard": "هذا",
+     "first_expected": "هذا",
+     "last_heard": "الالباب",
+     "last_expected": "الالبب",
+     "instrument": "single-pass whole-file re-read (faster-whisper small, one pass over the whole file, no chunking, no stitching); first and last heard word compared with the ayah own first and last word",
+     "transcript": "whole-file",
+     "recall": 0.85,
+     "verdict": "cleared",
+     "note": "duplicated transcript, not a boundary: the single pass transcribed \"وليعلموا أن ما هو إله واحد\" twice inside a file of 31.78 s that carries one recitation of 13 words, and it still opens on the ayah first word هذا; count 20 for 13 is that repetition (the other edge reads هذا / الالباب, renderings of هذا / الالبب)",
+     "seconds": 31.78
     }
    }
   }
@@ -2020,5 +2987,6 @@
   },
   "verdict": "every file carries exactly the audio its span plans, within the 48-sample tolerance, and the two editions agree file for file"
  },
- "over_report_note": "over-report classification (transcript inventing speech past the file end) is not available for this surah: the reader stored only the first and last three tokens, so excess words cannot be separated from recogniser splitting after the fact. The duration check above settles the question that matters - the audio is exactly the planned audio, so any excess in a transcript is reader-side."
+ "over_report_note": "over-report classification (transcript inventing speech past the file end) is not available for this surah: the reader stored only the first and last three tokens, so excess words cannot be separated from recogniser splitting after the fact. The duration check above settles the question that matters - the audio is exactly the planned audio, so any excess in a transcript is reader-side.",
+ "note": " Per-row read records replace the edition-block stamps: every row now names its own heard and expected first and last word, its count and its verdict."
 }
