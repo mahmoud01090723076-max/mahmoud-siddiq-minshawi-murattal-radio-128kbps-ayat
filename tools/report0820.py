@@ -723,3 +723,16 @@ print('   pair reads 22 against 21 and 49 against 50, so it appears among the op
 print('   k=1 rather than the k=6 the defect produced: the fix left one word crossing and the count test')
 print('   found that residue. So the build-wide zero is not evidence about the tree; it is evidence about')
 print('   where the instrument can see. Quote it with the fraction or not at all.')
+
+
+print()
+print('24. THE TWO EDITIONS ARE TWO ENCODES')
+print('   wH measured 025018 on both editions at 31.475 s: different sha256 (092bce14 at 128k,')
+print('   11d9daa9 at 64k), one model.bin in the cache, the same reader blob on both mains, and a')
+print('   third pass on the 128k file returning 29 again. So the reader reproduces exactly on')
+print('   identical input and the 29-against-33 was two files, not two runs. Every verdict in this')
+print('   tree was made per edition against the reference on that edition own file. The other')
+print('   edition is a second independent attempt and not a witness: no row is cleared because the')
+print('   editions agree and none is unsettled because they disagree. The cpu_threads pin is a')
+print('   separate matter - three workers measured peak 5 on a container reporting one core - and it')
+print('   is not the explanation for an edition disagreement.')
