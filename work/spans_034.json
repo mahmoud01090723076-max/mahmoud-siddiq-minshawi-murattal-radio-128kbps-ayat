@@ -283,19 +283,99 @@
     "ch": 2,
     "br": "128000",
     "samples": 776601,
-    "delta": 0
+    "delta": 0,
+    "read": {
+     "n": 10,
+     "expected": 10,
+     "diff": 0,
+     "chunked": false,
+     "chunks": 0,
+     "tail_gap": 0.0,
+     "cover": 1.0,
+     "first_heard": "ليجزي",
+     "first_expected": "ليجزي",
+     "last_heard": "كريم",
+     "last_expected": "كريم",
+     "verdict": "clean",
+     "note": "clean: count 10 against 10 reference tokens (diff +0); first heard 'ليجزي' against 'ليجزي' (rung exact), last heard 'كريم' against 'كريم' (rung exact); pass: whole; count matches the reference exactly, so nothing is missing by count.",
+     "counted": "whole",
+     "tokens": ["ليجزي", "الذين", "امنوا", "وعملوا", "الصالحات", "اولئك", "لهم", "مغفره", "ورزق", "كريم"],
+     "dropped_tokens": 0,
+     "instrument": "tools/readcheck.py (chunked reader with the coverage guard) via write_exit20.py: faster-whisper small int8, whole-file pass first, then 30 s windows with 5 s overlap when the transcript stops more than 1.5 s before the end; tokens are coverage.py letter-filtered (two or more Arabic letters); expected count from tools/text_tokens.json[surah][ayah-1]"
+    }
    },
    "64": {
     "sr": "44100",
     "ch": 2,
     "br": "64000",
     "samples": 776601,
-    "delta": 0
+    "delta": 0,
+    "read": {
+     "n": 10,
+     "expected": 10,
+     "diff": 0,
+     "chunked": false,
+     "chunks": 0,
+     "tail_gap": 0.0,
+     "cover": 1.0,
+     "first_heard": "ليجزي",
+     "first_expected": "ليجزي",
+     "last_heard": "كريم",
+     "last_expected": "كريم",
+     "verdict": "clean",
+     "note": "clean: count 10 against 10 reference tokens (diff +0); first heard 'ليجزي' against 'ليجزي' (rung exact), last heard 'كريم' against 'كريم' (rung exact); pass: whole; count matches the reference exactly, so nothing is missing by count.",
+     "counted": "whole",
+     "tokens": ["ليجزي", "الذين", "امنوا", "وعملوا", "الصالحات", "اولئك", "لهم", "مغفره", "ورزق", "كريم"],
+     "dropped_tokens": 0,
+     "instrument": "tools/readcheck.py (chunked reader with the coverage guard) via write_exit20.py: faster-whisper small int8, whole-file pass first, then 30 s windows with 5 s overlap when the transcript stops more than 1.5 s before the end; tokens are coverage.py letter-filtered (two or more Arabic letters); expected count from tools/text_tokens.json[surah][ayah-1]"
+    }
    },
    "start_sample_48000": 70773600,
    "end_sample_48000": 71618880,
    "samples_48000": 845280,
    "read": {
+    "128": {
+     "n": 10,
+     "expected": 10,
+     "diff": 0,
+     "chunked": false,
+     "chunks": 0,
+     "tail_gap": 0.0,
+     "cover": 1.0,
+     "first_heard": "ليجزي",
+     "first_expected": "ليجزي",
+     "last_heard": "كريم",
+     "last_expected": "كريم",
+     "verdict": "clean",
+     "note": "clean: count 10 against 10 reference tokens (diff +0); first heard 'ليجزي' against 'ليجزي' (rung exact), last heard 'كريم' against 'كريم' (rung exact); pass: whole; count matches the reference exactly, so nothing is missing by count.",
+     "counted": "whole",
+     "tokens": ["ليجزي", "الذين", "امنوا", "وعملوا", "الصالحات", "اولئك", "لهم", "مغفره", "ورزق", "كريم"],
+     "dropped_tokens": 0,
+     "instrument": "tools/readcheck.py (chunked reader with the coverage guard) via write_exit20.py: faster-whisper small int8, whole-file pass first, then 30 s windows with 5 s overlap when the transcript stops more than 1.5 s before the end; tokens are coverage.py letter-filtered (two or more Arabic letters); expected count from tools/text_tokens.json[surah][ayah-1]"
+    },
+    "64": {
+     "n": 10,
+     "expected": 10,
+     "diff": 0,
+     "chunked": false,
+     "chunks": 0,
+     "tail_gap": 0.0,
+     "cover": 1.0,
+     "first_heard": "ليجزي",
+     "first_expected": "ليجزي",
+     "last_heard": "كريم",
+     "last_expected": "كريم",
+     "verdict": "clean",
+     "note": "clean: count 10 against 10 reference tokens (diff +0); first heard 'ليجزي' against 'ليجزي' (rung exact), last heard 'كريم' against 'كريم' (rung exact); pass: whole; count matches the reference exactly, so nothing is missing by count.",
+     "counted": "whole",
+     "tokens": ["ليجزي", "الذين", "امنوا", "وعملوا", "الصالحات", "اولئك", "لهم", "مغفره", "ورزق", "كريم"],
+     "dropped_tokens": 0,
+     "instrument": "tools/readcheck.py (chunked reader with the coverage guard) via write_exit20.py: faster-whisper small int8, whole-file pass first, then 30 s windows with 5 s overlap when the transcript stops more than 1.5 s before the end; tokens are coverage.py letter-filtered (two or more Arabic letters); expected count from tools/text_tokens.json[surah][ayah-1]"
+    }
+   },
+   "part": 48,
+   "master": "11483206",
+   "read_previous": {
     "128": {
      "n": 5,
      "expected": 10,
@@ -334,9 +414,7 @@
      "windowed_expected": 10,
      "windowed_instrument": "windowed2.py: faster-whisper small int8 over 6 s windows with 1.5 s overlap, stitched"
     }
-   },
-   "part": 48,
-   "master": "11483206"
+   }
   },
   {
    "file": "034005.mp3",
@@ -1033,19 +1111,99 @@
     "ch": 2,
     "br": "128000",
     "samples": 1526301,
-    "delta": 1
+    "delta": 1,
+    "read": {
+     "n": 16,
+     "expected": 16,
+     "diff": 0,
+     "chunked": false,
+     "chunks": 0,
+     "tail_gap": -0.06,
+     "cover": 1.0,
+     "first_heard": "فاعرضوا",
+     "first_expected": "فاعرضوا",
+     "last_heard": "قليل",
+     "last_expected": "قليل",
+     "verdict": "clean",
+     "note": "clean: count 16 against 16 reference tokens (diff +0); first heard 'فاعرضوا' against 'فاعرضوا' (rung exact), last heard 'قليل' against 'قليل' (rung exact); pass: whole; count matches the reference exactly, so nothing is missing by count.",
+     "counted": "whole",
+     "tokens": ["فاعرضوا", "فارسلنا", "عليهم", "سيل", "العرم", "وبدلناهم", "بجنتهم", "جنتين", "ذواتي", "اكل", "خمط", "واثل", "وشي", "من", "صدر", "قليل"],
+     "dropped_tokens": 0,
+     "instrument": "tools/readcheck.py (chunked reader with the coverage guard) via write_exit20.py: faster-whisper small int8, whole-file pass first, then 30 s windows with 5 s overlap when the transcript stops more than 1.5 s before the end; tokens are coverage.py letter-filtered (two or more Arabic letters); expected count from tools/text_tokens.json[surah][ayah-1]"
+    }
    },
    "64": {
     "sr": "44100",
     "ch": 2,
     "br": "64000",
     "samples": 1526301,
-    "delta": 1
+    "delta": 1,
+    "read": {
+     "n": 15,
+     "expected": 16,
+     "diff": -1,
+     "chunked": false,
+     "chunks": 0,
+     "tail_gap": -0.06,
+     "cover": 0.938,
+     "first_heard": "فاعرضوا",
+     "first_expected": "فاعرضوا",
+     "last_heard": "قليل",
+     "last_expected": "قليل",
+     "verdict": "cleared",
+     "note": "cleared: count 15 against 16 reference tokens (diff -1); first heard 'فاعرضوا' against 'فاعرضوا' (rung exact), last heard 'قليل' against 'قليل' (rung exact); pass: whole; candidate omitted word(s), spelling-normalised alignment, to be confirmed by tools/fusioncheck.py: بجنتيهم.",
+     "counted": "whole",
+     "tokens": ["فاعرضوا", "فارسلنا", "عليهم", "سيل", "العرم", "وبدلناهم", "بجنتين", "ذواتي", "اكل", "خمط", "واثل", "وشي", "من", "سدر", "قليل"],
+     "dropped_tokens": 0,
+     "instrument": "tools/readcheck.py (chunked reader with the coverage guard) via write_exit20.py: faster-whisper small int8, whole-file pass first, then 30 s windows with 5 s overlap when the transcript stops more than 1.5 s before the end; tokens are coverage.py letter-filtered (two or more Arabic letters); expected count from tools/text_tokens.json[surah][ayah-1]"
+    }
    },
    "start_sample_48000": 84457680,
    "end_sample_48000": 86118960,
    "samples_48000": 1661280,
    "read": {
+    "128": {
+     "n": 16,
+     "expected": 16,
+     "diff": 0,
+     "chunked": false,
+     "chunks": 0,
+     "tail_gap": -0.06,
+     "cover": 1.0,
+     "first_heard": "فاعرضوا",
+     "first_expected": "فاعرضوا",
+     "last_heard": "قليل",
+     "last_expected": "قليل",
+     "verdict": "clean",
+     "note": "clean: count 16 against 16 reference tokens (diff +0); first heard 'فاعرضوا' against 'فاعرضوا' (rung exact), last heard 'قليل' against 'قليل' (rung exact); pass: whole; count matches the reference exactly, so nothing is missing by count.",
+     "counted": "whole",
+     "tokens": ["فاعرضوا", "فارسلنا", "عليهم", "سيل", "العرم", "وبدلناهم", "بجنتهم", "جنتين", "ذواتي", "اكل", "خمط", "واثل", "وشي", "من", "صدر", "قليل"],
+     "dropped_tokens": 0,
+     "instrument": "tools/readcheck.py (chunked reader with the coverage guard) via write_exit20.py: faster-whisper small int8, whole-file pass first, then 30 s windows with 5 s overlap when the transcript stops more than 1.5 s before the end; tokens are coverage.py letter-filtered (two or more Arabic letters); expected count from tools/text_tokens.json[surah][ayah-1]"
+    },
+    "64": {
+     "n": 15,
+     "expected": 16,
+     "diff": -1,
+     "chunked": false,
+     "chunks": 0,
+     "tail_gap": -0.06,
+     "cover": 0.938,
+     "first_heard": "فاعرضوا",
+     "first_expected": "فاعرضوا",
+     "last_heard": "قليل",
+     "last_expected": "قليل",
+     "verdict": "cleared",
+     "note": "cleared: count 15 against 16 reference tokens (diff -1); first heard 'فاعرضوا' against 'فاعرضوا' (rung exact), last heard 'قليل' against 'قليل' (rung exact); pass: whole; candidate omitted word(s), spelling-normalised alignment, to be confirmed by tools/fusioncheck.py: بجنتيهم.",
+     "counted": "whole",
+     "tokens": ["فاعرضوا", "فارسلنا", "عليهم", "سيل", "العرم", "وبدلناهم", "بجنتين", "ذواتي", "اكل", "خمط", "واثل", "وشي", "من", "سدر", "قليل"],
+     "dropped_tokens": 0,
+     "instrument": "tools/readcheck.py (chunked reader with the coverage guard) via write_exit20.py: faster-whisper small int8, whole-file pass first, then 30 s windows with 5 s overlap when the transcript stops more than 1.5 s before the end; tokens are coverage.py letter-filtered (two or more Arabic letters); expected count from tools/text_tokens.json[surah][ayah-1]"
+    }
+   },
+   "part": 48,
+   "master": "11483206",
+   "read_previous": {
     "128": {
      "n": 13,
      "expected": 16,
@@ -1078,9 +1236,7 @@
      "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
      "transcript": "whole-file"
     }
-   },
-   "part": 48,
-   "master": "11483206"
+   }
   },
   {
    "file": "034017.mp3",
