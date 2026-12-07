@@ -6584,13 +6584,13 @@
    "end_s": 266.835,
    "plan_span": 3255683,
    "samples_44100_plan": 3255683,
-   "score": 0.644,
+   "score": 0.99,
    "128": {
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 3255683,
-    "delta": 0,
+    "samples": 1334907,
+    "delta": -1920776,
     "read": {
      "expected": 25,
      "chunked": false,
@@ -6599,15 +6599,16 @@
      "diff": 1,
      "tail_gap": 0.4,
      "tail_gap_note": "readcheck.last_speech minus the last transcribed word end, measured on this file",
-     "note": "diff +1: the recogniser split or fused words, strict_edge letter flags empty (extra and missing head and tail 0) with tail_gap 0.4 s, so every word of the ayah is in the file and both edges are right"
+     "note": "diff +1: the recogniser split or fused words, strict_edge letter flags empty (extra and missing head and tail 0) with tail_gap 0.4 s, so every word of the ayah is in the file and both edges are right",
+     "score_note": "score recomputed 2026-12-07 from the current file, not from the superseded cut: letter-F1 seg_score of a whole-file read of this mp3 (26 tokens) against the ayah's 25 words = 0.990. Windows: 0-8 s hears \"إذ تصعدون ولا تلون على أحد والرسول يدعو\", 24-30.3 s hears \"والله خبير بما تعملون\". The old 0.644 priced a 73.83 s cut that no longer exists: the 153/154 boundary moved 1920776 samples (43.56 s) into 003154, so this file is 30.27 s and its plan_span/samples now record that move."
     }
    },
    "64": {
     "sr": "44100",
     "ch": 2,
     "br": "64000",
-    "samples": 3255683,
-    "delta": 0,
+    "samples": 1334907,
+    "delta": -1920776,
     "read": {
      "expected": 25,
      "chunked": false,
@@ -6616,7 +6617,8 @@
      "diff": 1,
      "tail_gap": 0.4,
      "tail_gap_note": "readcheck.last_speech minus the last transcribed word end, measured on this file",
-     "note": "diff +1: the recogniser split or fused words, strict_edge letter flags empty (extra and missing head and tail 0) with tail_gap 0.4 s, so every word of the ayah is in the file and both edges are right"
+     "note": "diff +1: the recogniser split or fused words, strict_edge letter flags empty (extra and missing head and tail 0) with tail_gap 0.4 s, so every word of the ayah is in the file and both edges are right",
+     "score_note": "score recomputed 2026-12-07 from the current file, not from the superseded cut: letter-F1 seg_score of a whole-file read of this mp3 (26 tokens) against the ayah's 25 words = 0.990. Windows: 0-8 s hears \"إذ تصعدون ولا تلون على أحد والرسول يدعو\", 24-30.3 s hears \"والله خبير بما تعملون\". The old 0.644 priced a 73.83 s cut that no longer exists: the 153/154 boundary moved 1920776 samples (43.56 s) into 003154, so this file is 30.27 s and its plan_span/samples now record that move."
     }
    },
    "part": 8
@@ -6627,13 +6629,13 @@
    "end_s": 321.31,
    "plan_span": 2402347,
    "samples_44100_plan": 2402347,
-   "score": 0.766,
+   "score": 0.995,
    "128": {
     "sr": "44100",
     "ch": 2,
     "br": "128000",
-    "samples": 2402348,
-    "delta": 1,
+    "samples": 4323123,
+    "delta": 1920776,
     "read": {
      "expected": 75,
      "chunked": false,
@@ -6642,15 +6644,16 @@
      "diff": 2,
      "tail_gap": 0.03,
      "tail_gap_note": "readcheck.last_speech minus the last transcribed word end, measured on this file",
-     "note": "diff +2: the recogniser split or fused words, strict_edge letter flags empty (extra and missing head and tail 0) with tail_gap 0.03 s, so every word of the ayah is in the file and both edges are right"
+     "note": "diff +2: the recogniser split or fused words, strict_edge letter flags empty (extra and missing head and tail 0) with tail_gap 0.03 s, so every word of the ayah is in the file and both edges are right",
+     "score_note": "score recomputed 2026-12-07 from the current file: letter-F1 seg_score of a whole-file read (76 tokens) against the ayah's 75 words = 0.995; the read reaches 97.0 s of a 98.03 s file and ends on the ayah's own last words. The old 0.766 priced the 54.5 s cut from before the 153/154 boundary moved 1920776 samples (43.56 s) into this file."
     }
    },
    "64": {
     "sr": "44100",
     "ch": 2,
     "br": "64000",
-    "samples": 2402348,
-    "delta": 1,
+    "samples": 4323123,
+    "delta": 1920776,
     "read": {
      "expected": 75,
      "chunked": false,
@@ -6659,7 +6662,8 @@
      "diff": 0,
      "tail_gap": 0.03,
      "tail_gap_note": "readcheck.last_speech minus the last transcribed word end, measured on this file",
-     "note": ""
+     "note": "",
+     "score_note": "score recomputed 2026-12-07 from the current file: letter-F1 seg_score of a whole-file read (76 tokens) against the ayah's 75 words = 0.991; the read reaches 97.0 s of a 98.03 s file and ends on the ayah's own last words. The old 0.766 priced the 54.5 s cut from before the 153/154 boundary moved 1920776 samples (43.56 s) into this file."
     }
    },
    "part": 8
