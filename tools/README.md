@@ -942,3 +942,22 @@ and a note_006 saying the part spans two surahs. Every pre-existing key stayed b
 grid_s, part, ref, segments, files, surah_range - which is the check the gate runs, hunk by hunk,
 because those plans are the provenance for files already on main. No rename, no restructure: the
 convention is that a part's plan file carries every surah cut from that part under its own key.
+
+## A dip cut cannot be cleared by reading
+
+The Mansour build delivered three seams that a transcript check had cleared and the envelope
+later found wrong: 020103, 018058, 019008. All three were dip cuts - the plan's cut was not in a
+silence. 019008|019009 was cut at 1126.985, inside عتيا, with a real silence at 1128.02-1130.5;
+018058|018059 was cut with 018058 voiced to its last sample. All three are fixed at the silence
+midpoints.
+
+The class matters because of why the reads missed them: a fragment of a word at a boundary reads
+as recogniser garble, so a transcript check passes a cut that is inside a word. Only the envelope
+can clear it - is the tail voiced to the last sample, and is there a voiced fragment before the
+opening silence. That is the same test joinsweep's thin category applies: a join with no measured
+quiet run at the cut is a dip cut.
+
+So the quiet-run measurement is the gate and the transcript check is not, and any plan carrying a
+dip cut needs an explicit envelope reading at that seam before it can merge. The Minshawi run
+reported 0 hard and 0 thin across 2310 joins, which is the evidence that the merged mushaf does
+not carry this defect.
