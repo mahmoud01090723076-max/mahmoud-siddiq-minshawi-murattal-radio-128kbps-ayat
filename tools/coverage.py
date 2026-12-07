@@ -266,31 +266,41 @@ def gate(repo):
                                   capture_output=True, text=True).stdout.strip() or '?'
         except Exception:
             return '?'
+    # whether this tree is behind its own main is a fact about this run, not about --other: a gate run on
+    # a stale clone reports the base's faults as the branch's, so it is computed every time
+    _parked = []
+    _h1 = _head(repo)
+    _others = [sys.argv[sys.argv.index('--other') + 1]] if '--other' in sys.argv else []
+    for _p, _h in [(repo, _h1)] + [(o, _head(o)) for o in _others]:
+        _m = subprocess.run(['git', '-C', _p, 'rev-parse', '--short', 'origin/main'],
+                            capture_output=True, text=True).stdout.strip()
+        if _m and _m != _h:
+            _parked.append('%s at %s, origin/main %s' % (_p, _h, _m))
+    if _parked:
+        print('GATE warning this gate is running on a tree that is not at main: %s' % '; '.join(_parked))
     if '--other' in sys.argv:
-        _o = sys.argv[sys.argv.index('--other') + 1]
-        _h1, _h2 = _head(repo), _head(_o)
-        _parked = []
-        for _p, _h in ((repo, _h1), (_o, _h2)):
-            _m = subprocess.run(['git', '-C', _p, 'rev-parse', '--short', 'origin/main'],
-                                capture_output=True, text=True).stdout.strip()
-            if _m and _m != _h:
-                _parked.append('%s at %s, origin/main %s' % (_p, _h, _m))
+        _o = _others[0]
+        _h2 = _head(_o)
         print('GATE clones: this repo HEAD %s, %s HEAD %s' % (_h1, _o, _h2))
-        if _parked:
-            print('GATE warning a --other comparison is only a repo fact when both clones are at main: %s'
-                  % '; '.join(_parked))
+
     now, _ = load_rows(repo)
     was, _ = load_rows(repo, ref)
     c_now, c_was = closed_set(repo, now, mp, counts), closed_set(repo, was, mp, counts)
     rc = 0
     lost = sorted(c_was - c_now)
+    if lost and _parked:
+        print('GATE cannot judge the closed count: this tree is not at %s (%s), so a part it lacks may be '
+              'the base\'s rather than a drop' % (ref, '; '.join(_parked)))
+        lost = []
     if lost:
         print('GATE FAIL closed count dropped: %d -> %d, parts lost %s' % (len(c_was), len(c_now), lost))
         rc = 2
     else:
         print('GATE ok closed count %d -> %d' % (len(c_was), len(c_now)))
     # a closed count that differs between the two clones is not a count, it is a bug report
-    if '--other' in sys.argv:
+    if '--other' in sys.argv and _parked:
+        print('GATE cannot compare clones: %s' % '; '.join(_parked))
+    elif '--other' in sys.argv:
         other = sys.argv[sys.argv.index('--other') + 1]
         try:
             o_counts = load_counts(other)
@@ -375,7 +385,7 @@ def gate(repo):
     def checkable(ed):
         # a [64] block cannot be checked in the 128k clone unless the 64k clone is given: hashing the
         # 128k file of that name and calling it a mismatch is the edition-scoping defect again
-        return (other is not None) or (clone_ed is None) or (ed == clone_ed)
+        return (other is not None) or (clone_ed is not None and ed == clone_ed)
     import hashlib
     for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
         d = json.load(open(tbl))
@@ -525,6 +535,7 @@ def gate(repo):
               % (n_ni, ni_tot['128'], ni_tot['64']))
         for line in ni_lines:
             print(line)
+        rc = rc or 18
     if n_h or n_s:
         print('GATE FAIL exit 13: %d row-edition(s) carry a positive verdict with no per-row count, '
               '%d carry a verdict stamped from an edition block (row-editions, both editions):' % (n_h, n_s))
@@ -565,9 +576,10 @@ def gate(repo):
           'count under a verdict that asserts nothing (unexamined)'
           % (sum(no_n.values()), no_n['128'], no_n['64'], sum(no_n_unexam.values())))
     if sum(no_n.values()) != n_h:
-        print('GATE FAIL exit 13: %d stamp-with-no-count row-edition(s) are not in the hollow class'
+        print('GATE FAIL internal: %d stamp-with-no-count row-edition(s) are not in the hollow class - the '
+              'gate disagrees with itself; this is not a fact about the tree'
               % (sum(no_n.values()) - n_h))
-        rc = rc or 13
+        rc = rc or 22
     both, mixed = key_defects(repo)
     if both or mixed:
         print('GATE FAIL exit 14: %d row(s) carry both read keys and %d table(s) mix them '
@@ -602,7 +614,9 @@ def gate(repo):
                 row_keys['read'] += 1
             else:
                 row_keys['none'] += 1
-        if top and (row_keys['read_counts'] or row_keys['read']):
+        if top and not isinstance(d.get(top), dict):
+            key_split.append((name, top, 'list-form header', dict(row_keys)))
+        elif top and (row_keys['read_counts'] or row_keys['read']):
             main_key = 'read_counts' if row_keys['read_counts'] >= row_keys['read'] else 'read'
             if top != main_key:
                 key_split.append((name, top, main_key, dict(row_keys)))
@@ -612,8 +626,13 @@ def gate(repo):
               'done once with spanwrite read, because its header() reads a top-level "read" and a late '
               'rename could drop the 128k header:' % (len(key_split), len(key_split)))
         for name, top, main_key, rk in key_split[:40]:
-            print('   %-26s top %s, rows %s (%s)' % (name, top, main_key,
-                  ', '.join('%d %s' % (v, k) for k, v in sorted(rk.items()) if k != 'none')))
+            if main_key == 'list-form header':
+                print('   %-26s top %s is a LIST of edition blocks, so a writer reading it gets a list; '
+                      'the rows use a dict (%s)'
+                      % (name, top, ', '.join('%d %s' % (v, k) for k, v in sorted(rk.items()) if k != 'none')))
+            else:
+                print('   %-26s top %s, rows %s (%s)' % (name, top, main_key,
+                      ', '.join('%d %s' % (v, k) for k, v in sorted(rk.items()) if k != 'none')))
         rc = rc or 19
         _nokey = len([1 for t in glob.glob(os.path.join(repo, 'work', 'spans_*.json'))
                       if 'read_counts' not in json.load(open(t)) and 'read' not in json.load(open(t))])
@@ -628,6 +647,7 @@ def gate(repo):
     # flag (clean + cleared) - so a header is judged against both and fails only when it matches neither.
     hdr_conv = collections.Counter()
     hdr_bad = []
+    hdr_unverifiable = []
     for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
         d = json.load(open(tbl))
         name = os.path.basename(tbl)
@@ -644,6 +664,9 @@ def gate(repo):
                         h = v2
                         break
             if not h:
+                _lf = [d.get(k) for k in ('read_%s' % ed, 'read_counts', 'read')]
+                if any(isinstance(x, list) for x in _lf):
+                    hdr_unverifiable.append((name, ed, 'list-form header'))
                 continue
             vs = []
             for r in rows:
@@ -679,6 +702,9 @@ def gate(repo):
             else:
                 if ce is not None:
                     hdr_conv['clean+cleared' if (ce == cc and cc != cl) else 'clean-only'] += 1
+    if hdr_unverifiable:
+        print('GATE %d header slot(s) could not be verified at all: %s'
+              % (len(hdr_unverifiable), ', '.join('%s [%s] %s' % x for x in hdr_unverifiable[:6])))
     if hdr_bad:
         print('GATE FAIL exit 12: %d stored header count(s) do not match the rows (a header that carries '
               'its own verdict breakdown is compared verdict by verdict; otherwise clean-only or '
@@ -688,7 +714,7 @@ def gate(repo):
                   % (t, ed, fld, stored, got, alt))
         rc = rc or 12
     else:
-        print('GATE ok every stored header count is reproducible from its rows '
+        print('GATE ok every stored header count that exists is reproducible from its rows '
               '(%d headers use clean-only, %d use clean+cleared)' % (hdr_conv['clean-only'], hdr_conv['clean+cleared']))
     # a block that records the other edition's bitrate is a contradiction on its face: the copied-block
     # fault wrote the 128k measurement into the 64 block, and no audio is needed to see it
@@ -740,9 +766,12 @@ def gate(repo):
         for k, ed, v, w in contra[:20]:
             print('   %s [%s] verdict %s beside %s' % (k, ed, v, w))
         rc = rc or 9
-    if not bad_audio and not no_owner:
+    if not bad_audio and not no_owner and (note_files - len(note_unverified)):
         print('GATE ok every re-encode note matches the file in the edition own clone (%d note(s) checked)'
               % (note_files - len(note_unverified)))
+    elif not bad_audio and note_unverified:
+        print('GATE nothing checked against a re-encode note: all %d note(s) name an edition this clone does '
+              'not hold, so this line is silent, not green' % len(note_unverified))
     if no_owner:
         print('GATE ok %d block(s) carry a re-encode note and no such file exists in either clone (%s)'
               % (len(no_owner), ', '.join('%s [%s]' % (k, ed) for k, ed in no_owner[:6])))
@@ -758,7 +787,7 @@ def gate(repo):
     if note_no_owner:
         print('GATE ok %d file(s) named by a re-encode note exist in neither clone (%s)'
               % (len(note_no_owner), ', '.join('%s [%s]' % (k, ed) for k, ed in note_no_owner[:6])))
-    if note_files and not bad_audio:
+    if note_files - len(note_no_owner) - len(note_unverified) and not bad_audio:
         print('GATE ok every file named by a table re-encode note probes at the bitrate of the edition it names '
               '(%d file(s) checked, %d not checkable here)'
               % (note_files - len(note_no_owner) - len(note_unverified), len(note_unverified)))
@@ -809,7 +838,7 @@ def gate(repo):
               % len(aud_bad))
         for k, got, want, src in aud_bad[:20]:
             print('   %s lasts %.3f s, %s spans %.3f s' % (k, got, src, want))
-        rc = rc or 16
+        rc = rc or 17
     if aud_absent:
         print('GATE cannot check %d changed audio file(s): not present in this clone (%s)'
               % (len(aud_absent), ', '.join(aud_absent[:6])))
@@ -859,7 +888,7 @@ def gate(repo):
             print('   %03d%03d appears in %s' % (k[0], k[1], ', '.join(v)))
         for k in miss[:20]:
             print('   %s appears in no table' % k)
-        rc = rc or 17
+        rc = rc or 16
     else:
         print('GATE ok every ayah appears exactly once across every table, and no pair appears twice')
 
@@ -940,11 +969,12 @@ def gate(repo):
                     cnt = b.get('n') if b.get('n') is not None else b.get('heard_words')
                     if isinstance(cnt, int) and cnt <= ref_n - 3:
                         short.append((name, f, ed, cnt, ref_n))
-        print('GATE short counts: %d row-edition(s) with a positive verdict and a count at least 3 below '
+        print('GATE FAIL exit 20: %d row-edition(s) with a positive verdict and a count at least 3 below '
               'the ayah token count (the excerpt-count shape wD found - the excerpt field is not in the '
               'tree, so this is the shape, not the field)' % len(short))
         for x in short[:12]:
             print('   %-24s %s [%s] counts %d, the ayah has %d' % x)
+        rc = rc or 20
     # order decides and score only confirms: a matcher that resolves by best score can take a later
     # occurrence of a repeated ayah and jump. This screen reads start_s within one master; it cannot catch
     # a jump whose cuts were re-timed afterwards, which is why it is a screen and not a proof.
@@ -963,10 +993,12 @@ def gate(repo):
                 elif r['start_s'] - prev['end_s'] > 0.5:
                     gaps.append((name, prev['file'], r['file'], round(r['start_s'] - prev['end_s'], 3)))
             prev = r
-    print('GATE monotonicity: %d reset(s) and %d gap(s) over 0.5 s inside one master%s. A screen only: a '
+    print('GATE FAIL exit 21: %d reset(s) and %d gap(s) over 0.5 s inside one master%s. A screen only: a '
           'jump whose cuts were re-timed after the matcher moved does not show here'
           % (len(resets), len(gaps),
              (' (%s)' % '; '.join('%s %s->%s' % x for x in resets[:8])) if resets else ''))
+    if resets or gaps:
+        rc = rc or 21
 
     # a table write that drops a read block the ref already had is the hand-written-table hazard:
     # it nulls the other edition or wipes a decision, and no verdict "changed" so the checks above miss it
