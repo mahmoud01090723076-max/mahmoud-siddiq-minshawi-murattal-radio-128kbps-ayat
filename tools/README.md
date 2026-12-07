@@ -611,3 +611,58 @@ direct read of that file. The instrument describes; the reader decides.
 A read that compares only the first and last two tokens and has no last-speech-end check
 does not show a repeat after the ayah's end that the ASR skipped. Say so in the span note
 rather than leaving the limit implicit.
+
+## A phrase twice in a file: the reciter, or a pasted block
+
+A phrase that appears twice in one delivered file is either the reciter repeating himself or
+a block pasted twice by the pipeline. Until now the difference was an assertion by the cutter.
+It is a number: cross-correlate the two occurrences.
+
+- Reciter's repeat: 005016 has ويخرجهم من الظلمات إلى النور at 8.70-13.78 and again at
+  17.64-22.30, correlation 0.0998, lengths differing by 0.42 s. 005095 has يحكم به ذوا عدل
+  منكم at 25.60-30.98 and again at 32.38-36.16, correlation 0.1061, lengths differing by
+  0.32 s. Two performances, not one stretch pasted twice.
+- Duplicated block: the same samples at the same length, so the correlation is near 1.0 and
+  the lengths match to the sample.
+
+So the test is two-sided and both sides are measurable: near 1.0 at identical length is a
+pipeline fault and the file is rejected; near 0.1 at a length difference of a few tenths is
+the reciter and the file keeps the repeat as broadcast. The pipeline cannot duplicate a block
+in the first place, but the test does not rest on that: it measures the audio.
+
+A repeat also breaks the read, which is why it cannot be left as a content note. 005016's
+whole-file read looped on its own repeat and stopped 6.5 s before the ayah's last word. A
+reader that treats a short transcript as "the file is short" will call that file clean.
+
+## Reads are windowed by default
+
+Reads are windowed with overlap by default, and the transcript that gets counted is the
+merged one. The whole-file single-pass read stays as the fast first pass, and any file it
+reports as short gets the windowed read as a matter of course rather than as an
+investigation. The whole-file count is kept in the record beside the windowed one so the
+difference stays visible (`first_pass_words` against `windowed_words` in readcheck output).
+
+Cause, as recorded: a whole-file single-pass decode can collapse silently on a short file.
+029029 read 9 of 23 words whole-file against 22 of 23 windowed; 029039 read 3 of 13 against
+13 of 13; a 22 s file read nothing at all. The counts stay exactly as they are; what changes
+is that the count is now taken from windows of 5 s with 1 s of overlap, so no single decode
+sees more than 5 s and cannot collapse that way.
+
+Measured limit, on three files from the delivered set, whole against windowed (5 s / 1 s):
+029029 23 against 29, 029039 13 against 20, 091010 4 against 5. Windowing adds words, and
+some of what it adds is fragment noise on the overlap seam ("الرقم تون الرجال" for "الرجال"),
+so a windowed read is noisier than a whole-file read of a file that did not collapse. The
+count tolerance absorbs it for a long ayah and does not for a one-word one. If the census
+rate (31 hits per 424 reads before the switch) does not fall materially, the cause is wrong
+and the switch is to be revisited rather than kept.
+
+## The longest-pause rule, as measured on part 34
+
+Inside the gap between two consecutive segments the boundary is the longest measured quiet
+run in that gap. The text score ranks segments; it does not choose the point within a gap.
+The term is off by default and runs behind `--prefer-longest-pause`.
+
+Measured on part 34 (109 rows, 0 split edges, edge_bad 3) with and without the flag: 0
+boundaries moved. The rule is therefore not a re-cut of anything already merged; it can only
+change a cut where the text score and the longest quiet run disagree inside one gap, and part
+34 has no such gap.
