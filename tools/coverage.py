@@ -1328,10 +1328,47 @@ def gate(repo):
             if not _re3.search(r'\.transcribe\s*\(', line):
                 continue
             m = _re3.search(r'vad_filter\s*=\s*(True|False)', line)
-            calls.append((os.path.basename(f), i, m.group(1) if m else 'not passed (library default)'))
+            mc = _re3.search(r'condition_on_previous_text\s*=\s*(True|False)', line)
+            calls.append((os.path.basename(f), i, m.group(1) if m else 'not passed (library default)',
+                          mc.group(1) if mc else 'not passed (library default True)'))
     if calls:
         vals = {c[2] for c in calls}
-        print('GATE transcribe call sites: %s' % '; '.join('%s:%d %s' % c for c in calls))
+        print('GATE transcribe call sites: %s' % '; '.join('%s:%d %s' % (c[0], c[1], c[2]) for c in calls))
+        # condition_on_previous_text decides whether a read LOOPS: it is what produced a repetition loop on
+        # one of S2's files, where the read repeated an ayah's opening clause and never reached the last word.
+        # Two reads of the same audio both labelled the same instrument, one on True and one on False, are not
+        # the same instrument. Every call site is printed with it, and the rows are counted for whether their
+        # instrument string names it at all - a row that does not is could-not-check on the loop question.
+        copts = {c[3] for c in calls}
+        print('GATE condition_on_previous_text at call sites: %s'
+              % '; '.join('%s:%d %s' % (c[0], c[1], c[3]) for c in calls))
+        named = 0
+        unnamed = 0
+        for _t in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+            _d = json.load(open(_t))
+            if _d.get('retired'):
+                continue
+            for _r in _d.get('files') or []:
+                for _e in ('128', '64'):
+                    _b = ((_r.get('read_counts') or {}).get(_e) or (_r.get('read') or {}).get(_e) or {})
+                    _i = str(_b.get('instrument') or '')
+                    if not _i:
+                        continue
+                    if 'condition_on_previous_text' in _i:
+                        named += 1
+                    else:
+                        unnamed += 1
+        if len(copts) > 1:
+            print('GATE FAIL exit 36: the tree transcribes with %d different condition_on_previous_text settings: '
+                  '%s. A read that loops and a read that does not are not the same instrument, and a row '
+                  'labelled whole_file_asr cannot tell them apart' % (len(copts), ' / '.join(sorted(copts))))
+            rc = rc or 36
+        else:
+            print('GATE ok exit 36: every transcribe call site passes the same condition_on_previous_text (%s)'
+                  % list(copts)[0])
+        print('GATE exit 36 could-not-check: %d row-edition(s) name condition_on_previous_text in their instrument '
+              'and %d do not, so on those the loop question is unrecorded - could-not-check, not a pass'
+              % (named, unnamed))
         if len(vals) > 1:
             print('GATE FAIL exit 23: the tree transcribes with %d different vad_filter settings: %s. Two '
                   'readers that disagree produce reads that are not comparable, and no other line here '
