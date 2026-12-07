@@ -694,3 +694,20 @@ and basmala in the first, so file count equals ayah count). Run over both editio
 073 at 19 of 20, and 002 at 71 of 286 because only part 1 is merged. Every other merged surah
 agreed with the canon. The check cannot agree with a wrong header, which is the whole point of
 it, and it costs one table.
+
+## Three failure modes of a single whole-file decode
+
+The fleet now has a live case of each, and they need three different detectors:
+
+- It collapses and under-reports. 029039 read 3 of 13 words whole-file against 13 of 13
+  windowed; 029029 read 9 of 23. Caught by the count below -2 against the ayah.
+- It loops and over-reports. 022054: 30.27 s of audio, last speech at 29.13 s, 39 tokens
+  against 21 expected, last_word_end 51.0 s, tail_gap -21.87 s. 039071 looped on a phrase.
+  Caught by the count above +4, and by a tail test that is two-sided: the coverage test used
+  to be `last_speech - last_word_end <= 1.5`, which passes an overrun. It is now the absolute
+  difference, and the next largest negative tail gap across 79 files is -0.11 s, so that side
+  has the same clean shoulder as the count side.
+- It duplicates a phrase that appears once. 074031, verified against the envelope: no hole at
+  the repeated position and a longest quiet run of 2.92 s. Neither count trip sees this one -
+  the count can land inside tolerance - and only a windowed read plus an envelope check does.
+  That is why the windowed read is the default and the whole-file pass is the fast first pass.

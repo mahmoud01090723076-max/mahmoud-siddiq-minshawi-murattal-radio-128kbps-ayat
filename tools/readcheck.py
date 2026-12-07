@@ -75,7 +75,7 @@ def transcribe_windowed(model, path, t0=0.0, t1=None, win=WIN_SHORT, ov=OVERLAP_
         t = e - ov if e < end else end
     return toks, last_end, ' '.join(txts)
 
-def read_file(model, path, tol=None, windowed=True):
+def read_file(model, path, tol=None, windowed=True, expected=None, over=5):
     """Whole-file decode first as the fast pass, then a windowed read as a matter of course.
 
     The counted transcript is the windowed one. A whole-file decode can collapse silently on a
@@ -96,8 +96,14 @@ def read_file(model, path, tol=None, windowed=True):
         toks, last_end, txt = wtoks, wend, wtxt
         out.update({'tokens': toks, 'text': txt[:300], 'last_word_end': round(last_end, 3),
                     'tail_gap': round(ls - last_end, 3)})
-    if ls - last_end <= (tol if tol is not None else TAIL_TOL):
+    t = tol if tol is not None else TAIL_TOL
+    # two-sided: a transcript that stops short and one that runs past the audio are both unread.
+    # 022054 read 39 tokens against 21 expected with last_word_end 51.0 s on 30.27 s of audio and
+    # a tail_gap of -21.87 s, and the one-sided test called it covered.
+    out['tail_abs'] = round(abs(ls - last_end), 3)
+    if abs(ls - last_end) <= t and (expected is None or len(toks) - expected <= over):
         return out
+    out['trip'] = ('count' if expected is not None and len(toks) - expected > over else 'tail')
     # still short after the windowed read: read again in wider overlapping windows to the end
     out['chunked'] = True
     chunk_toks, t0 = [], 0.0
@@ -106,7 +112,7 @@ def read_file(model, path, tol=None, windowed=True):
         ct, ce, _ = transcribe(model, path, t0, t1)
         chunk_toks += ct
         out['chunks'] += 1
-        if ce >= ls - (tol if tol is not None else TAIL_TOL):
+        if abs(ce - ls) <= t:
             break
         t0 = max(t1 - OVERLAP, t0 + 1.0)
     out['chunked_tokens'] = chunk_toks
@@ -120,6 +126,8 @@ def main():
     ap.add_argument('--dir')
     ap.add_argument('--model', default='small')
     ap.add_argument('--out')
+    ap.add_argument('--expect', type=int, default=None,
+                    help='canonical token count for this ayah: more than +5 over it is unread')
     ap.add_argument('--tail-tol', type=float, default=None,
                     help='force the chunking path: treat any transcript that stops this far before '
                          'the end as early, for testing the reader itself')
@@ -133,7 +141,7 @@ def main():
         print('nothing to read'); return 2
     import asrblock as AB
     model = AB.ASR(a.model).m
-    rows = [read_file(model, p, a.tail_tol) for p in paths]
+    rows = [read_file(model, p, a.tail_tol, expected=a.expect) for p in paths]
     bad = [r for r in rows if r['chunked']]
     changed = [r for r in rows if r.get('verdict_changed')]
     print(f'read {len(rows)} file(s); {len(bad)} needed chunking, {len(changed)} changed verdict when chunked')
