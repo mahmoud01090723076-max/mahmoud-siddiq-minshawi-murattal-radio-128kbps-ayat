@@ -4078,9 +4078,44 @@ WHY_THE_CHECKS_ARE_WORTH_HAVING = (
     'asking what its number is made of.')
 
 
+PLACEMENT_RULE = (
+    'HOW A BOUNDARY IS PLACED (ruled by the owner, and it replaces the segment edge as a placement input entirely).\n'
+    '\n'
+    'A speech segment runs from the end of the previous silence to the start of the next one, so its end is not the\n'
+    "last word's end. Cutting 0.32 to 0.88 s before the segment ends is not necessarily cutting before the word ends;\n"
+    "it may be cutting at the word edge and letting the segment run on into the next ayah's first word. That is why a\n"
+    'segment end cannot decide a boundary, and why a row placed that way is a fault in the record and not a\n'
+    'measurement.\n'
+    '\n'
+    'The boundary between ayah n and ayah n+1 is decided between the last heard word of ayah n and the first heard\n'
+    'word of ayah n+1, using word-level timestamps from the read. Three outcomes, each named, and no fourth route:\n'
+    '\n'
+    "  a silence run separates them at the build's ladder -> cut at that run's midpoint, cut_kind\n"
+    '    silence_run_in_token where the run is inside a token and silence_between_words otherwise,\n'
+    '    placed_by derived, with the run recorded\n'
+    '  they touch, prev word end equal to next word start within the seam tolerance -> cut at that shared point,\n'
+    '    cut_kind contiguous_join, seam 0 samples, placed_by derived\n'
+    '  a gap with no silence and no contiguity -> cut at the gap midpoint, with the gap recorded as measured,\n'
+    '    and the row says which of the three it is\n'
+    '\n'
+    'Not the segment end, not the second decode edge, not the class name.\n'
+    '\n'
+    'A row with no bounds row behind it and no placed_by is unbacked: its cut_kind is null and it sits on the work\n'
+    'queue as unbacked. The missing bounds row is not manufactured to stand behind it; if the record itself carries\n'
+    'the rule instance, that instance is named instead.\n'
+    '\n'
+    'A measured row is measured and not derived, but the same word-level derivation runs first for it, because "no\n'
+    'pause at any step" is a claim about the segment and the question is about the words.\n'
+    '\n'
+    'The general form, because it will recur in every reciter after this one: a segment edge is never a placement\n'
+    'input.')
+
+
 def print_codes():
     for c in sorted(CODES):
         print(str(c).ljust(4) + _code_class(c).ljust(16) + CODES[c])
+    print()
+    print(PLACEMENT_RULE)
     print()
     print(WHY_THE_CHECKS_ARE_WORTH_HAVING)
     return 0
