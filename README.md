@@ -1390,3 +1390,19 @@ Read this before writing a table.
     The queue follows from this: the twelve stub stamps go in front of the exit 20 rows. A short count is a question,
     and a stamp from a stand-in reader is an answer that cannot be trusted, so the stubs are cleared first and the
     disposition count for exit 20 does not move until they are.
+
+161. THE PROOF OF 160 IS THE DAY THE CHECK FIRED. (exit 11's first real catch, one minute after it went in.) The
+    edition-parity check compares content, not commits, because the two editions are two histories that can never
+    share a sha. Within a minute of it landing, work/exit20_population.json was pushed to the 128k repo only, and
+    the check failed on it: one file exists in one edition and not the other. That is the argument for 160 written
+    by the tree instead of by me. A gate that has never been seen to fail is a claim; this one failed on a real
+    divergence the same morning it was built, which is the only kind of green worth trusting afterwards.
+
+162. A TOTAL NOBODY CAN RE-DERIVE IS NOT A NUMBER. (the exit 20 population, 110 against 108.) work/exit20_population.json
+    is now one row per line, sorted by deficit, each line carrying the row key, the count, the ayah token count and
+    the deficit, with the histogram in the header. tools/exit20diff.py compares any reproduction against it in one
+    command: it groups by deficit, prints a cell table, and names the rows inside the cells that disagree. That is
+    how a disagreement of 3 in 110 becomes four deficit cells and then four rows instead of a hundred and ten. The
+    same lesson in a smaller place: 13abc3e's commit message said 107 because it was written before the 009 merge
+    added 009117, which is deficit 5, while the file and the gate both said 108. A total quoted in a commit message
+    is a total nobody re-derives, so the number belongs in the file that carries the rows.
