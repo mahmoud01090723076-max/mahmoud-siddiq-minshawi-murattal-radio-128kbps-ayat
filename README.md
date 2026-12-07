@@ -1742,3 +1742,47 @@ Read this before writing a table.
     reference in ordinary tokenisation (علي against عليا, يتامن نسا against يتامي النسا). A read relabelled to the
     reference stops being evidence of what the audio says. Result on branch wB-dupfix-188: 34 row-editions, 10 merges,
     16 relabels, 16 deletions, cuts moved 0 across 660 rows, boundary re-alignments 3 per repo.
+189. THE TAIL TEST IS POSITION AND IDENTITY, AND IDENTITY NEEDS A NAMED LADDER. (wH, from the 19 exit-20 re-reads,
+    2026-12-08.) A read that reaches the end of the file by repeating itself passes a position test. 024003 read 21
+    tokens against 18 and finished on its own last word, 007092 16 against 13, 013028 13 against 11, and the
+    whole-file pass and the 30 s windowed pass agreed with each other on all three because they collapse the same way
+    (rule 165) - so the agreement of two long passes is not evidence about the audio, and position alone closes rows
+    that are not closed. Coverage of a tail is two things: the ayah's last word heard in the tail region, AND the
+    tokens heard being the ayah's own words in order. The second test needs the ladder written into it or it
+    over-reports: exact Uthmani equality flagged 83 of 189 rows at 128k and 39 of 86 at 64k on the edge pass, and the
+    same 641 row-editions passed identity once the ladder was applied. The ladder is: drop a leading ال; drop a final
+    ا/ه/ي on a word over three letters; allow one substitution on a word of four letters or more; or a sequence ratio
+    of 0.7. What identity still cannot see is a reader that stretches one token across a dropped run, which is the
+    hole screen's blind spot (rule 174), so a row closed under the ladder is closed on the read and says nothing about
+    the audio.
+
+190. THE HOLE SCREEN IS A RE-READ TRIGGER FIRST AND AN AUDIO VERDICT ONLY ON THE PUBLISHED FILE'S OWN ENVELOPE. (wH,
+    the same 19 rows, 2026-12-08.) A stretched token covers a dropped run, so zero holes is not a complete read.
+    work/find_holes.py subtracts the union of heard-word intervals from every speech segment of 2 s or more and
+    reports any leftover of 2 s or more; a reader that stretches one token across a dropped phrase leaves no leftover,
+    and the screen sees coverage where the audio has none. The instrument that closes a row is therefore the tiled
+    read - 4 s windows, 1 s overlap, merged by time, every reference token accounted for in order under the ladder in
+    rule 173 - and the hole screen says whether to re-read, not whether the file is wrong. On the 19 rows the tiling
+    closed 11 and left 8 short, which is 6 distinct files: 007092 and 013028 are short in both editions. Of those 6,
+    four are read-side with no hole at all (004023, 007092, 013028, 031025) and two are audio defects measured on the
+    published file: 024021 at 128k carries voiced stretches with no heard word at 21.02-24.00 and 42.44-45.00 s, and
+    033013 in both editions carries 1.25 s of digital silence at 31.25-32.50 s followed by steady non-speech to
+    35.00 s with the word ان absent. 059002, which an envelope-only screen had carried as 7 holes and 11.08 s,
+    closed on the tiled read and is not a defect: the envelope had counted the reader's own stretched tokens as
+    missing audio.
+
+191. A NOTE-ONLY CHANGE IS PROVED BY PARSING BOTH COPIES, NOT BY A LINE DIFF. (owner's standard, set 2026-12-08 on
+    wH's eight hole-screen notes.) The write starts from the clone's origin/main copy of the table and adds one
+    top-level key; the proof is that parsing main's copy and parsing the branch copy minus that key gives equal
+    objects, asserted for every table in the commit. A line diff cannot carry that: an added key changes the
+    indentation of everything after it and a comma can read as a deletion (the c6985f92 rewrite that nulled 380 rows).
+    The same proof is what lets a note ride a branch without a row being re-graded.
+
+192. THE PUSH TEST IS A SUBSET OF MAIN'S GATE CODES, NOT A GREEN GATE. (owner's correction, 2026-12-08, replacing the
+    earlier "the gate's exit code is the condition of the push".) That rule was written when main was green. Main is
+    not green and has not been for a while - 24 deficit units, 573 clearances resting on an assertion, 688 rows
+    positive on a count below the ayah, 308 rows naming an unknown read method - so under the rule as written nothing
+    could move again until the whole backlog cleared, which is a stop, not a gate. The test is now: run the gate on
+    the branch and on main, both editions, collect the code sets, and push when the branch's set is a subset of
+    main's. A new code, or a number moved in the wrong direction, stops the push. The gate's job is to stop the tree
+    getting worse; it is not a claim that the tree is already right.

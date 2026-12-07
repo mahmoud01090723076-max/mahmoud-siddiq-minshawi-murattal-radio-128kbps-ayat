@@ -71,6 +71,25 @@ import json, os, sys, argparse, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import segblocks, asrblock, joincut, fetchpart, cut_surah as CS
 
+# A BOUNDARY THAT CANNOT SAY HOW IT WAS PRODUCED CANNOT BE AUDITED. Every cut is either the
+# midpoint of a measured quiet run or, where the gap holds no run, the caller's fallback - and
+# until this record existed the tables stored the time and nothing about which of the two it was,
+# so "did the threshold misfire here" was unanswerable from the build's own records. The recording
+# never changes the result: pick_boundary returns exactly what joincut.pick returned.
+PROV = []
+
+
+def pick_boundary(part, hint, gap):
+    pr = joincut.pick(part, hint, gap=gap)
+    if pr:
+        PROV.append({'path': 'run_midpoint', 'hint': round(hint, 3), 'mid': pr['mid'],
+                     'run': [pr['start'], pr['end']], 'run_len': round(pr['dur'], 3),
+                     'run_mean_db': round(pr['mean'], 1), 'n_candidates': pr.get('n_candidates')})
+    else:
+        PROV.append({'path': 'no_quiet_run', 'hint': round(hint, 3), 'gap': [gap[0], gap[1]]})
+    return pr
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 MAP = json.load(open(os.path.join(HERE, 'map.json')))
 
@@ -457,7 +476,7 @@ def main():
         ends_part = blks[-1][1] >= t1 - 1.0
         if is_closing(toks[-1], dur_last, pause, ends_part):
             g = (blks[-2][1], blks[-1][0])
-            pr = joincut.pick(a.part, (g[0] + g[1]) / 2, gap=g)
+            pr = pick_boundary(a.part, (g[0] + g[1]) / 2, g)
             if pr:
                 tail = pr['mid']
                 closing_dropped = True
@@ -827,7 +846,10 @@ def main():
     # the two blocks leave, so a cut can never land inside speech.
     if start:
         g = (prev_end, blks[0][0])
-        pr = joincut.pick(a.part, (g[0] + g[1]) / 2, gap=g)
+        pr = pick_boundary(a.part, (g[0] + g[1]) / 2, g)
+        if not pr:
+            PROV.append({'path': 't0_fallback', 'value': round(t0, 3),
+                         'why': 'the gap holds no quiet run, so the region start was used'})
         bounds = [pr['mid'] if pr else t0]
     elif opening_is_basmala and pin:
         # The basmala is pinned ahead of the region start, so the region's t0 is not this
@@ -835,7 +857,7 @@ def main():
         # at t0 put 2.09 s of 020's tail at the head of 021000 (wG, part 36) and the whole-file
         # read could not see it, because a stray opening still transcribes as the basmala.
         g = (blks[pin - 1][1], blks[pin][0])
-        pr = joincut.pick(a.part, (g[0] + g[1]) / 2, gap=g)
+        pr = pick_boundary(a.part, (g[0] + g[1]) / 2, g)
         if not pr:
             json.dump({'refused': 'no quiet run before the pinned basmala',
                        'block': blks[pin], 'gap': g},
@@ -856,7 +878,7 @@ def main():
                       open(os.path.join(a.out, 'refuse.json'), 'w'))
             print('REFUSE join indices crossed', segs[i][0], segs[i + 1][0], g)
             return 2
-        pr = joincut.pick(a.part, (g[0] + g[1]) / 2, gap=g)
+        pr = pick_boundary(a.part, (g[0] + g[1]) / 2, g)
         if not pr:
             json.dump({'refused': 'no quiet run at join', 'join': [segs[i][0], segs[i + 1][0]],
                        'gap': g}, open(os.path.join(a.out, 'refuse.json'), 'w'))
@@ -876,7 +898,7 @@ def main():
         last = groups[-1][1]
         if last + 1 < len(blks):
             g = (blks[last][1], blks[last + 1][0])
-            pr = joincut.pick(a.part, (g[0] + g[1]) / 2, gap=g)
+            pr = pick_boundary(a.part, (g[0] + g[1]) / 2, g)
             bounds.append(pr['mid'] if pr else t1)
         else:
             bounds.append(t1)
@@ -887,7 +909,7 @@ def main():
         bounds.append(t1)
     elif blks[-1][1] < t1 - 0.3:
         g = (blks[-1][1], t1)
-        pr = joincut.pick(a.part, (g[0] + g[1]) / 2, gap=g)
+        pr = pick_boundary(a.part, (g[0] + g[1]) / 2, g)
         bounds.append(pr['mid'] if pr else t1)
     else:
         bounds.append(t1)
@@ -901,6 +923,8 @@ def main():
         if name in start_at:
             was = bounds[i]
             bounds[i] = start_at[name]
+            PROV.append({'path': 'start_at_override', 'value': round(start_at[name], 3), 'was': round(was, 3),
+                         'why': 'a measured block end named on the command line, not a quiet-run midpoint'})
             print('  start-at %s: boundary %.3f -> %.3f (measured block end)'
                   % (name, was, start_at[name]))
 
@@ -1007,7 +1031,7 @@ def main():
            'catalogue_s': cat_s, 'master_measured_s': meas_s,
            'master_probed_s': round(dur, 2), 'master_tolerance_s': fetchpart.TOL,
            'grid_s': gap,
-           'note': 'boundaries are midpoints of measured quiet runs; gap_used_s is the quiet-run '
+           'boundary_provenance': PROV, 'note': 'boundaries are midpoints of measured quiet runs unless boundary_provenance says otherwise for that boundary; gap_used_s is the quiet-run '
                    'width the block splitter needed (0.8 is the default, below that the part was '
                    'split at shorter pauses)', 'dropped_opening_blocks': accepted['dropped'], 'edge_bad_count': len(edge_bad), 'edge_bad': edge_bad, 'short_ayah_ends': short_ends, 'head_scan': head_scan, 'split_edges': edges, 'clearances_applied': clr_applied, 'clearance_source': (clr_doc or {}).get('source') if isinstance(clr_doc, dict) else None, 'coverage_cleared': cov_clear, 'files': rows}
     json.dump(doc, open(os.path.join(a.out, f'spans_part{a.part_index:02d}.json'), 'w'),

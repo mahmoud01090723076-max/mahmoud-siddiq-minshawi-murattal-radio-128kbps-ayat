@@ -3667,5 +3667,6 @@
    "chunked": 0,
    "_derived": "recomputed from the rows by tools/spanwrite.py"
   }
- }
+ },
+ "hole_screen_note": "a stretched token covers a dropped run, so zero holes is not a complete read. work/find_holes.py (midpoint rule: a heard word counts only when its midpoint lies inside the segment, no tolerance) subtracts the union of heard-word intervals from every speech segment of 2 s or more and reports any leftover of 2 s or more. A reader that stretches one token across a dropped phrase leaves no leftover, so the screen sees coverage where the audio has none; it is a re-read trigger first, and an audio verdict only when the hole survives in the published file's own envelope. What closes a row is the tiled read: 4 s windows with 1 s overlap, merged by time, every reference token accounted for in order against tools/text_tokens.json under the named identity ladder (drop a leading ال, drop a final ا/ه/ي on words over three letters, allow one substitution on words of four or more, or ratio 0.7). On the 19 exit-20 rows that tiling closed 11 and left 8 short; of the 7 distinct files behind those 8, two are audio defects on the published file's own envelope - 024021 at 128k (holes 21.02-24.00 and 42.44-45.00 s) and 033013 in both editions (1.25 s of digital silence at 31.25-32.50 s and steady non-speech to 35.00 s, with the word ان absent) - and the rest are read-side."
 }
