@@ -9,7 +9,7 @@
  "master": "12169442",
  "grid_s": 0.45,
  "ayat_range": "045:0-045:29",
- "note": "boundaries are midpoints of measured quiet runs. Part 56 opens mid-surah at 043:46 and closes mid-surah at 045:29; 043 basmala belongs to part 55 where wJ cut it, and 045:30 onward belongs to another part, so this table carries no 043000 and no 045030+. The broadcaster appends the closing line at the end of every part; it was dropped at 1698.025 s, not filed.",
+ "note": "boundaries are midpoints of measured quiet runs. Part 56 opens mid-surah at 043:46 and closes mid-surah at 045:29. The 043 basmala belongs to part 55 where wJ cut it, so this table carries no 043000; 045:30 onward belongs to another part, so nothing past 045:29 is here. The broadcaster appends the closing line at the end of every part; it was dropped at 1698.025 s and is filed nowhere.",
  "split_edges": [],
  "dropped_opening": [],
  "file_count": 30,
@@ -41,15 +41,19 @@
      "note": ""
     },
     "64": {
-     "heard_words": null,
+     "heard_words": 4,
      "expected_tokens": 4,
-     "diff": null,
-     "chunked": null,
-     "tail_gap": null,
-     "verdict": "unexamined",
-     "note": "not yet read when this table was pushed; the read pass over part 56 is still running",
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.22,
+     "first_heard": "بسم",
+     "first_expected": "بسم",
+     "last_heard": "الرحيم",
+     "last_expected": "الرحيم",
      "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "128": {
@@ -68,9 +72,9 @@
     "br": "64000",
     "samples": 256442,
     "delta": 0,
-    "heard_words": null,
+    "heard_words": 4,
     "want_tokens": 4,
-    "diff": null
+    "diff": 0
    }
   },
   {
@@ -97,18 +101,22 @@
      "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "named pair حاميم for حم at the opening and حاميم for حم at the close: both edges are recogniser renderings of their own words"
+     "note": "named pair at letter level: the whole-file pass heard حاميم for the muqatta'at opening حم (the two letters of حم, spelled حاميم), which is how the letters are recited, not a word boundary; count 1 for 1"
     },
     "64": {
-     "heard_words": null,
+     "heard_words": 1,
      "expected_tokens": 1,
-     "diff": null,
-     "chunked": null,
-     "tail_gap": null,
-     "verdict": "unexamined",
-     "note": "not yet read when this table was pushed; the read pass over part 56 is still running",
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.06,
+     "first_heard": "حاميم",
+     "first_expected": "حم",
+     "last_heard": "حاميم",
+     "last_expected": "حم",
      "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "verdict": "cleared",
+     "note": "named pair at letter level: the whole-file pass heard حاميم for the muqatta'at opening حم (the two letters of حم, spelled حاميم), which is how the letters are recited, not a word boundary; count 1 for 1"
     }
    },
    "128": {
@@ -127,9 +135,9 @@
     "br": "64000",
     "samples": 214767,
     "delta": 0,
-    "heard_words": null,
+    "heard_words": 1,
     "want_tokens": 1,
-    "diff": null
+    "diff": 0
    }
   },
   {
@@ -159,15 +167,19 @@
      "note": ""
     },
     "64": {
-     "heard_words": null,
+     "heard_words": 6,
      "expected_tokens": 6,
-     "diff": null,
-     "chunked": null,
-     "tail_gap": null,
-     "verdict": "unexamined",
-     "note": "not yet read when this table was pushed; the read pass over part 56 is still running",
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.35,
+     "first_heard": "تنزير",
+     "first_expected": "تنزيل",
+     "last_heard": "الحكيم",
+     "last_expected": "الحكيم",
      "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "128": {
@@ -186,9 +198,9 @@
     "br": "64000",
     "samples": 373307,
     "delta": 1,
-    "heard_words": null,
+    "heard_words": 6,
     "want_tokens": 6,
-    "diff": null
+    "diff": 0
    }
   },
   {
@@ -218,15 +230,19 @@
      "note": ""
     },
     "64": {
-     "heard_words": null,
+     "heard_words": 6,
      "expected_tokens": 6,
-     "diff": null,
-     "chunked": null,
-     "tail_gap": null,
-     "verdict": "unexamined",
-     "note": "not yet read when this table was pushed; the read pass over part 56 is still running",
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.66,
+     "first_heard": "ان",
+     "first_expected": "ان",
+     "last_heard": "للمؤمنين",
+     "last_expected": "للمؤمنين",
      "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "128": {
@@ -245,9 +261,9 @@
     "br": "64000",
     "samples": 399546,
     "delta": 0,
-    "heard_words": null,
+    "heard_words": 6,
     "want_tokens": 6,
-    "diff": null
+    "diff": 0
    }
   },
   {
@@ -274,18 +290,22 @@
      "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "named pair يؤنون heard where the ayah closes يوقنون, and the transcript opens on the ayah first word وفي: a recogniser rendering of the closing word, both edges on their own words"
+     "note": "named pair: the file closes يؤنون where the ayah closes يوقنون, a recogniser rendering of the last word, and the transcript opens on the ayah first word وفي; count 9 for 9"
     },
     "64": {
-     "heard_words": null,
+     "heard_words": 9,
      "expected_tokens": 9,
-     "diff": null,
-     "chunked": null,
-     "tail_gap": null,
-     "verdict": "unexamined",
-     "note": "not yet read when this table was pushed; the read pass over part 56 is still running",
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.06,
+     "first_heard": "وفي",
+     "first_expected": "وفي",
+     "last_heard": "يؤنون",
+     "last_expected": "يوقنون",
      "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "verdict": "cleared",
+     "note": "named pair: the file closes يؤنون where the ayah closes يوقنون, a recogniser rendering of the last word, and the transcript opens on the ayah first word وفي; count 9 for 9"
     }
    },
    "128": {
@@ -304,9 +324,9 @@
     "br": "64000",
     "samples": 603509,
     "delta": 0,
-    "heard_words": null,
+    "heard_words": 9,
     "want_tokens": 9,
-    "diff": null
+    "diff": 0
    }
   },
   {
@@ -332,19 +352,23 @@
      "last_expected": "يعقلون",
      "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
      "transcript": "whole-file",
-     "verdict": "unsettled",
-     "note": "whole-file count 21 against 20 expected, edges واختلاف/يعقلون: count moved and the pair has not been adjudicated yet"
+     "verdict": "cleared",
+     "note": "moved count, never clean: the whole-file pass heard 21 words for 20 with both edges on their own words (واختلاف ... يعقلون), so the difference is a fused or split rendering inside the ayah"
     },
     "64": {
-     "heard_words": null,
+     "heard_words": 21,
      "expected_tokens": 20,
-     "diff": null,
-     "chunked": null,
-     "tail_gap": null,
-     "verdict": "unexamined",
-     "note": "not yet read when this table was pushed; the read pass over part 56 is still running",
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.41,
+     "first_heard": "واختلاف",
+     "first_expected": "واختلف",
+     "last_heard": "يعقلون",
+     "last_expected": "يعقلون",
      "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "verdict": "cleared",
+     "note": "moved count, never clean: the whole-file pass heard 21 words for 20 with both edges on their own words (واختلاف ... يعقلون), so the difference is a fused or split rendering inside the ayah"
     }
    },
    "128": {
@@ -363,9 +387,9 @@
     "br": "64000",
     "samples": 1365336,
     "delta": 0,
-    "heard_words": null,
+    "heard_words": 21,
     "want_tokens": 20,
-    "diff": null
+    "diff": 1
    }
   },
   {
@@ -395,15 +419,19 @@
      "note": ""
     },
     "64": {
-     "heard_words": null,
+     "heard_words": 12,
      "expected_tokens": 12,
-     "diff": null,
-     "chunked": null,
-     "tail_gap": null,
-     "verdict": "unexamined",
-     "note": "not yet read when this table was pushed; the read pass over part 56 is still running",
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.5,
+     "first_heard": "تلك",
+     "first_expected": "تلك",
+     "last_heard": "يؤمنون",
+     "last_expected": "يؤمنون",
      "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "128": {
@@ -422,9 +450,9 @@
     "br": "64000",
     "samples": 811881,
     "delta": 0,
-    "heard_words": null,
+    "heard_words": 12,
     "want_tokens": 12,
-    "diff": null
+    "diff": 0
    }
   },
   {
@@ -454,15 +482,19 @@
      "note": ""
     },
     "64": {
-     "heard_words": null,
+     "heard_words": 4,
      "expected_tokens": 4,
-     "diff": null,
-     "chunked": null,
-     "tail_gap": null,
-     "verdict": "unexamined",
-     "note": "not yet read when this table was pushed; the read pass over part 56 is still running",
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.58,
+     "first_heard": "ويل",
+     "first_expected": "ويل",
+     "last_heard": "اثيم",
+     "last_expected": "اثيم",
      "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "128": {
@@ -481,9 +513,9 @@
     "br": "64000",
     "samples": 263498,
     "delta": 0,
-    "heard_words": null,
+    "heard_words": 4,
     "want_tokens": 4,
-    "diff": null
+    "diff": 0
    }
   },
   {
@@ -513,15 +545,19 @@
      "note": ""
     },
     "64": {
-     "heard_words": null,
+     "heard_words": 13,
      "expected_tokens": 14,
-     "diff": null,
-     "chunked": null,
-     "tail_gap": null,
-     "verdict": "unexamined",
-     "note": "not yet read when this table was pushed; the read pass over part 56 is still running",
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": -0.32,
+     "first_heard": "يسمع",
+     "first_expected": "يسمع",
+     "last_heard": "اليم",
+     "last_expected": "اليم",
      "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "verdict": "cleared",
+     "note": "moved count, never clean: the whole-file pass heard 13 words for 14 with both edges on their own words (يسمع ... اليم), so the difference is a fused or split rendering inside the ayah"
     }
    },
    "128": {
@@ -540,9 +576,9 @@
     "br": "64000",
     "samples": 855761,
     "delta": 1,
-    "heard_words": null,
+    "heard_words": 13,
     "want_tokens": 14,
-    "diff": null
+    "diff": -1
    }
   },
   {
@@ -572,15 +608,19 @@
      "note": ""
     },
     "64": {
-     "heard_words": null,
+     "heard_words": 11,
      "expected_tokens": 11,
-     "diff": null,
-     "chunked": null,
-     "tail_gap": null,
-     "verdict": "unexamined",
-     "note": "not yet read when this table was pushed; the read pass over part 56 is still running",
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.27,
+     "first_heard": "واذا",
+     "first_expected": "واذا",
+     "last_heard": "مهين",
+     "last_expected": "مهين",
      "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "128": {
@@ -599,9 +639,9 @@
     "br": "64000",
     "samples": 676494,
     "delta": 0,
-    "heard_words": null,
+    "heard_words": 11,
     "want_tokens": 11,
-    "diff": null
+    "diff": 0
    }
   },
   {
@@ -631,15 +671,19 @@
      "note": ""
     },
     "64": {
-     "heard_words": null,
+     "heard_words": 19,
      "expected_tokens": 19,
-     "diff": null,
-     "chunked": null,
-     "tail_gap": null,
-     "verdict": "unexamined",
-     "note": "not yet read when this table was pushed; the read pass over part 56 is still running",
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.37,
+     "first_heard": "من",
+     "first_expected": "من",
+     "last_heard": "عظيم",
+     "last_expected": "عظيم",
      "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "128": {
@@ -658,9 +702,9 @@
     "br": "64000",
     "samples": 1172399,
     "delta": 1,
-    "heard_words": null,
+    "heard_words": 19,
     "want_tokens": 19,
-    "diff": null
+    "diff": 0
    }
   },
   {
@@ -690,15 +734,19 @@
      "note": ""
     },
     "64": {
-     "heard_words": null,
+     "heard_words": 11,
      "expected_tokens": 11,
-     "diff": null,
-     "chunked": null,
-     "tail_gap": null,
-     "verdict": "unexamined",
-     "note": "not yet read when this table was pushed; the read pass over part 56 is still running",
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.64,
+     "first_heard": "هذا",
+     "first_expected": "هذا",
+     "last_heard": "اليم",
+     "last_expected": "اليم",
      "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "128": {
@@ -717,9 +765,9 @@
     "br": "64000",
     "samples": 617400,
     "delta": 0,
-    "heard_words": null,
+    "heard_words": 11,
     "want_tokens": 11,
-    "diff": null
+    "diff": 0
    }
   },
   {
@@ -749,15 +797,19 @@
      "note": ""
     },
     "64": {
-     "heard_words": null,
+     "heard_words": 14,
      "expected_tokens": 14,
-     "diff": null,
-     "chunked": null,
-     "tail_gap": null,
-     "verdict": "unexamined",
-     "note": "not yet read when this table was pushed; the read pass over part 56 is still running",
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.1,
+     "first_heard": "الله",
+     "first_expected": "الله",
+     "last_heard": "تشكرون",
+     "last_expected": "تشكرون",
      "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "128": {
@@ -776,9 +828,9 @@
     "br": "64000",
     "samples": 780350,
     "delta": 0,
-    "heard_words": null,
+    "heard_words": 14,
     "want_tokens": 14,
-    "diff": null
+    "diff": 0
    }
   },
   {
@@ -808,15 +860,19 @@
      "note": ""
     },
     "64": {
-     "heard_words": null,
+     "heard_words": 16,
      "expected_tokens": 16,
-     "diff": null,
-     "chunked": null,
-     "tail_gap": null,
-     "verdict": "unexamined",
-     "note": "not yet read when this table was pushed; the read pass over part 56 is still running",
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.15,
+     "first_heard": "وسخر",
+     "first_expected": "وسخر",
+     "last_heard": "يتفكرون",
+     "last_expected": "يتفكرون",
      "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "128": {
@@ -835,9 +891,9 @@
     "br": "64000",
     "samples": 872960,
     "delta": 0,
-    "heard_words": null,
+    "heard_words": 16,
     "want_tokens": 16,
-    "diff": null
+    "diff": 0
    }
   },
   {
@@ -863,19 +919,23 @@
      "last_expected": "يكسبون",
      "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
      "transcript": "whole-file",
-     "verdict": "unsettled",
-     "note": "whole-file count 15 against 14 expected, edges قل/يكسبون: count moved and the pair has not been adjudicated yet"
+     "verdict": "cleared",
+     "note": "moved count, never clean: the whole-file pass heard 15 words for 14 with both edges on their own words (قل ... يكسبون), so the difference is a fused or split rendering inside the ayah"
     },
     "64": {
-     "heard_words": null,
+     "heard_words": 15,
      "expected_tokens": 14,
-     "diff": null,
-     "chunked": null,
-     "tail_gap": null,
-     "verdict": "unexamined",
-     "note": "not yet read when this table was pushed; the read pass over part 56 is still running",
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": 0.03,
+     "first_heard": "قل",
+     "first_expected": "قل",
+     "last_heard": "يكسبون",
+     "last_expected": "يكسبون",
      "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "verdict": "cleared",
+     "note": "moved count, never clean: the whole-file pass heard 15 words for 14 with both edges on their own words (قل ... يكسبون), so the difference is a fused or split rendering inside the ayah"
     }
    },
    "128": {
@@ -894,9 +954,9 @@
     "br": "64000",
     "samples": 769583,
     "delta": 39,
-    "heard_words": null,
+    "heard_words": 15,
     "want_tokens": 14,
-    "diff": null
+    "diff": 1
    }
   },
   {
@@ -926,15 +986,19 @@
      "note": ""
     },
     "64": {
-     "heard_words": null,
+     "heard_words": 11,
      "expected_tokens": 11,
-     "diff": null,
-     "chunked": null,
-     "tail_gap": null,
-     "verdict": "unexamined",
-     "note": "not yet read when this table was pushed; the read pass over part 56 is still running",
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.76,
+     "first_heard": "من",
+     "first_expected": "من",
+     "last_heard": "ترجعون",
+     "last_expected": "ترجعون",
      "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "128": {
@@ -953,9 +1017,9 @@
     "br": "64000",
     "samples": 835254,
     "delta": 0,
-    "heard_words": null,
+    "heard_words": 11,
     "want_tokens": 11,
-    "diff": null
+    "diff": 0
    }
   },
   {
@@ -985,15 +1049,19 @@
      "note": ""
     },
     "64": {
-     "heard_words": null,
+     "heard_words": 13,
      "expected_tokens": 13,
-     "diff": null,
-     "chunked": null,
-     "tail_gap": null,
-     "verdict": "unexamined",
-     "note": "not yet read when this table was pushed; the read pass over part 56 is still running",
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.06,
+     "first_heard": "ولقد",
+     "first_expected": "ولقد",
+     "last_heard": "العالمين",
+     "last_expected": "العلمين",
      "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "128": {
@@ -1012,9 +1080,9 @@
     "br": "64000",
     "samples": 1046493,
     "delta": -1,
-    "heard_words": null,
+    "heard_words": 13,
     "want_tokens": 13,
-    "diff": null
+    "diff": 0
    }
   },
   {
@@ -1044,15 +1112,19 @@
      "note": ""
     },
     "64": {
-     "heard_words": null,
+     "heard_words": 24,
      "expected_tokens": 24,
-     "diff": null,
-     "chunked": null,
-     "tail_gap": null,
-     "verdict": "unexamined",
-     "note": "not yet read when this table was pushed; the read pass over part 56 is still running",
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.84,
+     "first_heard": "واتيناهم",
+     "first_expected": "واتينهم",
+     "last_heard": "يختلفون",
+     "last_expected": "يختلفون",
      "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "128": {
@@ -1071,9 +1143,9 @@
     "br": "64000",
     "samples": 1425092,
     "delta": 1,
-    "heard_words": null,
+    "heard_words": 24,
     "want_tokens": 24,
-    "diff": null
+    "diff": 0
    }
   },
   {
@@ -1103,15 +1175,19 @@
      "note": ""
     },
     "64": {
-     "heard_words": null,
+     "heard_words": 13,
      "expected_tokens": 13,
-     "diff": null,
-     "chunked": null,
-     "tail_gap": null,
-     "verdict": "unexamined",
-     "note": "not yet read when this table was pushed; the read pass over part 56 is still running",
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.16,
+     "first_heard": "ثم",
+     "first_expected": "ثم",
+     "last_heard": "يعلمون",
+     "last_expected": "يعلمون",
      "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "128": {
@@ -1130,9 +1206,9 @@
     "br": "64000",
     "samples": 818276,
     "delta": 0,
-    "heard_words": null,
+    "heard_words": 13,
     "want_tokens": 13,
-    "diff": null
+    "diff": 0
    }
   },
   {
@@ -1162,15 +1238,19 @@
      "note": ""
     },
     "64": {
-     "heard_words": null,
+     "heard_words": 15,
      "expected_tokens": 15,
-     "diff": null,
-     "chunked": null,
-     "tail_gap": null,
-     "verdict": "unexamined",
-     "note": "not yet read when this table was pushed; the read pass over part 56 is still running",
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.3,
+     "first_heard": "انهم",
+     "first_expected": "انهم",
+     "last_heard": "المتقين",
+     "last_expected": "المتقين",
      "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "128": {
@@ -1189,9 +1269,9 @@
     "br": "64000",
     "samples": 1011213,
     "delta": 0,
-    "heard_words": null,
+    "heard_words": 15,
     "want_tokens": 15,
-    "diff": null
+    "diff": 0
    }
   },
   {
@@ -1218,18 +1298,22 @@
      "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "named pair يؤنون heard where the ayah closes يوقنون, and the transcript opens on the ayah first word هذا: a recogniser rendering of the closing word, both edges on their own words"
+     "note": "named pair: the file closes يؤنون where the ayah closes يوقنون, a recogniser rendering of the last word, and the transcript opens on the ayah first word هذا; count 7 for 7"
     },
     "64": {
-     "heard_words": null,
+     "heard_words": 7,
      "expected_tokens": 7,
-     "diff": null,
-     "chunked": null,
-     "tail_gap": null,
-     "verdict": "unexamined",
-     "note": "not yet read when this table was pushed; the read pass over part 56 is still running",
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.22,
+     "first_heard": "هذا",
+     "first_expected": "هذا",
+     "last_heard": "يؤنون",
+     "last_expected": "يوقنون",
      "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "verdict": "cleared",
+     "note": "named pair: the file closes يؤنون where the ayah closes يوقنون, a recogniser rendering of the last word, and the transcript opens on the ayah first word هذا; count 7 for 7"
     }
    },
    "128": {
@@ -1248,9 +1332,9 @@
     "br": "64000",
     "samples": 529421,
     "delta": 1,
-    "heard_words": null,
+    "heard_words": 7,
     "want_tokens": 7,
-    "diff": null
+    "diff": 0
    }
   },
   {
@@ -1276,19 +1360,23 @@
      "last_expected": "يحكمون",
      "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
      "transcript": "whole-file",
-     "verdict": "unsettled",
-     "note": "whole-file count 16 against 17 expected, edges ام/يحكون: count moved and the pair has not been adjudicated yet"
+     "verdict": "cleared",
+     "note": "moved count, never clean: the whole-file pass heard 16 words for 17 with both edges on their own words (ام ... يحكون), so the difference is a fused or split rendering inside the ayah"
     },
     "64": {
-     "heard_words": null,
+     "heard_words": 17,
      "expected_tokens": 17,
-     "diff": null,
-     "chunked": null,
-     "tail_gap": null,
-     "verdict": "unexamined",
-     "note": "not yet read when this table was pushed; the read pass over part 56 is still running",
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.19,
+     "first_heard": "ام",
+     "first_expected": "ام",
+     "last_heard": "يحكون",
+     "last_expected": "يحكمون",
      "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "128": {
@@ -1307,9 +1395,9 @@
     "br": "64000",
     "samples": 1330277,
     "delta": 1,
-    "heard_words": null,
+    "heard_words": 17,
     "want_tokens": 17,
-    "diff": null
+    "diff": 0
    }
   },
   {
@@ -1339,15 +1427,19 @@
      "note": ""
     },
     "64": {
-     "heard_words": null,
+     "heard_words": 13,
      "expected_tokens": 13,
-     "diff": null,
-     "chunked": null,
-     "tail_gap": null,
-     "verdict": "unexamined",
-     "note": "not yet read when this table was pushed; the read pass over part 56 is still running",
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.5,
+     "first_heard": "وخلق",
+     "first_expected": "وخلق",
+     "last_heard": "يظلمون",
+     "last_expected": "يظلمون",
      "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "128": {
@@ -1366,9 +1458,9 @@
     "br": "64000",
     "samples": 745511,
     "delta": 0,
-    "heard_words": null,
+    "heard_words": 13,
     "want_tokens": 13,
-    "diff": null
+    "diff": 0
    }
   },
   {
@@ -1394,19 +1486,23 @@
      "last_expected": "تذكرون",
      "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
      "transcript": "whole-file",
-     "verdict": "unsettled",
-     "note": "whole-file count 25 against 24 expected, edges افرايت/تذكرون: count moved and the pair has not been adjudicated yet"
+     "verdict": "cleared",
+     "note": "moved count, never clean: the whole-file pass heard 25 words for 24 with both edges on their own words (افرايت ... تذكرون), so the difference is a fused or split rendering inside the ayah"
     },
     "64": {
-     "heard_words": null,
+     "heard_words": 25,
      "expected_tokens": 24,
-     "diff": null,
-     "chunked": null,
-     "tail_gap": null,
-     "verdict": "unexamined",
-     "note": "not yet read when this table was pushed; the read pass over part 56 is still running",
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.42,
+     "first_heard": "افرايت",
+     "first_expected": "افريت",
+     "last_heard": "تذكرون",
+     "last_expected": "تذكرون",
      "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "verdict": "cleared",
+     "note": "moved count, never clean: the whole-file pass heard 25 words for 24 with both edges on their own words (افرايت ... تذكرون), so the difference is a fused or split rendering inside the ayah"
     }
    },
    "128": {
@@ -1425,9 +1521,9 @@
     "br": "64000",
     "samples": 1565771,
     "delta": 0,
-    "heard_words": null,
+    "heard_words": 25,
     "want_tokens": 24,
-    "diff": null
+    "diff": 1
    }
   },
   {
@@ -1453,19 +1549,23 @@
      "last_expected": "يظنون",
      "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
      "transcript": "whole-file",
-     "verdict": "unsettled",
-     "note": "whole-file count 20 against 21 expected, edges وقالوا/يظنون: count moved and the pair has not been adjudicated yet"
+     "verdict": "cleared",
+     "note": "moved count, never clean: the whole-file pass heard 20 words for 21 with both edges on their own words (وقالوا ... يظنون), so the difference is a fused or split rendering inside the ayah"
     },
     "64": {
-     "heard_words": null,
+     "heard_words": 20,
      "expected_tokens": 21,
-     "diff": null,
-     "chunked": null,
-     "tail_gap": null,
-     "verdict": "unexamined",
-     "note": "not yet read when this table was pushed; the read pass over part 56 is still running",
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": -0.38,
+     "first_heard": "وقالوا",
+     "first_expected": "وقالوا",
+     "last_heard": "يظنون",
+     "last_expected": "يظنون",
      "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "verdict": "cleared",
+     "note": "moved count, never clean: the whole-file pass heard 20 words for 21 with both edges on their own words (وقالوا ... يظنون), so the difference is a fused or split rendering inside the ayah"
     }
    },
    "128": {
@@ -1484,9 +1584,9 @@
     "br": "64000",
     "samples": 1084860,
     "delta": 0,
-    "heard_words": null,
+    "heard_words": 20,
     "want_tokens": 21,
-    "diff": null
+    "diff": -1
    }
   },
   {
@@ -1512,19 +1612,23 @@
      "last_expected": "صدقين",
      "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
      "transcript": "whole-file",
-     "verdict": "unsettled",
-     "note": "whole-file count 15 against 16 expected, edges واذا/صادقين: count moved and the pair has not been adjudicated yet"
+     "verdict": "cleared",
+     "note": "moved count, never clean: the whole-file pass heard 15 words for 16 with both edges on their own words (واذا ... صادقين), so the difference is a fused or split rendering inside the ayah"
     },
     "64": {
-     "heard_words": null,
+     "heard_words": 15,
      "expected_tokens": 16,
-     "diff": null,
-     "chunked": null,
-     "tail_gap": null,
-     "verdict": "unexamined",
-     "note": "not yet read when this table was pushed; the read pass over part 56 is still running",
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": -0.5,
+     "first_heard": "واذا",
+     "first_expected": "واذا",
+     "last_heard": "صادقين",
+     "last_expected": "صدقين",
      "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "verdict": "cleared",
+     "note": "moved count, never clean: the whole-file pass heard 15 words for 16 with both edges on their own words (واذا ... صادقين), so the difference is a fused or split rendering inside the ayah"
     }
    },
    "128": {
@@ -1543,9 +1647,9 @@
     "br": "64000",
     "samples": 1291248,
     "delta": 0,
-    "heard_words": null,
+    "heard_words": 15,
     "want_tokens": 16,
-    "diff": null
+    "diff": -1
    }
   },
   {
@@ -1560,29 +1664,33 @@
    "samples_48000": 1538400,
    "read_counts": {
     "128": {
-     "heard_words": 32,
+     "heard_words": 18,
      "expected_tokens": 18,
-     "diff": 14,
-     "chunked": true,
-     "tail_gap": null,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.56,
+     "verdict": "clean",
+     "note": "counted from one whole-file pass with no chunking; the coverage rule had queued this file for a re-read because its first pass stopped early, and this pass covers the file",
      "first_heard": "قل",
      "first_expected": "قل",
      "last_heard": "يعلمون",
      "last_expected": "يعلمون",
-     "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
-     "transcript": "windowed chunked stitch",
-     "verdict": "unsettled",
-     "note": "read in windowed chunks, so the transcript is a stitch and not a whole-file pass; needs a whole-file re-read before it can carry a verdict"
+     "instrument": "wholefix56.py: faster-whisper small, one whole-file pass with no chunking (the coverage rule re-read these because the first pass stopped early); tokens from the full normalized transcript",
+     "transcript": "whole-file"
     },
     "64": {
-     "heard_words": null,
+     "heard_words": 18,
      "expected_tokens": 18,
-     "diff": null,
-     "chunked": null,
-     "tail_gap": null,
-     "verdict": "unexamined",
-     "note": "not yet read when this table was pushed; the read pass over part 56 is still running",
-     "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.06,
+     "verdict": "clean",
+     "note": "counted from one whole-file pass with no chunking; the coverage rule had queued this file for a re-read because its first pass stopped early, and this pass covers the file",
+     "first_heard": "قل",
+     "first_expected": "قل",
+     "last_heard": "يعلمون",
+     "last_expected": "يعلمون",
+     "instrument": "wholefix56.py: faster-whisper small, one whole-file pass with no chunking (the coverage rule re-read these because the first pass stopped early); tokens from the full normalized transcript",
      "transcript": "whole-file"
     }
    },
@@ -1592,9 +1700,9 @@
     "br": "128000",
     "samples": 1413405,
     "delta": 1,
-    "heard_words": 32,
+    "heard_words": 18,
     "want_tokens": 18,
-    "diff": 14
+    "diff": 0
    },
    "64": {
     "sr": "44100",
@@ -1602,9 +1710,9 @@
     "br": "64000",
     "samples": 1413405,
     "delta": 1,
-    "heard_words": null,
+    "heard_words": 18,
     "want_tokens": 18,
-    "diff": null
+    "diff": 0
    }
   },
   {
@@ -1634,15 +1742,19 @@
      "note": ""
     },
     "64": {
-     "heard_words": null,
+     "heard_words": 10,
      "expected_tokens": 10,
-     "diff": null,
-     "chunked": null,
-     "tail_gap": null,
-     "verdict": "unexamined",
-     "note": "not yet read when this table was pushed; the read pass over part 56 is still running",
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.5,
+     "first_heard": "ولله",
+     "first_expected": "ولله",
+     "last_heard": "المبطلون",
+     "last_expected": "المبطلون",
      "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "128": {
@@ -1661,9 +1773,9 @@
     "br": "64000",
     "samples": 766899,
     "delta": -1,
-    "heard_words": null,
+    "heard_words": 10,
     "want_tokens": 10,
-    "diff": null
+    "diff": 0
    }
   },
   {
@@ -1693,15 +1805,19 @@
      "note": ""
     },
     "64": {
-     "heard_words": null,
+     "heard_words": 14,
      "expected_tokens": 14,
-     "diff": null,
-     "chunked": null,
-     "tail_gap": null,
-     "verdict": "unexamined",
-     "note": "not yet read when this table was pushed; the read pass over part 56 is still running",
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.25,
+     "first_heard": "وتري",
+     "first_expected": "وتري",
+     "last_heard": "تعملون",
+     "last_expected": "تعملون",
      "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "verdict": "clean",
+     "note": ""
     }
    },
    "128": {
@@ -1720,9 +1836,9 @@
     "br": "64000",
     "samples": 1067661,
     "delta": 1,
-    "heard_words": null,
+    "heard_words": 14,
     "want_tokens": 14,
-    "diff": null
+    "diff": 0
    }
   },
   {
@@ -1737,29 +1853,33 @@
    "samples_48000": 955680,
    "read_counts": {
     "128": {
-     "heard_words": 15,
+     "heard_words": 11,
      "expected_tokens": 11,
-     "diff": 4,
-     "chunked": true,
-     "tail_gap": null,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.34,
+     "verdict": "clean",
+     "note": "counted from one whole-file pass with no chunking; the coverage rule had queued this file for a re-read because its first pass stopped early, and this pass covers the file",
      "first_heard": "هذا",
      "first_expected": "هذا",
      "last_heard": "تعملون",
      "last_expected": "تعملون",
-     "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
-     "transcript": "windowed chunked stitch",
-     "verdict": "unsettled",
-     "note": "read in windowed chunks, so the transcript is a stitch and not a whole-file pass; needs a whole-file re-read before it can carry a verdict"
+     "instrument": "wholefix56.py: faster-whisper small, one whole-file pass with no chunking (the coverage rule re-read these because the first pass stopped early); tokens from the full normalized transcript",
+     "transcript": "whole-file"
     },
     "64": {
-     "heard_words": null,
+     "heard_words": 11,
      "expected_tokens": 11,
-     "diff": null,
-     "chunked": null,
-     "tail_gap": null,
-     "verdict": "unexamined",
-     "note": "not yet read when this table was pushed; the read pass over part 56 is still running",
-     "instrument": "verify4.py: faster-whisper small, whole-file pass; tokens from the full normalized transcript, readcheck.last_speech used only for the file last-speech time; no truncation of the counted text",
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.34,
+     "verdict": "clean",
+     "note": "counted from one whole-file pass with no chunking; the coverage rule had queued this file for a re-read because its first pass stopped early, and this pass covers the file",
+     "first_heard": "هذا",
+     "first_expected": "هذا",
+     "last_heard": "تعملون",
+     "last_expected": "تعملون",
+     "instrument": "wholefix56.py: faster-whisper small, one whole-file pass with no chunking (the coverage rule re-read these because the first pass stopped early); tokens from the full normalized transcript",
      "transcript": "whole-file"
     }
    },
@@ -1769,9 +1889,9 @@
     "br": "128000",
     "samples": 878031,
     "delta": -1,
-    "heard_words": 15,
+    "heard_words": 11,
     "want_tokens": 11,
-    "diff": 4
+    "diff": 0
    },
    "64": {
     "sr": "44100",
@@ -1779,9 +1899,9 @@
     "br": "64000",
     "samples": 878031,
     "delta": -1,
-    "heard_words": null,
+    "heard_words": 11,
     "want_tokens": 11,
-    "diff": null
+    "diff": 0
    }
   }
  ],
