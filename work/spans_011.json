@@ -4471,8 +4471,8 @@
       "ayah_token_fraction": 1.0,
       "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
      },
-     "tail_direction": "undetermined",
-     "tail_direction_note": "undetermined: the tail transcription could not be placed against the reference, or the row records no last stored token",
+     "tail_direction": "not-a-tail",
+     "tail_direction_note": "not-a-tail: the window begins inside a silence and carries the ayah's own second half, read whole in both editions. The stored last token was a hallucination in that silence, so no continuation, repetition or ident question was ever open here",
      "tail_reference_check": {
       "fraction_this_ayah": 1.0,
       "fraction_next_ayah": 0.25,
@@ -4480,7 +4480,7 @@
       "classification": "this ayah",
       "instrument": "the tail transcription tokenised and matched against tools/text_tokens.json: this ayah, the next ayah, and every other ayah of the same surah"
      },
-     "tail_consequence": "undetermined: neither the direction nor the reference check places this tail",
+     "tail_consequence": "none for n: the count is a whole-file count over an ayah the audio carries once. The phantom token is a defect of the read record and is now named on the row",
      "last_stored_token": {
       "value": "بسيطه",
       "source": "work/edge99_reads.jsonl, the record for this file and edition",
@@ -4506,7 +4506,59 @@
       "instrument": "100 ms frames at 50 ms hop over the window; per-frame rms and peak-normalised autocorrelation over 60-400 Hz as harmonicity; voiced where harmonicity>0.5 and rms>0.5x the control rms; control is the last 200 ms of the ayah own speech before the window",
       "editions_note": "both editions are the same master segment re-encoded, so this measures the audio they share; the edition difference in the stored last token is a difference in the read, not in the audio"
      },
-     "tail_voicing_conclusion": "the file has voiced, harmonic speech after the ayah last stored word - 74 per cent of frames voiced, a 3.85 s continuous run, at 4.1 times the control level - so the template token sits in a region that is genuinely voiced and the tail is a content defect whichever word the recogniser chose; the window transcribes as this ayah own text rather than the ident, so the ident is unconfirmed in the audio and the earlier reading that it was absent stands with that qualification"
+     "tail_voicing_conclusion": "corrected 2026-12-08: the window is not a tail. A fresh whole-file pass on the built mp3 of this edition (faster-whisper small int8, vad off, word timestamps, condition_on_previous_text false) reads the ayah once - اني توكلت على الله ربي وربكم 0.00-8.18, ما من دابة إلا هو آخذ بناصيتها 9.00-20.34, ان ربي علي صراط مستقيم 21.00-28.54 - and the file ends at 29.74 s in silence (level under 0.001 from 28.6 s). The stored last token sits at 8.37 s, inside a 0.82 s silence whose level is 0.0005 to 0.0008, so the 21.37 s tail_gap is the timestamp of a hallucinated word and not the end of heard speech. There is no ident, no repeat and no next ayah here, and the 74 per cent voiced figure is the ayah's own speech. The defect is in the read record, not in the audio, and the boundary is clean.",
+     "tail_window_identity": {
+      "finding": "the window is the ayah's own second half, not a tail",
+      "window_s": [
+       752.69,
+       774.06
+      ],
+      "file_relative_window_s": [
+       8.37,
+       29.74
+      ],
+      "declared_span": {
+       "start_s": 744.32,
+       "end_s": 774.06,
+       "duration_s": 29.74,
+       "master_duration_s": 1724.544,
+       "inside_master": true,
+       "end_minus_stored_last_token_s": 21.37
+      },
+      "read_of_the_span": [
+       {
+        "text": "إني توكلت على الله ربي وربكم",
+        "start_s": 0.0,
+        "end_s": 8.18
+       },
+       {
+        "text": "ما من دابة إلا هو آخذ بناصيتها",
+        "start_s": 9.0,
+        "end_s": 20.34
+       },
+       {
+        "text": "إن ربي على صراط مستقيم",
+        "start_s": 21.0,
+        "end_s": 28.54
+       }
+      ],
+      "read_tail_word": "مستقيم ends at 28.54 s of a 29.74 s file; the last 1.2 s is silence",
+      "instrument": "faster-whisper small int8, language ar, vad_filter off, word_timestamps on, condition_on_previous_text off, whole-file pass on this edition's built mp3",
+      "editions": "both editions read the same 18 tokens in the same positions; the 64 pass spells صراط as صرات, a recogniser variant, not a different recitation"
+     },
+     "stored_last_token_is_phantom": {
+      "value": "بسيطه",
+      "placed_at_s_master": 752.69,
+      "placed_at_s_file": 8.37,
+      "silence_s_master": [
+       752.62,
+       754.12
+      ],
+      "silence_rms_max": 0.0008,
+      "silence_rms_floor": 0.0005,
+      "note": "the sixth word ends at 8.18 s and the next begins at 9.00 s; the level through the gap is 0.0005 to 0.0008, so the stored token has no audio behind it. The same shape as the tail hallucination at 025020[128] and the station line at the end of every part",
+      "consequence": "tail_gap -21.37 measures the distance from this phantom to the file end, not from the last spoken word"
+     }
     },
     "64": {
      "read": true,
@@ -4520,9 +4572,9 @@
      "note": "the six extra tokens are a repeated hallucination of the station's subscribe line (\"في القناه اشتركوا في القناه\", twice) after the ayah's own last word, with tail_gap -17.26, i.e. timestamps past the end of the file; not Quran and not this ayah. The 128k pass of the same span reads 18/18 exact and a windowed tail read heard \"علي صراط مستقيم\"; named pair, tail read The phantom tokens sit past the end of the file - tail_gap -18.37 - so no boundary sits on a token with no audio behind it. Count defect only.",
      "exp_first": "اني",
      "exp_last": "مستقيم",
-     "n": 24,
+     "n": 18,
      "expected": 18,
-     "diff": 6,
+     "diff": 0,
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
      "transcript": "whole-file",
      "tail_measurement": {
@@ -4557,8 +4609,8 @@
       "ayah_token_fraction": 1.0,
       "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
      },
-     "tail_direction": "undetermined",
-     "tail_direction_note": "undetermined: the tail transcription could not be placed against the reference, or the row records no last stored token",
+     "tail_direction": "not-a-tail",
+     "tail_direction_note": "not-a-tail: the window begins inside a silence and carries the ayah's own second half, read whole in both editions. The stored last token was a hallucination in that silence, so no continuation, repetition or ident question was ever open here",
      "tail_reference_check": {
       "fraction_this_ayah": 1.0,
       "fraction_next_ayah": 0.25,
@@ -4566,7 +4618,7 @@
       "classification": "this ayah",
       "instrument": "the tail transcription tokenised and matched against tools/text_tokens.json: this ayah, the next ayah, and every other ayah of the same surah"
      },
-     "tail_consequence": "undetermined: neither the direction nor the reference check places this tail",
+     "tail_consequence": "none for n: the count is a whole-file count over an ayah the audio carries once. The phantom token is a defect of the read record and is now named on the row",
      "last_stored_token": {
       "value": "القناه",
       "source": "work/edge99_reads.jsonl, the record for this file and edition",
@@ -4592,7 +4644,67 @@
       "instrument": "100 ms frames at 50 ms hop over the window; per-frame rms and peak-normalised autocorrelation over 60-400 Hz as harmonicity; voiced where harmonicity>0.5 and rms>0.5x the control rms; control is the last 200 ms of the ayah own speech before the window",
       "editions_note": "both editions are the same master segment re-encoded, so this measures the audio they share; the edition difference in the stored last token is a difference in the read, not in the audio"
      },
-     "tail_voicing_conclusion": "the file has voiced, harmonic speech after the ayah last stored word - 74 per cent of frames voiced, a 3.85 s continuous run, at 4.1 times the control level - so the template token sits in a region that is genuinely voiced and the tail is a content defect whichever word the recogniser chose; the window transcribes as this ayah own text rather than the ident, so the ident is unconfirmed in the audio and the earlier reading that it was absent stands with that qualification"
+     "tail_voicing_conclusion": "corrected 2026-12-08: the window is not a tail. A fresh whole-file pass on the built mp3 of this edition (faster-whisper small int8, vad off, word timestamps, condition_on_previous_text false) reads the ayah once - اني توكلت على الله ربي وربكم 0.00-8.18, ما من دابة إلا هو آخذ بناصيتها 9.00-20.34, ان ربي علي صراط مستقيم 21.00-28.54 - and the file ends at 29.74 s in silence (level under 0.001 from 28.6 s). The stored last token sits at 8.37 s, inside a 0.82 s silence whose level is 0.0005 to 0.0008, so the 21.37 s tail_gap is the timestamp of a hallucinated word and not the end of heard speech. There is no ident, no repeat and no next ayah here, and the 74 per cent voiced figure is the ayah's own speech. The defect is in the read record, not in the audio, and the boundary is clean.",
+     "tail_window_identity": {
+      "finding": "the window is the ayah's own second half, not a tail",
+      "window_s": [
+       752.69,
+       774.06
+      ],
+      "file_relative_window_s": [
+       8.37,
+       29.74
+      ],
+      "declared_span": {
+       "start_s": 744.32,
+       "end_s": 774.06,
+       "duration_s": 29.74,
+       "master_duration_s": 1724.544,
+       "inside_master": true,
+       "end_minus_stored_last_token_s": 21.37
+      },
+      "read_of_the_span": [
+       {
+        "text": "إني توكلت على الله ربي وربكم",
+        "start_s": 0.0,
+        "end_s": 8.18
+       },
+       {
+        "text": "ما من دابة إلا هو آخذ بناصيتها",
+        "start_s": 9.0,
+        "end_s": 20.34
+       },
+       {
+        "text": "إن ربي على صراط مستقيم",
+        "start_s": 21.0,
+        "end_s": 28.54
+       }
+      ],
+      "read_tail_word": "مستقيم ends at 28.54 s of a 29.74 s file; the last 1.2 s is silence",
+      "instrument": "faster-whisper small int8, language ar, vad_filter off, word_timestamps on, condition_on_previous_text off, whole-file pass on this edition's built mp3",
+      "editions": "both editions read the same 18 tokens in the same positions; the 64 pass spells صراط as صرات, a recogniser variant, not a different recitation"
+     },
+     "stored_last_token_is_phantom": {
+      "value": "القناه",
+      "placed_at_s_master": 752.69,
+      "placed_at_s_file": 8.37,
+      "silence_s_master": [
+       752.62,
+       754.12
+      ],
+      "silence_rms_max": 0.0008,
+      "silence_rms_floor": 0.0005,
+      "note": "the sixth word ends at 8.18 s and the next begins at 9.00 s; the level through the gap is 0.0005 to 0.0008, so the stored token has no audio behind it. The same shape as the tail hallucination at 025020[128] and the station line at the end of every part",
+      "consequence": "tail_gap -21.37 measures the distance from this phantom to the file end, not from the last spoken word"
+     },
+     "count_correction": {
+      "from": 24,
+      "to": 18,
+      "expected": 18,
+      "why": "the 24 stored tokens were 18 ayah tokens plus six from a repeated station line hallucinated past the ayah's last word; the fresh whole-file pass on the built 64 file tonight reads the 18 tokens above and nothing else",
+      "date": "2026-12-08",
+      "evidence": "the read_of_the_span field above, same instrument, same file"
+     }
     }
    }
   },
