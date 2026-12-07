@@ -6,7 +6,26 @@
  "totals": {
   "reads": 290,
   "pass": 263,
-  "fail": 27
+  "fail": 27,
+  "fail_closed_by": {
+   "reader_boundary_proven": {
+    "rows": 2,
+    "files": 1
+   },
+   "clearance_tail": {
+    "rows": 2,
+    "files": 1
+   },
+   "owner_cleared": {
+    "rows": 2,
+    "files": 1
+   },
+   "argument": {
+    "rows": 21,
+    "files": 13
+   }
+  },
+  "cut_defects": 0
  },
  "rows": [
   {
@@ -178,7 +197,24 @@
    "transcript": "مدهامه",
    "first_ok": false,
    "last_ok": false,
-   "verdict": "FAIL"
+   "verdict": "FAIL",
+   "closure": {
+    "class": "reader_boundary_proven",
+    "reason": "single-word ayah (مُدْهَامَّتَانِ, the word occurs once in the Quran); the read stops at 4.52 s while the file carries speech to 5.477 s, and the master read of the same ayah with no part boundary reproduces مدهامه and then hears 55:65 first word فبأي, so the ayah is in place and the next one follows it",
+    "instrument": "master lead-in read, 12169441, 89.4-99.6 s, condition_on_previous_text=False; silencedetect -40 dB d=0.25 on the part file"
+   },
+   "reread": {
+    "condition_on_previous_text": false,
+    "transcript": "مدهامه",
+    "identical_to_first_read": true,
+    "last_word_end_s": 4.52,
+    "file_end_s": 6.08,
+    "speech_end_s": null,
+    "trailing_silence_s": null,
+    "reached_file_end": false,
+    "last_word_is_ayahs": false,
+    "closed_by_reread": false
+   }
   },
   {
    "key": "055065.mp3|128",
@@ -216,7 +252,24 @@
    "transcript": "فيهما عينان الضخه",
    "first_ok": true,
    "last_ok": false,
-   "verdict": "FAIL"
+   "verdict": "FAIL",
+   "closure": {
+    "class": "clearance_tail",
+    "reason": "already carried by work/clearances_p61.json as a tail clearance (vad_off_survived): نضاختان heard الضخه with VAD off, with lead-in and with VAD on",
+    "instrument": "the clearance file; reconfirmed today by the master lead-in read 104.5-115.5 s, which gives فيهما عينان الضخه"
+   },
+   "reread": {
+    "condition_on_previous_text": false,
+    "transcript": "فيهما عينان الضخه",
+    "identical_to_first_read": true,
+    "last_word_end_s": 5.06,
+    "file_end_s": 6.845,
+    "speech_end_s": null,
+    "trailing_silence_s": null,
+    "reached_file_end": false,
+    "last_word_is_ayahs": false,
+    "closed_by_reread": false
+   }
   },
   {
    "key": "055067.mp3|128",
@@ -577,7 +630,25 @@
    "transcript": "فكانت هبا من بث",
    "first_ok": true,
    "last_ok": false,
-   "verdict": "FAIL"
+   "verdict": "FAIL",
+   "closure": {
+    "class": "owner_cleared",
+    "reference": "owner voice note, Telegram DM 566993344, message 71468149, 2026-12-07 06:56:24 EET; the file he heard was 056006-64k.mp3, sent 06:52:53 EET in the same DM",
+    "said": "on hearing it, the owner said the files are all sound - all the files he had been sent are sound",
+    "corroboration": "the fusion reading: the master lead-in read (12169441, 254.3-266.4 s) gives من + بث, and the VAD-on read of both editions gives هبا + م + بث, so the م of منبثا is carried attached to the previous word rather than lost"
+   },
+   "reread": {
+    "condition_on_previous_text": false,
+    "transcript": "فكانت هبا من بث",
+    "identical_to_first_read": true,
+    "last_word_end_s": 6.96,
+    "file_end_s": 7.905,
+    "speech_end_s": null,
+    "trailing_silence_s": null,
+    "reached_file_end": false,
+    "last_word_is_ayahs": false,
+    "closed_by_reread": false
+   }
   },
   {
    "key": "056007.mp3|128",
@@ -596,7 +667,12 @@
    "transcript": "و كنتم ازواجا ثلاثه",
    "first_ok": false,
    "last_ok": true,
-   "verdict": "FAIL"
+   "verdict": "FAIL",
+   "closure": {
+    "class": "argument",
+    "reason": "the heard token و is the first segment of the ayah first word split off by the reader: و + كنتم = وكنتم, و + السابقون = والسابقون",
+    "instrument": "same-token reading"
+   }
   },
   {
    "key": "056008.mp3|128",
@@ -634,7 +710,12 @@
    "transcript": "و اصحاب المشامه ما اصحاب المشامه",
    "first_ok": false,
    "last_ok": true,
-   "verdict": "FAIL"
+   "verdict": "FAIL",
+   "closure": {
+    "class": "argument",
+    "reason": "المشامه against المشمه: the heard form adds one alif; every other letter is the ayah word",
+    "instrument": "same-token reading"
+   }
   },
   {
    "key": "056010.mp3|128",
@@ -710,7 +791,12 @@
    "transcript": "ثلت من الاولين",
    "first_ok": false,
    "last_ok": true,
-   "verdict": "FAIL"
+   "verdict": "FAIL",
+   "closure": {
+    "class": "argument",
+    "reason": "ثلت against ثله: ta marbuta written ه in the reference and heard ت; one letter, same word",
+    "instrument": "same-token reading"
+   }
   },
   {
    "key": "056014.mp3|128",
@@ -881,7 +967,12 @@
    "transcript": "وحور النعين",
    "first_ok": true,
    "last_ok": false,
-   "verdict": "FAIL"
+   "verdict": "FAIL",
+   "closure": {
+    "class": "argument",
+    "reason": "النعين carries the whole of عين behind the joining ن of the previous word tanween (وحورٌ عين heard as وحور النعين); over-count, and the master read 367.4-375.0 s reproduces it and then hears 56:23 first word كامثال, so the boundary is right at both ends",
+    "instrument": "same-token reading plus master lead-in read"
+   }
   },
   {
    "key": "056023.mp3|128",
@@ -1128,7 +1219,24 @@
    "transcript": "انه انشاناهن انشا",
    "first_ok": false,
    "last_ok": true,
-   "verdict": "FAIL"
+   "verdict": "FAIL",
+   "closure": {
+    "class": "argument",
+    "reason": "انه against انا: one letter (ه for ا); the ayah last word انشا is heard exactly",
+    "instrument": "same-token reading"
+   },
+   "reread": {
+    "condition_on_previous_text": false,
+    "transcript": "انه انشاناهن انشا",
+    "identical_to_first_read": true,
+    "last_word_end_s": 9.56,
+    "file_end_s": 10.515,
+    "speech_end_s": 10.52,
+    "trailing_silence_s": 0.0,
+    "reached_file_end": false,
+    "last_word_is_ayahs": true,
+    "closed_by_reread": false
+   }
   },
   {
    "key": "056036.mp3|128",
@@ -1204,7 +1312,12 @@
    "transcript": "ثلت من الاولين",
    "first_ok": false,
    "last_ok": true,
-   "verdict": "FAIL"
+   "verdict": "FAIL",
+   "closure": {
+    "class": "argument",
+    "reason": "ثلت against ثله: ta marbuta written ه in the reference and heard ت; one letter, same word",
+    "instrument": "same-token reading"
+   }
   },
   {
    "key": "056040.mp3|128",
@@ -1280,7 +1393,12 @@
    "transcript": "وضل من يحموم",
    "first_ok": false,
    "last_ok": true,
-   "verdict": "FAIL"
+   "verdict": "FAIL",
+   "closure": {
+    "class": "argument",
+    "reason": "وضل against وظل: ض heard for ظ; one letter, same word",
+    "instrument": "same-token reading"
+   }
   },
   {
    "key": "056044.mp3|128",
@@ -1375,7 +1493,12 @@
    "transcript": "او ابانا الاولون",
    "first_ok": false,
    "last_ok": true,
-   "verdict": "FAIL"
+   "verdict": "FAIL",
+   "closure": {
+    "class": "argument",
+    "reason": "او + ابانا = اواباؤنا split by the reader into two tokens; the letters of the ayah first word are all present in order",
+    "instrument": "same-token reading"
+   }
   },
   {
    "key": "056049.mp3|128",
@@ -1679,7 +1802,12 @@
    "transcript": "اان تم تزرعونه ان نحن الزارعون",
    "first_ok": false,
    "last_ok": true,
-   "verdict": "FAIL"
+   "verdict": "FAIL",
+   "closure": {
+    "class": "argument",
+    "reason": "اان + تم = أأنتم split by the reader; the ayah last word الزارعون is heard exactly",
+    "instrument": "same-token reading"
+   }
   },
   {
    "key": "056065.mp3|128",
@@ -1774,7 +1902,24 @@
    "transcript": "هل انتم انزلتموه من المزن ام نحن المنزلون",
    "first_ok": false,
    "last_ok": true,
-   "verdict": "FAIL"
+   "verdict": "FAIL",
+   "closure": {
+    "class": "argument",
+    "reason": "the reader put هل before the ayah first word; everything after it matches the reference word for word. هل is not 56:68 last word (مدهنون), so it is an inserted token, not audio carried over the boundary - cleared earlier on that ground",
+    "instrument": "same-token reading"
+   },
+   "reread": {
+    "condition_on_previous_text": false,
+    "transcript": "هل انتم انزلتموه من المزن ام نحن المنزلون",
+    "identical_to_first_read": true,
+    "last_word_end_s": 11.28,
+    "file_end_s": 12.53,
+    "speech_end_s": 12.53,
+    "trailing_silence_s": 0.0,
+    "reached_file_end": false,
+    "last_word_is_ayahs": true,
+    "closed_by_reread": false
+   }
   },
   {
    "key": "056070.mp3|128",
@@ -2002,7 +2147,24 @@
    "transcript": "افب هذا الحديث انتم مدهنون",
    "first_ok": false,
    "last_ok": true,
-   "verdict": "FAIL"
+   "verdict": "FAIL",
+   "closure": {
+    "class": "argument",
+    "reason": "افب + هذا = افبهاذا split by the reader; the ayah last word مدهنون is heard exactly",
+    "instrument": "same-token reading"
+   },
+   "reread": {
+    "condition_on_previous_text": false,
+    "transcript": "افب هذا الحديث انتم مدهنون",
+    "identical_to_first_read": true,
+    "last_word_end_s": 7.6,
+    "file_end_s": 8.505,
+    "speech_end_s": 8.51,
+    "trailing_silence_s": 0.0,
+    "reached_file_end": false,
+    "last_word_is_ayahs": true,
+    "closed_by_reread": false
+   }
   },
   {
    "key": "056082.mp3|128",
@@ -2496,7 +2658,12 @@
    "transcript": "وما لكم ان لا تنفقوا في سبيل الله ولله ميراث السماوات والارض لا يستوي منكم من انفق من قبل الفتح وقاتل اولئك اعظم درجه من الذين انفقوا من بعد وقاتلوا وكل وعد الله الحسن والله بما تعملون خبير اولئك اعظم درجه من الذين انفقو",
    "first_ok": true,
    "last_ok": false,
-   "verdict": "FAIL"
+   "verdict": "FAIL",
+   "closure": {
+    "class": "argument",
+    "reason": "the 128 read ran past the ayah end and repeated an earlier span (اولئك اعظم درجه من الذين انفقو); its last token بعد comes from inside the ayah, not from a neighbour. The 64 read of the same audio gives the ayah exactly and ends خبير",
+    "instrument": "the other edition on the same encode"
+   }
   },
   {
    "key": "057011.mp3|128",
@@ -2933,7 +3100,24 @@
    "transcript": "مدهامه",
    "first_ok": false,
    "last_ok": false,
-   "verdict": "FAIL"
+   "verdict": "FAIL",
+   "closure": {
+    "class": "reader_boundary_proven",
+    "reason": "single-word ayah (مُدْهَامَّتَانِ, the word occurs once in the Quran); the read stops at 4.52 s while the file carries speech to 5.477 s, and the master read of the same ayah with no part boundary reproduces مدهامه and then hears 55:65 first word فبأي, so the ayah is in place and the next one follows it",
+    "instrument": "master lead-in read, 12169441, 89.4-99.6 s, condition_on_previous_text=False; silencedetect -40 dB d=0.25 on the part file"
+   },
+   "reread": {
+    "condition_on_previous_text": false,
+    "transcript": "مدهامه",
+    "identical_to_first_read": true,
+    "last_word_end_s": 4.54,
+    "file_end_s": 6.08,
+    "speech_end_s": null,
+    "trailing_silence_s": null,
+    "reached_file_end": false,
+    "last_word_is_ayahs": false,
+    "closed_by_reread": false
+   }
   },
   {
    "key": "055065.mp3|64",
@@ -2971,7 +3155,24 @@
    "transcript": "فيهما عينان الضخه",
    "first_ok": true,
    "last_ok": false,
-   "verdict": "FAIL"
+   "verdict": "FAIL",
+   "closure": {
+    "class": "clearance_tail",
+    "reason": "already carried by work/clearances_p61.json as a tail clearance (vad_off_survived): نضاختان heard الضخه with VAD off, with lead-in and with VAD on",
+    "instrument": "the clearance file; reconfirmed today by the master lead-in read 104.5-115.5 s, which gives فيهما عينان الضخه"
+   },
+   "reread": {
+    "condition_on_previous_text": false,
+    "transcript": "فيهما عينان الضخه",
+    "identical_to_first_read": true,
+    "last_word_end_s": 5.06,
+    "file_end_s": 6.845,
+    "speech_end_s": null,
+    "trailing_silence_s": null,
+    "reached_file_end": false,
+    "last_word_is_ayahs": false,
+    "closed_by_reread": false
+   }
   },
   {
    "key": "055067.mp3|64",
@@ -3332,7 +3533,13 @@
    "transcript": "فكانت هبا ممبثه",
    "first_ok": true,
    "last_ok": false,
-   "verdict": "FAIL"
+   "verdict": "FAIL",
+   "closure": {
+    "class": "owner_cleared",
+    "reference": "owner voice note, Telegram DM 566993344, message 71468149, 2026-12-07 06:56:24 EET; the file he heard was 056006-64k.mp3, sent 06:52:53 EET in the same DM",
+    "said": "on hearing it, the owner said the files are all sound - all the files he had been sent are sound",
+    "corroboration": "the fusion reading: the master lead-in read (12169441, 254.3-266.4 s) gives من + بث, and the VAD-on read of both editions gives هبا + م + بث, so the م of منبثا is carried attached to the previous word rather than lost"
+   }
   },
   {
    "key": "056007.mp3|64",
@@ -3408,7 +3615,12 @@
    "transcript": "و السابقون السابقون",
    "first_ok": false,
    "last_ok": true,
-   "verdict": "FAIL"
+   "verdict": "FAIL",
+   "closure": {
+    "class": "argument",
+    "reason": "the heard token و is the first segment of the ayah first word split off by the reader: و + كنتم = وكنتم, و + السابقون = والسابقون",
+    "instrument": "same-token reading"
+   }
   },
   {
    "key": "056011.mp3|64",
@@ -3465,7 +3677,12 @@
    "transcript": "ثلت من الاولين",
    "first_ok": false,
    "last_ok": true,
-   "verdict": "FAIL"
+   "verdict": "FAIL",
+   "closure": {
+    "class": "argument",
+    "reason": "ثلت against ثله: ta marbuta written ه in the reference and heard ت; one letter, same word",
+    "instrument": "same-token reading"
+   }
   },
   {
    "key": "056014.mp3|64",
@@ -3636,7 +3853,12 @@
    "transcript": "وحرور النعين",
    "first_ok": true,
    "last_ok": false,
-   "verdict": "FAIL"
+   "verdict": "FAIL",
+   "closure": {
+    "class": "argument",
+    "reason": "النعين carries the whole of عين behind the joining ن of the previous word tanween (وحورٌ عين heard as وحور النعين); over-count, and the master read 367.4-375.0 s reproduces it and then hears 56:23 first word كامثال, so the boundary is right at both ends",
+    "instrument": "same-token reading plus master lead-in read"
+   }
   },
   {
    "key": "056023.mp3|64",
@@ -3959,7 +4181,12 @@
    "transcript": "ثلت من الاولين",
    "first_ok": false,
    "last_ok": true,
-   "verdict": "FAIL"
+   "verdict": "FAIL",
+   "closure": {
+    "class": "argument",
+    "reason": "ثلت against ثله: ta marbuta written ه in the reference and heard ت; one letter, same word",
+    "instrument": "same-token reading"
+   }
   },
   {
    "key": "056040.mp3|64",
@@ -4035,7 +4262,12 @@
    "transcript": "وضل من يحموم",
    "first_ok": false,
    "last_ok": true,
-   "verdict": "FAIL"
+   "verdict": "FAIL",
+   "closure": {
+    "class": "argument",
+    "reason": "وضل against وظل: ض heard for ظ; one letter, same word",
+    "instrument": "same-token reading"
+   }
   },
   {
    "key": "056044.mp3|64",
@@ -4130,7 +4362,12 @@
    "transcript": "او ابانا الاولون",
    "first_ok": false,
    "last_ok": true,
-   "verdict": "FAIL"
+   "verdict": "FAIL",
+   "closure": {
+    "class": "argument",
+    "reason": "او + ابانا = اواباؤنا split by the reader into two tokens; the letters of the ayah first word are all present in order",
+    "instrument": "same-token reading"
+   }
   },
   {
    "key": "056049.mp3|64",
@@ -4434,7 +4671,12 @@
    "transcript": "هل انتم تزرعونه ام نحن الزارعون",
    "first_ok": false,
    "last_ok": true,
-   "verdict": "FAIL"
+   "verdict": "FAIL",
+   "closure": {
+    "class": "argument",
+    "reason": "the reader put هل before the ayah first word; everything after it matches the reference word for word",
+    "instrument": "same-token reading"
+   }
   },
   {
    "key": "056065.mp3|64",
@@ -4529,7 +4771,24 @@
    "transcript": "هل انتم انزلتموه من المزن ام نحن المنزلون",
    "first_ok": false,
    "last_ok": true,
-   "verdict": "FAIL"
+   "verdict": "FAIL",
+   "closure": {
+    "class": "argument",
+    "reason": "the reader put هل before the ayah first word; everything after it matches the reference word for word. هل is not 56:68 last word (مدهنون), so it is an inserted token, not audio carried over the boundary - cleared earlier on that ground",
+    "instrument": "same-token reading"
+   },
+   "reread": {
+    "condition_on_previous_text": false,
+    "transcript": "هل انتم انزلتموه من المزن ام نحن المنزلون",
+    "identical_to_first_read": true,
+    "last_word_end_s": 11.28,
+    "file_end_s": 12.53,
+    "speech_end_s": 12.53,
+    "trailing_silence_s": 0.0,
+    "reached_file_end": false,
+    "last_word_is_ayahs": true,
+    "closed_by_reread": false
+   }
   },
   {
    "key": "056070.mp3|64",
@@ -4757,7 +5016,24 @@
    "transcript": "افب هذا الحديث انتم مدهنون",
    "first_ok": false,
    "last_ok": true,
-   "verdict": "FAIL"
+   "verdict": "FAIL",
+   "closure": {
+    "class": "argument",
+    "reason": "افب + هذا = افبهاذا split by the reader; the ayah last word مدهنون is heard exactly",
+    "instrument": "same-token reading"
+   },
+   "reread": {
+    "condition_on_previous_text": false,
+    "transcript": "افب هذا الحديث انتم مدهنون",
+    "identical_to_first_read": true,
+    "last_word_end_s": 7.58,
+    "file_end_s": 8.505,
+    "speech_end_s": 8.51,
+    "trailing_silence_s": 0.0,
+    "reached_file_end": false,
+    "last_word_is_ayahs": true,
+    "closed_by_reread": false
+   }
   },
   {
    "key": "056082.mp3|64",
@@ -5519,5 +5795,19 @@
    "last_ok": true,
    "verdict": "pass"
   }
- ]
+ ],
+ "truncation_reread": {
+  "rows": 10,
+  "closed": 0,
+  "instrument": "whole file read again with condition_on_previous_text=False, same model and settings otherwise (faster-whisper small int8, ar, vad_filter=False, word_timestamps=True)",
+  "result": "all 10 re-reads came back word for word identical to the first read, so no row changed and none is explained by conditioning on previous text. The flag that selected them (early_stop) is set on 93 of the 290 rows, so it selects a class, not the failures",
+  "reached_end": "in the 4 files behind these rows the re-read last word ended 0.91 to 1.25 s before the file end and the files carry speech to their last sample (no trailing silence at -40 dB d=0.25). The last word it heard is the ayah last word in 5 of the 10 rows (056035, 056069 x2, 056081 x2) and is not in the other 5 (055064 x2, 055066 x2, 056006|128)",
+  "note": "a re-read that changes nothing is evidence that the reading is stable; it is not evidence that the reading is right"
+ },
+ "rung": {
+  "question": "does any failing read leave its own ayah and land on a word from a neighbouring one",
+  "method": "for each failing edge, the heard token scored by letter ratio against the ayah own edge word and against every word of ayahs n-2, n-1, n+1, n+2",
+  "answer": "none does. In 25 of 27 rows the ayah own word scores highest. The two exceptions are not climbs: 056043 ties 0.67 against 056044 ولا, and 056064|128 scores 0.67 against 056066 انا while its own انتم scores 0.57, but the heard token اان is the hamza of أأنتم split off, and the transcript continues تم. 057010|128 scores 0.57 against 057009 عبده for a token that comes from inside its own ayah in a repetition loop",
+  "covers": "this is the answer for the 13 ladder rows and the 4 surplus rows alike: a surplus row is one where the reader split or doubled a token of its own ayah, and it stays on the same rung"
+ }
 }
