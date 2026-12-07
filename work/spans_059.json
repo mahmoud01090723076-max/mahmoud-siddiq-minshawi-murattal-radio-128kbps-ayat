@@ -104,20 +104,26 @@
  "read_128": {
   "edition": "128",
   "files_read": 25,
-  "clean": 13,
+  "clean": 12,
   "flagged": 12,
   "chunked": 0,
   "method": "whole-file pass, readcheck.py read_file; 059020 windowed re-read",
-  "flagged_note": "each flagged row carries heard count, first and last heard tokens and the named cause in read.128.note"
+  "flagged_note": "each flagged row carries heard count, first and last heard tokens and the named cause in read.128.note",
+  "cleared": 13,
+  "recomputed_from_rows": true,
+  "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)"
  },
  "read_64": {
   "edition": "64",
   "files_read": 25,
-  "clean": 15,
+  "clean": 14,
   "flagged": 10,
   "chunked": 0,
   "method": "whole-file pass, readcheck.py read_file; 059020 windowed re-read",
-  "flagged_note": "each row carries heard count, first and last heard tokens and the named cause in read.64.note"
+  "flagged_note": "each row carries heard count, first and last heard tokens and the named cause in read.64.note",
+  "cleared": 11,
+  "recomputed_from_rows": true,
+  "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)"
  },
  "read_editions": {
   "128": 25,
