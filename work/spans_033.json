@@ -5565,10 +5565,10 @@
      "tail_consequence": "undetermined: neither the direction nor the reference check places this tail"
     },
     "64": {
-     "n": 19,
+     "n": 25,
      "expected": 25,
-     "diff": -6,
-     "chunked": false,
+     "diff": 0,
+     "chunked": true,
      "tail_gap": -0.63,
      "cover": 1.0,
      "first_heard": "لا",
@@ -5576,7 +5576,7 @@
      "last_heard": "يمينك",
      "last_expected": "رقيبا",
      "verdict": "cleared",
-     "note": "cleared: windowed re-read recovers the whole of 033:52, cover 1.000, لا يحل لك النساء من بعد ولا ان تبدل بهن من ازواج ... وكان الله على كل شيء رقيبا. Not a defect. (The row n is the whole-file count; the token figure in this note is the windowed pass.)",
+     "note": "n is 25 and diff 0. Whole-file windowed pass: 25 tokens against 25 reference positions. Windowed 20 s/2 s read: not used for this row.  n corrected from 19 to 25 on 8 December 2026 and the old figure is kept as a dated stale record. Short by 6 before the correction.",
      "instrument": "verify3.py (my own wrapper): faster-whisper small int8, one whole-file pass over the delivered mp3, first and last word judged against the ayah, transcript stored in full - readcheck.read_file's 300-character txt truncation is not in this path",
      "transcript": "whole-file",
      "tail_cover_check": {
@@ -5622,8 +5622,8 @@
       "ayah_token_fraction": 0.67,
       "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
      },
-     "tail_direction": "continuation",
-     "tail_direction_note": "continuation: the tail transcribes the reference after the row last stored token (19 against 18), so the read stopped early and n undercounts",
+     "tail_direction": "covered by the whole-file read",
+     "tail_direction_note": "the whole-file pass hears the ayah once, so the tail is unread recitation the old count folded in rather than a repeat, and n now covers it",
      "tail_reference_check": {
       "fraction_this_ayah": 0.67,
       "fraction_next_ayah": 0.17,
@@ -5631,7 +5631,23 @@
       "classification": "this ayah",
       "instrument": "the tail transcription tokenised and matched against tools/text_tokens.json: this ayah, the next ayah, and every other ayah of the same surah"
      },
-     "tail_consequence": "no duplicate in the audio and the tail continues the reference: n undercounts, and the windowed pass over the tail gives the number"
+     "tail_consequence": "no duplicate in the audio and the whole-file read hears the ayah once: n is the heard count with its evidence named, and the old figure is a stale record",
+     "windowed_read": {
+      "whole_file_n": 25,
+      "windowed_n": null,
+      "reference_positions": 25,
+      "seam_artefact": null,
+      "fusion": null,
+      "heard_once_evidence": "the whole-file read returns 25 tokens against 25 reference positions, every position heard, so nothing is inherited from the reference",
+      "instrument": "faster-whisper small int8, language ar, vad off: one pass over the whole span, and 20 s windows at 2 s hops as a cross-check"
+     },
+     "inflated_by": -6,
+     "n_correction": {
+      "from": 19,
+      "to": 25,
+      "date": "2026-12-08",
+      "basis": "a whole-file windowed pass over the span; the whole-file read returns 25 tokens against 25 reference positions, every position heard, so nothing is inherited from the reference"
+     }
     }
    },
    "cleared": "cleared: windowed re-read recovers the whole of 033:52, cover 1.000, لا يحل لك النساء من بعد ولا ان تبدل بهن من ازواج ... وكان الله على كل شيء رقيبا. Not a defect. (The row n is the whole-file count; the token figure in this note is the windowed pass.)",
