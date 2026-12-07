@@ -866,9 +866,13 @@ def gate(repo):
                     ident_sz += 1
                 if len(probe_pairs) < 24:
                     probe_pairs.append((_r['file'], ed, sha, sz))
-    print('GATE positive identification: %d of %d row-edition(s) name their audio by sha256 or byte size '
-          '(%d sha256, %d size); %d name neither, so those files cannot be told apart by content'
-          % (ident_ed, ed_total, ident_sha, ident_sz, ed_total - ident_ed))
+    if ed_total - ident_ed:
+        print('GATE positive identification: %d of %d row-edition(s) name their audio by sha256 or byte size '
+              '(%d sha256, %d size); %d name neither, so those files cannot be told apart by content'
+              % (ident_ed, ed_total, ident_sha, ident_sz, ed_total - ident_ed))
+    else:
+        print('GATE ok positive identification: every one of the %d row-edition(s) names its audio by sha256 '
+              'and byte size, so no row falls back to a file-name list' % ed_total)
     if clone_ed is None:
         for name, ed0, sha, sz in probe_pairs:
             if clone_ed:
