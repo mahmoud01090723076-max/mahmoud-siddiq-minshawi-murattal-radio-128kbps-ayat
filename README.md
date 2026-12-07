@@ -1868,9 +1868,12 @@ Read this before writing a table.
     the prose. Exit 41 is a count correction that puts n below a heard count the row itself records (rule 196), one
     row at birth; exit 42 is a statement in a note that its own row contradicts (rule 197), 44 statements over 35
     row-editions at birth.
-    Two things about how those counts reach a reader. The process exit code carries the first failure code the run
-    set, so a run that fires 20 and 42 reports 20; every code fired is now printed once at the end, because a check
-    that fails while the run looks the same is the failure the gate exists to prevent. And the fourth exit-34 figure
+    Two things about how those counts reach a reader. The process exit code carries the most severe code the run
+    fired, by the class order the codes table uses - HARD, then COULD-NOT-CHECK, then CANDIDATE, then NOTE - with
+    ties broken by the lowest number; it used to carry the first code set, which meant the lowest number, and exit
+    20 fires on every run, so every code above it was invisible in the status. The run also prints one line naming
+    every code it fired, because the status carries one number and a reader needs all of them. A check that fails
+    while the run looks the same is the failure the gate exists to prevent. And the fourth exit-34 figure
     is named for what it measures rather than for what happened: the gate cannot know a row left anything without
     memory of the previous state, so it counts rows that carry a count correction and are not short, which is the
     same population as the rows that left the short class seen from the tree instead of from history.
