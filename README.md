@@ -1443,3 +1443,30 @@ Read this before writing a table.
     gate in this tree would flag. On Minshawi the row's own edge words are the nearest thing (first_heard against
     first_expected under the normaliser ladder), so a file cut past its first word should show as a cleared or
     unsettled row rather than as a silent pass, but that is an argument and not a measurement until someone runs it.
+
+165. TWO PASSES THAT AGREE ARE ONE INSTRUMENT, NOT TWO WITNESSES. (wH's 19 exit-20 re-reads, and the reason their
+    agreement cannot be quoted as a clearance.) A whole-file pass and a 30 s windowed pass agree even when both are
+    wrong, because they are the same recogniser on the same audio with the same weights: a phrase the model drops
+    inside the file is dropped in the window too. Agreement therefore raises confidence in the COUNT and says nothing
+    about the AUDIO, and a record that offers it as evidence of a clean cut is offering the same reader twice. The
+    independent checks in this tree are the ones that leave the recogniser: the row's own edge words against the
+    reference's first and last, the duration per expected token against the fastest exact read in the surah, the
+    decoded master against the catalogue duration, and a cut that would have to have happened inside speech to
+    explain the loss.
+
+    What the 19 did establish, and it is worth keeping separate from what they did not: on all 19 the plan-span
+    duration is exact and the file carries the ayah's own first and last word, so nothing was cut short at either
+    end. The count shortfalls are collapse over repeated or interior phrases, which is a reader finding and not
+    missing audio. After both editions took the eight branches the population went 108 to 98: ten row-editions left,
+    none entered, and one that stayed moved from 31 to 33. A row leaving this population is not by itself a row
+    cleared - the same rewrite mechanism rule 163 records - so the ten are named in the merge record rather than
+    counted as progress.
+
+166. THE REFERENCE IS INDEXED [surah][ayah - 1], AND AN OFF-BY-ONE READS AS A WRONG AYAH. (found while building
+    tools/fusioncheck.py, in an ad-hoc script that had used [ayah].) tools/text_tokens.json holds one list per surah
+    with index 0 at ayah 1; in surah 1 that entry is the basmala, because the basmala is ayah 1 there. An index of
+    [ayah] therefore compares every read against the NEXT ayah, and the output looks like a read of the wrong file
+    rather than like a bug in the reader: the first attempt at the fusion test reported all eight token-bearing rows
+    as reading a different ayah than their file name, and the eight were right. The gate's own token count uses
+    [ayah - 1] and was never wrong, which is why the population's numbers held while the ad-hoc script's did not.
+    The general form is rule 158's: a check that reads the wrong cell reports a fault in the data.
