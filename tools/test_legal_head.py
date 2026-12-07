@@ -62,5 +62,44 @@ def main():
     print('SELF-TEST', 'ok' if not bad else f'FAILED {bad}')
     return 0 if not bad else 1
 
+# --- insertion positives for the n..n+2 window (gate: 8 rows, 16 row-editions) ---
+def test_insertions():
+    cases=[('012082','12',82,['واسال','اهل','الكتب']),
+           ('013009','13',9,['عالم','الغيب','والشهاده']),
+           ('013023','13',23,['جنات','تغري','من','تحتها'])]
+    for name,s,a,blk in cases:
+        ref=CS.TEXT[s][a-1]
+        ok=CS.legal_head(blk,ref)
+        print('POSITIVE insertion %s heard=%s ref=%s -> %s'%(name,blk[0],ref[0],ok))
+        assert ok, name
+
+def test_window_bound():
+    # A window widened past n+2 would admit a spill: the four reference letters survive in
+    # order with three letters inserted between them, so a 7-letter window scores 8/11=0.727
+    # while every window of n..n+2 tops out at 0.6. legal_head must stay False: the bound is
+    # a bound, not a hope.
+    import difflib
+    ref=['وسلم','الله','على']; h=list(CS._letters(['واسالام']))
+    n=len(CS._letters(ref[:1]))
+    def best(ws):
+        b=0.0
+        for w in ws:
+            if len(h)<=w: b=max(b,difflib.SequenceMatcher(None,h,CS._letters(ref[:1])).ratio()); break
+            for i in range(len(h)-w+1):
+                b=max(b,difflib.SequenceMatcher(None,h[i:i+w],CS._letters(ref[:1])).ratio())
+        return b
+    wide=round(best((n,n+1,n+2,n+3,n+4)),3); bound=round(best((n,n+1,n+2)),3)
+    ok=CS.legal_head(['واسالام'],ref)
+    print('NEGATIVE window bound n=%d bound=%.3f wide=%.3f legal_head=%s'%(n,bound,wide,ok))
+    assert wide>=0.7 and bound<0.7 and not ok
+
+test_insertions(); test_window_bound()
+
+
+def main2():
+    test_insertions(); test_window_bound(); return 0
+
+
 if __name__ == '__main__':
-    sys.exit(main())
+    rc = main()
+    sys.exit(main2() if rc == 0 else rc)
