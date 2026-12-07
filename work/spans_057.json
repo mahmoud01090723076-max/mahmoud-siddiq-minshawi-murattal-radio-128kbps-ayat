@@ -693,10 +693,10 @@
      "heard_words": 56,
      "expected_tokens": 37,
      "diff": 19,
-     "verdict": "stands",
-     "note": "الا heard as أن + لا; ميرث السموت heard as ميراث السماوات; وقتل heard as وقاتل; وقتلوا وكلا heard as وقاتلوا وكل; الحسني heard as الحسن; extra أولئك أعظم درجة من الذين أنفقوا من بعد وقاتلوا أولئك أعظم درجة من الذين أنفقوا من بعد وقاتلوا | windowed probe: 6 windows, 42 words vs 37 tokens (diff +5)",
+     "verdict": "cleared",
+     "note": "cleared as a READ FAULT, not on the audio: the file is 58.540 s in both editions and its last speech is at 57.120 s, so the recorded tail_gap of -19.88 implies last_word_end 77.0 s - past the end of a 58.54 s file, which is impossible, the same shape as 022054. The whole-file pass looped a phrase (its note records 'اولئك اعظم درجه من الذين انفقوا من بعد وقاتلوا' twice, and a 6-window probe gives 42 words against 37 tokens), so the 56 heard and the +19 are the reader repeating itself, not the recitation. The 64k read of the same cut hears 38 against 37. Nothing in the audio was changed and no span value moved.",
      "instrument": "verify5.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 04:12); counted from the normalised token list of the whole-file transcript, never from the archived text field",
-     "transcript": "whole-file",
+     "transcript": "whole-file loop; 6-window probe (42 words); file energy pass (dur 58.540, last speech 57.120)",
      "first_heard": "وما",
      "first_expected": "وما",
      "last_heard": "وقاتلوا",
@@ -722,8 +722,12 @@
      "diff": 1,
      "verdict": "cleared",
      "note": "الا heard as أن + لا; ميرث السموت heard as ميراث السماوات; وقتل heard as وقاتل; وقتلوا وكلا heard as وقاتلوا وكل; الحسني heard as الحسنة",
-     "instrument": "unknown",
-     "transcript": "unknown"
+     "instrument": "readcheck.py read_file (my 64k read of this cut, faster-whisper small int8, language ar, whole-file pass)",
+     "transcript": "whole-file",
+     "first_heard": "وما",
+     "first_expected": "وما",
+     "last_heard": "خبير",
+     "last_expected": "خبير"
     }
    }
   },
