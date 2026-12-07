@@ -24,6 +24,19 @@ Provenance rules, added after a night of verdicts that meant "a decision was rec
   names none of them is a template and is not a clearance.
   UNEXAMINED is a legal verdict and never satisfies a clean-required check.
 
+Boundary rules, from three real cut defects in one night (033:53|54 early, 063:4|5 early,
+042:14|15 late):
+  PAIR TEST. A file whose first heard token matches the previous ayah's text better than its
+  own opening is a boundary that MIGHT be wrong. False-positive classes, excluded by name:
+  muqatta at letter level, a vocative split off, a fused conjunction or preposition, merged
+  or split tokens, recogniser orthography.
+  SILENCE TEST. A cut inside speech cannot leave silence behind it. A file that ends with its
+  own last speech and 0.45 s or more of silence after it was not cut inside that word.
+  A cut defect loses a CONTIGUOUS head or tail; a gap in the MIDDLE of an ayah with the file
+  fully covered is a recogniser gap, not a cut.
+  A duration-per-word screen divides by the EXPECTED token count, never by the read's own.
+Run it with --pair.
+
 Exits non-zero when any violation is found. With --require-reads, a file carrying no
 per-row read record is also a failure (exit 2): a gate must not pass a file it never read.
 An exit 2 names what it found, not only what it wanted - "read recorded as a boolean on
@@ -371,6 +384,17 @@ def main():
         else:
             paths = [a for a in av if a.endswith('.json')]
         return files_mode(paths, opt('--repo', '.'), int(opt('--tol', '1')))
+    if '--pair' in av:
+        def opt(name, default=None):
+            if name not in av:
+                return default
+            k = av.index(name) + 1
+            return av[k] if k < len(av) else default
+        if '--sweep' in av:
+            paths = sorted(glob.glob(os.path.join(opt('--repo', '.'), 'work', 'spans_*.json')))
+        else:
+            paths = [a for a in av if a.endswith('.json')]
+        return pair_mode(paths, opt('--repo', '.'))
     if '--merge-check' in av:
         def opt(name, default=None):
             if name not in av:
@@ -466,6 +490,106 @@ def main():
         print('FAIL: %d file(s) carry no usable per-row read record, and --require-reads was given' % noread)
         return 2
     return 1 if (files_shape or files_judge or files_both) else 0
+
+
+# ---------------------------------------------------------------- boundary pair test
+import difflib
+
+def _norm_ar(w):
+    w = str(w)
+    for ch in '\u064B\u064C\u064D\u064E\u064F\u0650\u0651\u0652\u0670\u0640':
+        w = w.replace(ch, '')
+    for a, b in (('\u0623', '\u0627'), ('\u0625', '\u0627'), ('\u0622', '\u0627'),
+                 ('\u0649', '\u064A'), ('\u0629', '\u0647'), ('\u0626', '\u064A'), ('\u0624', '\u0648')):
+        w = w.replace(a, b)
+    return w.strip()
+
+def _sim_ar(a, b):
+    a, b = _norm_ar(a), _norm_ar(b)
+    if not a or not b:
+        return 0.0
+    if a == b:
+        return 1.0
+    if a.startswith(b) or b.startswith(a):
+        return 0.9
+    return difflib.SequenceMatcher(None, a, b).ratio()
+
+def pair_mode(paths, repo):
+    import re as _re
+    tok_path = os.path.join(repo, 'tools', 'text_tokens.json')
+    try:
+        ref = json.load(open(tok_path))
+    except Exception as e:
+        print('FAIL: cannot read the reference text at %s (%s) - the pair test cannot run' % (tok_path, e))
+        return 1
+    if not paths:
+        print('FAIL: --pair was given no span table to screen. A screen that reads nothing is not a pass.')
+        return 1
+    tables = screened = total = ortho = 0
+    defects, opens = [], []
+    for path in paths:
+        try:
+            doc = json.load(open(path))
+        except Exception:
+            continue
+        tables += 1
+        surah = os.path.basename(path).split('_')[-1].split('.')[0]
+        try:
+            ayahs = ref[str(int(surah))]
+        except Exception:
+            continue
+        for r in doc.get('files') or []:
+            rd = r.get('read')
+            if not isinstance(rd, dict):
+                continue
+            total += len(rd)
+            m = _re.match(r'^(\d{3})(\d{3})', str(r.get('file', '')))
+            if not m:
+                continue
+            ay = int(m.group(2))
+            for ed, b in rd.items():
+                if not isinstance(b, dict) or not b.get('first_heard'):
+                    continue
+                if ay < 2 or ay > len(ayahs):
+                    continue
+                prev = [w for w in ayahs[ay - 2] if w]
+                cur = [w for w in ayahs[ay - 1] if w]
+                if not prev or not cur:
+                    continue
+                screened += 1
+                fh = b['first_heard']
+                scored = [(_sim_ar(fh, w), w) for w in prev[-8:]]
+                pb, pmatch = max(scored)
+                ob = _sim_ar(fh, cur[0])
+                d = b.get('diff')
+                a1, a2 = _norm_ar(fh), _norm_ar(pmatch)
+                ham = (a1 != a2 and len(a1) == len(a2) and sum(1 for x, y in zip(a1, a2) if x != y) <= 1)
+                fused = (a1 != a2 and a2 and (a1.endswith(a2) or a1.startswith(a2) or a2.endswith(a1) or a2.startswith(a1)))
+                if pb >= 0.8 and ob < 0.8 and (ham or fused):
+                    ortho += 1
+                elif pb >= 0.8 and ob < 0.8:
+                    direction = ('EARLY (this file lost its tail)' if (isinstance(d, int) and d < 0) else
+                                 'LATE (this file kept the next ayah head)' if (isinstance(d, int) and d > 0) else
+                                 'direction unknown')
+                    defects.append((surah, r.get('file'), ed, fh, cur[0], pmatch, pb, ob, d, direction))
+                elif pb >= 0.6 and ob < 0.8:
+                    opens.append((surah, r.get('file'), ed, fh, cur[0], pb, ob, d))
+    print('')
+    print('%d table(s), %d row-edition(s) with a read record, %d carrying a first heard token (%.1f%% coverage)'
+          % (tables, total, screened, (100.0 * screened / total) if total else 0.0))
+    print('  BOUNDARY DEFECTS: %d' % len(defects))
+    for d in defects:
+        print('    %s %s [%s] first heard %r against its own %r; matched %r in the previous ayah (%.2f vs %.2f), diff %s: %s'
+              % (d[0], d[1], d[2], d[3], d[4], d[5], d[6], d[7], d[8], d[9]))
+    print('  excluded as recogniser orthography or a fused clitic: %d' % ortho)
+    print('  OPEN CANDIDATES (near-miss, not adjudicated): %d' % len(opens))
+    for c in opens[:20]:
+        print('    %s %s [%s] first heard %r against its own %r (%.2f vs %.2f), diff %s'
+              % (c[0], c[1], c[2], c[3], c[4], c[5], c[6], c[7]))
+    if screened == 0:
+        print('FAIL: 0 row-edition(s) screened - no row in these tables carries a first heard token.')
+        return 1
+    return 1 if defects else 0
 
 
 # ---------------------------------------------------------------- merge check
