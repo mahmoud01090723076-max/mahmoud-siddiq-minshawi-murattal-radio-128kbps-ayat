@@ -69,3 +69,25 @@ substitutions across the 47, and every delta is fully accounted for by the named
 
 So part 39 has two edge files (039009 and 039038) and no count problem: the deltas are the reader's
 tokenisation, not missing or extra recitation.
+
+## The head window (new standing instrument, spans_039)
+What it is: a whole-file read's first token can be a mishearing of the ayah's opening word - the reader
+loses the head in the middle of a long transcript. The head window reads only the first N seconds of the
+delivered file, VAD off, condition_on_previous_text=False, and asks whether the ayah's first word is
+there. It is the mirror of the tail window and the two are not interchangeable: the tail window asks
+whose words a surplus is, the head window asks whether the opening word is present.
+
+Settings: 3.0 s first, then 6.0 s only if the 3 s window returns nothing. VAD off. The envelope check
+that goes with it uses 10 ms frames at -45 dB, and the envelope is what says whether the cut sits in a
+pause.
+
+Rule that travels with it: a window that returns nothing is not evidence of absence, and a window that
+returns something which is not the word is not evidence of presence. Those are three different facts -
+heard the word, heard something else, heard nothing - and the record must not let one stand in for
+another.
+
+Applied to every row whose first edge was not exact, not only to the rows it was expected to rescue:
+27 row-editions, 23 recovered the word (7 at the exact rung, 7 skeleton, 9 containment), 4 did not
+(039022 and 039038, both editions). The strict head-edge set - first edge below every rung - is 4
+row-editions over 2 files: 039009, recovered by the window on the text امنه at the containment rung,
+and 039038, which the window did not recover.
