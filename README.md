@@ -1573,3 +1573,26 @@ Read this before writing a table.
     pass and the movement is recorded rather than smoothed: exit 39 went 688 to 687 in both clones when
     005057[64] began recording a windowed pass instead of a whole-file floor, and 002023[64] went from cleared to
     open in the 128k clone, which is the honest state for a row whose master check is an unsettled 128k row.
+
+    002023[64] moved from cleared to open in the 128k clone for a reason that belongs beside that number rather than
+    in a message: its master check is the 128k row, and that row is unsettled, so the clear had nothing under it. The
+    64k clone already carried the OPEN disposition; the 128k copy carried a cleared verdict with no disposition and no
+    citation, which is the state exit 37 exists to catch. It is the one row in the corpus whose two copies disagreed on
+    the verdict itself, and the record here is so that nobody reopens the question a third time.
+
+174. THE SEAM SCAN HAS A PRIMING SEQUENCE, AND ITS TWO STEPS HAVE TO RUN IN THIS ORDER BEFORE A ZERO MEANS ANYTHING.
+    (wB-seam-004: 176 seams per edition, none continuous.) The measurement decodes the last 0.40 s of file N and the
+    first 0.40 s of file N+1 to 16 kHz mono, frames at 20 ms, and calls a frame voiced above -45 dBFS; a seam is
+    CONTINUOUS when the tail and the head each carry at least two voiced frames with no silent frame between them at
+    the join, which is the owner's case exactly - sound still running through the boundary rather than silence on one
+    side. Two steps come before the number. First the head window skips the codec's priming silence: an mp3's first
+    ~1105 samples, about 25 ms at 44.1 kHz, decode to silence, so a head measured from 0.0 s reports zero voiced frames
+    on a file that is speaking from its first sample. The first run of the control did exactly that - a file split at
+    21.06 s inside voiced audio returned tail 20, head 0, continuous false - and that false negative would have read as
+    a clean corpus. With 40 ms of lead-in skipped, the same split returns tail 20, head 20, continuous true. Second, the
+    control is a positive one and it runs before the scan: a synthetic split inside voiced audio has to come back
+    continuous, because a screen that cannot return continuous on a continuous seam returns zero for the same reason on
+    every seam it is pointed at. Only after both does 176 seams per edition at zero continuous mean the cuts are clean,
+    which for spans_004 they are: every boundary has silence on at least one side, and the madd-still-sounding case is
+    what this catches and no word-level screen can see. A continuous seam is recorded with edge_class empty and a note
+    that it needs an ear, never cleared on position and identity.
