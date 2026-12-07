@@ -165,11 +165,12 @@ def _tail_match(heard_words, ref_words, window=4):
     n=len(r)
     seg=h[-max(n+4,6):]
     if r in seg: return True
-    # The same defect legal_head had: comparing a window longer than the reference caps the
-    # achievable ratio at 2r/(w+r), so a short final word passed only when the recogniser
-    # spelled it letter for letter. 4,921 of the mushaf's 6,236 ayat end on a word of six
-    # letters or fewer and 1,484 of those were unpassable at their own length. Compare the
-    # reference against the best len(r)-letter window of the heard letters instead.
+    # The tail failure was NOT the head's length ceiling. r here is the letters of the last
+    # TWO reference words joined, so the 2r/(w+r) cap only bit when that joined string was
+    # three letters or fewer - 19 of 6,236 ayat - and a spill is still refused at that length.
+    # The real defect was the word boundary: the recogniser splits one word across two tokens
+    # (شيا امرا as يجي اتشعي ان امرا), so a fixed offset window missed it. Comparing the
+    # reference against the best len(r)-letter window of the heard letters handles the split.
     if len(h)<=n:
         return difflib.SequenceMatcher(None,h,r).ratio()>=0.7
     return max(difflib.SequenceMatcher(None,h[i:i+n],r).ratio()
@@ -214,11 +215,21 @@ def legal_head(tokblock,ref):
     # the mushaf's 6,236 ayat depended entirely on the exact-substring test above, and a
     # one-letter spelling difference in the first word made the ayah illegal for the DP.
     # Part 61 refused with no legal assignment for exactly this: 056:005 وبست heard وبسه.
+    # A window of exactly len(r) letters rejects a recogniser INSERTION inside the word: a
+    # three-letter word heard with one extra letter scores 0.667 in a three-letter window and
+    # 0.75 in a five-letter one, so removing the length ceiling introduced an insertion ceiling.
+    # The defect is the window length, not the threshold: score the best window of n, n+1 and
+    # n+2 letters. Bounded on purpose - a spill has to align a whole word the ayah does not
+    # contain, and the score still has to clear 0.7.
     n=len(r)
-    if len(h)<=n:
-        return difflib.SequenceMatcher(None,h,r).ratio()>=0.7
-    return max(difflib.SequenceMatcher(None,h[i:i+n],r).ratio()
-               for i in range(len(h)-n+1))>=0.7
+    best=0.0
+    for w in (n, n+1, n+2):
+        if len(h)<=w:
+            best=max(best,difflib.SequenceMatcher(None,h,r).ratio())
+            break
+        for i in range(len(h)-w+1):
+            best=max(best,difflib.SequenceMatcher(None,h[i:i+w],r).ratio())
+    return best>=0.7
 
 def legal_end(tokblock,ref):
     """A segment may end only at a block whose ASR tail carries the ayah's own last words.
