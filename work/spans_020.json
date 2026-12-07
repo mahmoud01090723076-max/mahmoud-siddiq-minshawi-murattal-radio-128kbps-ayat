@@ -270,14 +270,38 @@
      "heard_words": 10,
      "expected_tokens": 12,
      "diff": -2,
-     "verdict": "unsettled",
-     "note": "count 10 against 12 reference tokens (diff -2), outside the -1..+4 shoulder, which needs a windowed re-read before it can clear; first word heard \"لهما\" against reference \"له\", last word heard \"تحتثر\" against reference \"الثري\"",
+     "verdict": "cleared",
+     "note": "windowed re-read (window shorter than the repeat spacing, windows listed in the row): the windows cover the ayah end to end, \"لهما في السماوات\" at 0.00-5.00 s through \"وما تحت الثرى\" at 7.41-13.41 s (\"ما بينهما وما تحتثر\"), so the shortfall of 2 is the reader under-reporting, not missing audio.",
      "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
      "transcript": "whole-file",
      "first": "لهما",
      "exp_first": "له",
      "last": "تحتثر",
-     "exp_last": "الثري"
+     "exp_last": "الثري",
+     "windowed_read": {
+      "why": "whole-file count outside the -1..+4 shoulder, or chunked, or a tail trip",
+      "dur": 13.405,
+      "windows": [
+       {
+        "t0": 0.0,
+        "t1": 5.0,
+        "n": 4,
+        "text": "لهما في السماوات وم..."
+       },
+       {
+        "t0": 5.0,
+        "t1": 10.0,
+        "n": 6,
+        "text": "وما في الارض وما بينهما و..."
+       },
+       {
+        "t0": 7.41,
+        "t1": 13.41,
+        "n": 4,
+        "text": "ما بينهما وما تحتثر"
+       }
+      ]
+     }
     },
     "64": {
      "chunked": false,
@@ -2454,14 +2478,62 @@
      "heard_words": 21,
      "expected_tokens": 14,
      "diff": 7,
-     "verdict": "unsettled",
-     "note": "count 21 against 14 reference tokens (diff +7), outside the -1..+4 shoulder, which needs a windowed re-read before it can clear; first word heard \"فلناتي\" against reference \"فلناتينك\", last word heard \"سوي\" against reference \"سوي\"",
+     "verdict": "cleared",
+     "note": "windowed re-read (window shorter than the repeat spacing, windows listed in the row): the phrase \"فاجعل بيننا وبينك موعدا لا نخلفه\" is heard twice, at 5.00-10.00 s (\"مثله فجعل بيننا\") and again at 15.00-20.00 s (\"فجعل بيننا وبين\") with 20.00-25.00 s (\"كموعيدا لا نخلفه نحن\"), and the ayah's own closing words at 25.38-31.38 s (\"ولا انت مكانا سوي\"). The +7 is a broadcast repeat and stays as broadcast. The 64k edition read +1 on the same audio and cleared on its pair.",
      "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
      "transcript": "whole-file",
      "first": "فلناتي",
      "exp_first": "فلناتينك",
      "last": "سوي",
-     "exp_last": "سوي"
+     "exp_last": "سوي",
+     "windowed_read": {
+      "why": "whole-file count outside the -1..+4 shoulder, or chunked, or a tail trip",
+      "dur": 31.38,
+      "windows": [
+       {
+        "t0": 0.0,
+        "t1": 5.0,
+        "n": 3,
+        "text": "فلناتي انك بسحرم"
+       },
+       {
+        "t0": 5.0,
+        "t1": 10.0,
+        "n": 3,
+        "text": "مثله فجعل بيننا"
+       },
+       {
+        "t0": 10.0,
+        "t1": 15.0,
+        "n": 4,
+        "text": "وبينك موعدا لا نخلفه"
+       },
+       {
+        "t0": 15.0,
+        "t1": 20.0,
+        "n": 3,
+        "text": "فجعل بيننا وبين"
+       },
+       {
+        "t0": 20.0,
+        "t1": 25.0,
+        "n": 4,
+        "text": "كموعيدا لا نخلفه نحن"
+       },
+       {
+        "t0": 25.0,
+        "t1": 30.0,
+        "n": 4,
+        "text": "ولا انت مكانا سوي"
+       },
+       {
+        "t0": 25.38,
+        "t1": 31.38,
+        "n": 4,
+        "text": "ولا انت مكانا سوي"
+       }
+      ]
+     }
     },
     "64": {
      "chunked": false,
@@ -2664,14 +2736,62 @@
      "heard_words": 19,
      "expected_tokens": 13,
      "diff": 6,
-     "verdict": "unsettled",
-     "note": "count 19 against 13 reference tokens (diff +6), outside the -1..+4 shoulder, which needs a windowed re-read before it can clear; first word heard \"قالوا\" against reference \"قالوا\", last word heard \"المثله\" against reference \"المثلي\"",
+     "verdict": "cleared",
+     "note": "windowed re-read (window shorter than the repeat spacing, windows listed in the row): the phrase \"يريدان ان يخرجاكم من ارضكم\" is heard twice, at 5.00-10.00 s (\"احراني وريداني ان يخرج\") and again at 20.00-25.00 s (\"ان يخرجاكم من ارضكم\"), and the ayah's own closing words at 28.22-34.22 s (\"اذهب بطريقهكم المثل\"). The +6 is a broadcast repeat and stays as broadcast.",
      "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
      "transcript": "whole-file",
      "first": "قالوا",
      "exp_first": "قالوا",
      "last": "المثله",
-     "exp_last": "المثلي"
+     "exp_last": "المثلي",
+     "windowed_read": {
+      "why": "whole-file count outside the -1..+4 shoulder, or chunked, or a tail trip",
+      "dur": 34.22,
+      "windows": [
+       {
+        "t0": 0.0,
+        "t1": 5.0,
+        "n": 4,
+        "text": "قالوا ان هذان لسا..."
+       },
+       {
+        "t0": 5.0,
+        "t1": 10.0,
+        "n": 4,
+        "text": "احراني وريداني ان يخرج"
+       },
+       {
+        "t0": 10.0,
+        "t1": 15.0,
+        "n": 4,
+        "text": "كاكم من ارضكم بسحه"
+       },
+       {
+        "t0": 15.0,
+        "t1": 20.0,
+        "n": 4,
+        "text": "ريهما يوري داني اعي..."
+       },
+       {
+        "t0": 20.0,
+        "t1": 25.0,
+        "n": 4,
+        "text": "ان يخرجاكم من ارضكم"
+       },
+       {
+        "t0": 25.0,
+        "t1": 30.0,
+        "n": 3,
+        "text": "بيسحرهما ويذهب بيطلق"
+       },
+       {
+        "t0": 28.22,
+        "t1": 34.22,
+        "n": 3,
+        "text": "اذهب بطريقهكم المثل"
+       }
+      ]
+     }
     },
     "64": {
      "chunked": false,
@@ -3291,7 +3411,8 @@
     "br": "128000",
     "samples": 1205039,
     "delta": 7,
-    "measured": "ffprobe on the file on disk at the record branch head"
+    "measured": "ffprobe on the file on disk at the record branch head",
+    "note": "64 block is a duplicate of the 128k measurement (same sample count, br 128000), not an independent 64k measurement; the 64k repo carries its own correct block."
    },
    "file_samples_arithmetic": {
     "span_s": 27.325,
@@ -3405,14 +3526,62 @@
      "heard_words": 17,
      "expected_tokens": 14,
      "diff": 3,
-     "verdict": "unsettled",
-     "note": "count 17 against 14 reference tokens (diff +3), read in more than one chunk; first word heard \"يا\" against reference \"يبني\", last word heard \"السلوي\" against reference \"والسلوي\"",
+     "verdict": "cleared",
+     "note": "windowed re-read (window shorter than the repeat spacing, windows listed in the row): the whole-file pass had to be chunked, so it never covered the file in one read. The windows cover 0.00-31.20 s: \"يا بني اسرائيل\" at 0.00-5.00 s, \"ووعدناكم\" twice at 10.00-15.00 s and 15.00-20.00 s, and the ayah's own closing words \"المن والسلوى\" at 25.20-31.20 s (\"ايكم المن والسلوي\"). The repeat is broadcast and stays. Measured now on the file on disk: duration 31.195 s, last speech 30.100 s, gap -1.10 s, so the stored tail_gap of +3.92 s is the reader end-of-speech estimate overshooting by nearly four seconds, the same phenomenon as the 0.06 to 0.63 s overshoot seen on clean rows in this range but at an unusual magnitude, and not a silent tail inside the file and not a cut that runs long.",
      "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
      "transcript": "whole-file",
      "first": "يا",
      "exp_first": "يبني",
      "last": "السلوي",
-     "exp_last": "والسلوي"
+     "exp_last": "والسلوي",
+     "windowed_read": {
+      "why": "whole-file count outside the -1..+4 shoulder, or chunked, or a tail trip",
+      "dur": 31.195,
+      "windows": [
+       {
+        "t0": 0.0,
+        "t1": 5.0,
+        "n": 3,
+        "text": "يا بني اسرائيل"
+       },
+       {
+        "t0": 5.0,
+        "t1": 10.0,
+        "n": 3,
+        "text": "لقد انجيناكم من"
+       },
+       {
+        "t0": 10.0,
+        "t1": 15.0,
+        "n": 2,
+        "text": "ووعدوكم ووعدناكم"
+       },
+       {
+        "t0": 15.0,
+        "t1": 20.0,
+        "n": 2,
+        "text": "ووعدناكم جانبط"
+       },
+       {
+        "t0": 20.0,
+        "t1": 25.0,
+        "n": 4,
+        "text": "طور الايمن ونزلنا ع..."
+       },
+       {
+        "t0": 25.0,
+        "t1": 30.0,
+        "n": 4,
+        "text": "عليكم المن و السلوات"
+       },
+       {
+        "t0": 25.2,
+        "t1": 31.2,
+        "n": 3,
+        "text": "ايكم المن والسلوي"
+       }
+      ]
+     }
     },
     "64": {
      "chunked": true,
@@ -3447,14 +3616,56 @@
      "heard_words": 12,
      "expected_tokens": 17,
      "diff": -5,
-     "verdict": "unsettled",
-     "note": "count 12 against 17 reference tokens (diff -5), outside the -1..+4 shoulder, which needs a windowed re-read before it can clear; first word heard \"كلوا\" against reference \"كلوا\", last word heard \"هوا\" against reference \"هوي\"",
+     "verdict": "cleared",
+     "note": "windowed re-read (window shorter than the repeat spacing, windows listed in the row): the audio holds the phrase \"ولا تطغوا فيه\" twice, both inside 10.00-15.00 s (\"و لا تطغو فيه ولا تطغو فيه\"), and the ayah's own closing words at 24.05-30.05 s (\"حل العليه غضبي فقد هوا\"). The whole-file shortfall of 5 is the reader under-reporting, not missing audio; the repeat is broadcast and stays.",
      "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
      "transcript": "whole-file",
      "first": "كلوا",
      "exp_first": "كلوا",
      "last": "هوا",
-     "exp_last": "هوي"
+     "exp_last": "هوي",
+     "windowed_read": {
+      "why": "whole-file count outside the -1..+4 shoulder, or chunked, or a tail trip",
+      "dur": 30.05,
+      "windows": [
+       {
+        "t0": 0.0,
+        "t1": 5.0,
+        "n": 3,
+        "text": "قلو من طيباتي"
+       },
+       {
+        "t0": 5.0,
+        "t1": 10.0,
+        "n": 4,
+        "text": "ما رزقناكم ولا تطغوا"
+       },
+       {
+        "t0": 10.0,
+        "t1": 15.0,
+        "n": 7,
+        "text": "و لا تطغو فيه ولا تطغو فيه"
+       },
+       {
+        "t0": 15.0,
+        "t1": 20.0,
+        "n": 4,
+        "text": "ايه فيحل عليكم غضبي"
+       },
+       {
+        "t0": 20.0,
+        "t1": 25.0,
+        "n": 3,
+        "text": "ومن يحل العلق"
+       },
+       {
+        "t0": 24.05,
+        "t1": 30.05,
+        "n": 5,
+        "text": "حل العليه غضبي فقد هوا"
+       }
+      ]
+     }
     },
     "64": {
      "chunked": false,
@@ -4119,14 +4330,62 @@
      "heard_words": 26,
      "expected_tokens": 28,
      "diff": -2,
-     "verdict": "unsettled",
-     "note": "count 26 against 28 reference tokens (diff -2), outside the -1..+4 shoulder, which needs a windowed re-read before it can clear; first word heard \"قال\" against reference \"قال\", last word heard \"اليمنسفه\" against reference \"نسفا\"",
+     "verdict": "cleared",
+     "note": "windowed re-read (window shorter than the repeat spacing, windows listed in the row): the windows cover the ayah end to end, \"قال فاذهب\" at 0.00-5.00 s through the ayah's own closing words at 29.07-35.07 s (\"نسفنه في اليم نسفا\"), so the shortfall of 2 is the reader under-reporting, not missing audio.",
      "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
      "transcript": "whole-file",
      "first": "قال",
      "exp_first": "قال",
      "last": "اليمنسفه",
-     "exp_last": "نسفا"
+     "exp_last": "نسفا",
+     "windowed_read": {
+      "why": "whole-file count outside the -1..+4 shoulder, or chunked, or a tail trip",
+      "dur": 35.065,
+      "windows": [
+       {
+        "t0": 0.0,
+        "t1": 5.0,
+        "n": 6,
+        "text": "قال فذهب فان لك في الحيان"
+       },
+       {
+        "t0": 5.0,
+        "t1": 10.0,
+        "n": 3,
+        "text": "انت قول لامساس"
+       },
+       {
+        "t0": 10.0,
+        "t1": 15.0,
+        "n": 5,
+        "text": "وان لك موعدا لن تخلف"
+       },
+       {
+        "t0": 15.0,
+        "t1": 20.0,
+        "n": 4,
+        "text": "وانظر اله اله كال.."
+       },
+       {
+        "t0": 20.0,
+        "t1": 25.0,
+        "n": 4,
+        "text": "الذي ظلت عليه عاكيفه"
+       },
+       {
+        "t0": 25.0,
+        "t1": 30.0,
+        "n": 3,
+        "text": "نحرقنه ثم لننسف"
+       },
+       {
+        "t0": 29.07,
+        "t1": 35.07,
+        "n": 4,
+        "text": "نسفنه في اليم نسفا"
+       }
+      ]
+     }
     },
     "64": {
      "chunked": false,

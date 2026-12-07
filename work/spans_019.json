@@ -687,7 +687,8 @@
     "br": "128000",
     "samples": 471215,
     "delta": 7,
-    "measured": "ffprobe on the file on disk at the record branch head"
+    "measured": "ffprobe on the file on disk at the record branch head",
+    "note": "64 block is a duplicate of the 128k measurement (same sample count, br 128000), not an independent 64k measurement; the 64k repo carries its own correct block."
    },
    "file_samples_arithmetic": {
     "span_s": 10.685,
@@ -840,7 +841,8 @@
     "br": "128000",
     "samples": 558767,
     "delta": 20,
-    "measured": "ffprobe on the file on disk at the record branch head"
+    "measured": "ffprobe on the file on disk at the record branch head",
+    "note": "64 block is a duplicate of the 128k measurement (same sample count, br 128000), not an independent 64k measurement; the 64k repo carries its own correct block."
    },
    "file_samples_arithmetic": {
     "span_s": 12.67,
@@ -1077,7 +1079,8 @@
     "br": "128000",
     "samples": 876719,
     "delta": 11,
-    "measured": "ffprobe on the file on disk at the record branch head"
+    "measured": "ffprobe on the file on disk at the record branch head",
+    "note": "64 block is a duplicate of the 128k measurement (same sample count, br 128000), not an independent 64k measurement; the 64k repo carries its own correct block."
    },
    "file_samples_arithmetic": {
     "span_s": 19.88,
@@ -1191,14 +1194,62 @@
      "heard_words": 23,
      "expected_tokens": 18,
      "diff": 5,
-     "verdict": "unsettled",
-     "note": "count 23 against 18 reference tokens (diff +5), outside the -1..+4 shoulder, which needs a windowed re-read before it can clear; first word heard \"فكولي\" against reference \"فكلي\", last word heard \"انسيه\" against reference \"انسيا\"",
+     "verdict": "cleared",
+     "note": "windowed re-read (window shorter than the repeat spacing, windows listed in the row): the file holds the phrase \"قولي اني نذرت للرحمن صوما\" twice, heard at 15.00-20.00 s (\"قولي اني نذرتوا للرحم\") and again at 25.00-30.00 s (\"انني نذرت للرحمان\"), and the ayah's own closing words \"لن اكلم اليوم انسيا\" at 31.77-37.77 s (\"لن اكلم اليوم انسيه\"). The +5 is a broadcast repeat and stays as broadcast.",
      "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
      "transcript": "whole-file",
      "first": "فكولي",
      "exp_first": "فكلي",
      "last": "انسيه",
-     "exp_last": "انسيا"
+     "exp_last": "انسيا",
+     "windowed_read": {
+      "why": "whole-file count outside the -1..+4 shoulder, or chunked, or a tail trip",
+      "dur": 37.77,
+      "windows": [
+       {
+        "t0": 0.0,
+        "t1": 5.0,
+        "n": 3,
+        "text": "فاكولي وشربي وقرعي"
+       },
+       {
+        "t0": 5.0,
+        "t1": 10.0,
+        "n": 2,
+        "text": "فاما تراي"
+       },
+       {
+        "t0": 10.0,
+        "t1": 15.0,
+        "n": 5,
+        "text": "ان من البشر احدا فق"
+       },
+       {
+        "t0": 15.0,
+        "t1": 20.0,
+        "n": 4,
+        "text": "قولي اني نذرتوا للرحم"
+       },
+       {
+        "t0": 20.0,
+        "t1": 25.0,
+        "n": 3,
+        "text": "ما نصوم فقولي"
+       },
+       {
+        "t0": 25.0,
+        "t1": 30.0,
+        "n": 4,
+        "text": "انني نذرت للرحمان صحيح"
+       },
+       {
+        "t0": 31.77,
+        "t1": 37.77,
+        "n": 4,
+        "text": "لن اكلم اليوم انسيه"
+       }
+      ]
+     }
     },
     "64": {
      "chunked": false,
@@ -1401,14 +1452,44 @@
      "heard_words": 9,
      "expected_tokens": 11,
      "diff": -2,
-     "verdict": "unsettled",
-     "note": "count 9 against 11 reference tokens (diff -2), outside the -1..+4 shoulder, which needs a windowed re-read before it can clear; first word heard \"واجعلني\" against reference \"وجعلني\", last word heard \"دمتحيا\" against reference \"حيا\"",
+     "verdict": "cleared",
+     "note": "windowed re-read (window shorter than the repeat spacing, windows listed in the row): the windows cover the ayah end to end, from \"وجعلني مباركا\" at 0.00-5.00 s to \"ما دمت حيا\" at 10.01-16.01 s (\"اتي و الزكاه مادم تحيا\"), so the whole-file shortfall of 2 is the reader under-reporting, not missing audio.",
      "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
      "transcript": "whole-file",
      "first": "واجعلني",
      "exp_first": "وجعلني",
      "last": "دمتحيا",
-     "exp_last": "حيا"
+     "exp_last": "حيا",
+     "windowed_read": {
+      "why": "whole-file count outside the -1..+4 shoulder, or chunked, or a tail trip",
+      "dur": 16.01,
+      "windows": [
+       {
+        "t0": 0.0,
+        "t1": 5.0,
+        "n": 3,
+        "text": "وجعلني مباركا اين"
+       },
+       {
+        "t0": 5.0,
+        "t1": 10.0,
+        "n": 4,
+        "text": "لا كنت واوصاني بالصلاه"
+       },
+       {
+        "t0": 10.0,
+        "t1": 15.0,
+        "n": 3,
+        "text": "وزكاه مادم تحيا"
+       },
+       {
+        "t0": 10.01,
+        "t1": 16.01,
+        "n": 5,
+        "text": "اتي و الزكاه مادم تحيا"
+       }
+      ]
+     }
     },
     "64": {
      "chunked": false,
@@ -2952,7 +3033,8 @@
     "br": "128000",
     "samples": 635951,
     "delta": 29,
-    "measured": "ffprobe on the file on disk at the record branch head"
+    "measured": "ffprobe on the file on disk at the record branch head",
+    "note": "64 block is a duplicate of the 128k measurement (same sample count, br 128000), not an independent 64k measurement; the 64k repo carries its own correct block."
    },
    "file_samples_arithmetic": {
     "span_s": 14.42,
@@ -3192,14 +3274,62 @@
      "heard_words": 21,
      "expected_tokens": 16,
      "diff": 5,
-     "verdict": "unsettled",
-     "note": "count 21 against 16 reference tokens (diff +5), outside the -1..+4 shoulder, which needs a windowed re-read before it can clear; first word heard \"واذا\" against reference \"واذا\", last word heard \"نديا\" against reference \"نديا\"",
+     "verdict": "cleared",
+     "note": "windowed re-read (window shorter than the repeat spacing, windows listed in the row): the phrase \"قال الذين كفروا للذين امنوا\" is heard twice, at 10.00-15.00 s (\"للذين كفروا للذين اقرا\") and again at 20.00-25.00 s (\"ان كفروا للذين امنوا\"), and the ayah's own closing words \"مقاما واحسن نديا\" at 28.92-34.92 s. The +5 is a broadcast repeat and stays as broadcast.",
      "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
      "transcript": "whole-file",
      "first": "واذا",
      "exp_first": "واذا",
      "last": "نديا",
-     "exp_last": "نديا"
+     "exp_last": "نديا",
+     "windowed_read": {
+      "why": "whole-file count outside the -1..+4 shoulder, or chunked, or a tail trip",
+      "dur": 34.92,
+      "windows": [
+       {
+        "t0": 0.0,
+        "t1": 5.0,
+        "n": 3,
+        "text": "واذا تطلع عليهم"
+       },
+       {
+        "t0": 5.0,
+        "t1": 10.0,
+        "n": 3,
+        "text": "ماياتنا بينا تنقي"
+       },
+       {
+        "t0": 10.0,
+        "t1": 15.0,
+        "n": 4,
+        "text": "للذين كفروا للذين اقرا"
+       },
+       {
+        "t0": 15.0,
+        "t1": 20.0,
+        "n": 3,
+        "text": "امنوا قال الذي"
+       },
+       {
+        "t0": 20.0,
+        "t1": 25.0,
+        "n": 4,
+        "text": "ان كفروا للذين امنوا"
+       },
+       {
+        "t0": 25.0,
+        "t1": 30.0,
+        "n": 4,
+        "text": "لي الفريقين خير مقا..."
+       },
+       {
+        "t0": 28.92,
+        "t1": 34.92,
+        "n": 3,
+        "text": "مقام واحسن نديا"
+       }
+      ]
+     }
     },
     "64": {
      "chunked": false,
@@ -3441,7 +3571,8 @@
     "br": "128000",
     "samples": 456239,
     "delta": 25,
-    "measured": "ffprobe on the file on disk at the record branch head"
+    "measured": "ffprobe on the file on disk at the record branch head",
+    "note": "64 block is a duplicate of the 128k measurement (same sample count, br 128000), not an independent 64k measurement; the 64k repo carries its own correct block."
    },
    "file_samples_arithmetic": {
     "span_s": 10.345,
@@ -3552,7 +3683,8 @@
     "br": "128000",
     "samples": 384815,
     "delta": 43,
-    "measured": "ffprobe on the file on disk at the record branch head"
+    "measured": "ffprobe on the file on disk at the record branch head",
+    "note": "64 block is a duplicate of the 128k measurement (same sample count, br 128000), not an independent 64k measurement; the 64k repo carries its own correct block."
    },
    "file_samples_arithmetic": {
     "span_s": 8.725,
