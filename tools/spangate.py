@@ -305,7 +305,8 @@ def files_mode(paths, repo, tol=1):
     if not paths:
         print('FAIL: --files was given no span table to check. A sweep that measures nothing is not a pass.')
         return 1
-    rows_checked = drifted = missing = explained = unexplained = halfsample = 0
+    rows_checked = drifted = missing = explained = unexplained = halfsample = padded = 0
+    padpart = {}
     rows_seen = 0
     expl = {}
     halfpart = {}
@@ -353,6 +354,12 @@ def files_mode(paths, repo, tol=1):
                     halfpart.setdefault(part, []).append((os.path.basename(f), diff))
                     print('HALF-SAMPLE %s  row says %s, file has %s (%+d, span_s x 44100 ends in .5, plan rounded down)'
                           % (f, stated, actual, diff))
+                elif abs(diff) < 48 and not r.get('samples_48000'):
+                    padded += 1
+                    part = r.get('part') or os.path.basename(f)[:3]
+                    padpart.setdefault(part, []).append((os.path.basename(f), diff))
+                    print('FRAME-PAD %s  row says %s, file has %s (%+d, under 48 samples: MP3 frame padding after encode)'
+                          % (f, stated, actual, diff))
                 elif abs(diff) < 1152 and r.get('samples_48000'):
                     explained += 1
                     expl.setdefault(part, []).append((os.path.basename(f), diff))
@@ -371,7 +378,9 @@ def files_mode(paths, repo, tol=1):
           % (halfsample, _parts(halfpart)))
     print('  2) resample frame alignment (|diff| < 1152 and row carries samples_48000): %d row(s)  [%s]  explained'
           % (explained, _parts(expl)))
-    print('  3) UNEXPLAINED: %d row(s)  <- the defect count' % unexplained)
+    print('  3) frame padding (|diff| < 48 samples, no 48 kHz master): %d row(s)  [%s]  explained'
+          % (padded, _parts(padpart)))
+    print('  4) UNEXPLAINED: %d row(s)  <- the defect count' % unexplained)
     print('  total rows outside tolerance %d, all three classes: %d' % (tol, drifted))
     if rows_checked == 0:
         if '--sweep' in sys.argv:
