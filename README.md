@@ -1721,3 +1721,24 @@ Read this before writing a table.
     reference has it once (029046 واحد, 009083 تقاتلوا, 004150 ويقولون, 004127 وترغبون, 037001 وصافه, 004125 and 029068
     من), and a fused word split and emitted twice (003026, where the reference holds ممن as one token at [50,53) and the
     read returns من من). The test is the stored token and its offsets, not a comparison's output.
+
+188. THE READER FAILS AT A REPEATED WORD IN THREE LAYERS, AND ONE DECISION AT THE PAIR SETTLES ALL THREE. (the 38 adjacent
+    identical pairs, 8 December 2026.) Twelve distinct cases behind 38 row-editions. The reference decides each one, not
+    the editions: both editions were cut from the same read, so their agreement proves nothing. Four row-editions are
+    faithful (004136, where the reference itself holds امنوا at [13,18) and [19,24)); the other 34 are the reader's, in
+    three shapes that need three different repairs, which is why "remove the second of each pair" corrupts two of them:
+      - a fused word split into its parts: 003026, 004125, 029068, where the reference holds ممن at [50,53) and the read
+        returns من من. Deleting the second token leaves من, which is not the word. This one MERGES two read tokens into
+        the one reference token, spanning the union of both.
+      - two reference forms where the read emitted one form twice: 003054 ومكر ومكر against ومكروا ومكر, 004023, 037001
+        وصافه وصافه against والصافات صفا. The count is already right and the forms are wrong. This one RELABELS both
+        tokens from the reference in order and deletes nothing.
+      - a word the reference holds once, read twice: 003084, 004127, 004150, 009083, 029046, 004023[128]. This one
+        DELETES the second copy.
+    All three fall out of one decision - which reference token does this read token belong to - so the repair is driven
+    from the reference sequence per ayah and never from the pair's shape. It is applied at the pair only. Aligning and
+    relabelling the WHOLE ayah is wrong and was rejected on the numbers: it rewrites 152 tokens and deletes 44 across
+    these rows, including words on rows that were never surplus (029046 30 to 25), because these reads differ from the
+    reference in ordinary tokenisation (علي against عليا, يتامن نسا against يتامي النسا). A read relabelled to the
+    reference stops being evidence of what the audio says. Result on branch wB-dupfix-188: 34 row-editions, 10 merges,
+    16 relabels, 16 deletions, cuts moved 0 across 660 rows, boundary re-alignments 3 per repo.
