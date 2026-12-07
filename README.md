@@ -429,3 +429,30 @@ The masters are 48000 Hz from misrquran.gov.eg.
     (110), spans_016 (129). Those four surahs have a verdict and no named reader behind it. The
     remaining 5,425 rows name a real instrument. A row with a verdict and no named reader is not
     a read; it is a decision that lost its author.
+
+75. A figure a note states must also exist as a field, or the note does not state it. Across the
+    build, 53 numbers are written next to a field name in a note, in 51 row-editions. One of them
+    states a tail gap and one field could test it; the other 52 state a duration or a last-speech
+    time in blocks that carry no dur_s and no last_word_end_s, so no gate can reach them. The
+    consequence is the fault wG found: a correction commit rewrote the prose and left the field, and
+    the row contradicted its own arithmetic while only the sentence changed. Prose is not evidence.
+76. One path per commit. A worker's commit touches its own work/spans_XXX.json and nothing else;
+    README rules, tools and maps are written by the merger from a message as separate commits. A
+    single-path commit can be cherry-picked onto current main whatever its base, so a stale base
+    stops being able to revert a night's work. Every refusal this session was a stale base, not bad
+    work: wI-029-037 would have put 020080 back to 3.92 and deleted the owners map, and wC-005-006
+    would have deleted it too. Neither worker did anything wrong; the branches were cut an hour
+    earlier.
+77. A verdict with no named reader is a state, not a zero. 581 of 6,007 rows name a null instrument
+    ("unknown", "unverified_provenance"). Split by evidence: 197 carry a count and no text (005: 121,
+    008: 76) and 384 carry no read at all - a verdict, a note and arithmetic, with no heard token
+    anywhere (010: 110, 016: 129, and 155 more spread across 28 tables of juz 30). Zero rows carry
+    heard text under a null instrument. So two surahs have a count with no reader and two have no
+    read at all, and the honest sentence is that four tables carry verdicts whose author is not
+    recorded and whose content evidence is absent.
+78. A heard token that occurs nowhere in the normalised reference is a mishearing by construction.
+    tools/nonword.py carries the reference (tools/text_tokens.json, sha256 051867f1...), the
+    vocabulary (14,543 distinct from 77,430 tokens, sha256 0ee54850...), and a self-test that fails
+    if an invented word is in the vocabulary or a word every surah contains is missing. wB's own
+    count is 14,568; the 25-token difference is the normalisation table, not a disagreement about
+    the reference, and any use of the test must print both numbers.
