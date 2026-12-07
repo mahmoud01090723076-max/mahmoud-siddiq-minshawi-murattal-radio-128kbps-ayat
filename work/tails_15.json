@@ -1,0 +1,542 @@
+{
+"note": "The tail evidence for wJ's 15 flagged rows, both editions: last_word_end from the row, file duration and silence intervals from ffmpeg silencedetect at -35 dB over 0.25 s, and the voiced seconds left after the last word. Rule 149 condition 2 as amended on 2026-12-07: the envelope settles a reader-surplus when the WHOLE surplus region is at or below the threshold, a window is required where any part of it is voiced, and a last word placed past the end of the audio is the far-end case and wants a far-end window. 24 of these 30 file-editions settle on the envelope, 4 need a surplus window, 2 need a far-end window. A row settled here changes from unexamined to settled and the note must carry the interval.",
+"threshold": "-35 dB over 0.25 s",
+"method": "ffmpeg -af silencedetect=noise=-35dB:d=0.25 -f null -",
+"counts": {
+"window": 4,
+"far-end": 2,
+"envelope": 24
+},
+"rows": [
+{
+"file": "049001.mp3",
+"ed": "128",
+"n": 16,
+"expected": 15,
+"diff": 1,
+"verdict": "cleared",
+"last_word_end": 22.0,
+"file_dur": 22.83,
+"silence_after_last_word": [
+[
+22.14,
+22.83
+]
+],
+"voiced_s_after_last_word": 0.14,
+"class": "window: voiced audio after the last word, the envelope cannot say whose words they are"
+},
+{
+"file": "049001.mp3",
+"ed": "64",
+"n": 16,
+"expected": 15,
+"diff": 1,
+"verdict": "cleared",
+"last_word_end": 23.0,
+"file_dur": 22.83,
+"silence_after_last_word": [],
+"voiced_s_after_last_word": -0.17,
+"class": "far-end: the read puts its last word past the end of the audio, so the last token has no room and the count is inflated by the reader"
+},
+{
+"file": "049006.mp3",
+"ed": "128",
+"n": 19,
+"expected": 17,
+"diff": 2,
+"verdict": "cleared",
+"last_word_end": 33.06,
+"file_dur": 34.69,
+"silence_after_last_word": [
+[
+33.03,
+34.69
+]
+],
+"voiced_s_after_last_word": 0.0,
+"class": "settles on the envelope: the surplus region is unvoiced, words cannot be in audio that is not there"
+},
+{
+"file": "049006.mp3",
+"ed": "64",
+"n": 19,
+"expected": 17,
+"diff": 2,
+"verdict": "cleared",
+"last_word_end": 34.7,
+"file_dur": 34.69,
+"silence_after_last_word": [],
+"voiced_s_after_last_word": -0.01,
+"class": "far-end: the read puts its last word past the end of the audio, so the last token has no room and the count is inflated by the reader"
+},
+{
+"file": "049007.mp3",
+"ed": "128",
+"n": 36,
+"expected": 28,
+"diff": 8,
+"verdict": "cleared",
+"last_word_end": 60.0,
+"file_dur": 60.63,
+"silence_after_last_word": [
+[
+59.77,
+60.63
+]
+],
+"voiced_s_after_last_word": 0.0,
+"class": "settles on the envelope: the surplus region is unvoiced, words cannot be in audio that is not there"
+},
+{
+"file": "049007.mp3",
+"ed": "64",
+"n": 36,
+"expected": 28,
+"diff": 8,
+"verdict": "cleared",
+"last_word_end": 60.2,
+"file_dur": 60.63,
+"silence_after_last_word": [
+[
+59.77,
+60.63
+]
+],
+"voiced_s_after_last_word": 0.0,
+"class": "settles on the envelope: the surplus region is unvoiced, words cannot be in audio that is not there"
+},
+{
+"file": "049011.mp3",
+"ed": "128",
+"n": 43,
+"expected": 39,
+"diff": 4,
+"verdict": "cleared",
+"last_word_end": 72.0,
+"file_dur": 73.41,
+"silence_after_last_word": [
+[
+72.6,
+73.41
+]
+],
+"voiced_s_after_last_word": 0.6,
+"class": "window: voiced audio after the last word, the envelope cannot say whose words they are"
+},
+{
+"file": "049011.mp3",
+"ed": "64",
+"n": 44,
+"expected": 39,
+"diff": 5,
+"verdict": "cleared",
+"last_word_end": 73.0,
+"file_dur": 73.41,
+"silence_after_last_word": [
+[
+72.6,
+73.41
+]
+],
+"voiced_s_after_last_word": 0.0,
+"class": "settles on the envelope: the surplus region is unvoiced, words cannot be in audio that is not there"
+},
+{
+"file": "049012.mp3",
+"ed": "128",
+"n": 33,
+"expected": 31,
+"diff": 2,
+"verdict": "cleared",
+"last_word_end": 51.0,
+"file_dur": 51.07,
+"silence_after_last_word": [
+[
+50.32,
+51.07
+]
+],
+"voiced_s_after_last_word": 0.0,
+"class": "settles on the envelope: the surplus region is unvoiced, words cannot be in audio that is not there"
+},
+{
+"file": "049012.mp3",
+"ed": "64",
+"n": 32,
+"expected": 31,
+"diff": 1,
+"verdict": "cleared",
+"last_word_end": 50.92,
+"file_dur": 51.07,
+"silence_after_last_word": [
+[
+50.32,
+51.07
+]
+],
+"voiced_s_after_last_word": 0.0,
+"class": "settles on the envelope: the surplus region is unvoiced, words cannot be in audio that is not there"
+},
+{
+"file": "049013.mp3",
+"ed": "128",
+"n": 21,
+"expected": 20,
+"diff": 1,
+"verdict": "cleared",
+"last_word_end": 38.0,
+"file_dur": 38.39,
+"silence_after_last_word": [
+[
+37.62,
+38.39
+]
+],
+"voiced_s_after_last_word": 0.0,
+"class": "settles on the envelope: the surplus region is unvoiced, words cannot be in audio that is not there"
+},
+{
+"file": "049013.mp3",
+"ed": "64",
+"n": 21,
+"expected": 20,
+"diff": 1,
+"verdict": "cleared",
+"last_word_end": 38.1,
+"file_dur": 38.39,
+"silence_after_last_word": [
+[
+37.62,
+38.39
+]
+],
+"voiced_s_after_last_word": 0.0,
+"class": "settles on the envelope: the surplus region is unvoiced, words cannot be in audio that is not there"
+},
+{
+"file": "038023.mp3",
+"ed": "128",
+"n": 13,
+"expected": 15,
+"diff": -2,
+"verdict": "cleared",
+"last_word_end": 21.0,
+"file_dur": 21.64,
+"silence_after_last_word": [
+[
+20.82,
+21.64
+]
+],
+"voiced_s_after_last_word": 0.0,
+"class": "settles on the envelope: the surplus region is unvoiced, words cannot be in audio that is not there"
+},
+{
+"file": "038023.mp3",
+"ed": "64",
+"n": 13,
+"expected": 15,
+"diff": -2,
+"verdict": "cleared",
+"last_word_end": 21.0,
+"file_dur": 21.64,
+"silence_after_last_word": [
+[
+20.82,
+21.64
+]
+],
+"voiced_s_after_last_word": 0.0,
+"class": "settles on the envelope: the surplus region is unvoiced, words cannot be in audio that is not there"
+},
+{
+"file": "038085.mp3",
+"ed": "128",
+"n": 9,
+"expected": 7,
+"diff": 2,
+"verdict": "cleared",
+"last_word_end": 11.94,
+"file_dur": 12.55,
+"silence_after_last_word": [
+[
+11.52,
+12.55
+]
+],
+"voiced_s_after_last_word": 0.0,
+"class": "settles on the envelope: the surplus region is unvoiced, words cannot be in audio that is not there"
+},
+{
+"file": "038085.mp3",
+"ed": "64",
+"n": 9,
+"expected": 7,
+"diff": 2,
+"verdict": "cleared",
+"last_word_end": 12.32,
+"file_dur": 12.55,
+"silence_after_last_word": [
+[
+11.52,
+12.55
+]
+],
+"voiced_s_after_last_word": 0.0,
+"class": "settles on the envelope: the surplus region is unvoiced, words cannot be in audio that is not there"
+},
+{
+"file": "048010.mp3",
+"ed": "128",
+"n": 24,
+"expected": 25,
+"diff": -1,
+"verdict": "cleared",
+"last_word_end": 35.44,
+"file_dur": 36.7,
+"silence_after_last_word": [
+[
+35.32,
+36.7
+]
+],
+"voiced_s_after_last_word": 0.0,
+"class": "settles on the envelope: the surplus region is unvoiced, words cannot be in audio that is not there"
+},
+{
+"file": "048010.mp3",
+"ed": "64",
+"n": 24,
+"expected": 25,
+"diff": -1,
+"verdict": "cleared",
+"last_word_end": 35.44,
+"file_dur": 36.7,
+"silence_after_last_word": [
+[
+35.32,
+36.7
+]
+],
+"voiced_s_after_last_word": 0.0,
+"class": "settles on the envelope: the surplus region is unvoiced, words cannot be in audio that is not there"
+},
+{
+"file": "048014.mp3",
+"ed": "128",
+"n": 14,
+"expected": 14,
+"diff": 0,
+"verdict": "clean",
+"last_word_end": 24.0,
+"file_dur": 24.03,
+"silence_after_last_word": [
+[
+23.2,
+24.03
+]
+],
+"voiced_s_after_last_word": 0.0,
+"class": "settles on the envelope: the surplus region is unvoiced, words cannot be in audio that is not there"
+},
+{
+"file": "048014.mp3",
+"ed": "64",
+"n": 14,
+"expected": 14,
+"diff": 0,
+"verdict": "clean",
+"last_word_end": 24.0,
+"file_dur": 24.03,
+"silence_after_last_word": [
+[
+23.2,
+24.03
+]
+],
+"voiced_s_after_last_word": 0.0,
+"class": "settles on the envelope: the surplus region is unvoiced, words cannot be in audio that is not there"
+},
+{
+"file": "048020.mp3",
+"ed": "128",
+"n": 20,
+"expected": 18,
+"diff": 2,
+"verdict": "cleared",
+"last_word_end": 41.0,
+"file_dur": 41.32,
+"silence_after_last_word": [
+[
+40.44,
+41.32
+]
+],
+"voiced_s_after_last_word": 0.0,
+"class": "settles on the envelope: the surplus region is unvoiced, words cannot be in audio that is not there"
+},
+{
+"file": "048020.mp3",
+"ed": "64",
+"n": 20,
+"expected": 18,
+"diff": 2,
+"verdict": "cleared",
+"last_word_end": 41.0,
+"file_dur": 41.32,
+"silence_after_last_word": [
+[
+40.44,
+41.32
+]
+],
+"voiced_s_after_last_word": 0.0,
+"class": "settles on the envelope: the surplus region is unvoiced, words cannot be in audio that is not there"
+},
+{
+"file": "048022.mp3",
+"ed": "128",
+"n": 13,
+"expected": 12,
+"diff": 1,
+"verdict": "cleared",
+"last_word_end": 16.0,
+"file_dur": 16.6,
+"silence_after_last_word": [
+[
+15.75,
+16.6
+]
+],
+"voiced_s_after_last_word": 0.0,
+"class": "settles on the envelope: the surplus region is unvoiced, words cannot be in audio that is not there"
+},
+{
+"file": "048022.mp3",
+"ed": "64",
+"n": 12,
+"expected": 12,
+"diff": 0,
+"verdict": "clean",
+"last_word_end": 16.0,
+"file_dur": 16.6,
+"silence_after_last_word": [
+[
+15.75,
+16.6
+]
+],
+"voiced_s_after_last_word": 0.0,
+"class": "settles on the envelope: the surplus region is unvoiced, words cannot be in audio that is not there"
+},
+{
+"file": "048025.mp3",
+"ed": "128",
+"n": 43,
+"expected": 40,
+"diff": 3,
+"verdict": "cleared",
+"last_word_end": 66.54,
+"file_dur": 67.98,
+"silence_after_last_word": [
+[
+67.12,
+67.98
+]
+],
+"voiced_s_after_last_word": 0.58,
+"class": "window: voiced audio after the last word, the envelope cannot say whose words they are"
+},
+{
+"file": "048025.mp3",
+"ed": "64",
+"n": 43,
+"expected": 40,
+"diff": 3,
+"verdict": "cleared",
+"last_word_end": 66.54,
+"file_dur": 67.98,
+"silence_after_last_word": [
+[
+67.12,
+67.98
+]
+],
+"voiced_s_after_last_word": 0.58,
+"class": "window: voiced audio after the last word, the envelope cannot say whose words they are"
+},
+{
+"file": "048026.mp3",
+"ed": "128",
+"n": 28,
+"expected": 28,
+"diff": 0,
+"verdict": "cleared",
+"last_word_end": 52.0,
+"file_dur": 52.6,
+"silence_after_last_word": [
+[
+51.91,
+52.6
+]
+],
+"voiced_s_after_last_word": 0.0,
+"class": "settles on the envelope: the surplus region is unvoiced, words cannot be in audio that is not there"
+},
+{
+"file": "048026.mp3",
+"ed": "64",
+"n": 28,
+"expected": 28,
+"diff": 0,
+"verdict": "cleared",
+"last_word_end": 52.0,
+"file_dur": 52.6,
+"silence_after_last_word": [
+[
+51.91,
+52.6
+]
+],
+"voiced_s_after_last_word": 0.0,
+"class": "settles on the envelope: the surplus region is unvoiced, words cannot be in audio that is not there"
+},
+{
+"file": "048029.mp3",
+"ed": "128",
+"n": 54,
+"expected": 54,
+"diff": 0,
+"verdict": "clean",
+"last_word_end": 96.0,
+"file_dur": 96.4,
+"silence_after_last_word": [
+[
+95.46,
+96.4
+]
+],
+"voiced_s_after_last_word": 0.0,
+"class": "settles on the envelope: the surplus region is unvoiced, words cannot be in audio that is not there"
+},
+{
+"file": "048029.mp3",
+"ed": "64",
+"n": 55,
+"expected": 54,
+"diff": 1,
+"verdict": "cleared",
+"last_word_end": 96.0,
+"file_dur": 96.4,
+"silence_after_last_word": [
+[
+95.46,
+96.4
+]
+],
+"voiced_s_after_last_word": 0.0,
+"class": "settles on the envelope: the surplus region is unvoiced, words cannot be in audio that is not there"
+}
+]
+}
