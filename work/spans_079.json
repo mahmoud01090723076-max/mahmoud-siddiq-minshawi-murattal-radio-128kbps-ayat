@@ -1,0 +1,2289 @@
+{
+ "surah": 79,
+ "surah_name": "النازعات",
+ "edition": "128",
+ "ayah_count": 46,
+ "file_count": 47,
+ "parts": [
+  {
+   "part": 67,
+   "ref": "11483198"
+  }
+ ],
+ "grid_s": 0.45,
+ "note": "one row per file; start_s/end_s are master seconds, boundaries are midpoints of measured quiet runs",
+ "files": [
+  {
+   "file": "079000.mp3",
+   "start_s": 6.32,
+   "end_s": 11.97,
+   "plan_span": 249165,
+   "samples_44100_plan": 249165,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 249165,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 249165,
+    "delta": 0
+   },
+   "read_expected_tokens": 4,
+   "read_counts": {
+    "128": {
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.36,
+     "heard_text": "بسم الله الرحمن الرحيم",
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.36,
+     "heard_text": "بسم الله الرحمن الرحيم",
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json."
+  },
+  {
+   "file": "079001.mp3",
+   "start_s": 11.97,
+   "end_s": 17.175,
+   "plan_span": 229541,
+   "samples_44100_plan": 229541,
+   "score": 0.917,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 229541,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 229541,
+    "delta": 0
+   },
+   "read_expected_tokens": 2,
+   "read_counts": {
+    "128": {
+     "heard_words": 2,
+     "expected_tokens": 2,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.33,
+     "heard_text": "والنازعات غرقا",
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "heard_words": 2,
+     "expected_tokens": 2,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.33,
+     "heard_text": "والنازعات غرقا",
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json."
+  },
+  {
+   "file": "079002.mp3",
+   "start_s": 17.175,
+   "end_s": 22.405,
+   "plan_span": 230642,
+   "samples_44100_plan": 230642,
+   "score": 0.783,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 230643,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 230643,
+    "delta": 1
+   },
+   "read_expected_tokens": 2,
+   "read_counts": {
+    "128": {
+     "heard_words": 3,
+     "expected_tokens": 2,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": 0.21,
+     "heard_text": "ونا شطا تنشطا",
+     "verdict": "cleared",
+     "note": "orthographic: ونا شطا تنشطا heard as والنشطت نشطا"
+    },
+    "64": {
+     "heard_words": 2,
+     "expected_tokens": 2,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.21,
+     "heard_text": "وناشطاه نشطا",
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json.",
+   "adjudication": {
+    "128": {
+     "verdict": "cleared",
+     "pairs": "ونا شطا تنشطا heard as والنشطت نشطا",
+     "basis": "every reference word present or accounted for by a split or merge; tail word heard"
+    }
+   }
+  },
+  {
+   "file": "079003.mp3",
+   "start_s": 22.405,
+   "end_s": 27.29,
+   "plan_span": 215429,
+   "samples_44100_plan": 215429,
+   "score": 0.957,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 215471,
+    "delta": 42
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 215471,
+    "delta": 42
+   },
+   "read_expected_tokens": 2,
+   "read_counts": {
+    "128": {
+     "heard_words": 2,
+     "expected_tokens": 2,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.16,
+     "heard_text": "والسبحات سبحه",
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "heard_words": 2,
+     "expected_tokens": 2,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.16,
+     "heard_text": "والسبحات سبحه",
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json."
+  },
+  {
+   "file": "079004.mp3",
+   "start_s": 27.29,
+   "end_s": 32.3,
+   "plan_span": 220941,
+   "samples_44100_plan": 220941,
+   "score": 0.75,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 220941,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 220941,
+    "delta": 0
+   },
+   "read_expected_tokens": 2,
+   "read_counts": {
+    "128": {
+     "heard_words": 2,
+     "expected_tokens": 2,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.24,
+     "heard_text": "فالسابقا تسابقا",
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "heard_words": 2,
+     "expected_tokens": 2,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.24,
+     "heard_text": "فالسابقا تسابقا",
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json."
+  },
+  {
+   "file": "079005.mp3",
+   "start_s": 32.3,
+   "end_s": 37.36,
+   "plan_span": 223146,
+   "samples_44100_plan": 223146,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 223146,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 223146,
+    "delta": 0
+   },
+   "read_expected_tokens": 2,
+   "read_counts": {
+    "128": {
+     "heard_words": 2,
+     "expected_tokens": 2,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.17,
+     "heard_text": "فالمدبرات امرا",
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "heard_words": 2,
+     "expected_tokens": 2,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.17,
+     "heard_text": "فالمدبرات امرا",
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json."
+  },
+  {
+   "file": "079006.mp3",
+   "start_s": 37.36,
+   "end_s": 41.41,
+   "plan_span": 178605,
+   "samples_44100_plan": 178605,
+   "score": 0.688,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 178607,
+    "delta": 2
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 178607,
+    "delta": 2
+   },
+   "read_expected_tokens": 3,
+   "read_counts": {
+    "128": {
+     "heard_words": 3,
+     "expected_tokens": 3,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.55,
+     "heard_text": "يوم ترجف الراجفه",
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "heard_words": 3,
+     "expected_tokens": 3,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.55,
+     "heard_text": "يومه رجوف الراجفه",
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json."
+  },
+  {
+   "file": "079007.mp3",
+   "start_s": 41.41,
+   "end_s": 45.015,
+   "plan_span": 158981,
+   "samples_44100_plan": 158981,
+   "score": 0.846,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 159023,
+    "delta": 42
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 159023,
+    "delta": 42
+   },
+   "read_expected_tokens": 2,
+   "read_counts": {
+    "128": {
+     "heard_words": 3,
+     "expected_tokens": 2,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.17,
+     "heard_text": "تتبعوها الرادي فه",
+     "verdict": "cleared",
+     "note": "orthographic: تتبعوها الرادي فه heard as تتبعها الرادفه"
+    },
+    "64": {
+     "heard_words": 3,
+     "expected_tokens": 2,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.17,
+     "heard_text": "تتبعوها الرادي فه",
+     "verdict": "cleared",
+     "note": "orthographic: تتبعوها الرادي فه heard as تتبعها الرادفه"
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json.",
+   "adjudication": {
+    "128": {
+     "verdict": "cleared",
+     "pairs": "تتبعوها الرادي فه heard as تتبعها الرادفه",
+     "basis": "every reference word present or accounted for by a split or merge; tail word heard"
+    },
+    "64": {
+     "verdict": "cleared",
+     "pairs": "تتبعوها الرادي فه heard as تتبعها الرادفه",
+     "basis": "every reference word present or accounted for by a split or merge; tail word heard"
+    }
+   }
+  },
+  {
+   "file": "079008.mp3",
+   "start_s": 45.015,
+   "end_s": 50.825,
+   "plan_span": 256220,
+   "samples_44100_plan": 256220,
+   "score": 0.929,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 256221,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 256221,
+    "delta": 1
+   },
+   "read_expected_tokens": 3,
+   "read_counts": {
+    "128": {
+     "heard_words": 3,
+     "expected_tokens": 3,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.07,
+     "heard_text": "قلوب يومئذ واجفه",
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "heard_words": 3,
+     "expected_tokens": 3,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.07,
+     "heard_text": "قلوب يومئذ واجفه",
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json."
+  },
+  {
+   "file": "079009.mp3",
+   "start_s": 50.825,
+   "end_s": 54.685,
+   "plan_span": 170226,
+   "samples_44100_plan": 170226,
+   "score": 0.909,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 170226,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 170226,
+    "delta": 0
+   },
+   "read_expected_tokens": 2,
+   "read_counts": {
+    "128": {
+     "heard_words": 2,
+     "expected_tokens": 2,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.69,
+     "heard_text": "ابصارها خاشعه",
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "heard_words": 2,
+     "expected_tokens": 2,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.69,
+     "heard_text": "ابصارها خاشعه",
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json."
+  },
+  {
+   "file": "079010.mp3",
+   "start_s": 54.685,
+   "end_s": 62.12,
+   "plan_span": 327884,
+   "samples_44100_plan": 327884,
+   "score": 0.962,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 327884,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 327884,
+    "delta": 0
+   },
+   "read_expected_tokens": 5,
+   "read_counts": {
+    "128": {
+     "heard_words": 5,
+     "expected_tokens": 5,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.33,
+     "heard_text": "يقولون انا لمردودون في الحافره",
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "heard_words": 5,
+     "expected_tokens": 5,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.33,
+     "heard_text": "يقولون ائنا لمردودون في الحافره",
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json."
+  },
+  {
+   "file": "079011.mp3",
+   "start_s": 62.12,
+   "end_s": 68.31,
+   "plan_span": 272979,
+   "samples_44100_plan": 272979,
+   "score": 0.897,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 272979,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 272979,
+    "delta": 0
+   },
+   "read_expected_tokens": 4,
+   "read_counts": {
+    "128": {
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.44,
+     "heard_text": "اذا كنا عظوما نخري",
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.44,
+     "heard_text": "اذا كنا عظوما نخري",
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json."
+  },
+  {
+   "file": "079012.mp3",
+   "start_s": 68.31,
+   "end_s": 74.62,
+   "plan_span": 278271,
+   "samples_44100_plan": 278271,
+   "score": 0.947,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 278271,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 278271,
+    "delta": 0
+   },
+   "read_expected_tokens": 5,
+   "read_counts": {
+    "128": {
+     "heard_words": 5,
+     "expected_tokens": 5,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.53,
+     "heard_text": "قالوا تلك اذا كره خاصره",
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "heard_words": 5,
+     "expected_tokens": 5,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.53,
+     "heard_text": "قالوا تلك اذا كره خاصره",
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json."
+  },
+  {
+   "file": "079013.mp3",
+   "start_s": 74.62,
+   "end_s": 80.97,
+   "plan_span": 280035,
+   "samples_44100_plan": 280035,
+   "score": 0.968,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 280035,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 280035,
+    "delta": 0
+   },
+   "read_expected_tokens": 4,
+   "read_counts": {
+    "128": {
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.26,
+     "heard_text": "فانما هي زجره واحده",
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.26,
+     "heard_text": "فانما هي زجره واحده",
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json."
+  },
+  {
+   "file": "079014.mp3",
+   "start_s": 80.97,
+   "end_s": 85.555,
+   "plan_span": 202199,
+   "samples_44100_plan": 202199,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 202199,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 202199,
+    "delta": 0
+   },
+   "read_expected_tokens": 3,
+   "read_counts": {
+    "128": {
+     "heard_words": 3,
+     "expected_tokens": 3,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.11,
+     "heard_text": "فاذا هم بالساهره",
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "heard_words": 3,
+     "expected_tokens": 3,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.11,
+     "heard_text": "فاذا هم بالساهره",
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json."
+  },
+  {
+   "file": "079015.mp3",
+   "start_s": 85.555,
+   "end_s": 90.215,
+   "plan_span": 205506,
+   "samples_44100_plan": 205506,
+   "score": 0.929,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 205506,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 205506,
+    "delta": 0
+   },
+   "read_expected_tokens": 4,
+   "read_counts": {
+    "128": {
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.11,
+     "heard_text": "هل اتاك حديث موسي",
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.11,
+     "heard_text": "هل اتاك حديث موسي؟",
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json."
+  },
+  {
+   "file": "079016.mp3",
+   "start_s": 90.215,
+   "end_s": 97.615,
+   "plan_span": 326340,
+   "samples_44100_plan": 326340,
+   "score": 0.96,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 326340,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 326340,
+    "delta": 0
+   },
+   "read_expected_tokens": 6,
+   "read_counts": {
+    "128": {
+     "heard_words": 6,
+     "expected_tokens": 6,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.17,
+     "heard_text": "اذ ناداه ربه بالواد المقدس طوي",
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "heard_words": 6,
+     "expected_tokens": 6,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.23,
+     "heard_text": "اذ ناداه ربه بالواد المقدس طوي",
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json."
+  },
+  {
+   "file": "079017.mp3",
+   "start_s": 97.615,
+   "end_s": 104.52,
+   "plan_span": 304510,
+   "samples_44100_plan": 304510,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 304511,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 304511,
+    "delta": 1
+   },
+   "read_expected_tokens": 5,
+   "read_counts": {
+    "128": {
+     "heard_words": 5,
+     "expected_tokens": 5,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.01,
+     "heard_text": "اذهب الي فرعون انه طغا",
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "heard_words": 5,
+     "expected_tokens": 5,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.01,
+     "heard_text": "اذهب الي فرعون انه طغي",
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json."
+  },
+  {
+   "file": "079018.mp3",
+   "start_s": 104.52,
+   "end_s": 110.93,
+   "plan_span": 282681,
+   "samples_44100_plan": 282681,
+   "score": 0.867,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 282681,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 282681,
+    "delta": 0
+   },
+   "read_expected_tokens": 6,
+   "read_counts": {
+    "128": {
+     "heard_words": 5,
+     "expected_tokens": 6,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": -0.12,
+     "heard_text": "فقل هلك الا ان تزك",
+     "verdict": "cleared",
+     "note": "orthographic: هلك الا heard as هل لك الي; تزك heard as تزكي"
+    },
+    "64": {
+     "heard_words": 5,
+     "expected_tokens": 6,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": -0.16,
+     "heard_text": "فقل هلك الا ان تزك",
+     "verdict": "cleared",
+     "note": "orthographic: هلك الا heard as هل لك الي; تزك heard as تزكي"
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json.",
+   "adjudication": {
+    "128": {
+     "verdict": "cleared",
+     "pairs": "هلك الا heard as هل لك الي; تزك heard as تزكي",
+     "basis": "every reference word present or accounted for by a split or merge; tail word heard"
+    },
+    "64": {
+     "verdict": "cleared",
+     "pairs": "هلك الا heard as هل لك الي; تزك heard as تزكي",
+     "basis": "every reference word present or accounted for by a split or merge; tail word heard"
+    }
+   }
+  },
+  {
+   "file": "079019.mp3",
+   "start_s": 110.93,
+   "end_s": 116.81,
+   "plan_span": 259308,
+   "samples_44100_plan": 259308,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 259308,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 259308,
+    "delta": 0
+   },
+   "read_expected_tokens": 4,
+   "read_counts": {
+    "128": {
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.12,
+     "heard_text": "واهديك الي ربك فتخشي",
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.12,
+     "heard_text": "واهديك الي ربك فتخشي",
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json."
+  },
+  {
+   "file": "079020.mp3",
+   "start_s": 116.81,
+   "end_s": 122.065,
+   "plan_span": 231745,
+   "samples_44100_plan": 231745,
+   "score": 0.875,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 231746,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 231746,
+    "delta": 1
+   },
+   "read_expected_tokens": 3,
+   "read_counts": {
+    "128": {
+     "heard_words": 3,
+     "expected_tokens": 3,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.5,
+     "heard_text": "فاراه الايه الكبري",
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "heard_words": 3,
+     "expected_tokens": 3,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.5,
+     "heard_text": "فاراه الايه الكبري",
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json."
+  },
+  {
+   "file": "079021.mp3",
+   "start_s": 122.065,
+   "end_s": 125.52,
+   "plan_span": 152366,
+   "samples_44100_plan": 152366,
+   "score": 0.75,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 152366,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 152366,
+    "delta": 0
+   },
+   "read_expected_tokens": 2,
+   "read_counts": {
+    "128": {
+     "heard_words": 2,
+     "expected_tokens": 2,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.15,
+     "heard_text": "فكذبا وعصا",
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "heard_words": 2,
+     "expected_tokens": 2,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.15,
+     "heard_text": "فكذب وعصق",
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json."
+  },
+  {
+   "file": "079022.mp3",
+   "start_s": 125.52,
+   "end_s": 130.07,
+   "plan_span": 200655,
+   "samples_44100_plan": 200655,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 200655,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 200655,
+    "delta": 0
+   },
+   "read_expected_tokens": 3,
+   "read_counts": {
+    "128": {
+     "heard_words": 3,
+     "expected_tokens": 3,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.15,
+     "heard_text": "ثم ادبر يسعي",
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "heard_words": 3,
+     "expected_tokens": 3,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.15,
+     "heard_text": "ثم ادبر يسعي",
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json."
+  },
+  {
+   "file": "079023.mp3",
+   "start_s": 130.07,
+   "end_s": 133.585,
+   "plan_span": 155011,
+   "samples_44100_plan": 155011,
+   "score": 0.667,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 155012,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 155012,
+    "delta": 1
+   },
+   "read_expected_tokens": 2,
+   "read_counts": {
+    "128": {
+     "heard_words": 3,
+     "expected_tokens": 2,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.18,
+     "heard_text": "في حشره فناده",
+     "verdict": "cleared",
+     "note": "orthographic: في حشره فناده heard as فحشر فنادي"
+    },
+    "64": {
+     "heard_words": 3,
+     "expected_tokens": 2,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": 0.82,
+     "heard_text": "في حشه رفناده",
+     "verdict": "cleared",
+     "note": "orthographic: في حشه رفناده heard as فحشر فنادي"
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json.",
+   "adjudication": {
+    "128": {
+     "verdict": "cleared",
+     "pairs": "في حشره فناده heard as فحشر فنادي",
+     "basis": "every reference word present or accounted for by a split or merge; tail word heard"
+    },
+    "64": {
+     "verdict": "cleared",
+     "pairs": "في حشه رفناده heard as فحشر فنادي",
+     "basis": "every reference word present or accounted for by a split or merge; tail word heard"
+    }
+   }
+  },
+  {
+   "file": "079024.mp3",
+   "start_s": 133.585,
+   "end_s": 138.765,
+   "plan_span": 228438,
+   "samples_44100_plan": 228438,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 228438,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 228438,
+    "delta": 0
+   },
+   "read_expected_tokens": 4,
+   "read_counts": {
+    "128": {
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.42,
+     "heard_text": "فقال انا ربكم الاعلي",
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.38,
+     "heard_text": "فقال انا ربكم الاعلي",
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json."
+  },
+  {
+   "file": "079025.mp3",
+   "start_s": 138.765,
+   "end_s": 146.525,
+   "plan_span": 342216,
+   "samples_44100_plan": 342216,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 342216,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 342216,
+    "delta": 0
+   },
+   "read_expected_tokens": 5,
+   "read_counts": {
+    "128": {
+     "heard_words": 5,
+     "expected_tokens": 5,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.22,
+     "heard_text": "فاخذه الله نكال الاخره والاولي",
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "heard_words": 5,
+     "expected_tokens": 5,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.22,
+     "heard_text": "فاخذه الله نكال الاخره والاولي",
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json."
+  },
+  {
+   "file": "079026.mp3",
+   "start_s": 146.525,
+   "end_s": 154.84,
+   "plan_span": 366692,
+   "samples_44100_plan": 366692,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 366692,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 366692,
+    "delta": 0
+   },
+   "read_expected_tokens": 6,
+   "read_counts": {
+    "128": {
+     "heard_words": 6,
+     "expected_tokens": 6,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.55,
+     "heard_text": "ان في ذلك لعبره لمن يخشي",
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "heard_words": 6,
+     "expected_tokens": 6,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.55,
+     "heard_text": "ان في ذلك لعبره لمن يخشي",
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json."
+  },
+  {
+   "file": "079027.mp3",
+   "start_s": 154.84,
+   "end_s": 165.75,
+   "plan_span": 481131,
+   "samples_44100_plan": 481131,
+   "score": 0.677,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 481131,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 481131,
+    "delta": 0
+   },
+   "read_expected_tokens": 6,
+   "read_counts": {
+    "128": {
+     "heard_words": 7,
+     "expected_tokens": 6,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": 0.04,
+     "heard_text": "هل انتم اشد خلقا ام السما بناها؟",
+     "verdict": "cleared",
+     "note": "orthographic: هل heard as (nothing); بناها؟ heard as بنيها"
+    },
+    "64": {
+     "heard_words": 7,
+     "expected_tokens": 6,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": 0.04,
+     "heard_text": "هل انتم اشد خلقا ام السما بناها؟",
+     "verdict": "cleared",
+     "note": "orthographic: هل heard as (nothing); بناها؟ heard as بنيها"
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json.",
+   "adjudication": {
+    "128": {
+     "verdict": "cleared",
+     "pairs": "هل heard as (nothing); بناها؟ heard as بنيها",
+     "basis": "every reference word present or accounted for by a split or merge; tail word heard"
+    },
+    "64": {
+     "verdict": "cleared",
+     "pairs": "هل heard as (nothing); بناها؟ heard as بنيها",
+     "basis": "every reference word present or accounted for by a split or merge; tail word heard"
+    }
+   }
+  },
+  {
+   "file": "079028.mp3",
+   "start_s": 165.75,
+   "end_s": 171.105,
+   "plan_span": 236155,
+   "samples_44100_plan": 236155,
+   "score": 0.857,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 236156,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 236156,
+    "delta": 1
+   },
+   "read_expected_tokens": 3,
+   "read_counts": {
+    "128": {
+     "heard_words": 4,
+     "expected_tokens": 3,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.4,
+     "heard_text": "رفع عسم كهه فسواه",
+     "verdict": "cleared",
+     "note": "orthographic: عسم كهه فسواه heard as سمكها فسويها"
+    },
+    "64": {
+     "heard_words": 3,
+     "expected_tokens": 3,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.4,
+     "heard_text": "رفع سمكها فسواها",
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json.",
+   "adjudication": {
+    "128": {
+     "verdict": "cleared",
+     "pairs": "عسم كهه فسواه heard as سمكها فسويها",
+     "basis": "every reference word present or accounted for by a split or merge; tail word heard"
+    }
+   }
+  },
+  {
+   "file": "079029.mp3",
+   "start_s": 171.105,
+   "end_s": 177.435,
+   "plan_span": 279154,
+   "samples_44100_plan": 279154,
+   "score": 0.95,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 279153,
+    "delta": -1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 279153,
+    "delta": -1
+   },
+   "read_expected_tokens": 4,
+   "read_counts": {
+    "128": {
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.52,
+     "heard_text": "واغطش ليلها واخرج ضحاها",
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.52,
+     "heard_text": "واغطش ليلها واخرج ضحاها",
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json."
+  },
+  {
+   "file": "079030.mp3",
+   "start_s": 177.435,
+   "end_s": 183.105,
+   "plan_span": 250046,
+   "samples_44100_plan": 250046,
+   "score": 0.941,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 250047,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 250047,
+    "delta": 1
+   },
+   "read_expected_tokens": 4,
+   "read_counts": {
+    "128": {
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.0,
+     "heard_text": "والارض بعد ذلك دحاها",
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.0,
+     "heard_text": "والارض بعد ذلك دحاها",
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json."
+  },
+  {
+   "file": "079031.mp3",
+   "start_s": 183.105,
+   "end_s": 190.5,
+   "plan_span": 326120,
+   "samples_44100_plan": 326120,
+   "score": 0.947,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 326120,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 326120,
+    "delta": 0
+   },
+   "read_expected_tokens": 4,
+   "read_counts": {
+    "128": {
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.35,
+     "heard_text": "اخرج منها ماها ومرعاها",
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.35,
+     "heard_text": "اخرج منها ماها ومرعاها",
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json."
+  },
+  {
+   "file": "079032.mp3",
+   "start_s": 190.5,
+   "end_s": 194.67,
+   "plan_span": 183897,
+   "samples_44100_plan": 183897,
+   "score": 0.923,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 183897,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 183897,
+    "delta": 0
+   },
+   "read_expected_tokens": 2,
+   "read_counts": {
+    "128": {
+     "heard_words": 2,
+     "expected_tokens": 2,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.35,
+     "heard_text": "والجبال ارساها",
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "heard_words": 2,
+     "expected_tokens": 2,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.35,
+     "heard_text": "والجبال ارساها",
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json."
+  },
+  {
+   "file": "079033.mp3",
+   "start_s": 194.67,
+   "end_s": 199.935,
+   "plan_span": 232187,
+   "samples_44100_plan": 232187,
+   "score": 0.968,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 232187,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 232187,
+    "delta": 0
+   },
+   "read_expected_tokens": 3,
+   "read_counts": {
+    "128": {
+     "heard_words": 4,
+     "expected_tokens": 3,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.38,
+     "heard_text": "متاع لكم و لانعامكم",
+     "verdict": "cleared",
+     "note": "orthographic: متاع heard as متعا; و لانعامكم heard as ولانعمكم"
+    },
+    "64": {
+     "heard_words": 5,
+     "expected_tokens": 3,
+     "diff": 2,
+     "chunked": false,
+     "tail_gap": -0.38,
+     "heard_text": "متاع لكم و لان عامكم",
+     "verdict": "cleared",
+     "note": "orthographic: متاع heard as متعا; و لان عامكم heard as ولانعمكم"
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json.",
+   "adjudication": {
+    "128": {
+     "verdict": "cleared",
+     "pairs": "متاع heard as متعا; و لانعامكم heard as ولانعمكم",
+     "basis": "every reference word present or accounted for by a split or merge; tail word heard"
+    },
+    "64": {
+     "verdict": "cleared",
+     "pairs": "متاع heard as متعا; و لان عامكم heard as ولانعمكم",
+     "basis": "every reference word present or accounted for by a split or merge; tail word heard"
+    }
+   }
+  },
+  {
+   "file": "079034.mp3",
+   "start_s": 199.935,
+   "end_s": 211.095,
+   "plan_span": 492156,
+   "samples_44100_plan": 492156,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 492156,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 492156,
+    "delta": 0
+   },
+   "read_expected_tokens": 4,
+   "read_counts": {
+    "128": {
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.55,
+     "heard_text": "فاذا جات الطامه الكبري",
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.74,
+     "heard_text": "فاذا جات الطامه الكبري",
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json."
+  },
+  {
+   "file": "079035.mp3",
+   "start_s": 211.095,
+   "end_s": 218.49,
+   "plan_span": 326119,
+   "samples_44100_plan": 326119,
+   "score": 0.974,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 326120,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 326120,
+    "delta": 1
+   },
+   "read_expected_tokens": 5,
+   "read_counts": {
+    "128": {
+     "heard_words": 5,
+     "expected_tokens": 5,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.04,
+     "heard_text": "يوم يتذكر الانسان ما سعي",
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "heard_words": 5,
+     "expected_tokens": 5,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.04,
+     "heard_text": "يوم يتذكر الانسان ما سعي",
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json."
+  },
+  {
+   "file": "079036.mp3",
+   "start_s": 218.49,
+   "end_s": 224.635,
+   "plan_span": 270995,
+   "samples_44100_plan": 270995,
+   "score": 0.941,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 270995,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 270995,
+    "delta": 0
+   },
+   "read_expected_tokens": 4,
+   "read_counts": {
+    "128": {
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.33,
+     "heard_text": "وبرزه الجحيم لمن يرا",
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.33,
+     "heard_text": "وبرزه الجحيم لمن يرا",
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json."
+  },
+  {
+   "file": "079037.mp3",
+   "start_s": 224.635,
+   "end_s": 229.68,
+   "plan_span": 222484,
+   "samples_44100_plan": 222484,
+   "score": 0.824,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 222485,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 222485,
+    "delta": 1
+   },
+   "read_expected_tokens": 3,
+   "read_counts": {
+    "128": {
+     "heard_words": 2,
+     "expected_tokens": 3,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": -0.63,
+     "heard_text": "فاما منطغي",
+     "verdict": "cleared",
+     "note": "orthographic: منطغي heard as من طغي"
+    },
+    "64": {
+     "heard_words": 2,
+     "expected_tokens": 3,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": -0.63,
+     "heard_text": "فاما منطغي",
+     "verdict": "cleared",
+     "note": "orthographic: منطغي heard as من طغي"
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json.",
+   "adjudication": {
+    "128": {
+     "verdict": "cleared",
+     "pairs": "منطغي heard as من طغي",
+     "basis": "every reference word present or accounted for by a split or merge; tail word heard"
+    },
+    "64": {
+     "verdict": "cleared",
+     "pairs": "منطغي heard as من طغي",
+     "basis": "every reference word present or accounted for by a split or merge; tail word heard"
+    }
+   }
+  },
+  {
+   "file": "079038.mp3",
+   "start_s": 229.68,
+   "end_s": 234.875,
+   "plan_span": 229100,
+   "samples_44100_plan": 229100,
+   "score": 0.938,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 229100,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 229100,
+    "delta": 0
+   },
+   "read_expected_tokens": 3,
+   "read_counts": {
+    "128": {
+     "heard_words": 3,
+     "expected_tokens": 3,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.48,
+     "heard_text": "واثر الحياه الدنيا",
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "heard_words": 3,
+     "expected_tokens": 3,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.48,
+     "heard_text": "واثر الحياه الدنيا",
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json."
+  },
+  {
+   "file": "079039.mp3",
+   "start_s": 234.875,
+   "end_s": 240.725,
+   "plan_span": 257984,
+   "samples_44100_plan": 257984,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 257985,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 257985,
+    "delta": 1
+   },
+   "read_expected_tokens": 4,
+   "read_counts": {
+    "128": {
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.32,
+     "heard_text": "فان الجحيم هي الماوي",
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.2,
+     "heard_text": "فان الجحيم هي الماوي",
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json."
+  },
+  {
+   "file": "079040.mp3",
+   "start_s": 240.725,
+   "end_s": 251.835,
+   "plan_span": 489952,
+   "samples_44100_plan": 489952,
+   "score": 0.969,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 489951,
+    "delta": -1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 489951,
+    "delta": -1
+   },
+   "read_expected_tokens": 9,
+   "read_counts": {
+    "128": {
+     "heard_words": 9,
+     "expected_tokens": 9,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.49,
+     "heard_text": "واما من خاف مقام ربه ونهي النفس عن الهوا",
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "heard_words": 9,
+     "expected_tokens": 9,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.49,
+     "heard_text": "واما من خاف مقام ربه ونهي النفس عن الهوا",
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json."
+  },
+  {
+   "file": "079041.mp3",
+   "start_s": 251.835,
+   "end_s": 258.35,
+   "plan_span": 287311,
+   "samples_44100_plan": 287311,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 287312,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 287312,
+    "delta": 1
+   },
+   "read_expected_tokens": 4,
+   "read_counts": {
+    "128": {
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.11,
+     "heard_text": "فان الجنه هي الماوي",
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.11,
+     "heard_text": "فان الجنه هي الماوي",
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json."
+  },
+  {
+   "file": "079042.mp3",
+   "start_s": 258.35,
+   "end_s": 265.93,
+   "plan_span": 334278,
+   "samples_44100_plan": 334278,
+   "score": 0.939,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 334278,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 334278,
+    "delta": 0
+   },
+   "read_expected_tokens": 5,
+   "read_counts": {
+    "128": {
+     "heard_words": 5,
+     "expected_tokens": 5,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.0,
+     "heard_text": "يسالونك عن الساعه ايان مرساها",
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "heard_words": 5,
+     "expected_tokens": 5,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.0,
+     "heard_text": "يسالونك عن الساعه ايان مرساها",
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json."
+  },
+  {
+   "file": "079043.mp3",
+   "start_s": 265.93,
+   "end_s": 271.735,
+   "plan_span": 256001,
+   "samples_44100_plan": 256001,
+   "score": 0.889,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 256001,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 256001,
+    "delta": 0
+   },
+   "read_expected_tokens": 4,
+   "read_counts": {
+    "128": {
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.21,
+     "heard_text": "فيما انت من ذكرها",
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.21,
+     "heard_text": "فيما انت من ذكرها",
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json."
+  },
+  {
+   "file": "079044.mp3",
+   "start_s": 271.735,
+   "end_s": 276.94,
+   "plan_span": 229540,
+   "samples_44100_plan": 229540,
+   "score": 0.923,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 229541,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 229541,
+    "delta": 1
+   },
+   "read_expected_tokens": 3,
+   "read_counts": {
+    "128": {
+     "heard_words": 4,
+     "expected_tokens": 3,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.24,
+     "heard_text": "الي ربك من تهاها",
+     "verdict": "cleared",
+     "note": "orthographic: من تهاها heard as منتهيها"
+    },
+    "64": {
+     "heard_words": 4,
+     "expected_tokens": 3,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.24,
+     "heard_text": "الي ربك من تهاها",
+     "verdict": "cleared",
+     "note": "orthographic: من تهاها heard as منتهيها"
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json.",
+   "adjudication": {
+    "128": {
+     "verdict": "cleared",
+     "pairs": "من تهاها heard as منتهيها",
+     "basis": "every reference word present or accounted for by a split or merge; tail word heard"
+    },
+    "64": {
+     "verdict": "cleared",
+     "pairs": "من تهاها heard as منتهيها",
+     "basis": "every reference word present or accounted for by a split or merge; tail word heard"
+    }
+   }
+  },
+  {
+   "file": "079045.mp3",
+   "start_s": 276.94,
+   "end_s": 285.45,
+   "plan_span": 375291,
+   "samples_44100_plan": 375291,
+   "score": 0.947,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 375291,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 375291,
+    "delta": 0
+   },
+   "read_expected_tokens": 5,
+   "read_counts": {
+    "128": {
+     "heard_words": 5,
+     "expected_tokens": 5,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.11,
+     "heard_text": "انما انتم انذر من يخشاها",
+     "verdict": "clean",
+     "note": ""
+    },
+    "64": {
+     "heard_words": 5,
+     "expected_tokens": 5,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.11,
+     "heard_text": "انما انتم انذر من يخشاها",
+     "verdict": "clean",
+     "note": ""
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json."
+  },
+  {
+   "file": "079046.mp3",
+   "start_s": 285.45,
+   "end_s": 297.665,
+   "plan_span": 538681,
+   "samples_44100_plan": 538681,
+   "score": 0.972,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 538682,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 538682,
+    "delta": 1
+   },
+   "read_expected_tokens": 9,
+   "read_counts": {
+    "128": {
+     "heard_words": 8,
+     "expected_tokens": 9,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": -0.03,
+     "heard_text": "كانهم يوم يرونها لم يلبثوا الا عشيه اوضحها",
+     "verdict": "cleared",
+     "note": "orthographic: اوضحها heard as او ضحيها"
+    },
+    "64": {
+     "heard_words": 8,
+     "expected_tokens": 9,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": -0.03,
+     "heard_text": "كانهم يوم يرونها لم يلبثوا الا عشيه اوضحها",
+     "verdict": "cleared",
+     "note": "orthographic: اوضحها heard as او ضحيها"
+    }
+   },
+   "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json.",
+   "adjudication": {
+    "128": {
+     "verdict": "cleared",
+     "pairs": "اوضحها heard as او ضحيها",
+     "basis": "every reference word present or accounted for by a split or merge; tail word heard"
+    },
+    "64": {
+     "verdict": "cleared",
+     "pairs": "اوضحها heard as او ضحيها",
+     "basis": "every reference word present or accounted for by a split or merge; tail word heard"
+    }
+   }
+  }
+ ]
+}
