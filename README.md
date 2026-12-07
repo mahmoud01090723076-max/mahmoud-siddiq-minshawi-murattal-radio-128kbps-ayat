@@ -679,3 +679,14 @@ Read this before writing a table.
     different tables can project to the same number, so a gate that compares only the count can pass a
     tree that has diverged. The count is checked against the ref, the tables are checked against the
     other clone, and a green count never stands in for a green tree.
+
+97. A lost head or a lost tail is a cut; a gap in the middle is a reader. When one edition's read drops a
+    contiguous run from the middle of an ayah while the other edition of the same span reads every word with
+    both ends exact, the audio holds those words and the reader missed them. 008033 at 128k heard 8 words
+    against 12 with وما كان الله معذبهم missing from the middle, and 008066 at 64k heard 22 against 26; in
+    both cases the sibling edition of the same span read the ayah whole, so neither is a boundary defect.
+    The direction is what tells them apart: an early cut loses the head of its own file and shows the lost
+    words at the end of the previous one, a late cut loses the tail and shows them at the head of the next,
+    and neither can leave a hole in the middle of a file whose first and last words still match. So a short
+    count is treated as a cut until the missing run is located, and as a reader gap only once it is located
+    in the middle with both ends intact.
