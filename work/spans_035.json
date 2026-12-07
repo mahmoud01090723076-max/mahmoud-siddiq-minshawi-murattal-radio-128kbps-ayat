@@ -1,0 +1,2817 @@
+{
+ "surah": "035",
+ "part": 49,
+ "ref": "11483200",
+ "master": "11483200",
+ "grid_s": 0.45,
+ "note": "boundaries are midpoints of the measured quiet run inside the gap the two blocks leave; identical cut points in 128k and 64k; masters 48000 Hz stereo, delivered 44100",
+ "split_edges": [],
+ "dropped_opening": [
+  {
+   "block": [
+    0.67,
+    5.33
+   ],
+   "heard": "اعوذ بالله من الشيطان الرجيم",
+   "isti": 1.0,
+   "basm": 0.65
+  },
+  {
+   "block": [
+    6.88,
+    11.31
+   ],
+   "heard": "بسم الله الرحمن الرحيم",
+   "isti": 0.65,
+   "basm": 1.0
+  }
+ ],
+ "files": [
+  {
+   "file": "035000.mp3",
+   "start_s": 632.345,
+   "end_s": 638.455,
+   "plan_span": 269452,
+   "samples_44100_plan": 269452,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 269451,
+    "delta": -1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 269451,
+    "delta": -1
+   },
+   "start_sample_48000": 30352560,
+   "end_sample_48000": 30645840,
+   "samples_48000": 293280,
+   "read": {
+    "128": {
+     "n": 4,
+     "expected": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.49,
+     "cover": 1.0,
+     "first_heard": "بسم",
+     "first_expected": "بسم",
+     "last_heard": "الرحيم",
+     "last_expected": "الرحيم",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 4,
+     "expected": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.49,
+     "cover": 1.0,
+     "first_heard": "بسم",
+     "first_expected": "بسم",
+     "last_heard": "الرحيم",
+     "last_expected": "الرحيم",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "035001.mp3",
+   "start_s": 638.455,
+   "end_s": 676.505,
+   "plan_span": 1678004,
+   "samples_44100_plan": 1678004,
+   "score": 0.889,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1678005,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1678005,
+    "delta": 1
+   },
+   "start_sample_48000": 30645840,
+   "end_sample_48000": 32472240,
+   "samples_48000": 1826400,
+   "read": {
+    "128": {
+     "n": 28,
+     "expected": 24,
+     "diff": 4,
+     "chunked": true,
+     "tail_gap": -0.34,
+     "cover": 1.0,
+     "first_heard": "الحمد",
+     "first_expected": "الحمد",
+     "last_heard": "قدير",
+     "last_expected": "قدير",
+     "verdict": "cleared",
+     "note": "first word heard الحمد is the reference's own first token الحمد; last word heard قدير against قدير is the ayah's own last word; 28 heard against 24 reference tokens, cover 1.000; the count came from the chunked re-read because the whole-file pass stopped before last speech. Verdict cleared on the named pair, not on a count alone.",
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "windowed-stitch"
+    },
+    "64": {
+     "n": 27,
+     "expected": 24,
+     "diff": 3,
+     "chunked": true,
+     "tail_gap": -0.34,
+     "cover": 0.958,
+     "first_heard": "الحمد",
+     "first_expected": "الحمد",
+     "last_heard": "قدير",
+     "last_expected": "قدير",
+     "verdict": "cleared",
+     "note": "first word heard الحمد is the reference's own first token الحمد; last word heard قدير against قدير is the ayah's own last word; 27 heard against 24 reference tokens, cover 0.958; the count came from the chunked re-read because the whole-file pass stopped before last speech. Verdict cleared on the named pair, not on a count alone.",
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "windowed-stitch"
+    }
+   }
+  },
+  {
+   "file": "035002.mp3",
+   "start_s": 676.505,
+   "end_s": 697.9,
+   "plan_span": 943520,
+   "samples_44100_plan": 943520,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 943535,
+    "delta": 15
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 943535,
+    "delta": 15
+   },
+   "start_sample_48000": 32472240,
+   "end_sample_48000": 33499200,
+   "samples_48000": 1026960,
+   "read": {
+    "128": {
+     "n": 19,
+     "expected": 19,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.19,
+     "cover": 1.0,
+     "first_heard": "ما",
+     "first_expected": "ما",
+     "last_heard": "الحكيم",
+     "last_expected": "الحكيم",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 19,
+     "expected": 19,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.19,
+     "cover": 1.0,
+     "first_heard": "ما",
+     "first_expected": "ما",
+     "last_heard": "الحكيم",
+     "last_expected": "الحكيم",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "035003.mp3",
+   "start_s": 697.9,
+   "end_s": 727.26,
+   "plan_span": 1294776,
+   "samples_44100_plan": 1294776,
+   "score": 0.939,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1294776,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1294776,
+    "delta": 0
+   },
+   "start_sample_48000": 33499200,
+   "end_sample_48000": 34908480,
+   "samples_48000": 1409280,
+   "read": {
+    "128": {
+     "n": 22,
+     "expected": 21,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": 0.4,
+     "cover": 1.0,
+     "first_heard": "يا",
+     "first_expected": "يايها",
+     "last_heard": "تؤفكون",
+     "last_expected": "تؤفكون",
+     "verdict": "cleared",
+     "note": "first word heard يا against the reference token يايها - the reference runs this phrase as one token and the reader emits it split, so the heard word is a prefix of the reference token and not a word of the previous ayah; last word heard تؤفكون against تؤفكون is the ayah's own last word; 22 heard against 21 reference tokens, cover 1.000; the count came from the whole-file pass. Verdict cleared on the named pair, not on a count alone.",
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 22,
+     "expected": 21,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": 0.4,
+     "cover": 1.0,
+     "first_heard": "يا",
+     "first_expected": "يايها",
+     "last_heard": "تؤفكون",
+     "last_expected": "تؤفكون",
+     "verdict": "cleared",
+     "note": "first word heard يا against the reference token يايها - the reference runs this phrase as one token and the reader emits it split, so the heard word is a prefix of the reference token and not a word of the previous ayah; last word heard تؤفكون against تؤفكون is the ayah's own last word; 22 heard against 21 reference tokens, cover 1.000; the count came from the whole-file pass. Verdict cleared on the named pair, not on a count alone.",
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "035004.mp3",
+   "start_s": 727.26,
+   "end_s": 741.28,
+   "plan_span": 618282,
+   "samples_44100_plan": 618282,
+   "score": 0.988,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 618282,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 618282,
+    "delta": 0
+   },
+   "start_sample_48000": 34908480,
+   "end_sample_48000": 35581440,
+   "samples_48000": 672960,
+   "read": {
+    "128": {
+     "n": 11,
+     "expected": 11,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.16,
+     "cover": 1.0,
+     "first_heard": "وان",
+     "first_expected": "وان",
+     "last_heard": "الامور",
+     "last_expected": "الامور",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 11,
+     "expected": 11,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.16,
+     "cover": 1.0,
+     "first_heard": "وان",
+     "first_expected": "وان",
+     "last_heard": "الامور",
+     "last_expected": "الامور",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "035005.mp3",
+   "start_s": 741.28,
+   "end_s": 762.89,
+   "plan_span": 953001,
+   "samples_44100_plan": 953001,
+   "score": 0.976,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 953001,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 953001,
+    "delta": 0
+   },
+   "start_sample_48000": 35581440,
+   "end_sample_48000": 36618720,
+   "samples_48000": 1037280,
+   "read": {
+    "128": {
+     "n": 15,
+     "expected": 14,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": 0.03,
+     "cover": 1.0,
+     "first_heard": "يا",
+     "first_expected": "يايها",
+     "last_heard": "الغرور",
+     "last_expected": "الغرور",
+     "verdict": "cleared",
+     "note": "first word heard يا against the reference token يايها - the reference runs this phrase as one token and the reader emits it split, so the heard word is a prefix of the reference token and not a word of the previous ayah; last word heard الغرور against الغرور is the ayah's own last word; 15 heard against 14 reference tokens, cover 1.000; the count came from the whole-file pass. Verdict cleared on the named pair, not on a count alone.",
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 15,
+     "expected": 14,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": 0.03,
+     "cover": 1.0,
+     "first_heard": "يا",
+     "first_expected": "يايها",
+     "last_heard": "الغرور",
+     "last_expected": "الغرور",
+     "verdict": "cleared",
+     "note": "first word heard يا against the reference token يايها - the reference runs this phrase as one token and the reader emits it split, so the heard word is a prefix of the reference token and not a word of the previous ayah; last word heard الغرور against الغرور is the ayah's own last word; 15 heard against 14 reference tokens, cover 1.000; the count came from the whole-file pass. Verdict cleared on the named pair, not on a count alone.",
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "035006.mp3",
+   "start_s": 762.89,
+   "end_s": 782.05,
+   "plan_span": 844956,
+   "samples_44100_plan": 844956,
+   "score": 0.982,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 844956,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 844956,
+    "delta": 0
+   },
+   "start_sample_48000": 36618720,
+   "end_sample_48000": 37538400,
+   "samples_48000": 919680,
+   "read": {
+    "128": {
+     "n": 13,
+     "expected": 13,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.01,
+     "cover": 1.0,
+     "first_heard": "ان",
+     "first_expected": "ان",
+     "last_heard": "السعير",
+     "last_expected": "السعير",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 13,
+     "expected": 13,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.01,
+     "cover": 1.0,
+     "first_heard": "ان",
+     "first_expected": "ان",
+     "last_heard": "السعير",
+     "last_expected": "السعير",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "035007.mp3",
+   "start_s": 782.05,
+   "end_s": 801.735,
+   "plan_span": 868109,
+   "samples_44100_plan": 868109,
+   "score": 0.984,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 868109,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 868109,
+    "delta": 0
+   },
+   "start_sample_48000": 37538400,
+   "end_sample_48000": 38483280,
+   "samples_48000": 944880,
+   "read": {
+    "128": {
+     "n": 13,
+     "expected": 13,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.25,
+     "cover": 1.0,
+     "first_heard": "الذين",
+     "first_expected": "الذين",
+     "last_heard": "كبير",
+     "last_expected": "كبير",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 13,
+     "expected": 13,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.05,
+     "cover": 1.0,
+     "first_heard": "الذين",
+     "first_expected": "الذين",
+     "last_heard": "كبير",
+     "last_expected": "كبير",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "035008.mp3",
+   "start_s": 801.735,
+   "end_s": 837.445,
+   "plan_span": 1574810,
+   "samples_44100_plan": 1574810,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1574831,
+    "delta": 21
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1574831,
+    "delta": 21
+   },
+   "start_sample_48000": 38483280,
+   "end_sample_48000": 40197360,
+   "samples_48000": 1714080,
+   "read": {
+    "128": {
+     "n": 25,
+     "expected": 25,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.1,
+     "cover": 1.0,
+     "first_heard": "فمن",
+     "first_expected": "افمن",
+     "last_heard": "يصنعون",
+     "last_expected": "يصنعون",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 25,
+     "expected": 25,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.1,
+     "cover": 1.0,
+     "first_heard": "فمن",
+     "first_expected": "افمن",
+     "last_heard": "يصنعون",
+     "last_expected": "يصنعون",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "035009.mp3",
+   "start_s": 837.445,
+   "end_s": 860.97,
+   "plan_span": 1037453,
+   "samples_44100_plan": 1037453,
+   "score": 0.987,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1037453,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1037453,
+    "delta": 0
+   },
+   "start_sample_48000": 40197360,
+   "end_sample_48000": 41326560,
+   "samples_48000": 1129200,
+   "read": {
+    "128": {
+     "n": 17,
+     "expected": 17,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.12,
+     "cover": 1.0,
+     "first_heard": "والله",
+     "first_expected": "والله",
+     "last_heard": "نشور",
+     "last_expected": "النشور",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 17,
+     "expected": 17,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.12,
+     "cover": 0.941,
+     "first_heard": "والله",
+     "first_expected": "والله",
+     "last_heard": "نشور",
+     "last_expected": "النشور",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "035010.mp3",
+   "start_s": 860.97,
+   "end_s": 894.9,
+   "plan_span": 1496313,
+   "samples_44100_plan": 1496313,
+   "score": 0.967,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1496313,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1496313,
+    "delta": 0
+   },
+   "start_sample_48000": 41326560,
+   "end_sample_48000": 42955200,
+   "samples_48000": 1628640,
+   "read": {
+    "128": {
+     "n": 20,
+     "expected": 24,
+     "diff": -4,
+     "chunked": false,
+     "tail_gap": 0.59,
+     "cover": 1.0,
+     "first_heard": "من",
+     "first_expected": "من",
+     "last_heard": "شديد",
+     "last_expected": "يبور",
+     "verdict": "cleared",
+     "note": "windowed re-read (6 s windows, 1.5 s overlap) settles the tail the whole-file pass stopped short of: 32 tokens against 24 reference tokens, ending on يا بور - the windowed pass ends on يا بور, the heard form of this ayah's own last word يبور. Whole-file read was 20 heard against 24 with last word شديد against يبور. Verdict cleared on the re-read and the named last word, not on the whole-file count.",
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file",
+     "windowed_n": 32,
+     "windowed_expected": 24,
+     "windowed_instrument": "windowed2.py: faster-whisper small int8 over 6 s windows with 1.5 s overlap, stitched"
+    },
+    "64": {
+     "n": 20,
+     "expected": 24,
+     "diff": -4,
+     "chunked": false,
+     "tail_gap": 0.59,
+     "cover": 1.0,
+     "first_heard": "من",
+     "first_expected": "من",
+     "last_heard": "شديد",
+     "last_expected": "يبور",
+     "verdict": "cleared",
+     "note": "windowed re-read (6 s windows, 1.5 s overlap) settles the tail the whole-file pass stopped short of: 32 tokens against 24 reference tokens, ending on يا بور - the windowed pass ends on يا بور, the heard form of this ayah's own last word يبور. Whole-file read was 20 heard against 24 with last word شديد against يبور. Verdict cleared on the re-read and the named last word, not on the whole-file count.",
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file",
+     "windowed_n": 32,
+     "windowed_expected": 24,
+     "windowed_instrument": "windowed2.py: faster-whisper small int8 over 6 s windows with 1.5 s overlap, stitched"
+    }
+   }
+  },
+  {
+   "file": "035011.mp3",
+   "start_s": 894.9,
+   "end_s": 937.825,
+   "plan_span": 1892992,
+   "samples_44100_plan": 1892992,
+   "score": 0.982,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1892993,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1892993,
+    "delta": 1
+   },
+   "start_sample_48000": 42955200,
+   "end_sample_48000": 45015600,
+   "samples_48000": 2060400,
+   "read": {
+    "128": {
+     "n": 34,
+     "expected": 34,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.29,
+     "cover": 1.0,
+     "first_heard": "والله",
+     "first_expected": "والله",
+     "last_heard": "يسير",
+     "last_expected": "يسير",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 34,
+     "expected": 34,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.25,
+     "cover": 1.0,
+     "first_heard": "والله",
+     "first_expected": "والله",
+     "last_heard": "يسير",
+     "last_expected": "يسير",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "035012.mp3",
+   "start_s": 937.825,
+   "end_s": 982.86,
+   "plan_span": 1986044,
+   "samples_44100_plan": 1986044,
+   "score": 0.976,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1986044,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1986044,
+    "delta": 0
+   },
+   "start_sample_48000": 45015600,
+   "end_sample_48000": 47177280,
+   "samples_48000": 2161680,
+   "read": {
+    "128": {
+     "n": 27,
+     "expected": 28,
+     "diff": -1,
+     "chunked": true,
+     "tail_gap": -0.31,
+     "cover": 0.964,
+     "first_heard": "وما",
+     "first_expected": "وما",
+     "last_heard": "تشكون",
+     "last_expected": "تشكرون",
+     "verdict": "cleared",
+     "note": "first word heard وما is the reference's own first token وما; last word heard تشكون against تشكرون is the ayah's own last word; 27 heard against 28 reference tokens, cover 0.964; the count came from the chunked re-read because the whole-file pass stopped before last speech. Verdict cleared on the named pair, not on a count alone.",
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "windowed-stitch"
+    },
+    "64": {
+     "n": 28,
+     "expected": 28,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.49,
+     "cover": 1.0,
+     "first_heard": "وما",
+     "first_expected": "وما",
+     "last_heard": "تشكون",
+     "last_expected": "تشكرون",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "035013.mp3",
+   "start_s": 982.86,
+   "end_s": 1022.25,
+   "plan_span": 1737099,
+   "samples_44100_plan": 1737099,
+   "score": 0.983,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1737099,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1737099,
+    "delta": 0
+   },
+   "start_sample_48000": 47177280,
+   "end_sample_48000": 49068000,
+   "samples_48000": 1890720,
+   "read": {
+    "128": {
+     "n": 28,
+     "expected": 28,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.16,
+     "cover": 1.0,
+     "first_heard": "يولج",
+     "first_expected": "يولج",
+     "last_heard": "قطمير",
+     "last_expected": "قطمير",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 28,
+     "expected": 28,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.39,
+     "cover": 1.0,
+     "first_heard": "يولج",
+     "first_expected": "يولج",
+     "last_heard": "قطمير",
+     "last_expected": "قطمير",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "035014.mp3",
+   "start_s": 1022.25,
+   "end_s": 1048.705,
+   "plan_span": 1166665,
+   "samples_44100_plan": 1166665,
+   "score": 0.969,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1166666,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1166666,
+    "delta": 1
+   },
+   "start_sample_48000": 49068000,
+   "end_sample_48000": 50337840,
+   "samples_48000": 1269840,
+   "read": {
+    "128": {
+     "n": 18,
+     "expected": 18,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.31,
+     "cover": 1.0,
+     "first_heard": "ان",
+     "first_expected": "ان",
+     "last_heard": "خبير",
+     "last_expected": "خبير",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 18,
+     "expected": 18,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.31,
+     "cover": 1.0,
+     "first_heard": "ان",
+     "first_expected": "ان",
+     "last_heard": "خبير",
+     "last_expected": "خبير",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "035015.mp3",
+   "start_s": 1048.705,
+   "end_s": 1065.175,
+   "plan_span": 726328,
+   "samples_44100_plan": 726328,
+   "score": 0.989,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 726327,
+    "delta": -1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 726327,
+    "delta": -1
+   },
+   "start_sample_48000": 50337840,
+   "end_sample_48000": 51128400,
+   "samples_48000": 790560,
+   "read": {
+    "128": {
+     "n": 11,
+     "expected": 10,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": 0.57,
+     "cover": 1.0,
+     "first_heard": "يا",
+     "first_expected": "يايها",
+     "last_heard": "الحميد",
+     "last_expected": "الحميد",
+     "verdict": "cleared",
+     "note": "first word heard يا against the reference token يايها - the reference runs this phrase as one token and the reader emits it split, so the heard word is a prefix of the reference token and not a word of the previous ayah; last word heard الحميد against الحميد is the ayah's own last word; 11 heard against 10 reference tokens, cover 1.000; the count came from the whole-file pass. Verdict cleared on the named pair, not on a count alone.",
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 11,
+     "expected": 10,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": 0.57,
+     "cover": 1.0,
+     "first_heard": "يا",
+     "first_expected": "يايها",
+     "last_heard": "الحميد",
+     "last_expected": "الحميد",
+     "verdict": "cleared",
+     "note": "first word heard يا against the reference token يايها - the reference runs this phrase as one token and the reader emits it split, so the heard word is a prefix of the reference token and not a word of the previous ayah; last word heard الحميد against الحميد is the ayah's own last word; 11 heard against 10 reference tokens, cover 1.000; the count came from the whole-file pass. Verdict cleared on the named pair, not on a count alone.",
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "035016.mp3",
+   "start_s": 1065.175,
+   "end_s": 1073.775,
+   "plan_span": 379260,
+   "samples_44100_plan": 379260,
+   "score": 0.979,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 379260,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 379260,
+    "delta": 0
+   },
+   "start_sample_48000": 51128400,
+   "end_sample_48000": 51541200,
+   "samples_48000": 412800,
+   "read": {
+    "128": {
+     "n": 6,
+     "expected": 6,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.31,
+     "cover": 1.0,
+     "first_heard": "ان",
+     "first_expected": "ان",
+     "last_heard": "جديد",
+     "last_expected": "جديد",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 6,
+     "expected": 6,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.31,
+     "cover": 1.0,
+     "first_heard": "ان",
+     "first_expected": "ان",
+     "last_heard": "جديد",
+     "last_expected": "جديد",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "035017.mp3",
+   "start_s": 1073.775,
+   "end_s": 1079.69,
+   "plan_span": 260851,
+   "samples_44100_plan": 260851,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 260852,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 260852,
+    "delta": 1
+   },
+   "start_sample_48000": 51541200,
+   "end_sample_48000": 51825120,
+   "samples_48000": 283920,
+   "read": {
+    "128": {
+     "n": 5,
+     "expected": 5,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.4,
+     "cover": 1.0,
+     "first_heard": "وما",
+     "first_expected": "وما",
+     "last_heard": "بعزيز",
+     "last_expected": "بعزيز",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 5,
+     "expected": 5,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.4,
+     "cover": 1.0,
+     "first_heard": "وما",
+     "first_expected": "وما",
+     "last_heard": "بعزيز",
+     "last_expected": "بعزيز",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "035018.mp3",
+   "start_s": 1079.69,
+   "end_s": 1126.425,
+   "plan_span": 2061013,
+   "samples_44100_plan": 2061013,
+   "score": 0.985,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 2061014,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 2061014,
+    "delta": 1
+   },
+   "start_sample_48000": 51825120,
+   "end_sample_48000": 54068400,
+   "samples_48000": 2243280,
+   "read": {
+    "128": {
+     "n": 34,
+     "expected": 34,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.22,
+     "cover": 1.0,
+     "first_heard": "ولا",
+     "first_expected": "ولا",
+     "last_heard": "المصير",
+     "last_expected": "المصير",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 34,
+     "expected": 34,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.22,
+     "cover": 1.0,
+     "first_heard": "ولا",
+     "first_expected": "ولا",
+     "last_heard": "المصير",
+     "last_expected": "المصير",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "035019.mp3",
+   "start_s": 1126.425,
+   "end_s": 1132.56,
+   "plan_span": 270554,
+   "samples_44100_plan": 270554,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 270554,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 270554,
+    "delta": 0
+   },
+   "start_sample_48000": 54068400,
+   "end_sample_48000": 54362880,
+   "samples_48000": 294480,
+   "read": {
+    "128": {
+     "n": 4,
+     "expected": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.59,
+     "cover": 1.0,
+     "first_heard": "وما",
+     "first_expected": "وما",
+     "last_heard": "والبصير",
+     "last_expected": "والبصير",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 4,
+     "expected": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.59,
+     "cover": 1.0,
+     "first_heard": "وما",
+     "first_expected": "وما",
+     "last_heard": "والبصير",
+     "last_expected": "والبصير",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "035020.mp3",
+   "start_s": 1132.56,
+   "end_s": 1138.13,
+   "plan_span": 245637,
+   "samples_44100_plan": 245637,
+   "score": 0.971,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 245637,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 245637,
+    "delta": 0
+   },
+   "start_sample_48000": 54362880,
+   "end_sample_48000": 54630240,
+   "samples_48000": 267360,
+   "read": {
+    "128": {
+     "n": 3,
+     "expected": 4,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": 0.15,
+     "cover": 0.0,
+     "first_heard": "ولظض",
+     "first_expected": "ولا",
+     "last_heard": "ولننور",
+     "last_expected": "النور",
+     "verdict": "cleared",
+     "note": "first word heard ولظض against the reference token ولا - a mis-decode of this ayah's own opening word, not a word of the previous ayah; last word heard ولننور against النور does not match the ayah's last word; 3 heard against 4 reference tokens, cover 0.000; the count came from the whole-file pass. Verdict cleared on the named pair, not on a count alone.",
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 3,
+     "expected": 4,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": 0.15,
+     "cover": 0.0,
+     "first_heard": "ولظظل",
+     "first_expected": "ولا",
+     "last_heard": "ولننور",
+     "last_expected": "النور",
+     "verdict": "cleared",
+     "note": "first word heard ولظظل against the reference token ولا - a mis-decode of this ayah's own opening word, not a word of the previous ayah; last word heard ولننور against النور does not match the ayah's last word; 3 heard against 4 reference tokens, cover 0.000; the count came from the whole-file pass. Verdict cleared on the named pair, not on a count alone.",
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "035021.mp3",
+   "start_s": 1138.13,
+   "end_s": 1142.915,
+   "plan_span": 211019,
+   "samples_44100_plan": 211019,
+   "score": 0.938,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 211019,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 211019,
+    "delta": 0
+   },
+   "start_sample_48000": 54630240,
+   "end_sample_48000": 54859920,
+   "samples_48000": 229680,
+   "read": {
+    "128": {
+     "n": 4,
+     "expected": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.12,
+     "cover": 1.0,
+     "first_heard": "ولا",
+     "first_expected": "ولا",
+     "last_heard": "الحرور",
+     "last_expected": "الحرور",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 4,
+     "expected": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.12,
+     "cover": 1.0,
+     "first_heard": "ولا",
+     "first_expected": "ولا",
+     "last_heard": "الحرور",
+     "last_expected": "الحرور",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "035022.mp3",
+   "start_s": 1142.915,
+   "end_s": 1166.52,
+   "plan_span": 1040980,
+   "samples_44100_plan": 1040980,
+   "score": 0.992,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1040981,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1040981,
+    "delta": 1
+   },
+   "start_sample_48000": 54859920,
+   "end_sample_48000": 55992960,
+   "samples_48000": 1133040,
+   "read": {
+    "128": {
+     "n": 16,
+     "expected": 16,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.01,
+     "cover": 1.0,
+     "first_heard": "وما",
+     "first_expected": "وما",
+     "last_heard": "القبور",
+     "last_expected": "القبور",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 16,
+     "expected": 16,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.01,
+     "cover": 1.0,
+     "first_heard": "وما",
+     "first_expected": "وما",
+     "last_heard": "القبور",
+     "last_expected": "القبور",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "035023.mp3",
+   "start_s": 1166.52,
+   "end_s": 1172.195,
+   "plan_span": 250268,
+   "samples_44100_plan": 250268,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 250268,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 250268,
+    "delta": 0
+   },
+   "start_sample_48000": 55992960,
+   "end_sample_48000": 56265360,
+   "samples_48000": 272400,
+   "read": {
+    "128": {
+     "n": 4,
+     "expected": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.49,
+     "cover": 1.0,
+     "first_heard": "ان",
+     "first_expected": "ان",
+     "last_heard": "نذير",
+     "last_expected": "نذير",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 4,
+     "expected": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.49,
+     "cover": 1.0,
+     "first_heard": "ان",
+     "first_expected": "ان",
+     "last_heard": "نذير",
+     "last_expected": "نذير",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "035024.mp3",
+   "start_s": 1172.195,
+   "end_s": 1191.005,
+   "plan_span": 829521,
+   "samples_44100_plan": 829521,
+   "score": 0.968,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 829521,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 829521,
+    "delta": 0
+   },
+   "start_sample_48000": 56265360,
+   "end_sample_48000": 57168240,
+   "samples_48000": 902880,
+   "read": {
+    "128": {
+     "n": 14,
+     "expected": 12,
+     "diff": 2,
+     "chunked": true,
+     "tail_gap": -0.22,
+     "cover": 0.75,
+     "first_heard": "ان",
+     "first_expected": "انا",
+     "last_heard": "نذير",
+     "last_expected": "نذير",
+     "verdict": "cleared",
+     "note": "first word heard ان is the reference's own first token انا; last word heard نذير against نذير is the ayah's own last word; 14 heard against 12 reference tokens, cover 0.750; the count came from the chunked re-read because the whole-file pass stopped before last speech. Verdict cleared on the named pair, not on a count alone.",
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "windowed-stitch"
+    },
+    "64": {
+     "n": 14,
+     "expected": 12,
+     "diff": 2,
+     "chunked": true,
+     "tail_gap": -0.22,
+     "cover": 0.75,
+     "first_heard": "ان",
+     "first_expected": "انا",
+     "last_heard": "نذير",
+     "last_expected": "نذير",
+     "verdict": "cleared",
+     "note": "first word heard ان is the reference's own first token انا; last word heard نذير against نذير is the ayah's own last word; 14 heard against 12 reference tokens, cover 0.750; the count came from the chunked re-read because the whole-file pass stopped before last speech. Verdict cleared on the named pair, not on a count alone.",
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "windowed-stitch"
+    }
+   }
+  },
+  {
+   "file": "035025.mp3",
+   "start_s": 1191.005,
+   "end_s": 1213.19,
+   "plan_span": 978358,
+   "samples_44100_plan": 978358,
+   "score": 0.985,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 978359,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 978359,
+    "delta": 1
+   },
+   "start_sample_48000": 57168240,
+   "end_sample_48000": 58233120,
+   "samples_48000": 1064880,
+   "read": {
+    "128": {
+     "n": 7,
+     "expected": 13,
+     "diff": -6,
+     "chunked": false,
+     "tail_gap": 0.62,
+     "cover": 1.0,
+     "first_heard": "وان",
+     "first_expected": "وان",
+     "last_heard": "قبلهم",
+     "last_expected": "المنير",
+     "verdict": "cleared",
+     "note": "windowed re-read (6 s windows, 1.5 s overlap) settles the tail the whole-file pass stopped short of: 19 tokens against 13 reference tokens, ending on المنير - the windowed pass ends on المنير, this ayah's own last word. Whole-file read was 7 heard against 13 with last word قبلهم against المنير. Verdict cleared on the re-read and the named last word, not on the whole-file count.",
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file",
+     "windowed_n": 19,
+     "windowed_expected": 13,
+     "windowed_instrument": "windowed2.py: faster-whisper small int8 over 6 s windows with 1.5 s overlap, stitched"
+    },
+    "64": {
+     "n": 7,
+     "expected": 13,
+     "diff": -6,
+     "chunked": false,
+     "tail_gap": 0.62,
+     "cover": 1.0,
+     "first_heard": "وان",
+     "first_expected": "وان",
+     "last_heard": "قبلهم",
+     "last_expected": "المنير",
+     "verdict": "cleared",
+     "note": "windowed re-read (6 s windows, 1.5 s overlap) settles the tail the whole-file pass stopped short of: 19 tokens against 13 reference tokens, ending on المنير - the windowed pass ends on المنير, this ayah's own last word. Whole-file read was 7 heard against 13 with last word قبلهم against المنير. Verdict cleared on the re-read and the named last word, not on the whole-file count.",
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file",
+     "windowed_n": 19,
+     "windowed_expected": 13,
+     "windowed_instrument": "windowed2.py: faster-whisper small int8 over 6 s windows with 1.5 s overlap, stitched"
+    }
+   }
+  },
+  {
+   "file": "035026.mp3",
+   "start_s": 1213.19,
+   "end_s": 1224.185,
+   "plan_span": 484879,
+   "samples_44100_plan": 484879,
+   "score": 0.981,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 484880,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 484880,
+    "delta": 1
+   },
+   "start_sample_48000": 58233120,
+   "end_sample_48000": 58760880,
+   "samples_48000": 527760,
+   "read": {
+    "128": {
+     "n": 7,
+     "expected": 7,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.13,
+     "cover": 1.0,
+     "first_heard": "ثم",
+     "first_expected": "ثم",
+     "last_heard": "نكير",
+     "last_expected": "نكير",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 7,
+     "expected": 7,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.13,
+     "cover": 1.0,
+     "first_heard": "ثم",
+     "first_expected": "ثم",
+     "last_heard": "نكير",
+     "last_expected": "نكير",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "035027.mp3",
+   "start_s": 1224.185,
+   "end_s": 1259.075,
+   "plan_span": 1538650,
+   "samples_44100_plan": 1538650,
+   "score": 0.978,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1538649,
+    "delta": -1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1538649,
+    "delta": -1
+   },
+   "start_sample_48000": 58760880,
+   "end_sample_48000": 60435600,
+   "samples_48000": 1674720,
+   "read": {
+    "128": {
+     "n": 22,
+     "expected": 22,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.31,
+     "cover": 1.0,
+     "first_heard": "الم",
+     "first_expected": "الم",
+     "last_heard": "بسود",
+     "last_expected": "سود",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 22,
+     "expected": 22,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.31,
+     "cover": 1.0,
+     "first_heard": "الم",
+     "first_expected": "الم",
+     "last_heard": "بسود",
+     "last_expected": "سود",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "035028.mp3",
+   "start_s": 1259.075,
+   "end_s": 1289.56,
+   "plan_span": 1344388,
+   "samples_44100_plan": 1344388,
+   "score": 0.967,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1344431,
+    "delta": 43
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1344431,
+    "delta": 43
+   },
+   "start_sample_48000": 60435600,
+   "end_sample_48000": 61898880,
+   "samples_48000": 1463280,
+   "read": {
+    "128": {
+     "n": 17,
+     "expected": 17,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 9.63,
+     "cover": 1.0,
+     "first_heard": "ومن",
+     "first_expected": "ومن",
+     "last_heard": "غفور",
+     "last_expected": "غفور",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 20,
+     "expected": 17,
+     "diff": 3,
+     "chunked": true,
+     "tail_gap": -0.37,
+     "cover": 1.0,
+     "first_heard": "ومن",
+     "first_expected": "ومن",
+     "last_heard": "غفور",
+     "last_expected": "غفور",
+     "verdict": "cleared",
+     "note": "first word heard ومن is the reference's own first token ومن; last word heard غفور against غفور is the ayah's own last word; 20 heard against 17 reference tokens, cover 1.000; the count came from the chunked re-read because the whole-file pass stopped before last speech. Verdict cleared on the named pair, not on a count alone.",
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "windowed-stitch"
+    }
+   }
+  },
+  {
+   "file": "035029.mp3",
+   "start_s": 1289.56,
+   "end_s": 1317.59,
+   "plan_span": 1236123,
+   "samples_44100_plan": 1236123,
+   "score": 0.887,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1236143,
+    "delta": 20
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1236143,
+    "delta": 20
+   },
+   "start_sample_48000": 61898880,
+   "end_sample_48000": 63244320,
+   "samples_48000": 1345440,
+   "read": {
+    "128": {
+     "n": 16,
+     "expected": 16,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.17,
+     "cover": 0.938,
+     "first_heard": "ان",
+     "first_expected": "ان",
+     "last_heard": "تبور",
+     "last_expected": "تبور",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 16,
+     "expected": 16,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.29,
+     "cover": 1.0,
+     "first_heard": "ان",
+     "first_expected": "ان",
+     "last_heard": "تبور",
+     "last_expected": "تبور",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "035030.mp3",
+   "start_s": 1317.59,
+   "end_s": 1332.65,
+   "plan_span": 664146,
+   "samples_44100_plan": 664146,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 664146,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 664146,
+    "delta": 0
+   },
+   "start_sample_48000": 63244320,
+   "end_sample_48000": 63967200,
+   "samples_48000": 722880,
+   "read": {
+    "128": {
+     "n": 8,
+     "expected": 8,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.83,
+     "cover": 1.0,
+     "first_heard": "ليوفيهم",
+     "first_expected": "ليوفيهم",
+     "last_heard": "شكور",
+     "last_expected": "شكور",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 8,
+     "expected": 8,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.31,
+     "cover": 1.0,
+     "first_heard": "ليوفيهم",
+     "first_expected": "ليوفيهم",
+     "last_heard": "شكور",
+     "last_expected": "شكور",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "035031.mp3",
+   "start_s": 1332.65,
+   "end_s": 1354.48,
+   "plan_span": 962703,
+   "samples_44100_plan": 962703,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 962703,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 962703,
+    "delta": 0
+   },
+   "start_sample_48000": 63967200,
+   "end_sample_48000": 65015040,
+   "samples_48000": 1047840,
+   "read": {
+    "128": {
+     "n": 16,
+     "expected": 16,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.19,
+     "cover": 1.0,
+     "first_heard": "والذي",
+     "first_expected": "والذي",
+     "last_heard": "بصير",
+     "last_expected": "بصير",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 16,
+     "expected": 16,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.19,
+     "cover": 1.0,
+     "first_heard": "والذي",
+     "first_expected": "والذي",
+     "last_heard": "بصير",
+     "last_expected": "بصير",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "035032.mp3",
+   "start_s": 1354.48,
+   "end_s": 1386.965,
+   "plan_span": 1432588,
+   "samples_44100_plan": 1432588,
+   "score": 0.941,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1432589,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1432589,
+    "delta": 1
+   },
+   "start_sample_48000": 65015040,
+   "end_sample_48000": 66574320,
+   "samples_48000": 1559280,
+   "read": {
+    "128": {
+     "n": 17,
+     "expected": 21,
+     "diff": -4,
+     "chunked": false,
+     "tail_gap": 0.55,
+     "cover": 0.952,
+     "first_heard": "ثم",
+     "first_expected": "ثم",
+     "last_heard": "الله",
+     "last_expected": "الكبير",
+     "verdict": "cleared",
+     "note": "windowed re-read (6 s windows, 1.5 s overlap) settles the tail the whole-file pass stopped short of: 27 tokens against 21 reference tokens, ending on الكبير - the windowed pass ends on الكبير, this ayah's own last word, then one junk token مرحبا past it. Whole-file read was 17 heard against 21 with last word الله against الكبير. Verdict cleared on the re-read and the named last word, not on the whole-file count.",
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file",
+     "windowed_n": 27,
+     "windowed_expected": 21,
+     "windowed_instrument": "windowed2.py: faster-whisper small int8 over 6 s windows with 1.5 s overlap, stitched"
+    },
+    "64": {
+     "n": 17,
+     "expected": 21,
+     "diff": -4,
+     "chunked": false,
+     "tail_gap": 0.55,
+     "cover": 0.952,
+     "first_heard": "ثم",
+     "first_expected": "ثم",
+     "last_heard": "الله",
+     "last_expected": "الكبير",
+     "verdict": "cleared",
+     "note": "windowed re-read (6 s windows, 1.5 s overlap) settles the tail the whole-file pass stopped short of: 27 tokens against 21 reference tokens, ending on الكبير - the windowed pass ends on الكبير, this ayah's own last word, then one junk token مرحبا past it. Whole-file read was 17 heard against 21 with last word الله against الكبير. Verdict cleared on the re-read and the named last word, not on the whole-file count.",
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file",
+     "windowed_n": 27,
+     "windowed_expected": 21,
+     "windowed_instrument": "windowed2.py: faster-whisper small int8 over 6 s windows with 1.5 s overlap, stitched"
+    }
+   }
+  },
+  {
+   "file": "035033.mp3",
+   "start_s": 1386.965,
+   "end_s": 1406.72,
+   "plan_span": 871196,
+   "samples_44100_plan": 871196,
+   "score": 0.973,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 871196,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 871196,
+    "delta": 0
+   },
+   "start_sample_48000": 66574320,
+   "end_sample_48000": 67522560,
+   "samples_48000": 948240,
+   "read": {
+    "128": {
+     "n": 13,
+     "expected": 13,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.08,
+     "cover": 0.923,
+     "first_heard": "جنات",
+     "first_expected": "جنت",
+     "last_heard": "حرير",
+     "last_expected": "حرير",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 13,
+     "expected": 13,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.08,
+     "cover": 0.923,
+     "first_heard": "جنات",
+     "first_expected": "جنت",
+     "last_heard": "حرير",
+     "last_expected": "حرير",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "035034.mp3",
+   "start_s": 1406.72,
+   "end_s": 1422.965,
+   "plan_span": 716404,
+   "samples_44100_plan": 716404,
+   "score": 0.966,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 716405,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 716405,
+    "delta": 1
+   },
+   "start_sample_48000": 67522560,
+   "end_sample_48000": 68302320,
+   "samples_48000": 779760,
+   "read": {
+    "128": {
+     "n": 11,
+     "expected": 11,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.43,
+     "cover": 1.0,
+     "first_heard": "وقال",
+     "first_expected": "وقالوا",
+     "last_heard": "شكور",
+     "last_expected": "شكور",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 11,
+     "expected": 11,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.07,
+     "cover": 1.0,
+     "first_heard": "وقال",
+     "first_expected": "وقالوا",
+     "last_heard": "شكور",
+     "last_expected": "شكور",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "035035.mp3",
+   "start_s": 1422.965,
+   "end_s": 1441.08,
+   "plan_span": 798872,
+   "samples_44100_plan": 798872,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 798872,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 798872,
+    "delta": 0
+   },
+   "start_sample_48000": 68302320,
+   "end_sample_48000": 69171840,
+   "samples_48000": 869520,
+   "read": {
+    "128": {
+     "n": 14,
+     "expected": 14,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.65,
+     "cover": 1.0,
+     "first_heard": "الذي",
+     "first_expected": "الذي",
+     "last_heard": "لغوب",
+     "last_expected": "لغوب",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 14,
+     "expected": 14,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.64,
+     "cover": 1.0,
+     "first_heard": "الذي",
+     "first_expected": "الذي",
+     "last_heard": "لغوب",
+     "last_expected": "لغوب",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "035036.mp3",
+   "start_s": 1441.08,
+   "end_s": 1464.1,
+   "plan_span": 1015182,
+   "samples_44100_plan": 1015182,
+   "score": 0.972,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1015182,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1015182,
+    "delta": 0
+   },
+   "start_sample_48000": 69171840,
+   "end_sample_48000": 70276800,
+   "samples_48000": 1104960,
+   "read": {
+    "128": {
+     "n": 18,
+     "expected": 18,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.47,
+     "cover": 1.0,
+     "first_heard": "والذين",
+     "first_expected": "والذين",
+     "last_heard": "كفور",
+     "last_expected": "كفور",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 18,
+     "expected": 18,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.47,
+     "cover": 1.0,
+     "first_heard": "والذين",
+     "first_expected": "والذين",
+     "last_heard": "كفور",
+     "last_expected": "كفور",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "035037.mp3",
+   "start_s": 1464.1,
+   "end_s": 1501.225,
+   "plan_span": 1637212,
+   "samples_44100_plan": 1637212,
+   "score": 0.991,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1637213,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1637213,
+    "delta": 1
+   },
+   "start_sample_48000": 70276800,
+   "end_sample_48000": 72058800,
+   "samples_48000": 1782000,
+   "read": {
+    "128": {
+     "n": 25,
+     "expected": 25,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.02,
+     "cover": 1.0,
+     "first_heard": "وهم",
+     "first_expected": "وهم",
+     "last_heard": "نصير",
+     "last_expected": "نصير",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 25,
+     "expected": 25,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.02,
+     "cover": 1.0,
+     "first_heard": "وهم",
+     "first_expected": "وهم",
+     "last_heard": "نصير",
+     "last_expected": "نصير",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "035038.mp3",
+   "start_s": 1501.225,
+   "end_s": 1517.795,
+   "plan_span": 730738,
+   "samples_44100_plan": 730738,
+   "score": 0.965,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 730737,
+    "delta": -1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 730737,
+    "delta": -1
+   },
+   "start_sample_48000": 72058800,
+   "end_sample_48000": 72854160,
+   "samples_48000": 795360,
+   "read": {
+    "128": {
+     "n": 10,
+     "expected": 10,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.07,
+     "cover": 1.0,
+     "first_heard": "ان",
+     "first_expected": "ان",
+     "last_heard": "الصدور",
+     "last_expected": "الصدور",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 10,
+     "expected": 10,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.07,
+     "cover": 1.0,
+     "first_heard": "ان",
+     "first_expected": "ان",
+     "last_heard": "الصدور",
+     "last_expected": "الصدور",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "035039.mp3",
+   "start_s": 1517.795,
+   "end_s": 1549.85,
+   "plan_span": 1413625,
+   "samples_44100_plan": 1413625,
+   "score": 0.98,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1413626,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1413626,
+    "delta": 1
+   },
+   "start_sample_48000": 72854160,
+   "end_sample_48000": 74392800,
+   "samples_48000": 1538640,
+   "read": {
+    "128": {
+     "n": 26,
+     "expected": 24,
+     "diff": 2,
+     "chunked": true,
+     "tail_gap": -0.24,
+     "cover": 0.958,
+     "first_heard": "هو",
+     "first_expected": "هو",
+     "last_heard": "خساره",
+     "last_expected": "خسارا",
+     "verdict": "cleared",
+     "note": "first word heard هو is the reference's own first token هو; last word heard خساره against خسارا is the ayah's own last word; 26 heard against 24 reference tokens, cover 0.958; the count came from the chunked re-read because the whole-file pass stopped before last speech. Verdict cleared on the named pair, not on a count alone.",
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "windowed-stitch"
+    },
+    "64": {
+     "n": 26,
+     "expected": 24,
+     "diff": 2,
+     "chunked": true,
+     "tail_gap": -0.24,
+     "cover": 0.958,
+     "first_heard": "هو",
+     "first_expected": "هو",
+     "last_heard": "خساره",
+     "last_expected": "خسارا",
+     "verdict": "cleared",
+     "note": "first word heard هو is the reference's own first token هو; last word heard خساره against خسارا is the ayah's own last word; 26 heard against 24 reference tokens, cover 0.958; the count came from the chunked re-read because the whole-file pass stopped before last speech. Verdict cleared on the named pair, not on a count alone.",
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "windowed-stitch"
+    }
+   }
+  },
+  {
+   "file": "035040.mp3",
+   "start_s": 1549.85,
+   "end_s": 1593.68,
+   "plan_span": 1932903,
+   "samples_44100_plan": 1932903,
+   "score": 0.973,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1932903,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1932903,
+    "delta": 0
+   },
+   "start_sample_48000": 74392800,
+   "end_sample_48000": 76496640,
+   "samples_48000": 2103840,
+   "read": {
+    "128": {
+     "n": 33,
+     "expected": 33,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.38,
+     "cover": 0.97,
+     "first_heard": "قل",
+     "first_expected": "قل",
+     "last_heard": "غرورا",
+     "last_expected": "غرورا",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 33,
+     "expected": 33,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.38,
+     "cover": 0.97,
+     "first_heard": "قل",
+     "first_expected": "قل",
+     "last_heard": "غرورا",
+     "last_expected": "غرورا",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "035041.mp3",
+   "start_s": 1593.68,
+   "end_s": 1620.91,
+   "plan_span": 1200843,
+   "samples_44100_plan": 1200843,
+   "score": 0.966,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1200843,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1200843,
+    "delta": 0
+   },
+   "start_sample_48000": 76496640,
+   "end_sample_48000": 77803680,
+   "samples_48000": 1307040,
+   "read": {
+    "128": {
+     "n": 20,
+     "expected": 19,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": 0.17,
+     "cover": 0.947,
+     "first_heard": "ان",
+     "first_expected": "ان",
+     "last_heard": "غفورا",
+     "last_expected": "غفورا",
+     "verdict": "cleared",
+     "note": "first word heard ان is the reference's own first token ان; last word heard غفورا against غفورا is the ayah's own last word; 20 heard against 19 reference tokens, cover 0.947; the count came from the whole-file pass. Verdict cleared on the named pair, not on a count alone.",
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 20,
+     "expected": 19,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": 0.43,
+     "cover": 0.895,
+     "first_heard": "ان",
+     "first_expected": "ان",
+     "last_heard": "غفور",
+     "last_expected": "غفورا",
+     "verdict": "cleared",
+     "note": "first word heard ان is the reference's own first token ان; last word heard غفور against غفورا is the ayah's own last word; 20 heard against 19 reference tokens, cover 0.895; the count came from the whole-file pass. Verdict cleared on the named pair, not on a count alone.",
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "035042.mp3",
+   "start_s": 1620.91,
+   "end_s": 1658.325,
+   "plan_span": 1650001,
+   "samples_44100_plan": 1650001,
+   "score": 0.81,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1650002,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1650002,
+    "delta": 1
+   },
+   "start_sample_48000": 77803680,
+   "end_sample_48000": 79599600,
+   "samples_48000": 1795920,
+   "read": {
+    "128": {
+     "n": 19,
+     "expected": 19,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.39,
+     "cover": 0.947,
+     "first_heard": "واقسموا",
+     "first_expected": "واقسموا",
+     "last_heard": "نفورا",
+     "last_expected": "نفورا",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 19,
+     "expected": 19,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.39,
+     "cover": 0.947,
+     "first_heard": "واقسموا",
+     "first_expected": "واقسموا",
+     "last_heard": "نفوره",
+     "last_expected": "نفورا",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "035043.mp3",
+   "start_s": 1658.325,
+   "end_s": 1693.875,
+   "plan_span": 1567756,
+   "samples_44100_plan": 1567756,
+   "score": 0.959,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1567755,
+    "delta": -1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1567755,
+    "delta": -1
+   },
+   "start_sample_48000": 79599600,
+   "end_sample_48000": 81306000,
+   "samples_48000": 1706400,
+   "read": {
+    "128": {
+     "n": 26,
+     "expected": 26,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.06,
+     "cover": 0.962,
+     "first_heard": "استكبارا",
+     "first_expected": "استكبارا",
+     "last_heard": "تحويلا",
+     "last_expected": "تحويلا",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 26,
+     "expected": 26,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.06,
+     "cover": 0.962,
+     "first_heard": "استكبارا",
+     "first_expected": "استكبارا",
+     "last_heard": "تحويله",
+     "last_expected": "تحويلا",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "035044.mp3",
+   "start_s": 1693.875,
+   "end_s": 1728.09,
+   "plan_span": 1508881,
+   "samples_44100_plan": 1508881,
+   "score": 0.987,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1508882,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1508882,
+    "delta": 1
+   },
+   "start_sample_48000": 81306000,
+   "end_sample_48000": 82948320,
+   "samples_48000": 1642320,
+   "read": {
+    "128": {
+     "n": 30,
+     "expected": 30,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.27,
+     "cover": 1.0,
+     "first_heard": "اولم",
+     "first_expected": "اولم",
+     "last_heard": "قديرا",
+     "last_expected": "قديرا",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 30,
+     "expected": 30,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.27,
+     "cover": 1.0,
+     "first_heard": "اولم",
+     "first_expected": "اولم",
+     "last_heard": "قديرا",
+     "last_expected": "قديرا",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "035045.mp3",
+   "start_s": 1728.09,
+   "end_s": 1765.375,
+   "plan_span": 1644269,
+   "samples_44100_plan": 1644269,
+   "score": 0.974,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1644269,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1644269,
+    "delta": 0
+   },
+   "start_sample_48000": 82948320,
+   "end_sample_48000": 84738000,
+   "samples_48000": 1789680,
+   "read": {
+    "128": {
+     "n": 25,
+     "expected": 25,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.28,
+     "cover": 1.0,
+     "first_heard": "ولو",
+     "first_expected": "ولو",
+     "last_heard": "بصيرا",
+     "last_expected": "بصيرا",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "n": 25,
+     "expected": 25,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.28,
+     "cover": 1.0,
+     "first_heard": "ولو",
+     "first_expected": "ولو",
+     "last_heard": "بصيرا",
+     "last_expected": "بصيرا",
+     "verdict": "clean",
+     "note": null,
+     "instrument": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+     "transcript": "whole-file"
+    }
+   }
+  }
+ ],
+ "read": {
+  "edition": "128,64",
+  "files_read": 46,
+  "clean": 33,
+  "flagged": [
+   "035001.mp3",
+   "035003.mp3",
+   "035005.mp3",
+   "035010.mp3",
+   "035012.mp3",
+   "035015.mp3",
+   "035020.mp3",
+   "035024.mp3",
+   "035025.mp3",
+   "035028.mp3",
+   "035032.mp3",
+   "035039.mp3",
+   "035041.mp3"
+  ],
+  "chunked": 5,
+  "method": "whole-file ASR against the file's own ayah, first and last word, both editions",
+  "summary_rule": "clean means clean in both editions"
+ },
+ "read_128": {
+  "edition": "128",
+  "reader": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+  "files_read": 46,
+  "clean": 34,
+  "flagged": 12,
+  "chunked_by_reader": 4,
+  "verdict_counts": {
+   "clean": 34,
+   "cleared": 12,
+   "stands": 0,
+   "unsettled": 0
+  },
+  "verdict_note": "Every flagged row is adjudicated: stands 0 and unsettled 0 unless the counts say otherwise. cleared means flagged or count moved, resolved as not a defect, with the named pair in the row note."
+ },
+ "read_64": {
+  "edition": "64",
+  "reader": "verify3.py (my own wrapper, not readcheck.read_file): faster-whisper small int8, one whole-file pass over the delivered mp3, chunked re-read only where the whole pass stopped before last speech; first and last word judged against the file's own ayah; count is len() of the token list of the full transcript",
+  "files_read": 46,
+  "clean": 34,
+  "flagged": 12,
+  "chunked_by_reader": 4,
+  "verdict_counts": {
+   "clean": 34,
+   "cleared": 12,
+   "stands": 0,
+   "unsettled": 0
+  },
+  "verdict_note": "Every flagged row is adjudicated: stands 0 and unsettled 0 unless the counts say otherwise. cleared means flagged or count moved, resolved as not a defect, with the named pair in the row note."
+ },
+ "file_count": 46
+}
