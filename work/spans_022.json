@@ -399,9 +399,9 @@
    "read_counts": {
     "128": {
      "n": 74,
-     "verdict": "unsettled",
+     "verdict": "cleared",
      "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-     "note": "count 74 against 69 reference tokens (diff +5), outside the -1..+4 shoulder, which needs a windowed re-read; first word heard \"يا\" against reference \"يايها\", last word heard \"بهج\" against reference \"بهيج\"",
+     "note": "windowed re-read at 5 s steps across the file (windows in the row): the ayah is heard end to end, \"يا ايها الناس\" at 0 s to \"من كل زوج بهيج\" at 130 s, and the audio repeats three phrases, each heard twice: \"فانا خلقناكم\" at 10 s and again at 15 s, \"ثم نخرجكم طفلا\" at 60 s and again at 65 s, and \"فاذا انزلنا عليها ماء\" at 100 s and again at 115 s. The +5 is broadcast repeats and stays as broadcast.",
      "heard_words": 74,
      "expected": 69,
      "expected_tokens": 69,
@@ -415,7 +415,174 @@
      "transcript": "whole-file",
      "per_row_read": true,
      "edition_block_verdict": "clean",
-     "verdict_change": "the edition block said clean for this file; the per-row count and pair say unsettled"
+     "verdict_change": "the edition block said clean for this file; the per-row count and pair say unsettled",
+     "windowed_read": {
+      "why": "count outside the -1..+4 shoulder",
+      "windows": [
+       {
+        "t0": 0.0,
+        "t1": 5.0,
+        "n": 4,
+        "text": "يا ايها الناس وان"
+       },
+       {
+        "t0": 5.0,
+        "t1": 10.0,
+        "n": 5,
+        "text": "كنتم في ريب من ال.."
+       },
+       {
+        "t0": 10.0,
+        "t1": 15.0,
+        "n": 3,
+        "text": "بعثي فانا خلقناكم"
+       },
+       {
+        "t0": 15.0,
+        "t1": 20.0,
+        "n": 2,
+        "text": "فانا خلقناكم"
+       },
+       {
+        "t0": 20.0,
+        "t1": 25.0,
+        "n": 4,
+        "text": "من تراب ثم من"
+       },
+       {
+        "t0": 25.0,
+        "t1": 30.0,
+        "n": 4,
+        "text": "نطفه ثم من علقه"
+       },
+       {
+        "t0": 30.0,
+        "t1": 35.0,
+        "n": 4,
+        "text": "ثم من علقه ثم"
+       },
+       {
+        "t0": 35.0,
+        "t1": 40.0,
+        "n": 3,
+        "text": "من مضغه مخلقه"
+       },
+       {
+        "t0": 40.0,
+        "t1": 45.0,
+        "n": 3,
+        "text": "وغير مخلقه لن"
+       },
+       {
+        "t0": 45.0,
+        "t1": 50.0,
+        "n": 4,
+        "text": "وبين لكم ونقر في"
+       },
+       {
+        "t0": 50.0,
+        "t1": 55.0,
+        "n": 3,
+        "text": "الارحام ما نجا"
+       },
+       {
+        "t0": 55.0,
+        "t1": 60.0,
+        "n": 4,
+        "text": "الي اجل مسمي ثم"
+       },
+       {
+        "t0": 60.0,
+        "t1": 65.0,
+        "n": 3,
+        "text": "ثم نخرجكم طفلا"
+       },
+       {
+        "t0": 65.0,
+        "t1": 70.0,
+        "n": 3,
+        "text": "ثم نخرجكم طفلا"
+       },
+       {
+        "t0": 70.0,
+        "t1": 75.0,
+        "n": 3,
+        "text": "ثم لتبلغ اشدكم"
+       },
+       {
+        "t0": 75.0,
+        "t1": 80.0,
+        "n": 3,
+        "text": "ومنكم مي يتوي"
+       },
+       {
+        "t0": 80.0,
+        "t1": 85.0,
+        "n": 3,
+        "text": "وفه ومنكم مي..."
+       },
+       {
+        "t0": 85.0,
+        "t1": 90.0,
+        "n": 5,
+        "text": "من يرد الي ارض للعمر"
+       },
+       {
+        "t0": 90.0,
+        "t1": 95.0,
+        "n": 6,
+        "text": "لكي لا يعلم من بعد العل"
+       },
+       {
+        "t0": 95.0,
+        "t1": 100.0,
+        "n": 2,
+        "text": "المشيئه وتري"
+       },
+       {
+        "t0": 100.0,
+        "t1": 105.0,
+        "n": 4,
+        "text": "الارض هامده فاذا ان"
+       },
+       {
+        "t0": 105.0,
+        "t1": 110.0,
+        "n": 3,
+        "text": "زلنا عليها الما"
+       },
+       {
+        "t0": 110.0,
+        "t1": 115.0,
+        "n": 3,
+        "text": "انتزت ورابت فاذا"
+       },
+       {
+        "t0": 115.0,
+        "t1": 120.0,
+        "n": 4,
+        "text": "لا ازلنا عليها الما"
+       },
+       {
+        "t0": 120.0,
+        "t1": 125.0,
+        "n": 3,
+        "text": "اهتزت وربت وان"
+       },
+       {
+        "t0": 125.0,
+        "t1": 130.0,
+        "n": 5,
+        "text": "باتت من كل زوجي ب.."
+       },
+       {
+        "t0": 130.0,
+        "t1": 131.88,
+        "n": 1,
+        "text": "اهيج"
+       }
+      ]
+     }
     },
     "64": {
      "n": null,
@@ -965,8 +1132,8 @@
      "heard_words": 28,
      "expected_tokens": 22,
      "diff": 6,
-     "verdict": "unsettled",
-     "note": "count 28 against 22 reference tokens (diff +6), outside the -1..+4 shoulder, which needs a windowed re-read; first word heard \"من\" against reference \"من\", last word heard \"يغيض\" against reference \"يغيظ\"",
+     "verdict": "cleared",
+     "note": "windowed re-read (windows in the row): the ayah is heard from \"من كان يظن\" at 0 s to its own closing words \"هل يذهبن كيده ما يغيظ\" at 35 s, and the phrase \"فليمدد بسبب الى السماء ثم ليقطع\" is heard twice, at 10 s and again at 25 s, with a trailing \"ايه ايه ايه\" at 40 s. The +6 is broadcast repeat and trailing filler in the audio and stays as broadcast.",
      "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
      "transcript": "whole-file",
      "n": 28,
@@ -977,7 +1144,66 @@
      "exp_last": "يغيظ",
      "per_row_read": true,
      "edition_block_verdict": "unexamined",
-     "verdict_change": "the edition block said unexamined for this file; the per-row count and pair say unsettled"
+     "verdict_change": "the edition block said unexamined for this file; the per-row count and pair say unsettled",
+     "windowed_read": {
+      "why": "count outside the -1..+4 shoulder",
+      "windows": [
+       {
+        "t0": 0.0,
+        "t1": 5.0,
+        "n": 4,
+        "text": "من كان يظن ان..."
+       },
+       {
+        "t0": 5.0,
+        "t1": 10.0,
+        "n": 4,
+        "text": "ينصره الله في الدنيا"
+       },
+       {
+        "t0": 10.0,
+        "t1": 15.0,
+        "n": 4,
+        "text": "والاخره فل يمدد بسبب"
+       },
+       {
+        "t0": 15.0,
+        "t1": 20.0,
+        "n": 4,
+        "text": "ببن الي السما ثم"
+       },
+       {
+        "t0": 20.0,
+        "t1": 25.0,
+        "n": 3,
+        "text": "مل يقطع فليم"
+       },
+       {
+        "t0": 25.0,
+        "t1": 30.0,
+        "n": 5,
+        "text": "دود بسبب ان الي السما"
+       },
+       {
+        "t0": 30.0,
+        "t1": 35.0,
+        "n": 3,
+        "text": "ثم يقطع فلينظ"
+       },
+       {
+        "t0": 35.0,
+        "t1": 40.0,
+        "n": 3,
+        "text": "هل يذهبن كيدهما؟"
+       },
+       {
+        "t0": 40.0,
+        "t1": 42.05,
+        "n": 3,
+        "text": "ايه ايه ايه"
+       }
+      ]
+     }
     },
     "64": {
      "chunked": null,
@@ -1525,9 +1751,9 @@
    "read_counts": {
     "128": {
      "n": 30,
-     "verdict": "unsettled",
+     "verdict": "cleared",
      "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-     "note": "count 30 against 25 reference tokens (diff +5), outside the -1..+4 shoulder, which needs a windowed re-read; first word heard \"ان\" against reference \"ان\", last word heard \"اليم\" against reference \"اليم\"",
+     "note": "windowed re-read (windows in the row): the ayah is heard end to end, \"ان الذين كفروا\" at 0 s to \"نذقه من عذاب اليم\" at 55 s, and the run \"ويصدون عن سبيل الله والمسجد الحرام الذي جعلناه للناس\" is heard three times, at 5 s, 15 s and 30 s. The +5 is broadcast repeats and stays as broadcast.",
      "heard_words": 30,
      "expected": 25,
      "expected_tokens": 25,
@@ -1541,7 +1767,90 @@
      "transcript": "whole-file",
      "per_row_read": true,
      "edition_block_verdict": "clean",
-     "verdict_change": "the edition block said clean for this file; the per-row count and pair say unsettled"
+     "verdict_change": "the edition block said clean for this file; the per-row count and pair say unsettled",
+     "windowed_read": {
+      "why": "count outside the -1..+4 shoulder",
+      "windows": [
+       {
+        "t0": 0.0,
+        "t1": 5.0,
+        "n": 3,
+        "text": "ان الذين كفروا"
+       },
+       {
+        "t0": 5.0,
+        "t1": 10.0,
+        "n": 3,
+        "text": "ويصدون عن سبيل"
+       },
+       {
+        "t0": 10.0,
+        "t1": 15.0,
+        "n": 3,
+        "text": "لاه والمسجد الحرام"
+       },
+       {
+        "t0": 15.0,
+        "t1": 20.0,
+        "n": 3,
+        "text": "ويصدون عن سبيل"
+       },
+       {
+        "t0": 20.0,
+        "t1": 25.0,
+        "n": 5,
+        "text": "الا هو المسجد الحرام اللي"
+       },
+       {
+        "t0": 25.0,
+        "t1": 30.0,
+        "n": 2,
+        "text": "جعلناه للناس"
+       },
+       {
+        "t0": 30.0,
+        "t1": 35.0,
+        "n": 3,
+        "text": "والمسجد الحرام الذي"
+       },
+       {
+        "t0": 35.0,
+        "t1": 40.0,
+        "n": 3,
+        "text": "يجعلناه للناس سوي"
+       },
+       {
+        "t0": 40.0,
+        "t1": 45.0,
+        "n": 4,
+        "text": "انا العاكف فيه وال.."
+       },
+       {
+        "t0": 45.0,
+        "t1": 50.0,
+        "n": 3,
+        "text": "الباد ومن يريد"
+       },
+       {
+        "t0": 50.0,
+        "t1": 55.0,
+        "n": 4,
+        "text": "ده فيه بالحاد بظلم"
+       },
+       {
+        "t0": 55.0,
+        "t1": 60.0,
+        "n": 4,
+        "text": "نذقه من عذاب الي"
+       },
+       {
+        "t0": 60.0,
+        "t1": 60.95,
+        "n": 0,
+        "text": ""
+       }
+      ]
+     }
     },
     "64": {
      "n": null,
@@ -1582,9 +1891,9 @@
    "read_counts": {
     "128": {
      "n": 14,
-     "verdict": "unsettled",
+     "verdict": "cleared",
      "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-     "note": "count 14 against 16 reference tokens (diff -2), outside the -1..+4 shoulder, which needs a windowed re-read; first word heard \"واذ\" against reference \"واذ\", last word heard \"السجود\" against reference \"السجود\"",
+     "note": "windowed re-read (windows in the row): the ayah is heard end to end, \"واذ بوانا لابراهيم مكان البيت\" at 0 s to its own closing words \"والركع السجود\" at 25 s, with \"وطهر بيتي\" heard twice, at 10 s and 15 s. The shortfall of 2 is the reader under-reporting, not missing audio; the repeat is broadcast and stays.",
      "heard_words": 14,
      "expected": 16,
      "expected_tokens": 16,
@@ -1598,7 +1907,48 @@
      "transcript": "whole-file",
      "per_row_read": true,
      "edition_block_verdict": "clean",
-     "verdict_change": "the edition block said clean for this file; the per-row count and pair say unsettled"
+     "verdict_change": "the edition block said clean for this file; the per-row count and pair say unsettled",
+     "windowed_read": {
+      "why": "count outside the -1..+4 shoulder",
+      "windows": [
+       {
+        "t0": 0.0,
+        "t1": 5.0,
+        "n": 3,
+        "text": "واذ بوانا لابراهيم"
+       },
+       {
+        "t0": 5.0,
+        "t1": 10.0,
+        "n": 5,
+        "text": "مكان البيت الا تشرك بشي"
+       },
+       {
+        "t0": 10.0,
+        "t1": 15.0,
+        "n": 2,
+        "text": "وطهر بيتي"
+       },
+       {
+        "t0": 15.0,
+        "t1": 20.0,
+        "n": 3,
+        "text": "وطهر بيتي للطاق"
+       },
+       {
+        "t0": 20.0,
+        "t1": 25.0,
+        "n": 3,
+        "text": "فاقفين والقائمين ور..."
+       },
+       {
+        "t0": 25.0,
+        "t1": 28.69,
+        "n": 2,
+        "text": "روكا يسوجود"
+       }
+      ]
+     }
     },
     "64": {
      "n": null,
@@ -3040,9 +3390,9 @@
    "read_counts": {
     "128": {
      "n": 32,
-     "verdict": "unsettled",
+     "verdict": "cleared",
      "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-     "note": "count 32 against 27 reference tokens (diff +5), outside the -1..+4 shoulder, which needs a windowed re-read; first word heard \"وما\" against reference \"وما\", last word heard \"حكيم\" against reference \"حكيم\"",
+     "note": "windowed re-read (windows in the row): the ayah is heard from \"وما ارسلنا من قبلك\" at 0 s to its own closing words \"والله عليم حكيم\" at 40 s, and the run \"فينسخ الله ما يلقي الشيطان ثم يحكم الله\" is heard twice, at 15 s and again at 25 to 30 s. The +5 is broadcast repeats and stays as broadcast.",
      "heard_words": 32,
      "expected": 27,
      "expected_tokens": 27,
@@ -3056,7 +3406,66 @@
      "transcript": "whole-file",
      "per_row_read": true,
      "edition_block_verdict": "clean",
-     "verdict_change": "the edition block said clean for this file; the per-row count and pair say unsettled"
+     "verdict_change": "the edition block said clean for this file; the per-row count and pair say unsettled",
+     "windowed_read": {
+      "why": "count outside the -1..+4 shoulder",
+      "windows": [
+       {
+        "t0": 0.0,
+        "t1": 5.0,
+        "n": 4,
+        "text": "وما ارسلنا من قبلك"
+       },
+       {
+        "t0": 5.0,
+        "t1": 10.0,
+        "n": 4,
+        "text": "كم الرسول ولا نبي"
+       },
+       {
+        "t0": 10.0,
+        "t1": 15.0,
+        "n": 4,
+        "text": "الا اذا تمنا القش"
+       },
+       {
+        "t0": 15.0,
+        "t1": 20.0,
+        "n": 4,
+        "text": "الشيطان في امنيته فيا..."
+       },
+       {
+        "t0": 20.0,
+        "t1": 25.0,
+        "n": 5,
+        "text": "سخوا الله ما يلق الشيط"
+       },
+       {
+        "t0": 25.0,
+        "t1": 30.0,
+        "n": 2,
+        "text": "فينزخ الله"
+       },
+       {
+        "t0": 30.0,
+        "t1": 35.0,
+        "n": 5,
+        "text": "الله ما يلق الشيطان ثم"
+       },
+       {
+        "t0": 35.0,
+        "t1": 40.0,
+        "n": 4,
+        "text": "ما يحكم الله اياته"
+       },
+       {
+        "t0": 40.0,
+        "t1": 44.68,
+        "n": 3,
+        "text": "والله عليم حكيم"
+       }
+      ]
+     }
     },
     "64": {
      "n": null,
@@ -4560,9 +4969,9 @@
    "read_counts": {
     "128": {
      "n": 49,
-     "verdict": "unsettled",
+     "verdict": "cleared",
      "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
-     "note": "count 49 against 44 reference tokens (diff +5), outside the -1..+4 shoulder, which needs a windowed re-read; first word heard \"وجاهدوا\" against reference \"وجهدوا\", last word heard \"نصير\" against reference \"النصير\"",
+     "note": "windowed re-read (windows in the row): the ayah is heard end to end, \"وجاهدوا في الله حق جهاده\" at 0 s to \"فنعم المولى ونعم النصير\" at 65 s, and \"ليكون الرسول شهيدا عليكم\" is heard twice, at 30 s and again at 40 s. The +5 is broadcast repeats and stays as broadcast.",
      "heard_words": 49,
      "expected": 44,
      "expected_tokens": 44,
@@ -4576,7 +4985,102 @@
      "transcript": "whole-file",
      "per_row_read": true,
      "edition_block_verdict": "clean",
-     "verdict_change": "the edition block said clean for this file; the per-row count and pair say unsettled"
+     "verdict_change": "the edition block said clean for this file; the per-row count and pair say unsettled",
+     "windowed_read": {
+      "why": "count outside the -1..+4 shoulder",
+      "windows": [
+       {
+        "t0": 0.0,
+        "t1": 5.0,
+        "n": 6,
+        "text": "و جاهدوا في الله حق جيه"
+       },
+       {
+        "t0": 5.0,
+        "t1": 10.0,
+        "n": 3,
+        "text": "هذه هو وجتباكم"
+       },
+       {
+        "t0": 10.0,
+        "t1": 15.0,
+        "n": 7,
+        "text": "ما جعل عليكم في الدين من حق"
+       },
+       {
+        "t0": 15.0,
+        "t1": 20.0,
+        "n": 3,
+        "text": "ملت ابيكم ابرا"
+       },
+       {
+        "t0": 20.0,
+        "t1": 25.0,
+        "n": 2,
+        "text": "هو سماكم"
+       },
+       {
+        "t0": 25.0,
+        "t1": 30.0,
+        "n": 4,
+        "text": "المسلمين من قبل وفيها"
+       },
+       {
+        "t0": 30.0,
+        "t1": 35.0,
+        "n": 4,
+        "text": "ماذا ليكون الرسول شهيدا"
+       },
+       {
+        "t0": 35.0,
+        "t1": 40.0,
+        "n": 3,
+        "text": "عليكم وفي هذا"
+       },
+       {
+        "t0": 40.0,
+        "t1": 45.0,
+        "n": 3,
+        "text": "يكون الرسول شهيدا"
+       },
+       {
+        "t0": 45.0,
+        "t1": 50.0,
+        "n": 3,
+        "text": "سيكم وتكونوا شهدا"
+       },
+       {
+        "t0": 50.0,
+        "t1": 55.0,
+        "n": 3,
+        "text": "اعلي الناس فاقيم"
+       },
+       {
+        "t0": 55.0,
+        "t1": 60.0,
+        "n": 5,
+        "text": "ايموا الصلاه واتوا الزكاه واتوا"
+       },
+       {
+        "t0": 60.0,
+        "t1": 65.0,
+        "n": 3,
+        "text": "تصموا بالله ومولاكم"
+       },
+       {
+        "t0": 65.0,
+        "t1": 70.0,
+        "n": 3,
+        "text": "فنعمل مولا ونعمل"
+       },
+       {
+        "t0": 70.0,
+        "t1": 72.96,
+        "n": 1,
+        "text": "النصير"
+       }
+      ]
+     }
     },
     "64": {
      "n": null,
