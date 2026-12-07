@@ -97,6 +97,69 @@ def gate(repo):
         rc = 2
     else:
         print('GATE ok closed count %d -> %d' % (len(c_was), len(c_now)))
+    # a closed count that differs between the two clones is not a count, it is a bug report
+    if '--other' in sys.argv:
+        other = sys.argv[sys.argv.index('--other') + 1]
+        try:
+            o_counts = load_counts(other)
+            o_rows, _ = load_rows(other)
+            o_mp = json.load(open(os.path.join(other, 'tools', 'map.json')))
+            c_other = closed_set(other, o_rows, o_mp, o_counts)
+            if c_other != c_now:
+                print('GATE FAIL the two clones disagree on the closed count: this repo %d, %s %d'
+                      % (len(c_now), other, len(c_other)))
+                print('   only here: %s | only there: %s'
+                      % (sorted(c_now - c_other), sorted(c_other - c_now)))
+                rc = rc or 6
+            else:
+                print('GATE ok both clones agree on the closed count: %d' % len(c_now))
+        except FileNotFoundError as e:
+            print('GATE cannot compare clones: %s is missing in %s' % (e.filename, other))
+            rc = rc or 5
+    # a note that describes work the tree does not contain is worse than no note
+    bad_audio = []
+    import subprocess as _sp
+    for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+        d = json.load(open(tbl))
+        note = str(d.get('edition_note') or '')
+        if 're-encod' not in note and 'reencod' not in note:
+            continue
+        ed = '64' if '64k edition' in note else ('128' if '128k edition' in note else None)
+        if ed is None:
+            continue
+        want_br = '64000' if ed == '64' else '128000'
+        for r in d.get('files') or []:
+            path = os.path.join(repo, r['file'])
+            if not os.path.exists(path):
+                continue
+            out = _sp.run(['ffprobe', '-v', 'error', '-select_streams', 'a:0',
+                           '-show_entries', 'stream=bit_rate', '-of', 'csv=p=0', path],
+                          capture_output=True, text=True).stdout.strip()
+            if out and out != want_br:
+                bad_audio.append((r['file'], ed, out, want_br))
+    for k, r in now.items():
+        b = r.get('read_counts') or r.get('read') or {}
+        for ed, want_br in (('128', '128000'), ('64', '64000')):
+            blk = b.get(ed)
+            if not isinstance(blk, dict):
+                continue
+            note = ' '.join(str(blk.get(f) or '') for f in ('edition_note', 'note'))
+            if 're-encod' not in note and 'reencod' not in note:
+                continue
+            path = os.path.join(repo, k)
+            if not os.path.exists(path):
+                continue
+            import subprocess
+            out = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'a:0',
+                                  '-show_entries', 'stream=bit_rate', '-of', 'csv=p=0', path],
+                                 capture_output=True, text=True).stdout.strip()
+            if out and out != want_br:
+                bad_audio.append((k, ed, out, want_br))
+    if bad_audio:
+        print('GATE FAIL %d file(s) carry a re-encode note but the file is not that encode:' % len(bad_audio))
+        for k, ed, got, want in bad_audio[:20]:
+            print('   %s [%s] probes %s bps, the note says %s' % (k, ed, got, want))
+        rc = rc or 7
     unread = []
     for k, r in now.items():
         o = was.get(k)
