@@ -4438,7 +4438,41 @@
      "expected": 18,
      "diff": 0,
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "tail_measurement": {
+      "span_s": 21.37,
+      "tail_window_s": [
+       752.69,
+       774.06
+      ],
+      "f0_median_hz": 197.53,
+      "f0_sd_hz": 17.32,
+      "flatness_median": 0.003,
+      "voiced_frac": 0.678,
+      "control_f0_median_hz": 200.0,
+      "control_f0_sd_hz": 12.92,
+      "control_window_s": [
+       744.32,
+       751.69
+      ],
+      "instrument": "f0 by autocorrelation and spectral flatness per 100 ms frame (50 ms hop) over the tail span, and the same over a same-file speech control; calibrated on synthetic input (pure tone sd 0.00, vibrato 1.13, white noise unvoiced)",
+      "master": "/tmp/minshawi-parts/11483199.mp3"
+     },
+     "tail_correlation": {
+      "peak_cc": 0.05,
+      "matched_at_s": 684.46,
+      "search_window_s": 68.37,
+      "instrument": "normalised cross-correlation of the tail against the part before it (fftconvolve, valid lags, window-energy normalised); calibrated on a sample-exact splice in real audio (1.000 at the pasted offset) against unrelated audio (0.104)",
+      "finding": "no near-exact duplicate"
+     },
+     "tail_transcription": {
+      "text": "ما من دابة إلا هو آخذ بناصيتها إن ربي على صراط مستقيم",
+      "tokens": 12,
+      "ayah_token_fraction": 1.0,
+      "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
+     },
+     "tail_direction": "undetermined",
+     "tail_direction_note": "undetermined: the tail transcription could not be placed against the reference, or the row records no last stored token"
     },
     "64": {
      "read": true,
@@ -4456,7 +4490,41 @@
      "expected": 18,
      "diff": 6,
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
-     "transcript": "whole-file"
+     "transcript": "whole-file",
+     "tail_measurement": {
+      "span_s": 18.37,
+      "tail_window_s": [
+       755.69,
+       774.06
+      ],
+      "f0_median_hz": 197.53,
+      "f0_sd_hz": 15.95,
+      "flatness_median": 0.0028,
+      "voiced_frac": 0.702,
+      "control_f0_median_hz": 197.53,
+      "control_f0_sd_hz": 20.64,
+      "control_window_s": [
+       744.69,
+       754.69
+      ],
+      "instrument": "f0 by autocorrelation and spectral flatness per 100 ms frame (50 ms hop) over the tail span, and the same over a same-file speech control; calibrated on synthetic input (pure tone sd 0.00, vibrato 1.13, white noise unvoiced)",
+      "master": "/tmp/minshawi-parts/11483199.mp3"
+     },
+     "tail_correlation": {
+      "peak_cc": 0.05,
+      "matched_at_s": 684.46,
+      "search_window_s": 68.37,
+      "instrument": "normalised cross-correlation of the tail against the part before it (fftconvolve, valid lags, window-energy normalised); calibrated on a sample-exact splice in real audio (1.000 at the pasted offset) against unrelated audio (0.104)",
+      "finding": "no near-exact duplicate"
+     },
+     "tail_transcription": {
+      "text": "ما من دابة إلا هو آخذ بناصيتها إن ربي على صراط مستقيم",
+      "tokens": 12,
+      "ayah_token_fraction": 1.0,
+      "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
+     },
+     "tail_direction": "undetermined",
+     "tail_direction_note": "undetermined: the tail transcription could not be placed against the reference, or the row records no last stored token"
     }
    }
   },
