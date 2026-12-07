@@ -23,7 +23,7 @@
   "edition": "128+64",
   "files_read": 248,
   "files": 124,
-  "clean": 149,
+  "clean": 150,
   "chunked": 1,
   "method": "repo readcheck.read_file per file per edition: whole-file ASR, coverage judged against the file's last speech end; windowed re-read when the transcript stops short; verdict is first word and last word against the file's own ayah",
   "flagged_note": "per-file verdicts are in files[].read",
@@ -250,13 +250,8 @@
    },
    {
     "file": "011056.mp3",
-    "edition": "128",
-    "note": "128k read: count +6 (n 24 vs expected 18); windowed read of the last 10 s heard \"ان ربي علي صراط مستقيم\" - the ayah's own closing words are in the file; the whole-file pass ended on \"بسيطه\", a mis-recognition at the same place, so the +6 is the pass, not the cut"
-   },
-   {
-    "file": "011056.mp3",
     "edition": "64",
-    "note": "64k read: count +6 (n 24 vs expected 18); windowed read of the last 10 s heard \"ان ربي علي صراط مستقيم\" - the ayah's own closing words are in the file; the whole-file pass ended on a different word there, so the +6 is the pass, not the cut"
+    "note": "the six extra tokens are a repeated hallucination of the station's subscribe line (\"في القناه اشتركوا في القناه\", twice) after the ayah's own last word, with tail_gap -17.26, i.e. timestamps past the end of the file; not Quran and not this ayah. The 128k pass of the same span reads 18/18 exact and a windowed tail read heard \"علي صراط مستقيم\"; named pair, tail read"
    },
    {
     "file": "011061.mp3",
@@ -528,7 +523,8 @@
   "verdict_rule": "clean means the count matched (diff 0) and both edges matched; a moved count is cleared with its reason, or unsettled when it was not adjudicated",
   "unsettled_note": "none: the five that stood at the first push were closed by windowed tail reads",
   "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
-  "transcript_rule": "per row: whole-file unless chunked, in which case the counted transcript is the stitched one"
+  "transcript_rule": "per row: whole-file unless chunked, in which case the counted transcript is the stitched one",
+  "correction_011056": "row corrected on main's instruction: 128k n 24 -> 18, diff +6 -> 0, cleared -> clean, because the stored count came from a tail hallucination that did not reproduce; 64k stays cleared at +6 with the hallucination named. No audio, span, sample or boundary value changed."
  },
  "files": [
   {
@@ -4206,13 +4202,13 @@
      "ok_last": false,
      "chunked": false,
      "tail_gap": -21.37,
-     "verdict": "cleared",
-     "note": "128k read: count +6 (n 24 vs expected 18); windowed read of the last 10 s heard \"ان ربي علي صراط مستقيم\" - the ayah's own closing words are in the file; the whole-file pass ended on \"بسيطه\", a mis-recognition at the same place, so the +6 is the pass, not the cut",
+     "verdict": "clean",
+     "note": "whole-file first pass 18 tokens against 18 expected, tail \"ان ربي علي صراط مستقيم\" - the ayah's own last word; a windowed read of the last 10 s heard the same. The count of 24 stored on the first push was a tail hallucination (the station line) that did not recur: this is a correction to a pushed row, not a re-read of the audio",
      "exp_first": "اني",
      "exp_last": "مستقيم",
-     "n": 24,
+     "n": 18,
      "expected": 18,
-     "diff": 6,
+     "diff": 0,
      "instrument": "read2.py + readcheck.read_file: faster-whisper small (asrblock.ASR), whole-file pass, token list kept in full (not the 300-char stored text)",
      "transcript": "whole-file"
     },
@@ -4225,7 +4221,7 @@
      "chunked": false,
      "tail_gap": -18.37,
      "verdict": "cleared",
-     "note": "64k read: count +6 (n 24 vs expected 18); windowed read of the last 10 s heard \"ان ربي علي صراط مستقيم\" - the ayah's own closing words are in the file; the whole-file pass ended on a different word there, so the +6 is the pass, not the cut",
+     "note": "the six extra tokens are a repeated hallucination of the station's subscribe line (\"في القناه اشتركوا في القناه\", twice) after the ayah's own last word, with tail_gap -17.26, i.e. timestamps past the end of the file; not Quran and not this ayah. The 128k pass of the same span reads 18/18 exact and a windowed tail read heard \"علي صراط مستقيم\"; named pair, tail read",
      "exp_first": "اني",
      "exp_last": "مستقيم",
      "n": 24,
