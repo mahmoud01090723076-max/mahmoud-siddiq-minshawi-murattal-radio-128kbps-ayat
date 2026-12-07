@@ -10950,7 +10950,7 @@
      "expected": 36,
      "chunked": false,
      "verdict": "cleared",
-     "note": "whole-file read dropped 8 interior words (ومنهم من إن تأمنه بدينار); a read from 14.0 s hears them to the end of the file, so the audio holds the whole ayah and the file ends on وهم يعلمون superseded by the 22-row exit-20 re-read (tools/readcheck.py, whole-file pass): heard_words and diff above are that read and the heard token list is stored beside them; any count in this note predates it.",
+     "note": "whole-file read dropped 8 interior words (ومنهم من إن تأمنه بدينار); a read from 14.0 s hears them to the end of the file, so the audio holds the whole ayah and the file ends on وهم يعلمون superseded by the 22-row exit-20 re-read (tools/readcheck.py, whole-file pass): heard_words and diff above are that read and the heard token list is stored beside them; any count in this note predates it. READ-COVERED: the count is short of the ayah but the audio is read - find_holes over the whole-file read found 0 holes in 4 segments of 2 s or more (the file has 4 segments, longest 12.11 s) and reread_gaps.gaps() also returns 0. The deficit is tokenisation, not missing audio, so no windowed count is recorded.",
      "n": 28,
      "diff": -8,
      "tail_gap": 0.11,
@@ -11021,7 +11021,13 @@
      "dur": 41.76,
      "tokens_dropped": 0,
      "counted": "whole",
-     "instrument_previous": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap (longest stored transcript 390 chars, so readcheck.read_file's 300-char archive cap never applied and that reader was not used); reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only"
+     "instrument_previous": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap (longest stored transcript 390 chars, so readcheck.read_file's 300-char archive cap never applied and that reader was not used); reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
+     "disposition": "READ-COVERED",
+     "disposition_evidence": "READ-COVERED: the count is short of the ayah but the audio is read - find_holes over the whole-file read found 0 holes in 4 segments of 2 s or more (the file has 4 segments, longest 12.11 s) and reread_gaps.gaps() also returns 0. The deficit is tokenisation, not missing audio, so no windowed count is recorded.",
+     "read_branch": {
+      "branch": "wB-reads-spans_003",
+      "cut_from_main": "b9cdf90a"
+     }
     },
     "64": {
      "expected": 36,
