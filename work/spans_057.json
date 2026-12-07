@@ -1,0 +1,773 @@
+{
+ "surah": "057",
+ "name": "الحديد",
+ "surah_name": "الحديد",
+ "edition": "128 and 64",
+ "ayah_count": 24,
+ "ayahs": 24,
+ "file_count": 25,
+ "part": 61,
+ "parts": [
+  61
+ ],
+ "ref": "12169441",
+ "master": "12169441",
+ "grid_s": 0.45,
+ "blocks": 63,
+ "segments": 25,
+ "block_segment_ratio": 2.52,
+ "note": "057 is part 61's 057:1-24, cut as one window 943.175-1714.050 of the AAC master 12169441 (remuxed -c:a copy), --surahs 57-57, build tools/pipeline 3e6b437e (128k) / 10b294af (64k), byte-identical trees, grid 0.45 s, 63 blocks for 25 segments. 0 dropped opening blocks: part 61's head scan had already dropped the isti'adha and 055's basmala before this window, and this window opens on the 057 basmala block at 943.97-948.81. Reads: every file whole in both editions, 0 chunked, 0 verdict changes. Strict edge flagged 057010 in the 128 edition only (extra_tail 76): the transcript repeats 'اولئك اعظم درجه من الذين انفقوا من بعد وقاتلوا' three times, which is a recogniser repetition loop, not extra audio - the file's last speech is at 57.12 s of 58.54 s, the repeated phrase is 057010's own middle, and 057011 opens 'من ذا الذي يقرض الله قرضا حسنا', its own ayah. Cleared as a repetition artefact. Word count: no file at -2 or lower in either edition, so no windowed re-read was due and none was done; 057010 is +19 and 057016 +5 in both editions, both over-counts from the same repetition behaviour.",
+ "split_edges": [],
+ "dropped_opening": [],
+ "edge_bad": [
+  {
+   "ayah": "057003",
+   "tail": 1.0,
+   "head": 0.2,
+   "tail_heard": "وهو بكل شي عليم",
+   "ref_tail": "شي عليم"
+  }
+ ],
+ "delivered_rate": 44100,
+ "build": "tools/pipeline 3e6b437e / 10b294af",
+ "read_128": {
+  "edition": "128",
+  "files_read": 25,
+  "clean": 24,
+  "flagged": [
+   "057010.mp3"
+  ],
+  "chunked": 0,
+  "method": "whole-file ASR (faster-whisper small) via readcheck.py last-speech-end coverage read, plus strict_edge letter-level read (extra_head, extra_tail, missing_head, missing_tail, tail_gap), plus word count against the ayah's token count; every file in both editions",
+  "verdicts": {
+   "clean": 24,
+   "cleared": 1,
+   "stands": 0,
+   "unsettled": 0
+  },
+  "flagged_note": "057 is part 61's 057:1-24, cut as one window 943.175-1714.050 of the AAC master 12169441 (remuxed -c:a copy), --surahs 57-57, build tools/pipeline 3e6b437e (128k) / 10b294af (64k), byte-identical trees, grid 0.45 s, 63 blocks for 25 segments. 0 dropped opening blocks: part 61's head scan had already dropped the isti'adha and 055's basmala before this window, and this window opens on the 057 basmala block at 943.97-948.81. Reads: every file whole in both editions, 0 chunked, 0 verdict changes. Strict edge flagged 057010 in the 128 edition only (extra_tail 76): the transcript repeats 'اولئك اعظم درجه من الذين انفقوا من بعد وقاتلوا' three times, which is a recogniser repetition loop, not extra audio - the file's last speech is at 57.12 s of 58.54 s, the repeated phrase is 057010's own middle, and 057011 opens 'من ذا الذي يقرض الله قرضا حسنا', its own ayah. Cleared as a repetition artefact. Word count: no file at -2 or lower in either edition, so no windowed re-read was due and none was done; 057010 is +19 and 057016 +5 in both editions, both over-counts from the same repetition behaviour."
+ },
+ "read_64": {
+  "edition": "64",
+  "files_read": 25,
+  "clean": 24,
+  "flagged": [
+   "057010.mp3"
+  ],
+  "chunked": 0,
+  "method": "whole-file ASR (faster-whisper small) via readcheck.py last-speech-end coverage read, plus strict_edge letter-level read (extra_head, extra_tail, missing_head, missing_tail, tail_gap), plus word count against the ayah's token count; every file in both editions",
+  "verdicts": {
+   "clean": 24,
+   "cleared": 1,
+   "stands": 0,
+   "unsettled": 0
+  },
+  "flagged_note": "057 is part 61's 057:1-24, cut as one window 943.175-1714.050 of the AAC master 12169441 (remuxed -c:a copy), --surahs 57-57, build tools/pipeline 3e6b437e (128k) / 10b294af (64k), byte-identical trees, grid 0.45 s, 63 blocks for 25 segments. 0 dropped opening blocks: part 61's head scan had already dropped the isti'adha and 055's basmala before this window, and this window opens on the 057 basmala block at 943.97-948.81. Reads: every file whole in both editions, 0 chunked, 0 verdict changes. Strict edge flagged 057010 in the 128 edition only (extra_tail 76): the transcript repeats 'اولئك اعظم درجه من الذين انفقوا من بعد وقاتلوا' three times, which is a recogniser repetition loop, not extra audio - the file's last speech is at 57.12 s of 58.54 s, the repeated phrase is 057010's own middle, and 057011 opens 'من ذا الذي يقرض الله قرضا حسنا', its own ayah. Cleared as a repetition artefact. Word count: no file at -2 or lower in either edition, so no windowed re-read was due and none was done; 057010 is +19 and 057016 +5 in both editions, both over-counts from the same repetition behaviour."
+ },
+ "read_editions": {
+  "128": 25,
+  "64": 25
+ },
+ "files": [
+  {
+   "file": "057000.mp3",
+   "start_s": 943.175,
+   "end_s": 949.36,
+   "plan_span": 272758,
+   "samples_44100_plan": 272758,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 272759,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 272759,
+    "delta": 1
+   },
+   "ref_tokens": 4,
+   "read_words": {
+    "128": 4,
+    "64": 4
+   },
+   "windowed_reread": false
+  },
+  {
+   "file": "057001.mp3",
+   "start_s": 949.36,
+   "end_s": 962.53,
+   "plan_span": 580797,
+   "samples_44100_plan": 580797,
+   "score": 0.974,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 580797,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 580797,
+    "delta": 0
+   },
+   "ref_tokens": 9,
+   "read_words": {
+    "128": 8,
+    "64": 8
+   },
+   "windowed_reread": false
+  },
+  {
+   "file": "057002.mp3",
+   "start_s": 962.53,
+   "end_s": 979.85,
+   "plan_span": 763812,
+   "samples_44100_plan": 763812,
+   "score": 0.938,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 763823,
+    "delta": 11
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 763823,
+    "delta": 11
+   },
+   "ref_tokens": 11,
+   "read_words": {
+    "128": 11,
+    "64": 11
+   },
+   "windowed_reread": false
+  },
+  {
+   "file": "057003.mp3",
+   "start_s": 979.85,
+   "end_s": 994.15,
+   "plan_span": 630630,
+   "samples_44100_plan": 630630,
+   "score": 0.974,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 630630,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 630630,
+    "delta": 0
+   },
+   "ref_tokens": 9,
+   "read_words": {
+    "128": 9,
+    "64": 9
+   },
+   "windowed_reread": false
+  },
+  {
+   "file": "057004.mp3",
+   "start_s": 994.15,
+   "end_s": 1041.265,
+   "plan_span": 2077772,
+   "samples_44100_plan": 2077772,
+   "score": 0.985,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 2077772,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 2077772,
+    "delta": 0
+   },
+   "ref_tokens": 36,
+   "read_words": {
+    "128": 35,
+    "64": 36
+   },
+   "windowed_reread": false
+  },
+  {
+   "file": "057005.mp3",
+   "start_s": 1041.265,
+   "end_s": 1054.655,
+   "plan_span": 590499,
+   "samples_44100_plan": 590499,
+   "score": 0.972,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 590499,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 590499,
+    "delta": 0
+   },
+   "ref_tokens": 8,
+   "read_words": {
+    "128": 8,
+    "64": 8
+   },
+   "windowed_reread": false
+  },
+  {
+   "file": "057006.mp3",
+   "start_s": 1054.655,
+   "end_s": 1074.0,
+   "plan_span": 853114,
+   "samples_44100_plan": 853114,
+   "score": 0.98,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 853115,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 853115,
+    "delta": 1
+   },
+   "ref_tokens": 12,
+   "read_words": {
+    "128": 12,
+    "64": 12
+   },
+   "windowed_reread": false
+  },
+  {
+   "file": "057007.mp3",
+   "start_s": 1074.0,
+   "end_s": 1102.55,
+   "plan_span": 1259055,
+   "samples_44100_plan": 1259055,
+   "score": 0.972,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1259055,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1259055,
+    "delta": 0
+   },
+   "ref_tokens": 15,
+   "read_words": {
+    "128": 15,
+    "64": 15
+   },
+   "windowed_reread": false
+  },
+  {
+   "file": "057008.mp3",
+   "start_s": 1102.55,
+   "end_s": 1126.71,
+   "plan_span": 1065456,
+   "samples_44100_plan": 1065456,
+   "score": 0.993,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1065456,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1065456,
+    "delta": 0
+   },
+   "ref_tokens": 15,
+   "read_words": {
+    "128": 15,
+    "64": 15
+   },
+   "windowed_reread": false
+  },
+  {
+   "file": "057009.mp3",
+   "start_s": 1126.71,
+   "end_s": 1154.355,
+   "plan_span": 1219145,
+   "samples_44100_plan": 1219145,
+   "score": 0.956,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1219145,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1219145,
+    "delta": 0
+   },
+   "ref_tokens": 17,
+   "read_words": {
+    "128": 17,
+    "64": 17
+   },
+   "windowed_reread": false
+  },
+  {
+   "file": "057010.mp3",
+   "start_s": 1154.355,
+   "end_s": 1212.895,
+   "plan_span": 2581614,
+   "samples_44100_plan": 2581614,
+   "score": 0.973,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 2581614,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 2581614,
+    "delta": 0
+   },
+   "ref_tokens": 37,
+   "read_words": {
+    "128": 56,
+    "64": 38
+   },
+   "windowed_reread": false
+  },
+  {
+   "file": "057011.mp3",
+   "start_s": 1212.895,
+   "end_s": 1231.04,
+   "plan_span": 800194,
+   "samples_44100_plan": 800194,
+   "score": 0.988,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 800195,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 800195,
+    "delta": 1
+   },
+   "ref_tokens": 12,
+   "read_words": {
+    "128": 12,
+    "64": 12
+   },
+   "windowed_reread": false
+  },
+  {
+   "file": "057012.mp3",
+   "start_s": 1231.04,
+   "end_s": 1272.845,
+   "plan_span": 1843600,
+   "samples_44100_plan": 1843600,
+   "score": 0.941,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1843601,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1843601,
+    "delta": 1
+   },
+   "ref_tokens": 22,
+   "read_words": {
+    "128": 23,
+    "64": 23
+   },
+   "windowed_reread": false
+  },
+  {
+   "file": "057013.mp3",
+   "start_s": 1272.845,
+   "end_s": 1320.115,
+   "plan_span": 2084608,
+   "samples_44100_plan": 2084608,
+   "score": 0.981,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 2084607,
+    "delta": -1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 2084607,
+    "delta": -1
+   },
+   "ref_tokens": 27,
+   "read_words": {
+    "128": 27,
+    "64": 26
+   },
+   "windowed_reread": false
+  },
+  {
+   "file": "057014.mp3",
+   "start_s": 1320.115,
+   "end_s": 1363.595,
+   "plan_span": 1917468,
+   "samples_44100_plan": 1917468,
+   "score": 0.937,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1917468,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1917468,
+    "delta": 0
+   },
+   "ref_tokens": 20,
+   "read_words": {
+    "128": 21,
+    "64": 21
+   },
+   "windowed_reread": false
+  },
+  {
+   "file": "057015.mp3",
+   "start_s": 1363.595,
+   "end_s": 1386.865,
+   "plan_span": 1026206,
+   "samples_44100_plan": 1026206,
+   "score": 0.946,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1026207,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1026207,
+    "delta": 1
+   },
+   "ref_tokens": 15,
+   "read_words": {
+    "128": 15,
+    "64": 15
+   },
+   "windowed_reread": false
+  },
+  {
+   "file": "057016.mp3",
+   "start_s": 1386.865,
+   "end_s": 1432.125,
+   "plan_span": 1995966,
+   "samples_44100_plan": 1995966,
+   "score": 0.896,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1995966,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1995966,
+    "delta": 0
+   },
+   "ref_tokens": 28,
+   "read_words": {
+    "128": 33,
+    "64": 33
+   },
+   "windowed_reread": false
+  },
+  {
+   "file": "057017.mp3",
+   "start_s": 1432.125,
+   "end_s": 1453.055,
+   "plan_span": 923014,
+   "samples_44100_plan": 923014,
+   "score": 0.972,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 923013,
+    "delta": -1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 923013,
+    "delta": -1
+   },
+   "ref_tokens": 13,
+   "read_words": {
+    "128": 13,
+    "64": 13
+   },
+   "windowed_reread": false
+  },
+  {
+   "file": "057018.mp3",
+   "start_s": 1453.055,
+   "end_s": 1475.12,
+   "plan_span": 973066,
+   "samples_44100_plan": 973066,
+   "score": 0.991,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 973067,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 973067,
+    "delta": 1
+   },
+   "ref_tokens": 12,
+   "read_words": {
+    "128": 12,
+    "64": 12
+   },
+   "windowed_reread": false
+  },
+  {
+   "file": "057019.mp3",
+   "start_s": 1475.12,
+   "end_s": 1517.835,
+   "plan_span": 1883732,
+   "samples_44100_plan": 1883732,
+   "score": 0.986,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1883732,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1883732,
+    "delta": 0
+   },
+   "ref_tokens": 20,
+   "read_words": {
+    "128": 19,
+    "64": 19
+   },
+   "windowed_reread": false
+  },
+  {
+   "file": "057020.mp3",
+   "start_s": 1517.835,
+   "end_s": 1591.615,
+   "plan_span": 3253698,
+   "samples_44100_plan": 3253698,
+   "score": 0.951,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 3253698,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 3253698,
+    "delta": 0
+   },
+   "ref_tokens": 39,
+   "read_words": {
+    "128": 39,
+    "64": 39
+   },
+   "windowed_reread": false
+  },
+  {
+   "file": "057021.mp3",
+   "start_s": 1591.615,
+   "end_s": 1642.935,
+   "plan_span": 2263212,
+   "samples_44100_plan": 2263212,
+   "score": 0.895,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 2263212,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 2263212,
+    "delta": 0
+   },
+   "ref_tokens": 25,
+   "read_words": {
+    "128": 25,
+    "64": 26
+   },
+   "windowed_reread": false
+  },
+  {
+   "file": "057022.mp3",
+   "start_s": 1642.935,
+   "end_s": 1670.8,
+   "plan_span": 1228846,
+   "samples_44100_plan": 1228846,
+   "score": 0.978,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1228847,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1228847,
+    "delta": 1
+   },
+   "ref_tokens": 21,
+   "read_words": {
+    "128": 21,
+    "64": 21
+   },
+   "windowed_reread": false
+  },
+  {
+   "file": "057023.mp3",
+   "start_s": 1670.8,
+   "end_s": 1692.565,
+   "plan_span": 959836,
+   "samples_44100_plan": 959836,
+   "score": 0.983,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 959837,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 959837,
+    "delta": 1
+   },
+   "ref_tokens": 15,
+   "read_words": {
+    "128": 16,
+    "64": 16
+   },
+   "windowed_reread": false
+  },
+  {
+   "file": "057024.mp3",
+   "start_s": 1692.565,
+   "end_s": 1713.6,
+   "plan_span": 927644,
+   "samples_44100_plan": 927644,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 927644,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 927644,
+    "delta": 0
+   },
+   "ref_tokens": 12,
+   "read_words": {
+    "128": 12,
+    "64": 12
+   },
+   "windowed_reread": false
+  }
+ ]
+}
