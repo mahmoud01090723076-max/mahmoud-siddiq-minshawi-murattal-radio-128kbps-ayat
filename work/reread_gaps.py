@@ -96,9 +96,18 @@ def main():
                 got.append({'w': w.word, 's': round(st, 2), 'e': round(en, 2)})
         os.remove(tmp)
         if not got:
-            print('  %.3f-%.3f: window %.3f-%.3f returned nothing' % (a0, b0, w0, w1))
-        else:
-            print('  %.3f-%.3f: %d words from window %.3f-%.3f' % (a0, b0, len(got), w0, w1))
+            # An empty pass is not a repair. The splice below deletes every word whose start lies
+            # inside the hole before it adds what the window heard, so with nothing heard it deletes
+            # the words an earlier pass recovered and calls that a repair. The 002-004 lane measured
+            # exactly that: 026 lost ميم and فأتبعوهم to two empty passes and no word count moved,
+            # because the pass that deletes also writes. So an empty pass is a log line and the read
+            # is left untouched.
+            print('  %.3f-%.3f: window %.3f-%.3f returned nothing, read left untouched' % (a0, b0, w0, w1))
+            spliced.append({'gap': [round(a0, 3), round(b0, 3)], 'window': [round(w0, 3), round(w1, 3)],
+                            'words': 0, 'audio': a.audio, 'outcome': 'empty pass, nothing spliced',
+                            'rms': a.rms if hasattr(a, 'rms') else None})
+            continue
+        print('  %.3f-%.3f: %d words from window %.3f-%.3f' % (a0, b0, len(got), w0, w1))
         words = [w for w in words if not (a0 - 0.25 <= w['s'] <= b0 + 0.25)] + got
         spliced.append({'gap': [round(a0, 3), round(b0, 3)], 'window': [round(w0, 3), round(w1, 3)],
                         'words': len(got), 'audio': a.audio,
