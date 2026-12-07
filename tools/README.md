@@ -21,6 +21,46 @@ The two editions are two encodes of the same cut, so their counts differ by cons
 Judge each edition against the reference on its own encode; never use one edition as
 corroboration for the other.
 
+## Pushing from a depth-1 clone
+
+Two pushes tonight were rejected on the first attempt and both were the shallow clone, not
+the commit: one aborted the checkout because a generated file was dirty in the worktree, the
+other came back from the server as `failed` after the pack had uploaded. What works on the
+next attempt, every time:
+
+    git fetch --no-tags --depth=1 origin +refs/heads/main:refs/remotes/origin/main
+    git checkout -f -B <branch> origin/main
+    # copy the files in, commit
+    echo "behind=$(git rev-list --count HEAD..origin/main) D=$(git diff origin/main --name-status | grep -c '^D')"
+
+Print those two numbers next to `git diff origin/main --name-only` before pushing. A branch
+built on a base more than one fetch old will push a tree that is missing other workers'
+files, and the `D` count is what catches it. Main moves every few minutes during a build
+night; expect to fetch again rather than to push first time.
+
+## False positives worth knowing by name
+
+- **The vocative split.** `يا أيها` is two tokens to the recogniser and one to the Uthmani
+  text, so a row that opens with it counts one high. A paired-count test then reports k=1 at
+  a seam that is clean. Check whether the extra token is at the START of the file before
+  re-cutting anything: 002254 was flagged this way and its seam was already at k=0.
+- **The trailing hallucination.** A windowed or whole-file read can append junk after the
+  ayah's last word (`مرحبا` after `خبير`). The ayah is complete; the extra token is the
+  instrument.
+- **The impossible tail gap.** A negative `tail_gap` larger than the file is long means the
+  read put word times outside the audio it was given - a loop. Measure the file's duration
+  and last-speech time before believing the count; 002049, 002159 and 002174 were all this.
+- **The late cut.** A tail test cannot see it, because a late cut keeps its own tail and
+  appends the next ayah's opening. It shows as a paired count - one row over by exactly what
+  its neighbour is under by - with both rows' own last words present. The test is "ends on
+  its own last word AND nothing after it". 002254|002255 was this, six words late.
+
+## When a defect is found in a pushed row
+
+Commit the defective state first, on its own branch, clearly named; then the fix on top. A
+test that has never been run against a known positive is a test nobody can trust, and the
+only positive for the paired-count check was lost by fixing it well in one commit.
+
 ## CLI
 
     python3 tools/cut_surah.py --ref 11483208 --surah 108 --t0 1440.630 --t1 1462.575 \
