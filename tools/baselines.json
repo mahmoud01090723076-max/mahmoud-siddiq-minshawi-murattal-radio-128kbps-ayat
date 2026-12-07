@@ -111,7 +111,7 @@
  },
  "47": {
   "code": 47,
-  "count": 390,
+  "count": 387,
   "direction": "down",
   "evaluated": 6248,
   "history": [
@@ -129,9 +129,14 @@
     "count": 390,
     "set_in": "7b669786dfeec8a9282b555fc29b29aa626dd4b2",
     "why": "lowered to 390 in the commit that lands exit 48 and 49, and the row that left is 006044: its 64 edition n fell from 40 to 19 in f8f7059 (a windowed pass over the whole 30.2 s span, one named fusion) and the 128 edition reads 19, so the two editions no longer disagree. 390 of 5989 like-for-like rows disagree, 6.5 per cent"
+   },
+   {
+    "count": 387,
+    "set_in": "900adaa395d797a5a8dff3b00093de8e19511ad8",
+    "why": "lowered to 387: three rows closed by wB's continuation reads (the whole-file windowed read replacing the tail-window reading) - 006014 24/36 to 24/24, 006046 22/28 to 22/22, 033052 25/19 to 25/25, in b930255, 7142686 and 0aad66e. 387 of 5989 like-for-like rows disagree"
    }
   ],
-  "set_in": "7b669786dfeec8a9282b555fc29b29aa626dd4b2",
+  "set_in": "900adaa395d797a5a8dff3b00093de8e19511ad8",
   "unit": "row",
   "what": "a row where the two editions read the same audio, carry the SAME count field (n against n, heard_words against heard_words) and disagree on its value. Rows carrying n in one edition and heard_words in the other are a field mismatch, are reported on their own line and are counted nowhere here"
  },

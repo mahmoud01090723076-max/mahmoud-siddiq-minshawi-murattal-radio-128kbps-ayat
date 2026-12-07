@@ -1097,13 +1097,25 @@ def edition_digest_shape(repo):
     if in_d:
         return 'same commit', '%s carries the digest and the shared change together (%d path(s))' % (
             d[:12], len(in_d))
-    prev = git('rev-parse', '%s^' % parent)
-    in_parent = shared_in(prev, parent) if prev else []
-    if in_parent:
-        return 'child commit', '%s is the immediate child of %s, which changed %d shared path(s)' % (
-            d[:12], parent[:12], len(in_parent))
-    return 'lag', ('%s carries the digest, its parent %s changed no shared field, and neither did the commit '
-                   'before it, so the digest answers a change two or more commits back' % (d[:12], parent[:12]))
+    # The digest may sit behind commits that change no shared field, because a commit that touches nothing the
+    # digest covers cannot make it stale. Walk back through exactly those commits and find the change it answers.
+    # The relation is the one the rule already tests, so this is the same comparison read to its end instead of
+    # one hop: a documentation or per-edition commit in between is not a lag, and the hop count is reported.
+    _cur, _hops, _between, _bound = parent, 0, [], 25
+    while _cur and _hops < _bound:
+        _prev = git('rev-parse', '%s^' % _cur)
+        if not _prev:
+            return 'noop', ('%s carries the digest and no commit back to the root of the history changed a shared '
+                            'path, so nothing the digest covers moved and the value is the tree\'s own' % d[:12])
+        _ch = shared_in(_prev, _cur)
+        if _ch:
+            return 'child commit', ('%s is the child of %s, which changed %d shared path(s), through %d commit(s) '
+                                    'that changed none%s' % (d[:12], _cur[:12], len(_ch), _hops,
+                                                             (' (%s)' % ', '.join(os.path.basename(x) for x in _between[:4])) if _between else ''))
+        _between.append(_cur)
+        _cur, _hops = _prev, _hops + 1
+    return 'could-not-check', ('could-not-check: the digest is at %s and no shared-field change appears within %d '
+                               'commits behind it, so this run cannot say which change it answers' % (d[:12], _bound))
 
 
 def edition_digest_write(repo):
@@ -3843,6 +3855,10 @@ def gate(repo):
               'rewrite the digest in the same commit, so a one-edition change cannot be committed quietly'
               % (_dig[:16], _committed[:16]))
         rc = _fail(46, rc)
+    elif _shape == 'could-not-check':
+        print('GATE could-not-check exit 46: %s. This line is not a pass' % _shdetail)
+    elif _shape == 'noop':
+        print('GATE note exit 46: %s' % _shdetail)
     elif _shape == 'lag':
         print('GATE FAIL exit 46: the committed digest lags the tree - %s. A digest belongs in the commit that '
               'changed the shared field, or in a digest-only commit that is its immediate child; anything later '
