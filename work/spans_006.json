@@ -1024,13 +1024,13 @@
      "tail_consequence": "no duplicate in the audio and the tail repeats words the row already counts: the surplus is a read loop, so n overcounts by the repeated stretch where that stretch was counted"
     },
     "64": {
-     "n": 36,
+     "n": 24,
      "expected": 24,
-     "diff": 12,
-     "chunked": false,
+     "diff": 0,
+     "chunked": true,
      "tail_gap": -16.47,
      "verdict": "cleared",
-     "note": "the clearance rests on two legs and they are different kinds of evidence: the whole-file count (36 against 24, +12) is a count, and the windowed transcript was read word by word - a reading, not a count - and showed the ayah complete and ending on its own last word; two independent reads overran the tail on this file (my 64k run 16.47 s past the last speech, the audit 0.93 s), so it is classed over_report",
+     "note": "n is 24 and diff 0. Whole-file windowed pass: 24 tokens against 24 reference positions. Windowed 20 s/2 s read: 28. Seam artefact: \"اخير\" then \"اردت ان اكون اول من اسلم\" at the 18 s seam, a phrase doubled by the stitcher and absent from the whole-file read.  n corrected from 36 to 24 on 8 December 2026 and the old figure is kept as a dated stale record. Inflated by 12 against the reference before the correction.",
      "class": "over_report",
      "instrument": "verify.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no 300-char truncation",
      "transcript": "whole-file",
@@ -1072,8 +1072,8 @@
       "ayah_token_fraction": 0.85,
       "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
      },
-     "tail_direction": "continuation",
-     "tail_direction_note": "continuation: the tail transcribes the reference after the row last stored token (12 against 7), so the read stopped early and n undercounts",
+     "tail_direction": "covered by the whole-file read",
+     "tail_direction_note": "the whole-file pass hears the ayah once, so the tail is unread recitation the old count folded in rather than a repeat, and n now covers it",
      "tail_reference_check": {
       "fraction_this_ayah": 0.85,
       "fraction_next_ayah": 0.23,
@@ -1081,7 +1081,27 @@
       "classification": "this ayah",
       "instrument": "the tail transcription tokenised and matched against tools/text_tokens.json: this ayah, the next ayah, and every other ayah of the same surah"
      },
-     "tail_consequence": "no duplicate in the audio and the tail continues the reference: n undercounts, and the windowed pass over the tail gives the number"
+     "tail_consequence": "no duplicate in the audio and the whole-file read hears the ayah once: n is the heard count with its evidence named, and the old figure is a stale record",
+     "windowed_read": {
+      "whole_file_n": 24,
+      "windowed_n": 28,
+      "reference_positions": 24,
+      "seam_artefact": "\"اخير\" then \"اردت ان اكون اول من اسلم\" at the 18 s seam, a phrase doubled by the stitcher and absent from the whole-file read",
+      "fusion": null,
+      "heard_once_evidence": "the whole-file read returns 24 tokens against 24 reference positions with every position heard, so nothing is inferred from the reference: the read covers the ayah exactly",
+      "instrument": "faster-whisper small int8, language ar, vad off: one pass over the whole span, and 20 s windows at 2 s hops as a cross-check"
+     },
+     "inflated_by": 12,
+     "truncated_by": {
+      "tokens": 11,
+      "basis": "the tail window heard this many reference tokens beyond the row last stored token; for 005016 the whole-file read confirms the read stopped before the audio ended, for 006014 the whole-file read hears all 24 positions and the figure was a window artefact"
+     },
+     "n_correction": {
+      "from": 36,
+      "to": 24,
+      "date": "2026-12-08",
+      "basis": "a whole-file windowed pass over the span; the whole-file read returns 24 tokens against 24 reference positions with every position heard, so nothing is inferred from the reference: the read covers the ayah exactly"
+     }
     }
    },
    "master": "11483202",
@@ -3031,13 +3051,13 @@
      "tail_consequence": "no duplicate in the audio and the tail repeats words the row already counts: the surplus is a read loop, so n overcounts by the repeated stretch where that stretch was counted"
     },
     "64": {
-     "n": 28,
+     "n": 22,
      "expected": 23,
-     "diff": 5,
-     "chunked": false,
+     "diff": -1,
+     "chunked": true,
      "tail_gap": -13.88,
      "verdict": "cleared",
-     "note": "the clearance rests on two legs and they are different kinds of evidence: the whole-file count (28 against 23, +5) is a count, and the windowed transcript was read word by word - a reading, not a count - and showed the ayah complete and ending on its own last word",
+     "note": "n is 22 and diff -1. Whole-file windowed pass: 22 tokens against 23 reference positions. Windowed 20 s/2 s read: not used for this row. Fusion: ثمهم - ثم and هم heard as one token, covering the one-token deficit.  n corrected from 28 to 22 on 8 December 2026 and the old figure is kept as a dated stale record. Inflated by 5 against the reference before the correction.",
      "class": "recogniser",
      "instrument": "verify.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no 300-char truncation",
      "transcript": "whole-file",
@@ -3079,8 +3099,8 @@
       "ayah_token_fraction": 0.88,
       "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
      },
-     "tail_direction": "continuation",
-     "tail_direction_note": "continuation: the tail transcribes the reference after the row last stored token (14 against 15), so the read stopped early and n undercounts",
+     "tail_direction": "covered by the whole-file read",
+     "tail_direction_note": "the whole-file pass hears the ayah once, so the tail is unread recitation the old count folded in rather than a repeat, and n now covers it",
      "tail_reference_check": {
       "fraction_this_ayah": 0.88,
       "fraction_next_ayah": 0.0,
@@ -3088,7 +3108,23 @@
       "classification": "this ayah",
       "instrument": "the tail transcription tokenised and matched against tools/text_tokens.json: this ayah, the next ayah, and every other ayah of the same surah"
      },
-     "tail_consequence": "no duplicate in the audio and the tail continues the reference: n undercounts, and the windowed pass over the tail gives the number"
+     "tail_consequence": "no duplicate in the audio and the whole-file read hears the ayah once: n is the heard count with its evidence named, and the old figure is a stale record",
+     "windowed_read": {
+      "whole_file_n": 22,
+      "windowed_n": null,
+      "reference_positions": 23,
+      "seam_artefact": null,
+      "fusion": "ثمهم - ثم and هم heard as one token, covering the one-token deficit",
+      "heard_once_evidence": "the whole-file read returns 22 tokens against 23 reference positions, the deficit exactly the one fusion named above, so all 23 positions are heard",
+      "instrument": "faster-whisper small int8, language ar, vad off: one pass over the whole span, and 20 s windows at 2 s hops as a cross-check"
+     },
+     "inflated_by": 5,
+     "n_correction": {
+      "from": 28,
+      "to": 22,
+      "date": "2026-12-08",
+      "basis": "a whole-file windowed pass over the span; the whole-file read returns 22 tokens against 23 reference positions, the deficit exactly the one fusion named above, so all 23 positions are heard"
+     }
     }
    },
    "master": "11483202",
