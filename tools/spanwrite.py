@@ -168,6 +168,23 @@ def recount_table(path, write=False):
             else:
                 rbe[ed] = fresh
         d['read_by_edition'] = rbe
+    # legacy single-edition headers: a table may carry a top-level read block, or read_128 / read_64, from
+    # before read_by_edition existed. They assert the same counts and go stale the same way - spans_007's read
+    # block claimed 194 clean at 128k against 145 clean rows and a flagged list 16 names short.
+    for key, ed in (('read', None), ('read_128', '128'), ('read_64', '64')):
+        blk = d.get(key)
+        if not isinstance(blk, dict):
+            continue
+        e = ed or str(blk.get('edition') or '128')
+        fresh = recompute_header(rows, e)
+        for k in ('files_read', 'clean', 'chunked'):
+            if isinstance(blk.get(k), int) and blk.get(k) != fresh[k]:
+                moved.append(('%s.%s' % (key, k), blk[k], fresh[k]))
+        if isinstance(blk.get('flagged'), list) and blk['flagged'] != fresh['flagged']:
+            moved.append(('%s.flagged' % key, '%d names' % len(blk['flagged']),
+                          '%d names' % len(fresh['flagged'])))
+        blk.update(fresh)
+        d[key] = blk
     if write and moved:
         json.dump(d, open(path, 'w'), ensure_ascii=False, indent=1)
         open(path, 'a').write('\n')
