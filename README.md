@@ -168,3 +168,19 @@ The masters are 48000 Hz from misrquran.gov.eg.
     can fail while the agent's own disk answers fine, and a false zero looks exactly
     like a real one. (wG, 04:39: the box answered on every count while the sandbox
     had restarted from saved files with background state lost.)
+
+49. A tail gap says how far the last speech sits from the end of the file, and its size is
+    a fact about the reader before it is a fact about the audio. Measured on 679
+    row-editions across parts 019-024 with every duration read off disk (wG,
+    2026-12-07): healthy rows sit between -1.14 s and +0.63 s, the small positive end
+    being the reader's last-segment timestamp running past the decoder length. So the
+    gate trips at positive beyond 1 s or negative beyond 3 s, and it flags exactly one
+    row there, 022054 at -21.87 s, a recogniser loop with the audio intact. The first
+    form of this check failed any row whose absolute tail gap exceeded the duration; it
+    was proposed from a single case and would have fired on 89 healthy rows. A proposed
+    check is a claim about a class, and the class is counted before the check goes in.
+50. A row whose last word is timestamped after the file end cannot have that word inside
+    the file, so its last-word timestamp is not evidence of coverage. That is 89 of the
+    679 above, 13 percent: not wrong rows, rows where one coverage argument is
+    unavailable, and a report must not count them as covered by it. The gate prints them
+    under --require-tailout so the fraction is visible rather than assumed away.
