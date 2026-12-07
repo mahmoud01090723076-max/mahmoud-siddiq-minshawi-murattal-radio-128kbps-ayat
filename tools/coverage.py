@@ -319,6 +319,24 @@ def gate(repo):
     global _HELD_OVERRIDE
     ref = sys.argv[sys.argv.index('--against') + 1] if '--against' in sys.argv else 'origin/main'
 
+    # A table that does not parse is not a table: a conflict marker carried through a merge leaves a file
+    # that every reader below would fail on, and one of those failures is how a broken main was caught at
+    # 06:11 tonight rather than by a named line. This line names it.
+    unparseable = []
+    for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+        try:
+            json.load(open(tbl))
+        except Exception as e:
+            unparseable.append((os.path.basename(tbl), str(e)[:70]))
+    if unparseable:
+        print('GATE FAIL exit 29: %d span table(s) do not parse:' % len(unparseable))
+        for n, e in unparseable[:8]:
+            print('   %s: %s' % (n, e))
+        rc = rc or 29
+    else:
+        print('GATE ok exit 29: every span table parses (%d file(s))'
+              % len(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))))
+
     retired = []
     for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
         try:
@@ -330,6 +348,21 @@ def gate(repo):
     if retired:
         print('GATE retired table(s), kept as record and not counted by any line below: %s'
               % ', '.join(retired))
+
+    # A repeat note says an over-count on that row is the reciter's own repeat, faithfully cut. It must not
+    # suppress a SHORT count - a repeat note cannot explain a missing word - so this prints the rows the
+    # notes name and nothing else, for whoever builds the over-count screen to read.
+    rep_rows = []
+    for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+        d = json.load(open(tbl))
+        note = d.get('master_repeat_note')
+        if isinstance(note, str) and note.strip():
+            names = _re.findall(r'\b\d{6}\b', note)
+            rep_rows.append((os.path.basename(tbl), sorted(set(names))))
+    if rep_rows:
+        print('GATE note master_repeat_note: %s. An OVER-count on these rows is the reciter repeating a phrase '
+              'and the cut keeping it; a short count on them is still a fault.'
+              % '; '.join('%s names %s' % (n, ', '.join(v)) for n, v in rep_rows))
 
     def ref_json(name):
         """Read tools/<name> from the --against ref, not from the worktree. A gate assembled from a branch's
@@ -1204,11 +1237,27 @@ def gate(repo):
                     cnt = b.get('n') if b.get('n') is not None else b.get('heard_words')
                     if isinstance(cnt, int) and cnt <= ref_n - 3:
                         short.append((name, f, ed, cnt, ref_n))
+                    elif isinstance(cnt, int) and cnt - ref_n >= 3:
+                        note = d.get('master_repeat_note') or ''
+                        if isinstance(note, str) and note.strip() and (f in note or f.split('.')[0] in note):
+                            noted.append((name, f, ed, cnt, ref_n, note.strip()[:150]))
+                        else:
+                            over.append((name, f, ed, cnt, ref_n))
         print('GATE FAIL exit 20: %d row-edition(s) with a positive verdict and a count at least 3 below '
               'the ayah token count (the excerpt-count shape wD found - the excerpt field is not in the '
               'tree, so this is the shape, not the field)' % len(short))
         for x in short[:12]:
             print('   %-24s %s [%s] counts %d, the ayah has %d' % x)
+        if noted:
+            print('GATE noted, not counted, exit 20: %d over-count(s) sit on a row a table master_repeat_note '
+                  'names as the reciter repeating a phrase and the cut keeping it:' % len(noted))
+            for x in noted[:8]:
+                print('   %-24s %s [%s] counts %d, the ayah has %d - note: %s' % x)
+        if over:
+            print('GATE note exit 20: %d row-edition(s) run 3 or more ABOVE the ayah token count and no repeat '
+                  'note names them (%s) - a screen, not a failure'
+                  % (len(over), ', '.join('%s [%s] %d/%d' % (x[1], x[2], x[3], x[4]) for x in over[:8])))
+
         rc = rc or 20
     # order decides and score only confirms: a matcher that resolves by best score can take a later
     # occurrence of a repeated ayah and jump. This screen reads start_s within one master; it cannot catch

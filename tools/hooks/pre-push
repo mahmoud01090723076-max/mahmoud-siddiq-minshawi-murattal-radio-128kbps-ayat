@@ -43,6 +43,22 @@ while read -r local_ref local_sha remote_ref remote_sha; do
       fail=1
     fi
   fi
+  # A table that does not parse must not reach the remote at all. This ran as a post-push gate line for an
+  # hour tonight and it caught a conflict marker in a pushed table - which is a report, not a guard: 64k main
+  # was broken for as long as it took someone to parse it, and only luck kept a worker from pulling it.
+  # A check that runs after the write it guards is documentation of a failure, not a defence against one.
+  changed_tables=$(git diff --name-only $rng -- 'work/spans_*.json' 2>/dev/null || true)
+  for t in $changed_tables; do
+    tmp=$(mktemp)
+    if git show "$local_sha:$t" > "$tmp" 2>/dev/null; then
+      if ! python3 -c 'import json,sys;json.load(open(sys.argv[1]))' "$tmp" 2>/dev/null; then
+        echo "pre-push: REFUSED $t does not parse as JSON at $local_sha" >&2
+        echo "pre-push: a table with conflict markers or a truncated write must not reach the remote" >&2
+        fail=1
+      fi
+    fi
+    rm -f "$tmp"
+  done
   spans=$(git diff --name-only $rng -- 'work/spans_*.json' 2>/dev/null || true)
   [ -z "$spans" ] && continue
   for s in $spans; do
