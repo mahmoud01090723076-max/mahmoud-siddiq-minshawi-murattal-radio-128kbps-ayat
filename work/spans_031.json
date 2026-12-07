@@ -1007,10 +1007,11 @@
      "first_expected": "خلق",
      "last_heard": "كريم",
      "last_expected": "كريم",
-     "verdict": "clean",
-     "note": null,
+     "verdict": "cleared",
+     "note": "count taken from the chunked re-read, not a whole-file pass: a whole-file read of this file was attempted again at 04:00 and still stopped before last speech, so it truncates and no whole-file count exists for this row. The stitched read covers the ayah - first word heard خلق against the reference خلق, last word heard كريم against كريم - and the count is 27 against 27. Verdict cleared rather than clean because the count did not come from a whole-file transcript.",
      "instrument": "verify3.py (my own wrapper): faster-whisper small int8, one whole-file pass over the delivered mp3, first and last word judged against the ayah, transcript stored in full - readcheck.read_file's 300-character txt truncation is not in this path",
-     "transcript": "windowed-stitch"
+     "transcript": "windowed-stitch",
+     "re_read_attempt": "2026-12-07T04:00+02:00 whole-file pass repeated with verify3.py; still truncated, count unchanged"
     },
     "64": {
      "n": 28,
@@ -1189,10 +1190,11 @@
      "first_expected": "ولقد",
      "last_heard": "حميد",
      "last_expected": "حميد",
-     "verdict": "clean",
-     "note": null,
+     "verdict": "cleared",
+     "note": "count taken from the chunked re-read, not a whole-file pass: a whole-file read of this file was attempted again at 04:00 and still stopped before last speech, so it truncates and no whole-file count exists for this row. The stitched read covers the ayah - first word heard ولقد against the reference ولقد, last word heard حميد against حميد - and the count is 18 against 18. Verdict cleared rather than clean because the count did not come from a whole-file transcript.",
      "instrument": "verify3.py (my own wrapper): faster-whisper small int8, one whole-file pass over the delivered mp3, first and last word judged against the ayah, transcript stored in full - readcheck.read_file's 300-character txt truncation is not in this path",
-     "transcript": "windowed-stitch"
+     "transcript": "windowed-stitch",
+     "re_read_attempt": "2026-12-07T04:00+02:00 whole-file pass repeated with verify3.py; still truncated, count unchanged"
     },
     "64": {
      "n": 18,
@@ -1205,10 +1207,11 @@
      "first_expected": "ولقد",
      "last_heard": "حميد",
      "last_expected": "حميد",
-     "verdict": "clean",
-     "note": null,
+     "verdict": "cleared",
+     "note": "count taken from the chunked re-read, not a whole-file pass: a whole-file read of this file was attempted again at 04:00 and still stopped before last speech, so it truncates and no whole-file count exists for this row. The stitched read covers the ayah - first word heard ولقد against the reference ولقد, last word heard حميد against حميد - and the count is 18 against 18. Verdict cleared rather than clean because the count did not come from a whole-file transcript.",
      "instrument": "verify3.py (my own wrapper): faster-whisper small int8, one whole-file pass over the delivered mp3, first and last word judged against the ayah, transcript stored in full - readcheck.read_file's 300-character txt truncation is not in this path",
-     "transcript": "windowed-stitch"
+     "transcript": "windowed-stitch",
+     "re_read_attempt": "2026-12-07T04:00+02:00 whole-file pass repeated with verify3.py; still truncated, count unchanged"
     }
    }
   },
@@ -3282,25 +3285,12 @@
   "edition": "128",
   "reader": "repo tools/readcheck.last_speech via ~/work/verify3.py (whole-file ASR, first/last word, word counts); windowed re-read 6 s/1.5 s for anything at -2 or below",
   "files_read": 35,
-  "clean": 23,
-  "flagged": [
-   "031001.mp3",
-   "031004.mp3",
-   "031007.mp3",
-   "031011.mp3",
-   "031013.mp3",
-   "031015.mp3",
-   "031016.mp3",
-   "031021.mp3",
-   "031025.mp3",
-   "031030.mp3",
-   "031033.mp3",
-   "031034.mp3"
-  ],
+  "clean": 21,
+  "flagged": 14,
   "chunked_by_reader": 5,
   "verdict_counts": {
-   "clean": 23,
-   "cleared": 12,
+   "clean": 21,
+   "cleared": 14,
    "stands": 0,
    "unsettled": 0
   },
@@ -3310,27 +3300,12 @@
   "edition": "64",
   "reader": "repo tools/readcheck.last_speech via ~/work/verify3.py (whole-file ASR, first/last word, word counts); windowed re-read 6 s/1.5 s for anything at -2 or below",
   "files_read": 35,
-  "clean": 21,
-  "flagged": [
-   "031001.mp3",
-   "031003.mp3",
-   "031004.mp3",
-   "031005.mp3",
-   "031007.mp3",
-   "031010.mp3",
-   "031013.mp3",
-   "031014.mp3",
-   "031015.mp3",
-   "031016.mp3",
-   "031021.mp3",
-   "031029.mp3",
-   "031033.mp3",
-   "031034.mp3"
-  ],
+  "clean": 20,
+  "flagged": 15,
   "chunked_by_reader": 4,
   "verdict_counts": {
-   "clean": 21,
-   "cleared": 14,
+   "clean": 20,
+   "cleared": 15,
    "stands": 0,
    "unsettled": 0
   },
