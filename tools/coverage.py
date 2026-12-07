@@ -332,11 +332,12 @@ def gate(repo):
         print('GATE FAIL exit 29: %d span table(s) do not parse:' % len(unparseable))
         for n, e in unparseable[:8]:
             print('   %s: %s' % (n, e))
-        rc = rc or 29
+        early_fail.append(29)
     else:
         print('GATE ok exit 29: every span table parses (%d file(s))'
               % len(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))))
 
+    early_fail = []
     retired = []
     for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
         try:
@@ -349,6 +350,45 @@ def gate(repo):
         print('GATE retired table(s), kept as record and not counted by any line below: %s'
               % ', '.join(retired))
 
+    # A note that contradicts its own row is worse than no note: the note is what a future reader trusts and
+    # the row is what the gate reads. So every row a master_repeat_note names has its stated count compared
+    # against the row's own n, and a disagreement is a failure rather than a footnote.
+    import re as _rx
+    note_bad, note_ok = [], 0
+    for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+        d = json.load(open(tbl))
+        note = d.get('master_repeat_note')
+        if not isinstance(note, str) or not note.strip():
+            continue
+        rows = {r.get('file'): r for r in d.get('files') or []}
+        claims = []
+        for m in _rx.finditer(r'(\d{6})(?:\s+at\s+(128|64)k)?\s+reads\s+(\d+)\s+tokens', note):
+            claims.append((m.group(1) + '.mp3', m.group(2), int(m.group(3)), 'reads %s tokens' % m.group(3)))
+        for m in _rx.finditer(r'(\d{6})(?:\s+at\s+(128|64)k)?\s+carries a (\d+)-token surplus over its (\d+)-token ayah', note):
+            claims.append((m.group(1) + '.mp3', m.group(2), int(m.group(3)) + int(m.group(4)),
+                           'a %s-token surplus over %s' % (m.group(3), m.group(4))))
+        for f, ed, stated, why in claims:
+            r = rows.get(f)
+            if r is None:
+                continue          # named here but held by another table; that table's own note is checked there
+            eds = [ed] if ed else ['128', '64']
+            for e in eds:
+                b = row_block(r, e) or {}
+                n = b.get('n') if b.get('n') is not None else b.get('heard_words')
+                if n is None:
+                    note_bad.append((os.path.basename(tbl), f, e, stated, 'no count on the row'))
+                elif int(n) != stated:
+                    note_bad.append((os.path.basename(tbl), f, e, stated, 'row says %d (%s)' % (n, why)))
+                else:
+                    note_ok += 1
+    if note_bad:
+        print('GATE FAIL exit 30: %d row-edition(s) where a master_repeat_note and the row disagree:' % len(note_bad))
+        for x in note_bad[:8]:
+            print('   %-22s %s [%s] note says %d, %s' % x)
+        early_fail.append(30)
+    elif note_ok:
+        print('GATE ok exit 30: every count a master_repeat_note states matches its row (%d row-edition(s))' % note_ok)
+
     # A repeat note says an over-count on that row is the reciter's own repeat, faithfully cut. It must not
     # suppress a SHORT count - a repeat note cannot explain a missing word - so this prints the rows the
     # notes name and nothing else, for whoever builds the over-count screen to read.
@@ -357,7 +397,7 @@ def gate(repo):
         d = json.load(open(tbl))
         note = d.get('master_repeat_note')
         if isinstance(note, str) and note.strip():
-            names = _re.findall(r'\b\d{6}\b', note)
+            names = __import__('re').findall(r'\b\d{6}\b', note)
             rep_rows.append((os.path.basename(tbl), sorted(set(names))))
     if rep_rows:
         print('GATE note master_repeat_note: %s. An OVER-count on these rows is the reciter repeating a phrase '
@@ -428,6 +468,8 @@ def gate(repo):
     was, _ = load_rows(repo, ref)
     c_now, c_was = closed_set(repo, now, mp, counts), closed_set(repo, was, mp, counts)
     rc = 0
+    for _c in early_fail:
+        rc = rc or _c
     lost = sorted(c_was - c_now)
     if lost and _parked:
         print('GATE cannot judge the closed count: this tree is not at %s (%s), so a part it lacks may be '
@@ -1215,6 +1257,8 @@ def gate(repo):
     # the excerpt stopped mid-ayah. The excerpt field itself is not in the tree, so the check cannot look
     # for it - but a count that stopped early is visible against the reference, whatever produced it.
     short = []
+    over = []
+    noted = []
     if os.path.exists(ttok):
         for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
             d = json.load(open(tbl))
