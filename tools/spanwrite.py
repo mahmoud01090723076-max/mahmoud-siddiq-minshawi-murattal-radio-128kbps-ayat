@@ -112,6 +112,63 @@ def recompute_header(rows, ed):
             '_derived': 'recomputed from the rows by tools/spanwrite.py'}
 
 
+def flagged_by_class(rows):
+    """The flag-class counts, derived from the rows. Both editions, because the header describes the table.
+
+    This existed as a hand-maintained number and went stale twice: once as 105 recogniser when the rows said
+    82, and once as null after a merge. A derived header cannot be stale and cannot be lost in a merge, and
+    both of tonight's content losses were headers somebody had to carry by hand."""
+    c = {}
+    for r in rows:
+        for ed in ('128', '64'):
+            b = block(r, ed)
+            if not is_read(b):
+                continue
+            k = b.get('class')
+            if not k or k == 'clean':
+                continue
+            c[k] = c.get(k, 0) + 1
+    # a class the tree knows about stays in the header with a zero rather than vanishing: the table's own
+    # note says truncated_read is reserved for a file whose audio is short and that 006 has none, which is
+    # information a derived header should not silently delete.
+    for k in ('recogniser', 'over_report', 'over_count', 'open', 'truncated_read', 'source_gap'):
+        c.setdefault(k, 0)
+    return dict(sorted(c.items()))
+
+
+def recount_table(path, write=False):
+    """Rewrite a table's derived headers from its own rows, and say what moved."""
+    d = json.load(open(path))
+    rows = d.get('files') or []
+    moved = []
+    new = flagged_by_class(rows)
+    old = d.get('flagged_by_class')
+    if old != new:
+        moved.append(('flagged_by_class', old, new))
+        d['flagged_by_class'] = new
+    rbe = d.get('read_by_edition')
+    if isinstance(rbe, dict):
+        for ed in ('128', '64'):
+            fresh = recompute_header(rows, ed)
+            if isinstance(rbe.get(ed), dict):
+                # keep every field the recompute does not own: a recount that drops over_report_files,
+                # windowed_re_read or a per-edition class breakdown is a content loss dressed as a fix
+                merged_ed = dict(rbe[ed])
+                merged_ed.update(fresh)
+                rbe[ed] = merged_ed
+            else:
+                rbe[ed] = fresh
+        d['read_by_edition'] = rbe
+    if write and moved:
+        json.dump(d, open(path, 'w'), ensure_ascii=False, indent=1)
+        open(path, 'a').write('\n')
+    for f, o, n in moved:
+        print('%s: %s %s -> %s' % (path, f, json.dumps(o, ensure_ascii=False), json.dumps(n, ensure_ascii=False)))
+    if not moved:
+        print('%s: derived headers already agree with the rows' % path)
+    return 0
+
+
 def merge(local, other, other_label):
     rep = {'filled': 0, 'agreed': 0, 'conflicts': [], 'rows_only_local': 0,
            'rows_only_other': 0, 'supplied': {}}
@@ -245,6 +302,8 @@ def apply_placement(table, pmap):
 
 def main():
     a = sys.argv
+    if '--recount' in a:
+        return recount_table(a[a.index('--recount') + 1], write='--write' in a)
     local = json.load(open(a[a.index('--local') + 1]))
     other = json.load(open(a[a.index('--other') + 1]))
     label = a[a.index('--other-label') + 1] if '--other-label' in a else 'other'

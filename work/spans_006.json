@@ -9277,10 +9277,12 @@
   "64": 166
  },
  "flagged_by_class": {
-  "recogniser": 105,
+  "open": 1,
+  "over_count": 14,
   "over_report": 2,
-  "truncated_read": 0,
-  "source_gap": 0
+  "recogniser": 82,
+  "source_gap": 0,
+  "truncated_read": 0
  },
  "plan_files_note": "plan_11483236.json is 006-only. plan_11483202.json and plan_11483235.json already exist on main for the other surah cut from the same part (005 and 007); 006 did not overwrite them, its cut list sits in their segments_006 key so no other surah's plan is lost.",
  "file_count": 166,
@@ -9383,7 +9385,8 @@
    "note": "classes computed from each row's own numbers, the same rule in both editions: over_report when the transcript ran a second or more past the last speech with extra words; recogniser when a word was mangled, fused, or a whole-file run looped and a windowed re-read proved the audio complete; truncated_read is reserved for a file whose audio is short, and there is none in 006 - an under-counting transcript is a recogniser (fusion) fact, not truncation. Where the two editions differ in class, the two recogniser runs measured the same audio differently, and the row says which run saw what.",
    "count_rule": "a verdict is never written from a word-count difference alone. clean means the count matched and neither edge was flagged. A count above the token count with both edges matching is recorded as over_count, not clean. A clearance that leans on a windowed transcript is labelled as a reading, not a count: a windowed COUNT can duplicate an overlap when the stitch keeps a repeated run, so it is not evidence.",
    "count_provenance": "counts here are whole-file counts from this cutter's own faster-whisper pass (verify.py), not readcheck's stored text and not a windowed stitch; the one exception, 006122 in 64k, is open because its only count is the chunked one.",
-   "_source": "128k repo"
+   "_source": "128k repo",
+   "_derived": "recomputed from the rows by tools/spanwrite.py"
   },
   "64": {
    "edition": "64",
@@ -9474,7 +9477,8 @@
    "note": "classes computed from each row's own numbers, the same rule in both editions: over_report when the transcript ran a second or more past the last speech with extra words; recogniser when a word was mangled, fused, or a whole-file run looped and a windowed re-read proved the audio complete; truncated_read is reserved for a file whose audio is short, and there is none in 006 - an under-counting transcript is a recogniser (fusion) fact, not truncation. Where the two editions differ in class, the two recogniser runs measured the same audio differently, and the row says which run saw what.",
    "count_rule": "a verdict is never written from a word-count difference alone. clean means the count matched and neither edge was flagged. A count above the token count with both edges matching is recorded as over_count, not clean. A clearance that leans on a windowed transcript is labelled as a reading, not a count: a windowed COUNT can duplicate an overlap when the stitch keeps a repeated run, so it is not evidence.",
    "count_provenance": "counts here are whole-file counts from this cutter's own faster-whisper pass (verify.py), not readcheck's stored text and not a windowed stitch; the one exception, 006122 in 64k, is open because its only count is the chunked one.",
-   "_source": "128k repo"
+   "_source": "128k repo",
+   "_derived": "recomputed from the rows by tools/spanwrite.py"
   }
  }
 }
