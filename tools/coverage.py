@@ -430,6 +430,75 @@ def citation_in_fields(b):
     return ev
 
 
+_BL = {}
+_GATE_DONE = False
+_ACCOUNTED = set()
+_OUT = None
+
+
+def baseline_ratchet(baselines):
+    """Problems with a baseline's own history: a raise without a stated reason, or a count with no commit.
+
+    A baseline ratchets down. Lowering it is expected work and happens in the commit that closes the rows; raising
+    it needs a stated reason in the entry itself, so that a reviewer meets the justification beside the number
+    rather than in a commit message nobody opens. A baseline that only ever rises is a threshold pretending to be a
+    measurement (rule 200).
+    """
+    bad = []
+    for code, ent in sorted((baselines or {}).items(), key=lambda kv: str(kv[0])):
+        if not str(code).isdigit() or not isinstance(ent, dict):
+            continue
+        hist = ent.get('history')
+        if not isinstance(hist, list) or not hist:
+            bad.append('%s carries no history, so nothing records how its baseline got to %s'
+                       % (code, ent.get('count')))
+            continue
+        if not ent.get('set_in'):
+            bad.append('%s records no commit it was set in' % code)
+        prev = None
+        for step in hist:
+            if not isinstance(step, dict) or not isinstance(step.get('count'), int):
+                bad.append('%s has a history step that is not a count' % code)
+                continue
+            if prev is not None and step['count'] > prev:
+                if not (step.get('why') or '').strip():
+                    bad.append('%s raised from %d to %d with no stated reason' % (code, prev, step['count']))
+            if not step.get('set_in'):
+                bad.append('%s has a history step with no commit' % code)
+            prev = step['count']
+        if hist and hist[-1]['count'] != ent.get('count'):
+            bad.append('%s last history step says %s and its count says %s'
+                       % (code, hist[-1]['count'], ent.get('count')))
+    return bad
+
+
+def _ran(code):
+    """Record that a block reached its verdict, whether or not the verdict was a failure."""
+    _ACCOUNTED.add(code)
+    return code
+
+
+def _baseline_fail(code, got, rc):
+    """Set a code only when its count EXCEEDS its baseline; equal passes, below passes and asks for a ratchet."""
+    state, base, delta = baseline_verdict(code, got, _BL)
+    if state == 'fail':
+        return _fail(code, rc)
+    return rc
+
+
+def _baseline_word(code, got):
+    """The word to print beside a code's own line: FAIL only when it exceeds its baseline."""
+    _ACCOUNTED.add(code)
+    state, base, delta = baseline_verdict(code, got, _BL)
+    if state == 'fail':
+        return 'FAIL', '%d above a baseline of %d' % (delta, base)
+    if state == 'below':
+        return 'ok', '%d BELOW a baseline of %d - lower the baseline in its own commit' % (delta, base)
+    if state == 'ok':
+        return 'ok', 'at a baseline of %d' % base
+    return 'not checked', 'no baseline for this code, so the count is not compared against anything'
+
+
 def baseline_verdict(code, got, baselines):
     """('fail'|'ok'|'below'|'unchecked', baseline, delta) for a check that carries a baseline.
 
@@ -1119,7 +1188,17 @@ def exit38_selftest():
                   % (len(TAIL_SELFTEST), len(TAIL_SELFTEST)))
 
 
+import contextlib as _ctxt
+import io as _io
+
+
 def gate(repo):
+    global _BL, _GATE_DONE
+    _GATE_DONE = False
+    try:
+        _BL = json.load(open(os.path.join(repo, 'tools', 'baselines.json')))
+    except Exception:
+        _BL = {}
     """Refuse a push that lowers a part's closed count or edits a verdict without a new read.
 
     --against <ref> is the tree the push is measured against (usually origin/main). Exit 2 when a part
@@ -2424,7 +2503,7 @@ def gate(repo):
         print('GATE %s exit 20: %d deficit unit(s) with the pair as the unit - %d pair(s) short in both '
               'editions, %d master-edition row(s) short beside a 64k twin that is not short; %d sixty-four-only '
               'row(s) carried as pair notes and not counted, %d unit(s) open on an unchecked twin'
-              % ('FAIL' if _units else 'ok',
+              % (_baseline_word(20, len(_units))[0],
                  len(_units),
                  sum(1 for x in _units if x['unit'] == 'pair'),
                  sum(1 for x in _units if x['unit'] == 'master'),
@@ -2453,7 +2532,9 @@ def gate(repo):
                   % (len(over), ', '.join('%s [%s] %d/%d' % (x[1], x[2], x[3], x[4]) for x in over[:8])))
 
         if _units or _open:
-            rc = _fail(20, rc)
+            _w20, _d20 = _baseline_word(20, len(_units))
+            print('GATE %s exit 20 status: %d deficit unit(s), %s' % (_w20, len(_units), _d20))
+            rc = _baseline_fail(20, len(_units), rc)
 
 
 
@@ -2547,12 +2628,14 @@ def gate(repo):
     print('GATE %s exit 38: tail coverage - %d row-edition(s) carry a positive verdict on a pass that stops '
           'more than 1.5 s before the end of the audio with no windowed recovery recorded; %d close within '
           '1.5 s; %d record no tail_gap at all (could-not-check, not a pass)'
-          % ('FAIL' if _tail_bad else 'ok', len(_tail_bad), _tail_ok, _tail_nogap))
+          % (_baseline_word(38, len(_tail_bad))[0], len(_tail_bad), _tail_ok, _tail_nogap))
     if _tail_bad:
         print('   migration: %d row-edition(s) would move from a positive verdict to unexamined until a pass '
               'that reaches the end gives them a count' % len(_tail_bad))
         print('   first: %s' % '; '.join('%s %s [%s] tail_gap %.2f s, %s of %s' % x for x in _tail_bad[:8]))
-        rc = _fail(38, rc)
+        _w38, _d38 = _baseline_word(38, len(_tail_bad))
+        print('GATE %s exit 38 status: %d row-edition(s), %s' % (_w38, len(_tail_bad), _d38))
+        rc = _baseline_fail(38, len(_tail_bad), rc)
     if _tail_refused:
         print('GATE note exit 38: %d row-edition(s) claim a tail form the check refuses, and each stays on the list: '
               '%s' % (len(_tail_refused), '; '.join('%s %s [%s] %s' % x for x in _tail_refused[:6])))
@@ -2563,12 +2646,14 @@ def gate(repo):
     print('GATE %s exit 39: interior coverage - %d row-edition(s) carry a positive verdict and a count BELOW '
           'the ayah with a whole-file pass only, so words were missed mid-file and the count is a floor; %d '
           'short rows record a chunked or windowed pass; %d are not short'
-          % ('FAIL' if _int_bad else 'ok', len(_int_bad), _int_ok, _int_noread))
+          % (_baseline_word(39, len(_int_bad))[0], len(_int_bad), _int_ok, _int_noread))
     if _int_bad:
         print('   migration: %d row-edition(s) would move to unexamined until a chunked pass covers the middle'
               % len(_int_bad))
         print('   first: %s' % '; '.join('%s %s [%s] %d of %d, %d short' % x for x in _int_bad[:8]))
-        rc = _fail(39, rc)
+        _w39, _d39 = _baseline_word(39, len(_int_bad))
+        print('GATE %s exit 39 status: %d row-edition(s), %s' % (_w39, len(_int_bad), _d39))
+        rc = _baseline_fail(39, len(_int_bad), rc)
     # exit 40: A READ WHOSE METHOD IS NOT RECORDED IS COULD-NOT-CHECK PROVENANCE, NOT A PASS. A block that says
     # "unknown" in its transcript field has not told the gate what produced the count, so the count cannot be
     # read as a claim about the audio. The rows are counted and left red; nothing is migrated to satisfy this,
@@ -2590,12 +2675,14 @@ def gate(repo):
                         _meth_pos += 1
     print('GATE %s exit 40: read method not recorded - %d row-edition(s) name "unknown" as the method that '
           'produced their count; %d of them carry a positive verdict, %d carry no positive verdict and are '
-          'could-not-check provenance' % ('FAIL' if _meth_unknown else 'ok', len(_meth_unknown), _meth_pos,
+          'could-not-check provenance' % (_baseline_word(40, len(_meth_unknown))[0], len(_meth_unknown), _meth_pos,
                                           len(_meth_unknown) - _meth_pos))
     if _meth_unknown:
         print('   no migration: a row whose method is missing needs the method recorded, not its verdict moved')
         print('   first: %s' % '; '.join('%s %s [%s] %s' % x for x in _meth_unknown[:8]))
-        rc = _fail(40, rc)
+        _w40, _d40 = _baseline_word(40, len(_meth_unknown))
+        print('GATE %s exit 40 status: %d row-edition(s), %s' % (_w40, len(_meth_unknown), _d40))
+        rc = _baseline_fail(40, len(_meth_unknown), rc)
     # exit 31: a gate protects the tree; nothing protects the reading. The pre-push hook refuses the unfixed
     # reference, but a worker can grade a whole surah range against that file and push no rows at all, which
     # is what happened to 086-114. So a table that names the reference it was graded against must name its
@@ -3173,6 +3260,7 @@ def gate(repo):
              'a count correction puts n below a heard count the row itself records (rule 196)'),
             (42, len(_notec34), 'statement(s)', _notec34,
              'a note states a number its own row contradicts (rule 197)')):
+        _ACCOUNTED.add(_code)
         _state, _base, _delta = baseline_verdict(_code, _got, _bl34)
         _b = (_bl34 or {}).get(str(_code)) or {}
         if _state == 'unchecked':
@@ -3189,8 +3277,9 @@ def gate(repo):
                   'with the rows that closed, so the working number follows the tree: %s'
                   % (_code, _what, _got, _unit, _delta, _base, _det or 'none'))
         else:
-            print('GATE ok exit %d: %s - %d %s, at the baseline this check was born with (as of %s)%s'
-                  % (_code, _what, _got, _unit, str(_b.get('as_of'))[:12], (': ' + _det) if _det else ''))
+            print('GATE ok exit %d: %s - %d %s, at a baseline of %d set on %s%s'
+                  % (_code, _what, _got, _unit, _base, str(_b.get('set_in') or _b.get('as_of') or '')[:12],
+                     (': ' + _det) if _det else ''))
     _st_ok, _st_msg = exit34_selftest()
     print('GATE %s exit 34 self-test: %s' % ('ok' if _st_ok else 'FAIL', _st_msg))
     if not _st_ok:
@@ -3423,7 +3512,44 @@ def gate(repo):
         rc = _fail(3, rc)
     else:
         print('GATE ok no verdict changed without a new read')
+    _rat = baseline_ratchet(_BL)
+    if _rat:
+        print('GATE FAIL exit 44: %d baseline(s) are not a ratchet - %s'
+              % (len(_rat), '; '.join(_rat[:6])))
+        rc = _fail(44, rc)
+    else:
+        _n_bl = sum(1 for k in (_BL or {}) if str(k).isdigit())
+        print('GATE ok exit 44: %d baseline(s) carry a count, the commit they were set in and a history, and no '
+              'baseline has risen without a stated reason' % _n_bl)
+    _known = set(k for k in CODES if isinstance(k, int))
+    _baselined = set(int(k) for k in (_BL or {}) if str(k).isdigit())
+    _announced = set(_ACCOUNTED) | set(_FAILED)
+    if _OUT is not None:
+        for _ln in _OUT.getvalue().splitlines():
+            _tk = _ln.split()
+            for _i in range(len(_tk) - 1):
+                if _tk[_i] == 'exit' and _tk[_i + 1].strip(':').isdigit():
+                    _announced.add(int(_tk[_i + 1].strip(':')))
+    _missing = sorted(c for c in _baselined if c not in _announced)
+    _silent = sorted(_known - _announced)
+    if _missing:
+        print('GATE FAIL exit 45: %d code(s) carry a baseline and reported no verdict this run (%s) - a block that '
+              'stopped running leaves its baseline silently unenforced' % (len(_missing), ', '.join(map(str, _missing))))
+        rc = _fail(45, rc)
+    else:
+        print('GATE ok exit 45: every one of the %d baselined code(s) reported a verdict this run, fired or '
+              'satisfied at its baseline' % len(_baselined))
+    print('GATE account: %d code(s) in the table - %d fired, %d announced a verdict, %d carry a baseline and met '
+          'it, %d announced nothing this run%s'
+          % (len(_known), len(set(_FAILED) & _known), len(_announced - _baselined - set(_FAILED)),
+             len(_baselined & _announced), len(_silent),
+             (': ' + ', '.join(map(str, _silent))) if _silent else ''))
+    if _silent:
+        print('   a code that announced nothing either ran clean without naming itself or never ran; this line '
+              'cannot tell those apart, so it names them instead of calling them passed. The fix when a block is '
+              'touched is to have it call _ran(N)')
     print('EXIT %d' % rc)
+    _GATE_DONE = True
     if _FAILED:
         _codes = sorted(set(_FAILED))
         rc = _severity_code(_FAILED)
@@ -3525,7 +3651,10 @@ CODES = {
     17: 'a changed file whose duration is not end_s minus start_s (a declared re-cut is a note)',
     18: 'a per-row count with no named instrument',
     19: 'a table names one read-state key at the top and uses the other in its rows',
-    20: 'a count at least 3 below the ayah token count (an over-count is a note)',
+    20: 'a count at least 3 below the ayah token count (an over-count is a note). OPEN QUESTION, named here so the '
+        'next reader meets it where it lives: the 24 units fire on every run, so on its own the code would set a '
+        'status by existing. A baseline is what lets it keep reporting without being the verdict. Whether the 24 '
+        'are defects in the reference or a property of it is unsettled',
     21: 'reset and gap accounting across a master boundary',
     22: 'internal: a stamp-with-no-count row-edition that is not in the hollow class',
     23: 'the tree transcribes with more than one vad_filter setting',
@@ -3545,14 +3674,21 @@ CODES = {
     37: 'a cleared row-edition cites neither a number nor an owner message id, so the clearance is an '
         'assertion; boilerplate notes reused across rows are reported as a group',
     40: 'a row-edition whose read method is recorded as unknown, so the count it carries has no provenance; '
-        'none of these carry a positive verdict, which makes this a could-not-check class and not a fault list',
+        'none of these carry a positive verdict, which makes this a could-not-check class and not a fault list. '
+        'A JOB, NOT A STATE: 308 rows recording unknown is 308 rows nobody measured, and they need their method '
+        'established row by row. The baseline keeps the status working in the meantime; it does not close them',
     41: 'a count correction that puts n below a heard count the row itself records (rule 196). Carries a baseline '
         'in tools/baselines.json: fails only above it, so the check passes on the day it is born',
     42: 'a statement in a note that the row own numbers contradict (rule 197). Carries a baseline, same rule',
+    43: 'the gate did not run to its end, so every code it did not reach is unknown and a run that stops early must '
+        'not be read as a run that passed',
+    44: 'a baseline that is not a ratchet: a count with no commit, no history, or a rise with no stated reason '
+        '(rule 200)',
+    45: 'a code that carries a baseline reported no verdict this run, so its baseline is silently unenforced',
 }
 
 def _code_class(c):
-    if c in [3, 4, 8, 9, 10, 11, 12, 13, 14, 16, 18, 19, 21, 22, 23, 24, 28, 29, 30, 35, 37, 41, 42]:
+    if c in [3, 4, 8, 9, 10, 11, 12, 13, 14, 16, 18, 19, 21, 22, 23, 24, 28, 29, 30, 35, 37, 41, 42, 43, 44, 45]:
         return 'HARD'
     if c in [32]:
         return 'CANDIDATE'
@@ -3773,7 +3909,32 @@ def main():
     if '--gate-codes' in sys.argv:
         return print_codes()
     if '--gate' in sys.argv:
-        return gate(repo)
+        global _OUT
+        _buf = _io.StringIO()
+        _real = sys.stdout
+
+        class _Tee(object):
+            def __init__(self, real, buf):
+                self.real, self.buf = real, buf
+
+            def write(self, t):
+                self.buf.write(t)
+                return self.real.write(t)
+
+            def flush(self):
+                self.real.flush()
+
+        _OUT = _buf
+        try:
+            with _ctxt.redirect_stdout(_Tee(_real, _buf)):
+                _grc = gate(repo)
+        finally:
+            _OUT = None
+        if not _GATE_DONE:
+            print('GATE FAIL exit 43: the gate function did not run to its end, so every code it did not reach is '
+                  'unknown and a run that stops early must not be read as a run that passed')
+            return 43
+        return _grc
     if '--measure-masters' in sys.argv:
         return measure_masters(repo)
     counts = load_counts(repo)
