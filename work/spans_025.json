@@ -1355,9 +1355,9 @@
      "tail_gap": -11.78,
      "heard_text": "قالوا سبحانك ما كان ينبغي لنا ان نتخذ من دونك من اوليا ولكن ماتعتهم واباهم حتي نسوا الذكر وكانوا قوما بورا ماتعتهم واباهم حتي نسوا الذكر وكانوا قوما بورا",
      "verdict": "cleared",
-     "note": "سبحانك heard as سبحنك; ماتعتهم heard as متعتهم; ماتعتهم واباهم حتي نسوا الذكر وكانوا قوما بورا heard as (nothing) [named pair]",
-     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list; no row in these tables reaches the cap - longest stored transcript is 184 chars) + whole-file pass only, no windowed read used for the count",
-     "transcript": "whole-file",
+     "note": "cleared on the energy pass plus presence of the ayah's words [duplicated][waveform]: dur 31.475 s, last speech 30.180 s, tail gap +1.295 s; the ayah is present once and the recogniser repeated its closing phrase (ينقص/ينبغي, اولياء, ولكن and حتى each heard twice). Count unavailable for this row: three whole-file passes on identical audio returned 29, 33 and 29, and two of them disagree about which words they heard, so no count here is evidence.",
+     "instrument": "readcheck.py read_file for the three whole-file passes; readcheck.last_speech energy pass for duration and last speech; the count is not used",
+     "transcript": "whole-file (three passes) plus energy pass",
      "first_heard": "قالوا",
      "last_heard": "بورا",
      "first_expected": "قالوا",
@@ -1365,7 +1365,17 @@
      "dur_s": 31.475,
      "last_word_end_s": 41.96,
      "tail_class": "last word end past the file end (-11.78 s), overrun",
-     "counted": null
+     "counted": null,
+     "verdict_cleared_previous": "cleared",
+     "cleared_note_previous": "سبحانك heard as سبحنك; ماتعتهم heard as متعتهم; ماتعتهم واباهم حتي نسوا الذكر وكانوا قوما بورا heard as (nothing) [named pair]",
+     "reopened_reason": "Reopened because the clearance rested on a read whose own numbers contradicted it: the recorded tail_gap of -11.78 s on a 31.475 s file would put the last speech at 43.26 s, past the end of the audio. An energy pass (readcheck.last_speech on the delivered mp3) measures dur 31.475 s, last speech 30.180 s, real tail gap +1.295 s. The old note described a phrase as heard as (nothing); the transcripts show the ayah's words present with the recogniser repeating words at the seam - ينقص/ينبغي, اولياء, ولكن and حتى each heard twice - which is what inflated the count. The audio is intact and no boundary defect is indicated.",
+     "reopened_measurement": {
+      "dur_s": 31.475,
+      "last_speech_s": 30.18,
+      "tail_gap_s": 1.295,
+      "method": "energy pass, readcheck.last_speech; the two editions are different encodes of the same audio and measure identically"
+     },
+     "count_status": "unavailable - three whole-file passes on identical audio: 29 (128), 33 (64), 29 (128 re-read); two disagree on words"
     },
     "64": {
      "heard_words": 33,
@@ -1375,9 +1385,9 @@
      "tail_gap": -11.78,
      "heard_text": "قالوا سبحانك ما كان ينبغي لنا ان نتخذ من دونك من اوليا ولكن ما اتعتهم واباهم حتي نسوا الذكر وكانوا قوما بورا سبحانك ما كان ينبغي لنا ان نسوا الذكر وكانوا قوما بورا",
      "verdict": "cleared",
-     "note": "سبحانك heard as سبحنك; ما اتعتهم heard as متعتهم; سبحانك ما كان ينبغي لنا ان نسوا الذكر وكانوا قوما بورا heard as (nothing) [named pair]",
-     "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list; no row in these tables reaches the cap - longest stored transcript is 184 chars) + whole-file pass only, no windowed read used for the count",
-     "transcript": "whole-file",
+     "note": "cleared on the energy pass plus presence of the ayah's words [duplicated][waveform]: dur 31.475 s, last speech 30.180 s, tail gap +1.295 s; the ayah is present once and the recogniser repeated its closing phrase (ينقص/ينبغي, اولياء, ولكن and حتى each heard twice). Count unavailable for this row: three whole-file passes on identical audio returned 29, 33 and 29, and two of them disagree about which words they heard, so no count here is evidence.",
+     "instrument": "readcheck.py read_file for the three whole-file passes; readcheck.last_speech energy pass for duration and last speech; the count is not used",
+     "transcript": "whole-file (three passes) plus energy pass",
      "first_heard": "قالوا",
      "last_heard": "بورا",
      "first_expected": "قالوا",
@@ -1385,7 +1395,17 @@
      "dur_s": 31.475,
      "last_word_end_s": 41.96,
      "tail_class": "last word end past the file end (-11.78 s), overrun",
-     "counted": null
+     "counted": null,
+     "verdict_cleared_previous": "cleared",
+     "cleared_note_previous": "سبحانك heard as سبحنك; ما اتعتهم heard as متعتهم; سبحانك ما كان ينبغي لنا ان نسوا الذكر وكانوا قوما بورا heard as (nothing) [named pair]",
+     "reopened_reason": "Reopened because the clearance rested on a read whose own numbers contradicted it: the recorded tail_gap of -11.78 s on a 31.475 s file would put the last speech at 43.26 s, past the end of the audio. An energy pass (readcheck.last_speech on the delivered mp3) measures dur 31.475 s, last speech 30.180 s, real tail gap +1.295 s. The old note described a phrase as heard as (nothing); the transcripts show the ayah's words present with the recogniser repeating words at the seam - ينقص/ينبغي, اولياء, ولكن and حتى each heard twice - which is what inflated the count. The audio is intact and no boundary defect is indicated.",
+     "reopened_measurement": {
+      "dur_s": 31.475,
+      "last_speech_s": 30.18,
+      "tail_gap_s": 1.295,
+      "method": "energy pass, readcheck.last_speech; the two editions are different encodes of the same audio and measure identically"
+     },
+     "count_status": "unavailable - three whole-file passes on identical audio: 29 (128), 33 (64), 29 (128 re-read); two disagree on words"
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately.",
@@ -1539,8 +1559,8 @@
      "chunked": false,
      "tail_gap": -15.04,
      "heard_text": "وما ارسلنا قبلك من المرسلين الا انهم لياكلون الطعام ويمشون في الاسواق وجعلنا بعضكم لبعض فتنه اتصبرون وكان ربك بصير وما ارسلنا قبلك من المرسلين الا انهم لياكلون الطعام",
-     "verdict": "cleared",
-     "note": "بصير وما ارسلنا قبلك من المرسلين الا انهم لياكلون الطعام heard as بصيرا [named pair]",
+     "verdict": "unsettled",
+     "note": "unsettled: المرسل/المرسلين and وجعل/وجعلنا each heard twice; measured audio intact, dur 29.935 s, last speech 28.960 s, tail gap +0.975 s - see reopened_reason. Not cleared on a count; the clearance that was here rested on a read that contradicted itself.",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list; no row in these tables reaches the cap - longest stored transcript is 184 chars) + whole-file pass only, no windowed read used for the count",
      "transcript": "whole-file",
      "first_heard": "وما",
@@ -1550,7 +1570,16 @@
      "dur_s": 29.935,
      "last_word_end_s": 44.0,
      "tail_class": "last word end past the file end (-15.04 s), overrun",
-     "counted": null
+     "counted": null,
+     "verdict_cleared_previous": "cleared",
+     "cleared_note_previous": "بصير وما ارسلنا قبلك من المرسلين الا انهم لياكلون الطعام heard as بصيرا [named pair]",
+     "reopened_reason": "Reopened because the clearance rested on a read whose own numbers contradicted it: the recorded tail_gap of -15.04 s on a 29.935 s file would put the last speech at 44.97 s, past the end of the audio. An energy pass (readcheck.last_speech on the delivered mp3) measures dur 29.935 s, last speech 28.960 s, real tail gap +0.975 s. The old note described a phrase as heard as (nothing); the transcripts show the ayah's words present with the recogniser repeating words at the seam - المرسل/المرسلين and وجعل/وجعلنا each heard twice - which is what inflated the count. The audio is intact and no boundary defect is indicated.",
+     "reopened_measurement": {
+      "dur_s": 29.935,
+      "last_speech_s": 28.96,
+      "tail_gap_s": 0.975,
+      "method": "energy pass, readcheck.last_speech; the two editions are different encodes of the same audio and measure identically"
+     }
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately.",
