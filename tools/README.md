@@ -767,3 +767,23 @@ study for the real fix.
 What that fix looks like: the assignment has to be scored against the measured pause structure
 of the whole part, not against text similarity alone, so a segment cannot claim blocks that sit
 on the far side of a two-second silence. That is a larger change than anything built tonight.
+
+## A private copy of the instrument does not drift, it manufactures defects
+
+Three instances in one night, one root cause: an instrument that is not the repo's instrument.
+
+- last_speech drifted across five agents because each held its own copy of the reader.
+- A pre-override read reported 002061 at -8, a number the current file cannot produce.
+- wH re-derived 027 and 026 in 128k with the repo instrument after switching its import from a
+  private copy: 027 read 94, clean 94, flagged 0, chunked 0; 026 read 228, clean 228, flagged 0,
+  chunked 0. Neither reproduces a single file it had flagged earlier. The flags were artifacts
+  of its own truncation copy, not of the audio.
+
+The earlier form of the rule said a stale cache gives you a wrong count. The sharper statement
+is worse than that: a private copy sends a reader to re-read files that are already clean, which
+costs real time and, more damagingly, teaches the reader to distrust its own flags. An instrument
+that cries wolf gets ignored on the night it is right.
+
+So the repo instrument is the only instrument, and a flag raised anywhere else is not evidence.
+Import from the repo, print the commit the tool came from alongside the numbers, and if a flag
+cannot be reproduced from the repo instrument, the flag is withdrawn rather than investigated.
