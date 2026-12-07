@@ -6,7 +6,8 @@ Two violation classes, counted separately:
   JUDGEMENT  a verdict outside the four values, a non-zero diff with verdict clean,
              or a non-zero diff with no note. A decision that went missing.
 
-Exits non-zero when any violation is found.
+Exits non-zero when any violation is found. With --require-reads, a file carrying no
+per-row read record is also a failure (exit 2): a gate must not pass a file it never read.
 """
 import json, sys, os
 
@@ -51,10 +52,12 @@ def check(path):
 
 
 def main():
+    args = [a for a in sys.argv[1:] if a != '--require-reads']
+    require = '--require-reads' in sys.argv[1:]
     total = passed = noread = 0
     files_shape = files_judge = files_both = 0
     n_shape = n_judge = 0
-    for p in sys.argv[1:]:
+    for p in args:
         total += 1
         seen, shape, judge = check(p)
         if seen == 0:
@@ -84,6 +87,9 @@ def main():
     print('%d files: %d pass, %d shape-only, %d judgement-only, %d both, %d no per-row read record'
           % (total, passed, files_shape, files_judge, files_both, noread))
     print('violations: %d shape (spelling), %d judgement (a decision missing)' % (n_shape, n_judge))
+    if require and noread:
+        print('FAIL: %d file(s) carry no per-row read record, and --require-reads was given' % noread)
+        return 2
     return 1 if (files_shape or files_judge or files_both) else 0
 
 
