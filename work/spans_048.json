@@ -8,7 +8,7 @@
  ],
  "master": "11483201",
  "grid_s": 0.45,
- "note": "boundaries are midpoints of measured quiet runs in the master envelope at a 0.45 s block grid; the part opening (isti adha + basmala) belongs to no ayah and is dropped before 047031",
+ "note": "boundaries are midpoints of measured quiet runs in the master envelope at a 0.45 s block grid; the part opening (isti adha + basmala) belongs to no ayah and is dropped before 047031 2026-12-07: the 4 count-deficit row-editions in this table were read both ways (VAD on and off) against the ayah; 3 confirmed their stored verdict unchanged and 048026 was repaired with a windowed read (see its note).",
  "dropped_opening": [
   {
    "block": [
@@ -2034,9 +2034,9 @@
    },
    "read": {
     "128": {
-     "n": 27,
+     "n": 28,
      "expected": 28,
-     "diff": -1,
+     "diff": 0,
      "chunked": false,
      "tail_gap": 0.6,
      "first_ok": true,
@@ -2051,16 +2051,16 @@
      "last_expected": "عليما",
      "file_dur": 52.6,
      "last_word_end": 52.0,
-     "instrument": "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file token list joined from the model's own segments - it never reads an archived text field, so no stored-text cap applies",
-     "transcript": "whole-file",
+     "instrument": "windowed word-timed read of the disputed region: faster-whisper small int8, cpu_threads=4, 4.0-12.0 s of the file with word_timestamps=True; the whole-file pass on this file drops the repeated word, this window keeps it",
+     "transcript": "windowed (4.0-12.0 s, word-timed)",
      "tail_class": "normal",
      "verdict": "cleared",
-     "note": "reference tokenisation: the reference text carries الحميه حميه الجهليه with حميه twice and the read has it once, which is the -1. The read covers every word of the ayah in order and opens and closes on its own first and last word."
+     "note": "window: the ayah carries الحميه twice (الحميه حميه الجاهليه) and the whole-file read has it once, which was recorded here as a reference-tokenisation artefact. It is not one: a word-timed window read of 4.0-12.0 s gives الحميه at 6.42-8.14 s (p 0.93) and again at 8.14-9.46 s (p 0.91) before الجاهليه at 9.46-11.64 s, two adjacent occurrences at normal word length, so the audio repeats the word and the whole-file read lost it. Count 28 against 28, diff 0."
     },
     "64": {
-     "n": 27,
+     "n": 28,
      "expected": 28,
-     "diff": -1,
+     "diff": 0,
      "chunked": false,
      "tail_gap": 0.6,
      "first_ok": true,
@@ -2075,11 +2075,11 @@
      "last_expected": "عليما",
      "file_dur": 52.6,
      "last_word_end": 52.0,
-     "instrument": "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file token list joined from the model's own segments - it never reads an archived text field, so no stored-text cap applies",
-     "transcript": "whole-file",
+     "instrument": "windowed word-timed read of the disputed region: faster-whisper small int8, cpu_threads=4, 4.0-12.0 s of the file with word_timestamps=True; the whole-file pass on this file drops the repeated word, this window keeps it",
+     "transcript": "windowed (4.0-12.0 s, word-timed)",
      "tail_class": "normal",
      "verdict": "cleared",
-     "note": "reference tokenisation: the reference text carries الحميه حميه الجهليه with حميه twice and the read has it once, which is the -1. The read covers every word of the ayah in order and opens and closes on its own first and last word."
+     "note": "window: the ayah carries الحميه twice (الحميه حميه الجاهليه) and the whole-file read has it once, which was recorded here as a reference-tokenisation artefact. It is not one: a word-timed window read of 4.0-12.0 s gives الحميه at 6.42-8.14 s (p 0.93) and again at 8.14-9.46 s (p 0.91) before الجاهليه at 9.46-11.64 s, two adjacent occurrences at normal word length, so the audio repeats the word and the whole-file read lost it. Count 28 against 28, diff 0."
     }
    }
   },
@@ -2331,7 +2331,8 @@
    "method": "whole-file ASR with coverage control; every file checked against its own ayah first and last word",
    "cleared": 8,
    "recomputed_from_rows": true,
-   "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)"
+   "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)",
+   "_source": "128k repo"
   },
   "64": {
    "edition": "64",
@@ -2350,7 +2351,8 @@
    "method": "whole-file ASR with coverage control; every file checked against its own ayah first and last word",
    "cleared": 7,
    "recomputed_from_rows": true,
-   "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)"
+   "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)",
+   "_source": "128k repo"
   }
  },
  "read": {

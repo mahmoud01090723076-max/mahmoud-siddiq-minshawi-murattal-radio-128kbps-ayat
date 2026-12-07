@@ -10,7 +10,7 @@
  ],
  "master": "11483163,11483197",
  "grid_s": 0.45,
- "note": "boundaries are midpoints of measured quiet runs. Part 51 sliced to 038 with measured bounds t0=729.075 (quiet run 728.56-729.59, 1.03 s, -56.5 dB) and t1=1663.555 (quiet run 1662.83-1664.28, 1.45 s, -56.6 dB, before the closing line). Part 52 opening isti'adha and basmala dropped; 038:71 kept (head_scan).",
+ "note": "boundaries are midpoints of measured quiet runs. Part 51 sliced to 038 with measured bounds t0=729.075 (quiet run 728.56-729.59, 1.03 s, -56.5 dB) and t1=1663.555 (quiet run 1662.83-1664.28, 1.45 s, -56.6 dB, before the closing line). Part 52 opening isti'adha and basmala dropped; 038:71 kept (head_scan). 2026-12-07: the 19 count-deficit row-editions in this table were read both ways (VAD on and off) against the ayah; all 19 confirmed their stored verdict unchanged, and every deficit is a fusion or an orthographic ending rather than a missing word.",
  "split_edges": [],
  "dropped_opening": [
   {
@@ -6976,7 +6976,8 @@
     "038088.mp3"
    ],
    "chunked": 0,
-   "method": "whole-file ASR with coverage control; every file checked against its own ayah first and last word"
+   "method": "whole-file ASR with coverage control; every file checked against its own ayah first and last word",
+   "_source": "128k repo"
   },
   "64": {
    "edition": "64",
@@ -7001,7 +7002,8 @@
     "038085.mp3"
    ],
    "chunked": 0,
-   "method": "whole-file ASR with coverage control; every file checked against its own ayah first and last word"
+   "method": "whole-file ASR with coverage control; every file checked against its own ayah first and last word",
+   "_source": "128k repo"
   }
  },
  "restated": "the read_counts blocks named no instrument and no transcript; every row now carries a named read block under \"read\" with the four token fields, and read_counts is gone so there is one copy per row-edition. All 89 rows were re-read whole in both editions for this table, including the 71 that belong to part 51."
