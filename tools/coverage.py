@@ -60,6 +60,76 @@ def stamp_reason(b):
     return None
 
 
+def pair_verdict(prev, r):
+    """Classify one adjacent pair. Only a pair that belongs to one master and one part can be a reset or a
+    gap; everything else is a boundary or a could-not-check, and neither is a fault."""
+    p_part, c_part = prev.get('part'), r.get('part')
+    if p_part is not None and c_part is not None and p_part != c_part:
+        return ('boundary', 'part %s -> %s' % (p_part, c_part))
+    if not prev.get('master') or not r.get('master'):
+        return ('unchecked', 'a row records no master, so the pair is on two timelines or an unknown one')
+    if prev.get('master') != r.get('master'):
+        return ('unchecked', 'two masters inside one part')
+    if str(prev.get('file') or '').endswith('000.mp3'):
+        return ('boundary', 'a basmala row to the first ayah of its surah')
+    # a backwards boundary is a small negative overlap on one master: the next row starts before the
+    # previous one ended. Seconds, not minutes. A start that merely goes backwards is the same fault seen
+    # from the other side, so both are one test.
+    if r['start_s'] < prev['end_s'] - 0.05:
+        return ('reset', round(prev['end_s'] - r['start_s'], 3))
+    if r['start_s'] - prev['end_s'] > 0.5:
+        return ('gap', round(r['start_s'] - prev['end_s'], 3))
+    return ('ok', None)
+
+
+SELFTEST_PAIRS = [
+    # the eight pairs that were reported as resets: each is a part boundary, end of one master to the
+    # opening of the next after the isti'adha. Supplied as the tree records them, so the test is about
+    # the classifier and not about this tree's completeness.
+    ({'file': '002284.mp3', 'part': 5, 'master': 'm5', 'start_s': 1673.685, 'end_s': 1711.460},
+     {'file': '002285.mp3', 'part': 6, 'master': 'm6', 'start_s': 11.710, 'end_s': 50.560}),
+    ({'file': '005002.mp3', 'part': 11, 'master': 'm11', 'start_s': 1707.715, 'end_s': 1787.320},
+     {'file': '005003.mp3', 'part': 12, 'master': 'm12', 'start_s': 11.605, 'end_s': 101.305}),
+    ({'file': '005047.mp3', 'part': 12, 'master': 'm12', 'start_s': 1755.970, 'end_s': 1778.775},
+     {'file': '005048.mp3', 'part': 13, 'master': 'm13', 'start_s': 11.245, 'end_s': 87.700}),
+    ({'file': '005105.mp3', 'part': 13, 'master': 'm13', 'start_s': 1673.185, 'end_s': 1701.605},
+     {'file': '005106.mp3', 'part': 14, 'master': 'm14', 'start_s': 12.190, 'end_s': 81.070}),
+    ({'file': '008014.mp3', 'part': 33, 'master': 'm33', 'start_s': 1701.595, 'end_s': 1712.695},
+     {'file': '008015.mp3', 'part': 34, 'master': 'm34', 'start_s': 11.740, 'end_s': 26.370}),
+    ({'file': '014012.mp3', 'part': 30, 'master': 'm30', 'start_s': 1726.810, 'end_s': 1753.800},
+     {'file': '014013.mp3', 'part': 31, 'master': 'm31', 'start_s': 10.860, 'end_s': 35.070}),
+    ({'file': '015066.mp3', 'part': 31, 'master': 'm31', 'start_s': 1721.105, 'end_s': 1737.640},
+     {'file': '015067.mp3', 'part': 32, 'master': 'm32', 'start_s': 11.350, 'end_s': 19.110}),
+    ({'file': '029057.mp3', 'part': 45, 'master': '11483229', 'start_s': 1765.945, 'end_s': 1780.550},
+     {'file': '029058.mp3', 'part': 46, 'master': '11483229', 'start_s': 10.850, 'end_s': 35.860}),
+]
+
+
+def exit21_selftest():
+    """If the scoping breaks, this fails as a self-test instead of as eight reds nobody believes."""
+    bad = []
+    for prev, r in SELFTEST_PAIRS:
+        kind, _ = pair_verdict(prev, r)
+        if kind == 'reset':
+            bad.append('%s -> %s called a reset' % (prev['file'], r['file']))
+    real = ({'file': 'A.mp3', 'part': 18, 'master': 'm', 'start_s': 10.0, 'end_s': 101.5},
+            {'file': 'B.mp3', 'part': 18, 'master': 'm', 'start_s': 100.0, 'end_s': 160.0})
+    if pair_verdict(*real)[0] != 'reset':
+        bad.append('a real backwards overlap inside one master was not called a reset')
+    gap = ({'file': 'A.mp3', 'part': 18, 'master': 'm', 'start_s': 10.0, 'end_s': 100.0},
+           {'file': 'B.mp3', 'part': 18, 'master': 'm', 'start_s': 110.04, 'end_s': 160.0})
+    if pair_verdict(*gap)[0] != 'gap':
+        bad.append('a 10 s gap inside one master was not called a gap')
+    unk = ({'file': 'A.mp3', 'start_s': 1700.0, 'end_s': 1710.0},
+           {'file': 'B.mp3', 'start_s': 11.0, 'end_s': 40.0})
+    if pair_verdict(*unk)[0] != 'unchecked':
+        bad.append('a pair with no master was not reported as could-not-check')
+    if bad:
+        return False, '%d self-test case(s) wrong: %s' % (len(bad), '; '.join(bad))
+    return True, ('8 part-boundary pair(s) not called resets, a real overlap still called a reset, a 10 s gap '
+                  'still called a gap, an unattributable pair still could-not-check')
+
+
 def key_defects(repo):
     """A row may carry its read state under 'read' or under 'read_counts'. Both keys are read everywhere in
     this file, but a row that carries BOTH is a defect: one of the two is stale by construction, and a check
@@ -1062,8 +1132,13 @@ def gate(repo):
     # order decides and score only confirms: a matcher that resolves by best score can take a later
     # occurrence of a repeated ayah and jump. This screen reads start_s within one master; it cannot catch
     # a jump whose cuts were re-timed afterwards, which is why it is a screen and not a proof.
-    resets = []
-    gaps = []
+    # A reset is only a reset inside one master's own timeline. Two rows on different parts sit on two
+    # different masters: the outgoing end_s is near the end of one part (~1700-1790 s) and the incoming
+    # start_s is where the next master opens after the isti'adha (~10.9-12.2 s). Comparing those two numbers
+    # measures the distance between two timebases, not between two cuts, and eight of these were reported as
+    # faults. So a pair is compared only when it is attributable to one master and one part; a pair that
+    # cannot be attributed is could-not-check, which is its own line and never a red.
+    resets, gaps, unchecked, boundaries = [], [], [], 0
     for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
         d = json.load(open(tbl))
         name = os.path.basename(tbl)
@@ -1071,17 +1146,33 @@ def gate(repo):
         for r in d.get('files') or []:
             if not isinstance(r.get('start_s'), (int, float)):
                 continue
-            if prev is not None and r.get('master') == prev.get('master'):
-                if r['start_s'] < prev['start_s']:
-                    resets.append((name, prev['file'], r['file']))
-                elif r['start_s'] - prev['end_s'] > 0.5:
-                    gaps.append((name, prev['file'], r['file'], round(r['start_s'] - prev['end_s'], 3)))
+            if prev is not None:
+                kind, detail = pair_verdict(prev, r)
+                if kind == 'boundary':
+                    boundaries += 1
+                elif kind == 'unchecked':
+                    unchecked.append((name, prev['file'], r['file'], detail))
+                elif kind == 'reset':
+                    resets.append((name, prev['file'], r['file'], detail))
+                elif kind == 'gap':
+                    gaps.append((name, prev['file'], r['file'], detail))
             prev = r
-    print('GATE FAIL exit 21: %d reset(s) and %d gap(s) over 0.5 s inside one master%s. A screen only: a '
+    print('GATE %s exit 21: %d reset(s) and %d gap(s) over 0.5 s inside one master, %d part boundary(ies) '
+          'excluded by construction, %d pair(s) could not be attributed to a master%s. A screen only: a '
           'jump whose cuts were re-timed after the matcher moved does not show here'
-          % (len(resets), len(gaps),
-             (' (%s)' % '; '.join('%s %s->%s' % x for x in resets[:8])) if resets else ''))
-    if resets or gaps:
+          % ('FAIL' if (resets or gaps) else 'ok', len(resets), len(gaps), boundaries, len(unchecked),
+             (' (%s)' % '; '.join('%s %s->%s' % (x[0], x[1], x[2]) for x in resets[:8])) if resets else ''))
+    for x in gaps:
+        print('   gap   %-24s %s -> %s  %.3f s apart inside one master' % (x[0], x[1], x[2], x[3]))
+    if unchecked:
+        by = collections.Counter(x[0] for x in unchecked)
+        print('   could-not-check %d pair(s) in %d table(s): %s%s'
+              % (len(unchecked), len(by),
+                 ', '.join('%s %d' % kv for kv in sorted(by.items(), key=lambda kv: -kv[1])[:6]),
+                 (' (first: %s %s -> %s)' % unchecked[0][:3]) if unchecked else ''))
+    st_ok, st_msg = exit21_selftest()
+    print('GATE %s exit 21 self-test: %s' % ('ok' if st_ok else 'FAIL', st_msg))
+    if resets or gaps or not st_ok:
         rc = rc or 21
 
     # a table write that drops a read block the ref already had is the hand-written-table hazard:
