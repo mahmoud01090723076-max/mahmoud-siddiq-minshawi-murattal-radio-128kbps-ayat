@@ -62,7 +62,7 @@ def main():
     args = sys.argv[1:]
     repo = args[args.index('--repo') + 1] if '--repo' in args else '.'
     pop_p = args[args.index('--population') + 1] if '--population' in args else os.path.join(
-        repo, 'work', 'exit20_population.json')
+        repo, 'build', 'gate', 'exit20_population.json')
     assert self_test(), 'self-test failed: the instrument cannot find a fusion it was given'
     ref = json.load(open(os.path.join(repo, 'tools', 'text_tokens.json')))
     pop = json.load(open(pop_p))
