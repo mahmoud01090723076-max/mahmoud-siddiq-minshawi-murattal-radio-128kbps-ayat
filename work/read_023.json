@@ -3,6 +3,12 @@
  "edition": "128",
  "reader": "repo readcheck.read_file/last_speech (pipeline 09b3ba5) via wrapper adding first/last-word match and word counts",
  "time_base": "start_s/end_s are seconds on the named master (ref), the master of the row's part; they do not reset per file",
+ "clearance_shoulder": {
+  "count_diff_low": -1,
+  "count_diff_high": 4,
+  "rule": "diff (heard minus expected tokens) from -1 to +4 clears on count plus first-and-last-word match; diff of -2 or lower, or +5 or higher, needs a windowed re-read before it can clear",
+  "source": "-1 is the calibrated lower shoulder from the fleet census (nothing fell below -1 in 668 independent reads)"
+ },
  "files": [
   {
    "file": "023000.mp3",
