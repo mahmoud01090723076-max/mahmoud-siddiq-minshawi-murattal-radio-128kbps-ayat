@@ -3465,13 +3465,14 @@
      "expected_tokens": 18,
      "diff": 0,
      "verdict": "clean",
-     "note": "count 18 against 18 reference tokens (diff 0); named pair: first word heard \"ولقد\" against reference \"ولقد\", last word heard \"تخشي\" against reference \"تخشي\"; named pair, same spelling; whole-file pass",
+     "note": "count 18 against 18 reference tokens (diff 0); named pair: first word heard \"ولقد\" against reference \"ولقد\", last word heard \"تخشي\" against reference \"تخشي\"; named pair, same spelling; whole-file pass 64 block is a duplicate of the 128k measurement (same sample count, br 128000), not an independent 64k measurement; the 64k repo carries its own correct block.",
      "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
      "transcript": "whole-file",
      "first": "ولقد",
      "exp_first": "ولقد",
      "last": "تخشي",
-     "exp_last": "تخشي"
+     "exp_last": "تخشي",
+     "duplicate_edition_block": true
     }
    },
    "128": {
