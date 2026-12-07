@@ -6490,7 +6490,27 @@
      "seam_boundary_s": 1101.925,
      "disposition": "TOKENISATION-VARIANCE",
      "disposition_rule": "rule 188 alignment: the reference token sequence decides which reference token each read token belongs to; boundary-fusion allowance applied twice in one row: two reference pairs are each heard as one token with the boundary space removed, and the read writes a final letter as ه where the reference carries it, as its own transcript does on عظيمه for عظيما",
-     "disposition_evidence": "two boundary fusions, no word missing: the read hears تكحسنه for تك + حسنه (ref 8-9) and ويؤتم for ويؤت + من (ref 11-12), the space between each pair removed; the same transcript writes عظيمه for عظيما. Every one of the 15 reference tokens is either heard as its own token or inside a fused token that carries it."
+     "disposition_evidence": "two boundary fusions, no word missing: the read hears تكحسنه for تك + حسنه (ref 8-9) and ويؤتم for ويؤت + من (ref 11-12), the space between each pair removed; the same transcript writes عظيمه for عظيما. Every one of the 15 reference tokens is either heard as its own token or inside a fused token that carries it.",
+     "fusion_pairs": [
+      {
+       "ref_positions": [
+        8,
+        9
+       ],
+       "heard": "تكحسنه",
+       "kind": "boundary",
+       "note": "the space between تك and حسنه is not written, so the pair is heard as one token"
+      },
+      {
+       "ref_positions": [
+        11,
+        12
+       ],
+       "heard": "ويؤتم",
+       "kind": "boundary",
+       "note": "ويؤت and من heard as one token, من's final ن lost at the boundary; the same transcript writes عظيمه for عظيما"
+      }
+     ]
     },
     "64": {
      "expected": 15,
@@ -10060,7 +10080,18 @@
      "seam_boundary_s": 40.23,
      "disposition": "TOKENISATION-VARIANCE",
      "disposition_rule": "rule 188 alignment: the reference token sequence decides which reference token each read token belongs to; assimilation allowance: the pair is heard as one token because the first token's last consonant assimilates into the second token's first, which is how the ayah is recited, so no reference token is absent from the read",
-     "disposition_evidence": "one assimilated fusion: the read hears اظظلموا where the ayah has اذ ظلموا (ref 11-12), because the ذ of اذ assimilates into the following ظ in recitation, so the two are written once as ظ; every other reference token is heard as its own token"
+     "disposition_evidence": "one assimilated fusion: the read hears اظظلموا where the ayah has اذ ظلموا (ref 11-12), because the ذ of اذ assimilates into the following ظ in recitation, so the two are written once as ظ; every other reference token is heard as its own token",
+     "fusion_pairs": [
+      {
+       "ref_positions": [
+        11,
+        12
+       ],
+       "heard": "اظظلموا",
+       "kind": "assimilation",
+       "note": "the ذ of اذ assimilates into the following ظ, which is how the ayah is recited"
+      }
+     ]
     },
     "64": {
      "expected": 23,
@@ -10126,7 +10157,18 @@
      "seam_boundary_s": 40.23,
      "disposition": "TOKENISATION-VARIANCE",
      "disposition_rule": "rule 188 alignment: the reference token sequence decides which reference token each read token belongs to; assimilation allowance: the pair is heard as one token because the first token's last consonant assimilates into the second token's first, which is how the ayah is recited, so no reference token is absent from the read",
-     "disposition_evidence": "one assimilated fusion: the read hears اظظلموا where the ayah has اذ ظلموا (ref 11-12), because the ذ of اذ assimilates into the following ظ in recitation, so the two are written once as ظ; every other reference token is heard as its own token"
+     "disposition_evidence": "one assimilated fusion: the read hears اظظلموا where the ayah has اذ ظلموا (ref 11-12), because the ذ of اذ assimilates into the following ظ in recitation, so the two are written once as ظ; every other reference token is heard as its own token",
+     "fusion_pairs": [
+      {
+       "ref_positions": [
+        11,
+        12
+       ],
+       "heard": "اظظلموا",
+       "kind": "assimilation",
+       "note": "the ذ of اذ assimilates into the following ظ, which is how the ayah is recited"
+      }
+     ]
     }
    },
    "master": "11483218"
@@ -18440,7 +18482,7 @@
      "tail_gap": -0.83,
      "tail_gap_note": "readcheck.last_speech minus the last transcribed word end, measured on this file",
      "verdict": "cleared",
-     "note": "replaced: heard \"ولاامرنهم\" where the ayah has \"ولامرنهم\" (heard tokens 3-3 of 20 against reference 3-3 of 21); last heard \"مبين\" against the ayah's last word \"مبينا\"; first heard \"ولاضلنهم\" against its first \"ولاضلنهم\". n=20, expected=21, diff=-1, tail_gap=-0.83. The whole-file count of 20 is a floor, not a lost word: the pass drops the stretch at 16-30 s (peak rms 0.2582 there against 0.1899 at 2-10 s and 0.1725 at 30-40 s), and a chunked pass hears the whole ayah - including the second ولأامرنهم فليغيرن خلق الله - for 21 of 21 tokens.",
+     "note": "replaced: heard \"ولاامرنهم\" where the ayah has \"ولامرنهم\" (heard tokens 3-3 of 20 against reference 3-3 of 21); last heard \"مبين\" against the ayah's last word \"مبينا\"; first heard \"ولاضلنهم\" against its first \"ولاضلنهم\". n=20, expected=21, diff=-1, tail_gap=-0.83. The whole-file count of 20 is a floor, not a lost word: the pass drops the stretch at 16-30 s (peak rms 0.2582 there against 0.1899 at 2-10 s and 0.1725 at 30-40 s), and a chunked pass hears the whole ayah - including the second ولأامرنهم فليغيرن خلق الله - for 21 of 21 tokens. The stored whole-file token list holds 17 tokens against the row n of 20, so that pass disagrees with itself as well as sitting short of the ayah; the chunked pass is the count this row should be read from.",
      "instrument": "verify2.py whole-file pass: faster-whisper small via asrblock.ASR, no windowed read used for any count; counted by wordcount-163f2e82.py from the 'text' field of the read JSONs, which this reader does not cap (longest stored transcript 390 chars, so readcheck.read_file's 300-char archive cap never applied and that reader was not used); reference tokens from repo tools/text_tokens.json; readcheck.last_speech for the audio end only",
      "transcript": "whole-file",
      "first_heard": "ولاضلنهم",
@@ -24320,7 +24362,18 @@
      "seam_boundary_s": 1144.305,
      "disposition": "TOKENISATION-VARIANCE",
      "disposition_rule": "rule 188 alignment: the reference token sequence decides which reference token each read token belongs to; assimilation allowance: the pair is heard as one token because the first token's last consonant assimilates into the second token's first, which is how the ayah is recited, so no reference token is absent from the read",
-     "disposition_evidence": "one assimilated fusion: the read hears برفعه where the ayah has بل رفعه (ref 1-2), because the ل of بل assimilates into the following ر in recitation and is written once; every other reference token is heard as its own token"
+     "disposition_evidence": "one assimilated fusion: the read hears برفعه where the ayah has بل رفعه (ref 1-2), because the ل of بل assimilates into the following ر in recitation and is written once; every other reference token is heard as its own token",
+     "fusion_pairs": [
+      {
+       "ref_positions": [
+        1,
+        2
+       ],
+       "heard": "برفعه",
+       "kind": "assimilation",
+       "note": "the ل of بل assimilates into the following ر, which is how the ayah is recited"
+      }
+     ]
     },
     "64": {
      "expected": 8,
@@ -24371,7 +24424,18 @@
      "seam_boundary_s": 1144.305,
      "disposition": "TOKENISATION-VARIANCE",
      "disposition_rule": "rule 188 alignment: the reference token sequence decides which reference token each read token belongs to; assimilation allowance: the pair is heard as one token because the first token's last consonant assimilates into the second token's first, which is how the ayah is recited, so no reference token is absent from the read",
-     "disposition_evidence": "one assimilated fusion: the read hears برفعه where the ayah has بل رفعه (ref 1-2), because the ل of بل assimilates into the following ر in recitation and is written once; every other reference token is heard as its own token"
+     "disposition_evidence": "one assimilated fusion: the read hears برفعه where the ayah has بل رفعه (ref 1-2), because the ل of بل assimilates into the following ر in recitation and is written once; every other reference token is heard as its own token",
+     "fusion_pairs": [
+      {
+       "ref_positions": [
+        1,
+        2
+       ],
+       "heard": "برفعه",
+       "kind": "assimilation",
+       "note": "the ل of بل assimilates into the following ر, which is how the ayah is recited"
+      }
+     ]
     }
    },
    "master": "11483194"
