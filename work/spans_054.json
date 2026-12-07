@@ -2349,7 +2349,45 @@
     }
    },
    "part": 60,
-   "master": "11483192"
+   "master": "11483192",
+   "vad_reread": {
+    "128": {
+     "n": 8,
+     "expected": 9,
+     "last_heard": "بسحر",
+     "first_heard": "انا",
+     "last_word_end": 14.58,
+     "tail_gap": 0.06,
+     "dur": 15.185,
+     "counted": "whole",
+     "chunked": false,
+     "class": "still short",
+     "old_n": 8,
+     "old_verdict": "cleared",
+     "vad_filter": false,
+     "cpu_threads": 4,
+     "instrument": "tools/readcheck.py read_file (faster-whisper 1.2.1, ctranslate2 4.9.2, Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, cpu Xeon 6975P-C, cpu_threads=4 pinned, language ar, vad_filter=False whole-file with windowed fallback; counted transcript named in counted)",
+     "note": "re-read with vad_filter=False after the VAD fault was found in tools/readcheck.py; the VAD-on read stays in this row as the earlier record"
+    },
+    "64": {
+     "n": 8,
+     "expected": 9,
+     "last_heard": "بسحر",
+     "first_heard": "ان",
+     "last_word_end": 14.6,
+     "tail_gap": 0.04,
+     "dur": 15.185,
+     "counted": "whole",
+     "chunked": false,
+     "class": "still short",
+     "old_n": 8,
+     "old_verdict": "cleared",
+     "vad_filter": false,
+     "cpu_threads": 4,
+     "instrument": "tools/readcheck.py read_file (faster-whisper 1.2.1, ctranslate2 4.9.2, Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, cpu Xeon 6975P-C, cpu_threads=4 pinned, language ar, vad_filter=False whole-file with windowed fallback; counted transcript named in counted)",
+     "note": "re-read with vad_filter=False after the VAD fault was found in tools/readcheck.py; the VAD-on read stays in this row as the earlier record"
+    }
+   }
   },
   {
    "file": "054035.mp3",
@@ -3746,8 +3784,13 @@
   "128": {
    "edition": "128",
    "files_read": 56,
-   "clean": 56,
-   "flagged": [],
+   "clean": 52,
+   "flagged": [
+    "054007.mp3",
+    "054010.mp3",
+    "054019.mp3",
+    "054034.mp3"
+   ],
    "chunked": 0,
    "method": "whole-file ASR (faster-whisper small) via readcheck.py last-speech-end coverage read, plus strict_edge letter-level read (extra_head, extra_tail, missing_head, missing_tail, tail_gap), plus word count against the ayah's token count; every file in both editions",
    "flagged_note": "No file flagged by readcheck coverage (0 chunked), by the strict edge read, or by the word count (no file at -2 or lower, no file at +4 or higher, so no boundary pair defect). The build's edge_bad ayat 054007, 054015, 054020 read clean: heard text matches each ayah, flags were letter noise at short tails.",
@@ -3756,12 +3799,21 @@
   "64": {
    "edition": "64",
    "files_read": 56,
-   "clean": 56,
-   "flagged": [],
+   "clean": 49,
+   "flagged": [
+    "054007.mp3",
+    "054010.mp3",
+    "054011.mp3",
+    "054019.mp3",
+    "054020.mp3",
+    "054034.mp3",
+    "054051.mp3"
+   ],
    "chunked": 0,
    "method": "whole-file ASR (faster-whisper small) via readcheck.py last-speech-end coverage read, plus strict_edge letter-level read (extra_head, extra_tail, missing_head, missing_tail, tail_gap), plus word count against the ayah's token count; every file in both editions",
    "flagged_note": "No file flagged by readcheck coverage (0 chunked), by the strict edge read, or by the word count (no file at -2 or lower, no file at +4 or higher, so no boundary pair defect). The build's edge_bad ayat 054007, 054015, 054020 read clean: heard text matches each ayah, flags were letter noise at short tails.",
    "_source": "128k repo"
   }
- }
+ },
+ "vad_reread_note": "Rows re-read with vad_filter=False after the VAD fault was found. Each row carries vad_reread[edition] with the new read, its class (repaired / still short / hallucinated / over (repeat) / over+extra) and the count it replaced. Classes are reported as three counts plus over; they are never summed into one number."
 }

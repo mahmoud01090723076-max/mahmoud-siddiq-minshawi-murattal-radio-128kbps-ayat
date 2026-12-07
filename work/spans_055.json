@@ -657,7 +657,27 @@
      "last_expected": "الميزان"
     }
    },
-   "master": "11483192"
+   "master": "11483192",
+   "vad_reread": {
+    "64": {
+     "n": 3,
+     "expected": 4,
+     "last_heard": "الميزان",
+     "first_heard": "الا",
+     "last_word_end": 5.06,
+     "tail_gap": 0.14,
+     "dur": 5.655,
+     "counted": "whole",
+     "chunked": false,
+     "class": "still short",
+     "old_n": 3,
+     "old_verdict": "cleared",
+     "vad_filter": false,
+     "cpu_threads": 4,
+     "instrument": "tools/readcheck.py read_file (faster-whisper 1.2.1, ctranslate2 4.9.2, Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, cpu Xeon 6975P-C, cpu_threads=4 pinned, language ar, vad_filter=False whole-file with windowed fallback; counted transcript named in counted)",
+     "note": "re-read with vad_filter=False after the VAD fault was found in tools/readcheck.py; the VAD-on read stays in this row as the earlier record"
+    }
+   }
   },
   {
    "file": "055009.mp3",
@@ -855,7 +875,45 @@
      "last_expected": "الاكمام"
     }
    },
-   "master": "11483192"
+   "master": "11483192",
+   "vad_reread": {
+    "128": {
+     "n": 4,
+     "expected": 5,
+     "last_heard": "الاكمام",
+     "first_heard": "فيها",
+     "last_word_end": 8.86,
+     "tail_gap": 0.15,
+     "dur": 9.536,
+     "counted": "whole",
+     "chunked": false,
+     "class": "still short",
+     "old_n": 4,
+     "old_verdict": "cleared",
+     "vad_filter": false,
+     "cpu_threads": 4,
+     "instrument": "tools/readcheck.py read_file (faster-whisper 1.2.1, ctranslate2 4.9.2, Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, cpu Xeon 6975P-C, cpu_threads=4 pinned, language ar, vad_filter=False whole-file with windowed fallback; counted transcript named in counted)",
+     "note": "re-read with vad_filter=False after the VAD fault was found in tools/readcheck.py; the VAD-on read stays in this row as the earlier record"
+    },
+    "64": {
+     "n": 4,
+     "expected": 5,
+     "last_heard": "الاكمام",
+     "first_heard": "فيها",
+     "last_word_end": 8.84,
+     "tail_gap": 0.17,
+     "dur": 9.536,
+     "counted": "whole",
+     "chunked": false,
+     "class": "still short",
+     "old_n": 4,
+     "old_verdict": "cleared",
+     "vad_filter": false,
+     "cpu_threads": 4,
+     "instrument": "tools/readcheck.py read_file (faster-whisper 1.2.1, ctranslate2 4.9.2, Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, cpu Xeon 6975P-C, cpu_threads=4 pinned, language ar, vad_filter=False whole-file with windowed fallback; counted transcript named in counted)",
+     "note": "re-read with vad_filter=False after the VAD fault was found in tools/readcheck.py; the VAD-on read stays in this row as the earlier record"
+    }
+   }
   },
   {
    "file": "055012.mp3",
@@ -921,7 +979,27 @@
      "last_expected": "والريحان"
     }
    },
-   "master": "11483192"
+   "master": "11483192",
+   "vad_reread": {
+    "128": {
+     "n": 3,
+     "expected": 4,
+     "last_heard": "والريحان",
+     "first_heard": "والحبذ",
+     "last_word_end": 5.44,
+     "tail_gap": 0.09,
+     "dur": 6.166,
+     "counted": "whole",
+     "chunked": false,
+     "class": "still short",
+     "old_n": 3,
+     "old_verdict": "cleared",
+     "vad_filter": false,
+     "cpu_threads": 4,
+     "instrument": "tools/readcheck.py read_file (faster-whisper 1.2.1, ctranslate2 4.9.2, Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, cpu Xeon 6975P-C, cpu_threads=4 pinned, language ar, vad_filter=False whole-file with windowed fallback; counted transcript named in counted)",
+     "note": "re-read with vad_filter=False after the VAD fault was found in tools/readcheck.py; the VAD-on read stays in this row as the earlier record"
+    }
+   }
   },
   {
    "file": "055013.mp3",
@@ -5240,5 +5318,6 @@
    "recomputed_from_rows": true,
    "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)"
   }
- }
+ },
+ "vad_reread_note": "Rows re-read with vad_filter=False after the VAD fault was found. Each row carries vad_reread[edition] with the new read, its class (repaired / still short / hallucinated / over (repeat) / over+extra) and the count it replaced. Classes are reported as three counts plus over; they are never summed into one number."
 }

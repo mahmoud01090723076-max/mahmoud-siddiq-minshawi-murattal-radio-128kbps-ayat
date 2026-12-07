@@ -1819,14 +1819,15 @@
      "tail_gap": 0.7,
      "dur": 32.505,
      "last_word_end": 31.0,
-     "verdict": "stands",
+     "verdict": "over_count",
      "note": "Stands on the whole-file count: ref 18 tokens, whole-file transcript 16 tokens in both editions, -2. The clearance this row carried rested on a windowed re-read and is withdrawn, because the count behind it came from the windowed pass, which stitches overlapping windows and keeps the repeated run when the re-transcription does not match character for character. The flag stands: the discrepancy is real and unresolved. Audio not re-cut.",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list; no row in these tables reaches the cap - longest stored transcript is 283 chars) + whole-file pass only, no windowed read used for the count",
      "transcript": "whole-file",
      "first_heard": "وكم",
      "first_expected": "وكم",
      "last_heard": "ويرضا",
-     "last_expected": "ويرضي"
+     "last_expected": "ويرضي",
+     "verdict_basis": "VAD-off re-read 24 against 18; the extra six are a repeat the master holds (see vad_reread master_check)"
     },
     "64": {
      "n": 16,
@@ -1836,18 +1837,59 @@
      "tail_gap": -0.3,
      "dur": 32.505,
      "last_word_end": 32.0,
-     "verdict": "stands",
+     "verdict": "over_count",
      "note": "Stands on the whole-file count: ref 18 tokens, whole-file transcript 16 tokens in both editions, -2. The clearance this row carried rested on a windowed re-read and is withdrawn, because the count behind it came from the windowed pass, which stitches overlapping windows and keeps the repeated run when the re-transcription does not match character for character. The flag stands: the discrepancy is real and unresolved. Audio not re-cut.",
      "instrument": "readcheck.py read_file (tools/, old reader: stored text capped at 300 chars, counted from the whole-file token list; no row in these tables reaches the cap - longest stored transcript is 283 chars) + whole-file pass only, no windowed read used for the count",
      "transcript": "whole-file",
      "first_heard": "وكم",
      "first_expected": "وكم",
      "last_heard": "وياربا",
-     "last_expected": "ويرضي"
+     "last_expected": "ويرضي",
+     "verdict_basis": "VAD-off re-read 24 against 18; the extra six are a repeat the master holds (see vad_reread master_check)"
     }
    },
    "part": 60,
-   "master": "11483192"
+   "master": "11483192",
+   "vad_reread": {
+    "128": {
+     "n": 24,
+     "expected": 18,
+     "last_heard": "ويرضي",
+     "first_heard": "وكم",
+     "last_word_end": 31.2,
+     "tail_gap": 0.5,
+     "dur": 32.505,
+     "counted": "whole",
+     "chunked": false,
+     "class": "over+extra",
+     "old_n": 16,
+     "old_verdict": "stands",
+     "vad_filter": false,
+     "cpu_threads": 4,
+     "instrument": "tools/readcheck.py read_file (faster-whisper 1.2.1, ctranslate2 4.9.2, Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, cpu Xeon 6975P-C, cpu_threads=4 pinned, language ar, vad_filter=False whole-file with windowed fallback; counted transcript named in counted)",
+     "note": "re-read with vad_filter=False after the VAD fault was found in tools/readcheck.py; the VAD-on read stays in this row as the earlier record",
+     "master_check": "master 11483192 at 210-260 s holds the run \"الا من بعد ان ياذن الله\" twice, 229.24-235.48 and 237.18-243.22, with 1.7 s of silence between; the delivered file holds the same two runs at 11.78-18.20 and 19.70-25.72. The reciter repeated the phrase and the cut carried it faithfully, so the 24 tokens are the audio and the 18-token ayah is what the text holds once."
+    },
+    "64": {
+     "n": 24,
+     "expected": 18,
+     "last_heard": "ويرضي",
+     "first_heard": "وكم",
+     "last_word_end": 31.72,
+     "tail_gap": -0.02,
+     "dur": 32.505,
+     "counted": "whole",
+     "chunked": false,
+     "class": "over+extra",
+     "old_n": 16,
+     "old_verdict": "stands",
+     "vad_filter": false,
+     "cpu_threads": 4,
+     "instrument": "tools/readcheck.py read_file (faster-whisper 1.2.1, ctranslate2 4.9.2, Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, cpu Xeon 6975P-C, cpu_threads=4 pinned, language ar, vad_filter=False whole-file with windowed fallback; counted transcript named in counted)",
+     "note": "re-read with vad_filter=False after the VAD fault was found in tools/readcheck.py; the VAD-on read stays in this row as the earlier record",
+     "master_check": "master 11483192 at 210-260 s holds the run \"الا من بعد ان ياذن الله\" twice, 229.24-235.48 and 237.18-243.22, with 1.7 s of silence between; the delivered file holds the same two runs at 11.78-18.20 and 19.70-25.72. The reciter repeated the phrase and the cut carried it faithfully, so the 24 tokens are the audio and the 18-token ayah is what the text holds once."
+    }
+   }
   },
   {
    "file": "053027.mp3",
@@ -3701,7 +3743,45 @@
     }
    },
    "part": 60,
-   "master": "11483192"
+   "master": "11483192",
+   "vad_reread": {
+    "128": {
+     "n": 2,
+     "expected": 3,
+     "last_heard": "مغشه",
+     "first_heard": "فغشها",
+     "last_word_end": 4.38,
+     "tail_gap": -0.02,
+     "dur": 4.94,
+     "counted": "whole",
+     "chunked": false,
+     "class": "still short",
+     "old_n": 2,
+     "old_verdict": "cleared",
+     "vad_filter": false,
+     "cpu_threads": 4,
+     "instrument": "tools/readcheck.py read_file (faster-whisper 1.2.1, ctranslate2 4.9.2, Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, cpu Xeon 6975P-C, cpu_threads=4 pinned, language ar, vad_filter=False whole-file with windowed fallback; counted transcript named in counted)",
+     "note": "re-read with vad_filter=False after the VAD fault was found in tools/readcheck.py; the VAD-on read stays in this row as the earlier record"
+    },
+    "64": {
+     "n": 2,
+     "expected": 3,
+     "last_heard": "مغشه",
+     "first_heard": "فغشها",
+     "last_word_end": 4.28,
+     "tail_gap": 0.08,
+     "dur": 4.94,
+     "counted": "whole",
+     "chunked": false,
+     "class": "still short",
+     "old_n": 2,
+     "old_verdict": "cleared",
+     "vad_filter": false,
+     "cpu_threads": 4,
+     "instrument": "tools/readcheck.py read_file (faster-whisper 1.2.1, ctranslate2 4.9.2, Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, cpu Xeon 6975P-C, cpu_threads=4 pinned, language ar, vad_filter=False whole-file with windowed fallback; counted transcript named in counted)",
+     "note": "re-read with vad_filter=False after the VAD fault was found in tools/readcheck.py; the VAD-on read stays in this row as the earlier record"
+    }
+   }
   },
   {
    "file": "053055.mp3",
@@ -4352,5 +4432,53 @@
  "master_refs": {
   "60": "11483192"
  },
- "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured."
+ "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured.",
+ "vad_reread_note": "Rows re-read with vad_filter=False after the VAD fault was found. Each row carries vad_reread[edition] with the new read, its class (repaired / still short / hallucinated / over (repeat) / over+extra) and the count it replaced. Classes are reported as three counts plus over; they are never summed into one number.",
+ "read_by_edition": {
+  "128": {
+   "edition": "128",
+   "files_read": 63,
+   "clean": 56,
+   "flagged": [
+    "053012.mp3",
+    "053026.mp3",
+    "053031.mp3",
+    "053032.mp3",
+    "053038.mp3",
+    "053054.mp3",
+    "053059.mp3"
+   ],
+   "chunked": 0,
+   "method": "whole-file ASR (faster-whisper small) via readcheck.py last-speech-end coverage read, plus strict_edge letter-level read (extra_head, extra_tail, missing_head, missing_tail, tail_gap as separate numbers), plus word count against the ayah's token count (-2 or lower gets a windowed re-read); every file in both editions",
+   "flagged_note": "053026: both editions' whole-file read heard 16 of 18 words, missing لمن يشاء in the middle; windowed re-read in 5 s windows heard لمن يشاء ويرضى, audio complete and boundaries unaffected. 64k also tripped extra_tail 4 on the tail (heard ويرضا/وياربا for ويرضى), recogniser. 053014 first word heard إذا for عند: garbled opening, not a neighbour's word; build edge_bad ayat 053014, 053020, 053054, 053057 read clean (heard text matches the ayah, the build's flag was ASR letter noise at short ayat).",
+   "cleared": 5,
+   "stands": 2,
+   "recomputed_from_rows": true,
+   "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)",
+   "_source": "128k repo"
+  },
+  "64": {
+   "edition": "64",
+   "files_read": 63,
+   "clean": 55,
+   "flagged": [
+    "053012.mp3",
+    "053026.mp3",
+    "053030.mp3",
+    "053031.mp3",
+    "053032.mp3",
+    "053038.mp3",
+    "053054.mp3",
+    "053059.mp3"
+   ],
+   "chunked": 0,
+   "method": "whole-file ASR (faster-whisper small) via readcheck.py last-speech-end coverage read, plus strict_edge letter-level read (extra_head, extra_tail, missing_head, missing_tail, tail_gap as separate numbers), plus word count against the ayah's token count (-2 or lower gets a windowed re-read); every file in both editions",
+   "flagged_note": "053026: both editions' whole-file read heard 16 of 18 words, missing لمن يشاء in the middle; windowed re-read in 5 s windows heard لمن يشاء ويرضى, audio complete and boundaries unaffected. 64k also tripped extra_tail 4 on the tail (heard ويرضا/وياربا for ويرضى), recogniser. 053014 first word heard إذا for عند: garbled opening, not a neighbour's word; build edge_bad ayat 053014, 053020, 053054, 053057 read clean (heard text matches the ayah, the build's flag was ASR letter noise at short ayat).",
+   "cleared": 6,
+   "stands": 2,
+   "recomputed_from_rows": true,
+   "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)",
+   "_source": "128k repo"
+  }
+ }
 }
