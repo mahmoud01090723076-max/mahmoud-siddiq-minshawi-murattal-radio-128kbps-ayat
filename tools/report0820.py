@@ -36,6 +36,14 @@ print('PROVENANCE FIRST: %d of 68 parts carry a master ref in their table (%d ta
 print('with no ref are %s, which have no delivered files at all. The ref is the identifier a part was'
       % sorted(set(e['part'] for e in pmap) - _parts))
 print('cut from; before this backfill 57 parts could not be traced to a master from the tables.')
+try:
+    _fp = json.load(open('tools/master_fingerprint.json'))['masters']
+except Exception:
+    _fp = {}
+_fp_parts = {int(v.get('part')) for v in _fp.values() if v.get('part') is not None}
+print('MASTER FINGERPRINTS: %d of 68 parts have a master ref AND a fingerprint record. The gap of %d'
+      % (len(_parts & _fp_parts), len(_parts - _fp_parts)))
+print('is the work: a part with no fingerprint record is unverified provenance, whatever its table says.')
 print()
 print()
 print('0. ARE THE TWO EDITIONS TWO ENCODES? (tools/edition_indep.py, run over the whole build)')

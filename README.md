@@ -352,3 +352,15 @@ The masters are 48000 Hz from misrquran.gov.eg.
     spelled-out letter sequence is hard to read in any encode, while a loop does not fail identically
     in two, as 013025 shows. This sits with the duration and frame-count rules because all three are
     one error: a comparison whose two sides are not independent, read as corroboration.
+
+67. A master is verified or it is not, and the register says which. Keep two files: a fingerprint
+    register naming every master that has been checked against an external number, and a rejection
+    log recording each master that failed and was re-fetched, with part, ref, byte size, decoded
+    duration, catalogue duration, hash prefix, reason and time. w13's fetch gate on the Mansour side
+    rejects a master within 100 KB of 22,544,384 bytes or within 2 s of 1409.0 s, still runs the
+    catalogue duration check as the general rule so a short master that does not match the known cap
+    is caught, and writes every rejection to the log. On the Minshawi side the masters are already on
+    the workers' boxes, so the check is retrospective - fingerprint what exists - but any re-fetch
+    must go through the same gate or the same fault returns silently. A part whose master has no
+    fingerprint record is unverified provenance and its rows are unverified however clean the table
+    looks: screenable versus measured, one layer down.
