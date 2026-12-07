@@ -1282,3 +1282,15 @@ ayahs means the DP found a local low inside speech and preferred it to the true 
 The score floor cannot catch it, the grid cannot catch it, spangate cannot catch it. Only
 a whole-file read of the assembled surah can. That is the argument for reading every file
 whole rather than sampling, and it belongs beside the shoulder rule.
+
+## "Additive" is technically true and materially misleading
+
+A branch cut before a directory existed looks like a branch adding that directory. wF's
+014-018 diff read `A tools/` fourteen times against today's main - a whole second tools
+tree and five __pycache__ .pyc files - because its base predates tools/ on main. Every
+line was an addition and no reader would guess what that meant.
+
+Same shape as an empty main() that exits 0 and a row that records `read: true`: a true
+statement about the diff that a reader takes to mean something else. When you check a
+branch is additive, check it against the tree you are merging into, not against the base
+it was cut from, and look at what the added paths actually are.
