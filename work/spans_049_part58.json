@@ -191,9 +191,9 @@
    },
    "read": {
     "128": {
-     "n": 23,
+     "n": 27,
      "expected": 22,
-     "diff": 1,
+     "diff": 5,
      "chunked": false,
      "tail_gap": 0.68,
      "first_ok": false,
@@ -208,16 +208,16 @@
      "last_expected": "تشعرون",
      "file_dur": 37.68,
      "last_word_end": 37.0,
-     "instrument": "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file token list joined from the model's own segments - it never reads an archived text field, so no stored-text cap applies",
+     "instrument": "faster-whisper 1.2.1, small, int8, cpu_threads=4, language ar, beam 1, word_timestamps on, vad_filter=False, unpadded: whole-file read 27 in both editions, confirmed by isolated windows 18.6-23.8 and 17.5-24.5 at beam 1 and beam 5 in both editions, and by the envelope (rms per 250 ms) over 12-26 s. Reference tools/text_tokens.json 8a864b98.",
      "transcript": "whole-file",
      "tail_class": "normal",
      "verdict": "cleared",
-     "note": "fused clitic: the file opens يا where the reference token is يايها, which is the +1; both ends match."
+     "note": "The count is 27 in both editions, not 23/24, and the 5-token surplus over the 22-token ayah is the reciter's repeat of ولا تجهر له بالقول plus the fused clitic يا for يايها. The audio carries the clause twice: 12.78-18.12 and again at 19.50-23.60, with about 1.0 s of silence between them (rms 0.000 at 18.5 and 19.0, 0.064-0.079 across 19.5-23.2). A tail-window read from the start of the suspect audio settles whose words they are: an isolated window 18.6-23.8 returns the clause as 4 tokens at 18.60, 19.74, 21.28 and 22.10, in both editions and at beam 1 and beam 5, and the continuation كجهر follows separately at 23.90, so the window is not reading the next words over that stretch. It is not a duplicated stretch of audio either: normalised spectral similarity between the two clause windows is -0.022 against controls of -0.014, -0.006 and +0.005, so the reciter said it twice rather than the cut replaying one stretch. The stored 23/24 came from a whole-file pass that carried nothing between 15.80 and 23.76 - a 10-30 s whole-file read of the same audio reproduces that hole today - so the count under-reported rather than the file carrying a repeat the cut invented. Second row in the tree where a whole-file read under-reported, after 053026. Audio not re-cut: the repeat is the reciter's and the file holds its whole ayah."
     },
     "64": {
-     "n": 24,
+     "n": 27,
      "expected": 22,
-     "diff": 2,
+     "diff": 5,
      "chunked": false,
      "tail_gap": 0.68,
      "first_ok": false,
@@ -232,11 +232,11 @@
      "last_expected": "تشعرون",
      "file_dur": 37.68,
      "last_word_end": 37.0,
-     "instrument": "verify2.py (wD's own reader, faster-whisper small int8); count taken from the whole-file token list joined from the model's own segments - it never reads an archived text field, so no stored-text cap applies",
+     "instrument": "faster-whisper 1.2.1, small, int8, cpu_threads=4, language ar, beam 1, word_timestamps on, vad_filter=False, unpadded: whole-file read 27 in both editions, confirmed by isolated windows 18.6-23.8 and 17.5-24.5 at beam 1 and beam 5 in both editions, and by the envelope (rms per 250 ms) over 12-26 s. Reference tools/text_tokens.json 8a864b98.",
      "transcript": "whole-file",
      "tail_class": "normal",
      "verdict": "cleared",
-     "note": "fused clitic يا/يايها plus بالقول كجهر heard as لك جهر, which is the +2; both ends match."
+     "note": "The count is 27 in both editions, not 23/24, and the 5-token surplus over the 22-token ayah is the reciter's repeat of ولا تجهر له بالقول plus the fused clitic يا for يايها. The audio carries the clause twice: 12.78-18.12 and again at 19.50-23.60, with about 1.0 s of silence between them (rms 0.000 at 18.5 and 19.0, 0.064-0.079 across 19.5-23.2). A tail-window read from the start of the suspect audio settles whose words they are: an isolated window 18.6-23.8 returns the clause as 4 tokens at 18.60, 19.74, 21.28 and 22.10, in both editions and at beam 1 and beam 5, and the continuation كجهر follows separately at 23.90, so the window is not reading the next words over that stretch. It is not a duplicated stretch of audio either: normalised spectral similarity between the two clause windows is -0.022 against controls of -0.014, -0.006 and +0.005, so the reciter said it twice rather than the cut replaying one stretch. The stored 23/24 came from a whole-file pass that carried nothing between 15.80 and 23.76 - a 10-30 s whole-file read of the same audio reproduces that hole today - so the count under-reported rather than the file carrying a repeat the cut invented. Second row in the tree where a whole-file read under-reported, after 053026. Audio not re-cut: the repeat is the reciter's and the file holds its whole ayah."
     }
    }
   },
@@ -1520,5 +1520,8 @@
    "049012.mp3",
    "049013.mp3"
   ]
- }
+ },
+ "reference_file": "tools/text_tokens.json",
+ "reference_sha256": "8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c",
+ "master_repeat_note": "049002 reads 27 tokens, 049006 reads 19 tokens, 049007 reads 36 tokens, 049011 at 128k reads 43 tokens, 049011 at 64k reads 44 tokens: on each of these rows the surplus over the ayah is the reciter repeating a phrase and the cut keeping it, not a reader over-count and not a cut fault. 049002 repeats ولا تجهر له بالقول at 19.50-23.60 with the silence between the two runs measured, 049006 repeats فتبينوا twice, 049007 repeats ولكن الله حبب اليكم الايمان وزينه في قلوبكم twice, 049011 repeats ولا نسا من نسا twice. Any screen that flags these rows as an over-count must carry this sentence with it, or someone will re-cut a file that is correct."
 }
