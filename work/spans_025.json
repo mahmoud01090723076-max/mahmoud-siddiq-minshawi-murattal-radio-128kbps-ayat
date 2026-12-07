@@ -1461,7 +1461,41 @@
       "tail_gap_s": 1.295,
       "method": "energy pass, readcheck.last_speech; the two editions are different encodes of the same audio and measure identically"
      },
-     "count_status": "unavailable - three whole-file passes on identical audio: 29 (128), 33 (64), 29 (128 re-read); two disagree on words"
+     "count_status": "unavailable - three whole-file passes on identical audio: 29 (128), 33 (64), 29 (128 re-read); two disagree on words",
+     "tail_measurement": {
+      "span_s": 11.78,
+      "tail_window_s": [
+       162.22,
+       174.0
+      ],
+      "f0_median_hz": 183.91,
+      "f0_sd_hz": 25.6,
+      "flatness_median": 0.0026,
+      "voiced_frac": 0.769,
+      "control_f0_median_hz": 168.42,
+      "control_f0_sd_hz": 26.92,
+      "control_window_s": [
+       151.22,
+       161.22
+      ],
+      "instrument": "f0 by autocorrelation and spectral flatness per 100 ms frame (50 ms hop) over the tail span, and the same over a same-file speech control; calibrated on synthetic input (pure tone sd 0.00, vibrato 1.13, white noise unvoiced)",
+      "master": "/tmp/minshawi-parts/11483212.mp3"
+     },
+     "tail_correlation": {
+      "peak_cc": 0.072,
+      "matched_at_s": 136.72,
+      "search_window_s": 79.69,
+      "instrument": "normalised cross-correlation of the tail against the part before it (fftconvolve, valid lags, window-energy normalised); calibrated on a sample-exact splice in real audio (1.000 at the pasted offset) against unrelated audio (0.104)",
+      "finding": "no near-exact duplicate"
+     },
+     "tail_transcription": {
+      "text": "التعتهم وآباءهم حتى نسوا الذكر وكانوا قوماً بورا",
+      "tokens": 8,
+      "ayah_token_fraction": 0.62,
+      "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
+     },
+     "tail_direction": "repetition",
+     "tail_direction_note": "repetition: the tail transcribes words the row already covers, its first matched reference token at 16 against the row last stored token at 20, so the read looped over the tail and n counts a repeat"
     },
     "64": {
      "heard_words": 33,
@@ -1491,7 +1525,41 @@
       "tail_gap_s": 1.295,
       "method": "energy pass, readcheck.last_speech; the two editions are different encodes of the same audio and measure identically"
      },
-     "count_status": "unavailable - three whole-file passes on identical audio: 29 (128), 33 (64), 29 (128 re-read); two disagree on words"
+     "count_status": "unavailable - three whole-file passes on identical audio: 29 (128), 33 (64), 29 (128 re-read); two disagree on words",
+     "tail_measurement": {
+      "span_s": 11.78,
+      "tail_window_s": [
+       162.22,
+       174.0
+      ],
+      "f0_median_hz": 183.91,
+      "f0_sd_hz": 25.6,
+      "flatness_median": 0.0026,
+      "voiced_frac": 0.769,
+      "control_f0_median_hz": 168.42,
+      "control_f0_sd_hz": 26.92,
+      "control_window_s": [
+       151.22,
+       161.22
+      ],
+      "instrument": "f0 by autocorrelation and spectral flatness per 100 ms frame (50 ms hop) over the tail span, and the same over a same-file speech control; calibrated on synthetic input (pure tone sd 0.00, vibrato 1.13, white noise unvoiced)",
+      "master": "/tmp/minshawi-parts/11483212.mp3"
+     },
+     "tail_correlation": {
+      "peak_cc": 0.072,
+      "matched_at_s": 136.72,
+      "search_window_s": 79.69,
+      "instrument": "normalised cross-correlation of the tail against the part before it (fftconvolve, valid lags, window-energy normalised); calibrated on a sample-exact splice in real audio (1.000 at the pasted offset) against unrelated audio (0.104)",
+      "finding": "no near-exact duplicate"
+     },
+     "tail_transcription": {
+      "text": "التعتهم وآباءهم حتى نسوا الذكر وكانوا قوماً بورا",
+      "tokens": 8,
+      "ayah_token_fraction": 0.62,
+      "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
+     },
+     "tail_direction": "repetition",
+     "tail_direction_note": "repetition: the tail transcribes words the row already covers, its first matched reference token at 16 against the row last stored token at 20, so the read looped over the tail and n counts a repeat"
     }
    },
    "read_note": "Whole-file read with the repo instrument (tools/readcheck.read_file: last_speech truncation test, 1.5 s tail tolerance, windowed re-read only on a flag), then tools/wordcount.py with --flag -2 against tools/text_tokens.json. 978 files, both editions, zero chunked. read_counts is measurement only; adjudication is recorded separately.",
@@ -1644,7 +1712,41 @@
      "dur_s": 29.935,
      "last_word_end_s": 31.0,
      "tail_class": "last word end past the file end (-2.04 s), overrun",
-     "counted": null
+     "counted": null,
+     "tail_measurement": {
+      "span_s": 2.04,
+      "tail_window_s": [
+       224.89,
+       226.93
+      ],
+      "f0_median_hz": 150.94,
+      "f0_sd_hz": 38.78,
+      "flatness_median": 0.0071,
+      "voiced_frac": 0.513,
+      "control_f0_median_hz": 161.62,
+      "control_f0_sd_hz": 26.98,
+      "control_window_s": [
+       219.89,
+       223.89
+      ],
+      "instrument": "f0 by autocorrelation and spectral flatness per 100 ms frame (50 ms hop) over the tail span, and the same over a same-file speech control; calibrated on synthetic input (pure tone sd 0.00, vibrato 1.13, white noise unvoiced)",
+      "master": "/tmp/minshawi-parts/11483212.mp3"
+     },
+     "tail_correlation": {
+      "peak_cc": 0.188,
+      "matched_at_s": 156.43,
+      "search_window_s": 87.9,
+      "instrument": "normalised cross-correlation of the tail against the part before it (fftconvolve, valid lags, window-energy normalised); calibrated on a sample-exact splice in real audio (1.000 at the pasted offset) against unrelated audio (0.104)",
+      "finding": "no near-exact duplicate"
+     },
+     "tail_transcription": {
+      "text": "مرحباً",
+      "tokens": 1,
+      "ayah_token_fraction": 0.0,
+      "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
+     },
+     "tail_direction": "undetermined",
+     "tail_direction_note": "undetermined: the tail transcription could not be placed against the reference, or the row records no last stored token"
     },
     "64": {
      "heard_words": 29,
