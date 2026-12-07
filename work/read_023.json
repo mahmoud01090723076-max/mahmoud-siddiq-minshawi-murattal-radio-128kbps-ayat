@@ -7,7 +7,10 @@
   "count_diff_low": -1,
   "count_diff_high": 4,
   "rule": "diff (heard minus expected tokens) from -1 to +4 clears on count plus first-and-last-word match; diff of -2 or lower, or +5 or higher, needs a windowed re-read before it can clear",
-  "source": "-1 is the calibrated lower shoulder from the fleet census (nothing fell below -1 in 668 independent reads)"
+  "source": {
+   "count_diff_low": "-1 is calibrated, taken from the fleet census figure given to this cutter (nothing fell below -1 in 668 independent reads; -2 and below re-read as real audio faults). This cutter did not measure it.",
+   "count_diff_high": "+4 is NOT calibrated. The +5 trip is the fleet rule, conservative, not measured here. Evidence in hand is two re-reads only: 023027 (+5) was a real broadcast repeat, not a recogniser loop; 022054 (+18, overrun 21.87 s) was a recogniser loop. No sample of +5 to +9 files was re-read, and the 023 histogram was not used to set the edge."
+  }
  },
  "files": [
   {
