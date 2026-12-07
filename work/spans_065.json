@@ -94,7 +94,9 @@
      "last_expected": "امرا",
      "token_source": "tokens taken from the stored whole-file transcript of this row, not from the reference"
     }
-   }
+   },
+   "part": 64,
+   "master": "11483221"
   },
   {
    "file": "065002.mp3",
@@ -133,7 +135,9 @@
      "last_expected": "مخرجا",
      "token_source": "tokens taken from the stored whole-file transcript of this row, not from the reference"
     }
-   }
+   },
+   "part": 64,
+   "master": "11483221"
   },
   {
    "file": "065003.mp3",
@@ -172,7 +176,9 @@
      "last_expected": "قدرا",
      "token_source": "tokens taken from the stored whole-file transcript of this row, not from the reference"
     }
-   }
+   },
+   "part": 64,
+   "master": "11483221"
   },
   {
    "file": "065004.mp3",
@@ -211,7 +217,9 @@
      "last_expected": "يسرا",
      "token_source": "tokens taken from the stored whole-file transcript of this row, not from the reference"
     }
-   }
+   },
+   "part": 64,
+   "master": "11483221"
   },
   {
    "file": "065005.mp3",
@@ -250,7 +258,9 @@
      "last_expected": "اجرا",
      "token_source": "tokens taken from the stored whole-file transcript of this row, not from the reference"
     }
-   }
+   },
+   "part": 64,
+   "master": "11483221"
   },
   {
    "file": "065006.mp3",
@@ -289,7 +299,9 @@
      "last_expected": "اخري",
      "token_source": "tokens taken from the stored whole-file transcript of this row, not from the reference"
     }
-   }
+   },
+   "part": 64,
+   "master": "11483221"
   },
   {
    "file": "065007.mp3",
@@ -328,7 +340,9 @@
      "last_expected": "يسرا",
      "token_source": "tokens taken from the stored whole-file transcript of this row, not from the reference"
     }
-   }
+   },
+   "part": 64,
+   "master": "11483221"
   },
   {
    "file": "065008.mp3",
@@ -367,7 +381,9 @@
      "last_expected": "نكرا",
      "token_source": "tokens taken from the stored whole-file transcript of this row, not from the reference"
     }
-   }
+   },
+   "part": 64,
+   "master": "11483221"
   },
   {
    "file": "065009.mp3",
@@ -406,7 +422,9 @@
      "last_expected": "خسرا",
      "token_source": "tokens taken from the stored whole-file transcript of this row, not from the reference"
     }
-   }
+   },
+   "part": 64,
+   "master": "11483221"
   },
   {
    "file": "065010.mp3",
@@ -445,7 +463,9 @@
      "last_expected": "ذكرا",
      "token_source": "tokens taken from the stored whole-file transcript of this row, not from the reference"
     }
-   }
+   },
+   "part": 64,
+   "master": "11483221"
   },
   {
    "file": "065011.mp3",
@@ -484,7 +504,9 @@
      "last_expected": "رزقا",
      "token_source": "tokens taken from the stored whole-file transcript of this row, not from the reference"
     }
-   }
+   },
+   "part": 64,
+   "master": "11483221"
   },
   {
    "file": "065012.mp3",
@@ -523,7 +545,9 @@
      "last_expected": "علما",
      "token_source": "tokens taken from the stored whole-file transcript of this row, not from the reference"
     }
-   }
+   },
+   "part": 64,
+   "master": "11483221"
   }
  ],
  "read": {
@@ -538,5 +562,9 @@
   "method": "whole-file ASR via the repo readcheck; coverage judged against the file's last speech end; word count reconciled with tools/wordcount.py against text_tokens.json",
   "wordcount_histogram": "-1:1 +0:8 +1:2 +2:2",
   "count_gate": "flag at diff <= -2; nothing in this surah reaches it"
- }
+ },
+ "master_refs": {
+  "64": "11483221"
+ },
+ "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured."
 }
