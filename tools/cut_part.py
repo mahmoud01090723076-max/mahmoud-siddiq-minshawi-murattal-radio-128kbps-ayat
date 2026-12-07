@@ -15,22 +15,27 @@ starts and nowhere else. The part's opening isti'adha belongs to no file: leadin
 are dropped up to the first block that matches the first segment.
 
 
-THE PART-FINAL TAIL ENDS EARLY, AND THE AFFECTED FILES ARE LEFT AS CUT
-(measured 2026-12-07, not fixed - see the last paragraph for the one-line fix)
+THE PART-FINAL TAIL ENDED EARLY; THAT IS FIXED (2026-12-07), AND THE ROWS CUT BEFORE IT STAY CUT
 
 When the closing formula (sadaqa Allahu al-adhim) is found and dropped, tail is set to the
-midpoint of the quiet run before it, and that is the region end. The last file's end is then
-recomputed near the end of main() from the gap (last content block's end, t1) and takes THAT
-gap's midpoint. t1 is already the pause's midpoint, so the second midpoint lands a quarter of
-the pause after the last word instead of half of it. The shortfall is pause/4, which is why it
-is a band and not a constant: the pauses in these rows run 1.47-1.92 s and the deltas 0.367-0.48.
+midpoint of the quiet run before it, and that is the region end. The last file's end was then
+recomputed from the gap (last content block's end, t1) and took THAT gap's midpoint. t1 was
+already the pause's midpoint, so the second midpoint landed a quarter of the pause after the
+last word instead of half of it: the shortfall is pause/4, which is why it is a band and not a
+constant.
 
-Eight part-final rows, measured against the quiet-run midpoint (10 ms envelope, -45 dB, pause
-edges from segblocks at the 0.45 s grid; the same instrument the cut uses):
+The fix is the line this docstring used to describe: when the closing line has been dropped,
+the last boundary is t1 itself. The recomputation stays for the case it was written for, a
+part that ends in trailing silence with no closing line, where (last block end, part end) is
+the pause and its midpoint is the right answer.
+
+Nine rows measured against the quiet-run midpoint (10 ms envelope, -45 dB, pause edges from
+segblocks at the 0.45 s grid; the same instrument the cut uses):
 
   file       part  master     pause  pause/4  file ends  rule midpoint  delta
   012111      27  11483172    1.57   0.393    1722.715   1723.110      -0.395
   035045      49  11483200    1.92   0.480    1765.375   1765.840      -0.465
+  049018      58  11483201    1.18   0.295    1745.355   1745.670      -0.315
   052049      59  11483181    1.72   0.430    1677.130   1677.570      -0.440
   064018      63  11483170    1.71   0.428    1698.530   1698.965      -0.435
   068052      64  11483221    1.47   0.368    1739.835   1740.215      -0.380
@@ -38,28 +43,28 @@ edges from segblocks at the 0.45 s grid; the same instrument the cut uses):
   088026      67  11483198    0.86   0.215    1736.520   1736.520       0.000
   114006      68  11483208    0.37   0.093    1688.413   1688.218      +0.195
 
-Seven of the eight are short by 0.375-0.480 s. Part 67 landed exactly on the midpoint, and
-part 68 is 114:6, the one ayah whose file keeps the closing formula, so its tail is a
-different case. Where both numbers were measured the delta agrees with pause/4 to within
-0.015 s, which is what identifies the mechanism as the second midpoint rather than a fixed
-offset or a bad read. A ninth row, my own full-part cut of part 28's 014012, ends at 1753.425
-against a midpoint of 1753.800, delta -0.375 on a 1.51 s pause; it is not in the tree and
-carries no row note.
+Seven of the eight rows cut before the fix are short by 0.375-0.480 s, and where both numbers
+were measured the delta agrees with pause/4 to within 0.015 s. That agreement is what named the
+mechanism as the second midpoint rather than a fixed offset or a bad read. Part 67 landed
+exactly on the midpoint, and part 68 is 114:6, the one ayah whose file keeps the closing
+formula, so its tail is a different case. 049018 is the ninth row and the only one found by the
+surah-final study rather than by its own part cut: a 1.18 s pause, midpoint 1745.670, old end
+1745.355. It was re-cut after this fix and now ends on the midpoint.
 
-WHAT IT COSTS: nothing audible. Every affected file ends after its own last word, and the next
-part's file opens on its own first word, so no recitation is missing, duplicated or clipped;
-the difference is 0.4 s less trailing silence than the boundary rule intends. The 16 mid-part
-surah-final rows measured within 0.085 s of their midpoint (13 within 0.02), so the fault is
-this path and not the boundary rule, and it cannot be seen by a read: the file still contains
-its whole ayah.
+WHY THE EIGHT STAY CUT: the class is known and named here, and the cost is 0.4 s less trailing
+silence on a file that still holds its whole ayah. Replacing delivered audio for a difference
+nobody can hear is not worth touching a file the reads have cleared. The standing decision is
+to leave rows cut before the fix as cut and record them in this table; a later re-cut of those
+parts is a choice, not a debt.
 
-NOT FIXED, BY DECISION. Re-cutting these files while the tail path still does this repairs the
-output faster than the tool, and the next part cut reproduces it; the affected parts get
-re-cut once, after the fix, if the 0.4 s of trailing silence is ever worth it. The fix is one
-line: when the closing line has been dropped, append t1 instead of recomputing a midpoint
-inside (blks[-1][1], t1), because t1 is already the rule's midpoint. The slice path
-(--surahs, tail_allowed) takes the true pause and is already centred: wF's part-28 slice
-014012 ends at 1753.800, delta 0.000 against the same midpoint.
+The argument rests on a calibrated instrument, not on a plausible number: eight interior joins
+in these masters reproduce their stored midpoint within 0.020 s, seven of eight within 0.015,
+so a 0.315 s shortfall is fifteen times the measurement's own noise. The eleven mid-part
+surah-final rows in 038-049 land within 0.015 s of their midpoint, so the fault was this path
+and not the boundary rule, and no read could see it: the file still contained its whole ayah.
+
+The slice path (--surahs, tail_allowed) takes the true pause and was already centred: wF's
+part-28 slice 014012 ends at 1753.800, delta 0.000 against the same midpoint.
 """
 import json, os, sys, argparse, subprocess
 
@@ -444,6 +449,7 @@ def main():
     # before it. Two tests, letters or position, because the transcription of it is not
     # reliable ("فدق الله العظيم" matched nothing and every part would ship the phrase).
     tail = t1
+    closing_dropped = False
     nblk = len(blks)
     if nblk > 1:
         dur_last = blks[-1][1] - blks[-1][0]
@@ -454,6 +460,7 @@ def main():
             pr = joincut.pick(a.part, (g[0] + g[1]) / 2, gap=g)
             if pr:
                 tail = pr['mid']
+                closing_dropped = True
                 nblk -= 1
                 print('  closing line dropped (letters %.2f), region ends %.3f'
                       % (close_f1(toks[-1]), tail))
@@ -873,6 +880,11 @@ def main():
             bounds.append(pr['mid'] if pr else t1)
         else:
             bounds.append(t1)
+    elif closing_dropped:
+        # t1 is already the midpoint of the pause before the closing line. Recomputed as the
+        # midpoint of (last content end, t1) it lands a quarter of the pause after the last
+        # word: measured on eight part-final rows, 0.368-0.480 s short on 1.47-1.92 s pauses.
+        bounds.append(t1)
     elif blks[-1][1] < t1 - 0.3:
         g = (blks[-1][1], t1)
         pr = joincut.pick(a.part, (g[0] + g[1]) / 2, gap=g)
