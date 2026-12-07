@@ -10,9 +10,23 @@ Two changes over ladder.rung applied token by token:
 """
 import json, sys
 sys.path.insert(0, '/tmp/vo')
-from ladder import rung, N
+from ladder import rung, N, _light
+
+def _same(a, b):
+    return _light([a]) == _light([b])
 
 RUN = 4
+# A muqatta'at opening is read aloud as the names of its letters: حم is heard حاميم, يس is heard ياسين.
+# The reference word is the letters, the audio is their names, and no rung of the ladder can see that.
+LETTER_NAME = {'ا': 'الف', 'ح': 'حا', 'ر': 'را', 'س': 'سين', 'ص': 'صاد', 'ط': 'طا', 'ع': 'عين',
+               'ق': 'قاف', 'ك': 'كاف', 'ل': 'لام', 'م': 'ميم', 'ن': 'نون', 'ه': 'ها', 'ي': 'يا'}
+
+def letters(exp):
+    """The letter names of a muqatta'at word, joined; None if the word is not one."""
+    e = ' '.join(N(exp)).replace(' ', '')
+    if not e or len(e) > 5 or any(c not in LETTER_NAME for c in e):
+        return None
+    return ''.join(LETTER_NAME[c] for c in e)
 SEAT = {'\u0626': '\u064A', '\u0624': '\u0648'}
 
 def fold(tok):
@@ -33,6 +47,10 @@ def best_run(tokens, exp, anchored='start'):
                 continue
             cand = ' '.join(tokens[i:i + n])
             r, name = rung([cand], exp)
+            if r is None:
+                ln = letters(exp)
+                if ln and _same(cand, ln):
+                    r, name = 1, 'letter-names'
             if r is None:
                 continue
             # best rung wins; on a tie the shortest run wins, so a single exact token is never

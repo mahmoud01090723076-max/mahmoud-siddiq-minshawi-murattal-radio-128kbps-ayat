@@ -29,7 +29,9 @@ def grade(rec, end):
     r, name, cand = best_run(t, exp, 'start' if end == 'first' else 'end')
     return r, name, cand
 
-def block(rec, hw=None):
+TAILWIN = {}
+
+def block(rec, hw=None, tw=None):
     rf, gf, cf = grade(rec, 'first')
     rl, gl, cl = grade(rec, 'last')
     pass_both = bool(rf) and bool(rl)
@@ -37,6 +39,7 @@ def block(rec, hw=None):
     diff = n - exp
     fh, fe = ' '.join(N(rec['first_heard'])), ' '.join(N(rec['expected_first']))
     lh, le = ' '.join(N(rec['last_heard'])), ' '.join(N(rec['expected_last']))
+    tail4 = rec.get('tail_tokens') or toks(rec.get('heard_text') or '')[-4:]
     if cf: fh = fold(cf)
     if cl: lh = fold(cl)
     if pass_both and diff == 0 and gf == 'exact' and gl == 'exact':
@@ -50,12 +53,31 @@ def block(rec, hw=None):
         note = ('whole-file: both edge words are the ayah\'s own as heard - first %r against %r (%s), '
                 'last %r against %r (%s); n %d of %d, transcript ends %.2f of a %.2f s file'
                 % (fh, fe, gf, lh, le, gl, n, exp, rec['transcript_end'], rec['duration']))
-    elif rl is None and any(' '.join(N(w)) == le for w in (rec.get('tail_tokens') or [])):
+    elif rl is None and any(' '.join(N(w)) == le for w in tail4):
         verdict = 'unexamined'
         note = ('tail screen only: the ayah\'s last word %r is among the last four heard tokens and %r follows '
                 'it, so the surplus is the reader\'s or the reciter\'s and a window read from the start of that '
                 'audio is needed to name it (rule 149). No window read yet: unexamined, not failed, not cut.'
                 % (le, lh))
+    elif rl is None and tw and tw.get('recovers') and rf is not None:
+        verdict = 'cleared'
+        note = ('cleared on the last edge with the tail window as its evidence: the whole-file read heard %r '
+                'against the ayah\'s own last word %r (%s) and stopped short of the end, and a %.1f s window '
+                'from %.2f s to the end of the %.2f s file renders %r, whose last word is that word on rung %s. '
+                'The audio carries the ending and the whole-file read lost it; first heard %r against %r (%s); '
+                'n %d of %d. Read fault, not a cut, and no re-cut.'
+                % (lh, le, gl, tw.get('window_len') or 0.0, tw.get('window_s') or 0.0, tw.get('duration') or 0.0,
+                   tw.get('text') or '', tw.get('rung'), fh, fe, gf, n, exp))
+    elif rl is None:
+        verdict = 'unexamined'
+        note = ('tail screen only: last heard %r against %r (%s) and the ayah\'s last word is not among the '
+                'last four heard tokens, so the end of the file is not accounted for; a tail miss is a screen, '
+                'not a verdict (rule 149), and it stays unexamined even where the first edge also fails'
+                % (lh, le, gl))
+        if hw:
+            note += (' - the head window on its own renders %r (%s), which speaks to the first edge and not to '
+                     'the tail' % (hw.get('win_text') or '', hw.get('win_rung') or 'below-threshold'))
+        note += '. n %d of %d, transcript ends %.2f of a %.2f s file' % (n, exp, rec['transcript_end'], rec['duration'])
     elif rf is None:
         verdict = 'cleared'
         if hw and hw.get('win_ok'):
@@ -89,6 +111,10 @@ def block(rec, hw=None):
             'tail_gap': round(rec['duration'] - rec['transcript_end'], 2), 'verdict': verdict, 'note': note,
             'instrument': INSTR, 'transcript': 'whole-file', 'edge_pass': pass_both,
             'edge_grade': {'first': gf, 'last': gl}}
+    if tw:
+        out['tail_window'] = {'window_s': tw.get('window_s'), 'window_len': tw.get('window_len'),
+                              'text': tw.get('text'), 'rung': tw.get('rung'),
+                              'recovers': bool(tw.get('recovers'))}
     if hw:
         wt = toks(hw.get('win_text') or '')
         e0 = rec['expected_first'][0] if rec['expected_first'] else ''
@@ -101,8 +127,9 @@ def block(rec, hw=None):
 def main():
     tabs = sys.argv[1:]
     outs = {ed: json.load(open('/tmp/vo/out_%s.json' % ed)) for ed in ('128', '64')}
-    global HEADWIN
+    global HEADWIN, TAILWIN
     HEADWIN = json.load(open('/tmp/vo/headwin_analysis.json')) if os.path.exists('/tmp/vo/headwin_analysis.json') else {}
+    TAILWIN = json.load(open('/tmp/vo/tailwin_analysis.json')) if os.path.exists('/tmp/vo/tailwin_analysis.json') else {}
     for repo in ('/tmp/out128', '/tmp/r64'):
         for t in tabs:
             p = os.path.join(repo, 'work/spans_%s.json' % t)
@@ -113,7 +140,8 @@ def main():
                     rec = outs[ed].get('%s|%s' % (ed, r['file']))
                     if not rec: continue
                     hw = HEADWIN.get('%s|%s' % (ed, r['file']))
-                    r.setdefault('read_counts', {})[ed] = block(rec, hw)
+                    tw = TAILWIN.get('%s|%s' % (ed, r['file']))
+                    r.setdefault('read_counts', {})[ed] = block(rec, hw, tw)
                     filled += 1
             json.dump(d, open(p, 'w'), indent=1, ensure_ascii=False)
             open(p, 'a').write('\n')

@@ -117,3 +117,24 @@ from containment to light-normaliser because اف من is the split of افمن;
 from below every rung to skeleton; 039048 at both editions moves from edit-distance to skeleton on
 يستهزيون against يستهزون. The form is a strict relaxation - every token-level match is still a run of
 length one, and the seat fold is applied to both sides - so it can promote a rung and cannot demote one.
+
+## Rule 152: a muqatta'at opening is read as the names of its letters
+040001 is ayah 1 of surah 40: حم. The reciter reads it aloud as the letter names, حا ميم, and the
+recogniser writes that as one token, حاميم. No rung of the ladder reaches that - حاميم does not start
+with حم once the alef is in the way, and the skeletons حمم and حم differ - so the row read as below
+every rung on both edges while being exactly the ayah. The rule: expand a reference word that is made
+only of muqatta'at letters into its letter names and grade the heard run against that expansion at rung
+1, named letter-names so a reader sees which rung carried it. 040001 clears on it in both editions.
+
+## The tail window (the mirror of the head window, and it was needed on the first table)
+040061 at 64k: the whole-file read transcribed the first half of the ayah and then emitted one junk
+token, 10 of 20 words with the transcript ending at 32.0 s of a 31.06 s file. The audio is intact - mean
+level -28.4 dB in the first ten seconds, -28.4 in the second, -30.7 in the last, both editions, and
+31.055 s in both. A window read from 16.06 s to the end renders the ending and lands on the ayah's last
+word يشكرون at the exact rung. So the row is cleared on a named tail-window measurement, not left
+unexamined and not called a defect.
+
+Settings: 15 s before the end first, 25 s only if the 15 s window does not carry the word, VAD off,
+condition_on_previous_text=False. It is applied only to a row whose last edge is below every rung - a
+window on a passing rung proves nothing the whole-file read did not already say. A tail miss with no
+window stays unexamined (rule 149), and the note says so.
