@@ -876,4 +876,6 @@ Read this before writing a table.
     The same screen showed both directions of the vad question in one table: vad off dropped a
     13-token middle of 006052 and a 10-token middle of 006108 [128], and vad on recovered both, so
     neither setting dominates and the coverage score - the tokens of the ayah the transcript
-    accounts for - is the instrument in both directions. "Vad off is safe" is now known to be false.
+    accounts for - is the instrument in both directions. The score is the instrument and the setting
+    is not: read that pair as "score both ways", never as "use vad on". "Vad off is safe" is now
+    known to be false, and so is any rule that names a setting instead of a score.
