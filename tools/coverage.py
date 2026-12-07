@@ -2751,6 +2751,8 @@ CODES = {
     36: 'condition_on_previous_text is not recorded, or differs between call sites',
     37: 'a cleared row-edition cites neither a number nor an owner message id, so the clearance is an '
         'assertion; boilerplate notes reused across rows are reported as a group',
+    40: 'a row-edition whose read method is recorded as unknown, so the count it carries has no provenance; '
+        'none of these carry a positive verdict, which makes this a could-not-check class and not a fault list',
 }
 
 def _code_class(c):
@@ -2758,7 +2760,7 @@ def _code_class(c):
         return 'HARD'
     if c in [32]:
         return 'CANDIDATE'
-    if c in [25, 26, 27, 31, 36]:
+    if c in [25, 26, 27, 31, 36, 40]:
         return 'COULD-NOT-CHECK'
     return 'NOTE'
 
