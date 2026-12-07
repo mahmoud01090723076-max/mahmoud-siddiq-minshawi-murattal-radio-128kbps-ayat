@@ -660,14 +660,25 @@
      "chunked": false,
      "tail_gap": 0.14,
      "verdict": "stands",
-     "note": "والو استقموا heard as وأن + لو + استقاموا; لاسقينهم heard as لأسقيناهم; extra أن | discriminator: an inserted word with no matching reference word, so this is not a split and the row stands unresolved",
+     "note": "والو استقموا heard as وأن + لو + استقاموا; لاسقينهم heard as لأسقيناهم; extra أن | discriminator: an inserted word with no matching reference word, so this is not a split and the row stands unresolved | stands: a 1-window read (14 s windows, 0.4 s overlap) of the same file gives 9 words against 7 tokens (diff +2), first وان last غدقا - the flag survives the windowed pass",
      "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
      "transcript": "whole-file",
      "first_heard": "وأن",
      "first_expected": "والو",
      "last_heard": "غدقا",
      "last_expected": "غدقا",
-     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference",
+     "windowed_probe": {
+      "windows": 1,
+      "heard_words": 9,
+      "expected_tokens": 7,
+      "diff": 2,
+      "first_heard": "وان",
+      "last_heard": "غدقا",
+      "transcript": "windowed-stitch",
+      "window_s": 14.0,
+      "overlap_s": 0.4
+     }
     }
    }
   },

@@ -1263,15 +1263,26 @@
      "diff": 10,
      "chunked": false,
      "tail_gap": 0.24,
-     "verdict": "unsettled",
-     "note": "whole-file count 67 against 57 expected (+10): the transcript repeats ليستيقنا الذين أوتوا الكتاب and ولا يرتاب الذين أوتوا الكتاب والمؤمنون twice each. A windowed probe of the same file ran 0-96 s in ayah order with no repeat, and the envelope has speech throughout with a longest quiet run of 2.92 s, so the duplication is the transcript, not the audio. The counted transcript for this row still needs a re-read under the fixed reader.",
+     "verdict": "stands",
+     "note": "whole-file count 67 against 57 expected (+10): the transcript repeats ليستيقنا الذين أوتوا الكتاب and ولا يرتاب الذين أوتوا الكتاب والمؤمنون twice each. A windowed probe of the same file ran 0-96 s in ayah order with no repeat, and the envelope has speech throughout with a longest quiet run of 2.92 s, so the duplication is the transcript, not the audio. The counted transcript for this row still needs a re-read under the fixed reader. | stands: a 8-window read (14 s windows, 0.4 s overlap) of the same file gives 70 words against 57 tokens (diff +13), first وما last للبشر - the flag survives the windowed pass",
      "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
      "transcript": "whole-file",
      "first_heard": "وما",
      "first_expected": "وما",
      "last_heard": "للبشر",
      "last_expected": "للبشر",
-     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference",
+     "windowed_probe": {
+      "windows": 8,
+      "heard_words": 70,
+      "expected_tokens": 57,
+      "diff": 13,
+      "first_heard": "وما",
+      "last_heard": "للبشر",
+      "transcript": "windowed-stitch",
+      "window_s": 14.0,
+      "overlap_s": 0.4
+     }
     }
    }
   },
