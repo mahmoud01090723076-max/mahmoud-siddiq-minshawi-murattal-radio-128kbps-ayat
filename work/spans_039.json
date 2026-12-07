@@ -364,7 +364,7 @@
      "instrument": "tools/readcheck.py read_file (repo reader; faster-whisper 1.2.1, ctranslate2 4.9.2, model Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, language ar); whole-file pass",
      "transcript": "whole-file pass",
      "verdict": "cleared",
-     "note": "named pair: word 1 heard 'ألال' against reference 'الا'; last word 'كفار' against reference 'كفار' superseded by the 22-row exit-20 re-read (tools/readcheck.py, whole-file pass): heard_words and diff above are that read and the heard token list is stored beside them; any count in this note predates it.",
+     "note": "named pair: word 1 heard 'ألال' against reference 'الا'; last word 'كفار' against reference 'كفار' superseded by the 22-row exit-20 re-read (tools/readcheck.py, whole-file pass): heard_words and diff above are that read and the heard token list is stored beside them; any count in this note predates it. READ-COVERED: the count is short of the ayah but the audio is read - find_holes over the whole-file read found 0 holes in 4 segments of 2 s or more (the file has 9 segments, longest 14.17 s) and reread_gaps.gaps() also returns 0. The deficit is tokenisation, not missing audio, so no windowed count is recorded.",
      "dur": 40.665,
      "tokens": [
       "الال",
@@ -400,7 +400,13 @@
      ],
      "tokens_dropped": 0,
      "counted": "whole",
-     "instrument_previous": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list"
+     "instrument_previous": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
+     "disposition": "READ-COVERED",
+     "disposition_evidence": "READ-COVERED: the count is short of the ayah but the audio is read - find_holes over the whole-file read found 0 holes in 4 segments of 2 s or more (the file has 9 segments, longest 14.17 s) and reread_gaps.gaps() also returns 0. The deficit is tokenisation, not missing audio, so no windowed count is recorded.",
+     "read_branch": {
+      "branch": "wB-reads-spans_039",
+      "cut_from_main": "499b7884"
+     }
     },
     "64": {
      "heard_words": 30,
