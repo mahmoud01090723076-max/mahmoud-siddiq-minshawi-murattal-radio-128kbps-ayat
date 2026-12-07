@@ -698,3 +698,14 @@ Read this before writing a table.
     is not a gate and its lines do not count. With --other it prints the closed count for both clones at
     the sha each is standing on, the tables that differ byte for byte, and exits 6 or 11 rather than
     reporting agreement it did not check.
+
+99. A check measures its own rule, not the tree. When a check and a tree disagree, the check's age is as
+    likely to be the cause as the tree's fault: the pre-clean-only header check reported 65 disagreements
+    against a tree whose every header is now reproducible from its rows, because it compared stored clean
+    against clean verdicts alone while ten headers fold cleared into clean and several record files_read as
+    the block's row count rather than the count of rows carrying a verdict. Before a red is believed, run the
+    check's rule over the rows by hand; before a green is believed, confirm the check reads the fields the
+    tree actually uses. The same fault wore three faces tonight: a clone whose fetch refspec never moved
+    origin/main, so every "against origin/main" line measured a ref that was not the tip; a reader that
+    looked for one read key in tables that carry the other; and a table whose union_conflicts label named
+    the other clone, which made two byte-identical tables impossible by construction.
