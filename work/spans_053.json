@@ -31,24 +31,32 @@
  "read_128": {
   "edition": "128",
   "files_read": 63,
-  "clean": 62,
+  "clean": 56,
   "flagged": [
    "053026.mp3"
   ],
   "chunked": 0,
   "method": "whole-file ASR (faster-whisper small) via readcheck.py last-speech-end coverage read, plus strict_edge letter-level read (extra_head, extra_tail, missing_head, missing_tail, tail_gap as separate numbers), plus word count against the ayah's token count (-2 or lower gets a windowed re-read); every file in both editions",
-  "flagged_note": "053026: both editions' whole-file read heard 16 of 18 words, missing لمن يشاء in the middle; windowed re-read in 5 s windows heard لمن يشاء ويرضى, audio complete and boundaries unaffected. 64k also tripped extra_tail 4 on the tail (heard ويرضا/وياربا for ويرضى), recogniser. 053014 first word heard إذا for عند: garbled opening, not a neighbour's word; build edge_bad ayat 053014, 053020, 053054, 053057 read clean (heard text matches the ayah, the build's flag was ASR letter noise at short ayat)."
+  "flagged_note": "053026: both editions' whole-file read heard 16 of 18 words, missing لمن يشاء in the middle; windowed re-read in 5 s windows heard لمن يشاء ويرضى, audio complete and boundaries unaffected. 64k also tripped extra_tail 4 on the tail (heard ويرضا/وياربا for ويرضى), recogniser. 053014 first word heard إذا for عند: garbled opening, not a neighbour's word; build edge_bad ayat 053014, 053020, 053054, 053057 read clean (heard text matches the ayah, the build's flag was ASR letter noise at short ayat).",
+  "cleared": 5,
+  "stands": 2,
+  "recomputed_from_rows": true,
+  "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)"
  },
  "read_64": {
   "edition": "64",
   "files_read": 63,
-  "clean": 62,
+  "clean": 55,
   "flagged": [
    "053026.mp3"
   ],
   "chunked": 0,
   "method": "whole-file ASR (faster-whisper small) via readcheck.py last-speech-end coverage read, plus strict_edge letter-level read (extra_head, extra_tail, missing_head, missing_tail, tail_gap as separate numbers), plus word count against the ayah's token count (-2 or lower gets a windowed re-read); every file in both editions",
-  "flagged_note": "053026: both editions' whole-file read heard 16 of 18 words, missing لمن يشاء in the middle; windowed re-read in 5 s windows heard لمن يشاء ويرضى, audio complete and boundaries unaffected. 64k also tripped extra_tail 4 on the tail (heard ويرضا/وياربا for ويرضى), recogniser. 053014 first word heard إذا for عند: garbled opening, not a neighbour's word; build edge_bad ayat 053014, 053020, 053054, 053057 read clean (heard text matches the ayah, the build's flag was ASR letter noise at short ayat)."
+  "flagged_note": "053026: both editions' whole-file read heard 16 of 18 words, missing لمن يشاء in the middle; windowed re-read in 5 s windows heard لمن يشاء ويرضى, audio complete and boundaries unaffected. 64k also tripped extra_tail 4 on the tail (heard ويرضا/وياربا for ويرضى), recogniser. 053014 first word heard إذا for عند: garbled opening, not a neighbour's word; build edge_bad ayat 053014, 053020, 053054, 053057 read clean (heard text matches the ayah, the build's flag was ASR letter noise at short ayat).",
+  "cleared": 6,
+  "stands": 2,
+  "recomputed_from_rows": true,
+  "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)"
  },
  "read_editions": {
   "128": 63,
