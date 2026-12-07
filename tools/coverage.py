@@ -1653,16 +1653,22 @@ def gate(repo):
         # A 128k row that is short beside a 64k row that is not is a master-edition deficit and it counts.
         # A short row whose twin is unchecked stays counted, because a 64k row cannot be closed by parity
         # alone while the 128k row beside it is unchecked.
-        _cls_members, _cls_n = set(), 0
-        _cls_path = os.path.join(repo, 'work', 'repeated_block_class.json')
-        if os.path.exists(_cls_path):
+        _cls_members, _cls_by_name = set(), {}
+        for _cls_file, _cls_label in (('repeated_block_class.json', 'repeated-block'),
+                                      ('read_covered_window_class.json', 'read-covered-window')):
+            _cls_path = os.path.join(repo, 'work', _cls_file)
+            if not os.path.exists(_cls_path):
+                continue
             try:
                 _cdoc = json.load(open(_cls_path))
+                _names = set()
                 for _m in (_cdoc.get('members') or []):
-                    _cls_members.add((_m.get('table'), _m.get('file')))
-                _cls_n = len(_cls_members)
+                    _key = (_m.get('table'), _m.get('file'))
+                    _cls_members.add(_key)
+                    _names.add(_key)
+                _cls_by_name[_cls_label] = sorted(_names)
             except Exception as _e:
-                print('GATE note exit 20: repeated-block class file unreadable (%s)' % _e)
+                print('GATE note exit 20: %s class file unreadable (%s)' % (_cls_label, _e))
         _excluded = [x for x in short if (x[0], x[1]) in _cls_members]
         short = [x for x in short if (x[0], x[1]) not in _cls_members]
         noted = [x for x in noted if (x[0], x[1]) not in _cls_members]
@@ -1754,9 +1760,10 @@ def gate(repo):
                  sum(1 for x in _units if x['unit'] == 'pair'),
                  sum(1 for x in _units if x['unit'] == 'master'),
                  len(_notes), len(_open)))
-        print('GATE exit 20 repeated-block class: %d member(s) excluded from the count-against-reference '
-              'screen by class, not by exception list (%s)'
-              % (_cls_n, ', '.join('%s %s' % (m[0], m[1]) for m in sorted(_cls_members)[:6]) or 'none'))
+        for _cls_label, _names in sorted(_cls_by_name.items()):
+            print('GATE exit 20 %s class: %d member(s) excluded from the count-against-reference screen by '
+                  'class, not by exception list (%s)'
+                  % (_cls_label, len(_names), ', '.join('%s %s' % (m[0], m[1]) for m in _names[:6]) or 'none'))
         for x in _units:
             print('   %-24s %s short in %s, twin 128 %s / 64 %s' % (x['table'], x['file'],
                   '+'.join(x['editions_short']), x['state_128'], x['state_64']))
