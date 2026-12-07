@@ -2388,7 +2388,7 @@
   "128": {
    "edition": "128",
    "files_read": 41,
-   "clean": 37,
+   "clean": 35,
    "flagged": [
     "075003.mp3",
     "075004.mp3",
@@ -2399,7 +2399,10 @@
    "method": "whole-file ASR via the repo readcheck; coverage judged against the file's last speech end; word count reconciled with tools/wordcount.py against text_tokens.json",
    "wordcount_histogram": "-1:2 +0:35 +1:3 +2:1",
    "count_gate": "flag at diff <= -2; nothing in this surah reaches it",
-   "_source": "128k repo"
+   "_source": "128k repo",
+   "cleared": 6,
+   "recomputed_from_rows": true,
+   "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)"
   },
   "64": {
    "edition": "64",
