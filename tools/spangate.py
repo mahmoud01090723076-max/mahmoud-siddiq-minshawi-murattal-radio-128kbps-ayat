@@ -948,10 +948,46 @@ def main():
     if prov_required and n_prov:
         print('FAIL: %d row(s) carry a count with no named instrument or transcript' % n_prov)
         return 2
+    nr = noreader_rows(paths) if '--require-evidence' in sys.argv else []
+    if nr:
+        print('FAIL: %d row(s) carry a count and a positive verdict with no reader behind it:' % len(nr))
+        for t, f, ed, v, tr in nr[:20]:
+            print('   %s %s [%s] verdict %s, evidence string %r' % (t, f, ed, v, tr))
+        return 2
     if require and noread:
         print('FAIL: %d file(s) carry no usable per-row read record, and --require-reads was given' % noread)
         return 2
     return 1 if (files_shape or files_judge or files_both) else 0
+
+
+# ---------------------------------------------------------------- evidence that is not evidence
+# A row can carry a count and a positive verdict while the instrument that produced it
+# never stored what it heard. That is worse than a tokenless row: a verdict looks like
+# work that was done. It fails as its own class and cannot be satisfied by adding a token.
+NOREADER = re.compile(r'duration[- ]comparison|names no reader|no reader|unknown reader|not stored', re.I)
+
+
+def noreader_rows(paths):
+    bad = []
+    for path in paths:
+        try:
+            doc = json.load(open(path))
+        except Exception:
+            continue
+        for fname, ed, b in rows_of(doc):
+            if not isinstance(b, dict):
+                continue
+            b = _norm_first_tokens(b)
+            has_count = b.get('n') is not None or b.get('expected') is not None
+            verdict = str(b.get('verdict') or '')
+            tr = ' '.join(str(b.get(k) or '') for k in ('transcript', 'instrument', 'note'))
+            positive = verdict in ('clean', 'cleared', 'stands')
+            names_nothing = (not str(b.get('instrument') or '').strip()
+                             or str(b.get('instrument') or '').strip().lower() in ('unknown', 'none')
+                             or bool(NOREADER.search(tr)))
+            if has_count and positive and names_nothing:
+                bad.append((os.path.basename(path), str(fname), ed, verdict, tr.strip()[:90]))
+    return bad
 
 
 # ---------------------------------------------------------------- read-block shape
