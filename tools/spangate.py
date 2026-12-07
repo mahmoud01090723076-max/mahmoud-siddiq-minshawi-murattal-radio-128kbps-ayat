@@ -471,36 +471,59 @@ def _other_edition(path):
     return None
 
 
-def editions_mode(repo, other, pattern='work/spans_*.json'):
+def editions_mode(paths, repo, other, pattern='work/spans_*.json'):
     """Compare the two editions' tables on the facts that must match.
 
-    One argument is enough: standing in either checkout, --repo . finds the other edition
-    from the directory name, and --repo work/spans_012.json compares just that table.
+    Usage, in order of preference:
+      --editions A.json B.json          two explicit table paths, compared by basename
+      --editions A.json --other B.json  the same thing with the flag spelled out
+      --editions --repo .               every table in a checkout against the sibling
+                                        checkout of the other edition (directory names
+                                        ...-128kbps-ayat / ...-64kbps-ayat)
+
+    A missing counterpart is an ERROR, never a structural difference. A comparison against
+    nothing used to print "1 table(s) compared, 1 with a structural difference", which is a
+    real-looking answer about the wrong input and is worse than a refusal.
     """
-    if not other:
-        other = _other_edition(repo)
-        if not other:
-            print('FAIL: cannot tell which edition this is from the path %r.' % repo)
-            print('      run it from a checkout whose directory is named ...-128kbps-ayat or ...-64kbps-ayat,')
-            print('      or pass --other PATH. Example: python3 tools/spangate.py --editions --repo .')
-            return 3
-    if repo.endswith('.json'):
-        tables = [repo]
+    pairs = []
+    explicit = [x for x in paths if x.endswith('.json')]
+    if len(explicit) >= 2:
+        pairs = [(explicit[0], explicit[1])]
+    elif len(explicit) == 1 and other and other.endswith('.json'):
+        pairs = [(explicit[0], other)]
     else:
-        tables = sorted(glob.glob(os.path.join(repo, pattern)))
-    bad = 0
-    for p in tables:
-        name = os.path.basename(p)
-        q = os.path.join(other, os.path.relpath(p, repo))
-        if not os.path.exists(q):
-            print('MISSING   %s is in %s and not in %s' % (name, repo, other))
-            bad += 1
+        if repo.endswith('.json') or (len(explicit) == 1):
+            print('FAIL: one table path needs its counterpart. Use:')
+            print('      python3 tools/spangate.py --editions A.json B.json')
+            return 3
+        if not other:
+            other = _other_edition(repo)
+            if not other:
+                print('FAIL: cannot tell which edition this is from the path %r, and --other was not given.' % repo)
+                print('      python3 tools/spangate.py --editions A.json B.json      (two explicit tables)')
+                print('      python3 tools/spangate.py --editions --repo . --other ../<other-edition-checkout>')
+                return 3
+        if not os.path.isdir(other):
+            print('FAIL: --other %r is not a directory; pass two .json paths instead.' % other)
+            return 3
+        for p in sorted(glob.glob(os.path.join(repo, pattern))):
+            pairs.append((p, os.path.join(other, os.path.relpath(p, repo))))
+    diffs_n = missing = 0
+    for a, b in pairs:
+        name = os.path.basename(a)
+        if not os.path.exists(a):
+            print('MISSING   %s does not exist' % a)
+            missing += 1
+            continue
+        if not os.path.exists(b):
+            print('MISSING   no counterpart for %s at %s' % (name, b))
+            missing += 1
             continue
         try:
-            A, B = json.load(open(p)), json.load(open(q))
+            A, B = json.load(open(a)), json.load(open(b))
         except Exception as e:
             print('UNREADABLE %s: %s' % (name, e))
-            bad += 1
+            missing += 1
             continue
         diffs = ['top:' + k for k in EDITION_TOP
                  if json.dumps(A.get(k), sort_keys=True) != json.dumps(B.get(k), sort_keys=True)]
@@ -516,14 +539,20 @@ def editions_mode(repo, other, pattern='work/spans_*.json'):
                     diffs.append('row[%d].%s' % (i, k))
                     break
         if diffs:
-            bad += 1
+            diffs_n += 1
             print('DIFF      %s  %s' % (name, ', '.join(diffs[:6])))
+        else:
+            print('same      %s' % name)
     print('')
-    print('%d table(s) compared, %d with a structural difference between editions' % (len(tables), bad))
+    print('%d pair(s) compared, %d with a structural difference, %d missing or unreadable'
+          % (len(pairs) - missing, diffs_n, missing))
     print('compared: file list and order, start_s, end_s, duration_s, the 48000 sample start and end,')
     print('          planned 44100 samples, surah, ayahs, parts, refs, grid_s, boundaries, split_edges.')
     print('excluded by design: per-edition read data and the edition label.')
-    return 1 if bad else 0
+    if missing:
+        print('FAIL: %d table(s) could not be compared at all' % missing)
+        return 3
+    return 1 if diffs_n else 0
 
 
 def main():
@@ -558,7 +587,7 @@ def main():
                 return default
             k = av.index(name) + 1
             return av[k] if k < len(av) else default
-        return editions_mode(opt('--repo', '.'), opt('--other'))
+        return editions_mode([a for a in av if a.endswith('.json')], opt('--repo', '.'), opt('--other'))
     if '--merge-check' in av:
         def opt(name, default=None):
             if name not in av:

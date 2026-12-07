@@ -1434,27 +1434,20 @@ at 04:00; the ones below live in `tools/spangate.py` or in the shell line that p
 
 ### Cross-edition check, copy-pasteable
 
-Standing in either checkout, one argument is enough - the other edition is found from the
-directory name:
+Two explicit table paths, which is the form to use:
 
-    python3 tools/spangate.py --editions --repo .
+    python3 tools/spangate.py --editions work/spans_034.json /path/to/other-edition/work/spans_034.json
 
-One table only:
-
-    python3 tools/spangate.py --editions --repo work/spans_012.json
-
-If the checkout is not named `...-128kbps-ayat` / `...-64kbps-ayat`, pass the other
-checkout's path explicitly:
+Every table in a checkout, against the sibling checkout (directory names must be
+`...-128kbps-ayat` / `...-64kbps-ayat`, or pass `--other`):
 
     python3 tools/spangate.py --editions --repo . --other ../mahmoud-siddiq-minshawi-murattal-radio-64kbps-ayat
-18. **A wrong boundary does not look wrong.** All four real defects found on 6-7 December
-    (033:53|54 early, 042:14|15 late, 063:4|5 early, 060:10|11 early) sat in a pause that
-    WAS a real pause and WAS near the right place - 1.27 s and 1.45 s one word group early.
-    Duration cannot see it and gap length cannot see it; only the words either side of the
-    boundary can. That is why a row with no first token is not paperwork debt: it is the
-    place a fifth defect can sit.
-19. **A gate fault can wear a row fault's message.** The normaliser knew `first_heard` and
-    not `first`/`exp_first`, so a correct table was counted as 100 percent backfill and the
-    pair test screened zero of its rows - and the coverage number in two reports was wrong
-    because of it. When a worker's own run disagrees with the gate's, the disagreement is
-    the finding; do not average it away.
+
+A missing counterpart is an ERROR and exits 3. It is never reported as a structural
+difference: a comparison against nothing used to print "1 table(s) compared, 1 with a
+structural difference", which reads like a finding and is not one.
+
+20. **A check that cannot identify its inputs must refuse.** A comparison against nothing
+    returns a clean-looking difference, and a difference looks like a finding. Three
+    workers lost runs to a flag whose failure mode was a plausible answer about the wrong
+    input; the fix is two explicit paths and a nonzero exit when the counterpart is absent.
