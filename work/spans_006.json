@@ -985,7 +985,35 @@
      "first_heard": "قل اغير الله",
      "first_expected": "قل اغير الله",
      "last_heard": "تكون النمن المشركين",
-     "last_expected": "تكونن من المشركين"
+     "last_expected": "تكونن من المشركين",
+     "tail_measurement": {
+      "span_s": null,
+      "tail_window_s": null,
+      "f0_median_hz": null,
+      "f0_sd_hz": null,
+      "flatness_median": null,
+      "voiced_frac": null,
+      "control_f0_median_hz": null,
+      "control_f0_sd_hz": null,
+      "control_window_s": null,
+      "instrument": "f0 by autocorrelation and spectral flatness per 100 ms frame (50 ms hop) over the tail span, and the same over a same-file speech control; calibrated on synthetic input (pure tone sd 0.00, vibrato 1.13, white noise unvoiced)",
+      "master": null
+     },
+     "tail_correlation": {
+      "peak_cc": 0.061,
+      "matched_at_s": 799.48,
+      "search_window_s": 73.02,
+      "instrument": "normalised cross-correlation of the tail against the part before it (fftconvolve, valid lags, window-energy normalised); calibrated on a sample-exact splice in real audio (1.000 at the pasted offset) against unrelated audio (0.104)",
+      "finding": "no near-exact duplicate"
+     },
+     "tail_transcription": {
+      "text": "قل إني أمرت أن أكون أول من أسلم ولا تكون الن من المشركين",
+      "tokens": 13,
+      "ayah_token_fraction": 0.85,
+      "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
+     },
+     "tail_direction": "repetition",
+     "tail_direction_note": "repetition: the tail transcribes words the row already covers, its first matched reference token at 12 against the row last stored token at 23, so the read looped over the tail and n counts a repeat"
     },
     "64": {
      "n": 36,
@@ -1003,7 +1031,41 @@
      "last_heard": "فاطر السماوات والارض",
      "last_expected": "تكونن من المشركين",
      "audio_sha256": "9fccaabb88709b6e331dba7a00efed1f3fea3659fd9a2c575c8d7c16ec06272f",
-     "audio_bytes": 236608
+     "audio_bytes": 236608,
+     "tail_measurement": {
+      "span_s": 16.47,
+      "tail_window_s": [
+       820.81,
+       837.28
+      ],
+      "f0_median_hz": 187.14,
+      "f0_sd_hz": 29.31,
+      "flatness_median": 0.0025,
+      "voiced_frac": 0.665,
+      "control_f0_median_hz": 200.0,
+      "control_f0_sd_hz": 11.48,
+      "control_window_s": [
+       809.81,
+       819.81
+      ],
+      "instrument": "f0 by autocorrelation and spectral flatness per 100 ms frame (50 ms hop) over the tail span, and the same over a same-file speech control; calibrated on synthetic input (pure tone sd 0.00, vibrato 1.13, white noise unvoiced)",
+      "master": "/tmp/minshawi-parts/11483202.mp3"
+     },
+     "tail_correlation": {
+      "peak_cc": 0.061,
+      "matched_at_s": 799.48,
+      "search_window_s": 73.02,
+      "instrument": "normalised cross-correlation of the tail against the part before it (fftconvolve, valid lags, window-energy normalised); calibrated on a sample-exact splice in real audio (1.000 at the pasted offset) against unrelated audio (0.104)",
+      "finding": "no near-exact duplicate"
+     },
+     "tail_transcription": {
+      "text": "قل إني أمرت أن أكون أول من أسلم ولا تكون الن من المشركين",
+      "tokens": 13,
+      "ayah_token_fraction": 0.85,
+      "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
+     },
+     "tail_direction": "continuation",
+     "tail_direction_note": "continuation: the tail transcribes the reference after the row last stored token (12 against 7), so the read stopped early and n undercounts"
     }
    },
    "master": "11483202",
@@ -2709,7 +2771,35 @@
      "vad_on_coverage": 0.8,
      "winner": "vad-off",
      "vad_off_text": "فلما نسوما ذكروا به فتحنا عليهم ابواب كل شي حتي اذا فرحوا بما اوتوا اخذناهم بغته فاذا هم مبلسون",
-     "vad_on_text": "فلما نسوما ذكروا به فتحنا عليهم ابواب كل شي حتي اذا فرحوا بما اوتوا اخذناهم بغته فاذا هم مبلسون"
+     "vad_on_text": "فلما نسوما ذكروا به فتحنا عليهم ابواب كل شي حتي اذا فرحوا بما اوتوا اخذناهم بغته فاذا هم مبلسون",
+     "tail_measurement": {
+      "span_s": null,
+      "tail_window_s": null,
+      "f0_median_hz": null,
+      "f0_sd_hz": null,
+      "flatness_median": null,
+      "voiced_frac": null,
+      "control_f0_median_hz": null,
+      "control_f0_sd_hz": null,
+      "control_window_s": null,
+      "instrument": "f0 by autocorrelation and spectral flatness per 100 ms frame (50 ms hop) over the tail span, and the same over a same-file speech control; calibrated on synthetic input (pure tone sd 0.00, vibrato 1.13, white noise unvoiced)",
+      "master": null
+     },
+     "tail_correlation": {
+      "peak_cc": 0.051,
+      "matched_at_s": 1480.65,
+      "search_window_s": 61.47,
+      "instrument": "normalised cross-correlation of the tail against the part before it (fftconvolve, valid lags, window-energy normalised); calibrated on a sample-exact splice in real audio (1.000 at the pasted offset) against unrelated audio (0.104)",
+      "finding": "no near-exact duplicate"
+     },
+     "tail_transcription": {
+      "text": "ما نسو ما ذكروا به فتحنا عليهم أبواب كل شيء حتى إذا فرحوا بما أوتوا أخذناهم بغتة فإذا هم مبلسون",
+      "tokens": 20,
+      "ayah_token_fraction": 0.85,
+      "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
+     },
+     "tail_direction": "repetition",
+     "tail_direction_note": "repetition: the tail transcribes words the row already covers, its first matched reference token at 2 against the row last stored token at 19, so the read looped over the tail and n counts a repeat"
     },
     "64": {
      "n": 40,
@@ -2727,7 +2817,41 @@
      "last_heard": "حتي اذا فرحواCEF",
      "last_expected": "فاذا هم مبلسون",
      "audio_sha256": "28999870e9e23af42b9424c1a35b8bf5f56b0cf05b80852fc32c5128d1a52d90",
-     "audio_bytes": 242460
+     "audio_bytes": 242460,
+     "tail_measurement": {
+      "span_s": 28.78,
+      "tail_window_s": [
+       1510.11,
+       1538.89
+      ],
+      "f0_median_hz": 181.82,
+      "f0_sd_hz": 22.37,
+      "flatness_median": 0.0022,
+      "voiced_frac": 0.807,
+      "control_f0_median_hz": 230.19,
+      "control_f0_sd_hz": 240.15,
+      "control_window_s": [
+       1508.645,
+       1509.145
+      ],
+      "instrument": "f0 by autocorrelation and spectral flatness per 100 ms frame (50 ms hop) over the tail span, and the same over a same-file speech control; calibrated on synthetic input (pure tone sd 0.00, vibrato 1.13, white noise unvoiced)",
+      "master": "/tmp/minshawi-parts/11483202.mp3"
+     },
+     "tail_correlation": {
+      "peak_cc": 0.051,
+      "matched_at_s": 1480.65,
+      "search_window_s": 61.47,
+      "instrument": "normalised cross-correlation of the tail against the part before it (fftconvolve, valid lags, window-energy normalised); calibrated on a sample-exact splice in real audio (1.000 at the pasted offset) against unrelated audio (0.104)",
+      "finding": "no near-exact duplicate"
+     },
+     "tail_transcription": {
+      "text": "ما نسو ما ذكروا به فتحنا عليهم أبواب كل شيء حتى إذا فرحوا بما أوتوا أخذناهم بغتة فإذا هم مبلسون",
+      "tokens": 20,
+      "ayah_token_fraction": 0.85,
+      "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
+     },
+     "tail_direction": "repetition",
+     "tail_direction_note": "repetition: the tail transcribes words the row already covers, its first matched reference token at 2 against the row last stored token at 12, so the read looped over the tail and n counts a repeat"
     }
    },
    "master": "11483202",
@@ -2830,7 +2954,35 @@
      "vad_on_coverage": 0.783,
      "winner": "vad-off",
      "vad_off_text": "قل ارايتم ان اخذ الله سمعكم وابصاركم وختم علي قلوبكم من اله غير الله ياتيكم به انظر كيف نصرف الايات ثمهم يصدفون",
-     "vad_on_text": "قل ارايتم ان اخذ الله سمعكم وابصاركم وختم علي قلوبكم من اله غير الله ياتيكم به انظر كيف نصرف الايات ثمهم يصدفون"
+     "vad_on_text": "قل ارايتم ان اخذ الله سمعكم وابصاركم وختم علي قلوبكم من اله غير الله ياتيكم به انظر كيف نصرف الايات ثمهم يصدفون",
+     "tail_measurement": {
+      "span_s": null,
+      "tail_window_s": null,
+      "f0_median_hz": null,
+      "f0_sd_hz": null,
+      "flatness_median": null,
+      "voiced_frac": null,
+      "control_f0_median_hz": null,
+      "control_f0_sd_hz": null,
+      "control_window_s": null,
+      "instrument": "f0 by autocorrelation and spectral flatness per 100 ms frame (50 ms hop) over the tail span, and the same over a same-file speech control; calibrated on synthetic input (pure tone sd 0.00, vibrato 1.13, white noise unvoiced)",
+      "master": null
+     },
+     "tail_correlation": {
+      "peak_cc": 0.083,
+      "matched_at_s": 1525.76,
+      "search_window_s": 76.15,
+      "instrument": "normalised cross-correlation of the tail against the part before it (fftconvolve, valid lags, window-energy normalised); calibrated on a sample-exact splice in real audio (1.000 at the pasted offset) against unrelated audio (0.104)",
+      "finding": "no near-exact duplicate"
+     },
+     "tail_transcription": {
+      "text": "يأتيكم به أنظر كيف نصرف الآيات ثمهم يصدفون",
+      "tokens": 8,
+      "ayah_token_fraction": 0.88,
+      "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
+     },
+     "tail_direction": "repetition",
+     "tail_direction_note": "repetition: the tail transcribes words the row already covers, its first matched reference token at 14 against the row last stored token at 22, so the read looped over the tail and n counts a repeat"
     },
     "64": {
      "n": 28,
@@ -2848,7 +3000,41 @@
      "last_heard": "الله ياتيكم به",
      "last_expected": "ثم هم يصدفون",
      "audio_sha256": "7ce0fa7ee967fb7b29d3d1256a293b757f5e14864eab5e5b5961e90b3671337b",
-     "audio_bytes": 240788
+     "audio_bytes": 240788,
+     "tail_measurement": {
+      "span_s": 13.88,
+      "tail_window_s": [
+       1568.69,
+       1582.57
+      ],
+      "f0_median_hz": 186.05,
+      "f0_sd_hz": 24.38,
+      "flatness_median": 0.002,
+      "voiced_frac": 0.692,
+      "control_f0_median_hz": 177.78,
+      "control_f0_sd_hz": 21.65,
+      "control_window_s": [
+       1557.69,
+       1567.69
+      ],
+      "instrument": "f0 by autocorrelation and spectral flatness per 100 ms frame (50 ms hop) over the tail span, and the same over a same-file speech control; calibrated on synthetic input (pure tone sd 0.00, vibrato 1.13, white noise unvoiced)",
+      "master": "/tmp/minshawi-parts/11483202.mp3"
+     },
+     "tail_correlation": {
+      "peak_cc": 0.083,
+      "matched_at_s": 1525.76,
+      "search_window_s": 76.15,
+      "instrument": "normalised cross-correlation of the tail against the part before it (fftconvolve, valid lags, window-energy normalised); calibrated on a sample-exact splice in real audio (1.000 at the pasted offset) against unrelated audio (0.104)",
+      "finding": "no near-exact duplicate"
+     },
+     "tail_transcription": {
+      "text": "يأتيكم به أنظر كيف نصرف الآيات ثمهم يصدفون",
+      "tokens": 8,
+      "ayah_token_fraction": 0.88,
+      "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
+     },
+     "tail_direction": "continuation",
+     "tail_direction_note": "continuation: the tail transcribes the reference after the row last stored token (14 against 15), so the read stopped early and n undercounts"
     }
    },
    "master": "11483202",
