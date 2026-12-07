@@ -5614,7 +5614,41 @@
       "expected_tokens": 21,
       "diff": 0,
       "transcript": "windowed-stitch-no-overlap"
-     }
+     },
+     "tail_measurement": {
+      "span_s": 21.87,
+      "tail_window_s": [
+       705.565,
+       727.435
+      ],
+      "f0_median_hz": 158.42,
+      "f0_sd_hz": 35.29,
+      "flatness_median": 0.0015,
+      "voiced_frac": 0.823,
+      "control_f0_median_hz": 161.62,
+      "control_f0_sd_hz": 14.8,
+      "control_window_s": [
+       697.165,
+       704.565
+      ],
+      "instrument": "f0 by autocorrelation and spectral flatness per 100 ms frame (50 ms hop) over the tail span, and the same over a same-file speech control; calibrated on synthetic input (pure tone sd 0.00, vibrato 1.13, white noise unvoiced)",
+      "master": "/tmp/minshawi-parts/11483203.mp3"
+     },
+     "tail_correlation": {
+      "peak_cc": 0.061,
+      "matched_at_s": 679.55,
+      "search_window_s": 68.4,
+      "instrument": "normalised cross-correlation of the tail against the part before it (fftconvolve, valid lags, window-energy normalised); calibrated on a sample-exact splice in real audio (1.000 at the pasted offset) against unrelated audio (0.104)",
+      "finding": "no near-exact duplicate"
+     },
+     "tail_transcription": {
+      "text": "ربك فيؤمن به فتخبت لهم قلوبهم وإن الله لهاد الذين آمنوا إلى صراط مستقيم",
+      "tokens": 14,
+      "ayah_token_fraction": 0.79,
+      "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
+     },
+     "tail_direction": "repetition",
+     "tail_direction_note": "repetition: the tail transcribes words the row already covers, its first matched reference token at 7 against the row last stored token at 20, so the read looped over the tail and n counts a repeat"
     },
     "64": {
      "first_heard": "وليعلم",
@@ -5639,7 +5673,35 @@
      "per_row_read": true,
      "edition_block_verdict": "unsettled",
      "verdict_change": "the edition block said unsettled for this file; the per-row count and pair say clean",
-     "read_run": "rc022_64"
+     "read_run": "rc022_64",
+     "tail_measurement": {
+      "span_s": null,
+      "tail_window_s": null,
+      "f0_median_hz": null,
+      "f0_sd_hz": null,
+      "flatness_median": null,
+      "voiced_frac": null,
+      "control_f0_median_hz": null,
+      "control_f0_sd_hz": null,
+      "control_window_s": null,
+      "instrument": "f0 by autocorrelation and spectral flatness per 100 ms frame (50 ms hop) over the tail span, and the same over a same-file speech control; calibrated on synthetic input (pure tone sd 0.00, vibrato 1.13, white noise unvoiced)",
+      "master": null
+     },
+     "tail_correlation": {
+      "peak_cc": 0.061,
+      "matched_at_s": 679.55,
+      "search_window_s": 68.4,
+      "instrument": "normalised cross-correlation of the tail against the part before it (fftconvolve, valid lags, window-energy normalised); calibrated on a sample-exact splice in real audio (1.000 at the pasted offset) against unrelated audio (0.104)",
+      "finding": "no near-exact duplicate"
+     },
+     "tail_transcription": {
+      "text": "ربك فيؤمن به فتخبت لهم قلوبهم وإن الله لهاد الذين آمنوا إلى صراط مستقيم",
+      "tokens": 14,
+      "ayah_token_fraction": 0.79,
+      "instrument": "faster-whisper small int8, language ar, vad off, over the tail window only"
+     },
+     "tail_direction": "repetition",
+     "tail_direction_note": "repetition: the tail transcribes words the row already covers, its first matched reference token at 7 against the row last stored token at 20, so the read looped over the tail and n counts a repeat"
     }
    },
    "samples_source": "main: ffprobe on the file on disk at the record branch head"
