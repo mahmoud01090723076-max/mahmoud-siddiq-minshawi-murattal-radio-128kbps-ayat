@@ -349,6 +349,9 @@ def main():
         tot['present'] += len(present)
         print('%4d %13d %12d %16d %16d %s'
               % (m['part'], len(want), len(present), bad['128'], bad['64'], state))
+    # the report and the gate must not disagree: closed means what closed_set says, including the
+    # contradiction rule, so a waiver cannot show as closed in one place and open in the other
+    closed = [p for p in closed if p in closed_set(repo, rows, mp, counts)]
     print('')
     print('closed parts: %d of %d' % (len(closed), len(mp)))
     print('closed: %s' % closed)
