@@ -1239,3 +1239,16 @@ Read this before writing a table.
     print could-not-check rather than a count, because every one of these four printed a number that was wrong in the
     direction of work.
 
+151. NO MASTER IS GRADED, AND NO FILE CUT FROM IT IS GRADED, UNTIL ITS DECODED DURATION IS WITHIN TOLERANCE OF THE
+    CATALOGUE. (S2, S3 and the 29/32/33/34 fetch set; this replaces the incident list that was rule 87's second half.)
+    No exception for a plain download, none for a file that looked complete, none for a second attempt that seemed
+    fine. ffmpeg -c copy returns 0 on a truncated HLS transfer, so a short fetch produces plausible measurements of
+    the wrong audio and every number computed from it is a number about a file that is not the master. The evidence,
+    decoded seconds against catalogue: part 7 came back at 1399.0 s; part 20 at 704.485 s and then nine of nine
+    passed on a retry; part 22's ref 12169445 measures 1724.0 s while 009129's row puts that part's end at 1825.325 s;
+    part 35's refno 11356951 arrived at 393.997 s against a catalogue of 1735 and was refused; part 62's ref 11483228
+    measures 1614.0 s while spans_059's own note says 1823.928 s. S3's summary is the finding, not the list: every
+    part it staged tonight except part 28 arrived truncated at least once. That is a server that returns short files
+    silently, not a handful of bad parts, and a rule written as a list of bad parts would have let the sixth one
+    through.
+
