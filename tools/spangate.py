@@ -873,16 +873,20 @@ def pair_mode(paths, repo):
             ayahs = ref[str(int(surah))]
         except Exception:
             continue
-        for r in doc.get('files') or []:
-            rd = r.get('read')
-            if not isinstance(rd, dict):
-                continue
-            total += len(rd)
-            m = _re.match(r'^(\d{3})(\d{3})', str(r.get('file', '')))
+        # Screen every row shape, not just rows whose record sits under "read".
+        # Reading only "read" made the pair test blind to every table written with
+        # read_counts - the majority of the tree - and its "1,920 carrying a token"
+        # was that blindness, not the tree.
+        rd_all = {}
+        for fname, ed, b in rows_of(doc):
+            rd_all.setdefault(fname, {})[ed] = b
+        total += sum(len(v) for v in rd_all.values())
+        for fname, eds in rd_all.items():
+            m = _re.match(r'^(\d{3})(\d{3})', str(fname))
             if not m:
                 continue
             ay = int(m.group(2))
-            for ed, b in rd.items():
+            for ed, b in eds.items():
                 b = _norm_first_tokens(b)
                 if not isinstance(b, dict) or not b.get('first_heard'):
                     continue
@@ -907,9 +911,9 @@ def pair_mode(paths, repo):
                     direction = ('EARLY (this file lost its tail)' if (isinstance(d, int) and d < 0) else
                                  'LATE (this file kept the next ayah head)' if (isinstance(d, int) and d > 0) else
                                  'direction unknown')
-                    defects.append((surah, r.get('file'), ed, fh, cur[0], pmatch, pb, ob, d, direction))
+                    defects.append((surah, fname, ed, fh, cur[0], pmatch, pb, ob, d, direction))
                 elif pb >= 0.6 and ob < 0.8:
-                    opens.append((surah, r.get('file'), ed, fh, cur[0], pb, ob, d))
+                    opens.append((surah, fname, ed, fh, cur[0], pb, ob, d))
     print('')
     print('%d table(s), %d row-edition(s) with a read record, %d carrying a first heard token (%.1f%% coverage)'
           % (tables, total, screened, (100.0 * screened / total) if total else 0.0))
