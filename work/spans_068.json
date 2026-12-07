@@ -44,6 +44,22 @@
      "last_heard": "الرحيم",
      "last_expected": "الرحيم",
      "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.63,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "بسم",
+     "first_expected": "بسم",
+     "last_heard": "الرحيم",
+     "last_expected": "الرحيم",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
     }
    },
    "part": 64,
@@ -71,6 +87,22 @@
    "samples_48000": 464640,
    "read_counts": {
     "128": {
+     "heard_words": 3,
+     "expected_tokens": 4,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": 0.08,
+     "verdict": "cleared",
+     "note": "muqatta opening: a whole-file transcript drops the disjoint letter ن entirely, so the count cannot judge this row. An isolated read of the first 4 s returns نون, so the letter is present in the audio and the file is correct. Counted, not judged.",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "وَالقَلَمِ",
+     "first_expected": "ن",
+     "last_heard": "يَسْطُرُونَ",
+     "last_expected": "يسطرون",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
      "heard_words": 3,
      "expected_tokens": 4,
      "diff": -1,
@@ -126,6 +158,22 @@
      "last_heard": "بمجنون",
      "last_expected": "بمجنون",
      "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
+     "heard_words": 5,
+     "expected_tokens": 5,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.32,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "ما",
+     "first_expected": "ما",
+     "last_heard": "بمجنون",
+     "last_expected": "بمجنون",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
     }
    },
    "part": 64,
@@ -153,6 +201,22 @@
    "samples_48000": 292800,
    "read_counts": {
     "128": {
+     "heard_words": 5,
+     "expected_tokens": 5,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.2,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "وإن",
+     "first_expected": "وان",
+     "last_heard": "ممنون",
+     "last_expected": "ممنون",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
      "heard_words": 5,
      "expected_tokens": 5,
      "diff": 0,
@@ -208,6 +272,22 @@
      "last_heard": "عظيم",
      "last_expected": "عظيم",
      "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.11,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "وإنك",
+     "first_expected": "وانك",
+     "last_heard": "عظيم",
+     "last_expected": "عظيم",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
     }
    },
    "part": 64,
@@ -249,6 +329,22 @@
      "last_heard": "ويبصيرون",
      "last_expected": "ويبصرون",
      "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
+     "heard_words": 4,
+     "expected_tokens": 2,
+     "diff": 2,
+     "chunked": false,
+     "tail_gap": -0.28,
+     "verdict": "cleared",
+     "note": "فستبصر ويبصرون heard as فسأتوب + أصيروا + ويوب + أصيرون | discriminator: every op is one reference word replaced by two heard halves, with no repeated run anywhere in the transcript, so this is a split and not a repetition in the audio",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "فسأتوب",
+     "first_expected": "فستبصر",
+     "last_heard": "أصيرون",
+     "last_expected": "ويبصرون",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
     }
    },
    "part": 64,
@@ -276,6 +372,22 @@
    "samples_48000": 195840,
    "read_counts": {
     "128": {
+     "heard_words": 2,
+     "expected_tokens": 2,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.45,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "بأيكم",
+     "first_expected": "باييكم",
+     "last_heard": "المفتون",
+     "last_expected": "المفتون",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
      "heard_words": 2,
      "expected_tokens": 2,
      "diff": 0,
@@ -331,6 +443,22 @@
      "last_heard": "بالمهتدين",
      "last_expected": "بالمهتدين",
      "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
+     "heard_words": 11,
+     "expected_tokens": 11,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.09,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "إن",
+     "first_expected": "ان",
+     "last_heard": "بالمهتدين",
+     "last_expected": "بالمهتدين",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
     }
    },
    "part": 64,
@@ -358,6 +486,22 @@
    "samples_48000": 235920,
    "read_counts": {
     "128": {
+     "heard_words": 3,
+     "expected_tokens": 3,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.33,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "فلا",
+     "first_expected": "فلا",
+     "last_heard": "المكذبين",
+     "last_expected": "المكذبين",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
      "heard_words": 3,
      "expected_tokens": 3,
      "diff": 0,
@@ -413,6 +557,22 @@
      "last_heard": "فَيُدِهِنُونَ",
      "last_expected": "فيدهنون",
      "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.27,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "وَدُّ",
+     "first_expected": "ودوا",
+     "last_heard": "فَيُدِهِنُونَ",
+     "last_expected": "فيدهنون",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
     }
    },
    "part": 64,
@@ -440,6 +600,22 @@
    "samples_48000": 326640,
    "read_counts": {
     "128": {
+     "heard_words": 5,
+     "expected_tokens": 5,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.15,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "ولا",
+     "first_expected": "ولا",
+     "last_heard": "مهين",
+     "last_expected": "مهين",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
      "heard_words": 5,
      "expected_tokens": 5,
      "diff": 0,
@@ -495,6 +671,22 @@
      "last_heard": "بنميم",
      "last_expected": "بنميم",
      "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
+     "heard_words": 3,
+     "expected_tokens": 3,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.08,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "همازم",
+     "first_expected": "هماز",
+     "last_heard": "بنميم",
+     "last_expected": "بنميم",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
     }
    },
    "part": 64,
@@ -522,6 +714,22 @@
    "samples_48000": 332400,
    "read_counts": {
     "128": {
+     "heard_words": 5,
+     "expected_tokens": 4,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.55,
+     "verdict": "cleared",
+     "note": "مناع للخير heard as من + ناعل + الخير",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "من",
+     "first_expected": "مناع",
+     "last_heard": "أثيم",
+     "last_expected": "اثيم",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
      "heard_words": 5,
      "expected_tokens": 4,
      "diff": 1,
@@ -577,6 +785,22 @@
      "last_heard": "زنيم",
      "last_expected": "زنيم",
      "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.21,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "عطل",
+     "first_expected": "عتل",
+     "last_heard": "زنيم",
+     "last_expected": "زنيم",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
     }
    },
    "part": 64,
@@ -604,6 +828,22 @@
    "samples_48000": 286320,
    "read_counts": {
     "128": {
+     "heard_words": 5,
+     "expected_tokens": 5,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.06,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "أن",
+     "first_expected": "ان",
+     "last_heard": "وبنين",
+     "last_expected": "وبنين",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
      "heard_words": 5,
      "expected_tokens": 5,
      "diff": 0,
@@ -659,6 +899,22 @@
      "last_heard": "الأولين",
      "last_expected": "الاولين",
      "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
+     "heard_words": 7,
+     "expected_tokens": 7,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.31,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "إذا",
+     "first_expected": "اذا",
+     "last_heard": "الأولين",
+     "last_expected": "الاولين",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
     }
    },
    "part": 64,
@@ -698,6 +954,22 @@
      "first_heard": "سنسمه",
      "first_expected": "سنسمه",
      "last_heard": "الخرطون",
+     "last_expected": "الخرطوم",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
+     "heard_words": 3,
+     "expected_tokens": 3,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.23,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "سنسمه",
+     "first_expected": "سنسمه",
+     "last_heard": "الخرطوم",
      "last_expected": "الخرطوم",
      "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
     }
@@ -741,6 +1013,22 @@
      "last_heard": "مصبحين",
      "last_expected": "مصبحين",
      "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
+     "heard_words": 11,
+     "expected_tokens": 10,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.02,
+     "verdict": "cleared",
+     "note": "انا بلونهم heard as إن بلوناهم; اصحب heard as أصحاب; ليصرمنها heard as ليصر + منها",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "إن",
+     "first_expected": "انا",
+     "last_heard": "مصبحين",
+     "last_expected": "مصبحين",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
     }
    },
    "part": 64,
@@ -768,6 +1056,22 @@
    "samples_48000": 167520,
    "read_counts": {
     "128": {
+     "heard_words": 2,
+     "expected_tokens": 2,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.05,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "ولا",
+     "first_expected": "ولا",
+     "last_heard": "يستثنون",
+     "last_expected": "يستثنون",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
      "heard_words": 2,
      "expected_tokens": 2,
      "diff": 0,
@@ -823,6 +1127,22 @@
      "last_heard": "نائمون",
      "last_expected": "نائمون",
      "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
+     "heard_words": 7,
+     "expected_tokens": 7,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.42,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "فطاف",
+     "first_expected": "فطاف",
+     "last_heard": "نائمون",
+     "last_expected": "نائمون",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
     }
    },
    "part": 64,
@@ -864,6 +1184,22 @@
      "last_heard": "كصريم",
      "last_expected": "كالصريم",
      "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
+     "heard_words": 2,
+     "expected_tokens": 2,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.34,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "فأصبحت",
+     "first_expected": "فاصبحت",
+     "last_heard": "كصريم",
+     "last_expected": "كالصريم",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
     }
    },
    "part": 64,
@@ -891,6 +1227,22 @@
    "samples_48000": 195360,
    "read_counts": {
     "128": {
+     "heard_words": 2,
+     "expected_tokens": 2,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.54,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "فتنادوا",
+     "first_expected": "فتنادوا",
+     "last_heard": "مصبحين",
+     "last_expected": "مصبحين",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
      "heard_words": 2,
      "expected_tokens": 2,
      "diff": 0,
@@ -946,6 +1298,22 @@
      "last_heard": "صارمين",
      "last_expected": "صرمين",
      "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
+     "heard_words": 7,
+     "expected_tokens": 7,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.61,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "أن",
+     "first_expected": "ان",
+     "last_heard": "صارمين",
+     "last_expected": "صرمين",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
     }
    },
    "part": 64,
@@ -973,6 +1341,22 @@
    "samples_48000": 293040,
    "read_counts": {
     "128": {
+     "heard_words": 3,
+     "expected_tokens": 3,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.44,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "فانطلقوا",
+     "first_expected": "فانطلقوا",
+     "last_heard": "يتخافتون",
+     "last_expected": "يتخفتون",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
      "heard_words": 3,
      "expected_tokens": 3,
      "diff": 0,
@@ -1028,6 +1412,22 @@
      "last_heard": "مسكين",
      "last_expected": "مسكين",
      "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
+     "heard_words": 5,
+     "expected_tokens": 6,
+     "diff": -1,
+     "chunked": false,
+     "tail_gap": -0.47,
+     "verdict": "cleared",
+     "note": "ان+لا+يدخلنها+اليوم heard as ألا يدخلن هاليوم",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "ألا",
+     "first_expected": "ان",
+     "last_heard": "مسكين",
+     "last_expected": "مسكين",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
     }
    },
    "part": 64,
@@ -1069,6 +1469,22 @@
      "last_heard": "قادرين",
      "last_expected": "قدرين",
      "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.29,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "وغدوا",
+     "first_expected": "وغدوا",
+     "last_heard": "قادرين",
+     "last_expected": "قدرين",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
     }
    },
    "part": 64,
@@ -1096,6 +1512,22 @@
    "samples_48000": 483840,
    "read_counts": {
     "128": {
+     "heard_words": 5,
+     "expected_tokens": 5,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.19,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "فلما",
+     "first_expected": "فلما",
+     "last_heard": "لضالون",
+     "last_expected": "لضالون",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
      "heard_words": 5,
      "expected_tokens": 5,
      "diff": 0,
@@ -1151,6 +1583,22 @@
      "last_heard": "محرومون",
      "last_expected": "محرومون",
      "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
+     "heard_words": 3,
+     "expected_tokens": 3,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.27,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "بل",
+     "first_expected": "بل",
+     "last_heard": "محرومون",
+     "last_expected": "محرومون",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
     }
    },
    "part": 64,
@@ -1183,6 +1631,22 @@
      "diff": 1,
      "chunked": false,
      "tail_gap": -0.14,
+     "verdict": "cleared",
+     "note": "اقل heard as أقول; لولا heard as لو + لا",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "قال",
+     "first_expected": "قال",
+     "last_heard": "تسبحون",
+     "last_expected": "تسبحون",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
+     "heard_words": 8,
+     "expected_tokens": 7,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.4,
      "verdict": "cleared",
      "note": "اقل heard as أقول; لولا heard as لو + لا",
      "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
@@ -1233,6 +1697,22 @@
      "last_heard": "ظلمين",
      "last_expected": "ظلمين",
      "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
+     "heard_words": 6,
+     "expected_tokens": 6,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.05,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "قالوا",
+     "first_expected": "قالوا",
+     "last_heard": "ظلمين",
+     "last_expected": "ظلمين",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
     }
    },
    "part": 64,
@@ -1265,6 +1745,22 @@
      "diff": 1,
      "chunked": false,
      "tail_gap": 0.1,
+     "verdict": "cleared",
+     "note": "بعض يتلومون heard as بعضية + لا + ومون",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "فأقبل",
+     "first_expected": "فاقبل",
+     "last_heard": "ومون",
+     "last_expected": "يتلومون",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
+     "heard_words": 6,
+     "expected_tokens": 5,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": 0.11,
      "verdict": "cleared",
      "note": "بعض يتلومون heard as بعضية + لا + ومون",
      "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
@@ -1315,6 +1811,22 @@
      "last_heard": "طاقين",
      "last_expected": "طغين",
      "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
+     "heard_words": 6,
+     "expected_tokens": 5,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.1,
+     "verdict": "cleared",
+     "note": "يويلنا انا heard as يا + ويلنا + إننا; طغين heard as طاقين",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "قالوا",
+     "first_expected": "قالوا",
+     "last_heard": "طاقين",
+     "last_expected": "طغين",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
     }
    },
    "part": 64,
@@ -1342,6 +1854,22 @@
    "samples_48000": 680640,
    "read_counts": {
     "128": {
+     "heard_words": 10,
+     "expected_tokens": 10,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.1,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "عسى",
+     "first_expected": "عسي",
+     "last_heard": "راغبون",
+     "last_expected": "رغبون",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
      "heard_words": 10,
      "expected_tokens": 10,
      "diff": 0,
@@ -1397,6 +1925,22 @@
      "last_heard": "يعلمون",
      "last_expected": "يعلمون",
      "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
+     "heard_words": 9,
+     "expected_tokens": 8,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.06,
+     "verdict": "cleared",
+     "note": "ولعذاب heard as ولا + عذاب",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "كذلك",
+     "first_expected": "كذلك",
+     "last_heard": "يعلمون",
+     "last_expected": "يعلمون",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
     }
    },
    "part": 64,
@@ -1424,6 +1968,22 @@
    "samples_48000": 529440,
    "read_counts": {
     "128": {
+     "heard_words": 6,
+     "expected_tokens": 6,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.06,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "إن",
+     "first_expected": "ان",
+     "last_heard": "النعيم",
+     "last_expected": "النعيم",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
      "heard_words": 6,
      "expected_tokens": 6,
      "diff": 0,
@@ -1479,6 +2039,22 @@
      "last_heard": "كالمجرمين",
      "last_expected": "كالمجرمين",
      "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
+     "heard_words": 3,
+     "expected_tokens": 3,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.11,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "أفنجعلوا",
+     "first_expected": "افنجعل",
+     "last_heard": "كالمجرمين",
+     "last_expected": "كالمجرمين",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
     }
    },
    "part": 64,
@@ -1506,6 +2082,22 @@
    "samples_48000": 258720,
    "read_counts": {
     "128": {
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.13,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "ما",
+     "first_expected": "ما",
+     "last_heard": "تحكمون",
+     "last_expected": "تحكمون",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
      "heard_words": 4,
      "expected_tokens": 4,
      "diff": 0,
@@ -1561,6 +2153,22 @@
      "last_heard": "تدرسون",
      "last_expected": "تدرسون",
      "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
+     "heard_words": 5,
+     "expected_tokens": 5,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.21,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "أم",
+     "first_expected": "ام",
+     "last_heard": "تدرسون",
+     "last_expected": "تدرسون",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
     }
    },
    "part": 64,
@@ -1588,6 +2196,22 @@
    "samples_48000": 316560,
    "read_counts": {
     "128": {
+     "heard_words": 5,
+     "expected_tokens": 5,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.04,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "إن",
+     "first_expected": "ان",
+     "last_heard": "تخيرون",
+     "last_expected": "تخيرون",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
      "heard_words": 5,
      "expected_tokens": 5,
      "diff": 0,
@@ -1643,6 +2267,22 @@
      "last_heard": "تحكمون",
      "last_expected": "تحكمون",
      "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
+     "heard_words": 12,
+     "expected_tokens": 12,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.55,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "أم",
+     "first_expected": "ام",
+     "last_heard": "تحكمون",
+     "last_expected": "تحكمون",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
     }
    },
    "part": 64,
@@ -1670,6 +2310,22 @@
    "samples_48000": 315120,
    "read_counts": {
     "128": {
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.27,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "سلهم",
+     "first_expected": "سلهم",
+     "last_heard": "زعيم",
+     "last_expected": "زعيم",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
      "heard_words": 4,
      "expected_tokens": 4,
      "diff": 0,
@@ -1725,6 +2381,22 @@
      "last_heard": "صادقين",
      "last_expected": "صدقين",
      "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
+     "heard_words": 8,
+     "expected_tokens": 8,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.83,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "أم",
+     "first_expected": "ام",
+     "last_heard": "صادقين",
+     "last_expected": "صدقين",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
     }
    },
    "part": 64,
@@ -1752,6 +2424,22 @@
    "samples_48000": 566400,
    "read_counts": {
     "128": {
+     "heard_words": 9,
+     "expected_tokens": 9,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.08,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "يوم",
+     "first_expected": "يوم",
+     "last_heard": "يستطيعون",
+     "last_expected": "يستطيعون",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
      "heard_words": 9,
      "expected_tokens": 9,
      "diff": 0,
@@ -1807,6 +2495,22 @@
      "last_heard": "سالمون",
      "last_expected": "سلمون",
      "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
+     "heard_words": 11,
+     "expected_tokens": 11,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.42,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "خاشعة",
+     "first_expected": "خشعه",
+     "last_heard": "سالمون",
+     "last_expected": "سلمون",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
     }
    },
    "part": 64,
@@ -1834,6 +2538,22 @@
    "samples_48000": 718320,
    "read_counts": {
     "128": {
+     "heard_words": 10,
+     "expected_tokens": 10,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.62,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "فذرني",
+     "first_expected": "فذرني",
+     "last_heard": "يعلمون",
+     "last_expected": "يعلمون",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
      "heard_words": 10,
      "expected_tokens": 10,
      "diff": 0,
@@ -1889,6 +2609,22 @@
      "last_heard": "مَتِينَ",
      "last_expected": "متين",
      "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
+     "heard_words": 5,
+     "expected_tokens": 5,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.41,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "وأملي",
+     "first_expected": "واملي",
+     "last_heard": "متين",
+     "last_expected": "متين",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
     }
    },
    "part": 64,
@@ -1916,6 +2652,22 @@
    "samples_48000": 475200,
    "read_counts": {
     "128": {
+     "heard_words": 7,
+     "expected_tokens": 7,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.4,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "أم",
+     "first_expected": "ام",
+     "last_heard": "مثقلون",
+     "last_expected": "مثقلون",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
      "heard_words": 7,
      "expected_tokens": 7,
      "diff": 0,
@@ -1971,6 +2723,22 @@
      "last_heard": "يكتبون",
      "last_expected": "يكتبون",
      "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
+     "heard_words": 5,
+     "expected_tokens": 5,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.31,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "أم",
+     "first_expected": "ام",
+     "last_heard": "يكتبون",
+     "last_expected": "يكتبون",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
     }
    },
    "part": 64,
@@ -2010,6 +2778,22 @@
      "first_heard": "فصبر",
      "first_expected": "فاصبر",
      "last_heard": "مكظوم",
+     "last_expected": "مكظوم",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
+     "heard_words": 11,
+     "expected_tokens": 11,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.06,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "فصبر",
+     "first_expected": "فاصبر",
+     "last_heard": "مكذوم",
      "last_expected": "مكظوم",
      "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
     }
@@ -2053,6 +2837,22 @@
      "last_heard": "مذم",
      "last_expected": "مذموم",
      "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
+     "heard_words": 11,
+     "expected_tokens": 10,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": -0.43,
+     "verdict": "cleared",
+     "note": "لولا heard as لو + لا; تدركه heard as تداركه; ربه heard as ربي; بالعرا heard as بالعراء; مذموم heard as مذم",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "لو",
+     "first_expected": "لولا",
+     "last_heard": "مذم",
+     "last_expected": "مذموم",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
     }
    },
    "part": 64,
@@ -2080,6 +2880,22 @@
    "samples_48000": 401520,
    "read_counts": {
     "128": {
+     "heard_words": 5,
+     "expected_tokens": 5,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.54,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "فجتباه",
+     "first_expected": "فاجتبه",
+     "last_heard": "الصالحين",
+     "last_expected": "الصلحين",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
      "heard_words": 5,
      "expected_tokens": 5,
      "diff": 0,
@@ -2135,6 +2951,22 @@
      "last_heard": "لمجنون",
      "last_expected": "لمجنون",
      "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
+     "heard_words": 12,
+     "expected_tokens": 12,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.17,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "وإن",
+     "first_expected": "وان",
+     "last_heard": "لمجنون",
+     "last_expected": "لمجنون",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
     }
    },
    "part": 64,
@@ -2162,6 +2994,22 @@
    "samples_48000": 344640,
    "read_counts": {
     "128": {
+     "heard_words": 5,
+     "expected_tokens": 5,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.19,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "verify5.py/backfill.py: faster-whisper small int8 through readcheck.transcribe (tools/pipeline as it stood 02:45-03:49); counted from the normalised token list of the whole-file transcript, never from the archived text field, so the 300-character cap cannot affect it",
+     "transcript": "whole-file",
+     "first_heard": "وما",
+     "first_expected": "وما",
+     "last_heard": "للعالمين",
+     "last_expected": "للعلمين",
+     "token_source": "first and last tokens taken from the stored whole-file transcript of this row, not from the reference"
+    },
+    "64": {
      "heard_words": 5,
      "expected_tokens": 5,
      "diff": 0,
@@ -2205,5 +3053,49 @@
  "master_refs": {
   "64": "11483221"
  },
- "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured."
+ "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured.",
+ "read_by_edition": {
+  "128": {
+   "edition": "128",
+   "files_read": 53,
+   "clean": 44,
+   "flagged": [
+    "068001.mp3",
+    "068005.mp3",
+    "068009.mp3",
+    "068012.mp3",
+    "068013.mp3",
+    "068024.mp3",
+    "068030.mp3",
+    "068031.mp3",
+    "068049.mp3"
+   ],
+   "chunked": 0,
+   "method": "whole-file ASR via the repo readcheck; coverage judged against the file's last speech end; word count reconciled with tools/wordcount.py against text_tokens.json",
+   "wordcount_histogram": "-1:2 +0:43 +1:8",
+   "count_gate": "flag at diff <= -2; nothing in this surah reaches it",
+   "_source": "128k repo"
+  },
+  "64": {
+   "edition": "64",
+   "files_read": 53,
+   "clean": 44,
+   "flagged": [
+    "068001.mp3",
+    "068005.mp3",
+    "068009.mp3",
+    "068012.mp3",
+    "068013.mp3",
+    "068024.mp3",
+    "068030.mp3",
+    "068031.mp3",
+    "068049.mp3"
+   ],
+   "chunked": 0,
+   "method": "whole-file ASR via the repo readcheck; coverage judged against the file's last speech end; word count reconciled with tools/wordcount.py against text_tokens.json",
+   "wordcount_histogram": "-1:2 +0:43 +1:7 +2:1",
+   "count_gate": "flag at diff <= -2; nothing in this surah reaches it",
+   "_source": "64k repo"
+  }
+ }
 }
