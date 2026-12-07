@@ -16,7 +16,7 @@
  },
  "38": {
   "code": 38,
-  "count": 25,
+  "count": 20,
   "direction": "down",
   "evaluated": 12137,
   "history": [
@@ -24,15 +24,20 @@
     "count": 25,
     "set_in": "5f05ac43b4a51cf1bdb81fa8bacf5b4b7b6dc176",
     "why": "first baseline: a standing population, so the status must not carry it by existing"
+   },
+   {
+    "count": 20,
+    "set_in": "593902db5e873fb7ff31df3aaa7387f667b59019",
+    "why": "lowered: the population is 20 row-editions on the current tree, five below the 25 set when the check was born. The five that closed did so by being read to the end of their audio, so the threshold now sits on the population and can fail again the moment a new row stops early"
    }
   ],
-  "set_in": "5f05ac43b4a51cf1bdb81fa8bacf5b4b7b6dc176",
+  "set_in": "593902db5e873fb7ff31df3aaa7387f667b59019",
   "unit": "row-edition",
   "what": "a positive verdict on a pass that stops before the end of the audio with no windowed recovery"
  },
  "39": {
   "code": 39,
-  "count": 686,
+  "count": 685,
   "direction": "down",
   "evaluated": 12137,
   "history": [
@@ -40,9 +45,14 @@
     "count": 686,
     "set_in": "5f05ac43b4a51cf1bdb81fa8bacf5b4b7b6dc176",
     "why": "first baseline: a standing population, so the status must not carry it by existing"
+   },
+   {
+    "count": 685,
+    "set_in": "593902db5e873fb7ff31df3aaa7387f667b59019",
+    "why": "lowered: the population is 685 row-editions, one below the 686 set when the check was born. The one that closed was read to its ayah count, so the baseline follows it down and still fails above the population"
    }
   ],
-  "set_in": "5f05ac43b4a51cf1bdb81fa8bacf5b4b7b6dc176",
+  "set_in": "593902db5e873fb7ff31df3aaa7387f667b59019",
   "unit": "row-edition",
   "what": "a positive verdict and a count below the ayah from a whole-file pass only"
  },
