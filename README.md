@@ -184,3 +184,14 @@ The masters are 48000 Hz from misrquran.gov.eg.
     679 above, 13 percent: not wrong rows, rows where one coverage argument is
     unavailable, and a report must not count them as covered by it. The gate prints them
     under --require-tailout so the fraction is visible rather than assumed away.
+
+51. A cleared verdict is a claim that the read is trustworthy, so it cannot be supported by
+    evidence that the read failed. If the note's own explanation is a span the reader did not
+    produce at all, a phrase heard as nothing, then the word alignment came apart and the row
+    is unsettled whatever the verdict field says. Same for a note that explains a count by a
+    repeat it could not locate in the audio, or a clearance sitting on a tail gap outside the
+    band. Five rows in the build were cleared this way on 2026-12-07: 002049 at -25.57 s with
+    34 against 18 and "no adjacent repeat found", 025018 in both editions, 025020, 027007.
+    One file read twice and reported as 29 and 33 heard words, both rows cleared, is the same
+    fault seen from the other side: two reads of one file cannot both describe what was heard,
+    and the gate now fails a heard-count split between editions as its own class.

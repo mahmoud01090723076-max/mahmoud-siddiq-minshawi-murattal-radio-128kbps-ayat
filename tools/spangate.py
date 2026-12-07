@@ -870,7 +870,8 @@ def main():
     # real table PASSed above it. An argument the tool does not understand is refused by
     # name, never treated as input.
     KNOWN = ('--require-reads', '--require-provenance', '--require-first-token',
-             '--require-evidence', '--require-tailfit', '--require-tailout')
+             '--require-evidence', '--require-tailfit', '--require-tailout',
+             '--require-clearance', '--require-split', '--require-notesplit')
     unknown = [a for a in av if a.startswith('-') and a not in KNOWN]
     if unknown:
         print('FAIL: unknown flag(s) %s' % ' '.join(unknown))
@@ -949,6 +950,27 @@ def main():
     if prov_required and n_prov:
         print('FAIL: %d row(s) carry a count with no named instrument or transcript' % n_prov)
         return 2
+    uc = unsound_clear_rows(args) if '--require-clearance' in sys.argv else []
+    if uc:
+        print('FAIL: %d row(s) cleared on evidence that the read failed (a phrase heard as nothing,'
+              ' plus a tail gap outside the band):' % len(uc))
+        for t, f, ed, n, exp, tg, note in uc:
+            print('   %s %s [%s] %s vs %s tail_gap %s note %r' % (t, f, ed, n, exp, tg, note))
+        return 5
+    if '--require-split' in sys.argv:
+        sp = edition_split_rows(args, 'count')
+        if sp:
+            print('FAIL: %d file(s) read in two editions with a different heard count:' % len(sp))
+            for t, f, vals, vs in sp:
+                print('   %s %s heard %s verdicts %s' % (t, f, vals, vs))
+            return 6
+    if '--require-notesplit' in sys.argv:
+        ns = edition_split_rows(args, 'note')
+        if ns:
+            print('FAIL: %d file(s) read in two editions with different clearance note text:' % len(ns))
+            for t, f, vals, vs in ns[:20]:
+                print('   %s %s notes %s' % (t, f, {k: v[:50] for k, v in vals.items()}))
+            return 7
     tf = tailfit_rows(args) if '--require-tailfit' in sys.argv else []
     if tf:
         print('FAIL: %d row(s) report a tail gap outside the reader noise band (+%.1f s / %.1f s):'
@@ -974,6 +996,67 @@ def main():
         print('FAIL: %d file(s) carry no usable per-row read record, and --require-reads was given' % noread)
         return 2
     return 1 if (files_shape or files_judge or files_both) else 0
+
+
+# ---------------------------------------------------------------- a clearance cannot rest on the read failing
+# A cleared verdict is a claim that the read is trustworthy. If the note's own explanation is a
+# span the reader did not produce at all - a phrase heard as nothing - the word alignment came
+# apart, and the row is unsettled whatever the verdict field says. Paired here with a tail gap
+# outside wG's band, because that is the conjunction that shows both failures in one row.
+UNSOUND_CLEAR = re.compile(r'\(nothing\)|heard as nothing|nothing\b', re.I)
+
+
+def unsound_clear_rows(paths):
+    bad = []
+    for path in paths:
+        try:
+            doc = json.load(open(path))
+        except Exception:
+            continue
+        for r in doc.get('files') or []:
+            rc = r.get('read_counts')
+            if not isinstance(rc, dict):
+                continue
+            for ed, blk in rc.items():
+                if not isinstance(blk, dict):
+                    continue
+                if str(blk.get('verdict') or '') != 'cleared':
+                    continue
+                tg = blk.get('tail_gap')
+                note = str(blk.get('note') or '')
+                if tg is not None and (float(tg) > TAIL_POS or float(tg) < TAIL_NEG) and UNSOUND_CLEAR.search(note):
+                    bad.append((os.path.basename(path), r.get('file', '?'), ed, blk.get('heard_words'),
+                                blk.get('expected_tokens'), float(tg), note.strip()[:120]))
+    return bad
+
+
+def edition_split_rows(paths, on='count'):
+    """One file read in two editions that disagree. Both cannot describe what was heard."""
+    bad = []
+    for path in paths:
+        try:
+            doc = json.load(open(path))
+        except Exception:
+            continue
+        for r in doc.get('files') or []:
+            rc = r.get('read_counts')
+            if not isinstance(rc, dict) or len(rc) < 2:
+                continue
+            blocks = {ed: b for ed, b in rc.items()
+                      if isinstance(b, dict) and isinstance(b.get('heard_words'), (int, float))}
+            if len(blocks) < 2:
+                continue
+            if on == 'count':
+                vals = {ed: b.get('heard_words') for ed, b in blocks.items()}
+                if len(set(vals.values())) > 1:
+                    bad.append((os.path.basename(path), r.get('file', '?'), vals,
+                                {ed: str(b.get('verdict') or '') for ed, b in blocks.items()}))
+            else:
+                vals = {ed: str(b.get('note') or '').strip() for ed, b in blocks.items()}
+                if len(set(vals.values())) > 1:
+                    bad.append((os.path.basename(path), r.get('file', '?'), vals,
+                                {ed: str(b.get('verdict') or '') for ed, b in blocks.items()}))
+    return bad
 
 
 # ---------------------------------------------------------------- tail gap beyond the reader's own noise
