@@ -559,7 +559,14 @@ The masters are 48000 Hz from misrquran.gov.eg.
     at الحي القيوم missing its first four words; counts 27 against 21 and 44 against 50. The text
     is complete, no audio is lost and a listener hears Ayat al-Kursi's opening at the end of the
     previous ayah. tools/paircount.py runs the test over the whole tree: 9,836 adjacent ayah pairs
-    carry both counts, 76 move in opposite directions by the same k, and 0 carry the fingerprint.
-    That zero is not a pass - the known positive is in part 5, which is not in the tree yet, so the
-    instrument has not been shown able to fire. Re-run it when part 5 lands and check 002254|002255
-    appears; a test that has never returned a hit is not evidence of absence.
+    carry both counts, 79 move in opposite directions by the same k, and 0 carry the fingerprint.
+    That zero is not a pass, and part 5 landed and showed why. 002254|002255 was a real late cut of
+    about four words - found by the count test, re-cut at the measured quiet-run midpoint, and now
+    reading 22 against 21 and 49 against 50, so it appears among the 79 at k=1 rather than at the
+    k=6 that the defect produced. More important: those rows carry counts and no first/last heard
+    tokens, and the fingerprint needs the tokens. So on that table the test could not have fired
+    whatever the audio said. paircount now prints the fraction of pairs that carry the tokens the
+    fingerprint needs, and a zero is quoted with that fraction or not at all. The pre-fix state was
+    never committed - the tree has one version of spans_002 with those rows and it is the corrected
+    one - so the instrument cannot be validated against the real positive after the fact; only the
+    arithmetic half can be, by supplying wA's reported counts.
