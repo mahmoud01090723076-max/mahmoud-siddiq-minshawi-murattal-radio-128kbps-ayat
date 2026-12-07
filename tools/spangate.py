@@ -1,13 +1,20 @@
 #!/usr/bin/env python3
-"""Gate a span table against the read-record schema. Exits non-zero on any offending row."""
-import json, sys, os, glob
+"""Gate a span table against the read-record schema.
+
+Two violation classes, counted separately:
+  SHAPE      a field is missing or under a different name. A spelling.
+  JUDGEMENT  a verdict outside the four values, a non-zero diff with verdict clean,
+             or a non-zero diff with no note. A decision that went missing.
+
+Exits non-zero when any violation is found.
+"""
+import json, sys, os
 
 VERDICTS = {'clean', 'cleared', 'stands', 'unsettled'}
 FIELDS = ['n', 'expected', 'diff', 'chunked', 'tail_gap', 'verdict', 'note']
 
 
 def rows_of(doc):
-    """Yield (file, edition, read-object) for every read the table records per row."""
     for r in doc.get('files') or []:
         name = r.get('file', '?')
         if isinstance(r.get('read'), dict) and 'verdict' in r['read']:
@@ -25,46 +32,59 @@ def rows_of(doc):
 
 def check(path):
     doc = json.load(open(path))
-    bad, seen = [], 0
+    shape, judge, seen = [], [], 0
     for name, ed, rd in rows_of(doc):
         seen += 1
-        why = []
         missing = [f for f in FIELDS if f not in rd]
         if missing:
-            why.append('missing ' + ','.join(missing))
+            shape.append((name, ed, 'missing ' + ','.join(missing)))
         v = rd.get('verdict')
         if v is not None and v not in VERDICTS:
-            why.append(f'verdict {v!r} not one of the four')
+            judge.append((name, ed, 'verdict %r not one of the four' % (v,)))
         diff = rd.get('diff')
         if diff not in (0, None):
             if v == 'clean':
-                why.append(f'non-zero diff {diff} with verdict clean')
+                judge.append((name, ed, 'non-zero diff %s with verdict clean' % diff))
             if not (rd.get('note') or '').strip():
-                why.append(f'non-zero diff {diff} with no note')
-        if why:
-            bad.append((name, ed, '; '.join(why)))
-    return seen, bad
+                judge.append((name, ed, 'non-zero diff %s with no note' % diff))
+    return seen, shape, judge
 
 
 def main():
-    paths = sys.argv[1:]
-    total = passed = failed = noread = 0
-    for p in paths:
+    total = passed = noread = 0
+    files_shape = files_judge = files_both = 0
+    n_shape = n_judge = 0
+    for p in sys.argv[1:]:
         total += 1
-        seen, bad = check(p)
+        seen, shape, judge = check(p)
         if seen == 0:
             noread += 1
-            print(f'NO-READ   {os.path.basename(p)}')
-        elif bad:
-            failed += 1
-            print(f'FAIL      {os.path.basename(p)}  {len(bad)} row(s)')
-            for name, ed, why in bad:
-                print(f'            {name} [{ed}] {why}')
-        else:
+            print('NO-READ   %s' % os.path.basename(p))
+            continue
+        if not shape and not judge:
             passed += 1
-            print(f'PASS      {os.path.basename(p)}  {seen} read(s)')
-    print(f'\n{total} files: {passed} pass, {failed} fail, {noread} with no per-row read record')
-    return 1 if failed else 0
+            print('PASS      %s  %d read(s)' % (os.path.basename(p), seen))
+            continue
+        if shape and judge:
+            files_both += 1
+        elif shape:
+            files_shape += 1
+        else:
+            files_judge += 1
+        n_shape += len(shape)
+        n_judge += len(judge)
+        print('FAIL      %s  shape %d  judgement %d' % (os.path.basename(p), len(shape), len(judge)))
+        for name, ed, why in shape[:3]:
+            print('            SHAPE     %s [%s] %s' % (name, ed, why))
+        for name, ed, why in judge[:3]:
+            print('            JUDGEMENT %s [%s] %s' % (name, ed, why))
+        if len(shape) > 3 or len(judge) > 3:
+            print('            ... %d shape, %d judgement in total' % (len(shape), len(judge)))
+    print('')
+    print('%d files: %d pass, %d shape-only, %d judgement-only, %d both, %d no per-row read record'
+          % (total, passed, files_shape, files_judge, files_both, noread))
+    print('violations: %d shape (spelling), %d judgement (a decision missing)' % (n_shape, n_judge))
+    return 1 if (files_shape or files_judge or files_both) else 0
 
 
 if __name__ == '__main__':
