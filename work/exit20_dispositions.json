@@ -1,17 +1,19 @@
 {
  "gate": "exit 20 - a positive verdict with a count at least 3 below the ayah token count",
- "population": 107,
+ "population": 108,
  "reference": "tools/text_tokens.json, tokens per ayah",
  "dispositions": {
+  "reader-collapse": 1,
   "unexplained": 107
  },
  "notes": [
   "no row lands in muqatta'at or basmala handling: no file is 000 or 001, so the class does not reach this gate here",
   "no row lands in a tokenisation difference: the uthmani text and the token file agree on the token count for every one of the 107 ayahs",
   "8 rows carry a token list and were tested for fusion by joining consecutive heard tokens against the reference; none was found, so they stay unexplained rather than being assigned a class the evidence does not support",
-  "the remaining 99 have no read in the row at all, so no screen in this tree can classify them: each needs a read"
+  "the remaining 99 have no read in the row at all, so no screen in this tree can classify them: each needs a read",
+  "one row is classified: 009117 [128] is a reader-collapse, five short reference words with the per-token duration longer than the median and both ends on the ayah's own words, so it is a finding about the read and not audio missing from the file. It is not a re-cut and it does not close the seam question, and a seam finding does not close it"
  ],
- "next": "a read per row, then the same four dispositions; anything still unexplained goes to the owner",
+ "next": "a read per row, then the same dispositions; anything still unexplained goes to the owner. A reader-collapse is recorded, not fixed: it stays on the list until a read at the same count with the tokens present takes it off",
  "rows": [
   {
    "table": "spans_002.json",
@@ -535,6 +537,17 @@
    "tokens": null,
    "note": "whole-file re-read: coverage 0.84 only; read is 9:83 to الخالفين",
    "disposition": "unexplained"
+  },
+  {
+   "table": "spans_009.json",
+   "file": "009117.mp3",
+   "ed": "128",
+   "n": 22,
+   "ref_n": 27,
+   "deficit": 5,
+   "tokens": null,
+   "note": "whole-file read with word timestamps, 22 of 27, opens لقد and closes الرحيم, both the ayah's own words; the five reference words من, بعد, ما, كاد, يزيغ carry no heard token; per-token 45.285/27 = 1.677 s against the 1.508 s median, so the time supports a collapse rather than a truncated read",
+   "disposition": "reader-collapse"
   },
   {
    "table": "spans_009.json",
