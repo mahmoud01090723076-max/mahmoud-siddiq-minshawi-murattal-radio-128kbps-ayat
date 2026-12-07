@@ -10,15 +10,17 @@ import json
 import sys
 
 DRY = '--write' not in sys.argv
-STAMPS = '/downloads/juz30_stamps-9c3caf59.json'
-AUDIO = '/downloads/juz30_audio-330db071.json'
-HOLD_NOTES = {('096019.mp3', '128'), ('096019.mp3', '64'),
-              ('102008.mp3', '128'), ('102008.mp3', '64')}
+STAMPS = '/downloads/juz30_stamps-2f4000b2.json'
+AUDIO = ['/downloads/juz30_audio-330db071.json', '/downloads/juz30_audio_108-cbd8146b.json']
+HOLD_NOTES = set()  # 096019 and 102008 notes arrived with the second payload: tokenisation splits
 
 st = json.load(open(STAMPS))
-au = json.load(open(AUDIO))
 by = {(s['file'], s['ed']): s for s in st}
-aby = {(a['file'], a['ed']): a for a in au}
+aby = {}
+for _path in AUDIO:
+    for a in json.load(open(_path)):
+        aby[(a['file'], a['ed'])] = a
+SRC_108 = 'sample_delta here is decoded samples versus container duration, not plan-relative: surah 108 is the hand-cut reference and carries no plan_span'
 
 tables = ['work/spans_%03d.json' % n for n in range(86, 115)]
 applied = missing_row = missing_audio = notes = 0
@@ -55,6 +57,8 @@ for path in tables:
             else:
                 blk['br'] = a['br']
                 blk['sample_delta'] = a['sample_delta']
+                if f.startswith('108'):
+                    blk['sample_delta_note'] = SRC_108
             note = (s.get('note') or '').strip()
             if note and (f, ed) not in HOLD_NOTES:
                 blk['note'] = note
