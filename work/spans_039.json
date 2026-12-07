@@ -190,26 +190,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "بسم",
+     "last_heard": "الرحيم",
+     "first_expected": "بسم",
+     "last_expected": "الرحيم",
      "heard_words": 4,
      "expected_tokens": 4,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 1.0,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "بسم",
+     "last_heard": "الرحيم",
+     "first_expected": "بسم",
+     "last_expected": "الرحيم",
      "heard_words": 4,
      "expected_tokens": 4,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 1.0,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -242,36 +260,44 @@
    },
    "read_counts": {
     "128": {
-     "placement": {
-      "decided_by": "order",
-      "occurrence": 1,
-      "candidates": 3
-     },
+     "first_heard": "تنزيل",
+     "last_heard": "الحكيم",
+     "first_expected": "تنزيل",
+     "last_expected": "الحكيم",
      "heard_words": 6,
      "expected_tokens": 6,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.55,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
-     "placement": {
-      "decided_by": "order",
-      "occurrence": 1,
-      "candidates": 3
-     },
+     "first_heard": "تنزيل",
+     "last_heard": "الحكيم",
+     "first_expected": "تنزيل",
+     "last_expected": "الحكيم",
      "heard_words": 6,
      "expected_tokens": 6,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.55,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -304,26 +330,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "ان",
+     "last_heard": "الدين",
+     "first_expected": "انا",
+     "last_expected": "الدين",
      "heard_words": 10,
      "expected_tokens": 10,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.19,
      "verdict": "clean",
-     "note": ""
+     "note": "edge ladder: first 'ان' against 'انا' on rung 3 (skeleton), last 'الدين' against 'الدين' on rung 1 (exact); both are the ayah's own edge words as the reader spells them",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "skeleton",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "ان",
+     "last_heard": "الدين",
+     "first_expected": "انا",
+     "last_expected": "الدين",
      "heard_words": 10,
      "expected_tokens": 10,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.19,
      "verdict": "clean",
-     "note": ""
+     "note": "edge ladder: first 'ان' against 'انا' on rung 3 (skeleton), last 'الدين' against 'الدين' on rung 1 (exact); both are the ayah's own edge words as the reader spells them",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "skeleton",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -356,26 +400,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "الال",
+     "last_heard": "كفار",
+     "first_expected": "الا",
+     "last_expected": "كفار",
      "heard_words": 30,
      "expected_tokens": 33,
      "diff": -3,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.67,
      "verdict": "cleared",
-     "note": "named pair: word 1 heard 'ألال' against reference 'الا'; last word 'كفار' against reference 'كفار'"
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'الال' against 'الا' (skeleton), last 'كفار' against 'كفار' (exact); n 30 of 33, transcript ends 40.00 of a 40.67 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "skeleton",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "الال",
+     "last_heard": "كفار",
+     "first_expected": "الا",
+     "last_expected": "كفار",
      "heard_words": 30,
      "expected_tokens": 33,
      "diff": -3,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.79,
      "verdict": "cleared",
-     "note": "named pair: word 1 heard 'ألال' against reference 'الا'; last word 'كفار' against reference 'كفار'"
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'الال' against 'الا' (skeleton), last 'كفار' against 'كفار' (exact); n 30 of 33, transcript ends 39.88 of a 40.67 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "skeleton",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -408,26 +470,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "لو",
+     "last_heard": "القهار",
+     "first_expected": "لو",
+     "last_expected": "القهار",
      "heard_words": 16,
      "expected_tokens": 16,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.93,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "لو",
+     "last_heard": "القهار",
+     "first_expected": "لو",
+     "last_expected": "القهار",
      "heard_words": 16,
      "expected_tokens": 16,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.93,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -460,26 +540,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "خلق",
+     "last_heard": "الغفار",
+     "first_expected": "خلق",
+     "last_expected": "الغفر",
      "heard_words": 23,
      "expected_tokens": 23,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.61,
      "verdict": "clean",
-     "note": ""
+     "note": "edge ladder: first 'خلق' against 'خلق' on rung 1 (exact), last 'الغفار' against 'الغفر' on rung 3 (skeleton); both are the ayah's own edge words as the reader spells them",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "skeleton"
+     }
     },
     "64": {
+     "first_heard": "خلق",
+     "last_heard": "الغفار",
+     "first_expected": "خلق",
+     "last_expected": "الغفر",
      "heard_words": 23,
      "expected_tokens": 23,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.61,
      "verdict": "clean",
-     "note": ""
+     "note": "edge ladder: first 'خلق' against 'خلق' on rung 1 (exact), last 'الغفار' against 'الغفر' on rung 3 (skeleton); both are the ayah's own edge words as the reader spells them",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "skeleton"
+     }
     }
    },
    "part": 52,
@@ -518,26 +616,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "خلقكم",
+     "last_heard": "تصرفون",
+     "first_expected": "خلقكم",
+     "last_expected": "تصرفون",
      "heard_words": 36,
      "expected_tokens": 36,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 1.24,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "خلقكم",
+     "last_heard": "تصرفون",
+     "first_expected": "خلقكم",
+     "last_expected": "تصرفون",
      "heard_words": 35,
      "expected_tokens": 36,
      "diff": -1,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.56,
      "verdict": "cleared",
-     "note": "named pair: word 4 heard 'واحدة' against reference 'وحده'; last word 'تصرفون' against reference 'تصرفون'"
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'خلقكم' against 'خلقكم' (exact), last 'تصرفون' against 'تصرفون' (exact); n 35 of 36, transcript ends 50.68 of a 51.24 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -576,26 +692,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "ان",
+     "last_heard": "الصدور",
+     "first_expected": "ان",
+     "last_expected": "الصدور",
      "heard_words": 31,
      "expected_tokens": 31,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.32,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "ان",
+     "last_heard": "الصدور",
+     "first_expected": "ان",
+     "last_expected": "الصدور",
      "heard_words": 31,
      "expected_tokens": 31,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.16,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -634,26 +768,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "واذا",
+     "last_heard": "النار",
+     "first_expected": "واذا",
+     "last_expected": "النار",
      "heard_words": 33,
      "expected_tokens": 34,
      "diff": -1,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.39,
      "verdict": "cleared",
-     "note": "named pair: word 1 heard 'وإذا' against reference 'واذا'; last word 'النار' against reference 'النار'"
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'واذا' against 'واذا' (exact), last 'النار' against 'النار' (exact); n 33 of 34, transcript ends 48.00 of a 48.39 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "واذا",
+     "last_heard": "النار",
+     "first_expected": "واذا",
+     "last_expected": "النار",
      "heard_words": 33,
      "expected_tokens": 34,
      "diff": -1,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.39,
      "verdict": "cleared",
-     "note": "named pair: word 1 heard 'وإذا' against reference 'واذا'; last word 'النار' against reference 'النار'"
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'واذا' against 'واذا' (exact), last 'النار' against 'النار' (exact); n 33 of 34, transcript ends 48.00 of a 48.39 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -686,26 +838,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "اما",
+     "last_heard": "الالباب",
+     "first_expected": "امن",
+     "last_expected": "الالبب",
      "heard_words": 24,
      "expected_tokens": 24,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
+     "tail_gap": 1.25,
+     "verdict": "cleared",
+     "note": "cleared on the first edge: first heard 'اما' against the ayah's own first word 'امن', below every rung of the edge ladder (below-threshold), so the opening word is heard as a different word; last heard 'الالباب' against 'الالبب' (skeleton); n 24 of 24, transcript ends 34.00 of a 35.25 s file, so the audio runs to its end and this is a reading, not a missing cut. No re-cut.",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
      "transcript": "whole-file",
-     "verdict": "clean",
-     "note": ""
+     "edge_pass": false,
+     "edge_grade": {
+      "first": "below-threshold",
+      "last": "skeleton"
+     }
     },
     "64": {
+     "first_heard": "اما",
+     "last_heard": "الالباب",
+     "first_expected": "امن",
+     "last_expected": "الالبب",
      "heard_words": 24,
      "expected_tokens": 24,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
+     "tail_gap": 1.25,
+     "verdict": "cleared",
+     "note": "cleared on the first edge: first heard 'اما' against the ayah's own first word 'امن', below every rung of the edge ladder (below-threshold), so the opening word is heard as a different word; last heard 'الالباب' against 'الالبب' (skeleton); n 24 of 24, transcript ends 34.00 of a 35.25 s file, so the audio runs to its end and this is a reading, not a missing cut. No re-cut.",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
      "transcript": "whole-file",
-     "verdict": "clean",
-     "note": ""
+     "edge_pass": false,
+     "edge_grade": {
+      "first": "below-threshold",
+      "last": "skeleton"
+     }
     }
    },
    "part": 52,
@@ -738,26 +908,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "قل",
+     "last_heard": "حساب",
+     "first_expected": "قل",
+     "last_expected": "حساب",
      "heard_words": 22,
      "expected_tokens": 21,
      "diff": 1,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.78,
      "verdict": "cleared",
-     "note": "named pair: word 2 heard 'يا' against reference 'يعباد'; last word 'حساب' against reference 'حساب'"
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'قل' against 'قل' (exact), last 'حساب' against 'حساب' (exact); n 22 of 21, transcript ends 28.38 of a 29.16 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "قل",
+     "last_heard": "حساب",
+     "first_expected": "قل",
+     "last_expected": "حساب",
      "heard_words": 22,
      "expected_tokens": 21,
      "diff": 1,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.76,
      "verdict": "cleared",
-     "note": "named pair: word 2 heard 'يا' against reference 'يعباد'; last word 'حساب' against reference 'حساب'"
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'قل' against 'قل' (exact), last 'حساب' against 'حساب' (exact); n 22 of 21, transcript ends 28.40 of a 29.16 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -790,26 +978,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "قل",
+     "last_heard": "الدين",
+     "first_expected": "قل",
+     "last_expected": "الدين",
      "heard_words": 9,
      "expected_tokens": 9,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.15,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "قل",
+     "last_heard": "الدين",
+     "first_expected": "قل",
+     "last_expected": "الدين",
      "heard_words": 9,
      "expected_tokens": 9,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.15,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -842,26 +1048,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "وامرت",
+     "last_heard": "المسلمين",
+     "first_expected": "وامرت",
+     "last_expected": "المسلمين",
      "heard_words": 5,
      "expected_tokens": 5,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.59,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "وامرت",
+     "last_heard": "المسلمين",
+     "first_expected": "وامرت",
+     "last_expected": "المسلمين",
      "heard_words": 5,
      "expected_tokens": 5,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.59,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -894,36 +1118,44 @@
    },
    "read_counts": {
     "128": {
-     "placement": {
-      "decided_by": "order",
-      "occurrence": 1,
-      "candidates": 2
-     },
+     "first_heard": "قل",
+     "last_heard": "عظيم",
+     "first_expected": "قل",
+     "last_expected": "عظيم",
      "heard_words": 9,
      "expected_tokens": 9,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 1.06,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
-     "placement": {
-      "decided_by": "order",
-      "occurrence": 1,
-      "candidates": 2
-     },
+     "first_heard": "قل",
+     "last_heard": "عظيم",
+     "first_expected": "قل",
+     "last_expected": "عظيم",
      "heard_words": 9,
      "expected_tokens": 9,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 1.06,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -956,26 +1188,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "قل",
+     "last_heard": "ديني",
+     "first_expected": "قل",
+     "last_expected": "ديني",
      "heard_words": 6,
      "expected_tokens": 6,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.67,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "قل",
+     "last_heard": "ديني",
+     "first_expected": "قل",
+     "last_expected": "ديني",
      "heard_words": 6,
      "expected_tokens": 6,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.67,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -1008,26 +1258,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "فعبدوا",
+     "last_heard": "المبين",
+     "first_expected": "فاعبدوا",
+     "last_expected": "المبين",
      "heard_words": 19,
      "expected_tokens": 19,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 1.99,
      "verdict": "clean",
-     "note": ""
+     "note": "edge ladder: first 'فعبدوا' against 'فاعبدوا' on rung 3 (skeleton), last 'المبين' against 'المبين' on rung 1 (exact); both are the ayah's own edge words as the reader spells them",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "skeleton",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "فعبدوا",
+     "last_heard": "المبين",
+     "first_expected": "فاعبدوا",
+     "last_expected": "المبين",
      "heard_words": 19,
      "expected_tokens": 19,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.19,
      "verdict": "clean",
-     "note": ""
+     "note": "edge ladder: first 'فعبدوا' against 'فاعبدوا' on rung 3 (skeleton), last 'المبين' against 'المبين' on rung 1 (exact); both are the ayah's own edge words as the reader spells them",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "skeleton",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -1060,26 +1328,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "لهم",
+     "last_heard": "فاتقون",
+     "first_expected": "لهم",
+     "last_expected": "فاتقون",
      "heard_words": 17,
      "expected_tokens": 16,
      "diff": 1,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.46,
      "verdict": "cleared",
-     "note": "named pair: word 4 heard 'ضلل' against reference 'ظلل'; last word 'فاتقون' against reference 'فاتقون'"
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'لهم' against 'لهم' (exact), last 'فاتقون' against 'فاتقون' (exact); n 17 of 16, transcript ends 22.50 of a 22.96 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "لهم",
+     "last_heard": "فاتقون",
+     "first_expected": "لهم",
+     "last_expected": "فاتقون",
      "heard_words": 17,
      "expected_tokens": 16,
      "diff": 1,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.46,
      "verdict": "cleared",
-     "note": "named pair: word 14 heard 'عبادة' against reference 'عباده'; last word 'فاتقون' against reference 'فاتقون'"
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'لهم' against 'لهم' (exact), last 'فاتقون' against 'فاتقون' (exact); n 17 of 16, transcript ends 22.50 of a 22.96 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -1112,26 +1398,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "والذين",
+     "last_heard": "عباد",
+     "first_expected": "والذين",
+     "last_expected": "عباد",
      "heard_words": 12,
      "expected_tokens": 12,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.48,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "والذين",
+     "last_heard": "عباد.",
+     "first_expected": "والذين",
+     "last_expected": "عباد",
      "heard_words": 12,
      "expected_tokens": 12,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.48,
      "verdict": "clean",
-     "note": ""
+     "note": "edge ladder: first 'والذين' against 'والذين' on rung 1 (exact), last 'عباد.' against 'عباد' on rung 4 (containment); both are the ayah's own edge words as the reader spells them",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "containment"
+     }
     }
    },
    "part": 52,
@@ -1164,26 +1468,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "الذين",
+     "last_heard": "الالباب",
+     "first_expected": "الذين",
+     "last_expected": "الالبب",
      "heard_words": 13,
      "expected_tokens": 13,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.84,
      "verdict": "clean",
-     "note": ""
+     "note": "edge ladder: first 'الذين' against 'الذين' on rung 1 (exact), last 'الالباب' against 'الالبب' on rung 3 (skeleton); both are the ayah's own edge words as the reader spells them",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "skeleton"
+     }
     },
     "64": {
+     "first_heard": "الذين",
+     "last_heard": "الالباب",
+     "first_expected": "الذين",
+     "last_expected": "الالبب",
      "heard_words": 13,
      "expected_tokens": 13,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.84,
      "verdict": "clean",
-     "note": ""
+     "note": "edge ladder: first 'الذين' against 'الذين' on rung 1 (exact), last 'الالباب' against 'الالبب' on rung 3 (skeleton); both are the ayah's own edge words as the reader spells them",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "skeleton"
+     }
     }
    },
    "part": 52,
@@ -1216,26 +1538,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "اف",
+     "last_heard": "النار",
+     "first_expected": "افمن",
+     "last_expected": "النار",
      "heard_words": 12,
      "expected_tokens": 10,
      "diff": 2,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.96,
      "verdict": "cleared",
-     "note": "named pair: word 1 heard 'أف' against reference 'افمن'; last word 'النار' against reference 'النار'"
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'اف' against 'افمن' (containment), last 'النار' against 'النار' (exact); n 12 of 10, transcript ends 13.80 of a 14.76 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "containment",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "اف",
+     "last_heard": "النار",
+     "first_expected": "افمن",
+     "last_expected": "النار",
      "heard_words": 12,
      "expected_tokens": 10,
      "diff": 2,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.96,
      "verdict": "cleared",
-     "note": "named pair: word 1 heard 'أف' against reference 'افمن'; last word 'النار' against reference 'النار'"
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'اف' against 'افمن' (containment), last 'النار' against 'النار' (exact); n 12 of 10, transcript ends 13.80 of a 14.76 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "containment",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -1268,26 +1608,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "لكن",
+     "last_heard": "المعاد",
+     "first_expected": "لكن",
+     "last_expected": "الميعاد",
      "heard_words": 20,
      "expected_tokens": 20,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.69,
      "verdict": "clean",
-     "note": ""
+     "note": "edge ladder: first 'لكن' against 'لكن' on rung 1 (exact), last 'المعاد' against 'الميعاد' on rung 3 (skeleton); both are the ayah's own edge words as the reader spells them",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "skeleton"
+     }
     },
     "64": {
+     "first_heard": "لكن",
+     "last_heard": "الميعاد",
+     "first_expected": "لكن",
+     "last_expected": "الميعاد",
      "heard_words": 20,
      "expected_tokens": 20,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.69,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -1320,26 +1678,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "الم",
+     "last_heard": "الالباب",
+     "first_expected": "الم",
+     "last_expected": "الالبب",
      "heard_words": 32,
      "expected_tokens": 31,
      "diff": 1,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.89,
      "verdict": "cleared",
-     "note": "named pair: word 1 heard 'ألم' against reference 'الم'; last word 'الألباب' against reference 'الالبب'"
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'الم' against 'الم' (exact), last 'الالباب' against 'الالبب' (skeleton); n 32 of 31, transcript ends 45.00 of a 45.89 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "skeleton"
+     }
     },
     "64": {
+     "first_heard": "الم",
+     "last_heard": "الالباب",
+     "first_expected": "الم",
+     "last_expected": "الالبب",
      "heard_words": 32,
      "expected_tokens": 31,
      "diff": 1,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.89,
      "verdict": "cleared",
-     "note": "named pair: word 1 heard 'ألم' against reference 'الم'; last word 'الألباب' against reference 'الالبب'"
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'الم' against 'الم' (exact), last 'الالباب' against 'الالبب' (skeleton); n 32 of 31, transcript ends 45.00 of a 45.89 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "skeleton"
+     }
     }
    },
    "part": 52,
@@ -1372,26 +1748,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "اف",
+     "last_heard": "مبين",
+     "first_expected": "افمن",
+     "last_expected": "مبين",
      "heard_words": 21,
      "expected_tokens": 20,
      "diff": 1,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 1.67,
      "verdict": "cleared",
-     "note": "named pair: word 1 heard 'أف' against reference 'افمن'; last word 'مبين' against reference 'مبين'"
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'اف' against 'افمن' (containment), last 'مبين' against 'مبين' (exact); n 21 of 20, transcript ends 27.00 of a 28.67 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "containment",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "اف",
+     "last_heard": "مبين",
+     "first_expected": "افمن",
+     "last_expected": "مبين",
      "heard_words": 21,
      "expected_tokens": 20,
      "diff": 1,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 1.67,
      "verdict": "cleared",
-     "note": "named pair: word 1 heard 'أف' against reference 'افمن'; last word 'مبين' against reference 'مبين'"
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'اف' against 'افمن' (containment), last 'مبين' against 'مبين' (exact); n 21 of 20, transcript ends 27.00 of a 28.67 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "containment",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -1424,26 +1818,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "الله",
+     "last_heard": "هاد",
+     "first_expected": "الله",
+     "last_expected": "هاد",
      "heard_words": 35,
      "expected_tokens": 34,
      "diff": 1,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.15,
      "verdict": "cleared",
-     "note": "named pair: word 3 heard 'أحسن' against reference 'احسن'; last word 'هاد' against reference 'هاد'"
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'الله' against 'الله' (exact), last 'هاد' against 'هاد' (exact); n 35 of 34, transcript ends 43.00 of a 43.15 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "الله",
+     "last_heard": "هاد",
+     "first_expected": "الله",
+     "last_expected": "هاد",
      "heard_words": 35,
      "expected_tokens": 34,
      "diff": 1,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.15,
      "verdict": "cleared",
-     "note": "named pair: word 3 heard 'أحسن' against reference 'احسن'; last word 'هاد' against reference 'هاد'"
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'الله' against 'الله' (exact), last 'هاد' against 'هاد' (exact); n 35 of 34, transcript ends 43.00 of a 43.15 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -1476,26 +1888,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "اف",
+     "last_heard": "تكسبون",
+     "first_expected": "افمن",
+     "last_expected": "تكسبون",
      "heard_words": 14,
      "expected_tokens": 13,
      "diff": 1,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 1.05,
      "verdict": "cleared",
-     "note": "named pair: word 1 heard 'أف' against reference 'افمن'; last word 'تكسبون' against reference 'تكسبون'"
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'اف' against 'افمن' (containment), last 'تكسبون' against 'تكسبون' (exact); n 14 of 13, transcript ends 19.00 of a 20.05 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "containment",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "اف",
+     "last_heard": "تكسبون",
+     "first_expected": "افمن",
+     "last_expected": "تكسبون",
      "heard_words": 14,
      "expected_tokens": 13,
      "diff": 1,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 1.05,
      "verdict": "cleared",
-     "note": "named pair: word 1 heard 'أف' against reference 'افمن'; last word 'تكسبون' against reference 'تكسبون'"
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'اف' against 'افمن' (containment), last 'تكسبون' against 'تكسبون' (exact); n 14 of 13, transcript ends 19.00 of a 20.05 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "containment",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -1528,26 +1958,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "كذب",
+     "last_heard": "يشعرون",
+     "first_expected": "كذب",
+     "last_expected": "يشعرون",
      "heard_words": 10,
      "expected_tokens": 10,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.87,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "كذب",
+     "last_heard": "يشعرون",
+     "first_expected": "كذب",
+     "last_expected": "يشعرون",
      "heard_words": 10,
      "expected_tokens": 10,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.87,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -1580,26 +2028,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "فاذاقهم",
+     "last_heard": "يعلمون",
+     "first_expected": "فاذاقهم",
+     "last_expected": "يعلمون",
      "heard_words": 12,
      "expected_tokens": 12,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 1.15,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "فاذاقهم",
+     "last_heard": "يعلمون",
+     "first_expected": "فاذاقهم",
+     "last_expected": "يعلمون",
      "heard_words": 12,
      "expected_tokens": 12,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.65,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -1632,26 +2098,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "ولقد",
+     "last_heard": "يتذكرون",
+     "first_expected": "ولقد",
+     "last_expected": "يتذكرون",
      "heard_words": 12,
      "expected_tokens": 11,
      "diff": 1,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 1.07,
      "verdict": "cleared",
-     "note": "named pair: word 6 heard 'القرآن' against reference 'القران'; last word 'يتذكرون' against reference 'يتذكرون'"
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'ولقد' against 'ولقد' (exact), last 'يتذكرون' against 'يتذكرون' (exact); n 12 of 11, transcript ends 13.00 of a 14.07 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "ولقد",
+     "last_heard": "يتذكرون",
+     "first_expected": "ولقد",
+     "last_expected": "يتذكرون",
      "heard_words": 12,
      "expected_tokens": 11,
      "diff": 1,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 1.07,
      "verdict": "cleared",
-     "note": "named pair: word 6 heard 'القرآن' against reference 'القران'; last word 'يتذكرون' against reference 'يتذكرون'"
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'ولقد' against 'ولقد' (exact), last 'يتذكرون' against 'يتذكرون' (exact); n 12 of 11, transcript ends 13.00 of a 14.07 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -1684,26 +2168,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "قرانا",
+     "last_heard": "يتقون",
+     "first_expected": "قرانا",
+     "last_expected": "يتقون",
      "heard_words": 7,
      "expected_tokens": 7,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.81,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "قرانا",
+     "last_heard": "يتقون",
+     "first_expected": "قرانا",
+     "last_expected": "يتقون",
      "heard_words": 7,
      "expected_tokens": 7,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.81,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -1736,26 +2238,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "ضرب",
+     "last_heard": "يعلمون",
+     "first_expected": "ضرب",
+     "last_expected": "يعلمون",
      "heard_words": 19,
      "expected_tokens": 19,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.59,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "ضرب",
+     "last_heard": "يعلمون",
+     "first_expected": "ضرب",
+     "last_expected": "يعلمون",
      "heard_words": 19,
      "expected_tokens": 19,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.55,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -1788,26 +2308,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "انك",
+     "last_heard": "ميتون",
+     "first_expected": "انك",
+     "last_expected": "ميتون",
      "heard_words": 4,
      "expected_tokens": 4,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.34,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "انك",
+     "last_heard": "ميتون",
+     "first_expected": "انك",
+     "last_expected": "ميتون",
      "heard_words": 4,
      "expected_tokens": 4,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.34,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -1840,26 +2378,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "ثم",
+     "last_heard": "تختصمون",
+     "first_expected": "ثم",
+     "last_expected": "تختصمون",
      "heard_words": 7,
      "expected_tokens": 7,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.2,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "ثم",
+     "last_heard": "تختصمون",
+     "first_expected": "ثم",
+     "last_expected": "تختصمون",
      "heard_words": 7,
      "expected_tokens": 7,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.2,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -1892,26 +2448,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "فمن",
+     "last_heard": "للكافرين",
+     "first_expected": "فمن",
+     "last_expected": "للكفرين",
      "heard_words": 16,
      "expected_tokens": 15,
      "diff": 1,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 1.26,
      "verdict": "cleared",
-     "note": "named pair: word 2 heard 'أظلم' against reference 'اظلم'; last word 'للكافرين' against reference 'للكفرين'"
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'فمن' against 'فمن' (exact), last 'للكافرين' against 'للكفرين' (skeleton); n 16 of 15, transcript ends 18.00 of a 19.26 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "skeleton"
+     }
     },
     "64": {
+     "first_heard": "فمن",
+     "last_heard": "للكافرين",
+     "first_expected": "فمن",
+     "last_expected": "للكفرين",
      "heard_words": 16,
      "expected_tokens": 15,
      "diff": 1,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 1.26,
      "verdict": "cleared",
-     "note": "named pair: word 2 heard 'أظلم' against reference 'اظلم'; last word 'للكافرين' against reference 'للكفرين'"
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'فمن' against 'فمن' (exact), last 'للكافرين' against 'للكفرين' (skeleton); n 16 of 15, transcript ends 18.00 of a 19.26 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "skeleton"
+     }
     }
    },
    "part": 52,
@@ -1944,26 +2518,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "والذي",
+     "last_heard": "المتقون",
+     "first_expected": "والذي",
+     "last_expected": "المتقون",
      "heard_words": 8,
      "expected_tokens": 8,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.78,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "والذي",
+     "last_heard": "المتقون",
+     "first_expected": "والذي",
+     "last_expected": "المتقون",
      "heard_words": 8,
      "expected_tokens": 8,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.78,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -1996,26 +2588,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "لهم",
+     "last_heard": "المحسنين",
+     "first_expected": "لهم",
+     "last_expected": "المحسنين",
      "heard_words": 8,
      "expected_tokens": 8,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.24,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "لهم",
+     "last_heard": "المحسنين",
+     "first_expected": "لهم",
+     "last_expected": "المحسنين",
      "heard_words": 8,
      "expected_tokens": 8,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.24,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -2048,26 +2658,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "ليكفر",
+     "last_heard": "يعملون",
+     "first_expected": "ليكفر",
+     "last_expected": "يعملون",
      "heard_words": 12,
      "expected_tokens": 12,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.66,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "ليكفر",
+     "last_heard": "يعملون",
+     "first_expected": "ليكفر",
+     "last_expected": "يعملون",
      "heard_words": 12,
      "expected_tokens": 12,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.66,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -2100,26 +2728,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "اليس",
+     "last_heard": "هاد",
+     "first_expected": "اليس",
+     "last_expected": "هاد",
      "heard_words": 15,
      "expected_tokens": 15,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.96,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "اليس",
+     "last_heard": "هاد",
+     "first_expected": "اليس",
+     "last_expected": "هاد",
      "heard_words": 15,
      "expected_tokens": 15,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.96,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -2152,26 +2798,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "ومن",
+     "last_heard": "ذانتقام",
+     "first_expected": "ومن",
+     "last_expected": "انتقام",
      "heard_words": 11,
      "expected_tokens": 12,
      "diff": -1,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.0,
      "verdict": "cleared",
-     "note": "named pair: word 8 heard 'أليس' against reference 'اليس'; last word 'ذانتقام' against reference 'انتقام'"
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'ومن' against 'ومن' (exact), last 'ذانتقام' against 'انتقام' (containment); n 11 of 12, transcript ends 15.00 of a 15.00 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "containment"
+     }
     },
     "64": {
+     "first_heard": "ومن",
+     "last_heard": "تقام",
+     "first_expected": "ومن",
+     "last_expected": "انتقام",
      "heard_words": 11,
      "expected_tokens": 12,
      "diff": -1,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.0,
      "verdict": "cleared",
-     "note": "named pair: word 4 heard 'فماله' against reference 'فما'; last word 'تقام' against reference 'انتقام'"
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'ومن' against 'ومن' (exact), last 'تقام' against 'انتقام' (containment); n 11 of 12, transcript ends 15.00 of a 15.00 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "containment"
+     }
     }
    },
    "part": 52,
@@ -2204,26 +2868,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "ولان",
+     "last_heard": "المتوكلون",
+     "first_expected": "ولئن",
+     "last_expected": "المتوكلون",
      "heard_words": 35,
      "expected_tokens": 36,
      "diff": -1,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 1.23,
      "verdict": "cleared",
-     "note": "named pair: word 1 heard 'ولإن' against reference 'ولئن'; last word 'المتوكلون' against reference 'المتوكلون'"
+     "note": "cleared on the first edge: first heard 'ولان' against the ayah's own first word 'ولئن', below every rung of the edge ladder (below-threshold), so the opening word is heard as a different word; last heard 'المتوكلون' against 'المتوكلون' (exact); n 35 of 36, transcript ends 52.00 of a 53.23 s file, so the audio runs to its end and this is a reading, not a missing cut. No re-cut.",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": false,
+     "edge_grade": {
+      "first": "below-threshold",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "ولان",
+     "last_heard": "المتوكلون",
+     "first_expected": "ولئن",
+     "last_expected": "المتوكلون",
      "heard_words": 35,
      "expected_tokens": 36,
      "diff": -1,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 1.23,
      "verdict": "cleared",
-     "note": "named pair: word 1 heard 'ولإن' against reference 'ولئن'; last word 'المتوكلون' against reference 'المتوكلون'"
+     "note": "cleared on the first edge: first heard 'ولان' against the ayah's own first word 'ولئن', below every rung of the edge ladder (below-threshold), so the opening word is heard as a different word; last heard 'المتوكلون' against 'المتوكلون' (exact); n 35 of 36, transcript ends 52.00 of a 53.23 s file, so the audio runs to its end and this is a reading, not a missing cut. No re-cut.",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": false,
+     "edge_grade": {
+      "first": "below-threshold",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -2256,26 +2938,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "قل",
+     "last_heard": "تعلمون",
+     "first_expected": "قل",
+     "last_expected": "تعلمون",
      "heard_words": 10,
      "expected_tokens": 9,
      "diff": 1,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.57,
      "verdict": "cleared",
-     "note": "named pair: word 2 heard 'يا' against reference 'يقوم'; last word 'تعلمون' against reference 'تعلمون'"
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'قل' against 'قل' (exact), last 'تعلمون' against 'تعلمون' (exact); n 10 of 9, transcript ends 12.00 of a 12.57 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "قل",
+     "last_heard": "تعلمون",
+     "first_expected": "قل",
+     "last_expected": "تعلمون",
      "heard_words": 10,
      "expected_tokens": 9,
      "diff": 1,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.25,
      "verdict": "cleared",
-     "note": "named pair: word 2 heard 'يا' against reference 'يقوم'; last word 'تعلمون' against reference 'تعلمون'"
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'قل' against 'قل' (exact), last 'تعلمون' against 'تعلمون' (exact); n 10 of 9, transcript ends 12.32 of a 12.57 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -2308,26 +3008,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "من",
+     "last_heard": "مقيم",
+     "first_expected": "من",
+     "last_expected": "مقيم",
      "heard_words": 8,
      "expected_tokens": 8,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.56,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "من",
+     "last_heard": "مقيم",
+     "first_expected": "من",
+     "last_expected": "مقيم",
      "heard_words": 8,
      "expected_tokens": 8,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.56,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -2360,26 +3078,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "انا",
+     "last_heard": "بوكيل",
+     "first_expected": "انا",
+     "last_expected": "بوكيل",
      "heard_words": 18,
      "expected_tokens": 18,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 1.37,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "انا",
+     "last_heard": "بوكيل",
+     "first_expected": "انا",
+     "last_expected": "بوكيل",
      "heard_words": 18,
      "expected_tokens": 18,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.37,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -2412,26 +3148,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "الله",
+     "last_heard": "يتفكرون",
+     "first_expected": "الله",
+     "last_expected": "يتفكرون",
      "heard_words": 26,
      "expected_tokens": 26,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.63,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "الله",
+     "last_heard": "يتفكرون",
+     "first_expected": "الله",
+     "last_expected": "يتفكرون",
      "heard_words": 26,
      "expected_tokens": 26,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.75,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -2464,26 +3218,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "ام",
+     "last_heard": "يعقلون",
+     "first_expected": "ام",
+     "last_expected": "يعقلون",
      "heard_words": 15,
      "expected_tokens": 14,
      "diff": 1,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.74,
      "verdict": "cleared",
-     "note": "named pair: word 6 heard 'شفعاء' against reference 'شفعا'; last word 'يعقلون' against reference 'يعقلون'"
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'ام' against 'ام' (exact), last 'يعقلون' against 'يعقلون' (exact); n 15 of 14, transcript ends 17.64 of a 18.38 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "ام",
+     "last_heard": "يعقلون",
+     "first_expected": "ام",
+     "last_expected": "يعقلون",
      "heard_words": 15,
      "expected_tokens": 14,
      "diff": 1,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.74,
      "verdict": "cleared",
-     "note": "named pair: word 6 heard 'شفعاء' against reference 'شفعا'; last word 'يعقلون' against reference 'يعقلون'"
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'ام' against 'ام' (exact), last 'يعقلون' against 'يعقلون' (exact); n 15 of 14, transcript ends 17.64 of a 18.38 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -2516,26 +3288,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "قل",
+     "last_heard": "ترجعون",
+     "first_expected": "قل",
+     "last_expected": "ترجعون",
      "heard_words": 11,
      "expected_tokens": 11,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 1.54,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "قل",
+     "last_heard": "ترجعون",
+     "first_expected": "قل",
+     "last_expected": "ترجعون",
      "heard_words": 11,
      "expected_tokens": 11,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 1.04,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -2568,26 +3358,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "واذا",
+     "last_heard": "يستبشون",
+     "first_expected": "واذا",
+     "last_expected": "يستبشرون",
      "heard_words": 18,
      "expected_tokens": 18,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.21,
      "verdict": "clean",
-     "note": ""
+     "note": "edge ladder: first 'واذا' against 'واذا' on rung 1 (exact), last 'يستبشون' against 'يستبشرون' on rung 5 (edit-distance); both are the ayah's own edge words as the reader spells them",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "edit-distance"
+     }
     },
     "64": {
+     "first_heard": "واذا",
+     "last_heard": "يستبشون",
+     "first_expected": "واذا",
+     "last_expected": "يستبشرون",
      "heard_words": 18,
      "expected_tokens": 18,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.21,
      "verdict": "clean",
-     "note": ""
+     "note": "edge ladder: first 'واذا' against 'واذا' on rung 1 (exact), last 'يستبشون' against 'يستبشرون' on rung 5 (edit-distance); both are the ayah's own edge words as the reader spells them",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "edit-distance"
+     }
     }
    },
    "part": 52,
@@ -2620,26 +3428,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "قل",
+     "last_heard": "يختلفون",
+     "first_expected": "قل",
+     "last_expected": "يختلفون",
      "heard_words": 16,
      "expected_tokens": 17,
      "diff": -1,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 1.28,
      "verdict": "cleared",
-     "note": "named pair: word 4 heard 'السماوات' against reference 'السموت'; last word 'يختلفون' against reference 'يختلفون'"
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'قل' against 'قل' (exact), last 'يختلفون' against 'يختلفون' (exact); n 16 of 17, transcript ends 25.00 of a 26.28 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "قل",
+     "last_heard": "يختلفون",
+     "first_expected": "قل",
+     "last_expected": "يختلفون",
      "heard_words": 16,
      "expected_tokens": 17,
      "diff": -1,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 1.28,
      "verdict": "cleared",
-     "note": "named pair: word 4 heard 'السماوات' against reference 'السموت'; last word 'يختلفون' against reference 'يختلفون'"
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'قل' against 'قل' (exact), last 'يختلفون' against 'يختلفون' (exact); n 16 of 17, transcript ends 25.00 of a 26.28 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -2672,26 +3498,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "ولو",
+     "last_heard": "يحتسبون",
+     "first_expected": "ولو",
+     "last_expected": "يحتسبون",
      "heard_words": 25,
      "expected_tokens": 25,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 1.08,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "ولو",
+     "last_heard": "يحتسبون",
+     "first_expected": "ولو",
+     "last_expected": "يحتسبون",
      "heard_words": 25,
      "expected_tokens": 25,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 1.08,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -2724,26 +3568,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "وبدالهم",
+     "last_heard": "يستهزئون",
+     "first_expected": "وبدا",
+     "last_expected": "يستهزون",
      "heard_words": 10,
      "expected_tokens": 11,
      "diff": -1,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.29,
      "verdict": "cleared",
-     "note": "named pair: word 1 heard 'وبدالهم' against reference 'وبدا'; last word 'يستهزئون' against reference 'يستهزون'"
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'وبدالهم' against 'وبدا' (containment), last 'يستهزئون' against 'يستهزون' (edit-distance); n 10 of 11, transcript ends 15.00 of a 15.29 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "containment",
+      "last": "edit-distance"
+     }
     },
     "64": {
+     "first_heard": "وبدالهم",
+     "last_heard": "يستهزئون",
+     "first_expected": "وبدا",
+     "last_expected": "يستهزون",
      "heard_words": 10,
      "expected_tokens": 11,
      "diff": -1,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.29,
      "verdict": "cleared",
-     "note": "named pair: word 1 heard 'وبدالهم' against reference 'وبدا'; last word 'يستهزئون' against reference 'يستهزون'"
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'وبدالهم' against 'وبدا' (containment), last 'يستهزئون' against 'يستهزون' (edit-distance); n 10 of 11, transcript ends 15.00 of a 15.29 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "containment",
+      "last": "edit-distance"
+     }
     }
    },
    "part": 52,
@@ -2776,26 +3638,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "فاذا",
+     "last_heard": "يعلمون",
+     "first_expected": "فاذا",
+     "last_expected": "يعلمون",
      "heard_words": 22,
      "expected_tokens": 22,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 2.04,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "فاذا",
+     "last_heard": "يعلمون",
+     "first_expected": "فاذا",
+     "last_expected": "يعلمون",
      "heard_words": 22,
      "expected_tokens": 22,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 1.04,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -2828,26 +3708,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "قد",
+     "last_heard": "يكسبون",
+     "first_expected": "قد",
+     "last_expected": "يكسبون",
      "heard_words": 11,
      "expected_tokens": 11,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.27,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "قد",
+     "last_heard": "يكسبون",
+     "first_expected": "قد",
+     "last_expected": "يكسبون",
      "heard_words": 11,
      "expected_tokens": 11,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.27,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -2880,26 +3778,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "فاصابهم",
+     "last_heard": "بمعجزين",
+     "first_expected": "فاصابهم",
+     "last_expected": "بمعجزين",
      "heard_words": 14,
      "expected_tokens": 15,
      "diff": -1,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.63,
      "verdict": "cleared",
-     "note": "named pair: word 1 heard 'فأصابهم' against reference 'فاصابهم'; last word 'بمعجزين' against reference 'بمعجزين'"
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'فاصابهم' against 'فاصابهم' (exact), last 'بمعجزين' against 'بمعجزين' (exact); n 14 of 15, transcript ends 21.00 of a 21.63 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "فاصابهم",
+     "last_heard": "بمعجزين",
+     "first_expected": "فاصابهم",
+     "last_expected": "بمعجزين",
      "heard_words": 14,
      "expected_tokens": 15,
      "diff": -1,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.63,
      "verdict": "cleared",
-     "note": "named pair: word 1 heard 'فأصابهم' against reference 'فاصابهم'; last word 'بمعجزين' against reference 'بمعجزين'"
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'فاصابهم' against 'فاصابهم' (exact), last 'بمعجزين' against 'بمعجزين' (exact); n 14 of 15, transcript ends 21.00 of a 21.63 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -2932,26 +3848,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "او",
+     "last_heard": "يؤمنون",
+     "first_expected": "اولم",
+     "last_expected": "يؤمنون",
      "heard_words": 16,
      "expected_tokens": 15,
      "diff": 1,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.46,
      "verdict": "cleared",
-     "note": "named pair: word 1 heard 'أو' against reference 'اولم'; last word 'يؤمنون' against reference 'يؤمنون'"
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'او' against 'اولم' (containment), last 'يؤمنون' against 'يؤمنون' (exact); n 16 of 15, transcript ends 21.00 of a 21.46 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "containment",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "اولم",
+     "last_heard": "يؤمنون",
+     "first_expected": "اولم",
+     "last_expected": "يؤمنون",
      "heard_words": 15,
      "expected_tokens": 15,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.46,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -2984,26 +3918,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "قل",
+     "last_heard": "الرحيم",
+     "first_expected": "قل",
+     "last_expected": "الرحيم",
      "heard_words": 21,
      "expected_tokens": 20,
      "diff": 1,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.84,
      "verdict": "cleared",
-     "note": "named pair: word 2 heard 'يا' against reference 'يعبادي'; last word 'الرحيم' against reference 'الرحيم'"
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'قل' against 'قل' (exact), last 'الرحيم' against 'الرحيم' (exact); n 21 of 20, transcript ends 25.60 of a 26.44 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "قل",
+     "last_heard": "الرحيم",
+     "first_expected": "قل",
+     "last_expected": "الرحيم",
      "heard_words": 21,
      "expected_tokens": 20,
      "diff": 1,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.84,
      "verdict": "cleared",
-     "note": "named pair: word 2 heard 'يا' against reference 'يعبادي'; last word 'الرحيم' against reference 'الرحيم'"
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'قل' against 'قل' (exact), last 'الرحيم' against 'الرحيم' (exact); n 21 of 20, transcript ends 25.60 of a 26.44 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -3036,26 +3988,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "وانيبوا",
+     "last_heard": "تنصرون",
+     "first_expected": "وانيبوا",
+     "last_expected": "تنصرون",
      "heard_words": 13,
      "expected_tokens": 13,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.43,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "وانيبوا",
+     "last_heard": "تنصرون",
+     "first_expected": "وانيبوا",
+     "last_expected": "تنصرون",
      "heard_words": 13,
      "expected_tokens": 13,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.43,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -3088,26 +4058,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "والتبعوا",
+     "last_heard": "تشعرون",
+     "first_expected": "واتبعوا",
+     "last_expected": "تشعرون",
      "heard_words": 16,
      "expected_tokens": 16,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.5,
      "verdict": "clean",
-     "note": ""
+     "note": "edge ladder: first 'والتبعوا' against 'واتبعوا' on rung 5 (edit-distance), last 'تشعرون' against 'تشعرون' on rung 1 (exact); both are the ayah's own edge words as the reader spells them",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "edit-distance",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "والتبعوا",
+     "last_heard": "تشعرون",
+     "first_expected": "واتبعوا",
+     "last_expected": "تشعرون",
      "heard_words": 16,
      "expected_tokens": 16,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.5,
      "verdict": "clean",
-     "note": ""
+     "note": "edge ladder: first 'والتبعوا' against 'واتبعوا' on rung 5 (edit-distance), last 'تشعرون' against 'تشعرون' on rung 1 (exact); both are the ayah's own edge words as the reader spells them",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "edit-distance",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -3140,26 +4128,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "ان",
+     "last_heard": "الساخرين",
+     "first_expected": "ان",
+     "last_expected": "السخرين",
      "heard_words": 15,
      "expected_tokens": 14,
      "diff": 1,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.82,
      "verdict": "cleared",
-     "note": "named pair: word 1 heard 'أن' against reference 'ان'; last word 'الساخرين' against reference 'السخرين'"
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'ان' against 'ان' (exact), last 'الساخرين' against 'السخرين' (skeleton); n 15 of 14, transcript ends 16.00 of a 16.82 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "skeleton"
+     }
     },
     "64": {
+     "first_heard": "ان",
+     "last_heard": "الساخرين",
+     "first_expected": "ان",
+     "last_expected": "السخرين",
      "heard_words": 15,
      "expected_tokens": 14,
      "diff": 1,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.82,
      "verdict": "cleared",
-     "note": "named pair: word 1 heard 'أن' against reference 'ان'; last word 'الساخرين' against reference 'السخرين'"
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'ان' against 'ان' (exact), last 'الساخرين' against 'السخرين' (skeleton); n 15 of 14, transcript ends 16.00 of a 16.82 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "skeleton"
+     }
     }
    },
    "part": 52,
@@ -3192,26 +4198,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "او",
+     "last_heard": "المتقين",
+     "first_expected": "او",
+     "last_expected": "المتقين",
      "heard_words": 9,
      "expected_tokens": 9,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.64,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "او",
+     "last_heard": "المتقين",
+     "first_expected": "او",
+     "last_expected": "المتقين",
      "heard_words": 9,
      "expected_tokens": 9,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.64,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -3244,26 +4268,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "او",
+     "last_heard": "المحسين",
+     "first_expected": "او",
+     "last_expected": "المحسنين",
      "heard_words": 12,
      "expected_tokens": 12,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.51,
      "verdict": "clean",
-     "note": ""
+     "note": "edge ladder: first 'او' against 'او' on rung 1 (exact), last 'المحسين' against 'المحسنين' on rung 5 (edit-distance); both are the ayah's own edge words as the reader spells them",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "edit-distance"
+     }
     },
     "64": {
+     "first_heard": "او",
+     "last_heard": "المحسين",
+     "first_expected": "او",
+     "last_expected": "المحسنين",
      "heard_words": 12,
      "expected_tokens": 12,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.51,
      "verdict": "clean",
-     "note": ""
+     "note": "edge ladder: first 'او' against 'او' on rung 1 (exact), last 'المحسين' against 'المحسنين' on rung 5 (edit-distance); both are the ayah's own edge words as the reader spells them",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "edit-distance"
+     }
     }
    },
    "part": 52,
@@ -3296,26 +4338,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "بلا",
+     "last_heard": "الكافرين",
+     "first_expected": "بلي",
+     "last_expected": "الكفرين",
      "heard_words": 10,
      "expected_tokens": 10,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.44,
      "verdict": "clean",
-     "note": ""
+     "note": "edge ladder: first 'بلا' against 'بلي' on rung 3 (skeleton), last 'الكافرين' against 'الكفرين' on rung 3 (skeleton); both are the ayah's own edge words as the reader spells them",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "skeleton",
+      "last": "skeleton"
+     }
     },
     "64": {
+     "first_heard": "بلا",
+     "last_heard": "الكافرين",
+     "first_expected": "بلي",
+     "last_expected": "الكفرين",
      "heard_words": 10,
      "expected_tokens": 10,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.44,
      "verdict": "clean",
-     "note": ""
+     "note": "edge ladder: first 'بلا' against 'بلي' on rung 3 (skeleton), last 'الكافرين' against 'الكفرين' on rung 3 (skeleton); both are the ayah's own edge words as the reader spells them",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "skeleton",
+      "last": "skeleton"
+     }
     }
    },
    "part": 52,
@@ -3348,26 +4408,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "ويوم",
+     "last_heard": "للمتكبرين",
+     "first_expected": "ويوم",
+     "last_expected": "للمتكبرين",
      "heard_words": 14,
      "expected_tokens": 14,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 1.14,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "ويوم",
+     "last_heard": "للمتكبرين",
+     "first_expected": "ويوم",
+     "last_expected": "للمتكبرين",
      "heard_words": 14,
      "expected_tokens": 14,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 1.14,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -3400,26 +4478,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "وينج",
+     "last_heard": "يحزنون",
+     "first_expected": "وينجي",
+     "last_expected": "يحزنون",
      "heard_words": 11,
      "expected_tokens": 11,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 1.0,
      "verdict": "clean",
-     "note": ""
+     "note": "edge ladder: first 'وينج' against 'وينجي' on rung 3 (skeleton), last 'يحزنون' against 'يحزنون' on rung 1 (exact); both are the ayah's own edge words as the reader spells them",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "skeleton",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "وينج",
+     "last_heard": "يحزنون",
+     "first_expected": "وينجي",
+     "last_expected": "يحزنون",
      "heard_words": 11,
      "expected_tokens": 11,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 1.0,
      "verdict": "clean",
-     "note": ""
+     "note": "edge ladder: first 'وينج' against 'وينجي' on rung 3 (skeleton), last 'يحزنون' against 'يحزنون' on rung 1 (exact); both are the ayah's own edge words as the reader spells them",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "skeleton",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -3452,26 +4548,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "الله",
+     "last_heard": "وكيل",
+     "first_expected": "الله",
+     "last_expected": "وكيل",
      "heard_words": 9,
      "expected_tokens": 9,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.43,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "الله",
+     "last_heard": "وكيل",
+     "first_expected": "الله",
+     "last_expected": "وكيل",
      "heard_words": 9,
      "expected_tokens": 9,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.43,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -3504,26 +4618,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "له",
+     "last_heard": "الخاسرون",
+     "first_expected": "له",
+     "last_expected": "الخسرون",
      "heard_words": 11,
      "expected_tokens": 11,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.81,
      "verdict": "clean",
-     "note": ""
+     "note": "edge ladder: first 'له' against 'له' on rung 1 (exact), last 'الخاسرون' against 'الخسرون' on rung 3 (skeleton); both are the ayah's own edge words as the reader spells them",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "skeleton"
+     }
     },
     "64": {
+     "first_heard": "له",
+     "last_heard": "الخاسرون",
+     "first_expected": "له",
+     "last_expected": "الخسرون",
      "heard_words": 11,
      "expected_tokens": 11,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.69,
      "verdict": "clean",
-     "note": ""
+     "note": "edge ladder: first 'له' against 'له' on rung 1 (exact), last 'الخاسرون' against 'الخسرون' on rung 3 (skeleton); both are the ayah's own edge words as the reader spells them",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "skeleton"
+     }
     }
    },
    "part": 52,
@@ -3556,26 +4688,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "قل",
+     "last_heard": "الجاهلون",
+     "first_expected": "قل",
+     "last_expected": "الجهلون",
      "heard_words": 7,
      "expected_tokens": 7,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.86,
      "verdict": "clean",
-     "note": ""
+     "note": "edge ladder: first 'قل' against 'قل' on rung 1 (exact), last 'الجاهلون' against 'الجهلون' on rung 3 (skeleton); both are the ayah's own edge words as the reader spells them",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "skeleton"
+     }
     },
     "64": {
+     "first_heard": "قل",
+     "last_heard": "الجاهلون",
+     "first_expected": "قل",
+     "last_expected": "الجهلون",
      "heard_words": 7,
      "expected_tokens": 7,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.86,
      "verdict": "clean",
-     "note": ""
+     "note": "edge ladder: first 'قل' against 'قل' on rung 1 (exact), last 'الجاهلون' against 'الجهلون' on rung 3 (skeleton); both are the ayah's own edge words as the reader spells them",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "skeleton"
+     }
     }
    },
    "part": 52,
@@ -3608,26 +4758,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "ولقد",
+     "last_heard": "الخاسرين",
+     "first_expected": "ولقد",
+     "last_expected": "الخسرين",
      "heard_words": 14,
      "expected_tokens": 14,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.7,
      "verdict": "clean",
-     "note": ""
+     "note": "edge ladder: first 'ولقد' against 'ولقد' on rung 1 (exact), last 'الخاسرين' against 'الخسرين' on rung 3 (skeleton); both are the ayah's own edge words as the reader spells them",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "skeleton"
+     }
     },
     "64": {
+     "first_heard": "ولقد",
+     "last_heard": "الخاسرين",
+     "first_expected": "ولقد",
+     "last_expected": "الخسرين",
      "heard_words": 14,
      "expected_tokens": 14,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.7,
      "verdict": "clean",
-     "note": ""
+     "note": "edge ladder: first 'ولقد' against 'ولقد' on rung 1 (exact), last 'الخاسرين' against 'الخسرين' on rung 3 (skeleton); both are the ayah's own edge words as the reader spells them",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "skeleton"
+     }
     }
    },
    "part": 52,
@@ -3660,26 +4828,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "بل",
+     "last_heard": "الشاكرين",
+     "first_expected": "بل",
+     "last_expected": "الشكرين",
      "heard_words": 6,
      "expected_tokens": 6,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.37,
      "verdict": "clean",
-     "note": ""
+     "note": "edge ladder: first 'بل' against 'بل' on rung 1 (exact), last 'الشاكرين' against 'الشكرين' on rung 3 (skeleton); both are the ayah's own edge words as the reader spells them",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "skeleton"
+     }
     },
     "64": {
+     "first_heard": "بل",
+     "last_heard": "الشاكرين",
+     "first_expected": "بل",
+     "last_expected": "الشكرين",
      "heard_words": 6,
      "expected_tokens": 6,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.37,
      "verdict": "clean",
-     "note": ""
+     "note": "edge ladder: first 'بل' against 'بل' on rung 1 (exact), last 'الشاكرين' against 'الشكرين' on rung 3 (skeleton); both are the ayah's own edge words as the reader spells them",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "skeleton"
+     }
     }
    },
    "part": 52,
@@ -3712,26 +4898,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "وما",
+     "last_heard": "يشركون",
+     "first_expected": "وما",
+     "last_expected": "يشركون",
      "heard_words": 18,
      "expected_tokens": 17,
      "diff": 1,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 1.06,
      "verdict": "cleared",
-     "note": "named pair: word 2 heard 'قدر' against reference 'قدروا'; last word 'يشركون' against reference 'يشركون'"
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'وما' against 'وما' (exact), last 'يشركون' against 'يشركون' (exact); n 18 of 17, transcript ends 27.00 of a 28.06 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "وما",
+     "last_heard": "يشركون",
+     "first_expected": "وما",
+     "last_expected": "يشركون",
      "heard_words": 18,
      "expected_tokens": 17,
      "diff": 1,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 1.06,
      "verdict": "cleared",
-     "note": "named pair: word 2 heard 'قدر' against reference 'قدروا'; last word 'يشركون' against reference 'يشركون'"
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'وما' against 'وما' (exact), last 'يشركون' against 'يشركون' (exact); n 18 of 17, transcript ends 27.00 of a 28.06 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -3764,26 +4968,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "ونفخ",
+     "last_heard": "ينظرون",
+     "first_expected": "ونفخ",
+     "last_expected": "ينظرون",
      "heard_words": 22,
      "expected_tokens": 22,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.38,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "ونفخ",
+     "last_heard": "ينظرون",
+     "first_expected": "ونفخ",
+     "last_expected": "ينظرون",
      "heard_words": 22,
      "expected_tokens": 22,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.38,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -3816,26 +5038,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "واشرقت",
+     "last_heard": "يظلمون",
+     "first_expected": "واشرقت",
+     "last_expected": "يظلمون",
      "heard_words": 15,
      "expected_tokens": 15,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.64,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "واشرقت",
+     "last_heard": "يظلمون",
+     "first_expected": "واشرقت",
+     "last_expected": "يظلمون",
      "heard_words": 15,
      "expected_tokens": 15,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.64,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -3868,26 +5108,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "ووفيت",
+     "last_heard": "يفعلون",
+     "first_expected": "ووفيت",
+     "last_expected": "يفعلون",
      "heard_words": 9,
      "expected_tokens": 9,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.66,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     },
     "64": {
+     "first_heard": "ووفيت",
+     "last_heard": "يفعلون",
+     "first_expected": "ووفيت",
+     "last_expected": "يفعلون",
      "heard_words": 9,
      "expected_tokens": 9,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.66,
      "verdict": "clean",
-     "note": ""
+     "note": null,
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "exact"
+     }
     }
    },
    "part": 52,
@@ -3920,26 +5178,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "وسيق",
+     "last_heard": "الكافرين",
+     "first_expected": "وسيق",
+     "last_expected": "الكفرين",
      "heard_words": 40,
      "expected_tokens": 34,
      "diff": 6,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
+     "tail_gap": 0.83,
+     "verdict": "cleared",
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'وسيق' against 'وسيق' (exact), last 'الكافرين' against 'الكفرين' (skeleton); n 40 of 34, transcript ends 55.00 of a 55.83 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
      "transcript": "whole-file",
-     "verdict": "unsettled",
-     "note": "named pair: word 4 heard 'إلى' against reference 'الي'; last word 'الكافرين' against reference 'الكفرين'"
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "skeleton"
+     }
     },
     "64": {
+     "first_heard": "وسيق",
+     "last_heard": "الكافرين",
+     "first_expected": "وسيق",
+     "last_expected": "الكفرين",
      "heard_words": 34,
      "expected_tokens": 34,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.83,
      "verdict": "clean",
-     "note": ""
+     "note": "edge ladder: first 'وسيق' against 'وسيق' on rung 1 (exact), last 'الكافرين' against 'الكفرين' on rung 3 (skeleton); both are the ayah's own edge words as the reader spells them",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "skeleton"
+     }
     }
    },
    "part": 52,
@@ -3972,26 +5248,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "قيل",
+     "last_heard": "والمتكبرين",
+     "first_expected": "قيل",
+     "last_expected": "المتكبرين",
      "heard_words": 9,
      "expected_tokens": 9,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.2,
      "verdict": "clean",
-     "note": ""
+     "note": "edge ladder: first 'قيل' against 'قيل' on rung 1 (exact), last 'والمتكبرين' against 'المتكبرين' on rung 4 (containment); both are the ayah's own edge words as the reader spells them",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "containment"
+     }
     },
     "64": {
+     "first_heard": "قيل",
+     "last_heard": "والمتكبرين",
+     "first_expected": "قيل",
+     "last_expected": "المتكبرين",
      "heard_words": 9,
      "expected_tokens": 9,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.2,
      "verdict": "clean",
-     "note": ""
+     "note": "edge ladder: first 'قيل' against 'قيل' on rung 1 (exact), last 'والمتكبرين' against 'المتكبرين' on rung 4 (containment); both are the ayah's own edge words as the reader spells them",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "containment"
+     }
     }
    },
    "part": 52,
@@ -4024,26 +5318,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "وسيق",
+     "last_heard": "خالدين",
+     "first_expected": "وسيق",
+     "last_expected": "خلدين",
      "heard_words": 23,
      "expected_tokens": 20,
      "diff": 3,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.86,
      "verdict": "cleared",
-     "note": "named pair: word 5 heard 'إلى' against reference 'الي'; last word 'خالدين' against reference 'خلدين'"
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'وسيق' against 'وسيق' (exact), last 'خالدين' against 'خلدين' (skeleton); n 23 of 20, transcript ends 32.00 of a 32.86 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "skeleton"
+     }
     },
     "64": {
+     "first_heard": "وسيق",
+     "last_heard": "خالدين",
+     "first_expected": "وسيق",
+     "last_expected": "خلدين",
      "heard_words": 23,
      "expected_tokens": 20,
      "diff": 3,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.86,
      "verdict": "cleared",
-     "note": "named pair: word 5 heard 'إلى' against reference 'الي'; last word 'خالدين' against reference 'خلدين'"
+     "note": "whole-file: both edge words are the ayah's own as heard - first 'وسيق' against 'وسيق' (exact), last 'خالدين' against 'خلدين' (skeleton); n 23 of 20, transcript ends 32.00 of a 32.86 s file",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "skeleton"
+     }
     }
    },
    "part": 53,
@@ -4076,26 +5388,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "وقال",
+     "last_heard": "العاملين",
+     "first_expected": "وقالوا",
+     "last_expected": "العملين",
      "heard_words": 16,
      "expected_tokens": 16,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": -0.03,
      "verdict": "clean",
-     "note": ""
+     "note": "edge ladder: first 'وقال' against 'وقالوا' on rung 3 (skeleton), last 'العاملين' against 'العملين' on rung 3 (skeleton); both are the ayah's own edge words as the reader spells them",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "skeleton",
+      "last": "skeleton"
+     }
     },
     "64": {
+     "first_heard": "وقال",
+     "last_heard": "العاملين",
+     "first_expected": "وقالوا",
+     "last_expected": "العملين",
      "heard_words": 16,
      "expected_tokens": 16,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.17,
      "verdict": "clean",
-     "note": ""
+     "note": "edge ladder: first 'وقال' against 'وقالوا' on rung 3 (skeleton), last 'العاملين' against 'العملين' on rung 3 (skeleton); both are the ayah's own edge words as the reader spells them",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "skeleton",
+      "last": "skeleton"
+     }
     }
    },
    "part": 53,
@@ -4128,26 +5458,44 @@
    },
    "read_counts": {
     "128": {
+     "first_heard": "وتري",
+     "last_heard": "العالمين",
+     "first_expected": "وتري",
+     "last_expected": "العلمين",
      "heard_words": 17,
      "expected_tokens": 17,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.31,
      "verdict": "clean",
-     "note": ""
+     "note": "edge ladder: first 'وتري' against 'وتري' on rung 1 (exact), last 'العالمين' against 'العلمين' on rung 3 (skeleton); both are the ayah's own edge words as the reader spells them",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "skeleton"
+     }
     },
     "64": {
+     "first_heard": "وتري",
+     "last_heard": "العالمين",
+     "first_expected": "وتري",
+     "last_expected": "العلمين",
      "heard_words": 17,
      "expected_tokens": 17,
      "diff": 0,
      "chunked": false,
-     "tail_gap": null,
-     "instrument": "readall.py (own reader): faster-whisper small int8, whole transcript stored, no truncation; whole-file pass for every file, counted from the token list",
-     "transcript": "whole-file",
+     "tail_gap": 0.31,
      "verdict": "clean",
-     "note": ""
+     "note": "edge ladder: first 'وتري' against 'وتري' on rung 1 (exact), last 'العالمين' against 'العلمين' on rung 3 (skeleton); both are the ayah's own edge words as the reader spells them",
+     "instrument": "vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF (vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; first/last word judged with cut_surah.overlap_fuzzy against the file's own ayah from cut_surah TEXT",
+     "transcript": "whole-file",
+     "edge_pass": true,
+     "edge_grade": {
+      "first": "exact",
+      "last": "skeleton"
+     }
     }
    },
    "part": 53,
@@ -4168,36 +5516,11 @@
  "read_64": {
   "edition": "64",
   "files_read": 76,
-  "clean": 53,
-  "flagged": [
-   "039003.mp3",
-   "039006.mp3",
-   "039008.mp3",
-   "039010.mp3",
-   "039016.mp3",
-   "039019.mp3",
-   "039021.mp3",
-   "039022.mp3",
-   "039023.mp3",
-   "039024.mp3",
-   "039027.mp3",
-   "039032.mp3",
-   "039037.mp3",
-   "039038.mp3",
-   "039039.mp3",
-   "039043.mp3",
-   "039046.mp3",
-   "039048.mp3",
-   "039051.mp3",
-   "039053.mp3",
-   "039056.mp3",
-   "039067.mp3",
-   "039073.mp3"
-  ],
+  "clean": 76,
+  "flagged": [],
   "chunked": 0,
   "method": "whole-file ASR (faster-whisper small), first/last two tokens vs own ayah and neighbours; word count per file vs ayah tokens (calibrated wordcount tool, flag -2). No last-speech-end check in the edge read.",
-  "flagged_note": "",
-  "_derived": "recomputed from the rows by tools/spanwrite.py"
+  "flagged_note": ""
  },
  "master_refs": {
   "52": "11483197",
@@ -4208,10 +5531,11 @@
   "128": {
    "edition": "128",
    "files_read": 76,
-   "clean": 52,
+   "clean": 51,
    "flagged": [
     "039003.mp3",
     "039008.mp3",
+    "039009.mp3",
     "039010.mp3",
     "039016.mp3",
     "039019.mp3",
@@ -4238,17 +5562,17 @@
    "chunked": 0,
    "method": "whole-file ASR (faster-whisper small), first/last two tokens vs own ayah and neighbours; word count per file vs ayah tokens (calibrated wordcount tool, flag -2). No last-speech-end check in the edge read.",
    "flagged_note": "039052 head 0.57: ASR heard \"أو لم\" for \"أولم\" (word split), first word is right, 039051 tail clean",
-   "_source": "128k repo",
-   "_derived": "recomputed from the rows by tools/spanwrite.py"
+   "_source": "128k repo"
   },
   "64": {
    "edition": "64",
    "files_read": 76,
-   "clean": 53,
+   "clean": 52,
    "flagged": [
     "039003.mp3",
     "039006.mp3",
     "039008.mp3",
+    "039009.mp3",
     "039010.mp3",
     "039016.mp3",
     "039019.mp3",
@@ -4273,8 +5597,7 @@
    "chunked": 0,
    "method": "whole-file ASR (faster-whisper small), first/last two tokens vs own ayah and neighbours; word count per file vs ayah tokens (calibrated wordcount tool, flag -2). No last-speech-end check in the edge read.",
    "flagged_note": "",
-   "_source": "128k repo",
-   "_derived": "recomputed from the rows by tools/spanwrite.py"
+   "_source": "128k repo"
   }
  }
 }
