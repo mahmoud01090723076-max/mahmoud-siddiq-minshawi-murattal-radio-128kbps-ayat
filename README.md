@@ -1910,3 +1910,13 @@ Read this before writing a table.
     for a second full recitation. Two of four were window artefacts, one was a fusion, one was real. A window that
     manufactures findings three times in one night is a window to check before a row is written, and that is what the rule
     above now requires.
+
+    A CORRECTION TO THE TEMPLATE READING (main, 2026-12-08, same night). It was reported that the ident template «اشتركوا في
+    القناة» was absent from all 25 measured tails and that the hypothesis was dead. Half of that stands and half does not.
+    Absent from those 25 tails: true. But 011056[64]'s stored window read ends on "القناه", the template word, in one edition
+    and on "بسيطه" in the other, and the tail of that file was then measured: 21.37 s from 752.69 s, 74 per cent of frames
+    voiced, a 3.85 s continuous voiced run, rms 0.0484 against a control of 0.0117 (4.1x), harmonicity 0.883. So there is
+    voiced harmonic speech after the ayah's last stored word and the tail is a content defect whichever word the recogniser
+    chose - but that window transcribes as the ayah's own text, not the ident, so the ident is unconfirmed in the audio and
+    the template is neither established nor excluded. The state to carry: absent from the 25 tails measured, present as a
+    stored window read in one edition, and the tail voicing measured at 4.1x the control level.
