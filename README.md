@@ -800,13 +800,18 @@ Read this before writing a table.
 
 110. A whole-file count is a claim by a decoder that can stop without saying so, so a count under the ayah's
     is read before it is called a deficit. faster-whisper's whole-file pass collapses silently on some files:
-    it emits a handful of words and ends. That is the shape exit 20 names, and on 2026-12-07 eighteen of those
-    row-editions were read: the deficit-14 group, the 10s, the 13s and the 9s, over twelve files. Thirteen
-    produced the ayah whole on one whole-file re-read; four needed a named window (20 s windows, 2 s overlap,
-    merged by time) because the whole-file pass collapsed again, 006108 at 128k losing a middle clause, 024031
-    at 64k looping and dropping a middle stretch, and 006052 in both editions stopping before the middle clause;
-    and 059002 at 64k was already carried in its own row, where the 128k pass of the same cut hears the clause
-    the 64k pass dropped. Nothing was re-cut and nothing needed to be. The count that reached the gate was
-    wrong, not the audio, and the repair is to replace the count with the read that produced the words rather
-    than lower a verdict to match the number. The gate line is a screen for the shape; the read is the finding.
-    The claim stays as narrow as the rows actually read: eighteen of them, not the whole list.
+    it emits a handful of words and ends. That is the shape exit 20 names, and on 2026-12-07 thirty-two of
+    those row-editions were read, the deficit-14 group, the 10s, the 13s, the 9s, the 8s and the 7s, over
+    twenty-two files. Twenty-one produced the ayah whole on one whole-file re-read; ten needed a named window,
+    either transcribe_windowed at 20 s with 2 s overlap (006108 at 128k, 024031 at 64k, 006052 in both
+    editions, 003075 in both editions, 029046 at 128k, 031029 at 64k) or a 6 s slice of the file at
+    12.0-18.0 s (024003 in both editions, where every longer pass skipped the middle clause and the slice
+    produced it); and 059002 at 64k already carried the evidence against its own count, the 128k pass of the
+    same cut hearing the clause the 64k pass dropped. Nothing was re-cut and nothing needed to be. The repair
+    is to replace the count with the read that produced the words, not to lower a verdict to match the number,
+    and not to leave the collapsed count in place because a window beside it says something else. A row that
+    holds the evidence against its own stored count and still shipped the count is worse than a row with no
+    evidence at all, because the evidence made it look audited. And "re-read it" is not the rule either: which
+    instrument produced the count is recorded beside it, and a count alone clears nothing, so each row carries
+    the transcript of the read that produced its words. The ratio of whole-file to windowed is a finding, not a
+    target, and the claim stays as narrow as the rows actually read.
