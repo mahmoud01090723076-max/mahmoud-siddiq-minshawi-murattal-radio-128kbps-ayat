@@ -1793,3 +1793,19 @@ Read this before writing a table.
     code. Subset alone permits a new instance of an old defect; non-regression alone permits a new class of defect
     that happens not to have occurred yet. A new code, or a number moved the wrong way, stops the push. The gate's
     job is to stop the tree getting worse; it is not a claim that the tree is already right.
+
+193. TWO FACTS THAT PRODUCE THE SAME COUNT GET DIFFERENT BUCKETS. (main, 2026-12-08, on 004040[64].) A short row can
+    be explained because a named fusion covers its deficit, which is a statement about the audio, or because its n
+    was brought into agreement with its own records and the deficit left over is covered, which is a statement
+    about the records and says nothing about whether the read is complete. Exit 34 printed one explained number,
+    and a number that adds the two says the audio closed rows it never touched. The gate now prints the grounds
+    apart - fusion arithmetic, count correction, named collapse - counts a row under each ground it rests on, and
+    names the overlap so the parts never silently exceed the whole; the explained rows are written to
+    build/gate/short_explained.json with the ground and the detail behind each. 004040[64] is the example, because
+    it is the case easiest to miss and the row is otherwise entirely correct: its n was the outlier against its own
+    n_tokens, token list and transcript text, all three of which said 14, so n is 14, the deficit is 1, and one
+    fusion at reference 8-9 covers it. The correction is verified rather than believed - if any of the three
+    records disagrees with the corrected n, the correction is refused and the row keeps whatever other ground it
+    has - and a refused correction is reported, not folded into silence. This is the same rule as the not-measured
+    third state and the same rule as unknown-versus-clean: two facts that produce the same count must produce
+    different buckets.
