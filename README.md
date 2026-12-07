@@ -1891,7 +1891,7 @@ Read this before writing a table.
     level or a per-token measurement, or an owner message id - and on today's tree it fails 0 of 3212 cleared
     row-editions: 2639 cite in the note, 573 in a field.
 
-200. A DUPLICATED PHRASE IN A TAIL WINDOW IS EVIDENCE ABOUT THE WINDOW BEFORE IT IS EVIDENCE ABOUT THE RECITATION.
+204. A DUPLICATED PHRASE IN A TAIL WINDOW IS EVIDENCE ABOUT THE WINDOW BEFORE IT IS EVIDENCE ABOUT THE RECITATION.
     (main, 2026-12-08, after 006044[64].) The tail read of 006044[64] covered 28.78 s of a 30.2 s file, the least room
     any row in this build gives, and it transcribed "بغته اخذناهم بغته" twice. A single pass over the whole file hears it
     once. The duplicate was the stitcher's overlap logic doubling a phrase at the seam, not something the reciter did, and
@@ -1911,7 +1911,7 @@ Read this before writing a table.
     manufactures findings three times in one night is a window to check before a row is written, and that is what the rule
     above now requires.
 
-201. A WINDOW MUST BE BOUNDED BY THE FILE IT DESCRIBES AT BOTH ENDS, AND ANCHORED ON SPEECH. (main, 2026-12-08, on 011056.) A
+205. A WINDOW MUST BE BOUNDED BY THE FILE IT DESCRIBES AT BOTH ENDS, AND ANCHORED ON SPEECH. (main, 2026-12-08, on 011056.) A
     measurement that runs past the end of its audio is measuring the next file, and it looks exactly like a measurement of this one;
     so is a measurement that starts before the file does, and so is one anchored on a token that sits in silence. 011056 is the third
     variant of the same defect in one night, after a window at the start of a file and a search that clamps at its own anchor. The
@@ -1921,7 +1921,7 @@ Read this before writing a table.
     against the file's duration and its last speech island before believing any level, voicing or tail figure. And a reader that emits
     words on room tone is emitting its own words: on this file's final second, at a median -66.2 dBFS with no frame above -55 dBFS,
     this reader returns the station ident, which is where the stored last token on both editions came from. A token with no audio
-    behind it is never evidence of content.
+    behind it is never evidence of content. The operational form, demonstrated on this file: two readers over the same 1 s of room tone at -66 dBFS, one returning the station ident and one returning nothing, so a station word in a stored read is never evidence that the ident is in the audio. These two rules are numbered 204 and 205 because the merge-gate lane's block of 200 to 203 landed in this README first and a number is a citation target: the lane that arrives second moves.
 
     A CORRECTION, TWICE OVER (main, 2026-12-08, same night). It was reported that the ident template «اشتركوا في القناة» was absent
     from all 25 measured tails and that the hypothesis was dead, and then that 011056's 21.37 s tail was a content defect because 74 per
