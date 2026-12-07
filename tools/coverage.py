@@ -70,6 +70,8 @@ Codes:
   34  NOTE            short counts without an explanation: a reader finding, closes no part and opens none
   35  HARD            a header whose clean count and flagged list do not add up to files_read
   36  COULD-NOT-CHECK condition_on_previous_text is not recorded, or differs between call sites
+  37  HARD            a cleared row-edition cites neither a number nor an owner message id, so the
+                    clearance is an assertion; boilerplate notes reused across rows are reported too
 
 Known blind spot, with a fixture that passes: nothing in the gate opens a row's read_record. A row
 can name a read file that is not in the tree and the gate accepts it, so read_record is a citation
