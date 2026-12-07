@@ -1,5 +1,18 @@
 #!/usr/bin/env python3
-"""Repair a chunked read where it lost speech: find the coverage gaps, re-read a window around each
+"""SUPERSEDED - DO NOT MERGE THIS COPY FOR THE GUARD.
+
+The guard in this copy (commit ac2f22c2 here, 9374eba8 in the 64k clone) was the first fix for the
+splice hazard: an empty repair pass deleted the words inside the hole instead of leaving the read alone.
+The 002-004 lane cut a branch from the same base and fixed the same file with a superset of that fix -
+the guard, the single midpoint predicate, the pad-6 beam-5 retry for loud holes, and a three-case
+fixture that fails on the old line. That superset is the version going to main.
+
+So this file is kept for the record, not for the merge: take the 002-004 lane's copy. Two guards on one
+line is worse than one, and a tree that inherits one file is better than two branches that each believe
+they are right. Nothing here should be lost in the consolidation - the comment on the guard names the
+case that produced it, 026's ميم and فأتبعوهم - but the code to run is theirs.
+
+Repair a chunked read where it lost speech: find the coverage gaps, re-read a window around each
 with the same instrument, splice the recovered words in, and record every spliced region.
 
 The coverage test is the build's own: 1 ms RMS frames at 16 kHz, a speech segment is what lies
