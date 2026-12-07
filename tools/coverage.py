@@ -192,33 +192,44 @@ def gate(repo):
     # a re-encode that merely probes at the right bitrate still fails this, and a clobbered file that
     # was never re-encoded fails it too
     bad_hash = []
+    unchecked = 0
+    import re as _re
     for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
         d = json.load(open(tbl))
         for r in d.get('files') or []:
             b = r.get('read_counts') or r.get('read') or {}
             for ed in ('128', '64'):
-                blk = b.get(ed)
-                if not isinstance(blk, dict):
-                    continue
-                want_sha = blk.get('sha256') or blk.get('sha')
-                want_sz = blk.get('bytes') or blk.get('byte_size') or blk.get('size')
+                blk = b.get(ed) if isinstance(b.get(ed), dict) else {}
+                audio = r.get(ed) if isinstance(r.get(ed), dict) else {}
+                want_sha = None
+                want_sz = None
+                for src in (audio, blk):
+                    for k2, v2 in src.items():
+                        if isinstance(v2, str) and _re.fullmatch(r'[0-9a-f]{64}', v2):
+                            want_sha = v2
+                        if isinstance(v2, int) and ('byte' in k2.lower() or 'size' in k2.lower()):
+                            want_sz = v2
                 if not want_sha and not want_sz:
+                    unchecked += 1
                     continue
                 path = audio_path(r['file'], ed)
                 if not os.path.exists(path):
+                    bad_hash.append((r['file'], ed, 'missing file', 'present'))
                     continue
                 if want_sz and int(want_sz) != os.path.getsize(path):
                     bad_hash.append((r['file'], ed, 'size %d' % os.path.getsize(path), str(want_sz)))
                     continue
                 if want_sha:
                     h = hashlib.sha256(open(path, 'rb').read()).hexdigest()
-                    if not h.startswith(str(want_sha)[:16]):
-                        bad_hash.append((r['file'], ed, 'sha ' + h[:16], str(want_sha)[:16]))
+                    if h != want_sha:
+                        bad_hash.append((r['file'], ed, 'sha ' + h[:16], want_sha[:16]))
     if bad_hash:
-        print('GATE FAIL %d file(s) do not match the sha256/size their row records:' % len(bad_hash))
+        print('GATE FAIL %d file(s) do not match the sha256/size their row records (%d row-editions could not be checked, no sha recorded):' % (len(bad_hash), unchecked))
         for k, ed, got, want in bad_hash[:20]:
             print('   %s [%s] file has %s, row records %s' % (k, ed, got, want))
         rc = rc or 8
+    else:
+        print('GATE ok every row that records a sha256 or a size matches its file (%d row-editions could not be checked: no sha recorded)' % unchecked)
     # a block that records the other edition's bitrate is a contradiction on its face: the copied-block
     # fault wrote the 128k measurement into the 64 block, and no audio is needed to see it
     br_bad = []
