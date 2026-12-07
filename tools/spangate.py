@@ -205,6 +205,11 @@ def check(path):
                                      'not cleared - re-read the file' % tr_raw.strip()[:60]))
         if v == 'clean':
             tr = str(rd.get('transcript') or rd.get('counted_from') or rd.get('source') or '').lower()
+            # Judge the field's VALUE, not its prose. A transcript reading "whole-file (single
+            # pass, re-read after a truncated first pass)" is a whole-file read whose history
+            # mentions a truncation; matching the word punished the worker for being honest.
+            # Closed vocabulary: whole-file | chunked | stitched | windowed, history in note.
+            tr_base = tr.split('(')[0].strip().rstrip('.,;')
             inst = str(rd.get('instrument') or rd.get('counted_by') or '').strip()
             PLACEHOLDERS = {'unknown', 'unverified_provenance', 'unverified', 'n/a', 'na', 'none', '-', '?'}
             if not inst:
@@ -213,8 +218,8 @@ def check(path):
                 prov.append((name, ed, 'clean with instrument %r - a placeholder, not a named instrument' % inst))
             if not tr:
                 prov.append((name, ed, 'clean with no transcript provenance: say whole-file or windowed'))
-            elif 'window' in tr or 'truncat' in tr or 'chunk' in tr:
-                judge.append((name, ed, 'clean counted from a %s transcript, not a whole-file read' % tr))
+            elif tr_base.split(' ')[0] in ('windowed', 'windowed-stitch', 'chunked', 'stitched', 'chunk'):
+                judge.append((name, ed, 'clean counted from a %s transcript, not a whole-file read' % tr_base[:40]))
         if v == 'cleared':
             note = (rd.get('note') or '').strip()
             low = note.lower()
