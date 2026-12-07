@@ -1749,7 +1749,7 @@
       "سميع",
       "عليم"
      ],
-     "note": "exit-20 re-read: 31 heard against 34 reference tokens (the row carried 31). Both long passes agree on the short count - whole-file 31 and a 30 s windowed pass 31 - and both stop after the run \"ومن يتبع خطوات الشيطان\", which the reference has: the long-window reader drops it. A narrow window over that stretch hears 6-18 s ومن يتبع خطوات الشيطان فإنه. Duration 50.845 s equals the plan span to 0.001 s, first word \"يا\" and last word \"عليم\" are the ayah's own, so the audio holds the ayah and the shortfall is the reader."
+     "note": "exit-20 re-read: 31 heard against 34 reference tokens (the row carried 31). Both long passes agree on the short count - whole-file 31 and a 30 s windowed pass 31 - and both stop after the run \"ومن يتبع خطوات الشيطان\", which the reference has: the long-window reader drops it. A narrow window over that stretch hears 6-18 s ومن يتبع خطوات الشيطان فإنه. Duration 50.845 s equals the plan span to 0.001 s, first word \"يا\" and last word \"عليم\" are the ayah's own, so the audio holds the ayah and the shortfall is the reader. Confirmed by two windows on the file itself: 6-18 s returns «تتبعوا خطوات الشيطان ومن يتبع خطوات الشيطان فإن», the dropped phrase at 10.5-14.9 s, and 17-26 s returns «إنه يأمر بالفحشاء والمكر» with والمنكر heard as والمكر at 22.2 s. The arithmetic is arithmetic: 34 minus the four dropped tokens of «ومن يتبع خطوات الشيطان» plus one for «ياايها» splitting into «يا ايها» is 31, and والمكر costs nothing in count. Reader collapse, not source damage: the published file is a sample-exact copy of the master and the words are in it."
     },
     "64": {
      "deficit_read": {
@@ -1789,7 +1789,7 @@
      "chunked": false,
      "tail_gap": -0.29,
      "verdict": "cleared",
-     "note": "heard 32 of 34 (-2): same shape as 128k; the 8 s window over 8-16 s hears \"ومن يتبع خطوات الشيطان\", shorter than the repeat spacing Named pair: first word heard \"يا\" against reference \"يايها\", last word heard \"عليم\" against reference \"عليم\"; whole-file pass.",
+     "note": "heard 32 of 34 (-2): same shape as 128k; the 8 s window over 8-16 s hears \"ومن يتبع خطوات الشيطان\", shorter than the repeat spacing Named pair: first word heard \"يا\" against reference \"يايها\", last word heard \"عليم\" against reference \"عليم\"; whole-file pass. The audio holds the ayah: a narrow window at 6-18 s returns the dropped phrase at 10.5-14.9 s and a window at 17-26 s returns والمنكر heard as والمكر at 22.2 s, so this edition's shortfall is the same reader collapse and not a missing word.",
      "instrument": "readcheck.read_file (tools/ pipeline 09b3ba5, whole-file pass; tokens from the full transcript; the reader stores only the first 300 characters of text, which does not affect the token count) + rc.py word count",
      "transcript": "whole-file",
      "first": "يا",
