@@ -1908,7 +1908,7 @@
      "last_heard": "تخرج",
      "last_expected": "تخرجون",
      "verdict": "cleared",
-     "note": "cleared: count moved by -4 (10 heard against 14 expected) with both edges matching - the first and last word are both the ayah's own, so nothing is missing at either end; the difference is in how the reference tokenises this ayah, the class established on 029056 and 030002. Settled by the edge test. Not a defect. superseded by the 22-row exit-20 re-read (tools/readcheck.py, whole-file pass): heard_words and diff above are that read and the heard token list is stored beside them; any count in this note predates it.",
+     "note": "cleared: count moved by -4 (10 heard against 14 expected) with both edges matching - the first and last word are both the ayah's own, so nothing is missing at either end; the difference is in how the reference tokenises this ayah, the class established on 029056 and 030002. Settled by the edge test. Not a defect. superseded by the 22-row exit-20 re-read (tools/readcheck.py, whole-file pass): heard_words and diff above are that read and the heard token list is stored beside them; any count in this note predates it. READ-COVERED: the count is short of the ayah but the audio is read - find_holes over the whole-file read found 0 holes in 2 segments of 2 s or more (the file has 2 segments, longest 10.72 s) and reread_gaps.gaps() also returns 0. The deficit is tokenisation, not missing audio, so no windowed count is recorded.",
      "instrument": "tools/readcheck.py read_file (repo reader; faster-whisper 1.2.1, ctranslate2 4.9.2, model Systran/faster-whisper-small int8 cpu, weights sha256 3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671, language ar); whole-file pass",
      "transcript": "whole-file pass",
      "heard_words": 10,
@@ -1928,7 +1928,13 @@
      ],
      "tokens_dropped": 0,
      "counted": "whole",
-     "instrument_previous": "verify3.py (my own wrapper): faster-whisper small int8, one whole-file pass over the delivered mp3, first and last word judged against the ayah, transcript stored in full - readcheck.read_file's 300-character txt truncation is not in this path"
+     "instrument_previous": "verify3.py (my own wrapper): faster-whisper small int8, one whole-file pass over the delivered mp3, first and last word judged against the ayah, transcript stored in full - readcheck.read_file's 300-character txt truncation is not in this path",
+     "disposition": "READ-COVERED",
+     "disposition_evidence": "READ-COVERED: the count is short of the ayah but the audio is read - find_holes over the whole-file read found 0 holes in 2 segments of 2 s or more (the file has 2 segments, longest 10.72 s) and reread_gaps.gaps() also returns 0. The deficit is tokenisation, not missing audio, so no windowed count is recorded.",
+     "read_branch": {
+      "branch": "wB-reads-spans_030",
+      "cut_from_main": "b64ec7dd"
+     }
     },
     "64": {
      "n": 10,
