@@ -5289,26 +5289,32 @@
   "128": {
    "edition": "128",
    "files_read": 79,
-   "clean": 78,
+   "clean": 40,
    "flagged": [
     "055066.mp3"
    ],
    "chunked": 0,
    "method": "whole-file ASR (faster-whisper small) via readcheck.py last-speech-end coverage read, plus strict_edge letter-level read (extra_head, extra_tail, missing_head, missing_tail, tail_gap), plus word count against the ayah's token count; every file in both editions",
    "flagged_note": "055 is cut in two parts: 055000-055055 from part 60 (ref 11483192, build 09b3ba5) and 055056-055078 from part 61 (ref 12169441, AAC master remuxed with -c:a copy, build 09b3ba5, --surahs 55-55 slice, 2 opening blocks dropped: isti'adha 0.68-6.33 and basmala 7.56-12.29). Join between the two parts is the part boundary (055055 ends at part 60's closing-line drop, 055056 starts after part 61's dropped head). 055066: whole-file read heard فيهما عينان الضخة, windowed re-read heard فيهما عينان then نضخل, the last word نضاختان is elongated and mangled by the recogniser, no neighbour's words, count not short (4 of 4 words), cleared as recogniser artefact. No other file flagged by readcheck, strict edge, or word count (no file at -2 or lower, none at +4 or higher, including the pair across the part seam 055055/055056).",
-   "_source": "128k repo"
+   "_source": "128k repo",
+   "cleared": 39,
+   "recomputed_from_rows": true,
+   "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)"
   },
   "64": {
    "edition": "64",
    "files_read": 79,
-   "clean": 78,
+   "clean": 40,
    "flagged": [
     "055066.mp3"
    ],
    "chunked": 0,
    "method": "whole-file ASR (faster-whisper small) via readcheck.py last-speech-end coverage read, plus strict_edge letter-level read (extra_head, extra_tail, missing_head, missing_tail, tail_gap), plus word count against the ayah's token count; every file in both editions",
    "flagged_note": "055 is cut in two parts: 055000-055055 from part 60 (ref 11483192, build 09b3ba5) and 055056-055078 from part 61 (ref 12169441, AAC master remuxed with -c:a copy, build 09b3ba5, --surahs 55-55 slice, 2 opening blocks dropped: isti'adha 0.68-6.33 and basmala 7.56-12.29). Join between the two parts is the part boundary (055055 ends at part 60's closing-line drop, 055056 starts after part 61's dropped head). 055066: whole-file read heard فيهما عينان الضخة, windowed re-read heard فيهما عينان then نضخل, the last word نضاختان is elongated and mangled by the recogniser, no neighbour's words, count not short (4 of 4 words), cleared as recogniser artefact. No other file flagged by readcheck, strict edge, or word count (no file at -2 or lower, none at +4 or higher, including the pair across the part seam 055055/055056).",
-   "_source": "128k repo"
+   "_source": "128k repo",
+   "cleared": 39,
+   "recomputed_from_rows": true,
+   "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)"
   }
  }
 }
