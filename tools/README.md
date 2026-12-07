@@ -1431,3 +1431,19 @@ at 04:00; the ones below live in `tools/spangate.py` or in the shell line that p
     identical**: file list and order, boundaries, durations, sample plans, parts and refs.
     Per-edition read data and the edition label are excluded by design. A byte comparison is
     not this check and refuses 60 correct tables.
+
+### Cross-edition check, copy-pasteable
+
+Standing in either checkout, one argument is enough - the other edition is found from the
+directory name:
+
+    python3 tools/spangate.py --editions --repo .
+
+One table only:
+
+    python3 tools/spangate.py --editions --repo work/spans_012.json
+
+If the checkout is not named `...-128kbps-ayat` / `...-64kbps-ayat`, pass the other
+checkout's path explicitly:
+
+    python3 tools/spangate.py --editions --repo . --other ../mahmoud-siddiq-minshawi-murattal-radio-64kbps-ayat
