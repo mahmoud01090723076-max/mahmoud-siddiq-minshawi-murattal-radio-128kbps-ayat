@@ -805,5 +805,52 @@
  "master_refs": {
   "68": "11483208"
  },
- "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured."
+ "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured.",
+ "read_by_edition": {
+  "128": {
+   "edition": "128",
+   "files_read": 12,
+   "clean": 5,
+   "flagged": [
+    "101002.mp3",
+    "101003.mp3",
+    "101004.mp3",
+    "101006.mp3",
+    "101007.mp3",
+    "101008.mp3",
+    "101010.mp3"
+   ],
+   "chunked": 0,
+   "truncated": 0,
+   "hard_fail": [],
+   "adjudicated": {
+    "101002.mp3": "heard \"ملقارعه\" for \"ما القارعه\": two words fused, last word matches, no neighbour words (101:1 is القارعه alone, 101:3 starts وما ادراك), cleared"
+   },
+   "method": "whole-file ASR (faster-whisper small int8, unprompted, word timestamps); coverage judged against the file's last speech end, not its duration (tolerance 0.5 s)",
+   "flagged_note": "flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated",
+   "_source": "128k repo"
+  },
+  "64": {
+   "edition": "64",
+   "files_read": 12,
+   "clean": 6,
+   "flagged": [
+    "101002.mp3",
+    "101003.mp3",
+    "101006.mp3",
+    "101007.mp3",
+    "101008.mp3",
+    "101010.mp3"
+   ],
+   "chunked": 0,
+   "truncated": 0,
+   "hard_fail": [],
+   "adjudicated": {
+    "101002.mp3": "heard \"ملقارعه\" for \"ما القارعه\": two words fused, last word matches, no neighbour words (101:1 is القارعه alone, 101:3 starts وما ادراك), cleared"
+   },
+   "method": "whole-file ASR (faster-whisper small int8, unprompted, word timestamps); coverage judged against the file's last speech end, not its duration (tolerance 0.5 s)",
+   "flagged_note": "flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated",
+   "_source": "128k repo"
+  }
+ }
 }
