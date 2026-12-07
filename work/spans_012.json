@@ -3505,13 +3505,13 @@
      "ok_last": true,
      "chunked": false,
      "tail_gap": 0.06,
-     "n": 10,
+     "n": 11,
      "expected": 11,
-     "diff": -1,
-     "instrument": "whole-file readcheck pass: faster-whisper small, device cpu, compute_type int8, cpu_threads=4 PINNED (CPU AMD EPYC 9655 96-Core Processor), whole-file transcript, token list kept in full",
+     "diff": 0,
+     "instrument": "re-read whole-file pass: faster-whisper small, cpu, int8, cpu_threads=4, language ar, vad off, word timestamps, count from the token list; windowed 0-6 s pass on the same file as confirmation",
      "transcript": "whole-file",
      "verdict": "cleared",
-     "note": "64k read: count -1 (n 10 vs expected 11); \"بدا\" heard \"بدي\"; \"الايت\" heard \"الايات\"; heard in full: ثم بدي لهم من بعد ما راوا الايات ليسجننه حتي حين"
+     "note": "64k re-read: count 0 (n 11 vs expected 11). The whole-file pass of this edition returns 11 tokens - ثم بدي لهم من بعد ما راوا الايات ليسجننه حتي حين - and the 0-6 s window on the same file hears بدأ where the whole-file pass heard بدي, so the word is present and the earlier n 10 was a reader artifact, not a lost word"
     }
    }
   },
