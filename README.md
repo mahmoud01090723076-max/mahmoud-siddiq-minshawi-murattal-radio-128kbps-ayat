@@ -1396,7 +1396,10 @@ Read this before writing a table.
     share a sha. Within a minute of it landing, work/exit20_population.json was pushed to the 128k repo only, and
     the check failed on it: one file exists in one edition and not the other. That is the argument for 160 written
     by the tree instead of by me. A gate that has never been seen to fail is a claim; this one failed on a real
-    divergence the same morning it was built, which is the only kind of green worth trusting afterwards.
+    divergence the same morning it was built, which is the only kind of green worth trusting afterwards. It also has
+    to compare every file in work/ and not only the JSON tables: on the day exit 37 landed, its record file existed
+    in the 128k edition and not the 64k one, and the check could not see it until the glob went from work/*.json to
+    work/*. A check has a shape as well as a subject, and the shape can hide the subject.
 
 162. A TOTAL NOBODY CAN RE-DERIVE IS NOT A NUMBER. (the exit 20 population, 110 against 108.) work/exit20_population.json
     is now one row per line, sorted by deficit, each line carrying the row key, the count, the ayah token count and

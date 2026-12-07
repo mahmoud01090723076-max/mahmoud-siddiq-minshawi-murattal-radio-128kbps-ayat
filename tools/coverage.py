@@ -499,13 +499,19 @@ def edition_parity(repo, other):
     same-commit rule can never be satisfied - which is why 45 work files diverged and no line said so.
     Parity is about content: every work file must agree, apart from the files and fields that are
     per-edition by construction, and those are named here rather than assumed."""
-    mine = {os.path.basename(p): p for p in glob.glob(os.path.join(repo, 'work', '*.json'))}
-    theirs = {os.path.basename(p): p for p in glob.glob(os.path.join(other, 'work', '*.json'))}
+    # every file in work/, not only the JSON: a record file that exists in one edition and not the other is
+    # the same divergence as a table, and globbing *.json hid exactly that on the day exit 37 landed
+    mine = {os.path.basename(p): p for p in glob.glob(os.path.join(repo, 'work', '*')) if os.path.isfile(p)}
+    theirs = {os.path.basename(p): p for p in glob.glob(os.path.join(other, 'work', '*')) if os.path.isfile(p)}
     per_edition = sorted(f for f in mine if f.startswith(PER_EDITION_FILES))
     one_side = sorted(set(mine) ^ set(theirs))
     diffs = []
     for f in sorted(set(mine) & set(theirs)):
         if f.startswith(PER_EDITION_FILES):
+            continue
+        if not f.endswith('.json'):
+            if open(mine[f], 'rb').read() != open(theirs[f], 'rb').read():
+                diffs.append((f, ['byte content differs']))
             continue
         try:
             a = json.load(open(mine[f]))
