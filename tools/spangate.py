@@ -16,6 +16,14 @@ Every invocation runs a self-test over four cases (missing file, zero rows, shor
 rows, good table) before it touches your files. If the self-test fails the gate exits
 3 and says so: an instrument that cannot fail is not an instrument.
 
+Provenance rules, added after a night of verdicts that meant "a decision was recorded":
+  a CLEAN row must name the instrument that produced its count and the transcript it
+  came from; a whole-file transcript is eligible, a windowed or truncated one is not.
+  a CLEARED row must carry a note naming its evidence class (whole-file, re-read,
+  named pair, fused/duplicated, window, waveform, cache, strict-edge/tail); a note that
+  names none of them is a template and is not a clearance.
+  UNEXAMINED is a legal verdict and never satisfies a clean-required check.
+
 Exits non-zero when any violation is found. With --require-reads, a file carrying no
 per-row read record is also a failure (exit 2): a gate must not pass a file it never read.
 An exit 2 names what it found, not only what it wanted - "read recorded as a boolean on
@@ -23,7 +31,11 @@ An exit 2 names what it found, not only what it wanted - "read recorded as a boo
 """
 import json, sys, os, hashlib, subprocess, glob
 
-VERDICTS = {'clean', 'cleared', 'stands', 'unsettled'}
+VERDICTS = {'clean', 'cleared', 'stands', 'unsettled', 'unexamined'}
+# 'unexamined' says nobody looked. It is a true answer and it never satisfies a
+# clean-required check: a vocabulary that cannot say "nobody looked" gets a lie instead.
+EVIDENCE = ['whole-file', 'whole file', 're-read', 'reread', 'named pair', 'fused', 'duplicat',
+            'window', 'waveform', 'strict-edge', 'tail', 'cache']
 LEDGER_FIELDS = ['surah', 'edition', 'tree_sha', 'span_sha', 'instrument', 'joins_total',
                  'joins_measured', 'part_boundaries_excluded', 'hard', 'thin', 'nearby',
                  'adjudicated', 'verdict', 'measured_at', 'measured_by']
@@ -95,6 +107,20 @@ def check(path):
                 judge.append((name, ed, 'non-zero diff %s with verdict clean' % diff))
             if not (rd.get('note') or '').strip():
                 judge.append((name, ed, 'non-zero diff %s with no note' % diff))
+        if v == 'clean':
+            tr = str(rd.get('transcript') or rd.get('counted_from') or rd.get('source') or '').lower()
+            inst = str(rd.get('instrument') or rd.get('counted_by') or '').strip()
+            if not inst:
+                judge.append((name, ed, 'clean with no count instrument named (readcheck, wD reader, wF reader, faster-whisper, ...)'))
+            if not tr:
+                judge.append((name, ed, 'clean with no transcript provenance: say whole-file or windowed'))
+            elif 'window' in tr or 'truncat' in tr or 'chunk' in tr:
+                judge.append((name, ed, 'clean counted from a %s transcript, not a whole-file read' % tr))
+        if v == 'cleared':
+            note = (rd.get('note') or '').strip().lower()
+            if not any(k in note for k in EVIDENCE):
+                judge.append((name, ed, 'cleared with no named evidence class (note %r)'
+                              % (rd.get('note') or '')[:70]))
     return seen, shape, judge
 
 
@@ -138,7 +164,8 @@ def _selftest():
     import tempfile
     d = tempfile.mkdtemp()
     good_row = {'file': '000000.mp3', 'read': {'128': dict(n=4, expected=4, diff=0, chunked=False,
-                tail_gap=0.1, verdict='clean', note='')}}
+                tail_gap=0.1, verdict='clean', note='', transcript='whole-file',
+                instrument='readcheck-wholefile')}}
     cases = []
     cases.append(('missing file', os.path.join(d, 'nope.json'), 'error'))
     cases.append(('zero rows', os.path.join(d, 'zero.json'), 'noread'))
@@ -155,6 +182,22 @@ def _selftest():
     cases.append(('boolean read', booly, 'noread'))
     zero = os.path.join(d, 'zero.json')
     json.dump({'files': []}, open(zero, 'w'))
+    # the two rules added after tonight's mislabels must be able to fail, or they are decoration
+    tmpl = os.path.join(d, 'template_cleared.json')
+    json.dump({'file_count': 1, 'files': [{'file': '000000.mp3', 'read': {'128': dict(
+        n=4, expected=4, diff=1, chunked=False, tail_gap=0.1, verdict='cleared',
+        note='checked and cleared', transcript='whole-file', instrument='readcheck')}}]}, open(tmpl, 'w'))
+    cases.append(('cleared on a template note', tmpl, 'fail'))
+    win = os.path.join(d, 'windowed_clean.json')
+    json.dump({'file_count': 1, 'files': [{'file': '000000.mp3', 'read': {'128': dict(
+        n=4, expected=4, diff=0, chunked=False, tail_gap=0.1, verdict='clean', note='',
+        transcript='windowed-stitch', instrument='readcheck')}}]}, open(win, 'w'))
+    cases.append(('clean from a windowed transcript', win, 'fail'))
+    unex = os.path.join(d, 'unexamined.json')
+    json.dump({'file_count': 1, 'files': [{'file': '000000.mp3', 'read': {'128': dict(
+        n=None, expected=4, diff=None, chunked=False, tail_gap=None, verdict='unexamined',
+        note='nobody looked', transcript='none', instrument='none')}}]}, open(unex, 'w'))
+    cases.append(('unexamined verdict is legal', unex, 'pass'))
     bad = []
     for label, path, want in cases:
         got = _classify(path, True)[0]
@@ -163,7 +206,7 @@ def _selftest():
     if bad:
         print('SELF-TEST FAILED - the gate cannot be trusted: ' + '; '.join(bad))
         return False
-    print('SELF-TEST ok (5 cases: missing file, zero rows, short rows, boolean read, good table)')
+    print('SELF-TEST ok (8 cases: missing file, zero rows, short rows, boolean read, good table, template-cleared fails, windowed-clean fails, unexamined legal)')
     return True
 
 
@@ -333,6 +376,11 @@ def main():
             print('            JUDGEMENT %s [%s] %s' % (name, ed, why2))
         if len(shape) > 3 or len(judge) > 3:
             print('            ... %d shape, %d judgement in total' % (len(shape), len(judge)))
+    print('')
+    print('SCHEMA    per-row read record keys: %s' % ', '.join(FIELDS))
+    print('VERDICTS  %s  (unexamined never satisfies a clean-required check)' % ', '.join(sorted(VERDICTS)))
+    print('CLEARED   note must name an evidence class: whole-file, re-read, named pair, fused/duplicated, window, waveform, cache, strict-edge/tail')
+    print('CLEAN     must state its transcript (whole-file eligible, windowed or truncated not) and the instrument that produced the count')
     print('')
     print('%d files: %d pass, %d shape-only, %d judgement-only, %d both, %d no per-row read record, %d unreadable'
           % (total, passed, files_shape, files_judge, files_both, noread, errors))
