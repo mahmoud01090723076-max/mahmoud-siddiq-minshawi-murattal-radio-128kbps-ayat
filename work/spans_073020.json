@@ -56,6 +56,15 @@
      "tail_gap": -0.09,
      "verdict": "cleared",
      "note": "counted from the WINDOWED transcript (7 windows of 18 s, 1 s overlap, longest-overlap merge), 79 words against 78 expected. Rejected: whole-file 128k 82 (+4, two phrases duplicated) and whole-file 64k 68 (-10, interior run dropped)."
+    },
+    "64": {
+     "heard_words": 79,
+     "expected_tokens": 78,
+     "diff": 1,
+     "chunked": true,
+     "tail_gap": -0.09,
+     "verdict": "cleared",
+     "note": "counted from the WINDOWED transcript (7 windows of 18 s, 1 s overlap, longest-overlap merge), 79 words against 78 expected. Rejected: whole-file 128k 82 (+4, two phrases duplicated) and whole-file 64k 68 (-10, interior run dropped)."
     }
    },
    "part": 66,
@@ -92,5 +101,51 @@
  "master_refs": {
   "66": "11483226"
  },
- "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured."
+ "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured.",
+ "read_by_edition": {
+  "128": {
+   "edition": "128",
+   "files_read": 1,
+   "method": "whole-file ASR then a forced windowed read (18 s windows, 1 s overlap, longest-overlap merge), coverage judged against the file last speech end",
+   "whole_file": {
+    "words": 82,
+    "diff": 4,
+    "first_ok": true,
+    "last_ok": true,
+    "tail_gap": -0.09
+   },
+   "windowed": {
+    "words": 79,
+    "diff": 1,
+    "windows": 7,
+    "covered_to": 111.0,
+    "last_speech": 110.91
+   },
+   "flagged_note": "the whole-file read runs 4 words long",
+   "verdict": "cleared: opens on the ayah first word and ends on its last; counted from the windowed transcript at +1 against 78 tokens, with both whole-file reads recorded as rejected",
+   "_source": "128k repo"
+  },
+  "64": {
+   "edition": "64",
+   "files_read": 1,
+   "method": "whole-file ASR then a forced windowed read (18 s windows, 1 s overlap, longest-overlap merge), coverage judged against the file last speech end",
+   "whole_file": {
+    "words": 68,
+    "diff": -10,
+    "first_ok": true,
+    "last_ok": true,
+    "tail_gap": -0.09
+   },
+   "windowed": {
+    "words": 79,
+    "diff": 1,
+    "windows": 7,
+    "covered_to": 111.0,
+    "last_speech": 110.91
+   },
+   "flagged_note": "the whole-file read dropped the interior run wa-ma taqaddamu li-anfusikum min khayr tajiduuhu inda allah huwa khayran wa-adham ajra, 10 words short; the windowed read carries it in order",
+   "verdict": "cleared: opens on the ayah first word and ends on its last; counted from the windowed transcript at +1 against 78 tokens, with both whole-file reads recorded as rejected",
+   "_source": "64k repo"
+  }
+ }
 }

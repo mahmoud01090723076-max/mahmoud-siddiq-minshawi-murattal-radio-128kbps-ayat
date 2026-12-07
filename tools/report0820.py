@@ -435,18 +435,25 @@ print('   parts carrying a master_refs entry: %d of 68 (backfilled by join from 
 print('   masters recorded: %d distinct. No table records which box holds which master, so ownership'
       % len({m for v in masters.values() for m in v}))
 print('   is unknown for every part here; the fingerprint check needs a box that has the audio.')
-print('   FOUR parts need a master, not 68. Delivered-sum is a strong proxy: a part cut at a 1409 s cap')
-print('   would put its delivered sum far from catalogue, and 63 of 68 sit within 0.02 s of catalogue')
-print('   minus preamble minus closing. The four outliers, with the reason each is one:')
+print('   TWO parts need a master or a cut, not 68. Delivered-sum is a strong proxy: a part cut at a')
+print('   1409 s cap would put its delivered sum far from catalogue, and 63 of 68 sit within 0.02 s of')
+print('   catalogue minus preamble minus closing. The two remaining outliers, with the reason each is one:')
 print('      part 6  ref 12022668  116.43 s short: two ayat (002285, 002286) uncut at the master head')
-print('      part 45 ref 11483229  202.6 s over, 82 rows for 70 ayat: mislabel or duplicated part')
-print('      part 59 ref 11483181  13.05 s: the one part whose preamble decomposition does not apply')
-print('      part 68 ref 11483208  160.2 s short with full coverage: every ayah present, audio missing')
-print('   The other 64 are consistent with catalogue by delivered sum, master not fingerprinted. That is')
+print('      part 61 ref 12169441  717.3 s: surah 56 absent entirely, work/spans_056.json does not exist;')
+print('                            wB is cutting it now')
+print('   Three parts left this list tonight, and the reason matters more than the removal:')
+print('      part 68  VERIFIED, 1688.42 s against a catalogue 1688, closing to a fifth of a second.')
+print('      part 45  a tagging fault, not a hole: twelve rows (029058-029069) carry part 45 and start_s')
+print('               from part 46 master, which restarts the timeline at 10.850 s. Set aside, the part')
+print('               is 1768.685 s against 1786 and the 17.3 s left is the opening isti adha, which')
+print('               belongs to no file. The repair is a field change on twelve rows, not a re-cut.')
+print('      part 59  NOT a hole: its rows are 46 in spans_050, 61 in spans_051 and 50 in spans_052, and')
+print('               with all three the part closes to 1683.00 against a catalogue 1683. On main the')
+print('               46 rows are missing because spans_050.json is only on an unmerged branch.')
+print('   The other 63 are consistent with catalogue by delivered sum, master not fingerprinted. That is')
 print('   a weaker claim than a fingerprint and stronger than nothing, and it is true. A delivered-sum')
 print('   match rules out a gross truncation; it does not rule out a plan built from the wrong stretch')
-print('   of a correct master. Part 68 proves that: full coverage, 160 s missing, and no per-row test')
-print('   can see it.')
+print('   of a correct master.')
 
 print()
 print('14. PER-PART ACCOUNTING, tools/part_account.py (preamble + spans + internal gaps + tail)')
@@ -464,5 +471,268 @@ for part in (6, 45, 59, 68):
         print('        out of order: %s' % (a['worst_negative'][:2],))
 print('   part 68 closes: 8.03 + 1680.4 = 1688.4 against a catalogue 1688, so nothing is missing there;')
 print('   the 160.2 s gap this table printed earlier came from a sum that excluded the basmala rows.')
-print('   part 59 closes too, with 577.89 s before its first row: the hole is a head. part 45 has')
-print('   negative transitions and spans 209 s over catalogue: a duplicated range, not a gap.')
+print('   part 45 and part 59 read as holes here because this tool groups rows by their part field, and a')
+print('   part spans several surah-named tables. Part 45 rows in spans_029 include twelve that belong to')
+print('   part 46; part 59 rows live in three tables and only two are on main. A per-part figure computed')
+print('   by grouping a field describes no single file: name the rows and their tables, never the part')
+print('   alone. Read the part tables from tools/part_owners.json before quoting a part figure.')
+
+
+print()
+print('15. WHAT THE READ WAS MADE FROM (tools/spangate.py --br-survey --sweep)')
+print('   Criterion: for each row and edition, the measured br in its read block. Three states, kept apart:')
+print('   rows whose block records their own edition rate, rows whose block records the other edition')
+print('   rate, and rows whose block records none. 6,007 rows, 67 parts.')
+print('      128 edition: 5,556 record 128000, 451 record nothing')
+print('      64 edition:  4,640 record 64000, 120 record 128000, 738 record nothing, 509 carry no 64 block')
+print('   The 120 are two different faults and must not be added into one alarming number: 113 are rows')
+print('   whose files are byte-identical between the clones (surah 012: 69, surah 013: 44 - one encode')
+print('   copied into both trees, so any cross-edition agreement on them is a tautology), and 7 are')
+print('   bitrate-field faults on files that genuinely differ (019015, 019018, 019023, 019067, 019078,')
+print('   019080, 020077). The definitive test is at the file: sha256 all 6,053 pairs, 113 match, none')
+print('   missing from either side. Nine parts have no 64k source evidence at all: 12, 13, 14, 15, 32,')
+print('   33, 64, 65, 66.')
+
+print()
+print('16. WHAT EVIDENCE STANDS BEHIND EACH ROW (four states; criterion applied one way)')
+print('   A block with no instrument field counts as unnamed, exactly as one whose instrument says')
+print('   unknown. On the stamped tree, 6,053 rows:')
+print('      5,614  read and recorded, instrument named')
+print('         77  read and recorded, instrument missing - 008 (76), 073 (1). A labelling fix.')
+print('        239  read but never committed - 010 (110), 016 (129). A stamping job.')
+print('        123  not read yet - 005 (120; wC is at 8 of 238 row-editions), and three rows with')
+print('             nothing anywhere: 021046.mp3 (21:46), 021067.mp3 (21:67), 038011.mp3 (38:11),')
+print('             each verdict unexamined and instrument unknown in both editions.')
+print('   juz 30 was stamped tonight: 668 row-editions, instrument whole_file_asr, run_id')
+print('   juz30-wholefile-asr-2026-12-07T0145+0200, br and sample_delta on all 668 after the surah 108')
+print('   audio arrived, and read_scope carrying the whole-file qualifier on every row.')
+print('   Surah 108 is not missing: work/spans_108.json has existed since 1d93623 (04:24 today) with')
+print('   four rows and plan spans, and both editions measure exactly to plan. What is missing is the')
+print('   audio ledger for it in wM rows_all.json, which the second payload supplied.')
+
+print('17. THE NON-WORD TEST (tools/nonword.py)')
+print('   The net difference between the two vocabularies is 25, which is not the size of the')
+print('   difference: 885 distinct tokens carry a hamza seat, 455 exist only in the raw set and')
+print('   430 only in the normalised one, and they net to 25. The four heard tokens that failed')
+print('   the test are absent from BOTH sets, so the verdict does not depend on the vocabulary.')
+print('   Reference tools/text_tokens.json, sha256 051867f1..., 77,430 tokens, 14,568 distinct raw -')
+print('   which is wB own number - and 14,543 after normalisation. Each of the 885 is a waw or ya')
+print('   carrying a hamza in the reference that a reader writes as a bare letter (امرؤا/امروا, ائت/ايت,')
+print('   بئس/بيس, يؤده/يوده and the rest, listed by --groups). Normalising is required, or a correct')
+print('   reading is reported as a non-word. The tool')
+print('   self-tests against an invented word and a word every surah contains, and refuses to run if')
+print('   either is wrong, so a vocabulary error surfaces as a failure rather than as a verdict.')
+
+
+# ---------------------------------------------------------------- sections 18-22, computed live
+# Added for the 08:20 report. Everything below is computed from the tree this file sits in, so a
+# merge that lands after the sha at the top moves these numbers and not the sentences above them.
+
+import collections as _c, statistics as _st
+
+def _rows():
+    out = []
+    for p in sorted(glob.glob('work/spans_*.json')):
+        d = json.load(open(p))
+        for f in d.get('files') or []:
+            out.append((p.split('/')[-1], d, f))
+    return out
+
+def _blk(f):
+    b = f.get('read_counts')
+    if not isinstance(b, dict):
+        b = f.get('read')
+    return b if isinstance(b, dict) else {}
+
+def _ed(f, ed):
+    b = _blk(f).get(ed)
+    return b if isinstance(b, dict) else {}
+
+ROWS = _rows()
+print()
+print('18. WHICH PARTS ARE CLOSED (map range against canonical ayah counts)')
+print('   A part is closed when every ayah of its map range is present as a row and both editions')
+print('   carry clean, cleared or stands. The range comes from tools/map.json; the ayah counts from')
+print('   tools/ayah_counts.json, so the test does not close on the files that arrived.')
+_mp = json.load(open('tools/map.json'))
+_ac = json.load(open('tools/ayah_counts.json'))['ayah_count']
+_byfile = {f['file']: f for _, _, f in ROWS}
+def _want(m):
+    out = []
+    for s in range(m['s1'], m['s2'] + 1):
+        a1 = m['a1'] if s == m['s1'] else 1
+        a2 = m['a2'] if s == m['s2'] else int(_ac['%03d' % s])
+        for a in range(a1, a2 + 1):
+            out.append('%03d%03d.mp3' % (s, a))
+    return out
+_closed, _open = [], []
+for m in _mp:
+    w = _want(m)
+    miss = [x for x in w if x not in _byfile]
+    states = _c.Counter()
+    for x in w:
+        if x not in _byfile:
+            continue
+        for ed in ('128', '64'):
+            states[_ed(_byfile[x], ed).get('verdict')] += 1
+    bad = {k: v for k, v in states.items() if k not in ('clean', 'cleared', 'stands')}
+    (_closed if (not miss and not bad) else _open).append((m['part'], len(w), len(miss), bad))
+print('   closed: %d of %d - %s' % (len(_closed), len(_mp), ', '.join(str(c[0]) for c in _closed)))
+print('   open: %d, each with the one reason that keeps it open' % len(_open))
+for part, n, nmiss, bad in _open:
+    bits = []
+    if nmiss:
+        bits.append('%d of %d ayat have no row' % (nmiss, n))
+    for k, v in sorted(bad.items(), key=lambda x: -x[1]):
+        bits.append('%d row-editions %s' % (v, 'with no verdict field at all' if k is None else k))
+    print('     part %-2d  %s' % (part, '; '.join(bits)))
+
+print()
+print('19. WHAT IS NOT IN THE TREE AT ALL')
+_tot = sum(len(_want(m)) for m in _mp)
+_present = len([f for f in _byfile if not f.endswith('000.mp3')])
+print('   The 68 map ranges need %d ayah rows; the tree holds %d. %d absent.'
+      % (_tot, _present, _tot - _present))
+for part, n, nmiss, bad in _open:
+    if not nmiss:
+        continue
+    m = [x for x in _mp if x['part'] == part][0]
+    w = _want(m); miss = [x for x in w if x not in _byfile]
+    print('     part %-2d  %3d rows absent  %s to %s  (%d:%d-%d:%d)'
+          % (part, len(miss), miss[0][:6], miss[-1][:6], m['s1'], m['a1'], m['s2'], m['a2']))
+_bas = len([f for f in _byfile if f.endswith('000.mp3')])
+print('   Basmala rows present: %d of 114.' % _bas)
+print('   Parts 5 and 6 are surah 2 tail (002:246-002286) and are not unassigned: part 5 39 rows are')
+print('   cut from master 11483159 and awaiting verdicts, part 6 2 rows are queued behind them.')
+
+print()
+print('20. UNSETTLED ROWS')
+_per = _c.Counter(); _cls = _c.Counter(); _named = []
+for t, d, f in ROWS:
+    for ed in ('128', '64'):
+        b = _ed(f, ed)
+        if b.get('verdict') != 'unsettled':
+            continue
+        _per[ed] += 1
+        note = b.get('note') or ''
+        if b.get('verdict_cleared_previous') or f.get('verdict_cleared_previous'):
+            _cls['carries the clearance it replaced'] += 1
+            _named.append((f['file'], ed, 'was cleared, now unsettled'))
+        elif 'unverified_provenance' in note:
+            _cls['unverified provenance - no instrument named'] += 1
+        elif 'not cleared' in note:
+            _cls['explicit OPEN note'] += 1
+        else:
+            _cls['other'] += 1
+print('   row-editions: 128k %d, 64k %d, total %d across %d files.'
+      % (_per['128'], _per['64'], _per['128'] + _per['64'],
+         len({f['file'] for _, _, f in ROWS if any(_ed(f, e).get('verdict') == 'unsettled' for e in ('128', '64'))})))
+for k, v in sorted(_cls.items(), key=lambda x: -x[1]):
+    print('     %4d  %s' % (v, k))
+for f, ed, why in sorted(set(_named))[:12]:
+    print('     %s %s  %s' % (f, ed, why))
+
+print()
+print('21. THE DURATION SCREEN')
+_rates = json.load(open('tools/rates.json'))
+_rate_by_s = {}
+for t, d, f in ROWS:
+    s = str(d['surah']).split('-')[0]
+    s = '%03d' % int(s) if s.isdigit() else s
+    if s in _rate_by_s:
+        continue
+    vals = []
+    for g in d.get('files') or []:
+        e = _ed(g, '128').get('expected_tokens') or _ed(g, '128').get('expected')
+        ps = g.get('plan_span')
+        if e and ps:
+            vals.append(e / (ps / 44100.0))
+    if vals or s in _rates:
+        _rate_by_s[s] = _rates.get(s) or _st.median(vals)
+_calc = []; _neg = 0; _band = 0; _cited = 0; _thin = 0
+_DUR = re.compile(r'words per second|tail[_ ]gap|duration|needs?\b|would need|implies', re.I)
+_REP = re.compile(r'stands once|occurs once|twice in the transcript|repetition|repeat|reader loop|cannot be in the file|duplicat', re.I)
+for t, d, f in ROWS:
+    s = str(d['surah']).split('-')[0]
+    s = '%03d' % int(s) if s.isdigit() else s
+    rate = _rate_by_s.get(s)
+    for ed in ('128', '64'):
+        b = _ed(f, ed)
+        if b.get('verdict') not in ('clean', 'cleared', 'stands'):
+            continue
+        heard = b.get('heard_words') or b.get('n')
+        sm = (f.get(ed) or {}).get('samples')
+        if not (heard and sm and rate):
+            continue
+        margin = sm / 44100.0 - heard / rate
+        _calc.append(margin)
+        if margin < 0:
+            _neg += 1
+        elif margin < 5:
+            _band += 1
+        note = b.get('note') or ''
+        if note and _DUR.search(note):
+            _cited += 1
+            if margin < 5 and not _REP.search(note):
+                _thin += 1
+print('   %d cleared row-editions have a computable margin (file duration minus the seconds the'
+      % len(_calc))
+print('   heard words need at that surah median rate). %d are negative - the heard count needs more' % _neg)
+print('   seconds than the file has, which is what a reader that over-hears produces, and it is not a')
+print('   fault in the audio. %d sit inside five seconds, where the arithmetic neither refutes nor' % _band)
+print('   supports. %d cite duration in their note; %d of those sit inside the band with no repeat' % (_cited, _thin))
+print('   proof cited. They are not re-adjudicated; they are listed as resting on a screen.')
+print('   The unit is the row-edition, each file once per edition.')
+
+print()
+print('22. INSTALL IDENTITY')
+_n = _v = 0
+for t, d, f in ROWS:
+    for ed in ('128', '64'):
+        b = _ed(f, ed)
+        if not b.get('verdict'):
+            continue
+        _n += 1
+        inst = ' '.join(str(b.get(k) or '') for k in ('instrument', 'reader', 'method', 'note'))
+        if (b.get('faster_whisper') and b.get('ctranslate2') and b.get('model_sha256')) or \
+           (re.search(r'faster[-_ ]whisper', inst, re.I) and re.search(r'ctranslate2', inst, re.I) and re.search(r'[0-9a-f]{64}', inst)):
+            _v += 1
+print('   read records: %d; carrying faster_whisper + ctranslate2 + model sha256: %d.' % (_n, _v))
+print('   The reader is deterministic on one install (41 of 41 re-reads identical), so a difference')
+print('   between two runs is a difference of audio or of install - never noise. spangate --compare')
+print('   refuses a comparison across differing installs (exit 13) and one where either side is')
+print('   unversioned (exit 14). Until records carry the triple, every cross-worker comparison in')
+print('   this tree compares unnamed installs, and the gate says so rather than passing.')
+
+
+print()
+print('23. THE PAIRED-COUNT TEST (tools/paircount.py)')
+import subprocess as _sp
+_r = _sp.run([sys.executable, 'tools/paircount.py'], capture_output=True, text=True)
+for _line in (_r.stdout or '').splitlines():
+    if _line.startswith(('adjacent ayah pairs', 'of those, pairs carrying', 'pairs whose counts move',
+                         'carrying the late-cut fingerprint')):
+        print('   ' + _line)
+print('   Read the zero in the terms it deserves, not as a clean tree: the fingerprint needs first_heard')
+print('   and first_expected on both rows, and it could only be evaluated on the fraction printed above -')
+print('   the rest of the tree records counts and no tokens, so the test cannot fire there whatever the')
+print('   audio says. The one known positive, 002254|002255 in part 5, cannot be tested after the fact:')
+print('   its rows carry counts and no tokens, and the pre-fix state was never committed - the tree holds')
+print('   one version of spans_002.json with those rows and it is the corrected one. After the re-cut the')
+print('   pair reads 22 against 21 and 49 against 50, so it appears among the opposite-moving pairs at')
+print('   k=1 rather than the k=6 the defect produced: the fix left one word crossing and the count test')
+print('   found that residue. So the build-wide zero is not evidence about the tree; it is evidence about')
+print('   where the instrument can see. Quote it with the fraction or not at all.')
+
+
+print()
+print('24. THE TWO EDITIONS ARE TWO ENCODES')
+print('   wH measured 025018 on both editions at 31.475 s: different sha256 (092bce14 at 128k,')
+print('   11d9daa9 at 64k), one model.bin in the cache, the same reader blob on both mains, and a')
+print('   third pass on the 128k file returning 29 again. So the reader reproduces exactly on')
+print('   identical input and the 29-against-33 was two files, not two runs. Every verdict in this')
+print('   tree was made per edition against the reference on that edition own file. The other')
+print('   edition is a second independent attempt and not a witness: no row is cleared because the')
+print('   editions agree and none is unsettled because they disagree. The cpu_threads pin is a')
+print('   separate matter - three workers measured peak 5 on a container reporting one core - and it')
+print('   is not the explanation for an edition disagreement.')

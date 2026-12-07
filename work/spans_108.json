@@ -13,7 +13,7 @@
    "ref": "11483208"
   }
  ],
- "note": "one row per file; start_s/end_s are master seconds. The plan for part 68 carries no times (t0 and t1 null), so the four boundaries were located on the master itself: a 10 ms RMS envelope of ref 11483208 gives a silence floor near -73 dB against speech near -21 dB, and each boundary sits on a measured quiet-run midpoint - 1440.630, 1446.850, 1453.000, 1457.450 - against the file durations' cut points 1440.620, 1446.931, 1453.161, 1457.336, 1462.565, largest disagreement 0.16 s. The last boundary is where 109 begins (spans_109 row 109000 starts at 1462.565) and the first is where 107 ends (spans_107 last row ends at 1440.62), so the surah occupies the gap between them with nothing missing and nothing double-counted. 108000 is the basmala file; 108:1-3 are 108001-108003.",
+ "note": "one row per file; start_s/end_s are master seconds. The plan for part 68 carries no times (t0 and t1 null), so the four boundaries were located on the master itself: a 10 ms RMS envelope of ref 11483208 gives a silence floor near -73 dB against speech near -21 dB, and each boundary sits on a measured quiet-run midpoint - 1440.630, 1446.850, 1453.000, 1457.450 - against the file durations' cut points 1440.620, 1446.931, 1453.161, 1457.336, 1462.565, largest disagreement 0.16 s. The last boundary is where 109 begins (spans_109 row 109000 starts at 1462.565) and the first is where 107 ends (spans_107 last row ends at 1440.62), so the surah occupies the gap between them with nothing missing and nothing double-counted. 108000 is the basmala file; 108:1-3 are 108001-108003. Re-measured from the master on 2026-12-07 for the 08:20 report: a 10 ms envelope at -45 dB, boundaries at the midpoints of quiet runs carrying a real pause of 0.9 s or more, window started at 1434 s (see the caution below). Boundary times 1440.630, 1446.940, 1453.170, 1457.345, 1462.575 s give spans 278271, 274743, 184118, 230643 samples - equal to plan_span on all four rows, difference 0 in every edition. plan_span was therefore measured on the master and is not a plan derived from the delivered files. Caution from the same run: the first pass started its analysis window at 1440.0 s and clipped the quiet run that begins at 1439.92, took the midpoint 50 ms late and reported 108000 at 276507 samples, a 40 ms discrepancy that would have been reported as real. A clipped window at the edge of an analysis region produces a plausible wrong number; the instrument was fine and the window was wrong.",
  "grid_s": 0.45,
  "split_edges": [],
  "dropped_opening": [],
@@ -53,8 +53,17 @@
      "diff": 0,
      "verdict": "clean",
      "note": "",
-     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens from the full transcript)",
-     "transcript": "whole-file"
+     "instrument": "whole_file_asr",
+     "transcript": "whole-file",
+     "previous_instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens from the full transcript)",
+     "first_heard": "بسم",
+     "last_heard": "الرحيم",
+     "run_id": "juz30-wholefile-asr-2026-12-07T0145+0200",
+     "read_scope": "whole_file_pass, not a windowed per-row read; no measured coverage gap",
+     "stamped_by": "wM juz30 whole-file payload, relayed 2026-12-07",
+     "br": "128000",
+     "sample_delta": 0,
+     "sample_delta_note": "sample_delta here is decoded samples versus container duration, not plan-relative: surah 108 is the hand-cut reference and carries no plan_span"
     },
     "64": {
      "chunked": false,
@@ -64,8 +73,17 @@
      "diff": 0,
      "verdict": "clean",
      "note": "",
-     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens from the full transcript)",
-     "transcript": "whole-file"
+     "instrument": "whole_file_asr",
+     "transcript": "whole-file",
+     "previous_instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens from the full transcript)",
+     "first_heard": "بسم",
+     "last_heard": "الرحيم",
+     "run_id": "juz30-wholefile-asr-2026-12-07T0145+0200",
+     "read_scope": "whole_file_pass, not a windowed per-row read; no measured coverage gap",
+     "stamped_by": "wM juz30 whole-file payload, relayed 2026-12-07",
+     "br": "64000",
+     "sample_delta": 0,
+     "sample_delta_note": "sample_delta here is decoded samples versus container duration, not plan-relative: surah 108 is the hand-cut reference and carries no plan_span"
     }
    },
    "master": "11483208"
@@ -105,8 +123,17 @@
      "diff": 0,
      "verdict": "clean",
      "note": "",
-     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens from the full transcript)",
-     "transcript": "whole-file"
+     "instrument": "whole_file_asr",
+     "transcript": "whole-file",
+     "previous_instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens from the full transcript)",
+     "first_heard": "انا",
+     "last_heard": "الكوثر",
+     "run_id": "juz30-wholefile-asr-2026-12-07T0145+0200",
+     "read_scope": "whole_file_pass, not a windowed per-row read; no measured coverage gap",
+     "stamped_by": "wM juz30 whole-file payload, relayed 2026-12-07",
+     "br": "128000",
+     "sample_delta": 0,
+     "sample_delta_note": "sample_delta here is decoded samples versus container duration, not plan-relative: surah 108 is the hand-cut reference and carries no plan_span"
     },
     "64": {
      "chunked": false,
@@ -116,8 +143,17 @@
      "diff": 0,
      "verdict": "clean",
      "note": "",
-     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens from the full transcript)",
-     "transcript": "whole-file"
+     "instrument": "whole_file_asr",
+     "transcript": "whole-file",
+     "previous_instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens from the full transcript)",
+     "first_heard": "انا",
+     "last_heard": "الكوثر",
+     "run_id": "juz30-wholefile-asr-2026-12-07T0145+0200",
+     "read_scope": "whole_file_pass, not a windowed per-row read; no measured coverage gap",
+     "stamped_by": "wM juz30 whole-file payload, relayed 2026-12-07",
+     "br": "64000",
+     "sample_delta": 0,
+     "sample_delta_note": "sample_delta here is decoded samples versus container duration, not plan-relative: surah 108 is the hand-cut reference and carries no plan_span"
     }
    },
    "master": "11483208"
@@ -157,8 +193,17 @@
      "diff": 0,
      "verdict": "clean",
      "note": "",
-     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens from the full transcript)",
-     "transcript": "whole-file"
+     "instrument": "whole_file_asr",
+     "transcript": "whole-file",
+     "previous_instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens from the full transcript)",
+     "first_heard": "فصلي",
+     "last_heard": "وانحر",
+     "run_id": "juz30-wholefile-asr-2026-12-07T0145+0200",
+     "read_scope": "whole_file_pass, not a windowed per-row read; no measured coverage gap",
+     "stamped_by": "wM juz30 whole-file payload, relayed 2026-12-07",
+     "br": "128000",
+     "sample_delta": 0,
+     "sample_delta_note": "sample_delta here is decoded samples versus container duration, not plan-relative: surah 108 is the hand-cut reference and carries no plan_span"
     },
     "64": {
      "chunked": false,
@@ -168,8 +213,17 @@
      "diff": 0,
      "verdict": "clean",
      "note": "",
-     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens from the full transcript)",
-     "transcript": "whole-file"
+     "instrument": "whole_file_asr",
+     "transcript": "whole-file",
+     "previous_instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens from the full transcript)",
+     "first_heard": "فصلي",
+     "last_heard": "وانحر",
+     "run_id": "juz30-wholefile-asr-2026-12-07T0145+0200",
+     "read_scope": "whole_file_pass, not a windowed per-row read; no measured coverage gap",
+     "stamped_by": "wM juz30 whole-file payload, relayed 2026-12-07",
+     "br": "64000",
+     "sample_delta": 0,
+     "sample_delta_note": "sample_delta here is decoded samples versus container duration, not plan-relative: surah 108 is the hand-cut reference and carries no plan_span"
     }
    },
    "master": "11483208"
@@ -209,8 +263,17 @@
      "diff": 0,
      "verdict": "clean",
      "note": "",
-     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens from the full transcript)",
-     "transcript": "whole-file"
+     "instrument": "whole_file_asr",
+     "transcript": "whole-file",
+     "previous_instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens from the full transcript)",
+     "first_heard": "ان",
+     "last_heard": "الابتر",
+     "run_id": "juz30-wholefile-asr-2026-12-07T0145+0200",
+     "read_scope": "whole_file_pass, not a windowed per-row read; no measured coverage gap",
+     "stamped_by": "wM juz30 whole-file payload, relayed 2026-12-07",
+     "br": "128000",
+     "sample_delta": 0,
+     "sample_delta_note": "sample_delta here is decoded samples versus container duration, not plan-relative: surah 108 is the hand-cut reference and carries no plan_span"
     },
     "64": {
      "chunked": false,
@@ -220,8 +283,17 @@
      "diff": 0,
      "verdict": "clean",
      "note": "",
-     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens from the full transcript)",
-     "transcript": "whole-file"
+     "instrument": "whole_file_asr",
+     "transcript": "whole-file",
+     "previous_instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens from the full transcript)",
+     "first_heard": "ان",
+     "last_heard": "الابتر",
+     "run_id": "juz30-wholefile-asr-2026-12-07T0145+0200",
+     "read_scope": "whole_file_pass, not a windowed per-row read; no measured coverage gap",
+     "stamped_by": "wM juz30 whole-file payload, relayed 2026-12-07",
+     "br": "64000",
+     "sample_delta": 0,
+     "sample_delta_note": "sample_delta here is decoded samples versus container duration, not plan-relative: surah 108 is the hand-cut reference and carries no plan_span"
     }
    },
    "master": "11483208"
@@ -230,5 +302,26 @@
  "master_refs": {
   "68": "11483208"
  },
- "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured."
+ "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured.",
+ "plan_span_provenance": "measured_on_master",
+ "plan_span_method": "10 ms RMS envelope at -45 dB on the master, boundaries at the midpoints of quiet runs carrying a real pause of 0.9 s or more, analysis window from 1434 s",
+ "boundary_s": [
+  1440.63,
+  1446.94,
+  1453.17,
+  1457.345,
+  1462.575
+ ],
+ "span_samples": [
+  278271,
+  274743,
+  184118,
+  230643
+ ],
+ "plan_delta": [
+  0,
+  0,
+  0,
+  0
+ ]
 }

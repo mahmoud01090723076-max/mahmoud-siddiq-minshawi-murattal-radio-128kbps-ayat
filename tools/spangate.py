@@ -35,6 +35,19 @@ Boundary rules, from three real cut defects in one night (033:53|54 early, 063:4
   A cut defect loses a CONTIGUOUS head or tail; a gap in the MIDDLE of an ayah with the file
   fully covered is a recogniser gap, not a cut.
   A duration-per-word screen divides by the EXPECTED token count, never by the read's own.
+  A DURATION ARGUMENT IS DECISIVE ONLY WHEN THE IMPLIED WORDS PER SECOND EXCEEDS THE
+  FASTEST EXACT READ IN THE SAME SURAH. Otherwise it is a screen, not a proof: a file that
+  could hold the words says nothing about whether it does. Rates for the surahs where this was
+  applied: 014 0.838 words/s (014038), 015 0.823 (015032), 016 0.848 (016073).
+  INSTRUMENT IDENTITY. A read record must carry the reader's faster_whisper version, its
+  ctranslate2 version, the model.bin sha256 and its intra_threads, as fields or inside the
+  instrument string - intra_threads (or cpu_threads) because it is the one setting shown to change
+  the answer between boxes, and the fleet pin is 4 with the CPU model beside it. cut_part also writes catalogue_s, master_measured_s, master_probed_s and
+  master_tolerance_s into every table it cuts: the evidence that the master was whole.
+  A comparison between two records whose three values differ is refused (--compare, exit 13),
+  because two installs are two instruments: ctranslate2 4.9.x changed the int8 CPU path, so the
+  same script on the same audio decodes differently across builds. A record that carries no
+  versions cannot be compared with anything (exit 14) - it is unversioned, not equal.
 Run it with --pair.
 
 Exits non-zero when any violation is found. With --require-reads, a file carrying no
@@ -786,10 +799,307 @@ def coverage_mode(repo):
     print('every surah with files has rows, every row has its file, no gaps, no overlaps')
     return 0
 
+
+# ---------------------------------------------------------------- source-audio provenance
+# Rule 68: a read's edition is a claim about which file was read, and the file's measured bit
+# rate is the only thing in the row that can support or refute it. wE found 012 and 013 read
+# from 128k audio under a 64k record: the pair then agrees by construction, so a verdict resting
+# on it is a tautology that looks like two independent editions confirming each other.
+# A block that cannot say what it was made from is UNMEASURED. It is not a pass, and it must
+# not be counted as agreement with anything.
+BR_EXPECT = {'128': 128000, '64': 64000}
+BR_OTHER = {'128': 64000, '64': 128000}
+TREE_MARK = {'128': 'no_128_file_in_this_clone', '64': 'no_64_file_in_this_clone'}
+
+
+def ed_blocks(r):
+    """Every (edition, block) pair a row carries, across the three shapes the tables use."""
+    out = []
+    for holder in (r, r.get('read') if isinstance(r.get('read'), dict) else None,
+                   r.get('read_counts') if isinstance(r.get('read_counts'), dict) else None):
+        if isinstance(holder, dict):
+            for ed in ('128', '64'):
+                if isinstance(holder.get(ed), dict):
+                    out.append((ed, holder[ed]))
+    return out
+
+
+def br_rows(paths):
+    """wrong-source rows, then unmeasured rows."""
+    wrong, unmeasured = [], []
+    for path in paths:
+        try:
+            doc = json.load(open(path))
+        except Exception:
+            continue
+        for r in doc.get('files') or []:
+            name = r.get('file', '?')
+            seen = set()
+            for ed, b in ed_blocks(r):
+                if ed in seen:
+                    continue
+                seen.add(ed)
+                br = b.get('br')
+                if br is None:
+                    unmeasured.append((os.path.basename(path), name, ed, b.get('verdict'),
+                                       b.get('instrument')))
+                    continue
+                try:
+                    v = int(br)
+                except Exception:
+                    v = -1
+                if v != BR_EXPECT[ed]:
+                    wrong.append((os.path.basename(path), name, ed, v, b.get('verdict')))
+    return wrong, unmeasured
+
+
+def mirror_rows(paths):
+    """A block reporting the other edition's bit rate is a measurement this tree could not have
+    made of its own audio. Legal only when the block says so."""
+    bad = []
+    for path in paths:
+        try:
+            doc = json.load(open(path))
+        except Exception:
+            continue
+        for r in doc.get('files') or []:
+            name = r.get('file', '?')
+            for ed, b in ed_blocks(r):
+                br = b.get('br')
+                if br is None:
+                    continue
+                try:
+                    v = int(br)
+                except Exception:
+                    continue
+                if v != BR_OTHER[ed]:
+                    continue
+                if b.get(TREE_MARK[ed]) or b.get('not_measured_here') or r.get(TREE_MARK[ed]):
+                    continue
+                bad.append((os.path.basename(path), name, ed, v, b.get('verdict')))
+    return bad
+
+
+def br_survey(paths):
+    """Per part: rows, blocks that prove their own edition, blocks naming the wrong one, blocks
+    naming none. The middle and right columns are the point."""
+    import collections
+    pp = collections.defaultdict(collections.Counter)
+    for path in paths:
+        try:
+            doc = json.load(open(path))
+        except Exception:
+            continue
+        for r in doc.get('files') or []:
+            part = r.get('part')
+            part = -1 if part is None else part
+            pp[part]['rows'] += 1
+            eb = {}
+            for ed, b in ed_blocks(r):
+                eb.setdefault(ed, []).append(b)
+            for ed in ('128', '64'):
+                if ed not in eb:
+                    pp[part]['no_%s_block' % ed] += 1
+                    continue
+                brs = [b.get('br') for b in eb[ed] if b.get('br') is not None]
+                if not brs:
+                    pp[part]['%s_unmeasured' % ed] += 1
+                    continue
+                vals = set()
+                for x in brs:
+                    try:
+                        vals.add(int(x))
+                    except Exception:
+                        pass
+                if vals == {BR_EXPECT[ed]}:
+                    pp[part]['%s_ok' % ed] += 1
+                else:
+                    pp[part]['%s_wrong' % ed] += 1
+    print('%-5s %5s %6s %6s %6s %6s %6s %6s' % ('part', 'rows', '128ok', '128bad', '128un',
+                                                '64ok', '64bad', '64un'))
+    tot = collections.Counter()
+    blind = []
+    for part in sorted(pp):
+        c = pp[part]
+        print('%-5s %5d %6d %6d %6d %6d %6d %6d' % (part, c['rows'], c['128_ok'], c['128_wrong'],
+                                                    c['128_unmeasured'], c['64_ok'], c['64_wrong'],
+                                                    c['64_unmeasured']))
+        for k, v in c.items():
+            tot[k] += v
+        if c['64_ok'] == 0 and c['64_wrong'] == 0:
+            blind.append(part)
+    print('TOTAL %s' % dict(sorted(tot.items())))
+    print('parts with no 64k source evidence at all: %s' % blind)
+    return tot, blind
+
+
+
+# ---------------------------------------------------------------- instrument identity (versions)
+# Added after the determinism control: 41 of 41 re-reads identical on one box, while two workers'
+# counts on the same rows differed by a word on a third of them. The reader is deterministic given
+# one install; a cross-install comparison compares two instruments. So the version triple travels
+# with the record and a comparison across differing triples is refused rather than averaged.
+
+_V_FW = re.compile(r'faster[-_ ]whisper\s*[:=]?\s*([0-9][0-9A-Za-z.+-]*)', re.I)
+_V_CT = re.compile(r'ctranslate2\s*[:=]?\s*([0-9][0-9A-Za-z.+-]*)', re.I)
+_V_SHA = re.compile(r'sha256\s*[:=]?\s*([0-9a-f]{64})', re.I)
+
+
+_V_THREADS = re.compile(r'(?:intra|cpu)[_ ]threads\s*[:=]?\s*(\d+)', re.I)
+FLEET_THREADS = 4   # a 1-core container resolves to about four workers; 4 is a no-op on the counts
+                    # that exist and removes the cross-box variance
+MASTER_KEYS = ('catalogue_s', 'master_measured_s', 'master_probed_s', 'master_tolerance_s')
+
+
+def _version_triple(blk):
+    """(faster_whisper, ctranslate2, model_sha256, intra_threads).
+
+    intra_threads is in the identity because it is the one setting shown to change the answer
+    between boxes: same model, same audio, different thread count, different count.
+    """
+    if not isinstance(blk, dict):
+        return (None, None, None, None)
+    inst = ' '.join(str(blk.get(k) or '') for k in ('instrument', 'reader', 'method', 'note'))
+    def pick(field, rx, text):
+        v = blk.get(field)
+        if v:
+            return str(v)
+        m = rx.search(text)
+        return m.group(1) if m else None
+    threads = blk.get('intra_threads') or blk.get('cpu_threads') or pick('intra_threads', _V_THREADS, inst)
+    return (pick('faster_whisper', _V_FW, inst), pick('ctranslate2', _V_CT, inst),
+            pick('model_sha256', _V_SHA, inst), str(threads) if threads else None)
+
+
+def _records(doc):
+    """(file, edition, block) for every row-edition that carries a verdict."""
+    for r in doc.get('files') or []:
+        for holder in (r.get('read_counts'), r.get('read')):
+            if not isinstance(holder, dict):
+                continue
+            for ed in ('128', '64'):
+                blk = holder.get(ed)
+                if isinstance(blk, dict) and blk.get('verdict'):
+                    yield r.get('file'), ed, blk
+
+
+def versions_mode(paths):
+    tot = 0; withv = 0; triples = {}
+    per_table = []
+    for p in paths:
+        try:
+            doc = json.load(open(p))
+        except Exception as e:
+            print('FAIL: %s could not be parsed (%s)' % (p, e)); return 1
+        n = k = m = 0
+        for f, ed, blk in _records(doc):
+            n += 1
+            t = _version_triple(blk)
+            if all(t):
+                k += 1
+                triples[t] = triples.get(t, 0) + 1
+            if any(blk.get(x) is not None for x in MASTER_KEYS):
+                m += 1
+        tot += n; withv += k
+        per_table.append((os.path.basename(p), n, k, m))
+    print('  %-22s %6s %8s %10s' % ('table', 'records', 'identity', 'master-evidence'))
+    for name, n, k, m in per_table:
+        if n and (k < n or m < n):
+            print('  %-22s %6d %8d %10d' % (name, n, k, m))
+    print('records: %d, carrying faster_whisper + ctranslate2 + model sha256 + intra_threads: %d of %d (%.1f%%)'
+          % (tot, withv, tot, (100.0 * withv / tot) if tot else 0.0))
+    print('records carrying any of catalogue_s / master_measured_s / master_probed_s /')
+    print('master_tolerance_s: %d of %d. These are recognised fields, not unknown ones: a table cut'
+          % (sum(x[3] for x in per_table), tot))
+    print('before wJ-fetchpart-guard has none, and that absence is one column, not a second number.')
+    if not triples:
+        print('no install identity recorded anywhere: every cross-worker comparison in this tree is')
+        print('a comparison of unnamed installs. That is a state, not a pass.')
+    for t, c in sorted(triples.items(), key=lambda x: -x[1]):
+        print('  install fw=%s ct2=%s model=%s  on %d records' % (t[0], t[1], (t[2] or '')[:12], c))
+    return 0
+
+
+def require_version_mode(paths):
+    bad = []
+    for p in paths:
+        doc = json.load(open(p))
+        for f, ed, blk in _records(doc):
+            if blk.get('verdict') not in ('clean', 'cleared', 'stands'):
+                continue
+            t = _version_triple(blk)
+            if not all(t) or t[3] != str(FLEET_THREADS):
+                bad.append((os.path.basename(p), f, ed, t))
+    if bad:
+        print('FAIL: %d read record(s) name no install identity (faster_whisper / ctranslate2 / model sha256):'
+              % len(bad))
+        for b in bad[:20]:
+            print('  %s %s %s missing=%s' % (b[0], b[1], b[2],
+                  [n for n, v in zip(('fw', 'ct2', 'sha256', 'threads'), b[3]) if not v]))
+        if len(bad) > 20:
+            print('  ... and %d more' % (len(bad) - 20))
+        return 12
+    print('PASS: every clean or cleared record names its install')
+    return 0
+
+
+def compare_mode(a, b):
+    """Refuse a cross-record comparison whose instrument identities differ."""
+    da, db = json.load(open(a)), json.load(open(b))
+    ra = {(f, ed): _version_triple(blk) for f, ed, blk in _records(da)}
+    rb = {(f, ed): _version_triple(blk) for f, ed, blk in _records(db)}
+    both = sorted(set(ra) & set(rb))
+    if not both:
+        print('FAIL: %s and %s share no row-edition with a verdict; nothing was compared' % (a, b))
+        return 15
+    unversioned = [k for k in both if not all(ra[k]) or not all(rb[k])]
+    differ = [k for k in both if all(ra[k]) and all(rb[k]) and ra[k] != rb[k]]
+    print('compared %d shared row-editions between %s and %s' % (len(both), a, b))
+    if unversioned:
+        print('REFUSED (unversioned): %d of %d row-editions carry no install identity on at least one side.'
+              % (len(unversioned), len(both)))
+        for k in unversioned[:10]:
+            print('  %s %s  A=%s  B=%s' % (k[0], k[1], ra[k], rb[k]))
+        print('An unversioned record is not equal to a versioned one; it is unknown. Write the three values')
+        print('into the record (faster_whisper, ctranslate2, model_sha256) before comparing across boxes.')
+        return 14
+    if differ:
+        print('REFUSED (different installs): %d of %d row-editions were read by different instruments.'
+              % (len(differ), len(both)))
+        ta = {}; tb = {}
+        for k in differ:
+            ta[ra[k]] = ta.get(ra[k], 0) + 1; tb[rb[k]] = tb.get(rb[k], 0) + 1
+        for t, c in ta.items():
+            print('  %s: fw=%s ct2=%s model=%s on %d rows' % (os.path.basename(a), t[0], t[1], (t[2] or '')[:12], c))
+        for t, c in tb.items():
+            print('  %s: fw=%s ct2=%s model=%s on %d rows' % (os.path.basename(b), t[0], t[1], (t[2] or '')[:12], c))
+        print('Two installs are two instruments. The disagreement is about the readers, not the recitation,')
+        print('until one install re-reads both records.')
+        return 13
+    print('PASS: same install identity on all %d shared row-editions' % len(both))
+    return 0
+
 def main():
     av = sys.argv[1:]
     if not _selftest():
         return 3
+
+    if '--versions' in av:
+        paths = [a for a in av if a.endswith('.json')]
+        if '--sweep' in av or not paths:
+            paths = sorted(glob.glob(os.path.join('.', 'work', 'spans_*.json')))
+        return versions_mode(paths)
+    if '--require-version' in av:
+        paths = [a for a in av if a.endswith('.json')]
+        if '--sweep' in av or not paths:
+            paths = sorted(glob.glob(os.path.join('.', 'work', 'spans_*.json')))
+        return require_version_mode(paths)
+    if '--compare' in av:
+        i = av.index('--compare')
+        rest = [a for a in av[i + 1:] if a.endswith('.json')]
+        if len(rest) < 2:
+            print('FAIL: --compare needs two tables'); return 3
+        return compare_mode(rest[0], rest[1])
     if '--files' in av:
         def opt(name, default=None):
             if name not in av:
@@ -863,6 +1173,21 @@ def main():
             k = av.index(name) + 1
             return av[k] if k < len(av) else default
         return coverage_mode(opt('--repo', '.'))
+    if '--br-survey' in av:
+        def opt(name, default=None):
+            if name not in av:
+                return default
+            k = av.index(name) + 1
+            return av[k] if k < len(av) else default
+        if '--sweep' in av:
+            paths = sorted(glob.glob(os.path.join(opt('--repo', '.'), 'work', 'spans_*.json')))
+        else:
+            paths = [a for a in av if a.endswith('.json')]
+        if not paths:
+            print('FAIL: --br-survey was given no table.')
+            return 1
+        br_survey(paths)
+        return 0
     require = '--require-reads' in av
     # Every flag this branch understands must be stripped before the rest is read as table
     # paths, or a flag becomes an unparseable file: wK's --require-first-token was consumed
@@ -872,7 +1197,8 @@ def main():
     KNOWN = ('--require-reads', '--require-provenance', '--require-first-token',
              '--require-evidence', '--require-tailfit', '--require-tailout',
              '--require-clearance', '--require-split', '--require-notesplit',
-             '--require-nochunk', '--require-dup')
+             '--require-nochunk', '--require-dup', '--require-br', '--require-mirror',
+             '--require-br-missing')
     unknown = [a for a in av if a.startswith('-') and a not in KNOWN]
     if unknown:
         print('FAIL: unknown flag(s) %s' % ' '.join(unknown))
@@ -951,6 +1277,30 @@ def main():
     if prov_required and n_prov:
         print('FAIL: %d row(s) carry a count with no named instrument or transcript' % n_prov)
         return 2
+    if '--require-br' in sys.argv or '--require-mirror' in sys.argv or '--require-br-missing' in sys.argv:
+        if '--require-br' in sys.argv or '--require-br-missing' in sys.argv:
+            wrong, unmeasured = br_rows(args)
+            if wrong:
+                print('FAIL: %d read block(s) name a source bit rate that is not their own edition'
+                      ' - the read was made from the other edition, so the pair is one read'
+                      ' counted twice (rule 68):' % len(wrong))
+                for t, f, ed, v, ver in wrong[:40]:
+                    print('   %s %s [%s] br %s, verdict %s' % (t, f, ed, v, ver))
+            if '--require-br' in sys.argv and unmeasured:
+                print('FAIL: %d read block(s) record no measured source bit rate, so nothing in the'
+                      ' row can support its edition (unmeasured, not passing):' % len(unmeasured))
+                for t, f, ed, ver, ins in unmeasured[:40]:
+                    print('   %s %s [%s] verdict %s instrument %r' % (t, f, ed, ver, ins))
+            if wrong or ('--require-br' in sys.argv and unmeasured):
+                return 10
+        if '--require-mirror' in sys.argv:
+            mi = mirror_rows(args)
+            if mi:
+                print('FAIL: %d block(s) report the other edition bit rate with no marker that'
+                      ' this tree holds no such file (rule 69):' % len(mi))
+                for t, f, ed, v, ver in mi[:40]:
+                    print('   %s %s [%s] br %s, verdict %s' % (t, f, ed, v, ver))
+                return 11
     if '--require-nochunk' in sys.argv:
         ck = chunked_rows(args)
         if ck:

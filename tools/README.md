@@ -4,6 +4,63 @@ Cuts one surah per ayah from a Minshawi master (Egyptian Quran Radio, 48 kHz) in
 44100 Hz files for both editions. No transcription text ever becomes a boundary:
 boundaries are the midpoints of measured quiet runs.
 
+## ASR runtime
+
+The reader pins `cpu_threads=4` in `tools/asrblock.py`. ctranslate2 resolves the default
+`cpu_threads=0` to a thread count it derives itself and it does not honour the container
+cgroup: on a box where `nproc`, `os.cpu_count()` and `sched_getaffinity` all reported 1, a
+two-second decode ran at a peak of 5 threads. The resolved number varies by host even
+between identical CPU models, and thread count changes floating-point reduction order, so
+an unpinned count is comparable to nothing.
+
+Two counts may be compared only when `cpu_threads`, the CPU model, `faster_whisper`,
+`ctranslate2` and the weights hash all match; otherwise the comparison is unversioned and
+refused. Record all five in the instrument string of every read.
+
+The two editions are two encodes of the same cut, so their counts differ by construction.
+Judge each edition against the reference on its own encode; never use one edition as
+corroboration for the other.
+
+## Pushing from a depth-1 clone
+
+Two pushes tonight were rejected on the first attempt and both were the shallow clone, not
+the commit: one aborted the checkout because a generated file was dirty in the worktree, the
+other came back from the server as `failed` after the pack had uploaded. What works on the
+next attempt, every time:
+
+    git fetch --no-tags --depth=1 origin +refs/heads/main:refs/remotes/origin/main
+    git checkout -f -B <branch> origin/main
+    # copy the files in, commit
+    echo "behind=$(git rev-list --count HEAD..origin/main) D=$(git diff origin/main --name-status | grep -c '^D')"
+
+Print those two numbers next to `git diff origin/main --name-only` before pushing. A branch
+built on a base more than one fetch old will push a tree that is missing other workers'
+files, and the `D` count is what catches it. Main moves every few minutes during a build
+night; expect to fetch again rather than to push first time.
+
+## False positives worth knowing by name
+
+- **The vocative split.** `يا أيها` is two tokens to the recogniser and one to the Uthmani
+  text, so a row that opens with it counts one high. A paired-count test then reports k=1 at
+  a seam that is clean. Check whether the extra token is at the START of the file before
+  re-cutting anything: 002254 was flagged this way and its seam was already at k=0.
+- **The trailing hallucination.** A windowed or whole-file read can append junk after the
+  ayah's last word (`مرحبا` after `خبير`). The ayah is complete; the extra token is the
+  instrument.
+- **The impossible tail gap.** A negative `tail_gap` larger than the file is long means the
+  read put word times outside the audio it was given - a loop. Measure the file's duration
+  and last-speech time before believing the count; 002049, 002159 and 002174 were all this.
+- **The late cut.** A tail test cannot see it, because a late cut keeps its own tail and
+  appends the next ayah's opening. It shows as a paired count - one row over by exactly what
+  its neighbour is under by - with both rows' own last words present. The test is "ends on
+  its own last word AND nothing after it". 002254|002255 was this, six words late.
+
+## When a defect is found in a pushed row
+
+Commit the defective state first, on its own branch, clearly named; then the fix on top. A
+test that has never been run against a known positive is a test nobody can trust, and the
+only positive for the paired-count check was lost by fixing it well in one commit.
+
 ## CLI
 
     python3 tools/cut_surah.py --ref 11483208 --surah 108 --t0 1440.630 --t1 1462.575 \
@@ -1451,3 +1508,60 @@ structural difference", which reads like a finding and is not one.
     returns a clean-looking difference, and a difference looks like a finding. Three
     workers lost runs to a flag whose failure mode was a plausible answer about the wrong
     input; the fix is two explicit paths and a nonzero exit when the counterpart is absent.
+
+### Settling a disagreement between two records: the three-input check
+
+Two records that disagree are not evidence about the audio until their inputs have been
+compared. Three inputs can differ, and each has a cheap check:
+
+1. **Reader version.** Compare the reader blob in each checkout:
+   `git rev-parse origin/main:tools/readcheck.py` in both clones. Identical blobs mean the
+   same code produced both counts.
+2. **Weights.** One model file, one hash: sha256 of `model.bin` under the shared
+   `~/.cache/huggingface/hub/models--Systran--faster-whisper-small/`. Two runs that loaded
+   the same file cannot have used different weights.
+3. **Audio.** sha256 of each delivered mp3. This is the check that always gets skipped,
+   because the two files have the same duration, the same frame count and the same name in
+   two directories, and they are still different bytes.
+
+Then decide: if all three match and the counts differ, the reader is unstable on that audio
+and no count from it is evidence until a third pass shows which result reproduces. If any
+input differs, the disagreement belongs to the input and not to the reader, and the third
+pass should be run on one of the two files unchanged - if it reproduces that file's count,
+the reader is reproducible and the other count belongs to the other input.
+
+Worked case, 025018, in one line: same reader blob (95f1340c...), same weights hash
+(3e305921...), different audio hashes (128k 092bce14..., 64k 11d9daa9..., both 31.475 s);
+a third pass on the 128k file reproduced 29 exactly. So the reader is reproducible, the 33
+belongs to the 64k encode, and neither count is evidence of the ayah's word count. The row
+is cleared on the energy pass plus presence of the ayah's words, with all three hashes
+recorded in it.
+
+Corollary, and it is a rule rather than a preference: **the two editions are two encodes,
+so a difference between them can never be evidence of a fault.** A row is judged per edition
+against the reference, on its own encode; the other edition is a second independent attempt,
+not a witness. Any verdict that rests on the editions agreeing rests on a comparison that
+does not hold.
+
+### Edition agreement as evidence: the sweep, and the zero it found
+
+Swept every span table in both clones, reading `note`, `instrument`, `reopened_reason` and
+`transcript` on every row-edition, for the language of edition agreement - first the hard
+phrasings ("both editions", "editions agree", "both agree", "confirmed in both", "identical
+in both", Arabic النسختين / اتفق), then the soft ones a note can use without naming
+agreement ("same count", "returned the same", "same words", "corroborat", "witness",
+"cross-check", "second edition confirms").
+
+Result: **no row rests on edition agreement as a basis.** 13 row-editions in 8 files across
+6 tables mention the editions at all (spans_002 002049/002159/002174 both editions,
+spans_016 016092, spans_020 020081 both editions, spans_022 022054, spans_057 057010,
+spans_058 058007 both editions), and every one is colour or a measurement stated for both
+files. Three of them already carry the rule in their own words: "Two editions agreeing on an
+impossible transcript is one recogniser reading one span twice, not corroboration."
+016092 says it in another shape: "The duration agrees but with a thin margin, and the margin
+is not the proof."
+
+The soft pass found 16 further row-editions and retired all of them: either the same
+anti-corroboration sentence or a recogniser rendering inside a single edition ("closes غليض
+where the ayah closes غليظ, a recogniser rendering of the last word"), which is a named pair
+and not an edition comparison.

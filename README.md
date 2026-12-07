@@ -3,6 +3,33 @@ Sheikh محمود صديق المنشاوي — murattal, as broadcast by Egypti
 Cut per ayah at 44100 Hz.
 
 The masters are 48000 Hz from misrquran.gov.eg.
+THE TWO CLONES AND THE EDITION ASYMMETRY
+
+Read this before writing a table.
+
+- What the table is. One file per surah in work/, carried in BOTH repos, whose row carries a
+  128 block and a 64 block. Neither repo's copy is authoritative for both editions: before the
+  union, each copy held only the edition that was read in that clone, and the other edition's
+  block was absent rather than wrong. An absent block reads as "not read", which is a state, and
+  a copied one reads as "read", which may be a lie.
+- The measured state. The gate's cross-clone census at origin/main on 2026-12-07 compared 205
+  work/*.json across both clones: 75 differ, 67 of them span tables; 1,225 row-editions are read
+  on one side and blank on the other; 995 are read on both sides with the same verdict and
+  different other fields; 308 are read on both sides with different verdicts. Most of those 308
+  are not disagreements at all: 29 of the first 39 both-edition pairs are exact column swaps,
+  repo A's 128 verdict equal to repo B's 64 verdict and the reverse, which is a writer keying
+  editions by position instead of by name.
+- The rule that follows. A table write keys editions by name and never by position. A writer
+  that cannot name the edition it is writing will either blank the other edition or fill the
+  wrong one, and in both cases the result looks like a read.
+- The detection test, with its differ-condition. A pair is swapped when a128 equals b64 AND a64
+  equals b128 AND the two verdicts differ. A pair whose two blocks are identical is unfalsifiable
+  and must be excluded rather than corrected: wA has 20 such rows where both editions genuinely
+  read the same counts, a four-word basmala reading as four words at both bitrates. Correcting
+  those would invent a disagreement.
+- The repair rule. Union by taking the block that carries a read from whichever repo has it, name
+  conflicts rather than picking them, and require the post-repair comparison to report zero fills
+  and zero swaps. A union that reports neither number has not been tested; it has only been run.
 
 21. A commit that replaces audio rewrites the plan in the same commit. bb1e3ed
     created 003153 and 003154 with their plan; 4584dfb moved the 003153|003154
@@ -368,3 +395,247 @@ The masters are 48000 Hz from misrquran.gov.eg.
     did not bite on the Minshawi fetches. A check that is dirty on one build and clean on another is
     what a good check looks like when the fault is local, and the clean result is worth recording for
     the same reason the dirty one is.
+
+68. A read's edition is a claim about which file was read, and the measured bit rate is the only
+    field in the row that can support or refute it. wE found surahs 012 and 013 read from 128k audio
+    under 64k records: the pair then agrees by construction, so a verdict resting on it is one read
+    counted twice wearing the look of two independent editions. Survey on main (6,007 rows, 67
+    parts, 128k tree): 5,556 rows prove a 128k source and 4,640 prove a 64k source; 120 rows name
+    the other edition's rate for their 64 block (parts 27: 69 rows, 28: 44, 34: 3, 35: 4); 451 rows
+    carry no 128k measurement and 738 no 64k one; 509 rows (parts 64, 65, 66) carry no 64 block at
+    all. Nine parts have no 64k source evidence whatsoever: 12, 13, 14, 15, 32, 33, 64, 65, 66. An
+    unmeasured row is not a pass. `--br-survey --sweep` prints the per-part table; `--require-br`
+    fails on a wrong source and, separately, on a missing one.
+69. Mirror direction. The copied-block test caught a 64 block repeating a 128 measurement; the
+    mirror - a 128 block carrying the 64 measurement, which is wG's seven rows (019015, 019018,
+    019023, 019067, 019078, 019080, 020077) - passed silently, so exit 0 on that branch certified
+    half the tree. `--require-mirror` fires on a block whose recorded rate is the sibling edition's
+    value unless the block carries `no_128_file_in_this_clone`, `no_64_file_in_this_clone` or
+    `not_measured_here`. Scope, stated because the literal reading is unworkable: every 64 block in
+    the 128k tree and every 128 block in the 64k tree is an inherited record (4,640 and 4,919 of
+    them), and none is marked. The test does not demand those markers. It demands that a block whose
+    measurement contradicts its own edition says so.
+70. An overlap tells you two rows disagree. A restart tells you they were measured on different
+    instruments. Part 45's eleven negative transitions were read first as eleven bad rows, then as a
+    mis-tagged block, and both readings were wrong: the tell was that the timeline restarted at the
+    head of the part. Twelve rows (029058-029069) begin at 10.850 s after 029057 ends at 1780.550,
+    which is a second master, not a second boundary. Part 45 closes once they are set aside:
+    13 rows of surah 28 from 11.865 to 419.170, then 58 rows of surah 29 from 419.170 to 1780.550,
+    1768.685 s against a catalogue 1786, and the 17.3 s left is the opening isti'adha and basmala,
+    which belong to no file. The repair is a field change on twelve rows, not a re-cut.
+71. A part is not a table and a table is not a part. Tables are named by surah; a part spans
+    several of them, so a part's rows cannot be found by grouping a field. Twice tonight that
+    mistake produced a finding: part 45 looked like a 202 s excess and was a twelve-row tagging
+    fault, and part 59 looked like a 578 s head hole and is a complete part. Part 59's rows are
+    46 in spans_050, 61 in spans_051 and 50 in spans_052; with all three, first row 6.40 s,
+    last end 1677.13 s, internal gaps 0.00, head 6.40 plus tail 5.90 plus spans 1670.7 closes
+    to 1683.00 against a catalogue 1683. On main the 46 rows are missing because
+    work/spans_050.json exists only on wE-spans-050, which is based on 38cc2b8 and would revert
+    a hundred tables if merged as it stands; it needs a rebase before it can land. The hole list
+    is two, not three: part 6 (two ayat uncut at the master head) and part 61 (surah 56, no
+    table at all, being cut by wB). A hole shape is a property of a part after its tables are
+    assembled, never of a subset found by a field.
+72. A clone carries the other edition's block inherited, with numbers measured in the tree that
+    delivers that edition. The sample count is identical across editions because it is a function
+    of duration, so agreement between the two blocks is not corroboration. The mirror test does
+    NOT fire on inherited blocks; it fires only where a block's recorded rate contradicts its own
+    edition. 4,919 inherited 128 blocks in the 64k tree and wG's 752 blocks are the same
+    population counted differently, and neither needs an edit.
+73. Every count names the criterion that produced it. "Rows recording 128000 in a 64 block" is
+    not the same set as "rows whose 64 source is the 128 encode" unless the two are shown to be
+    the same set. The definitive test is at the file, not the record: sha256 every delivered file
+    in each clone and intersect. Result on this build: 6,053 pairs compared, 113 identical
+    (surah 012: 69 files, 013: 44), no file present in one clone and missing from the other. So
+    113 files are one encode copied into both trees, and the remaining 5,940 are genuinely two
+    encodes. Of the 120 rows my record-level survey flagged, 113 are those copied files and 7
+    are bitrate-field faults (019015, 019018, 019023, 019067, 019078, 019080, 020077) whose
+    audio differs between editions and whose br field is wrong.
+74. Coverage is a state, not a zero. All 6,007 rows carry a verdict, and all but one name an
+    instrument, but 581 name a null one ("unknown" or "unverified_provenance"), and 436 of those
+    are in four tables where every row is null: spans_005 (121 rows), spans_008 (76), spans_010
+    (110), spans_016 (129). Those four surahs have a verdict and no named reader behind it. The
+    remaining 5,425 rows name a real instrument. A row with a verdict and no named reader is not
+    a read; it is a decision that lost its author.
+
+75. A figure a note states must also exist as a field, or the note does not state it. Across the
+    build, 53 numbers are written next to a field name in a note, in 51 row-editions. One of them
+    states a tail gap and one field could test it; the other 52 state a duration or a last-speech
+    time in blocks that carry no dur_s and no last_word_end_s, so no gate can reach them. The
+    consequence is the fault wG found: a correction commit rewrote the prose and left the field, and
+    the row contradicted its own arithmetic while only the sentence changed. Prose is not evidence.
+76. One path per commit. A worker's commit touches its own work/spans_XXX.json and nothing else;
+    README rules, tools and maps are written by the merger from a message as separate commits. A
+    single-path commit can be cherry-picked onto current main whatever its base, so a stale base
+    stops being able to revert a night's work. Every refusal this session was a stale base, not bad
+    work: wI-029-037 would have put 020080 back to 3.92 and deleted the owners map, and wC-005-006
+    would have deleted it too. Neither worker did anything wrong; the branches were cut an hour
+    earlier.
+77. A verdict with no named reader is a state, not a zero, and there are four of them, not three.
+    The criterion must also be applied one way: a block with no instrument field is unnamed exactly
+    as one whose instrument says "unknown" - counting only explicit nulls moved the total from 581
+    to 460 without a row changing, the narrowing-your-own-input fault in a counter. On the stamped
+    tree, 6,053 rows:
+      read and recorded, instrument named     5,614
+      read and recorded, instrument missing      77  (008: 76, 073: 1) - a labelling fix
+      read but never committed                  239  (010: 110, 016: 129) - a stamping job
+      not read yet                              123  (005: 120, wC at 8 of 238 row-editions and
+                                                      climbing; plus three rows with nothing)
+    The three with nothing anywhere: 021046.mp3 (21:46), 021067.mp3 (21:67), 038011.mp3 (38:11),
+    each carrying verdict "unexamined" and instrument "unknown" in both editions - the table says
+    unexamined rather than pretending, so the count of rows with no read on any disk is three and
+    they are named. 005 is work in progress and is labelled so: the heard text in its rows comes
+    from an earlier calibration run and does not stand behind the table. juz 30 moved from unread
+    to recorded on 668 stamped row-editions, and the whole-file qualifier is in the data on every
+    one of them, not only in a sentence: read_scope says "whole_file_pass, not a windowed per-row
+    read; no measured coverage gap".
+78. A heard token that occurs nowhere in the normalised reference is a mishearing by
+    construction. tools/nonword.py carries the reference (tools/text_tokens.json, sha256
+    051867f1...) and prints both vocabularies on every run: 14,568 distinct raw, which is wB's
+    number, and 14,543 after normalisation. The NET difference is 25, and quoting that as "the
+    vocabulary differs by 25 words" was wrong: 885 distinct tokens carry a hamza seat, 455 of them
+    exist only in the raw set (اؤتمن, اباؤكم, البارئ) and 430 only in the normalised set (اوتمن,
+    اباوكم, الباري), which nets to 25. Every one of the 885 carries ؤ or ئ. So the test does not
+    rest on which vocabulary is used - the four heard tokens that failed it (بجنات, والان, تلت,
+    نلت) are absent from BOTH sets and are non-words under either. --groups lists the seat pairs so
+    a verdict that turned on one can be re-checked. The tool self-tests against an invented word
+    and a word every surah contains, and refuses to run if either is wrong.
+
+79. The duration screen is a screen, not a proof. A duration argument is decisive only when the
+    implied words per second exceeds the fastest exact read in the same surah; otherwise a file
+    that could hold the words says nothing about whether it does. Measured over the whole tree on
+    both row shapes: 8,374 cleared row-editions have a computable margin (file duration minus the
+    seconds the heard words need at that surah's median rate). 264 of them cite duration in their
+    note and 219 of those sit inside a five-second band with no repeat proof cited. They are not
+    re-adjudicated; they are listed as resting on a screen. tools/report0820.py section 21
+    recomputes these from the tree it sits in, so the figure moves as rows land: quote it with the
+    commit at the top of that report. The unit is the row-edition, each file once per edition, so
+    a count of files will be about half these figures and both are correct.
+    Rates for the three surahs where the test was applied and stated in the notes: 014 0.838
+    words per second (014038), 015 0.823 (015032), 016 0.848 (016073).
+80. A negative margin is not a fault. It means the heard count needs more seconds than the file
+    has, which is what a reader that over-hears produces: the transcript carries a repeated run
+    the audio cannot contain. 4,421 cleared row-editions sit there, and 3,569 sit between zero and
+    five seconds, where the arithmetic neither refutes nor supports. Read a negative margin as
+    "the reader over-heard and the row was cleared on other evidence", never as "the audio is
+    short" - a file whose span matches its plan cannot be short.
+81. The reader is deterministic; a disagreement is a difference of input. 41 of 41 re-reads with
+    identical config came back identical - same count, same first token, same last token, worst
+    delta 0 - half of them drawn from rows where two runs had disagreed. So the 79-of-246 figure
+    is not a noise floor. It is an unexplained difference between two runs, and the current lead
+    is that some 002 counts were made against a cut that predates the 002060|002061 override. Two
+    reads of the same row that disagree were not the same audio or not the same tool, and the pair
+    has to be identified before the disagreement says anything about the recitation.
+82. An install is an instrument. Every read record carries the reader's faster_whisper version,
+    its ctranslate2 version and the model.bin sha256, in fields or in the instrument string.
+    spangate --compare refuses a comparison between two records whose triples differ (exit 13) and
+    one where either side is unversioned (exit 14), naming both installs. As of this rule 0 of
+    11,620 read records in the tree carry the triple: every cross-worker comparison made so far
+    compares unnamed installs, and the gate says so instead of passing. An honest "unversioned" is
+    worth more than a backfilled guess.
+83. A part closes against the map, not against the files that arrived. A part is closed when every
+    ayah of its map range is present as a row and both editions carry a verdict of clean, cleared
+    or stands. Against canonical ayah counts the 68 ranges need 6,236 ayah rows and the tree holds
+    5,944: 292 absent, in five parts - 5 (39 rows, 002246-002284), 6 (2, 002285-002286), 51 (100,
+    037083-037182), 58 (55, 047031-049018), 61 (96, 056001-056096). 31 of 68 parts are closed.
+    Parts 5 and 6 are surah 2's tail and they are not unassigned: part 5's 39 rows
+    (002246-002284) are already cut from master 11483159 (part005.mp3, 1716.70 s against a 1717
+    catalogue, 39 files per edition on disk) and are waiting for verdicts, not for a cutter; part
+    6's 2 rows (002285-002286) sit in the first 112.12 s of master 12022668, before the first
+    delivered file 003000, and are queued behind part 5. So the tree holds 5,944 rows, 39 more are
+    cut and unread, and 2 are not yet cut. When the part-5 read lands, surah 2 goes from 245 to
+    284 of its 286 ayat.
+    A part that closes on the files it delivered is the same fault as a check that narrows its
+    own input; the account comes from tools/map.json against tools/ayah_counts.json.
+84. A cleared rate is a property of the surah's text, not of the build's quality. 013 clears 34 of
+    88 row-editions (38.6 percent) against 050's 17.4 percent, because 013 opens on muqatta'at
+    heard as letter names and carries fused spaces, split words and near-miss consonants. Quote a
+    rate with its surah named, or do not quote it.
+
+85. Two editions are two encodes, not two witnesses. wA compared windowed counts across the
+    editions on 20 rows and they disagree in every row - 002246 62 against 55, 002249 78 against
+    65, 002253 59 against 50, 002282 139 against 138, totals 948 against 829. Same span, same
+    words, same runtime, same model hash; the bitrate differs and the count follows it. So "both
+    editions agree" is not corroboration and must stop being quoted as if it were: agreement
+    convicts nothing, and here disagreement is the normal state. The 64k side also produced the
+    first NEGATIVE windowed excess (-2) in the set, so "a windowed count is biased high" is a
+    statement about 128k and not about both.
+86. A part-final tail is a tool path, not a reciter habit. The closing-formula path took the
+    midpoint of the gap between block boundaries instead of the measured quiet run between the
+    last speech and the closing block's first speech, so seven of eight part-final rows end
+    0.375-0.480 s before the rule's midpoint - 012111 -0.395, 035045 -0.465, 052049 -0.440,
+    064018 -0.435, 068052 -0.380, 078040 -0.480, 014012 -0.375 - while 088026 is centred and
+    114006 differs in kind because 114:6 keeps صدق الله العظيم and has no drop to take. It is
+    trailing silence only: no content effect, every file ends after its own last word and the next
+    part's file opens on its own first word. Surah-final files are not affected - 108 of them have
+    a median tail gap of 0.74 s against a 0.775 s control on 120 non-final files, and 16 of 18
+    checked against the master sit within 0.085 s of the quiet run's midpoint. The 22 files are
+    NOT re-cut while the tail path is wrong, because the next cut would reproduce it.
+87. A master fetched tonight is checked against its catalogue duration before anything is
+    measured from it. ffmpeg -c copy returns 0 on a truncated HLS transfer, so a short fetch
+    produces plausible measurements of the wrong audio - part 7 came back at 1399.0 s that way.
+    Two fetches from tonight are suspect on exactly this test: part 22's ref 12169445 measures
+    1724.0 s while 009129's row puts that part's end at 1825.325 s, and part 62's ref 11483228
+    measures 1614.0 s while spans_059's own note says 1823.928 s. A short fetch and a wrong table
+    are different sentences; until the catalogue is compared, neither is established.
+88. A tail test cannot see a late cut, only its neighbour can. A late cut keeps its own last word
+    and appends the next ayah's opening, so the file ends on real speech, the seam is legal, the
+    duration is plausible and every tail test passes it. What it leaves is a paired count: one row
+    over by exactly what its neighbour is under by, with the over-row's transcript ending on the
+    next ayah's first word and the under-row starting mid-ayah. wA's case, 002254|002255 in part 5:
+    002254 is 34.085 s, ends on its own الظالمون and then carries الله لا إله إلا هو; 002255 begins
+    at الحي القيوم missing its first four words; counts 27 against 21 and 44 against 50. The text
+    is complete, no audio is lost and a listener hears Ayat al-Kursi's opening at the end of the
+    previous ayah. tools/paircount.py runs the test over the whole tree: 9,836 adjacent ayah pairs
+    carry both counts, 79 move in opposite directions by the same k, and 0 carry the fingerprint.
+    That zero is not a pass, and part 5 landed and showed why. 002254|002255 was a real late cut of
+    about four words - found by the count test, re-cut at the measured quiet-run midpoint, and now
+    reading 22 against 21 and 49 against 50, so it appears among the 79 at k=1 rather than at the
+    k=6 that the defect produced. More important: those rows carry counts and no first/last heard
+    tokens, and the fingerprint needs the tokens. So on that table the test could not have fired
+    whatever the audio said. paircount now prints the fraction of pairs that carry the tokens the
+    fingerprint needs, and a zero is quoted with that fraction or not at all. The pre-fix state was
+    never committed - the tree has one version of spans_002 with those rows and it is the corrected
+    one - so the instrument cannot be validated against the real positive after the fact; only the
+    arithmetic half can be, by supplying wA's reported counts.
+89. "Behind 0" is only true relative to a fetch. A worker measures behind-ness against the main its
+    clone has, and main moves under it - wG's 022 branch reported behind 0 and was 84 commits behind
+    the remote, wJ was moved under twice, wF once. That is not a worker error and must not be
+    recorded as one; it is the same instrument fault as a stale sha, one level up. Measure it
+    against the remote: `git ls-remote origin refs/heads/main` beside `git rev-parse origin/main`,
+    the way wJ prints them, and treat a mismatch as "fetch first", not as a finding about the
+    branch. A branch that is behind merges clean anyway under the one-path rule, which is why this
+    has cost us nothing yet.
+90. An edition disagreement is not evidence. The two editions are two encodes of one cut: wH
+    measured 025018 at 31.475 s on both sides with different sha256 (092bce14... at 128k,
+    11d9daa9... at 64k), one model.bin in the cache, the same reader blob on both mains, and a
+    third pass on the 128k file returning 29 again - so the reader reproduces exactly on identical
+    input and the 29-against-33 was two files, not two runs. Every verdict in the tree was made per
+    edition against the reference on its own file. The other edition is a second independent
+    attempt, not a witness: no row may be cleared because the editions agree, and none unsettled
+    because they disagree. This is the general form of rule 85 and it replaces any reading in which
+    cross-edition agreement counted as corroboration. The thread pin is a separate matter and
+    remains - it removes a real variance between boxes, three workers independently measured peak 5
+    on a container reporting one core - but it is not the explanation for an edition disagreement
+    and must never be recorded as one.
+
+91. A table write is made against that repo's own copy of the table; never copy a table across the
+    two clones. Code files are safe to copy, tables are not. The two repos' copies of a table diverge
+    by edition - each carries only its own edition's read block and the gate unions them - so a copied
+    table arrives with the other edition's block missing. Measured the hard way: of the five tables
+    that took a part-final row note, three were byte-identical across the two mains (spans_035
+    ad2a03b17b20, spans_052 253f9c9a31f5, spans_063 f659b760b3c4) and copying them cost nothing, and
+    two were not (spans_068 8b0cd8794f35 at 128k against 5d11f5510008 at 64k; spans_078 8604ee421324
+    against f6a3eb52b29b) and copying them replaced the 64k copy with the 128k one, so the commit read
+    +187/-186 and +175/-174 where it should have read +1. You cannot tell which is which by looking,
+    so the rule is not "check first", it is never copy a table. The signature is a table that moved by
+    hundreds of lines in a commit meant to add one line; the repair is to rebuild the file on that
+    repo's own copy and re-add the change, then confirm the two copies differ again where they
+    differed before. The three tools are identical across both mains (cut_part.py 708524afd1d9,
+    spangate.py e836deff9442, fetchpart.py 73975d19e518), which is why code can be copied and why this
+    rule is about tables.
+92. A check that prints is not a check that blocks. A push conditioned on the spangate exit code alone
+    went out with stale 2 and two D lines in its own name-status output - 002285.mp3 and 002286.mp3,
+    files main had added after the branch's base, which a merge would have deleted - and the numbers
+    were printed by the command that pushed. Whatever a push is conditioned on must include the stale
+    count and the D count in the condition itself, not only in the output beside it. A check whose
+    result is not in the condition is a comment.

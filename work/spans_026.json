@@ -16086,5 +16086,34 @@
   "41": "11483212",
   "42": "11483223"
  },
- "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured."
+ "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured.",
+ "read_by_edition": {
+  "128": {
+   "edition": "128",
+   "files_read": 228,
+   "clean": 226,
+   "flagged": [
+    "026083.mp3",
+    "026132.mp3"
+   ],
+   "chunked": 1,
+   "method": "whole-file ASR, every file in both editions; truncation judged against the file's last speech end, not its duration",
+   "flagged_note": "first-word recogniser spellings of the ayah's own first word (واتقوا heard as والتقل, رب هب لي as ربها بلي); last word 0.94-1.00 on every one and the paired edition agrees",
+   "_source": "128k repo"
+  },
+  "64": {
+   "edition": "64",
+   "files_read": 228,
+   "clean": 225,
+   "flagged": [
+    "026083.mp3",
+    "026132.mp3",
+    "026184.mp3"
+   ],
+   "chunked": 2,
+   "method": "whole-file ASR, every file in both editions; truncation judged against the file's last speech end, not its duration",
+   "flagged_note": "first-word recogniser spellings of the ayah's own first word (واتقوا heard as والتقل, رب هب لي as ربها بلي); last word 0.94-1.00 on every one and the paired edition agrees",
+   "_source": "128k repo"
+  }
+ }
 }
