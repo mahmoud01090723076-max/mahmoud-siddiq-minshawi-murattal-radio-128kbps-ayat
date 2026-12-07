@@ -195,8 +195,9 @@ def files_mode(paths, repo, tol=1):
     if not paths:
         print('FAIL: --files was given no span table to check. A sweep that measures nothing is not a pass.')
         return 1
-    rows_checked = drifted = missing = explained = unexplained = 0
+    rows_checked = drifted = missing = explained = unexplained = halfsample = 0
     expl = {}
+    halfpart = {}
     for p in paths:
         try:
             doc = json.load(open(p))
@@ -230,9 +231,18 @@ def files_mode(paths, repo, tol=1):
             diff = actual - stated
             if abs(diff) > tol:
                 drifted += 1
-                if abs(diff) < 1152 and r.get('samples_48000'):
+                span_s = None
+                if r.get('end_s') is not None and r.get('start_s') is not None:
+                    span_s = r['end_s'] - r['start_s']
+                half = span_s is not None and abs((span_s * 44100) % 1 - 0.5) < 1e-6
+                part = r.get('part') or os.path.basename(f)[:3]
+                if abs(diff) == 1 and half:
+                    halfsample += 1
+                    halfpart.setdefault(part, []).append((os.path.basename(f), diff))
+                    print('HALF-SAMPLE %s  row says %s, file has %s (%+d, span_s x 44100 ends in .5, plan rounded down)'
+                          % (f, stated, actual, diff))
+                elif abs(diff) < 1152 and r.get('samples_48000'):
                     explained += 1
-                    part = r.get('part') or os.path.basename(f)[:3]
                     expl.setdefault(part, []).append((os.path.basename(f), diff))
                     print('RESAMPLE  %s  row says %s, file has %s (%+d, under one frame, row carries samples_48000)'
                           % (f, stated, actual, diff))
@@ -243,14 +253,14 @@ def files_mode(paths, repo, tol=1):
     print('')
     print('%d table(s), %d row(s) checked, tolerance %d sample(s), %d unreadable'
           % (len(paths), rows_checked, tol, missing))
-    if explained:
-        parts = ', '.join('%s:%d' % (k, len(v)) for k, v in sorted(expl.items(), key=lambda kv: str(kv[0])))
-        print('  resample frame alignment (under 1152 samples AND row carries samples_48000): %d row(s) in %d part(s)  [%s]'
-              % (explained, len(expl), parts))
-    else:
-        print('  resample frame alignment: 0 row(s)')
-    print('  UNEXPLAINED drift: %d row(s)  <- the defect count' % unexplained)
-    print('  total rows outside tolerance, both classes: %d' % drifted)
+    def _parts(d):
+        return ', '.join('%s:%d' % (k, len(v)) for k, v in sorted(d.items(), key=lambda kv: str(kv[0]))) or 'none'
+    print('  1) half-sample plan rounding (|diff| = 1 and span_s x 44100 ends in .5): %d row(s)  [%s]  explained'
+          % (halfsample, _parts(halfpart)))
+    print('  2) resample frame alignment (|diff| < 1152 and row carries samples_48000): %d row(s)  [%s]  explained'
+          % (explained, _parts(expl)))
+    print('  3) UNEXPLAINED: %d row(s)  <- the defect count' % unexplained)
+    print('  total rows outside tolerance %d, all three classes: %d' % (tol, drifted))
     if rows_checked == 0:
         print('FAIL: 0 rows checked - no table carried a stated sample count. Not a pass.')
         return 1
