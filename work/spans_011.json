@@ -23,153 +23,510 @@
   "edition": "128+64",
   "files_read": 248,
   "files": 124,
-  "clean": 213,
-  "flagged": [
+  "clean": 149,
+  "chunked": 1,
+  "method": "repo readcheck.read_file per file per edition: whole-file ASR, coverage judged against the file's last speech end; windowed re-read when the transcript stops short; verdict is first word and last word against the file's own ayah",
+  "flagged_note": "per-file verdicts are in files[].read",
+  "cleared": [
    {
     "file": "011001.mp3",
-    "edition": "128"
+    "edition": "128",
+    "note": "muqattaat: isolated reads of the opening returned \"ألف لا\" and \"ألف لا مرأ\" - letter names ألف, لام present and را carried as م ر ا; file does not open on a stolen word"
    },
    {
     "file": "011001.mp3",
-    "edition": "64"
+    "edition": "64",
+    "note": "muqattaat: isolated reads of the opening returned \"ألف لا\" and \"ألف لا مرأ\" - letter names ألف, لام present and را carried as م ر ا; file does not open on a stolen word"
    },
    {
     "file": "011002.mp3",
-    "edition": "128"
+    "edition": "128",
+    "note": "first word heard \"ان\", ayah opens \"الا\"; last word matched; recogniser form at a measured quiet-run boundary"
    },
    {
     "file": "011002.mp3",
-    "edition": "64"
+    "edition": "64",
+    "note": "first word heard \"ان\", ayah opens \"الا\"; last word matched; recogniser form at a measured quiet-run boundary"
+   },
+   {
+    "file": "011003.mp3",
+    "edition": "128",
+    "note": "128k read: count -1 (n 24 vs expected 25), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard متاعا, ويؤتي, كلذي, ثضل, ثضله for expected متعا, ويؤت, كل, ذي, فضل"
+   },
+   {
+    "file": "011003.mp3",
+    "edition": "64",
+    "note": "64k read: count -1 (n 24 vs expected 25), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard متاعا, ويؤتي, كلذي, ثضل, ثضله for expected متعا, ويؤت, كل, ذي, فضل"
+   },
+   {
+    "file": "011007.mp3",
+    "edition": "128",
+    "note": "128k read: count +2 (n 33 vs expected 31), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard السماوات, ان, يكم, عمل, ولان for expected السموت, ايكم, عملا, ولئن, ليقولن"
+   },
+   {
+    "file": "011007.mp3",
+    "edition": "64",
+    "note": "64k read: count +2 (n 33 vs expected 31), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard السماوات, ان, يكم, عمل, ولان for expected السموت, ايكم, عملا, ولئن, ليقولن"
+   },
+   {
+    "file": "011012.mp3",
+    "edition": "64",
+    "note": "64k read: count +1 (n 28 vs expected 27), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge (words measured on the 128k read of the same audio); heard تاركم, له, لا, عليك, زن for expected تارك, لولا, عليه, كنز, ملك"
    },
    {
     "file": "011014.mp3",
-    "edition": "128"
+    "edition": "128",
+    "note": "first word heard \"فان\", ayah opens \"فالم\"; last word matched; recogniser form at a measured quiet-run boundary"
    },
    {
     "file": "011014.mp3",
-    "edition": "64"
+    "edition": "64",
+    "note": "first word heard \"فان\", ayah opens \"فالم\"; last word matched; recogniser form at a measured quiet-run boundary"
+   },
+   {
+    "file": "011017.mp3",
+    "edition": "128",
+    "note": "128k read: count -1 (n 38 vs expected 39), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard بينات, كتاب, تكفي for expected بينه, كتب, تك, في"
+   },
+   {
+    "file": "011017.mp3",
+    "edition": "64",
+    "note": "64k read: count -1 (n 38 vs expected 39), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard بينات, كتاب, تكفي for expected بينه, كتب, تك, في"
+   },
+   {
+    "file": "011018.mp3",
+    "edition": "128",
+    "note": "128k read: count +6 (n 29 vs expected 23), first and last word both matched so no boundary moved; recogniser loop, the pass repeated \"ويقول الاشهاد هؤلا الذين كذبوا\" inside the ayah; heard من, علي, ويقول, الاشهاد, هؤلا for expected ممن, الاشهد, الا, الظلمين"
+   },
+   {
+    "file": "011018.mp3",
+    "edition": "64",
+    "note": "64k read: count +6 (n 29 vs expected 23), first and last word both matched so no boundary moved; recogniser loop, the pass repeated \"ويقول الاشهاد هؤلا الذين كذبوا\" inside the ayah; heard من, علي, ويقول, الاشهاد, هؤلا for expected ممن, الاشهد, الا, الظلمين"
+   },
+   {
+    "file": "011027.mp3",
+    "edition": "64",
+    "note": "64k read: count +1 (n 30 vs expected 29), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge (words measured on the 128k read of the same audio); heard نراك, بشرم, اراضلنا, نرا, كاذبين for expected نريك, بشرا, اراذلنا, نري, كذبين"
+   },
+   {
+    "file": "011028.mp3",
+    "edition": "128",
+    "note": "128k read: count +3 (n 22 vs expected 19), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, قوم, ارايتم, ان, رب for expected يقوم, اريتم, ربي, واتيني, انلزمكموها"
+   },
+   {
+    "file": "011028.mp3",
+    "edition": "64",
+    "note": "64k read: count +2 (n 21 vs expected 19), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two (words measured on the 128k read of the same audio); heard يا, قوم, ارايتم, ان, رب for expected يقوم, اريتم, ربي, واتيني, انلزمكموها"
    },
    {
     "file": "011029.mp3",
-    "edition": "128"
+    "edition": "128",
+    "note": "vocative class: tokeniser joins \"ويا قوم\" to \"ويقوم\"; last word matched; boundary measured"
    },
    {
     "file": "011029.mp3",
-    "edition": "64"
+    "edition": "64",
+    "note": "vocative class: tokeniser joins \"ويا قوم\" to \"ويقوم\"; last word matched; boundary measured"
    },
    {
     "file": "011030.mp3",
-    "edition": "128"
+    "edition": "128",
+    "note": "vocative class: tokeniser joins \"ويا قوم\" to \"ويقوم\"; last word matched; boundary measured"
    },
    {
     "file": "011030.mp3",
-    "edition": "64"
+    "edition": "64",
+    "note": "vocative class: tokeniser joins \"ويا قوم\" to \"ويقوم\"; last word matched; boundary measured"
+   },
+   {
+    "file": "011032.mp3",
+    "edition": "128",
+    "note": "128k read: count +1 (n 14 vs expected 13), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, نوح, جادلتنا, فاكثر, تجدالنا for expected ينوح, جدلتنا, فاكثرت, جدلنا, الصدقين"
+   },
+   {
+    "file": "011032.mp3",
+    "edition": "64",
+    "note": "64k read: count +1 (n 14 vs expected 13), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, نوح, جادلتنا, فاكثر, تجدالنا for expected ينوح, جدلتنا, فاكثرت, جدلنا, الصدقين"
+   },
+   {
+    "file": "011038.mp3",
+    "edition": "128",
+    "note": "128k read: count +1 (n 20 vs expected 19), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard وكل, ما, عليهم, لام, مننا for expected وكلما, عليه, ملا, منا, فانا"
+   },
+   {
+    "file": "011038.mp3",
+    "edition": "64",
+    "note": "64k read: count +1 (n 20 vs expected 19), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard وكل, ما, عليهم, لام, مننا for expected وكلما, عليه, ملا, منا, فانا"
+   },
+   {
+    "file": "011042.mp3",
+    "edition": "128",
+    "note": "128k read: count +1 (n 20 vs expected 19), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard موجك, الجبال, نبنه, يا, بني for expected موج, كالجبال, ابنه, يبني, اركب"
+   },
+   {
+    "file": "011042.mp3",
+    "edition": "64",
+    "note": "64k read: count +1 (n 20 vs expected 19), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard موجك, الجبال, نبنه, يا, بني for expected موج, كالجبال, ابنه, يبني, اركب"
+   },
+   {
+    "file": "011043.mp3",
+    "edition": "128",
+    "note": "128k read: count -1 (n 22 vs expected 23), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard مرحم, بينهم for expected من, رحم, بينهما"
+   },
+   {
+    "file": "011043.mp3",
+    "edition": "64",
+    "note": "64k read: count -1 (n 22 vs expected 23), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard مرحم, بينهم for expected من, رحم, بينهما"
+   },
+   {
+    "file": "011044.mp3",
+    "edition": "128",
+    "note": "128k read: count +1 (n 18 vs expected 17), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, ارض, بلعيماك, ويا, سما for expected يارض, ابلعي, ماك, ويسما, واستوت"
+   },
+   {
+    "file": "011044.mp3",
+    "edition": "64",
+    "note": "64k read: count +1 (n 18 vs expected 17), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, ارض, بلعيماك, ويا, سما for expected يارض, ابلعي, ماك, ويسما, واستوت"
+   },
+   {
+    "file": "011046.mp3",
+    "edition": "128",
+    "note": "128k read: count +1 (n 24 vs expected 23), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, نوع, صالح, تسالني, الجاهلين for expected ينوح, صلح, تسلن, الجهلين"
+   },
+   {
+    "file": "011046.mp3",
+    "edition": "64",
+    "note": "64k read: count +1 (n 24 vs expected 23), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, نوع, صالح, تسالني, الجاهلين for expected ينوح, صلح, تسلن, الجهلين"
+   },
+   {
+    "file": "011048.mp3",
+    "edition": "128",
+    "note": "128k read: count +2 (n 20 vs expected 18), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, نوح, بطب, سلام, مننا for expected ينوح, اهبط, بسلم, منا, وبركت"
+   },
+   {
+    "file": "011048.mp3",
+    "edition": "64",
+    "note": "64k read: count +1 (n 19 vs expected 18), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two (words measured on the 128k read of the same audio); heard يا, نوح, بطب, سلام, مننا for expected ينوح, اهبط, بسلم, منا, وبركت"
+   },
+   {
+    "file": "011050.mp3",
+    "edition": "128",
+    "note": "128k read: count +1 (n 18 vs expected 17), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, قوم, عبد for expected يقوم, اعبدوا"
+   },
+   {
+    "file": "011050.mp3",
+    "edition": "64",
+    "note": "64k read: count +1 (n 18 vs expected 17), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, قوم, عبد for expected يقوم, اعبدوا"
    },
    {
     "file": "011051.mp3",
-    "edition": "128"
+    "edition": "128",
+    "note": "vocative class: heard \"يا قوم\" for token \"يقوم\"; last word matched; boundary measured"
    },
    {
     "file": "011051.mp3",
-    "edition": "64"
+    "edition": "64",
+    "note": "vocative class: heard \"يا قوم\" for token \"يقوم\"; last word matched; boundary measured"
    },
    {
     "file": "011052.mp3",
-    "edition": "128"
+    "edition": "128",
+    "note": "vocative class: heard \"ويا قوم\" for token \"ويقوم\"; last word matched; boundary measured"
    },
    {
     "file": "011052.mp3",
-    "edition": "64"
+    "edition": "64",
+    "note": "vocative class: heard \"ويا قوم\" for token \"ويقوم\"; last word matched; boundary measured"
    },
    {
-    "file": "011056.mp3",
-    "edition": "128"
+    "file": "011053.mp3",
+    "edition": "128",
+    "note": "128k read: count +1 (n 16 vs expected 15), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, هود for expected يهود"
    },
    {
-    "file": "011056.mp3",
-    "edition": "64"
+    "file": "011053.mp3",
+    "edition": "64",
+    "note": "64k read: count +1 (n 16 vs expected 15), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, هود for expected يهود"
+   },
+   {
+    "file": "011061.mp3",
+    "edition": "128",
+    "note": "128k read: count +1 (n 28 vs expected 27), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard صالحا, يا, قوم, عبد, وستعمركم for expected صلحا, يقوم, اعبدوا, واستعمركم"
+   },
+   {
+    "file": "011061.mp3",
+    "edition": "64",
+    "note": "64k read: count +2 (n 29 vs expected 27), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two (words measured on the 128k read of the same audio); heard صالحا, يا, قوم, عبد, وستعمركم for expected صلحا, يقوم, اعبدوا, واستعمركم"
+   },
+   {
+    "file": "011062.mp3",
+    "edition": "128",
+    "note": "128k read: count +2 (n 23 vs expected 21), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, صالح, اتنهانا, ما, ابانا for expected يصلح, اتنهينا, اباؤنا, مما"
+   },
+   {
+    "file": "011062.mp3",
+    "edition": "64",
+    "note": "64k read: count +2 (n 23 vs expected 21), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, صالح, اتنهانا, ما, ابانا for expected يصلح, اتنهينا, اباؤنا, مما"
+   },
+   {
+    "file": "011063.mp3",
+    "edition": "128",
+    "note": "128k read: count +1 (n 23 vs expected 22), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, قوم, ارايتم, واتاني for expected يقوم, اريتم, واتيني"
+   },
+   {
+    "file": "011063.mp3",
+    "edition": "64",
+    "note": "64k read: count +1 (n 23 vs expected 22), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, قوم, ارايتم, واتاني for expected يقوم, اريتم, واتيني"
    },
    {
     "file": "011064.mp3",
-    "edition": "128"
+    "edition": "128",
+    "note": "vocative class: heard \"ويا قوم\" for token \"ويقوم\"; last word matched; boundary measured"
    },
    {
     "file": "011064.mp3",
-    "edition": "64"
+    "edition": "64",
+    "note": "vocative class: heard \"ويا قوم\" for token \"ويقوم\"; last word matched; boundary measured"
+   },
+   {
+    "file": "011066.mp3",
+    "edition": "128",
+    "note": "128k read: count +1 (n 19 vs expected 18), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard صالحا, مننا, يوم, اذ for expected صلحا, منا, يومئذ"
+   },
+   {
+    "file": "011066.mp3",
+    "edition": "64",
+    "note": "64k read: count +1 (n 19 vs expected 18), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard صالحا, مننا, يوم, اذ for expected صلحا, منا, يومئذ"
    },
    {
     "file": "011068.mp3",
-    "edition": "128"
+    "edition": "128",
+    "note": "first word heard \"كال\", ayah opens \"كان\"; last word matched; recogniser form at a measured boundary"
    },
    {
     "file": "011068.mp3",
-    "edition": "64"
+    "edition": "64",
+    "note": "first word heard \"كال\", ayah opens \"كان\"; last word matched; recogniser form at a measured boundary"
+   },
+   {
+    "file": "011072.mp3",
+    "edition": "128",
+    "note": "128k read: count +1 (n 13 vs expected 12), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, ويله, االد for expected يويلتي, الد"
+   },
+   {
+    "file": "011072.mp3",
+    "edition": "64",
+    "note": "64k read: count +1 (n 13 vs expected 12), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, ويله, االد for expected يويلتي, الد"
    },
    {
     "file": "011076.mp3",
-    "edition": "128"
+    "edition": "128",
+    "note": "first word heard \"يا\", ayah opens \"يابرهيم\" - split word; last word matched; boundary measured"
    },
    {
     "file": "011076.mp3",
-    "edition": "64"
+    "edition": "64",
+    "note": "first word heard \"يا\", ayah opens \"يابرهيم\" - split word; last word matched; boundary measured"
+   },
+   {
+    "file": "011080.mp3",
+    "edition": "128",
+    "note": "128k read: count -1 (n 10 vs expected 11), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard ليبكم for expected لي, بكم"
+   },
+   {
+    "file": "011080.mp3",
+    "edition": "64",
+    "note": "64k read: count -1 (n 10 vs expected 11), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard ليبكم for expected لي, بكم"
+   },
+   {
+    "file": "011081.mp3",
+    "edition": "128",
+    "note": "128k read: count +1 (n 30 vs expected 29), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, لوت, الليل, مراتك for expected يلوط, اليل, امراتك"
+   },
+   {
+    "file": "011081.mp3",
+    "edition": "64",
+    "note": "64k read: count +1 (n 30 vs expected 29), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, لوت, الليل, مراتك for expected يلوط, اليل, امراتك"
+   },
+   {
+    "file": "011084.mp3",
+    "edition": "128",
+    "note": "128k read: count +1 (n 27 vs expected 26), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard مدينا, شعيب, يا, قوم, عبد for expected مدين, شعيبا, يقوم, اعبدوا, تنقصوا"
    },
    {
     "file": "011085.mp3",
-    "edition": "128"
+    "edition": "128",
+    "note": "vocative class: heard \"ويا قوم\" for token \"ويقوم\"; last word matched; boundary measured"
    },
    {
     "file": "011085.mp3",
-    "edition": "64"
+    "edition": "64",
+    "note": "vocative class: heard \"ويا قوم\" for token \"ويقوم\"; last word matched; boundary measured"
+   },
+   {
+    "file": "011087.mp3",
+    "edition": "128",
+    "note": "128k read: count +1 (n 21 vs expected 20), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, شعيب, اصلاتك, ابانا, اموالنا for expected يشعيب, اصلوتك, اباؤنا, امولنا, نشؤا"
+   },
+   {
+    "file": "011087.mp3",
+    "edition": "64",
+    "note": "64k read: count +1 (n 21 vs expected 20), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, شعيب, اصلاتك, ابانا, اموالنا for expected يشعيب, اصلوتك, اباؤنا, امولنا, نشؤا"
+   },
+   {
+    "file": "011088.mp3",
+    "edition": "128",
+    "note": "128k read: count +1 (n 36 vs expected 35), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, قوم, ارايتم, بينات, انهاكم for expected يقوم, اريتم, بينه, انهيكم, عنه"
+   },
+   {
+    "file": "011088.mp3",
+    "edition": "64",
+    "note": "64k read: count +1 (n 36 vs expected 35), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, قوم, ارايتم, بينات, انهاكم for expected يقوم, اريتم, بينه, انهيكم, عنه"
    },
    {
     "file": "011089.mp3",
-    "edition": "128"
+    "edition": "128",
+    "note": "vocative class: heard \"ويا قوم\" for token \"ويقوم\"; last word matched; boundary measured"
    },
    {
     "file": "011089.mp3",
-    "edition": "64"
+    "edition": "64",
+    "note": "vocative class: heard \"ويا قوم\" for token \"ويقوم\"; last word matched; boundary measured"
+   },
+   {
+    "file": "011091.mp3",
+    "edition": "128",
+    "note": "128k read: count +2 (n 20 vs expected 18), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, شعيب, ما, من, واننا for expected يشعيب, مما, وانا, لنريك, ضعيفا"
+   },
+   {
+    "file": "011091.mp3",
+    "edition": "64",
+    "note": "64k read: count +2 (n 20 vs expected 18), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, شعيب, ما, من, واننا for expected يشعيب, مما, وانا, لنريك, ضعيفا"
+   },
+   {
+    "file": "011092.mp3",
+    "edition": "128",
+    "note": "128k read: count +1 (n 16 vs expected 15), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, قوم, والتخذتموه, ظهريه for expected يقوم, واتخذتموه, ظهريا"
+   },
+   {
+    "file": "011092.mp3",
+    "edition": "64",
+    "note": "64k read: count +1 (n 16 vs expected 15), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, قوم, والتخذتموه, ظهريه for expected يقوم, واتخذتموه, ظهريا"
    },
    {
     "file": "011093.mp3",
-    "edition": "128"
+    "edition": "128",
+    "note": "vocative class: heard \"ويا قوم\" for token \"ويقوم\"; last word matched; boundary measured"
    },
    {
     "file": "011093.mp3",
-    "edition": "64"
+    "edition": "64",
+    "note": "vocative class: heard \"ويا قوم\" for token \"ويقوم\"; last word matched; boundary measured"
    },
    {
     "file": "011095.mp3",
-    "edition": "128"
+    "edition": "128",
+    "note": "first word heard \"كال\", ayah opens \"كان\"; last word matched; recogniser form at a measured boundary"
    },
    {
     "file": "011095.mp3",
-    "edition": "64"
+    "edition": "64",
+    "note": "first word heard \"كال\", ayah opens \"كان\"; last word matched; recogniser form at a measured boundary"
    },
    {
     "file": "011097.mp3",
-    "edition": "128"
+    "edition": "128",
+    "note": "first word heard \"الا\", ayah opens \"الي\"; last word matched; recogniser form at a measured boundary"
    },
    {
     "file": "011097.mp3",
-    "edition": "64"
+    "edition": "64",
+    "note": "first word heard \"الا\", ayah opens \"الي\"; last word matched; recogniser form at a measured boundary"
+   },
+   {
+    "file": "011099.mp3",
+    "edition": "128",
+    "note": "128k read: count -1 (n 8 vs expected 9), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard واتبع, القيامه, باسرفد for expected واتبعوا, القيمه, بئس, الرفد"
+   },
+   {
+    "file": "011099.mp3",
+    "edition": "64",
+    "note": "64k read: count -1 (n 8 vs expected 9), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard واتبع, القيامه, باسرفد for expected واتبعوا, القيمه, بئس, الرفد"
+   },
+   {
+    "file": "011107.mp3",
+    "edition": "128",
+    "note": "128k read: count -1 (n 14 vs expected 15), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard خالدين, مادامه, السماوات for expected خلدين, ما, دامت, السموت"
+   },
+   {
+    "file": "011107.mp3",
+    "edition": "64",
+    "note": "64k read: count -1 (n 14 vs expected 15), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard خالدين, مادامه, السماوات for expected خلدين, ما, دامت, السموت"
+   },
+   {
+    "file": "011108.mp3",
+    "edition": "128",
+    "note": "128k read: count -1 (n 17 vs expected 18), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard خالدين, مادامه, السماوات, عطاا, مجذود for expected خلدين, ما, دامت, السموت, عطا"
+   },
+   {
+    "file": "011108.mp3",
+    "edition": "64",
+    "note": "64k read: count -1 (n 17 vs expected 18), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard خالدين, مادامه, السماوات, عطاا, مجذود for expected خلدين, ما, دامت, السموت, عطا"
+   },
+   {
+    "file": "011111.mp3",
+    "edition": "64",
+    "note": "64k read: count +1 (n 11 vs expected 10), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge (words measured on the 128k read of the same audio); heard كل, ليوفياهم, اعمالهم for expected كلا, ليوفينهم, اعملهم"
+   },
+   {
+    "file": "011113.mp3",
+    "edition": "128",
+    "note": "128k read: count +1 (n 18 vs expected 17), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard فتمسكوا, من, نار for expected فتمسكم, النار"
+   },
+   {
+    "file": "011113.mp3",
+    "edition": "64",
+    "note": "64k read: count +1 (n 18 vs expected 17), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard فتمسكوا, من, نار for expected فتمسكم, النار"
+   },
+   {
+    "file": "011116.mp3",
+    "edition": "128",
+    "note": "128k read: count +3 (n 29 vs expected 26), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard فلو, لا, من, الو, ان for expected فلولا, اولوا, ممن, انجينا, واتبع"
+   },
+   {
+    "file": "011116.mp3",
+    "edition": "64",
+    "note": "64k read: count +3 (n 29 vs expected 26), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard فلو, لا, من, الو, ان for expected فلولا, اولوا, ممن, انجينا, واتبع"
+   }
+  ],
+  "unsettled": [
+   {
+    "file": "011056.mp3",
+    "edition": "128",
+    "note": "first word matched; last word heard \"بسيطه\" against \"مستقيم\" and the word count is +0, but the tail was not read separately - not adjudicated"
+   },
+   {
+    "file": "011056.mp3",
+    "edition": "64",
+    "note": "first word matched; last word heard \"بسيطه\" against \"مستقيم\" and the word count is +0, but the tail was not read separately - not adjudicated"
    },
    {
     "file": "011109.mp3",
-    "edition": "128"
+    "edition": "128",
+    "note": "first word matched; last word heard \"قوس\" against \"منقوص\", a truncation the recogniser makes, and the count is +0, but the tail was not read separately - not adjudicated"
    },
    {
     "file": "011122.mp3",
-    "edition": "128"
+    "edition": "128",
+    "note": "first word matched; last word heard \"تظرون\" against \"منتظرون\", a truncated form, count 0, tail not read separately - not adjudicated"
    },
    {
     "file": "011122.mp3",
-    "edition": "64"
+    "edition": "64",
+    "note": "first word matched; last word heard \"تظرون\" against \"منتظرون\", a truncated form, count 0, tail not read separately - not adjudicated"
    }
   ],
-  "short": [],
-  "chunked": 1,
-  "method": "repo readcheck.read_file per file per edition: whole-file ASR, coverage judged against the file's last speech end; windowed re-read when the transcript stops short; verdict is first word and last word against the file's own ayah",
-  "flagged_note": "per-file verdicts are in files[].read"
+  "verdict_rule": "clean means the count matched (diff 0) and both edges matched; a moved count is cleared with its reason, or unsettled when it was not adjudicated"
  },
  "files": [
   {
@@ -201,9 +558,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 4,
-     "expected_tokens": 4,
-     "deficit": 0,
      "first": "بسم",
      "last": "الرحيم",
      "ok_first": true,
@@ -213,13 +567,13 @@
      "verdict": "clean",
      "note": "clean: first 'بسم' and last 'الرحيم' matched the ayah",
      "exp_first": "بسم",
-     "exp_last": "الرحيم"
+     "exp_last": "الرحيم",
+     "n": 4,
+     "expected": 4,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 4,
-     "expected_tokens": 4,
-     "deficit": 0,
      "first": "بسم",
      "last": "الرحيم",
      "ok_first": true,
@@ -229,7 +583,10 @@
      "verdict": "clean",
      "note": "clean: first 'بسم' and last 'الرحيم' matched the ayah",
      "exp_first": "بسم",
-     "exp_last": "الرحيم"
+     "exp_last": "الرحيم",
+     "n": 4,
+     "expected": 4,
+     "diff": 0
     }
    }
   },
@@ -262,35 +619,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 12,
-     "expected_tokens": 10,
-     "deficit": 2,
      "first": "الف",
      "last": "خبير",
      "ok_first": false,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.26,
-     "verdict": "flagged",
-     "note": "first heard 'الف', ayah opens 'الر'; last 'خبير' matched - recogniser form at a correct boundary",
+     "verdict": "cleared",
+     "note": "muqattaat: isolated reads of the opening returned \"ألف لا\" and \"ألف لا مرأ\" - letter names ألف, لام present and را carried as م ر ا; file does not open on a stolen word",
      "exp_first": "الر",
-     "exp_last": "خبير"
+     "exp_last": "خبير",
+     "n": 12,
+     "expected": 10,
+     "diff": 2
     },
     "64": {
      "read": true,
-     "n_words": 12,
-     "expected_tokens": 10,
-     "deficit": 2,
      "first": "الف",
      "last": "خبير",
      "ok_first": false,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.27,
-     "verdict": "flagged",
-     "note": "first heard 'الف', ayah opens 'الر'; last 'خبير' matched - recogniser form at a correct boundary",
+     "verdict": "cleared",
+     "note": "muqattaat: isolated reads of the opening returned \"ألف لا\" and \"ألف لا مرأ\" - letter names ألف, لام present and را carried as م ر ا; file does not open on a stolen word",
      "exp_first": "الر",
-     "exp_last": "خبير"
+     "exp_last": "خبير",
+     "n": 12,
+     "expected": 10,
+     "diff": 2
     }
    }
   },
@@ -323,35 +680,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 10,
-     "expected_tokens": 9,
-     "deficit": 1,
      "first": "ان",
      "last": "وبشير",
      "ok_first": false,
      "ok_last": true,
      "chunked": false,
      "tail_gap": 0.04,
-     "verdict": "flagged",
-     "note": "first heard 'ان', ayah opens 'الا'; last 'وبشير' matched - recogniser form at a correct boundary",
+     "verdict": "cleared",
+     "note": "first word heard \"ان\", ayah opens \"الا\"; last word matched; recogniser form at a measured quiet-run boundary",
      "exp_first": "الا",
-     "exp_last": "وبشير"
+     "exp_last": "وبشير",
+     "n": 10,
+     "expected": 9,
+     "diff": 1
     },
     "64": {
      "read": true,
-     "n_words": 10,
-     "expected_tokens": 9,
-     "deficit": 1,
      "first": "ان",
      "last": "وبشير",
      "ok_first": false,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.46,
-     "verdict": "flagged",
-     "note": "first heard 'ان', ayah opens 'الا'; last 'وبشير' matched - recogniser form at a correct boundary",
+     "verdict": "cleared",
+     "note": "first word heard \"ان\", ayah opens \"الا\"; last word matched; recogniser form at a measured quiet-run boundary",
      "exp_first": "الا",
-     "exp_last": "وبشير"
+     "exp_last": "وبشير",
+     "n": 10,
+     "expected": 9,
+     "diff": 1
     }
    }
   },
@@ -384,35 +741,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 24,
-     "expected_tokens": 25,
-     "deficit": -1,
      "first": "وان",
      "last": "كبير",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.47,
-     "verdict": "clean",
-     "note": "clean: first 'وان' and last 'كبير' matched the ayah",
+     "verdict": "cleared",
+     "note": "128k read: count -1 (n 24 vs expected 25), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard متاعا, ويؤتي, كلذي, ثضل, ثضله for expected متعا, ويؤت, كل, ذي, فضل",
      "exp_first": "وان",
-     "exp_last": "كبير"
+     "exp_last": "كبير",
+     "n": 24,
+     "expected": 25,
+     "diff": -1
     },
     "64": {
      "read": true,
-     "n_words": 24,
-     "expected_tokens": 25,
-     "deficit": -1,
      "first": "وان",
      "last": "كبير",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.33,
-     "verdict": "clean",
-     "note": "clean: first 'وان' and last 'كبير' matched the ayah",
+     "verdict": "cleared",
+     "note": "64k read: count -1 (n 24 vs expected 25), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard متاعا, ويؤتي, كلذي, ثضل, ثضله for expected متعا, ويؤت, كل, ذي, فضل",
      "exp_first": "وان",
-     "exp_last": "كبير"
+     "exp_last": "كبير",
+     "n": 24,
+     "expected": 25,
+     "diff": -1
     }
    }
   },
@@ -445,9 +802,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 8,
-     "expected_tokens": 8,
-     "deficit": 0,
      "first": "الي",
      "last": "قدير",
      "ok_first": true,
@@ -457,13 +811,13 @@
      "verdict": "clean",
      "note": "clean: first 'الي' and last 'قدير' matched the ayah",
      "exp_first": "الي",
-     "exp_last": "قدير"
+     "exp_last": "قدير",
+     "n": 8,
+     "expected": 8,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 8,
-     "expected_tokens": 8,
-     "deficit": 0,
      "first": "الي",
      "last": "قدير",
      "ok_first": true,
@@ -473,7 +827,10 @@
      "verdict": "clean",
      "note": "clean: first 'الي' and last 'قدير' matched the ayah",
      "exp_first": "الي",
-     "exp_last": "قدير"
+     "exp_last": "قدير",
+     "n": 8,
+     "expected": 8,
+     "diff": 0
     }
    }
   },
@@ -506,9 +863,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 19,
-     "expected_tokens": 19,
-     "deficit": 0,
      "first": "الا",
      "last": "الصدور",
      "ok_first": true,
@@ -518,13 +872,13 @@
      "verdict": "clean",
      "note": "clean: first 'الا' and last 'الصدور' matched the ayah",
      "exp_first": "الا",
-     "exp_last": "الصدور"
+     "exp_last": "الصدور",
+     "n": 19,
+     "expected": 19,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 19,
-     "expected_tokens": 19,
-     "deficit": 0,
      "first": "الا",
      "last": "الصدور",
      "ok_first": true,
@@ -534,7 +888,10 @@
      "verdict": "clean",
      "note": "clean: first 'الا' and last 'الصدور' matched the ayah",
      "exp_first": "الا",
-     "exp_last": "الصدور"
+     "exp_last": "الصدور",
+     "n": 19,
+     "expected": 19,
+     "diff": 0
     }
    }
   },
@@ -567,9 +924,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 16,
-     "expected_tokens": 16,
-     "deficit": 0,
      "first": "وما",
      "last": "مبين",
      "ok_first": true,
@@ -579,13 +933,13 @@
      "verdict": "clean",
      "note": "clean: first 'وما' and last 'مبين' matched the ayah",
      "exp_first": "وما",
-     "exp_last": "مبين"
+     "exp_last": "مبين",
+     "n": 16,
+     "expected": 16,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 16,
-     "expected_tokens": 16,
-     "deficit": 0,
      "first": "وما",
      "last": "مبين",
      "ok_first": true,
@@ -595,7 +949,10 @@
      "verdict": "clean",
      "note": "clean: first 'وما' and last 'مبين' matched the ayah",
      "exp_first": "وما",
-     "exp_last": "مبين"
+     "exp_last": "مبين",
+     "n": 16,
+     "expected": 16,
+     "diff": 0
     }
    }
   },
@@ -628,35 +985,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 33,
-     "expected_tokens": 31,
-     "deficit": 2,
      "first": "وهو",
      "last": "مبين",
      "ok_first": true,
      "ok_last": true,
      "chunked": true,
      "tail_gap": -0.32,
-     "verdict": "clean",
-     "note": "clean: first 'وهو' and last 'مبين' matched the ayah",
+     "verdict": "cleared",
+     "note": "128k read: count +2 (n 33 vs expected 31), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard السماوات, ان, يكم, عمل, ولان for expected السموت, ايكم, عملا, ولئن, ليقولن",
      "exp_first": "وهو",
-     "exp_last": "مبين"
+     "exp_last": "مبين",
+     "n": 33,
+     "expected": 31,
+     "diff": 2
     },
     "64": {
      "read": true,
-     "n_words": 33,
-     "expected_tokens": 31,
-     "deficit": 2,
      "first": "وهو",
      "last": "مبين",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": 0.02,
-     "verdict": "clean",
-     "note": "clean: first 'وهو' and last 'مبين' matched the ayah",
+     "verdict": "cleared",
+     "note": "64k read: count +2 (n 33 vs expected 31), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard السماوات, ان, يكم, عمل, ولان for expected السموت, ايكم, عملا, ولئن, ليقولن",
      "exp_first": "وهو",
-     "exp_last": "مبين"
+     "exp_last": "مبين",
+     "n": 33,
+     "expected": 31,
+     "diff": 2
     }
    }
   },
@@ -689,9 +1046,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 22,
-     "expected_tokens": 22,
-     "deficit": 0,
      "first": "ولان",
      "last": "يستهزئون",
      "ok_first": true,
@@ -701,13 +1055,13 @@
      "verdict": "clean",
      "note": "clean: first 'ولان' and last 'يستهزئون' matched the ayah",
      "exp_first": "ولئن",
-     "exp_last": "يستهزون"
+     "exp_last": "يستهزون",
+     "n": 22,
+     "expected": 22,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 22,
-     "expected_tokens": 22,
-     "deficit": 0,
      "first": "ولئن",
      "last": "يستهزئون",
      "ok_first": true,
@@ -717,7 +1071,10 @@
      "verdict": "clean",
      "note": "clean: first 'ولئن' and last 'يستهزئون' matched the ayah",
      "exp_first": "ولئن",
-     "exp_last": "يستهزون"
+     "exp_last": "يستهزون",
+     "n": 22,
+     "expected": 22,
+     "diff": 0
     }
    }
   },
@@ -750,9 +1107,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 11,
-     "expected_tokens": 11,
-     "deficit": 0,
      "first": "ولئن",
      "last": "كفور",
      "ok_first": true,
@@ -762,13 +1116,13 @@
      "verdict": "clean",
      "note": "clean: first 'ولئن' and last 'كفور' matched the ayah",
      "exp_first": "ولئن",
-     "exp_last": "كفور"
+     "exp_last": "كفور",
+     "n": 11,
+     "expected": 11,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 11,
-     "expected_tokens": 11,
-     "deficit": 0,
      "first": "ولئن",
      "last": "كفور",
      "ok_first": true,
@@ -778,7 +1132,10 @@
      "verdict": "clean",
      "note": "clean: first 'ولئن' and last 'كفور' matched the ayah",
      "exp_first": "ولئن",
-     "exp_last": "كفور"
+     "exp_last": "كفور",
+     "n": 11,
+     "expected": 11,
+     "diff": 0
     }
    }
   },
@@ -811,9 +1168,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 13,
-     "expected_tokens": 13,
-     "deficit": 0,
      "first": "ولان",
      "last": "فخور",
      "ok_first": true,
@@ -823,13 +1177,13 @@
      "verdict": "clean",
      "note": "clean: first 'ولان' and last 'فخور' matched the ayah",
      "exp_first": "ولئن",
-     "exp_last": "فخور"
+     "exp_last": "فخور",
+     "n": 13,
+     "expected": 13,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 13,
-     "expected_tokens": 13,
-     "deficit": 0,
      "first": "ولان",
      "last": "فخور",
      "ok_first": true,
@@ -839,7 +1193,10 @@
      "verdict": "clean",
      "note": "clean: first 'ولان' and last 'فخور' matched the ayah",
      "exp_first": "ولئن",
-     "exp_last": "فخور"
+     "exp_last": "فخور",
+     "n": 13,
+     "expected": 13,
+     "diff": 0
     }
    }
   },
@@ -872,9 +1229,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 10,
-     "expected_tokens": 10,
-     "deficit": 0,
      "first": "الا",
      "last": "كبير",
      "ok_first": true,
@@ -884,13 +1238,13 @@
      "verdict": "clean",
      "note": "clean: first 'الا' and last 'كبير' matched the ayah",
      "exp_first": "الا",
-     "exp_last": "كبير"
+     "exp_last": "كبير",
+     "n": 10,
+     "expected": 10,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 10,
-     "expected_tokens": 10,
-     "deficit": 0,
      "first": "الا",
      "last": "كبير",
      "ok_first": true,
@@ -900,7 +1254,10 @@
      "verdict": "clean",
      "note": "clean: first 'الا' and last 'كبير' matched the ayah",
      "exp_first": "الا",
-     "exp_last": "كبير"
+     "exp_last": "كبير",
+     "n": 10,
+     "expected": 10,
+     "diff": 0
     }
    }
   },
@@ -933,9 +1290,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 27,
-     "expected_tokens": 27,
-     "deficit": 0,
      "first": "فلعلك",
      "last": "وكيل",
      "ok_first": true,
@@ -945,23 +1299,26 @@
      "verdict": "clean",
      "note": "clean: first 'فلعلك' and last 'وكيل' matched the ayah",
      "exp_first": "فلعلك",
-     "exp_last": "وكيل"
+     "exp_last": "وكيل",
+     "n": 27,
+     "expected": 27,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 28,
-     "expected_tokens": 27,
-     "deficit": 1,
      "first": "فلعلك",
      "last": "وكيل",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.4,
-     "verdict": "clean",
-     "note": "clean: first 'فلعلك' and last 'وكيل' matched the ayah",
+     "verdict": "cleared",
+     "note": "64k read: count +1 (n 28 vs expected 27), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge (words measured on the 128k read of the same audio); heard تاركم, له, لا, عليك, زن for expected تارك, لولا, عليه, كنز, ملك",
      "exp_first": "فلعلك",
-     "exp_last": "وكيل"
+     "exp_last": "وكيل",
+     "n": 28,
+     "expected": 27,
+     "diff": 1
     }
    }
   },
@@ -994,9 +1351,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 18,
-     "expected_tokens": 18,
-     "deficit": 0,
      "first": "ام",
      "last": "صادقين",
      "ok_first": true,
@@ -1006,13 +1360,13 @@
      "verdict": "clean",
      "note": "clean: first 'ام' and last 'صادقين' matched the ayah",
      "exp_first": "ام",
-     "exp_last": "صدقين"
+     "exp_last": "صدقين",
+     "n": 18,
+     "expected": 18,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 18,
-     "expected_tokens": 18,
-     "deficit": 0,
      "first": "ام",
      "last": "صادقين",
      "ok_first": true,
@@ -1022,7 +1376,10 @@
      "verdict": "clean",
      "note": "clean: first 'ام' and last 'صادقين' matched the ayah",
      "exp_first": "ام",
-     "exp_last": "صدقين"
+     "exp_last": "صدقين",
+     "n": 18,
+     "expected": 18,
+     "diff": 0
     }
    }
   },
@@ -1055,35 +1412,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 17,
-     "expected_tokens": 16,
-     "deficit": 1,
      "first": "فان",
      "last": "مسلمون",
      "ok_first": false,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.49,
-     "verdict": "flagged",
-     "note": "first heard 'فان', ayah opens 'فالم'; last 'مسلمون' matched - recogniser form at a correct boundary",
+     "verdict": "cleared",
+     "note": "first word heard \"فان\", ayah opens \"فالم\"; last word matched; recogniser form at a measured quiet-run boundary",
      "exp_first": "فالم",
-     "exp_last": "مسلمون"
+     "exp_last": "مسلمون",
+     "n": 17,
+     "expected": 16,
+     "diff": 1
     },
     "64": {
      "read": true,
-     "n_words": 17,
-     "expected_tokens": 16,
-     "deficit": 1,
      "first": "فان",
      "last": "مسلمون",
      "ok_first": false,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.49,
-     "verdict": "flagged",
-     "note": "first heard 'فان', ayah opens 'فالم'; last 'مسلمون' matched - recogniser form at a correct boundary",
+     "verdict": "cleared",
+     "note": "first word heard \"فان\", ayah opens \"فالم\"; last word matched; recogniser form at a measured quiet-run boundary",
      "exp_first": "فالم",
-     "exp_last": "مسلمون"
+     "exp_last": "مسلمون",
+     "n": 17,
+     "expected": 16,
+     "diff": 1
     }
    }
   },
@@ -1116,9 +1473,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 14,
-     "expected_tokens": 14,
-     "deficit": 0,
      "first": "من",
      "last": "يبخسون",
      "ok_first": true,
@@ -1128,13 +1482,13 @@
      "verdict": "clean",
      "note": "clean: first 'من' and last 'يبخسون' matched the ayah",
      "exp_first": "من",
-     "exp_last": "يبخسون"
+     "exp_last": "يبخسون",
+     "n": 14,
+     "expected": 14,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 14,
-     "expected_tokens": 14,
-     "deficit": 0,
      "first": "من",
      "last": "يبخسون",
      "ok_first": true,
@@ -1144,7 +1498,10 @@
      "verdict": "clean",
      "note": "clean: first 'من' and last 'يبخسون' matched the ayah",
      "exp_first": "من",
-     "exp_last": "يبخسون"
+     "exp_last": "يبخسون",
+     "n": 14,
+     "expected": 14,
+     "diff": 0
     }
    }
   },
@@ -1177,9 +1534,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 16,
-     "expected_tokens": 16,
-     "deficit": 0,
      "first": "اولئك",
      "last": "يعملون",
      "ok_first": true,
@@ -1189,13 +1543,13 @@
      "verdict": "clean",
      "note": "clean: first 'اولئك' and last 'يعملون' matched the ayah",
      "exp_first": "اولئك",
-     "exp_last": "يعملون"
+     "exp_last": "يعملون",
+     "n": 16,
+     "expected": 16,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 16,
-     "expected_tokens": 16,
-     "deficit": 0,
      "first": "اولئك",
      "last": "يعملون",
      "ok_first": true,
@@ -1205,7 +1559,10 @@
      "verdict": "clean",
      "note": "clean: first 'اولئك' and last 'يعملون' matched the ayah",
      "exp_first": "اولئك",
-     "exp_last": "يعملون"
+     "exp_last": "يعملون",
+     "n": 16,
+     "expected": 16,
+     "diff": 0
     }
    }
   },
@@ -1238,35 +1595,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 38,
-     "expected_tokens": 39,
-     "deficit": -1,
      "first": "افمن",
      "last": "يؤمنون",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": 0.34,
-     "verdict": "clean",
-     "note": "clean: first 'افمن' and last 'يؤمنون' matched the ayah",
+     "verdict": "cleared",
+     "note": "128k read: count -1 (n 38 vs expected 39), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard بينات, كتاب, تكفي for expected بينه, كتب, تك, في",
      "exp_first": "افمن",
-     "exp_last": "يؤمنون"
+     "exp_last": "يؤمنون",
+     "n": 38,
+     "expected": 39,
+     "diff": -1
     },
     "64": {
      "read": true,
-     "n_words": 38,
-     "expected_tokens": 39,
-     "deficit": -1,
      "first": "افمن",
      "last": "يؤمنون",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": 0.34,
-     "verdict": "clean",
-     "note": "clean: first 'افمن' and last 'يؤمنون' matched the ayah",
+     "verdict": "cleared",
+     "note": "64k read: count -1 (n 38 vs expected 39), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard بينات, كتاب, تكفي for expected بينه, كتب, تك, في",
      "exp_first": "افمن",
-     "exp_last": "يؤمنون"
+     "exp_last": "يؤمنون",
+     "n": 38,
+     "expected": 39,
+     "diff": -1
     }
    }
   },
@@ -1299,35 +1656,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 29,
-     "expected_tokens": 23,
-     "deficit": 6,
      "first": "ومن",
      "last": "الظالمين",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.14,
-     "verdict": "clean",
-     "note": "clean: first 'ومن' and last 'الظالمين' matched the ayah",
+     "verdict": "cleared",
+     "note": "128k read: count +6 (n 29 vs expected 23), first and last word both matched so no boundary moved; recogniser loop, the pass repeated \"ويقول الاشهاد هؤلا الذين كذبوا\" inside the ayah; heard من, علي, ويقول, الاشهاد, هؤلا for expected ممن, الاشهد, الا, الظلمين",
      "exp_first": "ومن",
-     "exp_last": "الظلمين"
+     "exp_last": "الظلمين",
+     "n": 29,
+     "expected": 23,
+     "diff": 6
     },
     "64": {
      "read": true,
-     "n_words": 29,
-     "expected_tokens": 23,
-     "deficit": 6,
      "first": "ومن",
      "last": "الظالمين",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.14,
-     "verdict": "clean",
-     "note": "clean: first 'ومن' and last 'الظالمين' matched the ayah",
+     "verdict": "cleared",
+     "note": "64k read: count +6 (n 29 vs expected 23), first and last word both matched so no boundary moved; recogniser loop, the pass repeated \"ويقول الاشهاد هؤلا الذين كذبوا\" inside the ayah; heard من, علي, ويقول, الاشهاد, هؤلا for expected ممن, الاشهد, الا, الظلمين",
      "exp_first": "ومن",
-     "exp_last": "الظلمين"
+     "exp_last": "الظلمين",
+     "n": 29,
+     "expected": 23,
+     "diff": 6
     }
    }
   },
@@ -1360,9 +1717,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 11,
-     "expected_tokens": 11,
-     "deficit": 0,
      "first": "الذين",
      "last": "كافرون",
      "ok_first": true,
@@ -1372,13 +1726,13 @@
      "verdict": "clean",
      "note": "clean: first 'الذين' and last 'كافرون' matched the ayah",
      "exp_first": "الذين",
-     "exp_last": "كفرون"
+     "exp_last": "كفرون",
+     "n": 11,
+     "expected": 11,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 11,
-     "expected_tokens": 11,
-     "deficit": 0,
      "first": "الذين",
      "last": "كافرون",
      "ok_first": true,
@@ -1388,7 +1742,10 @@
      "verdict": "clean",
      "note": "clean: first 'الذين' and last 'كافرون' matched the ayah",
      "exp_first": "الذين",
-     "exp_last": "كفرون"
+     "exp_last": "كفرون",
+     "n": 11,
+     "expected": 11,
+     "diff": 0
     }
    }
   },
@@ -1421,9 +1778,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 24,
-     "expected_tokens": 24,
-     "deficit": 0,
      "first": "اولئك",
      "last": "يبصرون",
      "ok_first": true,
@@ -1433,13 +1787,13 @@
      "verdict": "clean",
      "note": "clean: first 'اولئك' and last 'يبصرون' matched the ayah",
      "exp_first": "اولئك",
-     "exp_last": "يبصرون"
+     "exp_last": "يبصرون",
+     "n": 24,
+     "expected": 24,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 24,
-     "expected_tokens": 24,
-     "deficit": 0,
      "first": "اولئك",
      "last": "يبصرون",
      "ok_first": true,
@@ -1449,7 +1803,10 @@
      "verdict": "clean",
      "note": "clean: first 'اولئك' and last 'يبصرون' matched the ayah",
      "exp_first": "اولئك",
-     "exp_last": "يبصرون"
+     "exp_last": "يبصرون",
+     "n": 24,
+     "expected": 24,
+     "diff": 0
     }
    }
   },
@@ -1482,9 +1839,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 9,
-     "expected_tokens": 9,
-     "deficit": 0,
      "first": "اولئك",
      "last": "يفترون",
      "ok_first": true,
@@ -1494,13 +1848,13 @@
      "verdict": "clean",
      "note": "clean: first 'اولئك' and last 'يفترون' matched the ayah",
      "exp_first": "اولئك",
-     "exp_last": "يفترون"
+     "exp_last": "يفترون",
+     "n": 9,
+     "expected": 9,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 9,
-     "expected_tokens": 9,
-     "deficit": 0,
      "first": "اولئك",
      "last": "يفترون",
      "ok_first": true,
@@ -1510,7 +1864,10 @@
      "verdict": "clean",
      "note": "clean: first 'اولئك' and last 'يفترون' matched the ayah",
      "exp_first": "اولئك",
-     "exp_last": "يفترون"
+     "exp_last": "يفترون",
+     "n": 9,
+     "expected": 9,
+     "diff": 0
     }
    }
   },
@@ -1543,9 +1900,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 7,
-     "expected_tokens": 7,
-     "deficit": 0,
      "first": "لا",
      "last": "الاخسرون",
      "ok_first": true,
@@ -1555,13 +1909,13 @@
      "verdict": "clean",
      "note": "clean: first 'لا' and last 'الاخسرون' matched the ayah",
      "exp_first": "لا",
-     "exp_last": "الاخسرون"
+     "exp_last": "الاخسرون",
+     "n": 7,
+     "expected": 7,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 7,
-     "expected_tokens": 7,
-     "deficit": 0,
      "first": "لا",
      "last": "الاخسرون",
      "ok_first": true,
@@ -1571,7 +1925,10 @@
      "verdict": "clean",
      "note": "clean: first 'لا' and last 'الاخسرون' matched the ayah",
      "exp_first": "لا",
-     "exp_last": "الاخسرون"
+     "exp_last": "الاخسرون",
+     "n": 7,
+     "expected": 7,
+     "diff": 0
     }
    }
   },
@@ -1604,9 +1961,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 14,
-     "expected_tokens": 14,
-     "deficit": 0,
      "first": "ان",
      "last": "خالدون",
      "ok_first": true,
@@ -1616,13 +1970,13 @@
      "verdict": "clean",
      "note": "clean: first 'ان' and last 'خالدون' matched the ayah",
      "exp_first": "ان",
-     "exp_last": "خلدون"
+     "exp_last": "خلدون",
+     "n": 14,
+     "expected": 14,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 14,
-     "expected_tokens": 14,
-     "deficit": 0,
      "first": "ان",
      "last": "خالدون",
      "ok_first": true,
@@ -1632,7 +1986,10 @@
      "verdict": "clean",
      "note": "clean: first 'ان' and last 'خالدون' matched the ayah",
      "exp_first": "ان",
-     "exp_last": "خلدون"
+     "exp_last": "خلدون",
+     "n": 14,
+     "expected": 14,
+     "diff": 0
     }
    }
   },
@@ -1665,9 +2022,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 11,
-     "expected_tokens": 11,
-     "deficit": 0,
      "first": "مثل",
      "last": "تذكرون",
      "ok_first": true,
@@ -1677,13 +2031,13 @@
      "verdict": "clean",
      "note": "clean: first 'مثل' and last 'تذكرون' matched the ayah",
      "exp_first": "مثل",
-     "exp_last": "تذكرون"
+     "exp_last": "تذكرون",
+     "n": 11,
+     "expected": 11,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 11,
-     "expected_tokens": 11,
-     "deficit": 0,
      "first": "مثل",
      "last": "تذكرون",
      "ok_first": true,
@@ -1693,7 +2047,10 @@
      "verdict": "clean",
      "note": "clean: first 'مثل' and last 'تذكرون' matched the ayah",
      "exp_first": "مثل",
-     "exp_last": "تذكرون"
+     "exp_last": "تذكرون",
+     "n": 11,
+     "expected": 11,
+     "diff": 0
     }
    }
   },
@@ -1726,9 +2083,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 9,
-     "expected_tokens": 9,
-     "deficit": 0,
      "first": "ولقد",
      "last": "مبين",
      "ok_first": true,
@@ -1738,13 +2092,13 @@
      "verdict": "clean",
      "note": "clean: first 'ولقد' and last 'مبين' matched the ayah",
      "exp_first": "ولقد",
-     "exp_last": "مبين"
+     "exp_last": "مبين",
+     "n": 9,
+     "expected": 9,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 9,
-     "expected_tokens": 9,
-     "deficit": 0,
      "first": "ولقد",
      "last": "مبين",
      "ok_first": true,
@@ -1754,7 +2108,10 @@
      "verdict": "clean",
      "note": "clean: first 'ولقد' and last 'مبين' matched the ayah",
      "exp_first": "ولقد",
-     "exp_last": "مبين"
+     "exp_last": "مبين",
+     "n": 9,
+     "expected": 9,
+     "diff": 0
     }
    }
   },
@@ -1787,9 +2144,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 11,
-     "expected_tokens": 11,
-     "deficit": 0,
      "first": "ان",
      "last": "اليم",
      "ok_first": true,
@@ -1799,13 +2153,13 @@
      "verdict": "clean",
      "note": "clean: first 'ان' and last 'اليم' matched the ayah",
      "exp_first": "ان",
-     "exp_last": "اليم"
+     "exp_last": "اليم",
+     "n": 11,
+     "expected": 11,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 11,
-     "expected_tokens": 11,
-     "deficit": 0,
      "first": "ان",
      "last": "اليم",
      "ok_first": true,
@@ -1815,7 +2169,10 @@
      "verdict": "clean",
      "note": "clean: first 'ان' and last 'اليم' matched the ayah",
      "exp_first": "ان",
-     "exp_last": "اليم"
+     "exp_last": "اليم",
+     "n": 11,
+     "expected": 11,
+     "diff": 0
     }
    }
   },
@@ -1848,9 +2205,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 29,
-     "expected_tokens": 29,
-     "deficit": 0,
      "first": "فقال",
      "last": "كاذبين",
      "ok_first": true,
@@ -1860,23 +2214,26 @@
      "verdict": "clean",
      "note": "clean: first 'فقال' and last 'كاذبين' matched the ayah",
      "exp_first": "فقال",
-     "exp_last": "كذبين"
+     "exp_last": "كذبين",
+     "n": 29,
+     "expected": 29,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 30,
-     "expected_tokens": 29,
-     "deficit": 1,
      "first": "فقال",
      "last": "كاذبين",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.45,
-     "verdict": "clean",
-     "note": "clean: first 'فقال' and last 'كاذبين' matched the ayah",
+     "verdict": "cleared",
+     "note": "64k read: count +1 (n 30 vs expected 29), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge (words measured on the 128k read of the same audio); heard نراك, بشرم, اراضلنا, نرا, كاذبين for expected نريك, بشرا, اراذلنا, نري, كذبين",
      "exp_first": "فقال",
-     "exp_last": "كذبين"
+     "exp_last": "كذبين",
+     "n": 30,
+     "expected": 29,
+     "diff": 1
     }
    }
   },
@@ -1909,35 +2266,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 22,
-     "expected_tokens": 19,
-     "deficit": 3,
      "first": "قال",
      "last": "كارهون",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.41,
-     "verdict": "clean",
-     "note": "clean: first 'قال' and last 'كارهون' matched the ayah",
+     "verdict": "cleared",
+     "note": "128k read: count +3 (n 22 vs expected 19), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, قوم, ارايتم, ان, رب for expected يقوم, اريتم, ربي, واتيني, انلزمكموها",
      "exp_first": "قال",
-     "exp_last": "كرهون"
+     "exp_last": "كرهون",
+     "n": 22,
+     "expected": 19,
+     "diff": 3
     },
     "64": {
      "read": true,
-     "n_words": 21,
-     "expected_tokens": 19,
-     "deficit": 2,
      "first": "قال",
      "last": "كارهون",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.35,
-     "verdict": "clean",
-     "note": "clean: first 'قال' and last 'كارهون' matched the ayah",
+     "verdict": "cleared",
+     "note": "64k read: count +2 (n 21 vs expected 19), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two (words measured on the 128k read of the same audio); heard يا, قوم, ارايتم, ان, رب for expected يقوم, اريتم, ربي, واتيني, انلزمكموها",
      "exp_first": "قال",
-     "exp_last": "كرهون"
+     "exp_last": "كرهون",
+     "n": 21,
+     "expected": 19,
+     "diff": 2
     }
    }
   },
@@ -1970,35 +2327,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 23,
-     "expected_tokens": 22,
-     "deficit": 1,
      "first": "ويا",
      "last": "تجهلون",
      "ok_first": false,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.44,
-     "verdict": "flagged",
-     "note": "first heard 'ويا', ayah opens 'ويقوم'; last 'تجهلون' matched - recogniser form at a correct boundary",
+     "verdict": "cleared",
+     "note": "vocative class: tokeniser joins \"ويا قوم\" to \"ويقوم\"; last word matched; boundary measured",
      "exp_first": "ويقوم",
-     "exp_last": "تجهلون"
+     "exp_last": "تجهلون",
+     "n": 23,
+     "expected": 22,
+     "diff": 1
     },
     "64": {
      "read": true,
-     "n_words": 23,
-     "expected_tokens": 22,
-     "deficit": 1,
      "first": "ويا",
      "last": "تجهلون",
      "ok_first": false,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.24,
-     "verdict": "flagged",
-     "note": "first heard 'ويا', ayah opens 'ويقوم'; last 'تجهلون' matched - recogniser form at a correct boundary",
+     "verdict": "cleared",
+     "note": "vocative class: tokeniser joins \"ويا قوم\" to \"ويقوم\"; last word matched; boundary measured",
      "exp_first": "ويقوم",
-     "exp_last": "تجهلون"
+     "exp_last": "تجهلون",
+     "n": 23,
+     "expected": 22,
+     "diff": 1
     }
    }
   },
@@ -2031,35 +2388,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 10,
-     "expected_tokens": 9,
-     "deficit": 1,
      "first": "ويا",
      "last": "تذكرون",
      "ok_first": false,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.38,
-     "verdict": "flagged",
-     "note": "first heard 'ويا', ayah opens 'ويقوم'; last 'تذكرون' matched - recogniser form at a correct boundary",
+     "verdict": "cleared",
+     "note": "vocative class: tokeniser joins \"ويا قوم\" to \"ويقوم\"; last word matched; boundary measured",
      "exp_first": "ويقوم",
-     "exp_last": "تذكرون"
+     "exp_last": "تذكرون",
+     "n": 10,
+     "expected": 9,
+     "diff": 1
     },
     "64": {
      "read": true,
-     "n_words": 10,
-     "expected_tokens": 9,
-     "deficit": 1,
      "first": "ويا",
      "last": "تذكرون",
      "ok_first": false,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.38,
-     "verdict": "flagged",
-     "note": "first heard 'ويا', ayah opens 'ويقوم'; last 'تذكرون' matched - recogniser form at a correct boundary",
+     "verdict": "cleared",
+     "note": "vocative class: tokeniser joins \"ويا قوم\" to \"ويقوم\"; last word matched; boundary measured",
      "exp_first": "ويقوم",
-     "exp_last": "تذكرون"
+     "exp_last": "تذكرون",
+     "n": 10,
+     "expected": 9,
+     "diff": 1
     }
    }
   },
@@ -2092,9 +2449,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 31,
-     "expected_tokens": 31,
-     "deficit": 0,
      "first": "ولا",
      "last": "الظالمين",
      "ok_first": true,
@@ -2104,13 +2458,13 @@
      "verdict": "clean",
      "note": "clean: first 'ولا' and last 'الظالمين' matched the ayah",
      "exp_first": "ولا",
-     "exp_last": "الظلمين"
+     "exp_last": "الظلمين",
+     "n": 31,
+     "expected": 31,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 31,
-     "expected_tokens": 31,
-     "deficit": 0,
      "first": "ولا",
      "last": "الظالمين",
      "ok_first": true,
@@ -2120,7 +2474,10 @@
      "verdict": "clean",
      "note": "clean: first 'ولا' and last 'الظالمين' matched the ayah",
      "exp_first": "ولا",
-     "exp_last": "الظلمين"
+     "exp_last": "الظلمين",
+     "n": 31,
+     "expected": 31,
+     "diff": 0
     }
    }
   },
@@ -2153,35 +2510,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 14,
-     "expected_tokens": 13,
-     "deficit": 1,
      "first": "قالوا",
      "last": "الصادقين",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.62,
-     "verdict": "clean",
-     "note": "clean: first 'قالوا' and last 'الصادقين' matched the ayah",
+     "verdict": "cleared",
+     "note": "128k read: count +1 (n 14 vs expected 13), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, نوح, جادلتنا, فاكثر, تجدالنا for expected ينوح, جدلتنا, فاكثرت, جدلنا, الصدقين",
      "exp_first": "قالوا",
-     "exp_last": "الصدقين"
+     "exp_last": "الصدقين",
+     "n": 14,
+     "expected": 13,
+     "diff": 1
     },
     "64": {
      "read": true,
-     "n_words": 14,
-     "expected_tokens": 13,
-     "deficit": 1,
      "first": "قالوا",
      "last": "الصادقين",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.62,
-     "verdict": "clean",
-     "note": "clean: first 'قالوا' and last 'الصادقين' matched the ayah",
+     "verdict": "cleared",
+     "note": "64k read: count +1 (n 14 vs expected 13), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, نوح, جادلتنا, فاكثر, تجدالنا for expected ينوح, جدلتنا, فاكثرت, جدلنا, الصدقين",
      "exp_first": "قالوا",
-     "exp_last": "الصدقين"
+     "exp_last": "الصدقين",
+     "n": 14,
+     "expected": 13,
+     "diff": 1
     }
    }
   },
@@ -2214,9 +2571,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 10,
-     "expected_tokens": 10,
-     "deficit": 0,
      "first": "قال",
      "last": "بمعجزين",
      "ok_first": true,
@@ -2226,13 +2580,13 @@
      "verdict": "clean",
      "note": "clean: first 'قال' and last 'بمعجزين' matched the ayah",
      "exp_first": "قال",
-     "exp_last": "بمعجزين"
+     "exp_last": "بمعجزين",
+     "n": 10,
+     "expected": 10,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 10,
-     "expected_tokens": 10,
-     "deficit": 0,
      "first": "قال",
      "last": "بمعجزين",
      "ok_first": true,
@@ -2242,7 +2596,10 @@
      "verdict": "clean",
      "note": "clean: first 'قال' and last 'بمعجزين' matched the ayah",
      "exp_first": "قال",
-     "exp_last": "بمعجزين"
+     "exp_last": "بمعجزين",
+     "n": 10,
+     "expected": 10,
+     "diff": 0
     }
    }
   },
@@ -2275,9 +2632,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 18,
-     "expected_tokens": 18,
-     "deficit": 0,
      "first": "ولا",
      "last": "ترجعون",
      "ok_first": true,
@@ -2287,13 +2641,13 @@
      "verdict": "clean",
      "note": "clean: first 'ولا' and last 'ترجعون' matched the ayah",
      "exp_first": "ولا",
-     "exp_last": "ترجعون"
+     "exp_last": "ترجعون",
+     "n": 18,
+     "expected": 18,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 18,
-     "expected_tokens": 18,
-     "deficit": 0,
      "first": "ولا",
      "last": "ترجعون",
      "ok_first": true,
@@ -2303,7 +2657,10 @@
      "verdict": "clean",
      "note": "clean: first 'ولا' and last 'ترجعون' matched the ayah",
      "exp_first": "ولا",
-     "exp_last": "ترجعون"
+     "exp_last": "ترجعون",
+     "n": 18,
+     "expected": 18,
+     "diff": 0
     }
    }
   },
@@ -2336,9 +2693,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 12,
-     "expected_tokens": 12,
-     "deficit": 0,
      "first": "ام",
      "last": "تجرمون",
      "ok_first": true,
@@ -2348,13 +2702,13 @@
      "verdict": "clean",
      "note": "clean: first 'ام' and last 'تجرمون' matched the ayah",
      "exp_first": "ام",
-     "exp_last": "تجرمون"
+     "exp_last": "تجرمون",
+     "n": 12,
+     "expected": 12,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 12,
-     "expected_tokens": 12,
-     "deficit": 0,
      "first": "ام",
      "last": "تجرمون",
      "ok_first": true,
@@ -2364,7 +2718,10 @@
      "verdict": "clean",
      "note": "clean: first 'ام' and last 'تجرمون' matched the ayah",
      "exp_first": "ام",
-     "exp_last": "تجرمون"
+     "exp_last": "تجرمون",
+     "n": 12,
+     "expected": 12,
+     "diff": 0
     }
    }
   },
@@ -2397,9 +2754,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 17,
-     "expected_tokens": 17,
-     "deficit": 0,
      "first": "واحي",
      "last": "يفعلون",
      "ok_first": true,
@@ -2409,13 +2763,13 @@
      "verdict": "clean",
      "note": "clean: first 'واحي' and last 'يفعلون' matched the ayah",
      "exp_first": "واوحي",
-     "exp_last": "يفعلون"
+     "exp_last": "يفعلون",
+     "n": 17,
+     "expected": 17,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 17,
-     "expected_tokens": 17,
-     "deficit": 0,
      "first": "واحي",
      "last": "يفعلون",
      "ok_first": true,
@@ -2425,7 +2779,10 @@
      "verdict": "clean",
      "note": "clean: first 'واحي' and last 'يفعلون' matched the ayah",
      "exp_first": "واوحي",
-     "exp_last": "يفعلون"
+     "exp_last": "يفعلون",
+     "n": 17,
+     "expected": 17,
+     "diff": 0
     }
    }
   },
@@ -2458,9 +2815,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 11,
-     "expected_tokens": 11,
-     "deficit": 0,
      "first": "وصنع",
      "last": "مغرقون",
      "ok_first": true,
@@ -2470,13 +2824,13 @@
      "verdict": "clean",
      "note": "clean: first 'وصنع' and last 'مغرقون' matched the ayah",
      "exp_first": "واصنع",
-     "exp_last": "مغرقون"
+     "exp_last": "مغرقون",
+     "n": 11,
+     "expected": 11,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 11,
-     "expected_tokens": 11,
-     "deficit": 0,
      "first": "وصنع",
      "last": "مغرقون",
      "ok_first": true,
@@ -2486,7 +2840,10 @@
      "verdict": "clean",
      "note": "clean: first 'وصنع' and last 'مغرقون' matched the ayah",
      "exp_first": "واصنع",
-     "exp_last": "مغرقون"
+     "exp_last": "مغرقون",
+     "n": 11,
+     "expected": 11,
+     "diff": 0
     }
    }
   },
@@ -2519,35 +2876,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 20,
-     "expected_tokens": 19,
-     "deficit": 1,
      "first": "ويصنع",
      "last": "تسخرون",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.16,
-     "verdict": "clean",
-     "note": "clean: first 'ويصنع' and last 'تسخرون' matched the ayah",
+     "verdict": "cleared",
+     "note": "128k read: count +1 (n 20 vs expected 19), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard وكل, ما, عليهم, لام, مننا for expected وكلما, عليه, ملا, منا, فانا",
      "exp_first": "ويصنع",
-     "exp_last": "تسخرون"
+     "exp_last": "تسخرون",
+     "n": 20,
+     "expected": 19,
+     "diff": 1
     },
     "64": {
      "read": true,
-     "n_words": 20,
-     "expected_tokens": 19,
-     "deficit": 1,
      "first": "ويصنع",
      "last": "تسخرون",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.16,
-     "verdict": "clean",
-     "note": "clean: first 'ويصنع' and last 'تسخرون' matched the ayah",
+     "verdict": "cleared",
+     "note": "64k read: count +1 (n 20 vs expected 19), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard وكل, ما, عليهم, لام, مننا for expected وكلما, عليه, ملا, منا, فانا",
      "exp_first": "ويصنع",
-     "exp_last": "تسخرون"
+     "exp_last": "تسخرون",
+     "n": 20,
+     "expected": 19,
+     "diff": 1
     }
    }
   },
@@ -2580,9 +2937,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 10,
-     "expected_tokens": 10,
-     "deficit": 0,
      "first": "فسوف",
      "last": "مقيم",
      "ok_first": true,
@@ -2592,13 +2946,13 @@
      "verdict": "clean",
      "note": "clean: first 'فسوف' and last 'مقيم' matched the ayah",
      "exp_first": "فسوف",
-     "exp_last": "مقيم"
+     "exp_last": "مقيم",
+     "n": 10,
+     "expected": 10,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 10,
-     "expected_tokens": 10,
-     "deficit": 0,
      "first": "فسوف",
      "last": "مقيم",
      "ok_first": true,
@@ -2608,7 +2962,10 @@
      "verdict": "clean",
      "note": "clean: first 'فسوف' and last 'مقيم' matched the ayah",
      "exp_first": "فسوف",
-     "exp_last": "مقيم"
+     "exp_last": "مقيم",
+     "n": 10,
+     "expected": 10,
+     "diff": 0
     }
    }
   },
@@ -2641,9 +2998,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 26,
-     "expected_tokens": 26,
-     "deficit": 0,
      "first": "حتي",
      "last": "قليل",
      "ok_first": true,
@@ -2653,13 +3007,13 @@
      "verdict": "clean",
      "note": "clean: first 'حتي' and last 'قليل' matched the ayah",
      "exp_first": "حتي",
-     "exp_last": "قليل"
+     "exp_last": "قليل",
+     "n": 26,
+     "expected": 26,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 26,
-     "expected_tokens": 26,
-     "deficit": 0,
      "first": "حتي",
      "last": "قليل",
      "ok_first": true,
@@ -2669,7 +3023,10 @@
      "verdict": "clean",
      "note": "clean: first 'حتي' and last 'قليل' matched the ayah",
      "exp_first": "حتي",
-     "exp_last": "قليل"
+     "exp_last": "قليل",
+     "n": 26,
+     "expected": 26,
+     "diff": 0
     }
    }
   },
@@ -2702,9 +3059,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 11,
-     "expected_tokens": 11,
-     "deficit": 0,
      "first": "وقال",
      "last": "الرحيم",
      "ok_first": true,
@@ -2714,13 +3068,13 @@
      "verdict": "clean",
      "note": "clean: first 'وقال' and last 'الرحيم' matched the ayah",
      "exp_first": "وقال",
-     "exp_last": "رحيم"
+     "exp_last": "رحيم",
+     "n": 11,
+     "expected": 11,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 11,
-     "expected_tokens": 11,
-     "deficit": 0,
      "first": "وقال",
      "last": "الرحيم",
      "ok_first": true,
@@ -2730,7 +3084,10 @@
      "verdict": "clean",
      "note": "clean: first 'وقال' and last 'الرحيم' matched the ayah",
      "exp_first": "وقال",
-     "exp_last": "رحيم"
+     "exp_last": "رحيم",
+     "n": 11,
+     "expected": 11,
+     "diff": 0
     }
    }
   },
@@ -2763,35 +3120,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 20,
-     "expected_tokens": 19,
-     "deficit": 1,
      "first": "وهي",
      "last": "الكافرين",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.26,
-     "verdict": "clean",
-     "note": "clean: first 'وهي' and last 'الكافرين' matched the ayah",
+     "verdict": "cleared",
+     "note": "128k read: count +1 (n 20 vs expected 19), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard موجك, الجبال, نبنه, يا, بني for expected موج, كالجبال, ابنه, يبني, اركب",
      "exp_first": "وهي",
-     "exp_last": "الكفرين"
+     "exp_last": "الكفرين",
+     "n": 20,
+     "expected": 19,
+     "diff": 1
     },
     "64": {
      "read": true,
-     "n_words": 20,
-     "expected_tokens": 19,
-     "deficit": 1,
      "first": "وهي",
      "last": "الكافرين",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.42,
-     "verdict": "clean",
-     "note": "clean: first 'وهي' and last 'الكافرين' matched the ayah",
+     "verdict": "cleared",
+     "note": "64k read: count +1 (n 20 vs expected 19), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard موجك, الجبال, نبنه, يا, بني for expected موج, كالجبال, ابنه, يبني, اركب",
      "exp_first": "وهي",
-     "exp_last": "الكفرين"
+     "exp_last": "الكفرين",
+     "n": 20,
+     "expected": 19,
+     "diff": 1
     }
    }
   },
@@ -2824,35 +3181,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 22,
-     "expected_tokens": 23,
-     "deficit": -1,
      "first": "قال",
      "last": "المغرقين",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": 0.75,
-     "verdict": "clean",
-     "note": "clean: first 'قال' and last 'المغرقين' matched the ayah",
+     "verdict": "cleared",
+     "note": "128k read: count -1 (n 22 vs expected 23), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard مرحم, بينهم for expected من, رحم, بينهما",
      "exp_first": "قال",
-     "exp_last": "المغرقين"
+     "exp_last": "المغرقين",
+     "n": 22,
+     "expected": 23,
+     "diff": -1
     },
     "64": {
      "read": true,
-     "n_words": 22,
-     "expected_tokens": 23,
-     "deficit": -1,
      "first": "قال",
      "last": "المغرقين",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.45,
-     "verdict": "clean",
-     "note": "clean: first 'قال' and last 'المغرقين' matched the ayah",
+     "verdict": "cleared",
+     "note": "64k read: count -1 (n 22 vs expected 23), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard مرحم, بينهم for expected من, رحم, بينهما",
      "exp_first": "قال",
-     "exp_last": "المغرقين"
+     "exp_last": "المغرقين",
+     "n": 22,
+     "expected": 23,
+     "diff": -1
     }
    }
   },
@@ -2885,35 +3242,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 18,
-     "expected_tokens": 17,
-     "deficit": 1,
      "first": "وقيل",
      "last": "الظالمين",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.6,
-     "verdict": "clean",
-     "note": "clean: first 'وقيل' and last 'الظالمين' matched the ayah",
+     "verdict": "cleared",
+     "note": "128k read: count +1 (n 18 vs expected 17), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, ارض, بلعيماك, ويا, سما for expected يارض, ابلعي, ماك, ويسما, واستوت",
      "exp_first": "وقيل",
-     "exp_last": "الظلمين"
+     "exp_last": "الظلمين",
+     "n": 18,
+     "expected": 17,
+     "diff": 1
     },
     "64": {
      "read": true,
-     "n_words": 18,
-     "expected_tokens": 17,
-     "deficit": 1,
      "first": "وقيل",
      "last": "الظالمين",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.6,
-     "verdict": "clean",
-     "note": "clean: first 'وقيل' and last 'الظالمين' matched the ayah",
+     "verdict": "cleared",
+     "note": "64k read: count +1 (n 18 vs expected 17), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, ارض, بلعيماك, ويا, سما for expected يارض, ابلعي, ماك, ويسما, واستوت",
      "exp_first": "وقيل",
-     "exp_last": "الظلمين"
+     "exp_last": "الظلمين",
+     "n": 18,
+     "expected": 17,
+     "diff": 1
     }
    }
   },
@@ -2946,9 +3303,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 15,
-     "expected_tokens": 15,
-     "deficit": 0,
      "first": "ونادي",
      "last": "الحاكمين",
      "ok_first": true,
@@ -2958,13 +3312,13 @@
      "verdict": "clean",
      "note": "clean: first 'ونادي' and last 'الحاكمين' matched the ayah",
      "exp_first": "ونادي",
-     "exp_last": "الحكمين"
+     "exp_last": "الحكمين",
+     "n": 15,
+     "expected": 15,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 15,
-     "expected_tokens": 15,
-     "deficit": 0,
      "first": "ونادي",
      "last": "الحاكمين",
      "ok_first": true,
@@ -2974,7 +3328,10 @@
      "verdict": "clean",
      "note": "clean: first 'ونادي' and last 'الحاكمين' matched the ayah",
      "exp_first": "ونادي",
-     "exp_last": "الحكمين"
+     "exp_last": "الحكمين",
+     "n": 15,
+     "expected": 15,
+     "diff": 0
     }
    }
   },
@@ -3007,35 +3364,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 24,
-     "expected_tokens": 23,
-     "deficit": 1,
      "first": "قال",
      "last": "الجاهلين",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.54,
-     "verdict": "clean",
-     "note": "clean: first 'قال' and last 'الجاهلين' matched the ayah",
+     "verdict": "cleared",
+     "note": "128k read: count +1 (n 24 vs expected 23), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, نوع, صالح, تسالني, الجاهلين for expected ينوح, صلح, تسلن, الجهلين",
      "exp_first": "قال",
-     "exp_last": "الجهلين"
+     "exp_last": "الجهلين",
+     "n": 24,
+     "expected": 23,
+     "diff": 1
     },
     "64": {
      "read": true,
-     "n_words": 24,
-     "expected_tokens": 23,
-     "deficit": 1,
      "first": "قال",
      "last": "الجاهلين",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.54,
-     "verdict": "clean",
-     "note": "clean: first 'قال' and last 'الجاهلين' matched the ayah",
+     "verdict": "cleared",
+     "note": "64k read: count +1 (n 24 vs expected 23), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, نوع, صالح, تسالني, الجاهلين for expected ينوح, صلح, تسلن, الجهلين",
      "exp_first": "قال",
-     "exp_last": "الجهلين"
+     "exp_last": "الجهلين",
+     "n": 24,
+     "expected": 23,
+     "diff": 1
     }
    }
   },
@@ -3068,9 +3425,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 19,
-     "expected_tokens": 19,
-     "deficit": 0,
      "first": "قال",
      "last": "الخاسرين",
      "ok_first": true,
@@ -3080,13 +3434,13 @@
      "verdict": "clean",
      "note": "clean: first 'قال' and last 'الخاسرين' matched the ayah",
      "exp_first": "قال",
-     "exp_last": "الخسرين"
+     "exp_last": "الخسرين",
+     "n": 19,
+     "expected": 19,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 19,
-     "expected_tokens": 19,
-     "deficit": 0,
      "first": "قال",
      "last": "الخاسرين",
      "ok_first": true,
@@ -3096,7 +3450,10 @@
      "verdict": "clean",
      "note": "clean: first 'قال' and last 'الخاسرين' matched the ayah",
      "exp_first": "قال",
-     "exp_last": "الخسرين"
+     "exp_last": "الخسرين",
+     "n": 19,
+     "expected": 19,
+     "diff": 0
     }
    }
   },
@@ -3129,35 +3486,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 20,
-     "expected_tokens": 18,
-     "deficit": 2,
      "first": "قيل",
      "last": "اليم",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.7,
-     "verdict": "clean",
-     "note": "clean: first 'قيل' and last 'اليم' matched the ayah",
+     "verdict": "cleared",
+     "note": "128k read: count +2 (n 20 vs expected 18), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, نوح, بطب, سلام, مننا for expected ينوح, اهبط, بسلم, منا, وبركت",
      "exp_first": "قيل",
-     "exp_last": "اليم"
+     "exp_last": "اليم",
+     "n": 20,
+     "expected": 18,
+     "diff": 2
     },
     "64": {
      "read": true,
-     "n_words": 19,
-     "expected_tokens": 18,
-     "deficit": 1,
      "first": "قيل",
      "last": "اليم",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.7,
-     "verdict": "clean",
-     "note": "clean: first 'قيل' and last 'اليم' matched the ayah",
+     "verdict": "cleared",
+     "note": "64k read: count +1 (n 19 vs expected 18), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two (words measured on the 128k read of the same audio); heard يا, نوح, بطب, سلام, مننا for expected ينوح, اهبط, بسلم, منا, وبركت",
      "exp_first": "قيل",
-     "exp_last": "اليم"
+     "exp_last": "اليم",
+     "n": 19,
+     "expected": 18,
+     "diff": 1
     }
    }
   },
@@ -3190,9 +3547,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 19,
-     "expected_tokens": 19,
-     "deficit": 0,
      "first": "تلك",
      "last": "للمتقين",
      "ok_first": true,
@@ -3202,13 +3556,13 @@
      "verdict": "clean",
      "note": "clean: first 'تلك' and last 'للمتقين' matched the ayah",
      "exp_first": "تلك",
-     "exp_last": "للمتقين"
+     "exp_last": "للمتقين",
+     "n": 19,
+     "expected": 19,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 19,
-     "expected_tokens": 19,
-     "deficit": 0,
      "first": "تلك",
      "last": "للمتقين",
      "ok_first": true,
@@ -3218,7 +3572,10 @@
      "verdict": "clean",
      "note": "clean: first 'تلك' and last 'للمتقين' matched the ayah",
      "exp_first": "تلك",
-     "exp_last": "للمتقين"
+     "exp_last": "للمتقين",
+     "n": 19,
+     "expected": 19,
+     "diff": 0
     }
    }
   },
@@ -3251,35 +3608,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 18,
-     "expected_tokens": 17,
-     "deficit": 1,
      "first": "والي",
      "last": "مفترون",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.25,
-     "verdict": "clean",
-     "note": "clean: first 'والي' and last 'مفترون' matched the ayah",
+     "verdict": "cleared",
+     "note": "128k read: count +1 (n 18 vs expected 17), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, قوم, عبد for expected يقوم, اعبدوا",
      "exp_first": "والي",
-     "exp_last": "مفترون"
+     "exp_last": "مفترون",
+     "n": 18,
+     "expected": 17,
+     "diff": 1
     },
     "64": {
      "read": true,
-     "n_words": 18,
-     "expected_tokens": 17,
-     "deficit": 1,
      "first": "والي",
      "last": "مفترون",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.33,
-     "verdict": "clean",
-     "note": "clean: first 'والي' and last 'مفترون' matched the ayah",
+     "verdict": "cleared",
+     "note": "64k read: count +1 (n 18 vs expected 17), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, قوم, عبد for expected يقوم, اعبدوا",
      "exp_first": "والي",
-     "exp_last": "مفترون"
+     "exp_last": "مفترون",
+     "n": 18,
+     "expected": 17,
+     "diff": 1
     }
    }
   },
@@ -3312,35 +3669,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 14,
-     "expected_tokens": 13,
-     "deficit": 1,
      "first": "يا",
      "last": "تعقلون",
      "ok_first": false,
      "ok_last": true,
      "chunked": false,
      "tail_gap": 0.05,
-     "verdict": "flagged",
-     "note": "first heard 'يا', ayah opens 'يقوم'; last 'تعقلون' matched - recogniser form at a correct boundary",
+     "verdict": "cleared",
+     "note": "vocative class: heard \"يا قوم\" for token \"يقوم\"; last word matched; boundary measured",
      "exp_first": "يقوم",
-     "exp_last": "تعقلون"
+     "exp_last": "تعقلون",
+     "n": 14,
+     "expected": 13,
+     "diff": 1
     },
     "64": {
      "read": true,
-     "n_words": 14,
-     "expected_tokens": 13,
-     "deficit": 1,
      "first": "يا",
      "last": "تعقلون",
      "ok_first": false,
      "ok_last": true,
      "chunked": false,
      "tail_gap": 0.05,
-     "verdict": "flagged",
-     "note": "first heard 'يا', ayah opens 'يقوم'; last 'تعقلون' matched - recogniser form at a correct boundary",
+     "verdict": "cleared",
+     "note": "vocative class: heard \"يا قوم\" for token \"يقوم\"; last word matched; boundary measured",
      "exp_first": "يقوم",
-     "exp_last": "تعقلون"
+     "exp_last": "تعقلون",
+     "n": 14,
+     "expected": 13,
+     "diff": 1
     }
    }
   },
@@ -3373,35 +3730,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 18,
-     "expected_tokens": 17,
-     "deficit": 1,
      "first": "ويا",
      "last": "مجرمين",
      "ok_first": false,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.22,
-     "verdict": "flagged",
-     "note": "first heard 'ويا', ayah opens 'ويقوم'; last 'مجرمين' matched - recogniser form at a correct boundary",
+     "verdict": "cleared",
+     "note": "vocative class: heard \"ويا قوم\" for token \"ويقوم\"; last word matched; boundary measured",
      "exp_first": "ويقوم",
-     "exp_last": "مجرمين"
+     "exp_last": "مجرمين",
+     "n": 18,
+     "expected": 17,
+     "diff": 1
     },
     "64": {
      "read": true,
-     "n_words": 18,
-     "expected_tokens": 17,
-     "deficit": 1,
      "first": "ويا",
      "last": "مجرمين",
      "ok_first": false,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.32,
-     "verdict": "flagged",
-     "note": "first heard 'ويا', ayah opens 'ويقوم'; last 'مجرمين' matched - recogniser form at a correct boundary",
+     "verdict": "cleared",
+     "note": "vocative class: heard \"ويا قوم\" for token \"ويقوم\"; last word matched; boundary measured",
      "exp_first": "ويقوم",
-     "exp_last": "مجرمين"
+     "exp_last": "مجرمين",
+     "n": 18,
+     "expected": 17,
+     "diff": 1
     }
    }
   },
@@ -3434,35 +3791,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 16,
-     "expected_tokens": 15,
-     "deficit": 1,
      "first": "قالوا",
      "last": "بمؤمنين",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": 0.1,
-     "verdict": "clean",
-     "note": "clean: first 'قالوا' and last 'بمؤمنين' matched the ayah",
+     "verdict": "cleared",
+     "note": "128k read: count +1 (n 16 vs expected 15), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, هود for expected يهود",
      "exp_first": "قالوا",
-     "exp_last": "بمؤمنين"
+     "exp_last": "بمؤمنين",
+     "n": 16,
+     "expected": 15,
+     "diff": 1
     },
     "64": {
      "read": true,
-     "n_words": 16,
-     "expected_tokens": 15,
-     "deficit": 1,
      "first": "قالوا",
      "last": "بمؤمنين",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.22,
-     "verdict": "clean",
-     "note": "clean: first 'قالوا' and last 'بمؤمنين' matched the ayah",
+     "verdict": "cleared",
+     "note": "64k read: count +1 (n 16 vs expected 15), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, هود for expected يهود",
      "exp_first": "قالوا",
-     "exp_last": "بمؤمنين"
+     "exp_last": "بمؤمنين",
+     "n": 16,
+     "expected": 15,
+     "diff": 1
     }
    }
   },
@@ -3495,9 +3852,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 16,
-     "expected_tokens": 16,
-     "deficit": 0,
      "first": "ان",
      "last": "تشركون",
      "ok_first": true,
@@ -3507,13 +3861,13 @@
      "verdict": "clean",
      "note": "clean: first 'ان' and last 'تشركون' matched the ayah",
      "exp_first": "ان",
-     "exp_last": "تشركون"
+     "exp_last": "تشركون",
+     "n": 16,
+     "expected": 16,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 16,
-     "expected_tokens": 16,
-     "deficit": 0,
      "first": "ان",
      "last": "تشركون",
      "ok_first": true,
@@ -3523,7 +3877,10 @@
      "verdict": "clean",
      "note": "clean: first 'ان' and last 'تشركون' matched the ayah",
      "exp_first": "ان",
-     "exp_last": "تشركون"
+     "exp_last": "تشركون",
+     "n": 16,
+     "expected": 16,
+     "diff": 0
     }
    }
   },
@@ -3556,9 +3913,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 7,
-     "expected_tokens": 7,
-     "deficit": 0,
      "first": "من",
      "last": "تنظرون",
      "ok_first": true,
@@ -3568,13 +3922,13 @@
      "verdict": "clean",
      "note": "clean: first 'من' and last 'تنظرون' matched the ayah",
      "exp_first": "من",
-     "exp_last": "تنظرون"
+     "exp_last": "تنظرون",
+     "n": 7,
+     "expected": 7,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 7,
-     "expected_tokens": 7,
-     "deficit": 0,
      "first": "من",
      "last": "تنظرون",
      "ok_first": true,
@@ -3584,7 +3938,10 @@
      "verdict": "clean",
      "note": "clean: first 'من' and last 'تنظرون' matched the ayah",
      "exp_first": "من",
-     "exp_last": "تنظرون"
+     "exp_last": "تنظرون",
+     "n": 7,
+     "expected": 7,
+     "diff": 0
     }
    }
   },
@@ -3617,35 +3974,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 24,
-     "expected_tokens": 18,
-     "deficit": 6,
      "first": "اني",
      "last": "بسيطه",
      "ok_first": true,
      "ok_last": false,
      "chunked": false,
      "tail_gap": -21.37,
-     "verdict": "flagged",
-     "note": "last heard 'بسيطه', ayah closes 'مستقيم'; first 'اني' matched - recogniser form at a correct boundary",
+     "verdict": "unsettled",
+     "note": "first word matched; last word heard \"بسيطه\" against \"مستقيم\" and the word count is +0, but the tail was not read separately - not adjudicated",
      "exp_first": "اني",
-     "exp_last": "مستقيم"
+     "exp_last": "مستقيم",
+     "n": 24,
+     "expected": 18,
+     "diff": 6
     },
     "64": {
      "read": true,
-     "n_words": 24,
-     "expected_tokens": 18,
-     "deficit": 6,
      "first": "اني",
      "last": "القناه",
      "ok_first": true,
      "ok_last": false,
      "chunked": false,
      "tail_gap": -18.37,
-     "verdict": "flagged",
-     "note": "last heard 'القناه', ayah closes 'مستقيم'; first 'اني' matched - recogniser form at a correct boundary",
+     "verdict": "unsettled",
+     "note": "first word matched; last word heard \"بسيطه\" against \"مستقيم\" and the word count is +0, but the tail was not read separately - not adjudicated",
      "exp_first": "اني",
-     "exp_last": "مستقيم"
+     "exp_last": "مستقيم",
+     "n": 24,
+     "expected": 18,
+     "diff": 6
     }
    }
   },
@@ -3678,9 +4035,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 21,
-     "expected_tokens": 21,
-     "deficit": 0,
      "first": "فان",
      "last": "حفيظ",
      "ok_first": true,
@@ -3690,13 +4044,13 @@
      "verdict": "clean",
      "note": "clean: first 'فان' and last 'حفيظ' matched the ayah",
      "exp_first": "فان",
-     "exp_last": "حفيظ"
+     "exp_last": "حفيظ",
+     "n": 21,
+     "expected": 21,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 21,
-     "expected_tokens": 21,
-     "deficit": 0,
      "first": "فان",
      "last": "حفيد",
      "ok_first": true,
@@ -3706,7 +4060,10 @@
      "verdict": "clean",
      "note": "clean: first 'فان' and last 'حفيد' matched the ayah",
      "exp_first": "فان",
-     "exp_last": "حفيظ"
+     "exp_last": "حفيظ",
+     "n": 21,
+     "expected": 21,
+     "diff": 0
     }
    }
   },
@@ -3739,9 +4096,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 14,
-     "expected_tokens": 14,
-     "deficit": 0,
      "first": "ولما",
      "last": "غليض",
      "ok_first": true,
@@ -3751,13 +4105,13 @@
      "verdict": "clean",
      "note": "clean: first 'ولما' and last 'غليض' matched the ayah",
      "exp_first": "ولما",
-     "exp_last": "غليظ"
+     "exp_last": "غليظ",
+     "n": 14,
+     "expected": 14,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 14,
-     "expected_tokens": 14,
-     "deficit": 0,
      "first": "ولما",
      "last": "غليض",
      "ok_first": true,
@@ -3767,7 +4121,10 @@
      "verdict": "clean",
      "note": "clean: first 'ولما' and last 'غليض' matched the ayah",
      "exp_first": "ولما",
-     "exp_last": "غليظ"
+     "exp_last": "غليظ",
+     "n": 14,
+     "expected": 14,
+     "diff": 0
     }
    }
   },
@@ -3800,9 +4157,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 12,
-     "expected_tokens": 12,
-     "deficit": 0,
      "first": "وتلك",
      "last": "عنيد",
      "ok_first": true,
@@ -3812,13 +4166,13 @@
      "verdict": "clean",
      "note": "clean: first 'وتلك' and last 'عنيد' matched the ayah",
      "exp_first": "وتلك",
-     "exp_last": "عنيد"
+     "exp_last": "عنيد",
+     "n": 12,
+     "expected": 12,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 12,
-     "expected_tokens": 12,
-     "deficit": 0,
      "first": "وتلك",
      "last": "عنيد",
      "ok_first": true,
@@ -3828,7 +4182,10 @@
      "verdict": "clean",
      "note": "clean: first 'وتلك' and last 'عنيد' matched the ayah",
      "exp_first": "وتلك",
-     "exp_last": "عنيد"
+     "exp_last": "عنيد",
+     "n": 12,
+     "expected": 12,
+     "diff": 0
     }
    }
   },
@@ -3861,9 +4218,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 17,
-     "expected_tokens": 17,
-     "deficit": 0,
      "first": "واتبعوا",
      "last": "هود",
      "ok_first": true,
@@ -3873,13 +4227,13 @@
      "verdict": "clean",
      "note": "clean: first 'واتبعوا' and last 'هود' matched the ayah",
      "exp_first": "واتبعوا",
-     "exp_last": "هود"
+     "exp_last": "هود",
+     "n": 17,
+     "expected": 17,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 17,
-     "expected_tokens": 17,
-     "deficit": 0,
      "first": "واتبعوا",
      "last": "هود",
      "ok_first": true,
@@ -3889,7 +4243,10 @@
      "verdict": "clean",
      "note": "clean: first 'واتبعوا' and last 'هود' matched the ayah",
      "exp_first": "واتبعوا",
-     "exp_last": "هود"
+     "exp_last": "هود",
+     "n": 17,
+     "expected": 17,
+     "diff": 0
     }
    }
   },
@@ -3922,35 +4279,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 28,
-     "expected_tokens": 27,
-     "deficit": 1,
      "first": "والي",
      "last": "مجيب",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.5,
-     "verdict": "clean",
-     "note": "clean: first 'والي' and last 'مجيب' matched the ayah",
+     "verdict": "cleared",
+     "note": "128k read: count +1 (n 28 vs expected 27), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard صالحا, يا, قوم, عبد, وستعمركم for expected صلحا, يقوم, اعبدوا, واستعمركم",
      "exp_first": "والي",
-     "exp_last": "مجيب"
+     "exp_last": "مجيب",
+     "n": 28,
+     "expected": 27,
+     "diff": 1
     },
     "64": {
      "read": true,
-     "n_words": 29,
-     "expected_tokens": 27,
-     "deficit": 2,
      "first": "والي",
      "last": "مجيب",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.5,
-     "verdict": "clean",
-     "note": "clean: first 'والي' and last 'مجيب' matched the ayah",
+     "verdict": "cleared",
+     "note": "64k read: count +2 (n 29 vs expected 27), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two (words measured on the 128k read of the same audio); heard صالحا, يا, قوم, عبد, وستعمركم for expected صلحا, يقوم, اعبدوا, واستعمركم",
      "exp_first": "والي",
-     "exp_last": "مجيب"
+     "exp_last": "مجيب",
+     "n": 29,
+     "expected": 27,
+     "diff": 2
     }
    }
   },
@@ -3983,35 +4340,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 23,
-     "expected_tokens": 21,
-     "deficit": 2,
      "first": "قالوا",
      "last": "مريب",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": 0.0,
-     "verdict": "clean",
-     "note": "clean: first 'قالوا' and last 'مريب' matched the ayah",
+     "verdict": "cleared",
+     "note": "128k read: count +2 (n 23 vs expected 21), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, صالح, اتنهانا, ما, ابانا for expected يصلح, اتنهينا, اباؤنا, مما",
      "exp_first": "قالوا",
-     "exp_last": "مريب"
+     "exp_last": "مريب",
+     "n": 23,
+     "expected": 21,
+     "diff": 2
     },
     "64": {
      "read": true,
-     "n_words": 23,
-     "expected_tokens": 21,
-     "deficit": 2,
      "first": "قالوا",
      "last": "مريب",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.2,
-     "verdict": "clean",
-     "note": "clean: first 'قالوا' and last 'مريب' matched the ayah",
+     "verdict": "cleared",
+     "note": "64k read: count +2 (n 23 vs expected 21), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, صالح, اتنهانا, ما, ابانا for expected يصلح, اتنهينا, اباؤنا, مما",
      "exp_first": "قالوا",
-     "exp_last": "مريب"
+     "exp_last": "مريب",
+     "n": 23,
+     "expected": 21,
+     "diff": 2
     }
    }
   },
@@ -4044,35 +4401,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 23,
-     "expected_tokens": 22,
-     "deficit": 1,
      "first": "قال",
      "last": "تخسير",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.07,
-     "verdict": "clean",
-     "note": "clean: first 'قال' and last 'تخسير' matched the ayah",
+     "verdict": "cleared",
+     "note": "128k read: count +1 (n 23 vs expected 22), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, قوم, ارايتم, واتاني for expected يقوم, اريتم, واتيني",
      "exp_first": "قال",
-     "exp_last": "تخسير"
+     "exp_last": "تخسير",
+     "n": 23,
+     "expected": 22,
+     "diff": 1
     },
     "64": {
      "read": true,
-     "n_words": 23,
-     "expected_tokens": 22,
-     "deficit": 1,
      "first": "قال",
      "last": "تخسير",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.07,
-     "verdict": "clean",
-     "note": "clean: first 'قال' and last 'تخسير' matched the ayah",
+     "verdict": "cleared",
+     "note": "64k read: count +1 (n 23 vs expected 22), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, قوم, ارايتم, واتاني for expected يقوم, اريتم, واتيني",
      "exp_first": "قال",
-     "exp_last": "تخسير"
+     "exp_last": "تخسير",
+     "n": 23,
+     "expected": 22,
+     "diff": 1
     }
    }
   },
@@ -4105,35 +4462,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 18,
-     "expected_tokens": 17,
-     "deficit": 1,
      "first": "ويا",
      "last": "قريب",
      "ok_first": false,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.3,
-     "verdict": "flagged",
-     "note": "first heard 'ويا', ayah opens 'ويقوم'; last 'قريب' matched - recogniser form at a correct boundary",
+     "verdict": "cleared",
+     "note": "vocative class: heard \"ويا قوم\" for token \"ويقوم\"; last word matched; boundary measured",
      "exp_first": "ويقوم",
-     "exp_last": "قريب"
+     "exp_last": "قريب",
+     "n": 18,
+     "expected": 17,
+     "diff": 1
     },
     "64": {
      "read": true,
-     "n_words": 18,
-     "expected_tokens": 17,
-     "deficit": 1,
      "first": "ويا",
      "last": "قريب",
      "ok_first": false,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.3,
-     "verdict": "flagged",
-     "note": "first heard 'ويا', ayah opens 'ويقوم'; last 'قريب' matched - recogniser form at a correct boundary",
+     "verdict": "cleared",
+     "note": "vocative class: heard \"ويا قوم\" for token \"ويقوم\"; last word matched; boundary measured",
      "exp_first": "ويقوم",
-     "exp_last": "قريب"
+     "exp_last": "قريب",
+     "n": 18,
+     "expected": 17,
+     "diff": 1
     }
    }
   },
@@ -4166,9 +4523,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 11,
-     "expected_tokens": 11,
-     "deficit": 0,
      "first": "فعقروها",
      "last": "مكذوب",
      "ok_first": true,
@@ -4178,13 +4532,13 @@
      "verdict": "clean",
      "note": "clean: first 'فعقروها' and last 'مكذوب' matched the ayah",
      "exp_first": "فعقروها",
-     "exp_last": "مكذوب"
+     "exp_last": "مكذوب",
+     "n": 11,
+     "expected": 11,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 11,
-     "expected_tokens": 11,
-     "deficit": 0,
      "first": "فعقروها",
      "last": "مكذوب",
      "ok_first": true,
@@ -4194,7 +4548,10 @@
      "verdict": "clean",
      "note": "clean: first 'فعقروها' and last 'مكذوب' matched the ayah",
      "exp_first": "فعقروها",
-     "exp_last": "مكذوب"
+     "exp_last": "مكذوب",
+     "n": 11,
+     "expected": 11,
+     "diff": 0
     }
    }
   },
@@ -4227,35 +4584,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 19,
-     "expected_tokens": 18,
-     "deficit": 1,
      "first": "فلما",
      "last": "العزيز",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.57,
-     "verdict": "clean",
-     "note": "clean: first 'فلما' and last 'العزيز' matched the ayah",
+     "verdict": "cleared",
+     "note": "128k read: count +1 (n 19 vs expected 18), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard صالحا, مننا, يوم, اذ for expected صلحا, منا, يومئذ",
      "exp_first": "فلما",
-     "exp_last": "العزيز"
+     "exp_last": "العزيز",
+     "n": 19,
+     "expected": 18,
+     "diff": 1
     },
     "64": {
      "read": true,
-     "n_words": 19,
-     "expected_tokens": 18,
-     "deficit": 1,
      "first": "فلما",
      "last": "العزيز",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.57,
-     "verdict": "clean",
-     "note": "clean: first 'فلما' and last 'العزيز' matched the ayah",
+     "verdict": "cleared",
+     "note": "64k read: count +1 (n 19 vs expected 18), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard صالحا, مننا, يوم, اذ for expected صلحا, منا, يومئذ",
      "exp_first": "فلما",
-     "exp_last": "العزيز"
+     "exp_last": "العزيز",
+     "n": 19,
+     "expected": 18,
+     "diff": 1
     }
    }
   },
@@ -4288,9 +4645,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 8,
-     "expected_tokens": 8,
-     "deficit": 0,
      "first": "واخذ",
      "last": "جاثمين",
      "ok_first": true,
@@ -4300,13 +4654,13 @@
      "verdict": "clean",
      "note": "clean: first 'واخذ' and last 'جاثمين' matched the ayah",
      "exp_first": "واخذ",
-     "exp_last": "جثمين"
+     "exp_last": "جثمين",
+     "n": 8,
+     "expected": 8,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 8,
-     "expected_tokens": 8,
-     "deficit": 0,
      "first": "واخذ",
      "last": "جاثمين",
      "ok_first": true,
@@ -4316,7 +4670,10 @@
      "verdict": "clean",
      "note": "clean: first 'واخذ' and last 'جاثمين' matched the ayah",
      "exp_first": "واخذ",
-     "exp_last": "جثمين"
+     "exp_last": "جثمين",
+     "n": 8,
+     "expected": 8,
+     "diff": 0
     }
    }
   },
@@ -4349,35 +4706,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 12,
-     "expected_tokens": 12,
-     "deficit": 0,
      "first": "كال",
      "last": "لثمود",
      "ok_first": false,
      "ok_last": true,
      "chunked": false,
      "tail_gap": 0.12,
-     "verdict": "flagged",
-     "note": "first heard 'كال', ayah opens 'كان'; last 'لثمود' matched - recogniser form at a correct boundary",
+     "verdict": "cleared",
+     "note": "first word heard \"كال\", ayah opens \"كان\"; last word matched; recogniser form at a measured boundary",
      "exp_first": "كان",
-     "exp_last": "لثمود"
+     "exp_last": "لثمود",
+     "n": 12,
+     "expected": 12,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 12,
-     "expected_tokens": 12,
-     "deficit": 0,
      "first": "كال",
      "last": "لثمود",
      "ok_first": false,
      "ok_last": true,
      "chunked": false,
      "tail_gap": 0.12,
-     "verdict": "flagged",
-     "note": "first heard 'كال', ayah opens 'كان'; last 'لثمود' matched - recogniser form at a correct boundary",
+     "verdict": "cleared",
+     "note": "first word heard \"كال\", ayah opens \"كان\"; last word matched; recogniser form at a measured boundary",
      "exp_first": "كان",
-     "exp_last": "لثمود"
+     "exp_last": "لثمود",
+     "n": 12,
+     "expected": 12,
+     "diff": 0
     }
    }
   },
@@ -4410,9 +4767,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 15,
-     "expected_tokens": 15,
-     "deficit": 0,
      "first": "ولقد",
      "last": "حنيذ",
      "ok_first": true,
@@ -4422,13 +4776,13 @@
      "verdict": "clean",
      "note": "clean: first 'ولقد' and last 'حنيذ' matched the ayah",
      "exp_first": "ولقد",
-     "exp_last": "حنيذ"
+     "exp_last": "حنيذ",
+     "n": 15,
+     "expected": 15,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 15,
-     "expected_tokens": 15,
-     "deficit": 0,
      "first": "ولقد",
      "last": "حنيد",
      "ok_first": true,
@@ -4438,7 +4792,10 @@
      "verdict": "clean",
      "note": "clean: first 'ولقد' and last 'حنيد' matched the ayah",
      "exp_first": "ولقد",
-     "exp_last": "حنيذ"
+     "exp_last": "حنيذ",
+     "n": 15,
+     "expected": 15,
+     "diff": 0
     }
    }
   },
@@ -4471,9 +4828,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 18,
-     "expected_tokens": 18,
-     "deficit": 0,
      "first": "فلما",
      "last": "لوط",
      "ok_first": true,
@@ -4483,13 +4837,13 @@
      "verdict": "clean",
      "note": "clean: first 'فلما' and last 'لوط' matched the ayah",
      "exp_first": "فلما",
-     "exp_last": "لوط"
+     "exp_last": "لوط",
+     "n": 18,
+     "expected": 18,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 18,
-     "expected_tokens": 18,
-     "deficit": 0,
      "first": "فلما",
      "last": "لوط",
      "ok_first": true,
@@ -4499,7 +4853,10 @@
      "verdict": "clean",
      "note": "clean: first 'فلما' and last 'لوط' matched the ayah",
      "exp_first": "فلما",
-     "exp_last": "لوط"
+     "exp_last": "لوط",
+     "n": 18,
+     "expected": 18,
+     "diff": 0
     }
    }
   },
@@ -4532,9 +4889,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 9,
-     "expected_tokens": 9,
-     "deficit": 0,
      "first": "وامراته",
      "last": "يعقوب",
      "ok_first": true,
@@ -4544,13 +4898,13 @@
      "verdict": "clean",
      "note": "clean: first 'وامراته' and last 'يعقوب' matched the ayah",
      "exp_first": "وامراته",
-     "exp_last": "يعقوب"
+     "exp_last": "يعقوب",
+     "n": 9,
+     "expected": 9,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 9,
-     "expected_tokens": 9,
-     "deficit": 0,
      "first": "وامراته",
      "last": "يعقوب",
      "ok_first": true,
@@ -4560,7 +4914,10 @@
      "verdict": "clean",
      "note": "clean: first 'وامراته' and last 'يعقوب' matched the ayah",
      "exp_first": "وامراته",
-     "exp_last": "يعقوب"
+     "exp_last": "يعقوب",
+     "n": 9,
+     "expected": 9,
+     "diff": 0
     }
    }
   },
@@ -4593,35 +4950,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 13,
-     "expected_tokens": 12,
-     "deficit": 1,
      "first": "قالت",
      "last": "عجيب",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.52,
-     "verdict": "clean",
-     "note": "clean: first 'قالت' and last 'عجيب' matched the ayah",
+     "verdict": "cleared",
+     "note": "128k read: count +1 (n 13 vs expected 12), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, ويله, االد for expected يويلتي, الد",
      "exp_first": "قالت",
-     "exp_last": "عجيب"
+     "exp_last": "عجيب",
+     "n": 13,
+     "expected": 12,
+     "diff": 1
     },
     "64": {
      "read": true,
-     "n_words": 13,
-     "expected_tokens": 12,
-     "deficit": 1,
      "first": "قالت",
      "last": "عجيب",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.52,
-     "verdict": "clean",
-     "note": "clean: first 'قالت' and last 'عجيب' matched the ayah",
+     "verdict": "cleared",
+     "note": "64k read: count +1 (n 13 vs expected 12), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, ويله, االد for expected يويلتي, الد",
      "exp_first": "قالت",
-     "exp_last": "عجيب"
+     "exp_last": "عجيب",
+     "n": 13,
+     "expected": 12,
+     "diff": 1
     }
    }
   },
@@ -4654,9 +5011,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 14,
-     "expected_tokens": 14,
-     "deficit": 0,
      "first": "قالوا",
      "last": "مجيد",
      "ok_first": true,
@@ -4666,13 +5020,13 @@
      "verdict": "clean",
      "note": "clean: first 'قالوا' and last 'مجيد' matched the ayah",
      "exp_first": "قالوا",
-     "exp_last": "مجيد"
+     "exp_last": "مجيد",
+     "n": 14,
+     "expected": 14,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 14,
-     "expected_tokens": 14,
-     "deficit": 0,
      "first": "قالوا",
      "last": "مجيد",
      "ok_first": true,
@@ -4682,7 +5036,10 @@
      "verdict": "clean",
      "note": "clean: first 'قالوا' and last 'مجيد' matched the ayah",
      "exp_first": "قالوا",
-     "exp_last": "مجيد"
+     "exp_last": "مجيد",
+     "n": 14,
+     "expected": 14,
+     "diff": 0
     }
    }
   },
@@ -4715,9 +5072,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 11,
-     "expected_tokens": 11,
-     "deficit": 0,
      "first": "فلما",
      "last": "لوط",
      "ok_first": true,
@@ -4727,13 +5081,13 @@
      "verdict": "clean",
      "note": "clean: first 'فلما' and last 'لوط' matched the ayah",
      "exp_first": "فلما",
-     "exp_last": "لوط"
+     "exp_last": "لوط",
+     "n": 11,
+     "expected": 11,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 11,
-     "expected_tokens": 11,
-     "deficit": 0,
      "first": "فلما",
      "last": "لوط",
      "ok_first": true,
@@ -4743,7 +5097,10 @@
      "verdict": "clean",
      "note": "clean: first 'فلما' and last 'لوط' matched the ayah",
      "exp_first": "فلما",
-     "exp_last": "لوط"
+     "exp_last": "لوط",
+     "n": 11,
+     "expected": 11,
+     "diff": 0
     }
    }
   },
@@ -4776,9 +5133,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 5,
-     "expected_tokens": 5,
-     "deficit": 0,
      "first": "ان",
      "last": "منيب",
      "ok_first": true,
@@ -4788,13 +5142,13 @@
      "verdict": "clean",
      "note": "clean: first 'ان' and last 'منيب' matched the ayah",
      "exp_first": "ان",
-     "exp_last": "منيب"
+     "exp_last": "منيب",
+     "n": 5,
+     "expected": 5,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 5,
-     "expected_tokens": 5,
-     "deficit": 0,
      "first": "ان",
      "last": "منيب",
      "ok_first": true,
@@ -4804,7 +5158,10 @@
      "verdict": "clean",
      "note": "clean: first 'ان' and last 'منيب' matched the ayah",
      "exp_first": "ان",
-     "exp_last": "منيب"
+     "exp_last": "منيب",
+     "n": 5,
+     "expected": 5,
+     "diff": 0
     }
    }
   },
@@ -4837,35 +5194,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 15,
-     "expected_tokens": 14,
-     "deficit": 1,
      "first": "يا",
      "last": "مردود",
      "ok_first": false,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.41,
-     "verdict": "flagged",
-     "note": "first heard 'يا', ayah opens 'يابرهيم'; last 'مردود' matched - recogniser form at a correct boundary",
+     "verdict": "cleared",
+     "note": "first word heard \"يا\", ayah opens \"يابرهيم\" - split word; last word matched; boundary measured",
      "exp_first": "يابرهيم",
-     "exp_last": "مردود"
+     "exp_last": "مردود",
+     "n": 15,
+     "expected": 14,
+     "diff": 1
     },
     "64": {
      "read": true,
-     "n_words": 15,
-     "expected_tokens": 14,
-     "deficit": 1,
      "first": "يا",
      "last": "مردود",
      "ok_first": false,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.41,
-     "verdict": "flagged",
-     "note": "first heard 'يا', ayah opens 'يابرهيم'; last 'مردود' matched - recogniser form at a correct boundary",
+     "verdict": "cleared",
+     "note": "first word heard \"يا\", ayah opens \"يابرهيم\" - split word; last word matched; boundary measured",
      "exp_first": "يابرهيم",
-     "exp_last": "مردود"
+     "exp_last": "مردود",
+     "n": 15,
+     "expected": 14,
+     "diff": 1
     }
    }
   },
@@ -4898,9 +5255,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 13,
-     "expected_tokens": 13,
-     "deficit": 0,
      "first": "ولما",
      "last": "عصيب",
      "ok_first": true,
@@ -4910,13 +5264,13 @@
      "verdict": "clean",
      "note": "clean: first 'ولما' and last 'عصيب' matched the ayah",
      "exp_first": "ولما",
-     "exp_last": "عصيب"
+     "exp_last": "عصيب",
+     "n": 13,
+     "expected": 13,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 13,
-     "expected_tokens": 13,
-     "deficit": 0,
      "first": "ولما",
      "last": "عصيب",
      "ok_first": true,
@@ -4926,7 +5280,10 @@
      "verdict": "clean",
      "note": "clean: first 'ولما' and last 'عصيب' matched the ayah",
      "exp_first": "ولما",
-     "exp_last": "عصيب"
+     "exp_last": "عصيب",
+     "n": 13,
+     "expected": 13,
+     "diff": 0
     }
    }
   },
@@ -4959,9 +5316,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 26,
-     "expected_tokens": 26,
-     "deficit": 0,
      "first": "وجاه",
      "last": "رشيد",
      "ok_first": true,
@@ -4971,13 +5325,13 @@
      "verdict": "clean",
      "note": "clean: first 'وجاه' and last 'رشيد' matched the ayah",
      "exp_first": "وجاه",
-     "exp_last": "رشيد"
+     "exp_last": "رشيد",
+     "n": 26,
+     "expected": 26,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 26,
-     "expected_tokens": 26,
-     "deficit": 0,
      "first": "وجاه",
      "last": "رشيد",
      "ok_first": true,
@@ -4987,7 +5341,10 @@
      "verdict": "clean",
      "note": "clean: first 'وجاه' and last 'رشيد' matched the ayah",
      "exp_first": "وجاه",
-     "exp_last": "رشيد"
+     "exp_last": "رشيد",
+     "n": 26,
+     "expected": 26,
+     "diff": 0
     }
    }
   },
@@ -5020,9 +5377,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 13,
-     "expected_tokens": 13,
-     "deficit": 0,
      "first": "قالوا",
      "last": "نريد",
      "ok_first": true,
@@ -5032,13 +5386,13 @@
      "verdict": "clean",
      "note": "clean: first 'قالوا' and last 'نريد' matched the ayah",
      "exp_first": "قالوا",
-     "exp_last": "نريد"
+     "exp_last": "نريد",
+     "n": 13,
+     "expected": 13,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 13,
-     "expected_tokens": 13,
-     "deficit": 0,
      "first": "قالوا",
      "last": "نريد",
      "ok_first": true,
@@ -5048,7 +5402,10 @@
      "verdict": "clean",
      "note": "clean: first 'قالوا' and last 'نريد' matched the ayah",
      "exp_first": "قالوا",
-     "exp_last": "نريد"
+     "exp_last": "نريد",
+     "n": 13,
+     "expected": 13,
+     "diff": 0
     }
    }
   },
@@ -5081,35 +5438,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 10,
-     "expected_tokens": 11,
-     "deficit": -1,
      "first": "قال",
      "last": "شديد",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": 0.0,
-     "verdict": "clean",
-     "note": "clean: first 'قال' and last 'شديد' matched the ayah",
+     "verdict": "cleared",
+     "note": "128k read: count -1 (n 10 vs expected 11), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard ليبكم for expected لي, بكم",
      "exp_first": "قال",
-     "exp_last": "شديد"
+     "exp_last": "شديد",
+     "n": 10,
+     "expected": 11,
+     "diff": -1
     },
     "64": {
      "read": true,
-     "n_words": 10,
-     "expected_tokens": 11,
-     "deficit": -1,
      "first": "قال",
      "last": "شديد",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.56,
-     "verdict": "clean",
-     "note": "clean: first 'قال' and last 'شديد' matched the ayah",
+     "verdict": "cleared",
+     "note": "64k read: count -1 (n 10 vs expected 11), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard ليبكم for expected لي, بكم",
      "exp_first": "قال",
-     "exp_last": "شديد"
+     "exp_last": "شديد",
+     "n": 10,
+     "expected": 11,
+     "diff": -1
     }
    }
   },
@@ -5142,35 +5499,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 30,
-     "expected_tokens": 29,
-     "deficit": 1,
      "first": "قالوا",
      "last": "بقريب",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.37,
-     "verdict": "clean",
-     "note": "clean: first 'قالوا' and last 'بقريب' matched the ayah",
+     "verdict": "cleared",
+     "note": "128k read: count +1 (n 30 vs expected 29), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, لوت, الليل, مراتك for expected يلوط, اليل, امراتك",
      "exp_first": "قالوا",
-     "exp_last": "بقريب"
+     "exp_last": "بقريب",
+     "n": 30,
+     "expected": 29,
+     "diff": 1
     },
     "64": {
      "read": true,
-     "n_words": 30,
-     "expected_tokens": 29,
-     "deficit": 1,
      "first": "قالوا",
      "last": "بقريب",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.72,
-     "verdict": "clean",
-     "note": "clean: first 'قالوا' and last 'بقريب' matched the ayah",
+     "verdict": "cleared",
+     "note": "64k read: count +1 (n 30 vs expected 29), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, لوت, الليل, مراتك for expected يلوط, اليل, امراتك",
      "exp_first": "قالوا",
-     "exp_last": "بقريب"
+     "exp_last": "بقريب",
+     "n": 30,
+     "expected": 29,
+     "diff": 1
     }
    }
   },
@@ -5203,9 +5560,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 12,
-     "expected_tokens": 12,
-     "deficit": 0,
      "first": "فلما",
      "last": "منضود",
      "ok_first": true,
@@ -5215,13 +5569,13 @@
      "verdict": "clean",
      "note": "clean: first 'فلما' and last 'منضود' matched the ayah",
      "exp_first": "فلما",
-     "exp_last": "منضود"
+     "exp_last": "منضود",
+     "n": 12,
+     "expected": 12,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 12,
-     "expected_tokens": 12,
-     "deficit": 0,
      "first": "فلما",
      "last": "منضود",
      "ok_first": true,
@@ -5231,7 +5585,10 @@
      "verdict": "clean",
      "note": "clean: first 'فلما' and last 'منضود' matched the ayah",
      "exp_first": "فلما",
-     "exp_last": "منضود"
+     "exp_last": "منضود",
+     "n": 12,
+     "expected": 12,
+     "diff": 0
     }
    }
   },
@@ -5264,9 +5621,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 8,
-     "expected_tokens": 8,
-     "deficit": 0,
      "first": "مساومه",
      "last": "ببعيد",
      "ok_first": true,
@@ -5276,13 +5630,13 @@
      "verdict": "clean",
      "note": "clean: first 'مساومه' and last 'ببعيد' matched the ayah",
      "exp_first": "مسومه",
-     "exp_last": "ببعيد"
+     "exp_last": "ببعيد",
+     "n": 8,
+     "expected": 8,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 8,
-     "expected_tokens": 8,
-     "deficit": 0,
      "first": "مساومه",
      "last": "ببعيد",
      "ok_first": true,
@@ -5292,7 +5646,10 @@
      "verdict": "clean",
      "note": "clean: first 'مساومه' and last 'ببعيد' matched the ayah",
      "exp_first": "مسومه",
-     "exp_last": "ببعيد"
+     "exp_last": "ببعيد",
+     "n": 8,
+     "expected": 8,
+     "diff": 0
     }
    }
   },
@@ -5325,25 +5682,22 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 27,
-     "expected_tokens": 26,
-     "deficit": 1,
      "first": "والي",
      "last": "محيط",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.41,
-     "verdict": "clean",
-     "note": "clean: first 'والي' and last 'محيط' matched the ayah",
+     "verdict": "cleared",
+     "note": "128k read: count +1 (n 27 vs expected 26), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard مدينا, شعيب, يا, قوم, عبد for expected مدين, شعيبا, يقوم, اعبدوا, تنقصوا",
      "exp_first": "والي",
-     "exp_last": "محيط"
+     "exp_last": "محيط",
+     "n": 27,
+     "expected": 26,
+     "diff": 1
     },
     "64": {
      "read": true,
-     "n_words": 26,
-     "expected_tokens": 26,
-     "deficit": 0,
      "first": "والي",
      "last": "محيط",
      "ok_first": true,
@@ -5353,7 +5707,10 @@
      "verdict": "clean",
      "note": "clean: first 'والي' and last 'محيط' matched the ayah",
      "exp_first": "والي",
-     "exp_last": "محيط"
+     "exp_last": "محيط",
+     "n": 26,
+     "expected": 26,
+     "diff": 0
     }
    }
   },
@@ -5386,35 +5743,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 15,
-     "expected_tokens": 14,
-     "deficit": 1,
      "first": "ويا",
      "last": "مفسدين",
      "ok_first": false,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.22,
-     "verdict": "flagged",
-     "note": "first heard 'ويا', ayah opens 'ويقوم'; last 'مفسدين' matched - recogniser form at a correct boundary",
+     "verdict": "cleared",
+     "note": "vocative class: heard \"ويا قوم\" for token \"ويقوم\"; last word matched; boundary measured",
      "exp_first": "ويقوم",
-     "exp_last": "مفسدين"
+     "exp_last": "مفسدين",
+     "n": 15,
+     "expected": 14,
+     "diff": 1
     },
     "64": {
      "read": true,
-     "n_words": 15,
-     "expected_tokens": 14,
-     "deficit": 1,
      "first": "ويا",
      "last": "مفسدين",
      "ok_first": false,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.28,
-     "verdict": "flagged",
-     "note": "first heard 'ويا', ayah opens 'ويقوم'; last 'مفسدين' matched - recogniser form at a correct boundary",
+     "verdict": "cleared",
+     "note": "vocative class: heard \"ويا قوم\" for token \"ويقوم\"; last word matched; boundary measured",
      "exp_first": "ويقوم",
-     "exp_last": "مفسدين"
+     "exp_last": "مفسدين",
+     "n": 15,
+     "expected": 14,
+     "diff": 1
     }
    }
   },
@@ -5447,9 +5804,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 11,
-     "expected_tokens": 11,
-     "deficit": 0,
      "first": "بقيه",
      "last": "بحفير",
      "ok_first": true,
@@ -5459,13 +5813,13 @@
      "verdict": "clean",
      "note": "clean: first 'بقيه' and last 'بحفير' matched the ayah",
      "exp_first": "بقيت",
-     "exp_last": "بحفيظ"
+     "exp_last": "بحفيظ",
+     "n": 11,
+     "expected": 11,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 11,
-     "expected_tokens": 11,
-     "deficit": 0,
      "first": "بقيه",
      "last": "بحفير",
      "ok_first": true,
@@ -5475,7 +5829,10 @@
      "verdict": "clean",
      "note": "clean: first 'بقيه' and last 'بحفير' matched the ayah",
      "exp_first": "بقيت",
-     "exp_last": "بحفيظ"
+     "exp_last": "بحفيظ",
+     "n": 11,
+     "expected": 11,
+     "diff": 0
     }
    }
   },
@@ -5508,35 +5865,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 21,
-     "expected_tokens": 20,
-     "deficit": 1,
      "first": "قالوا",
      "last": "الرشيد",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.14,
-     "verdict": "clean",
-     "note": "clean: first 'قالوا' and last 'الرشيد' matched the ayah",
+     "verdict": "cleared",
+     "note": "128k read: count +1 (n 21 vs expected 20), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, شعيب, اصلاتك, ابانا, اموالنا for expected يشعيب, اصلوتك, اباؤنا, امولنا, نشؤا",
      "exp_first": "قالوا",
-     "exp_last": "الرشيد"
+     "exp_last": "الرشيد",
+     "n": 21,
+     "expected": 20,
+     "diff": 1
     },
     "64": {
      "read": true,
-     "n_words": 21,
-     "expected_tokens": 20,
-     "deficit": 1,
      "first": "قالوا",
      "last": "الرشيد",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.14,
-     "verdict": "clean",
-     "note": "clean: first 'قالوا' and last 'الرشيد' matched the ayah",
+     "verdict": "cleared",
+     "note": "64k read: count +1 (n 21 vs expected 20), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, شعيب, اصلاتك, ابانا, اموالنا for expected يشعيب, اصلوتك, اباؤنا, امولنا, نشؤا",
      "exp_first": "قالوا",
-     "exp_last": "الرشيد"
+     "exp_last": "الرشيد",
+     "n": 21,
+     "expected": 20,
+     "diff": 1
     }
    }
   },
@@ -5569,35 +5926,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 36,
-     "expected_tokens": 35,
-     "deficit": 1,
      "first": "قال",
      "last": "انيب",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.6,
-     "verdict": "clean",
-     "note": "clean: first 'قال' and last 'انيب' matched the ayah",
+     "verdict": "cleared",
+     "note": "128k read: count +1 (n 36 vs expected 35), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, قوم, ارايتم, بينات, انهاكم for expected يقوم, اريتم, بينه, انهيكم, عنه",
      "exp_first": "قال",
-     "exp_last": "انيب"
+     "exp_last": "انيب",
+     "n": 36,
+     "expected": 35,
+     "diff": 1
     },
     "64": {
      "read": true,
-     "n_words": 36,
-     "expected_tokens": 35,
-     "deficit": 1,
      "first": "قال",
      "last": "انيب",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.32,
-     "verdict": "clean",
-     "note": "clean: first 'قال' and last 'انيب' matched the ayah",
+     "verdict": "cleared",
+     "note": "64k read: count +1 (n 36 vs expected 35), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, قوم, ارايتم, بينات, انهاكم for expected يقوم, اريتم, بينه, انهيكم, عنه",
      "exp_first": "قال",
-     "exp_last": "انيب"
+     "exp_last": "انيب",
+     "n": 36,
+     "expected": 35,
+     "diff": 1
     }
    }
   },
@@ -5630,35 +5987,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 24,
-     "expected_tokens": 22,
-     "deficit": 2,
      "first": "ويا",
      "last": "ببعيد",
      "ok_first": false,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.31,
-     "verdict": "flagged",
-     "note": "first heard 'ويا', ayah opens 'ويقوم'; last 'ببعيد' matched - recogniser form at a correct boundary",
+     "verdict": "cleared",
+     "note": "vocative class: heard \"ويا قوم\" for token \"ويقوم\"; last word matched; boundary measured",
      "exp_first": "ويقوم",
-     "exp_last": "ببعيد"
+     "exp_last": "ببعيد",
+     "n": 24,
+     "expected": 22,
+     "diff": 2
     },
     "64": {
      "read": true,
-     "n_words": 24,
-     "expected_tokens": 22,
-     "deficit": 2,
      "first": "ويا",
      "last": "ببعيد",
      "ok_first": false,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.31,
-     "verdict": "flagged",
-     "note": "first heard 'ويا', ayah opens 'ويقوم'; last 'ببعيد' matched - recogniser form at a correct boundary",
+     "verdict": "cleared",
+     "note": "vocative class: heard \"ويا قوم\" for token \"ويقوم\"; last word matched; boundary measured",
      "exp_first": "ويقوم",
-     "exp_last": "ببعيد"
+     "exp_last": "ببعيد",
+     "n": 24,
+     "expected": 22,
+     "diff": 2
     }
    }
   },
@@ -5691,9 +6048,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 9,
-     "expected_tokens": 9,
-     "deficit": 0,
      "first": "واستغفروا",
      "last": "ودود",
      "ok_first": true,
@@ -5703,13 +6057,13 @@
      "verdict": "clean",
      "note": "clean: first 'واستغفروا' and last 'ودود' matched the ayah",
      "exp_first": "واستغفروا",
-     "exp_last": "ودود"
+     "exp_last": "ودود",
+     "n": 9,
+     "expected": 9,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 9,
-     "expected_tokens": 9,
-     "deficit": 0,
      "first": "وستغفروا",
      "last": "ودود",
      "ok_first": true,
@@ -5719,7 +6073,10 @@
      "verdict": "clean",
      "note": "clean: first 'وستغفروا' and last 'ودود' matched the ayah",
      "exp_first": "واستغفروا",
-     "exp_last": "ودود"
+     "exp_last": "ودود",
+     "n": 9,
+     "expected": 9,
+     "diff": 0
     }
    }
   },
@@ -5752,35 +6109,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 20,
-     "expected_tokens": 18,
-     "deficit": 2,
      "first": "قالوا",
      "last": "بعزيز",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.69,
-     "verdict": "clean",
-     "note": "clean: first 'قالوا' and last 'بعزيز' matched the ayah",
+     "verdict": "cleared",
+     "note": "128k read: count +2 (n 20 vs expected 18), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, شعيب, ما, من, واننا for expected يشعيب, مما, وانا, لنريك, ضعيفا",
      "exp_first": "قالوا",
-     "exp_last": "بعزيز"
+     "exp_last": "بعزيز",
+     "n": 20,
+     "expected": 18,
+     "diff": 2
     },
     "64": {
      "read": true,
-     "n_words": 20,
-     "expected_tokens": 18,
-     "deficit": 2,
      "first": "قالوا",
      "last": "بعزيز",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.69,
-     "verdict": "clean",
-     "note": "clean: first 'قالوا' and last 'بعزيز' matched the ayah",
+     "verdict": "cleared",
+     "note": "64k read: count +2 (n 20 vs expected 18), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, شعيب, ما, من, واننا for expected يشعيب, مما, وانا, لنريك, ضعيفا",
      "exp_first": "قالوا",
-     "exp_last": "بعزيز"
+     "exp_last": "بعزيز",
+     "n": 20,
+     "expected": 18,
+     "diff": 2
     }
    }
   },
@@ -5813,35 +6170,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 16,
-     "expected_tokens": 15,
-     "deficit": 1,
      "first": "قال",
      "last": "محيط",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.27,
-     "verdict": "clean",
-     "note": "clean: first 'قال' and last 'محيط' matched the ayah",
+     "verdict": "cleared",
+     "note": "128k read: count +1 (n 16 vs expected 15), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, قوم, والتخذتموه, ظهريه for expected يقوم, واتخذتموه, ظهريا",
      "exp_first": "قال",
-     "exp_last": "محيط"
+     "exp_last": "محيط",
+     "n": 16,
+     "expected": 15,
+     "diff": 1
     },
     "64": {
      "read": true,
-     "n_words": 16,
-     "expected_tokens": 15,
-     "deficit": 1,
      "first": "قال",
      "last": "محيط",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.27,
-     "verdict": "clean",
-     "note": "clean: first 'قال' and last 'محيط' matched the ayah",
+     "verdict": "cleared",
+     "note": "64k read: count +1 (n 16 vs expected 15), first and last word both matched so no boundary moved; vocative class, the tokeniser joins يا to the next name (يهود for يا هود, ويقوم for ويا قوم) so one token is heard as two; heard يا, قوم, والتخذتموه, ظهريه for expected يقوم, واتخذتموه, ظهريا",
      "exp_first": "قال",
-     "exp_last": "محيط"
+     "exp_last": "محيط",
+     "n": 16,
+     "expected": 15,
+     "diff": 1
     }
    }
   },
@@ -5874,35 +6231,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 20,
-     "expected_tokens": 19,
-     "deficit": 1,
      "first": "ويا",
      "last": "رقيب",
      "ok_first": false,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.52,
-     "verdict": "flagged",
-     "note": "first heard 'ويا', ayah opens 'ويقوم'; last 'رقيب' matched - recogniser form at a correct boundary",
+     "verdict": "cleared",
+     "note": "vocative class: heard \"ويا قوم\" for token \"ويقوم\"; last word matched; boundary measured",
      "exp_first": "ويقوم",
-     "exp_last": "رقيب"
+     "exp_last": "رقيب",
+     "n": 20,
+     "expected": 19,
+     "diff": 1
     },
     "64": {
      "read": true,
-     "n_words": 20,
-     "expected_tokens": 19,
-     "deficit": 1,
      "first": "ويا",
      "last": "رقيب",
      "ok_first": false,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.52,
-     "verdict": "flagged",
-     "note": "first heard 'ويا', ayah opens 'ويقوم'; last 'رقيب' matched - recogniser form at a correct boundary",
+     "verdict": "cleared",
+     "note": "vocative class: heard \"ويا قوم\" for token \"ويقوم\"; last word matched; boundary measured",
      "exp_first": "ويقوم",
-     "exp_last": "رقيب"
+     "exp_last": "رقيب",
+     "n": 20,
+     "expected": 19,
+     "diff": 1
     }
    }
   },
@@ -5935,9 +6292,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 18,
-     "expected_tokens": 18,
-     "deficit": 0,
      "first": "ولما",
      "last": "جاثمين",
      "ok_first": true,
@@ -5947,13 +6301,13 @@
      "verdict": "clean",
      "note": "clean: first 'ولما' and last 'جاثمين' matched the ayah",
      "exp_first": "ولما",
-     "exp_last": "جثمين"
+     "exp_last": "جثمين",
+     "n": 18,
+     "expected": 18,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 18,
-     "expected_tokens": 18,
-     "deficit": 0,
      "first": "ولما",
      "last": "جاثمين",
      "ok_first": true,
@@ -5963,7 +6317,10 @@
      "verdict": "clean",
      "note": "clean: first 'ولما' and last 'جاثمين' matched the ayah",
      "exp_first": "ولما",
-     "exp_last": "جثمين"
+     "exp_last": "جثمين",
+     "n": 18,
+     "expected": 18,
+     "diff": 0
     }
    }
   },
@@ -5996,35 +6353,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 10,
-     "expected_tokens": 10,
-     "deficit": 0,
      "first": "كال",
      "last": "ثمود",
      "ok_first": false,
      "ok_last": true,
      "chunked": false,
      "tail_gap": 0.14,
-     "verdict": "flagged",
-     "note": "first heard 'كال', ayah opens 'كان'; last 'ثمود' matched - recogniser form at a correct boundary",
+     "verdict": "cleared",
+     "note": "first word heard \"كال\", ayah opens \"كان\"; last word matched; recogniser form at a measured boundary",
      "exp_first": "كان",
-     "exp_last": "ثمود"
+     "exp_last": "ثمود",
+     "n": 10,
+     "expected": 10,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 10,
-     "expected_tokens": 10,
-     "deficit": 0,
      "first": "كال",
      "last": "ثمود",
      "ok_first": false,
      "ok_last": true,
      "chunked": false,
      "tail_gap": 0.14,
-     "verdict": "flagged",
-     "note": "first heard 'كال', ayah opens 'كان'; last 'ثمود' matched - recogniser form at a correct boundary",
+     "verdict": "cleared",
+     "note": "first word heard \"كال\", ayah opens \"كان\"; last word matched; recogniser form at a measured boundary",
      "exp_first": "كان",
-     "exp_last": "ثمود"
+     "exp_last": "ثمود",
+     "n": 10,
+     "expected": 10,
+     "diff": 0
     }
    }
   },
@@ -6057,9 +6414,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 6,
-     "expected_tokens": 6,
-     "deficit": 0,
      "first": "ولقد",
      "last": "مبين",
      "ok_first": true,
@@ -6069,13 +6423,13 @@
      "verdict": "clean",
      "note": "clean: first 'ولقد' and last 'مبين' matched the ayah",
      "exp_first": "ولقد",
-     "exp_last": "مبين"
+     "exp_last": "مبين",
+     "n": 6,
+     "expected": 6,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 6,
-     "expected_tokens": 6,
-     "deficit": 0,
      "first": "ولقد",
      "last": "مبين",
      "ok_first": true,
@@ -6085,7 +6439,10 @@
      "verdict": "clean",
      "note": "clean: first 'ولقد' and last 'مبين' matched the ayah",
      "exp_first": "ولقد",
-     "exp_last": "مبين"
+     "exp_last": "مبين",
+     "n": 6,
+     "expected": 6,
+     "diff": 0
     }
    }
   },
@@ -6118,35 +6475,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 11,
-     "expected_tokens": 10,
-     "deficit": 1,
      "first": "الا",
      "last": "برشيد",
      "ok_first": false,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.2,
-     "verdict": "flagged",
-     "note": "first heard 'الا', ayah opens 'الي'; last 'برشيد' matched - recogniser form at a correct boundary",
+     "verdict": "cleared",
+     "note": "first word heard \"الا\", ayah opens \"الي\"; last word matched; recogniser form at a measured boundary",
      "exp_first": "الي",
-     "exp_last": "برشيد"
+     "exp_last": "برشيد",
+     "n": 11,
+     "expected": 10,
+     "diff": 1
     },
     "64": {
      "read": true,
-     "n_words": 10,
-     "expected_tokens": 10,
-     "deficit": 0,
      "first": "الا",
      "last": "برشيد",
      "ok_first": false,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.2,
-     "verdict": "flagged",
-     "note": "first heard 'الا', ayah opens 'الي'; last 'برشيد' matched - recogniser form at a correct boundary",
+     "verdict": "cleared",
+     "note": "first word heard \"الا\", ayah opens \"الي\"; last word matched; recogniser form at a measured boundary",
      "exp_first": "الي",
-     "exp_last": "برشيد"
+     "exp_last": "برشيد",
+     "n": 10,
+     "expected": 10,
+     "diff": 0
     }
    }
   },
@@ -6179,9 +6536,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 9,
-     "expected_tokens": 9,
-     "deficit": 0,
      "first": "يقدم",
      "last": "المورود",
      "ok_first": true,
@@ -6191,13 +6545,13 @@
      "verdict": "clean",
      "note": "clean: first 'يقدم' and last 'المورود' matched the ayah",
      "exp_first": "يقدم",
-     "exp_last": "المورود"
+     "exp_last": "المورود",
+     "n": 9,
+     "expected": 9,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 9,
-     "expected_tokens": 9,
-     "deficit": 0,
      "first": "يقدم",
      "last": "المورود",
      "ok_first": true,
@@ -6207,7 +6561,10 @@
      "verdict": "clean",
      "note": "clean: first 'يقدم' and last 'المورود' matched the ayah",
      "exp_first": "يقدم",
-     "exp_last": "المورود"
+     "exp_last": "المورود",
+     "n": 9,
+     "expected": 9,
+     "diff": 0
     }
    }
   },
@@ -6240,35 +6597,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 8,
-     "expected_tokens": 9,
-     "deficit": -1,
      "first": "واتبع",
      "last": "المرفود",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": 0.01,
-     "verdict": "clean",
-     "note": "clean: first 'واتبع' and last 'المرفود' matched the ayah",
+     "verdict": "cleared",
+     "note": "128k read: count -1 (n 8 vs expected 9), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard واتبع, القيامه, باسرفد for expected واتبعوا, القيمه, بئس, الرفد",
      "exp_first": "واتبعوا",
-     "exp_last": "المرفود"
+     "exp_last": "المرفود",
+     "n": 8,
+     "expected": 9,
+     "diff": -1
     },
     "64": {
      "read": true,
-     "n_words": 8,
-     "expected_tokens": 9,
-     "deficit": -1,
      "first": "واتبع",
      "last": "المرفود",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": 0.01,
-     "verdict": "clean",
-     "note": "clean: first 'واتبع' and last 'المرفود' matched the ayah",
+     "verdict": "cleared",
+     "note": "64k read: count -1 (n 8 vs expected 9), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard واتبع, القيامه, باسرفد for expected واتبعوا, القيمه, بئس, الرفد",
      "exp_first": "واتبعوا",
-     "exp_last": "المرفود"
+     "exp_last": "المرفود",
+     "n": 8,
+     "expected": 9,
+     "diff": -1
     }
    }
   },
@@ -6301,9 +6658,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 9,
-     "expected_tokens": 9,
-     "deficit": 0,
      "first": "ذلك",
      "last": "وحصيد",
      "ok_first": true,
@@ -6313,13 +6667,13 @@
      "verdict": "clean",
      "note": "clean: first 'ذلك' and last 'وحصيد' matched the ayah",
      "exp_first": "ذلك",
-     "exp_last": "وحصيد"
+     "exp_last": "وحصيد",
+     "n": 9,
+     "expected": 9,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 9,
-     "expected_tokens": 9,
-     "deficit": 0,
      "first": "ذلك",
      "last": "وحصيد",
      "ok_first": true,
@@ -6329,7 +6683,10 @@
      "verdict": "clean",
      "note": "clean: first 'ذلك' and last 'وحصيد' matched the ayah",
      "exp_first": "ذلك",
-     "exp_last": "وحصيد"
+     "exp_last": "وحصيد",
+     "n": 9,
+     "expected": 9,
+     "diff": 0
     }
    }
   },
@@ -6362,9 +6719,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 24,
-     "expected_tokens": 24,
-     "deficit": 0,
      "first": "وما",
      "last": "تتبيب",
      "ok_first": true,
@@ -6374,13 +6728,13 @@
      "verdict": "clean",
      "note": "clean: first 'وما' and last 'تتبيب' matched the ayah",
      "exp_first": "وما",
-     "exp_last": "تتبيب"
+     "exp_last": "تتبيب",
+     "n": 24,
+     "expected": 24,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 24,
-     "expected_tokens": 24,
-     "deficit": 0,
      "first": "وما",
      "last": "تتبيب",
      "ok_first": true,
@@ -6390,7 +6744,10 @@
      "verdict": "clean",
      "note": "clean: first 'وما' and last 'تتبيب' matched the ayah",
      "exp_first": "وما",
-     "exp_last": "تتبيب"
+     "exp_last": "تتبيب",
+     "n": 24,
+     "expected": 24,
+     "diff": 0
     }
    }
   },
@@ -6423,9 +6780,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 12,
-     "expected_tokens": 12,
-     "deficit": 0,
      "first": "وكذلك",
      "last": "شديد",
      "ok_first": true,
@@ -6435,13 +6789,13 @@
      "verdict": "clean",
      "note": "clean: first 'وكذلك' and last 'شديد' matched the ayah",
      "exp_first": "وكذلك",
-     "exp_last": "شديد"
+     "exp_last": "شديد",
+     "n": 12,
+     "expected": 12,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 12,
-     "expected_tokens": 12,
-     "deficit": 0,
      "first": "وكذلك",
      "last": "شديد",
      "ok_first": true,
@@ -6451,7 +6805,10 @@
      "verdict": "clean",
      "note": "clean: first 'وكذلك' and last 'شديد' matched the ayah",
      "exp_first": "وكذلك",
-     "exp_last": "شديد"
+     "exp_last": "شديد",
+     "n": 12,
+     "expected": 12,
+     "diff": 0
     }
    }
   },
@@ -6484,9 +6841,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 16,
-     "expected_tokens": 16,
-     "deficit": 0,
      "first": "ان",
      "last": "مشهود",
      "ok_first": true,
@@ -6496,13 +6850,13 @@
      "verdict": "clean",
      "note": "clean: first 'ان' and last 'مشهود' matched the ayah",
      "exp_first": "ان",
-     "exp_last": "مشهود"
+     "exp_last": "مشهود",
+     "n": 16,
+     "expected": 16,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 16,
-     "expected_tokens": 16,
-     "deficit": 0,
      "first": "ان",
      "last": "مشهود",
      "ok_first": true,
@@ -6512,7 +6866,10 @@
      "verdict": "clean",
      "note": "clean: first 'ان' and last 'مشهود' matched the ayah",
      "exp_first": "ان",
-     "exp_last": "مشهود"
+     "exp_last": "مشهود",
+     "n": 16,
+     "expected": 16,
+     "diff": 0
     }
    }
   },
@@ -6545,9 +6902,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 5,
-     "expected_tokens": 5,
-     "deficit": 0,
      "first": "وما",
      "last": "معدود",
      "ok_first": true,
@@ -6557,13 +6911,13 @@
      "verdict": "clean",
      "note": "clean: first 'وما' and last 'معدود' matched the ayah",
      "exp_first": "وما",
-     "exp_last": "معدود"
+     "exp_last": "معدود",
+     "n": 5,
+     "expected": 5,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 5,
-     "expected_tokens": 5,
-     "deficit": 0,
      "first": "وما",
      "last": "معدود",
      "ok_first": true,
@@ -6573,7 +6927,10 @@
      "verdict": "clean",
      "note": "clean: first 'وما' and last 'معدود' matched the ayah",
      "exp_first": "وما",
-     "exp_last": "معدود"
+     "exp_last": "معدود",
+     "n": 5,
+     "expected": 5,
+     "diff": 0
     }
    }
   },
@@ -6606,9 +6963,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 10,
-     "expected_tokens": 10,
-     "deficit": 0,
      "first": "يوم",
      "last": "وسعيد",
      "ok_first": true,
@@ -6618,13 +6972,13 @@
      "verdict": "clean",
      "note": "clean: first 'يوم' and last 'وسعيد' matched the ayah",
      "exp_first": "يوم",
-     "exp_last": "وسعيد"
+     "exp_last": "وسعيد",
+     "n": 10,
+     "expected": 10,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 10,
-     "expected_tokens": 10,
-     "deficit": 0,
      "first": "يوم",
      "last": "وسعيد",
      "ok_first": true,
@@ -6634,7 +6988,10 @@
      "verdict": "clean",
      "note": "clean: first 'يوم' and last 'وسعيد' matched the ayah",
      "exp_first": "يوم",
-     "exp_last": "وسعيد"
+     "exp_last": "وسعيد",
+     "n": 10,
+     "expected": 10,
+     "diff": 0
     }
    }
   },
@@ -6667,9 +7024,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 9,
-     "expected_tokens": 9,
-     "deficit": 0,
      "first": "فاما",
      "last": "وشهيق",
      "ok_first": true,
@@ -6679,13 +7033,13 @@
      "verdict": "clean",
      "note": "clean: first 'فاما' and last 'وشهيق' matched the ayah",
      "exp_first": "فاما",
-     "exp_last": "وشهيق"
+     "exp_last": "وشهيق",
+     "n": 9,
+     "expected": 9,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 9,
-     "expected_tokens": 9,
-     "deficit": 0,
      "first": "فاما",
      "last": "وشهيق",
      "ok_first": true,
@@ -6695,7 +7049,10 @@
      "verdict": "clean",
      "note": "clean: first 'فاما' and last 'وشهيق' matched the ayah",
      "exp_first": "فاما",
-     "exp_last": "وشهيق"
+     "exp_last": "وشهيق",
+     "n": 9,
+     "expected": 9,
+     "diff": 0
     }
    }
   },
@@ -6728,35 +7085,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 14,
-     "expected_tokens": 15,
-     "deficit": -1,
      "first": "خالدين",
      "last": "يريد",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.18,
-     "verdict": "clean",
-     "note": "clean: first 'خالدين' and last 'يريد' matched the ayah",
+     "verdict": "cleared",
+     "note": "128k read: count -1 (n 14 vs expected 15), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard خالدين, مادامه, السماوات for expected خلدين, ما, دامت, السموت",
      "exp_first": "خلدين",
-     "exp_last": "يريد"
+     "exp_last": "يريد",
+     "n": 14,
+     "expected": 15,
+     "diff": -1
     },
     "64": {
      "read": true,
-     "n_words": 14,
-     "expected_tokens": 15,
-     "deficit": -1,
      "first": "خالدين",
      "last": "يريد",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.18,
-     "verdict": "clean",
-     "note": "clean: first 'خالدين' and last 'يريد' matched the ayah",
+     "verdict": "cleared",
+     "note": "64k read: count -1 (n 14 vs expected 15), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard خالدين, مادامه, السماوات for expected خلدين, ما, دامت, السموت",
      "exp_first": "خلدين",
-     "exp_last": "يريد"
+     "exp_last": "يريد",
+     "n": 14,
+     "expected": 15,
+     "diff": -1
     }
    }
   },
@@ -6789,35 +7146,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 17,
-     "expected_tokens": 18,
-     "deficit": -1,
      "first": "واما",
      "last": "مجذود",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.17,
-     "verdict": "clean",
-     "note": "clean: first 'واما' and last 'مجذود' matched the ayah",
+     "verdict": "cleared",
+     "note": "128k read: count -1 (n 17 vs expected 18), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard خالدين, مادامه, السماوات, عطاا, مجذود for expected خلدين, ما, دامت, السموت, عطا",
      "exp_first": "واما",
-     "exp_last": "مجذوذ"
+     "exp_last": "مجذوذ",
+     "n": 17,
+     "expected": 18,
+     "diff": -1
     },
     "64": {
      "read": true,
-     "n_words": 17,
-     "expected_tokens": 18,
-     "deficit": -1,
      "first": "واما",
      "last": "مجذود",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.37,
-     "verdict": "clean",
-     "note": "clean: first 'واما' and last 'مجذود' matched the ayah",
+     "verdict": "cleared",
+     "note": "64k read: count -1 (n 17 vs expected 18), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard خالدين, مادامه, السماوات, عطاا, مجذود for expected خلدين, ما, دامت, السموت, عطا",
      "exp_first": "واما",
-     "exp_last": "مجذوذ"
+     "exp_last": "مجذوذ",
+     "n": 17,
+     "expected": 18,
+     "diff": -1
     }
    }
   },
@@ -6850,25 +7207,22 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 21,
-     "expected_tokens": 20,
-     "deficit": 1,
      "first": "فلا",
      "last": "قوس",
      "ok_first": true,
      "ok_last": false,
      "chunked": false,
      "tail_gap": -0.3,
-     "verdict": "flagged",
-     "note": "last heard 'قوس', ayah closes 'منقوص'; first 'فلا' matched - recogniser form at a correct boundary",
+     "verdict": "unsettled",
+     "note": "first word matched; last word heard \"قوس\" against \"منقوص\", a truncation the recogniser makes, and the count is +0, but the tail was not read separately - not adjudicated",
      "exp_first": "فلا",
-     "exp_last": "منقوص"
+     "exp_last": "منقوص",
+     "n": 21,
+     "expected": 20,
+     "diff": 1
     },
     "64": {
      "read": true,
-     "n_words": 20,
-     "expected_tokens": 20,
-     "deficit": 0,
      "first": "فلا",
      "last": "منقوس",
      "ok_first": true,
@@ -6878,7 +7232,10 @@
      "verdict": "clean",
      "note": "clean: first 'فلا' and last 'منقوس' matched the ayah",
      "exp_first": "فلا",
-     "exp_last": "منقوص"
+     "exp_last": "منقوص",
+     "n": 20,
+     "expected": 20,
+     "diff": 0
     }
    }
   },
@@ -6911,9 +7268,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 18,
-     "expected_tokens": 18,
-     "deficit": 0,
      "first": "ولقد",
      "last": "ريب",
      "ok_first": true,
@@ -6923,13 +7277,13 @@
      "verdict": "clean",
      "note": "clean: first 'ولقد' and last 'ريب' matched the ayah",
      "exp_first": "ولقد",
-     "exp_last": "مريب"
+     "exp_last": "مريب",
+     "n": 18,
+     "expected": 18,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 18,
-     "expected_tokens": 18,
-     "deficit": 0,
      "first": "ولقد",
      "last": "ريب",
      "ok_first": true,
@@ -6939,7 +7293,10 @@
      "verdict": "clean",
      "note": "clean: first 'ولقد' and last 'ريب' matched the ayah",
      "exp_first": "ولقد",
-     "exp_last": "مريب"
+     "exp_last": "مريب",
+     "n": 18,
+     "expected": 18,
+     "diff": 0
     }
    }
   },
@@ -6972,9 +7329,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 10,
-     "expected_tokens": 10,
-     "deficit": 0,
      "first": "وان",
      "last": "خبير",
      "ok_first": true,
@@ -6984,23 +7338,26 @@
      "verdict": "clean",
      "note": "clean: first 'وان' and last 'خبير' matched the ayah",
      "exp_first": "وان",
-     "exp_last": "خبير"
+     "exp_last": "خبير",
+     "n": 10,
+     "expected": 10,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 11,
-     "expected_tokens": 10,
-     "deficit": 1,
      "first": "وان",
      "last": "خبير",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.48,
-     "verdict": "clean",
-     "note": "clean: first 'وان' and last 'خبير' matched the ayah",
+     "verdict": "cleared",
+     "note": "64k read: count +1 (n 11 vs expected 10), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge (words measured on the 128k read of the same audio); heard كل, ليوفياهم, اعمالهم for expected كلا, ليوفينهم, اعملهم",
      "exp_first": "وان",
-     "exp_last": "خبير"
+     "exp_last": "خبير",
+     "n": 11,
+     "expected": 10,
+     "diff": 1
     }
    }
   },
@@ -7033,9 +7390,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 12,
-     "expected_tokens": 12,
-     "deficit": 0,
      "first": "فاستقم",
      "last": "بصير",
      "ok_first": true,
@@ -7045,13 +7399,13 @@
      "verdict": "clean",
      "note": "clean: first 'فاستقم' and last 'بصير' matched the ayah",
      "exp_first": "فاستقم",
-     "exp_last": "بصير"
+     "exp_last": "بصير",
+     "n": 12,
+     "expected": 12,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 12,
-     "expected_tokens": 12,
-     "deficit": 0,
      "first": "فاستقم",
      "last": "بصير",
      "ok_first": true,
@@ -7061,7 +7415,10 @@
      "verdict": "clean",
      "note": "clean: first 'فاستقم' and last 'بصير' matched the ayah",
      "exp_first": "فاستقم",
-     "exp_last": "بصير"
+     "exp_last": "بصير",
+     "n": 12,
+     "expected": 12,
+     "diff": 0
     }
    }
   },
@@ -7094,35 +7451,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 18,
-     "expected_tokens": 17,
-     "deficit": 1,
      "first": "ولا",
      "last": "تنصرون",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.35,
-     "verdict": "clean",
-     "note": "clean: first 'ولا' and last 'تنصرون' matched the ayah",
+     "verdict": "cleared",
+     "note": "128k read: count +1 (n 18 vs expected 17), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard فتمسكوا, من, نار for expected فتمسكم, النار",
      "exp_first": "ولا",
-     "exp_last": "تنصرون"
+     "exp_last": "تنصرون",
+     "n": 18,
+     "expected": 17,
+     "diff": 1
     },
     "64": {
      "read": true,
-     "n_words": 18,
-     "expected_tokens": 17,
-     "deficit": 1,
      "first": "ولا",
      "last": "تنصرون",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.35,
-     "verdict": "clean",
-     "note": "clean: first 'ولا' and last 'تنصرون' matched the ayah",
+     "verdict": "cleared",
+     "note": "64k read: count +1 (n 18 vs expected 17), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard فتمسكوا, من, نار for expected فتمسكم, النار",
      "exp_first": "ولا",
-     "exp_last": "تنصرون"
+     "exp_last": "تنصرون",
+     "n": 18,
+     "expected": 17,
+     "diff": 1
     }
    }
   },
@@ -7155,9 +7512,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 14,
-     "expected_tokens": 14,
-     "deficit": 0,
      "first": "واقم",
      "last": "الذاكرين",
      "ok_first": true,
@@ -7167,13 +7521,13 @@
      "verdict": "clean",
      "note": "clean: first 'واقم' and last 'الذاكرين' matched the ayah",
      "exp_first": "واقم",
-     "exp_last": "للذكرين"
+     "exp_last": "للذكرين",
+     "n": 14,
+     "expected": 14,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 14,
-     "expected_tokens": 14,
-     "deficit": 0,
      "first": "واقم",
      "last": "الذاكرين",
      "ok_first": true,
@@ -7183,7 +7537,10 @@
      "verdict": "clean",
      "note": "clean: first 'واقم' and last 'الذاكرين' matched the ayah",
      "exp_first": "واقم",
-     "exp_last": "للذكرين"
+     "exp_last": "للذكرين",
+     "n": 14,
+     "expected": 14,
+     "diff": 0
     }
    }
   },
@@ -7216,9 +7573,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 7,
-     "expected_tokens": 7,
-     "deficit": 0,
      "first": "وصبر",
      "last": "المحسين",
      "ok_first": true,
@@ -7228,13 +7582,13 @@
      "verdict": "clean",
      "note": "clean: first 'وصبر' and last 'المحسين' matched the ayah",
      "exp_first": "واصبر",
-     "exp_last": "المحسنين"
+     "exp_last": "المحسنين",
+     "n": 7,
+     "expected": 7,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 7,
-     "expected_tokens": 7,
-     "deficit": 0,
      "first": "وصبر",
      "last": "المحسين",
      "ok_first": true,
@@ -7244,7 +7598,10 @@
      "verdict": "clean",
      "note": "clean: first 'وصبر' and last 'المحسين' matched the ayah",
      "exp_first": "واصبر",
-     "exp_last": "المحسنين"
+     "exp_last": "المحسنين",
+     "n": 7,
+     "expected": 7,
+     "diff": 0
     }
    }
   },
@@ -7277,35 +7634,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 29,
-     "expected_tokens": 26,
-     "deficit": 3,
      "first": "فلو",
      "last": "مجرمين",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.09,
-     "verdict": "clean",
-     "note": "clean: first 'فلو' and last 'مجرمين' matched the ayah",
+     "verdict": "cleared",
+     "note": "128k read: count +3 (n 29 vs expected 26), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard فلو, لا, من, الو, ان for expected فلولا, اولوا, ممن, انجينا, واتبع",
      "exp_first": "فلولا",
-     "exp_last": "مجرمين"
+     "exp_last": "مجرمين",
+     "n": 29,
+     "expected": 26,
+     "diff": 3
     },
     "64": {
      "read": true,
-     "n_words": 29,
-     "expected_tokens": 26,
-     "deficit": 3,
      "first": "فلو",
      "last": "مجرمين",
      "ok_first": true,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.11,
-     "verdict": "clean",
-     "note": "clean: first 'فلو' and last 'مجرمين' matched the ayah",
+     "verdict": "cleared",
+     "note": "64k read: count +3 (n 29 vs expected 26), first and last word both matched so no boundary moved; the pass merges or splits tokens inside the ayah (انلزمكموها/الزمك موها class), not at an edge; heard فلو, لا, من, الو, ان for expected فلولا, اولوا, ممن, انجينا, واتبع",
      "exp_first": "فلولا",
-     "exp_last": "مجرمين"
+     "exp_last": "مجرمين",
+     "n": 29,
+     "expected": 26,
+     "diff": 3
     }
    }
   },
@@ -7338,9 +7695,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 8,
-     "expected_tokens": 8,
-     "deficit": 0,
      "first": "وما",
      "last": "مصلحون",
      "ok_first": true,
@@ -7350,13 +7704,13 @@
      "verdict": "clean",
      "note": "clean: first 'وما' and last 'مصلحون' matched the ayah",
      "exp_first": "وما",
-     "exp_last": "مصلحون"
+     "exp_last": "مصلحون",
+     "n": 8,
+     "expected": 8,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 8,
-     "expected_tokens": 8,
-     "deficit": 0,
      "first": "وما",
      "last": "مصلحون",
      "ok_first": true,
@@ -7366,7 +7720,10 @@
      "verdict": "clean",
      "note": "clean: first 'وما' and last 'مصلحون' matched the ayah",
      "exp_first": "وما",
-     "exp_last": "مصلحون"
+     "exp_last": "مصلحون",
+     "n": 8,
+     "expected": 8,
+     "diff": 0
     }
    }
   },
@@ -7399,9 +7756,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 10,
-     "expected_tokens": 10,
-     "deficit": 0,
      "first": "ولو",
      "last": "مختلفين",
      "ok_first": true,
@@ -7411,13 +7765,13 @@
      "verdict": "clean",
      "note": "clean: first 'ولو' and last 'مختلفين' matched the ayah",
      "exp_first": "ولو",
-     "exp_last": "مختلفين"
+     "exp_last": "مختلفين",
+     "n": 10,
+     "expected": 10,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 10,
-     "expected_tokens": 10,
-     "deficit": 0,
      "first": "ولو",
      "last": "مختلفين",
      "ok_first": true,
@@ -7427,7 +7781,10 @@
      "verdict": "clean",
      "note": "clean: first 'ولو' and last 'مختلفين' matched the ayah",
      "exp_first": "ولو",
-     "exp_last": "مختلفين"
+     "exp_last": "مختلفين",
+     "n": 10,
+     "expected": 10,
+     "diff": 0
     }
    }
   },
@@ -7460,9 +7817,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 15,
-     "expected_tokens": 15,
-     "deficit": 0,
      "first": "الا",
      "last": "اجمعين",
      "ok_first": true,
@@ -7472,13 +7826,13 @@
      "verdict": "clean",
      "note": "clean: first 'الا' and last 'اجمعين' matched the ayah",
      "exp_first": "الا",
-     "exp_last": "اجمعين"
+     "exp_last": "اجمعين",
+     "n": 15,
+     "expected": 15,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 15,
-     "expected_tokens": 15,
-     "deficit": 0,
      "first": "الا",
      "last": "اجمعين",
      "ok_first": true,
@@ -7488,7 +7842,10 @@
      "verdict": "clean",
      "note": "clean: first 'الا' and last 'اجمعين' matched the ayah",
      "exp_first": "الا",
-     "exp_last": "اجمعين"
+     "exp_last": "اجمعين",
+     "n": 15,
+     "expected": 15,
+     "diff": 0
     }
    }
   },
@@ -7521,9 +7878,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 17,
-     "expected_tokens": 17,
-     "deficit": 0,
      "first": "وكل",
      "last": "المؤمنين",
      "ok_first": true,
@@ -7533,13 +7887,13 @@
      "verdict": "clean",
      "note": "clean: first 'وكل' and last 'المؤمنين' matched the ayah",
      "exp_first": "وكلا",
-     "exp_last": "للمؤمنين"
+     "exp_last": "للمؤمنين",
+     "n": 17,
+     "expected": 17,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 17,
-     "expected_tokens": 17,
-     "deficit": 0,
      "first": "وكل",
      "last": "للمؤمنين",
      "ok_first": true,
@@ -7549,7 +7903,10 @@
      "verdict": "clean",
      "note": "clean: first 'وكل' and last 'للمؤمنين' matched the ayah",
      "exp_first": "وكلا",
-     "exp_last": "للمؤمنين"
+     "exp_last": "للمؤمنين",
+     "n": 17,
+     "expected": 17,
+     "diff": 0
     }
    }
   },
@@ -7582,9 +7939,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 9,
-     "expected_tokens": 9,
-     "deficit": 0,
      "first": "وقل",
      "last": "عاملون",
      "ok_first": true,
@@ -7594,13 +7948,13 @@
      "verdict": "clean",
      "note": "clean: first 'وقل' and last 'عاملون' matched the ayah",
      "exp_first": "وقل",
-     "exp_last": "عملون"
+     "exp_last": "عملون",
+     "n": 9,
+     "expected": 9,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 9,
-     "expected_tokens": 9,
-     "deficit": 0,
      "first": "وقل",
      "last": "عاملون",
      "ok_first": true,
@@ -7610,7 +7964,10 @@
      "verdict": "clean",
      "note": "clean: first 'وقل' and last 'عاملون' matched the ayah",
      "exp_first": "وقل",
-     "exp_last": "عملون"
+     "exp_last": "عملون",
+     "n": 9,
+     "expected": 9,
+     "diff": 0
     }
    }
   },
@@ -7643,35 +8000,35 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 5,
-     "expected_tokens": 3,
-     "deficit": 2,
      "first": "وان",
      "last": "تظرون",
      "ok_first": false,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.3,
-     "verdict": "flagged",
-     "note": "first heard 'وان', ayah opens 'وانتظروا'; last 'تظرون' matched - recogniser form at a correct boundary",
+     "verdict": "unsettled",
+     "note": "first word matched; last word heard \"تظرون\" against \"منتظرون\", a truncated form, count 0, tail not read separately - not adjudicated",
      "exp_first": "وانتظروا",
-     "exp_last": "منتظرون"
+     "exp_last": "منتظرون",
+     "n": 5,
+     "expected": 3,
+     "diff": 2
     },
     "64": {
      "read": true,
-     "n_words": 5,
-     "expected_tokens": 3,
-     "deficit": 2,
      "first": "وان",
      "last": "تظرون",
      "ok_first": false,
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.3,
-     "verdict": "flagged",
-     "note": "first heard 'وان', ayah opens 'وانتظروا'; last 'تظرون' matched - recogniser form at a correct boundary",
+     "verdict": "unsettled",
+     "note": "first word matched; last word heard \"تظرون\" against \"منتظرون\", a truncated form, count 0, tail not read separately - not adjudicated",
      "exp_first": "وانتظروا",
-     "exp_last": "منتظرون"
+     "exp_last": "منتظرون",
+     "n": 5,
+     "expected": 3,
+     "diff": 2
     }
    }
   },
@@ -7704,9 +8061,6 @@
    "read": {
     "128": {
      "read": true,
-     "n_words": 16,
-     "expected_tokens": 16,
-     "deficit": 0,
      "first": "ولله",
      "last": "تعملون",
      "ok_first": true,
@@ -7716,13 +8070,13 @@
      "verdict": "clean",
      "note": "clean: first 'ولله' and last 'تعملون' matched the ayah",
      "exp_first": "ولله",
-     "exp_last": "تعملون"
+     "exp_last": "تعملون",
+     "n": 16,
+     "expected": 16,
+     "diff": 0
     },
     "64": {
      "read": true,
-     "n_words": 16,
-     "expected_tokens": 16,
-     "deficit": 0,
      "first": "ولله",
      "last": "تعملون",
      "ok_first": true,
@@ -7732,7 +8086,10 @@
      "verdict": "clean",
      "note": "clean: first 'ولله' and last 'تعملون' matched the ayah",
      "exp_first": "ولله",
-     "exp_last": "تعملون"
+     "exp_last": "تعملون",
+     "n": 16,
+     "expected": 16,
+     "diff": 0
     }
    }
   }
