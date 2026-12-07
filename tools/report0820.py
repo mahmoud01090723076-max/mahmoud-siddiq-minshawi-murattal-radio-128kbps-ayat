@@ -379,3 +379,38 @@ ch15 = spangate.chunked_rows(['work/spans_015.json'])
 print('   chunked rows after wF-014 and wF-015: %d and %d. Twenty stitched reads were re-read in a single'
       % (len(ch14), len(ch15)))
 print('   whole-file pass and none came back; a chunked row reappearing fails the gate (rule 40).')
+
+print()
+print('12. DO THE TWO REPOS DISAGREE? (tools/repo_equal.py, tools/resolve_repos.py)')
+import subprocess as _sp2
+_eq = _sp2.run(['python3', 'tools/repo_equal.py'], capture_output=True, text=True).stdout.strip().splitlines()
+print('   ' + (_eq[0] if _eq else 'no output'))
+_rs = _sp2.run(['python3', 'tools/resolve_repos.py'], capture_output=True, text=True).stdout.strip().splitlines()
+for _l in _rs[:6]:
+    print('   ' + _l)
+print('   Each clone holds one edition only: 6,053 files in the 128k tree at 128 kbps, 6,053 in the')
+print('   64k tree at 64 kbps. So every contradiction is a block for the edition that tree does not')
+print('   deliver, stamped with that tree own bitrate - structural, not substantive. Counted by block')
+print('   key: 295 on 128, 209 on 64, 0 with no edition key. Residue needing a person: 0.')
+print('   It still matters: a block for the other edition carries numbers no file in that clone could')
+print('   have produced, and must not be read as a measurement there.')
+print('   Audio fault that is real and separate: 113 files byte-identical between the trees, surah 012')
+print('   (69) and surah 013 (44), with bit_rate 128k in the 64k tree. Those are copies, not encodes.')
+
+print()
+print('13. MASTER LEDGER (part to master id from the tables; who holds the audio is not recorded here)')
+masters = {}
+for p_ in paths:
+    d = json.load(open(p_))
+    for r in d.get('files') or []:
+        if r.get('part') is not None and r.get('master'):
+            masters.setdefault(r['part'], set()).add(str(r['master']))
+print('   parts with a master id in the tables: %d of 68; parts with none: %s'
+      % (len(masters), sorted(set(e['part'] for e in pmap) - set(masters))))
+print('   masters recorded: %d distinct. No table records which box holds which master, so ownership'
+      % len({m for v in masters.values() for m in v}))
+print('   is unknown for every part here; the fingerprint check needs a box that has the audio.')
+print('   Two parts need a master before their sums mean anything: part 68 (243 rows, full coverage,')
+print('   1527.8 s delivered against a catalogue 1688, a 160.2 s gap) and part 45 (82 rows for 70 ayat,')
+print('   1988.6 s against 1786, 202.6 s over). The other 34 complete parts sit at 15.0-27.6 s, which')
+print('   is the preamble-plus-closing shape.')
