@@ -229,3 +229,15 @@ passed the rule. One rule, one implementation, and the aggregator calls it rathe
 The spot files hold the transcript and the table's own verdict, nothing else. Every number above comes
 from spotagg.py recomputing both ladders from those transcripts on each run, so the regrade is
 reproducible from the transcripts alone and depends on no stored grade field.
+
+## Rule 152 has one implementation per tree, and this is where it lives here
+The form set and the vowel list are in work/tools/muqattaat.py on this branch, and rederive.py imports
+them rather than keeping its own copy. The choice, since w13 asked for one: the Mansour tree is not
+mounted beside this one, so rederive.py cannot import edgeclass.muqattaat_form. The constants are
+identical - 14 forms including عسق, which w13's first copy was missing because عسق opens 042002 and a
+derivation from "the first word of the opening ayah" only ever sees حم - and if the two trees are ever
+co-mounted, rederive.py should import edgeclass and this file should be deleted rather than kept in step.
+
+The four cases check out on this tree's own text: المر passes, ألا returns None, عسق passes, and a heard
+الا against an expected المر comes out below every rung, so the near miss stays open instead of being
+explained away.

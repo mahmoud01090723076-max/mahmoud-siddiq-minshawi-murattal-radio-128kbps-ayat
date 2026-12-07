@@ -3,9 +3,10 @@
 import json, os, subprocess, sys, difflib
 sys.path.insert(0, '/tmp/r64/tools')
 import asrblock
+import cut_surah as CS
 sys.path.insert(0, '/tmp/vo')
 from ladder import rung
-from rederive import best_run, toks, fold
+from rederive import best_run, toks, fold, muqatta_form, letters
 
 INSTR = ("vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small int8, VAD OFF "
          "(vad_filter=False), language ar, cpu_threads 2; n is len() of the normalised token list; "
@@ -14,6 +15,15 @@ INSTR = ("vadoff.py whole-file ASR of the DELIVERED mp3, faster-whisper small in
 def N(x):
     if isinstance(x, str): x = [x]
     return asrblock.norm(' '.join(x or []))
+
+def raw_word(rec, end):
+    """The raw reference word, before normalisation, because the vowel test has to see the marks."""
+    try:
+        ay, su = int(rec['ayah']), str(int(rec['surah']))
+        txt = CS.BASMALA if ay == 0 else CS.TEXT[su][ay - 1]
+        return txt[0] if end == 'first' else txt[-1]
+    except Exception:
+        return None
 
 def grade(rec, end):
     """The ladder applied to a joined run of heard tokens against the one reference word.
@@ -25,15 +35,17 @@ def grade(rec, end):
     t = toks(rec.get('heard_text') or '')
     exp = rec['expected_%s' % end][0] if rec['expected_%s' % end] else ''
     if not t or not exp:
-        return None, 'no-heard', None
-    r, name, cand = best_run(t, exp, 'start' if end == 'first' else 'end')
-    return r, name, cand
+        return None, 'no-heard', None, None
+    raw = raw_word(rec, end)
+    form = muqatta_form(raw) if raw else None
+    r, name, cand = best_run(t, exp, 'start' if end == 'first' else 'end', allow_letters=bool(form))
+    return r, name, cand, form
 
 TAILWIN = {}
 
 def block(rec, hw=None, tw=None):
-    rf, gf, cf = grade(rec, 'first')
-    rl, gl, cl = grade(rec, 'last')
+    rf, gf, cf, formf = grade(rec, 'first')
+    rl, gl, cl, forml = grade(rec, 'last')
     pass_both = bool(rf) and bool(rl)
     n, exp = rec['n'], rec['expected_tokens']
     diff = n - exp
@@ -111,6 +123,15 @@ def block(rec, hw=None, tw=None):
             'tail_gap': round(rec['duration'] - rec['transcript_end'], 2), 'verdict': verdict, 'note': note,
             'instrument': INSTR, 'transcript': 'whole-file', 'edge_pass': pass_both,
             'edge_grade': {'first': gf, 'last': gl}}
+    if 'letter-names' in (gf, gl):
+        form = formf or forml or ''
+        out['passes_on'] = 'rule 152 (letter-names), two-condition form'
+        out['rule152'] = {'form': form, 'raw': raw_word(rec, 'first') or raw_word(rec, 'last'),
+                          'vowel_test': 'no fatha, damma, kasra, shadda or tanwin in the reference word'}
+        out['note'] = ((note or '') + ' This pass rests on rule 152 in its two-condition form: the reference '
+                       'word is the muqatta\'at form %s and carries no vowel mark, so its letter names are that '
+                       'word. It is kept out of the plain clean total so it is never read as a rung of the '
+                       'ordinary ladder.' % form)
     if tw:
         out['tail_window'] = {'window_s': tw.get('window_s'), 'window_len': tw.get('window_len'),
                               'text': tw.get('text'), 'rung': tw.get('rung'),

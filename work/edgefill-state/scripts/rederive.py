@@ -21,22 +21,10 @@ RUN = 4
 LETTER_NAME = {'ا': 'الف', 'ح': 'حا', 'ر': 'را', 'س': 'سين', 'ص': 'صاد', 'ط': 'طا', 'ع': 'عين',
                'ق': 'قاف', 'ك': 'كاف', 'ل': 'لام', 'م': 'ميم', 'ن': 'نون', 'ه': 'ها', 'ي': 'يا'}
 
-# The two-condition form of rule 152 (S2's correction, Mansour tree). A letter-set test alone clears
-# أَلَّا, because stripping it leaves الا and every letter of it is a muqatta'at letter - the pass count
-# moved without the audio moving, which is the tell. So a word qualifies only if its stripped letters are
-# one of the muqatta'at forms AND it carries no vowel mark: a muqatta'at is written with madda, sukun or a
-# dagger alef and never with fatha, damma, kasra, shadda or tanwin.
-MUQATTA_FORMS = {'الم', 'المص', 'المر', 'الر', 'كهيعص', 'طه', 'طسم', 'طس', 'يس', 'ص', 'حم', 'عسق', 'ق', 'ن'}
-VOWEL_MARKS = set('\u064b\u064c\u064d\u064e\u064f\u0650\u0651')
-
-def muqatta_form(raw):
-    """The muqatta'at form the raw reference word matches, or None. Both conditions or nothing."""
-    if not raw:
-        return None
-    if any(c in VOWEL_MARKS for c in raw):
-        return None
-    stripped = ''.join(c for c in raw if not ('\u064b' <= c <= '\u065f' or c in '\u0670\u0640'))
-    return stripped if stripped in MUQATTA_FORMS else None
+# Rule 152's two-condition form lives in work/tools/muqattaat.py, one file both this tree and any other
+# read, because a decision implemented in two places disagrees (the aggregate proved it this morning).
+sys.path.insert(0, '/tmp/r64/work/tools')
+from muqattaat import MUQATTA_FORMS, VOWEL_MARKS, form as muqatta_form
 
 def letters(exp):
     """The letter names of a muqatta'at word, joined; None if the word is not one."""
