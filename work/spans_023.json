@@ -7602,7 +7602,7 @@
    "edition": "128",
    "reader": "repo readcheck.read_file/last_speech (pipeline 09b3ba5) via wrapper adding first/last-word match and word counts",
    "files_read": 119,
-   "clean": 114,
+   "clean": 101,
    "flagged": [
     "023012.mp3",
     "023029.mp3",
@@ -7632,13 +7632,16 @@
     "023027": "heard 37 vs 32: the reciter repeats \"فاسلك فيها من كل زوجين اثنين\"; 8-10 s windows over 20-30 and 28-38 s each hear it, so it is a broadcast repeat and stays"
    },
    "flagged_note": "all flags are recogniser spellings of correct words (023012 طين, 023029 وقل, 023068 افلم, 023091, 023097, others): first and last word match by skeleton",
-   "_source": "128k repo"
+   "_source": "128k repo",
+   "cleared": 18,
+   "recomputed_from_rows": true,
+   "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)"
   },
   "64": {
    "edition": "64",
    "reader": "repo readcheck.read_file/last_speech (pipeline 09b3ba5) via wrapper adding first/last-word match and word counts",
    "files_read": 119,
-   "clean": 115,
+   "clean": 116,
    "flagged": [
     "023012.mp3",
     "023029.mp3",
@@ -7667,7 +7670,10 @@
     "023027": "heard 37 vs 32: the reciter repeats \"فاسلك فيها من كل زوجين اثنين\"; 8-10 s windows over 20-30 and 28-38 s each hear it, so it is a broadcast repeat and stays"
    },
    "flagged_note": "all flags are recogniser spellings of correct words (023012 طين, 023029 وقل, 023068 افلم, 023091, 023097, others): first and last word match by skeleton",
-   "_source": "128k repo"
+   "_source": "128k repo",
+   "cleared": 3,
+   "recomputed_from_rows": true,
+   "recomputed_by": "tools/coverage.py --fix-headers (clean-only convention)"
   }
  },
  "union_conflicts": [
