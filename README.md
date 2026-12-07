@@ -464,10 +464,12 @@ The masters are 48000 Hz from misrquran.gov.eg.
 78. A heard token that occurs nowhere in the normalised reference is a mishearing by
     construction. tools/nonword.py carries the reference (tools/text_tokens.json, sha256
     051867f1...) and prints both vocabularies on every run: 14,568 distinct raw, which is wB's
-    number, and 14,543 after normalisation. The 25-token difference is exactly 25 hamza-seat
-    pairs - a waw or ya carrying a hamza in the reference written as a bare letter - and nothing
-    else collapses: no ta-marbuta, alif-variant or diacritic pair is among them. Normalising is
-    required, because such a spelling is a seat and not a mishearing, and --groups lists all 25 so
+    number, and 14,543 after normalisation. The NET difference is 25, and quoting that as "the
+    vocabulary differs by 25 words" was wrong: 885 distinct tokens carry a hamza seat, 455 of them
+    exist only in the raw set (اؤتمن, اباؤكم, البارئ) and 430 only in the normalised set (اوتمن,
+    اباوكم, الباري), which nets to 25. Every one of the 885 carries ؤ or ئ. So the test does not
+    rest on which vocabulary is used - the four heard tokens that failed it (بجنات, والان, تلت,
+    نلت) are absent from BOTH sets and are non-words under either. --groups lists the seat pairs so
     a verdict that turned on one can be re-checked. The tool self-tests against an invented word
     and a word every surah contains, and refuses to run if either is wrong.
 
@@ -475,15 +477,17 @@ The masters are 48000 Hz from misrquran.gov.eg.
     implied words per second exceeds the fastest exact read in the same surah; otherwise a file
     that could hold the words says nothing about whether it does. Measured over the whole tree on
     both row shapes: 8,374 cleared row-editions have a computable margin (file duration minus the
-    seconds the heard words need at that surah's median rate). 215 of them rest on a duration
-    argument inside a five-second band with no repeat proof cited. They are not re-adjudicated;
-    they are listed as resting on a screen. The unit is the row-edition, each file once per
-    edition, so a count of files will be about half these figures and both are correct.
+    seconds the heard words need at that surah's median rate). 264 of them cite duration in their
+    note and 219 of those sit inside a five-second band with no repeat proof cited. They are not
+    re-adjudicated; they are listed as resting on a screen. tools/report0820.py section 21
+    recomputes these from the tree it sits in, so the figure moves as rows land: quote it with the
+    commit at the top of that report. The unit is the row-edition, each file once per edition, so
+    a count of files will be about half these figures and both are correct.
     Rates for the three surahs where the test was applied and stated in the notes: 014 0.838
     words per second (014038), 015 0.823 (015032), 016 0.848 (016073).
 80. A negative margin is not a fault. It means the heard count needs more seconds than the file
     has, which is what a reader that over-hears produces: the transcript carries a repeated run
-    the audio cannot contain. 4,440 cleared row-editions sit there, and 3,551 sit between zero and
+    the audio cannot contain. 4,421 cleared row-editions sit there, and 3,569 sit between zero and
     five seconds, where the arithmetic neither refutes nor supports. Read a negative margin as
     "the reader over-heard and the row was cleared on other evidence", never as "the audio is
     short" - a file whose span matches its plan cannot be short.
@@ -506,10 +510,43 @@ The masters are 48000 Hz from misrquran.gov.eg.
     or stands. Against canonical ayah counts the 68 ranges need 6,236 ayah rows and the tree holds
     5,944: 292 absent, in five parts - 5 (39 rows, 002246-002284), 6 (2, 002285-002286), 51 (100,
     037083-037182), 58 (55, 047031-049018), 61 (96, 056001-056096). 31 of 68 parts are closed.
-    Parts 5 and 6 are surah 2's tail, 41 ayat uncut, owner being confirmed - not unassigned.
+    Parts 5 and 6 are surah 2's tail and they are not unassigned: part 5's 39 rows
+    (002246-002284) are already cut from master 11483159 (part005.mp3, 1716.70 s against a 1717
+    catalogue, 39 files per edition on disk) and are waiting for verdicts, not for a cutter; part
+    6's 2 rows (002285-002286) sit in the first 112.12 s of master 12022668, before the first
+    delivered file 003000, and are queued behind part 5. So the tree holds 5,944 rows, 39 more are
+    cut and unread, and 2 are not yet cut. When the part-5 read lands, surah 2 goes from 245 to
+    284 of its 286 ayat.
     A part that closes on the files it delivered is the same fault as a check that narrows its
     own input; the account comes from tools/map.json against tools/ayah_counts.json.
 84. A cleared rate is a property of the surah's text, not of the build's quality. 013 clears 34 of
     88 row-editions (38.6 percent) against 050's 17.4 percent, because 013 opens on muqatta'at
     heard as letter names and carries fused spaces, split words and near-miss consonants. Quote a
     rate with its surah named, or do not quote it.
+
+85. Two editions are two encodes, not two witnesses. wA compared windowed counts across the
+    editions on 20 rows and they disagree in every row - 002246 62 against 55, 002249 78 against
+    65, 002253 59 against 50, 002282 139 against 138, totals 948 against 829. Same span, same
+    words, same runtime, same model hash; the bitrate differs and the count follows it. So "both
+    editions agree" is not corroboration and must stop being quoted as if it were: agreement
+    convicts nothing, and here disagreement is the normal state. The 64k side also produced the
+    first NEGATIVE windowed excess (-2) in the set, so "a windowed count is biased high" is a
+    statement about 128k and not about both.
+86. A part-final tail is a tool path, not a reciter habit. The closing-formula path took the
+    midpoint of the gap between block boundaries instead of the measured quiet run between the
+    last speech and the closing block's first speech, so seven of eight part-final rows end
+    0.375-0.480 s before the rule's midpoint - 012111 -0.395, 035045 -0.465, 052049 -0.440,
+    064018 -0.435, 068052 -0.380, 078040 -0.480, 014012 -0.375 - while 088026 is centred and
+    114006 differs in kind because 114:6 keeps صدق الله العظيم and has no drop to take. It is
+    trailing silence only: no content effect, every file ends after its own last word and the next
+    part's file opens on its own first word. Surah-final files are not affected - 108 of them have
+    a median tail gap of 0.74 s against a 0.775 s control on 120 non-final files, and 16 of 18
+    checked against the master sit within 0.085 s of the quiet run's midpoint. The 22 files are
+    NOT re-cut while the tail path is wrong, because the next cut would reproduce it.
+87. A master fetched tonight is checked against its catalogue duration before anything is
+    measured from it. ffmpeg -c copy returns 0 on a truncated HLS transfer, so a short fetch
+    produces plausible measurements of the wrong audio - part 7 came back at 1399.0 s that way.
+    Two fetches from tonight are suspect on exactly this test: part 22's ref 12169445 measures
+    1724.0 s while 009129's row puts that part's end at 1825.325 s, and part 62's ref 11483228
+    measures 1614.0 s while spans_059's own note says 1823.928 s. A short fetch and a wrong table
+    are different sentences; until the catalogue is compared, neither is established.
