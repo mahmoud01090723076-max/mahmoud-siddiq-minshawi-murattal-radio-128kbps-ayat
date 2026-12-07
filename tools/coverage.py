@@ -745,7 +745,7 @@ def _diff_paths(a, b, path='', out=None):
     return out
 
 
-def edition_parity(repo, other):
+def edition_parity(repo, other, _out=None):
     """The two editions are two repositories with two histories, so no sha can ever match and the
     same-commit rule can never be satisfied - which is why 45 work files diverged and no line said so.
     Parity is about content: every work file must agree, apart from the files and fields that are
@@ -787,10 +787,54 @@ def edition_parity(repo, other):
             print('   %-26s %4d differing path(s), first: %s' % (f, len(paths), ', '.join(paths[:3])))
         if len(diffs) > 12:
             print('   ... and %d more' % (len(diffs) - 12))
+    if _out is not None:
+        _out.append((one_side, diffs))
     if one_side or diffs:
         return 11
     print('GATE ok both editions carry the same work tree (%d file(s) compared)' % (len(mine) - len(per_edition)))
     return 0
+
+
+
+def exit11_selftest():
+    """A gate's own record must not be compared between clones, and a real divergence must still be caught.
+
+    The exit 20 population is written by the gate itself. While it lived in work/ the first clone to gate
+    rewrote it and the second clone then failed exit 11 on the first clone's output, which is the gate failing
+    on itself. Moving it to build/gate/ fixes that only if the parity comparison stays honest about work
+    files, so both halves are asserted here.
+    """
+    import tempfile
+    import contextlib
+    import io as _io
+    bad = []
+    with tempfile.TemporaryDirectory() as A, tempfile.TemporaryDirectory() as B:
+        for d in (A, B):
+            os.makedirs(os.path.join(d, 'work'))
+            os.makedirs(os.path.join(d, 'build', 'gate'))
+        json.dump({'files': []}, open(os.path.join(A, 'work', 'spans_001.json'), 'w'))
+        json.dump({'files': []}, open(os.path.join(B, 'work', 'spans_001.json'), 'w'))
+        json.dump({'units': [1, 2]}, open(os.path.join(A, 'build', 'gate', 'exit20_population.json'), 'w'))
+        json.dump({'units': [1, 2, 3]}, open(os.path.join(B, 'build', 'gate', 'exit20_population.json'), 'w'))
+        out = []
+        with contextlib.redirect_stdout(_io.StringIO()):
+            edition_parity(A, B, out)
+        one_side, diffs = out[-1]
+        if one_side or diffs:
+            bad.append('a gate record under build/gate that differs between the editions was reported as a '
+                       'divergence: %s %s' % (one_side, diffs))
+        json.dump({'files': [{'file': 'x.mp3'}]}, open(os.path.join(B, 'work', 'spans_001.json'), 'w'))
+        out2 = []
+        with contextlib.redirect_stdout(_io.StringIO()):
+            edition_parity(A, B, out2)
+        one_side2, diffs2 = out2[-1]
+        if not diffs2:
+            bad.append('a changed work file was not reported, so the fix made the gate blind to a real '
+                       'divergence')
+    if bad:
+        return False, '%d of 2 case(s) wrong: %s' % (len(bad), '; '.join(bad))
+    return True, ('2 of 2 cases matched: a gate record under build/gate differing between the editions is not a '
+                  'divergence, and a changed work file is still reported naming the path')
 
 
 def gate(repo):
@@ -1005,6 +1049,10 @@ def gate(repo):
 
     _two_editions = bool(_others) and _origin(repo) != _origin(_others[0])
     if _two_editions:
+        _st11_ok, _st11_msg = exit11_selftest()
+        print('GATE %s exit 11 self-test: %s' % ('ok' if _st11_ok else 'FAIL', _st11_msg))
+        if not _st11_ok:
+            rc = rc or 11
         rc = edition_parity(repo, _others[0]) or rc
     elif _others and _h_other and _h1 != _h_other:
         print('GATE clones at different positions, byte-identity could not be checked: this repo %s, %s %s. '
@@ -2084,8 +2132,10 @@ def gate(repo):
             for _i, _r in enumerate(_open):
                 _out.append('  ' + json.dumps(_r, ensure_ascii=False) + (',' if _i < len(_open) - 1 else ''))
             _out += [' ]', '}']
-            open(os.path.join(repo, 'work', 'exit20_population.json'), 'w').write('\n'.join(_out) + '\n')
-            print('GATE exit 20 population written: work/exit20_population.json (%d unit(s), %d pair note(s), '
+            _p20 = os.path.join(repo, 'build', 'gate')
+            os.makedirs(_p20, exist_ok=True)
+            open(os.path.join(_p20, 'exit20_population.json'), 'w').write('\n'.join(_out) + '\n')
+            print('GATE exit 20 population written: build/gate/exit20_population.json (%d unit(s), %d pair note(s), '
                   '%d open, diffable row by row)' % (len(_units), len(_notes), len(_open)))
         except Exception as _e:
             print('GATE exit 20 population NOT written: %s' % _e)
