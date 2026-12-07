@@ -41,8 +41,8 @@ Boundary rules, from three real cut defects in one night (033:53|54 early, 063:4
   applied: 014 0.838 words/s (014038), 015 0.823 (015032), 016 0.848 (016073).
   INSTRUMENT IDENTITY. A read record must carry the reader's faster_whisper version, its
   ctranslate2 version, the model.bin sha256 and its intra_threads, as fields or inside the
-  instrument string - intra_threads because it is the one setting shown to change the answer
-  between boxes. cut_part also writes catalogue_s, master_measured_s, master_probed_s and
+  instrument string - intra_threads (or cpu_threads) because it is the one setting shown to change
+  the answer between boxes, and the fleet pin is 4 with the CPU model beside it. cut_part also writes catalogue_s, master_measured_s, master_probed_s and
   master_tolerance_s into every table it cuts: the evidence that the master was whole.
   A comparison between two records whose three values differ is refused (--compare, exit 13),
   because two installs are two instruments: ctranslate2 4.9.x changed the int8 CPU path, so the
@@ -945,7 +945,9 @@ _V_CT = re.compile(r'ctranslate2\s*[:=]?\s*([0-9][0-9A-Za-z.+-]*)', re.I)
 _V_SHA = re.compile(r'sha256\s*[:=]?\s*([0-9a-f]{64})', re.I)
 
 
-_V_THREADS = re.compile(r'intra[_ ]threads\s*[:=]?\s*(\d+)', re.I)
+_V_THREADS = re.compile(r'(?:intra|cpu)[_ ]threads\s*[:=]?\s*(\d+)', re.I)
+FLEET_THREADS = 4   # a 1-core container resolves to about four workers; 4 is a no-op on the counts
+                    # that exist and removes the cross-box variance
 MASTER_KEYS = ('catalogue_s', 'master_measured_s', 'master_probed_s', 'master_tolerance_s')
 
 
@@ -964,8 +966,9 @@ def _version_triple(blk):
             return str(v)
         m = rx.search(text)
         return m.group(1) if m else None
+    threads = blk.get('intra_threads') or blk.get('cpu_threads') or pick('intra_threads', _V_THREADS, inst)
     return (pick('faster_whisper', _V_FW, inst), pick('ctranslate2', _V_CT, inst),
-            pick('model_sha256', _V_SHA, inst), pick('intra_threads', _V_THREADS, inst))
+            pick('model_sha256', _V_SHA, inst), str(threads) if threads else None)
 
 
 def _records(doc):
@@ -1025,14 +1028,14 @@ def require_version_mode(paths):
             if blk.get('verdict') not in ('clean', 'cleared', 'stands'):
                 continue
             t = _version_triple(blk)
-            if not all(t):
+            if not all(t) or t[3] != str(FLEET_THREADS):
                 bad.append((os.path.basename(p), f, ed, t))
     if bad:
         print('FAIL: %d read record(s) name no install identity (faster_whisper / ctranslate2 / model sha256):'
               % len(bad))
         for b in bad[:20]:
             print('  %s %s %s missing=%s' % (b[0], b[1], b[2],
-                  [n for n, v in zip(('fw', 'ct2', 'sha256'), b[3]) if not v]))
+                  [n for n, v in zip(('fw', 'ct2', 'sha256', 'threads'), b[3]) if not v]))
         if len(bad) > 20:
             print('  ... and %d more' % (len(bad) - 20))
         return 12
