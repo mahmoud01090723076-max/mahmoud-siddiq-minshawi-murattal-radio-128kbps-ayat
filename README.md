@@ -443,16 +443,22 @@ The masters are 48000 Hz from misrquran.gov.eg.
     work: wI-029-037 would have put 020080 back to 3.92 and deleted the owners map, and wC-005-006
     would have deleted it too. Neither worker did anything wrong; the branches were cut an hour
     earlier.
-77. A verdict with no named reader is a state, not a zero. 581 of 6,007 rows name a null instrument
-    ("unknown", "unverified_provenance"). Split by evidence: 197 carry a count and no text (005: 121,
-    008: 76) and 384 carry no read at all - a verdict, a note and arithmetic, with no heard token
-    anywhere (010: 110, 016: 129, and 145 more spread across 28 tables of juz 30). Zero rows carry
-    heard text under a null instrument. So two surahs have a count with no reader and two have no
-    read at all, and the honest sentence is that four tables carry verdicts whose author is not
-    recorded and whose content evidence is absent.
-78. A heard token that occurs nowhere in the normalised reference is a mishearing by construction.
-    tools/nonword.py carries the reference (tools/text_tokens.json, sha256 051867f1...), the
-    vocabulary (14,543 distinct from 77,430 tokens, sha256 0ee54850...), and a self-test that fails
-    if an invented word is in the vocabulary or a word every surah contains is missing. wB's own
-    count is 14,568; the 25-token difference is the normalisation table, not a disagreement about
-    the reference, and any use of the test must print both numbers.
+77. A verdict with no named reader is a state, not a zero - and it has three states, not two.
+    read and recorded: the normal case. read and NOT recorded: the work exists on a box and the
+    table does not carry it (wE showed 010's 110 rows are fully read in read_128.jsonl and
+    read_64.jsonl, 110 distinct files per edition, and only the stamp is missing). not read at
+    all: 005 (121 rows) and 008 (76) carry a count and nothing else. 581 of 6,007 rows name a null
+    instrument and none of them carries heard text, so the table alone can see states two and
+    three and cannot separate them: "no read in the table" is a question to the owner, not a
+    verdict about the work. By table: 005 121 count-only, 008 76 count-only, 010 110 unrecorded,
+    016 129, 021 2, 038 1, and 142 across 28 tables of juz 30 - which is the 384, and 197 plus
+    384 is the 581.
+78. A heard token that occurs nowhere in the normalised reference is a mishearing by
+    construction. tools/nonword.py carries the reference (tools/text_tokens.json, sha256
+    051867f1...) and prints both vocabularies on every run: 14,568 distinct raw, which is wB's
+    number, and 14,543 after normalisation. The 25-token difference is exactly 25 hamza-seat
+    pairs - a waw or ya carrying a hamza in the reference written as a bare letter - and nothing
+    else collapses: no ta-marbuta, alif-variant or diacritic pair is among them. Normalising is
+    required, because such a spelling is a seat and not a mishearing, and --groups lists all 25 so
+    a verdict that turned on one can be re-checked. The tool self-tests against an invented word
+    and a word every surah contains, and refuses to run if either is wrong.

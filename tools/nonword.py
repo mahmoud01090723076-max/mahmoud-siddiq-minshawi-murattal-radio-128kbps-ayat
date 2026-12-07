@@ -62,6 +62,20 @@ def load_vocab(path=REF):
     return vocab, n, hashlib.sha256(raw).hexdigest(), vhash
 
 
+def raw_vocab_size(path=REF):
+    d = json.load(open(path))
+    return len({str(t).strip() for toks in d.values() for t in flat(toks)})
+
+
+def collapse_groups(path=REF):
+    g = collections.defaultdict(set)
+    d = json.load(open(path))
+    for toks in d.values():
+        for t in flat(toks):
+            g[norm(t)].add(str(t))
+    return {k: sorted(v) for k, v in g.items() if len(v) > 1}
+
+
 def heard_tokens(path, row=None):
     """A token list, a dict with 'heard', or a span table's per-row heard text."""
     d = json.load(open(path))
@@ -113,8 +127,19 @@ def main():
     if not selftest(vocab):
         return 3
     print('reference %s  file sha256 %s' % (REF, fhash))
-    print('vocabulary %d distinct tokens from %d tokens  sha256 %s'
-          % (len(vocab), total, vhash))
+    raw_distinct = raw_vocab_size()
+    print('vocabulary %d distinct after normalisation, %d distinct raw, from %d tokens  sha256 %s'
+          % (len(vocab), raw_distinct, total, vhash))
+    print('the %d-token difference is hamza-seat pairs only: a waw or ya carrying a hamza in the'
+          ' reference written as a bare letter by a reader. Listed with --groups. Normalising them is'
+          ' required, or such a spelling is reported as a non-word when it is only a seat'
+          % (raw_distinct - len(vocab)))
+    if '--groups' in av:
+        gr = collapse_groups()
+        print('%d group(s) where normalisation merges two spellings:' % len(gr))
+        for k, v in sorted(gr.items()):
+            print('   %-14s <- %s' % (k, ' | '.join(v)))
+        return 0
     if '--vocab' in av:
         return 0
     if '--check' not in av:
