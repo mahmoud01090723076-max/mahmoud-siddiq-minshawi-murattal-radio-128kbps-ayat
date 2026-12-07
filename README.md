@@ -164,4 +164,7 @@ The masters are 48000 Hz from misrquran.gov.eg.
     instrument that proves a part rather than a total. The 68-part audit of
     2026-12-07 found no truncation: every gap was 6-14 s of preamble plus closing,
     or a range never delivered (parts 6, 51, 58, 61), and the two editions agreed
-    within 0.5 s on every part.
+    within 0.5 s on every part.    A zero is re-checked once before it is sent: the infrastructure around an agent
+    can fail while the agent's own disk answers fine, and a false zero looks exactly
+    like a real one. (wG, 04:39: the box answered on every count while the sandbox
+    had restarted from saved files with background state lost.)
