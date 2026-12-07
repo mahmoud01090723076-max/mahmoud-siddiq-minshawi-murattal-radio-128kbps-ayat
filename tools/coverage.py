@@ -17,12 +17,102 @@ Usage: python3 tools/coverage.py [--repo .] [--closed]
 """
 import collections
 import glob
+import re as _re
 import json
 import os
 import sys
 
 
-GOOD = ('clean', 'cleared', 'stands')
+# ---- one definition of a hollow row-edition and of a stamp, used by the gate and by the report ----
+GOOD_SET = ('clean', 'cleared', 'stands')
+NO_INSTRUMENT = ('', 'unknown', 'none', 'n/a', 'null')
+STAMP_NOTE = _re.compile(r'stamped from the edition block|stamped|copied from the edition block', _re.I)
+
+
+def row_block(r, ed):
+    b = r.get('read_counts') or r.get('read') or {}
+    return b.get(ed)
+
+
+def is_hollow(b):
+    """A verdict with no count, no tokens/transcript and no named instrument is a claim, not a read."""
+    cnt = b.get('n') if b.get('n') is not None else b.get('heard_words')
+    tok = (b.get('expected') if b.get('expected') is not None else b.get('expected_tokens')) \
+        or b.get('transcript') or b.get('first_heard') or b.get('counted')
+    inst = b.get('instrument') or b.get('counted_by') or b.get('reader') or ''
+    if str(inst).strip().lower() in NO_INSTRUMENT:
+        inst = ''
+    return (cnt is None) or (not tok) or (not inst)
+
+
+def stamp_reason(b):
+    """An instrument string does not launder a copied count: the note is the evidence."""
+    note = b.get('note') if isinstance(b.get('note'), str) else ''
+    inst = str(b.get('instrument') or b.get('counted_by') or b.get('reader') or '')
+    if b.get('edition_block') is True:
+        return 'edition_block flag'
+    if STAMP_NOTE.search(note):
+        return 'note says stamped'
+    if b.get('previous_instrument'):
+        return 'instrument replaced'
+    if inst.strip() == 'whole_file_asr' and b.get('n') is None:
+        return 'whole_file_asr with no per-row count'
+    return None
+
+
+def scan_row_editions(repo):
+    """Every row-edition that carries a positive verdict, classified. Keyed by table."""
+    out = {}
+    for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+        name = os.path.basename(tbl)
+        d = json.load(open(tbl))
+        parts = set()
+        for r in d.get('files') or []:
+            if isinstance(r.get('part'), int):
+                parts.add(r['part'])
+        rec = {'parts': sorted(parts), 'hollow': collections.Counter(), 'stamp': collections.Counter(),
+               'hollow_rows': [], 'stamp_rows': []}
+        for r in d.get('files') or []:
+            for ed in ('128', '64'):
+                b = row_block(r, ed)
+                if not isinstance(b, dict) or b.get('verdict') not in GOOD_SET:
+                    continue
+                if is_hollow(b):
+                    rec['hollow'][ed] += 1
+                    rec['hollow_rows'].append((r.get('file'), ed, b.get('verdict'), b.get('n')))
+                why = stamp_reason(b)
+                if why:
+                    rec['stamp'][ed] += 1
+                    rec['stamp_rows'].append((r.get('file'), ed, b.get('verdict'), b.get('n'), why))
+        out[name] = rec
+    return out
+
+
+def part_stamps(repo, closed):
+    """Of the closed parts, which rest on at least one stamped row-edition, and how many."""
+    scan = scan_row_editions(repo)
+    per = {}
+    for name, rec in scan.items():
+        for r in rec['stamp_rows']:
+            pass
+    # attribute by the row's own part, not the table's name
+    for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+        d = json.load(open(tbl))
+        for r in d.get('files') or []:
+            p = r.get('part')
+            if p not in closed:
+                continue
+            for ed in ('128', '64'):
+                b = row_block(r, ed)
+                if not isinstance(b, dict) or b.get('verdict') not in GOOD_SET:
+                    continue
+                if stamp_reason(b):
+                    per.setdefault(p, collections.Counter())[ed] += 1
+    return per
+
+
+
+GOOD = GOOD_SET
 NEG_WORDS = {'waivered', 'waived', 'unresolved', 'unexamined', 'unsettled', 'pending', 'open'}
 
 
@@ -57,7 +147,7 @@ def closed_set(repo, rows, mp, counts):
         ok = True
         for k in want:
             r = rows.get(k)
-            if r is None:
+            if r is None or not os.path.exists(os.path.join(repo, k)):
                 ok = False
                 break
             b = r.get('read_counts') or r.get('read') or {}
@@ -266,44 +356,300 @@ def gate(repo):
     else:
         print('GATE ok every row that records a sha256 or a size matches its file (%d row-editions could not be checked: no sha recorded)' % unchecked)
     # a verdict with nothing behind it is a claim, not a measurement: no count, no tokens or transcript,
-    # no instrument. Such a row is unread, not cleared, and it does not close its part.
-    hollow = []
+    # no named instrument. And an instrument string is not evidence when the note says the block's counts
+    # were copied onto the row. Both are counted per row-edition and printed as a list that sums to its
+    # own total, because a total nobody can re-derive is the fault this file exists to catch.
+    scan = scan_row_editions(repo)
+    dump13 = sys.argv[sys.argv.index('--dump13') + 1] if '--dump13' in sys.argv else None
+    h_tot = collections.Counter()
+    s_tot = collections.Counter()
+    lines = []
+    for name in sorted(scan):
+        rec = scan[name]
+        h = rec['hollow']
+        st = rec['stamp']
+        if not (h['128'] or h['64'] or st['128'] or st['64']):
+            continue
+        lines.append('   %-24s hollow %3d/%-3d stamped %3d/%-3d  = %3d hollow, %3d stamped'
+                     % (name, h['128'], h['64'], st['128'], st['64'], h['128'] + h['64'], st['128'] + st['64']))
+        h_tot['128'] += h['128']; h_tot['64'] += h['64']
+        s_tot['128'] += st['128']; s_tot['64'] += st['64']
+    n_h = h_tot['128'] + h_tot['64']
+    n_s = s_tot['128'] + s_tot['64']
+    if dump13:
+        rec = scan.get(dump13)
+        if rec is None:
+            print('   no table %s' % dump13)
+        else:
+            tot = 0
+            print('   %s: every row-edition this check counted (file, edition, verdict, n):' % dump13)
+            for f, ed, v, n in rec['hollow_rows']:
+                tot += 1
+                print('     hollow  %s [%s] verdict %s n %s' % (f, ed, v, n))
+            for f, ed, v, n, why in rec['stamp_rows']:
+                tot += 1
+                print('     stamped %s [%s] verdict %s n %s (%s)' % (f, ed, v, n, why))
+            print('     sum for %s = %d' % (dump13, tot))
+    if n_h or n_s:
+        print('GATE FAIL exit 13: %d row-edition(s) carry a positive verdict with nothing behind it, '
+              '%d carry a verdict stamped from an edition block (row-editions, both editions):' % (n_h, n_s))
+        for line in lines:
+            print(line)
+        print('   sum hollow %d = %d at 128 + %d at 64; sum stamped %d = %d at 128 + %d at 64'
+              % (n_h, h_tot['128'], h_tot['64'], n_s, s_tot['128'], s_tot['64']))
+        print('   re-derive one table by hand: python3 tools/coverage.py --gate --dump13 %s'
+              % (sorted(scan)[0] if not lines else lines[0].split()[0]))
+        rc = rc or 13
+    else:
+        print('GATE ok every positive verdict carries a count, tokens or a transcript, and a named instrument')
+
+    # a header is a stamp, not evidence: recompute every count from the rows. Two clean conventions exist
+    # in the tree - clean means the rows whose verdict is clean, or clean means every row the block did not
+    # flag (clean + cleared) - so a header is judged against both and fails only when it matches neither.
+    hdr_conv = collections.Counter()
+    hdr_bad = []
     for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
         d = json.load(open(tbl))
-        bad_here = 0
+        name = os.path.basename(tbl)
+        rows = d.get('files') or []
+        for ed in ('128', '64'):
+            h = None
+            rbe = d.get('read_by_edition')
+            if isinstance(rbe, dict) and isinstance(rbe.get(ed), dict):
+                h = rbe[ed]
+            else:
+                for k2 in ('read_%s' % ed, 'read'):
+                    v2 = d.get(k2)
+                    if isinstance(v2, dict) and str(v2.get('edition')) == ed:
+                        h = v2
+                        break
+            if not h:
+                continue
+            vs = []
+            for r in rows:
+                b = row_block(r, ed)
+                vs.append(b.get('verdict') if isinstance(b, dict) else None)
+            n_rows = len(rows)
+            n_read = sum(1 for v in vs if v not in (None, 'unexamined'))
+            cl = vs.count('clean')
+            cc = sum(1 for v in vs if v in ('clean', 'cleared'))
+            fr = h.get('files_read')
+            ce = h.get('clean')
+            bad = []
+            if fr is not None and fr not in (n_read, n_rows):
+                bad.append(('files_read', fr, n_read))
+            if ce is not None and ce not in (cl, cc):
+                bad.append(('clean', ce, cl))
+            if bad:
+                for fld, stored, got in bad:
+                    hdr_bad.append((name, ed, fld, stored, got, cc if fld == 'clean' else n_rows))
+            else:
+                if ce is not None:
+                    hdr_conv['clean+cleared' if (ce == cc and cc != cl) else 'clean-only'] += 1
+    if hdr_bad:
+        print('GATE FAIL %d stored header count(s) match the rows under neither clean convention '
+              '(clean-only or clean+cleared):' % len(hdr_bad))
+        for t, ed, fld, stored, got, alt in hdr_bad[:20]:
+            print('   %s [%s] %s stored %s, rows say %s (or %s under the other convention)'
+                  % (t, ed, fld, stored, got, alt))
+        rc = rc or 12
+    else:
+        print('GATE ok every stored header count is reproducible from its rows '
+              '(%d headers use clean-only, %d use clean+cleared)' % (hdr_conv['clean-only'], hdr_conv['clean+cleared']))
+    # a closed count that differs between the two clones is not a count, it is a bug report
+    if '--other' in sys.argv:
+        other = sys.argv[sys.argv.index('--other') + 1]
+        try:
+            o_counts = load_counts(other)
+            o_rows, _ = load_rows(other)
+            o_mp = json.load(open(os.path.join(other, 'tools', 'map.json')))
+            c_other = closed_set(other, o_rows, o_mp, o_counts)
+            if c_other != c_now:
+                print('GATE FAIL the two clones disagree on the closed count: this repo %d, %s %d'
+                      % (len(c_now), other, len(c_other)))
+                print('   only here: %s | only there: %s'
+                      % (sorted(c_now - c_other), sorted(c_other - c_now)))
+                rc = rc or 6
+            else:
+                print('GATE ok both clones agree on the closed count: %d' % len(c_now))
+            # the closed count agreeing is not the trees agreeing: compare every table byte for byte
+            import subprocess as _s2
+            mine = {}
+            for p2 in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+                mine[os.path.basename(p2)] = open(p2, 'rb').read()
+            theirs = {}
+            for p2 in sorted(glob.glob(os.path.join(other, 'work', 'spans_*.json'))):
+                theirs[os.path.basename(p2)] = open(p2, 'rb').read()
+            diff_t = sorted(k for k in set(mine) | set(theirs) if mine.get(k) != theirs.get(k))
+            if diff_t:
+                print('GATE FAIL %d table(s) differ between the clones: %s' % (len(diff_t), diff_t))
+                rc = rc or 11
+            else:
+                print('GATE ok every span table is byte-identical in both clones (%d tables)' % len(mine))
+        except FileNotFoundError as e:
+            print('GATE cannot compare clones: %s is missing in %s' % (e.filename, other))
+            rc = rc or 5
+    # a note that describes work the tree does not contain is worse than no note
+    bad_audio = []
+    import subprocess as _sp
+    # which edition this clone holds, so a [64] claim is checked against the 64k clone's file and a
+    # [128] claim against the 128k clone's. Without --other the local clone is used for both, which is
+    # only correct when the clone holds the edition in question.
+    other = sys.argv[sys.argv.index('--other') + 1] if '--other' in sys.argv else None
+    clone_ed = None
+    if '--clone-edition' in sys.argv:
+        clone_ed = sys.argv[sys.argv.index('--clone-edition') + 1]
+    if clone_ed is None:
+        # without --other, learn this clone's edition from a file it holds, so a [64] block is never
+        # hashed against a 128k file just because the process happens to be standing in the 128k clone
+        for name in ('001001.mp3', '002000.mp3', '005001.mp3'):
+            here = os.path.join(repo, name)
+            if not os.path.exists(here):
+                continue
+            b0 = _sp.run(['ffprobe', '-v', 'error', '-select_streams', 'a:0', '-show_entries',
+                          'stream=bit_rate', '-of', 'csv=p=0', here], capture_output=True, text=True).stdout.strip()
+            if b0 == '128000':
+                clone_ed = '128'
+            elif b0 == '64000':
+                clone_ed = '64'
+            if clone_ed:
+                break
+    if clone_ed is None and other:
+        probe = ['012043.mp3', '001001.mp3', '002000.mp3']
+        for name in probe:
+            here, there = os.path.join(repo, name), os.path.join(other, name)
+            if os.path.exists(here) and os.path.exists(there):
+                bh = _sp.run(['ffprobe', '-v', 'error', '-select_streams', 'a:0', '-show_entries',
+                              'stream=bit_rate', '-of', 'csv=p=0', here], capture_output=True, text=True).stdout.strip()
+                bt = _sp.run(['ffprobe', '-v', 'error', '-select_streams', 'a:0', '-show_entries',
+                              'stream=bit_rate', '-of', 'csv=p=0', there], capture_output=True, text=True).stdout.strip()
+                if (bh, bt) == ('128000', '64000'):
+                    clone_ed = '128'
+                elif (bh, bt) == ('64000', '128000'):
+                    clone_ed = '64'
+                if clone_ed:
+                    break
+    def audio_path(name, ed):
+        if other and clone_ed and ed != clone_ed:
+            return os.path.join(other, name)
+        return os.path.join(repo, name)
+
+    def checkable(ed):
+        # a [64] block cannot be checked in the 128k clone unless the 64k clone is given: hashing the
+        # 128k file of that name and calling it a mismatch is the edition-scoping defect again
+        return (other is not None) or (clone_ed is None) or (ed == clone_ed)
+    import hashlib
+    for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+        d = json.load(open(tbl))
+        note = str(d.get('edition_note') or '')
+        if 're-encod' not in note and 'reencod' not in note:
+            continue
+        ed = '64' if '64k edition' in note else ('128' if '128k edition' in note else None)
+        if ed is None:
+            continue
+        want_br = '64000' if ed == '64' else '128000'
+        for r in d.get('files') or []:
+            path = audio_path(r['file'], ed)
+            if not os.path.exists(path):
+                continue
+            out = _sp.run(['ffprobe', '-v', 'error', '-select_streams', 'a:0',
+                           '-show_entries', 'stream=bit_rate', '-of', 'csv=p=0', path],
+                          capture_output=True, text=True).stdout.strip()
+            if out and out != want_br:
+                bad_audio.append((r['file'], ed, out, want_br))
+    # where a row records the file's own sha256 and size, the file in that edition's clone must match:
+    # a re-encode that merely probes at the right bitrate still fails this, and a clobbered file that
+    # was never re-encoded fails it too
+    bad_hash = []
+    unchecked = 0
+    import re as _re
+    for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+        d = json.load(open(tbl))
         for r in d.get('files') or []:
             b = r.get('read_counts') or r.get('read') or {}
             for ed in ('128', '64'):
-                blk = b.get(ed)
-                if not isinstance(blk, dict) or blk.get('verdict') not in GOOD:
+                blk = b.get(ed) if isinstance(b.get(ed), dict) else {}
+                audio = r.get(ed) if isinstance(r.get(ed), dict) else {}
+                want_sha = None
+                want_sz = None
+                for src in (audio, blk):
+                    for k2, v2 in src.items():
+                        if isinstance(v2, str) and _re.fullmatch(r'[0-9a-f]{64}', v2):
+                            want_sha = v2
+                        if isinstance(v2, int) and ('byte' in k2.lower() or 'size' in k2.lower()):
+                            want_sz = v2
+                if not want_sha and not want_sz:
+                    unchecked += 1
                     continue
-                cnt = blk.get('n') if blk.get('n') is not None else blk.get('heard_words')
-                tok = (blk.get('expected') if blk.get('expected') is not None else blk.get('expected_tokens')) \
-                    or blk.get('transcript') or blk.get('first_heard') or blk.get('counted')
-                inst = blk.get('instrument') or blk.get('counted_by') or blk.get('reader')
-                missing = []
-                if cnt is None:
-                    missing.append('count')
-                if not tok:
-                    missing.append('tokens/transcript')
-                if not inst:
-                    missing.append('instrument')
-                if missing:
-                    bad_here += 1
-                    hollow.append((os.path.basename(tbl), r['file'], ed, blk.get('verdict'), ','.join(missing)))
-        if bad_here:
-            pass
-    if hollow:
-        per = {}
-        for t, f, ed, v, m in hollow:
-            per[t] = per.get(t, 0) + 1
-        print('GATE FAIL %d row-edition(s) carry a verdict with nothing behind it (per table: %s):'
-              % (len(hollow), ', '.join('%s %d' % (k, v) for k, v in sorted(per.items()))))
-        for t, f, ed, v, m in hollow[:15]:
-            print('   %s %s [%s] %s with no %s' % (t, f, ed, v, m))
+                if not checkable(ed):
+                    unchecked += 1
+                    continue
+                path = audio_path(r['file'], ed)
+                if not os.path.exists(path):
+                    bad_hash.append((r['file'], ed, 'missing file', 'present'))
+                    continue
+                if want_sz and int(want_sz) != os.path.getsize(path):
+                    bad_hash.append((r['file'], ed, 'size %d' % os.path.getsize(path), str(want_sz)))
+                    continue
+                if want_sha:
+                    h = hashlib.sha256(open(path, 'rb').read()).hexdigest()
+                    if h != want_sha:
+                        bad_hash.append((r['file'], ed, 'sha ' + h[:16], want_sha[:16]))
+    if bad_hash:
+        print('GATE FAIL %d file(s) do not match the sha256/size their row records (%d row-editions could not be checked, no sha recorded):' % (len(bad_hash), unchecked))
+        for k, ed, got, want in bad_hash[:20]:
+            print('   %s [%s] file has %s, row records %s' % (k, ed, got, want))
+        rc = rc or 8
+    else:
+        print('GATE ok every row that records a sha256 or a size matches its file (%d row-editions could not be checked: no sha recorded)' % unchecked)
+    # a verdict with nothing behind it is a claim, not a measurement: no count, no tokens or transcript,
+    # no named instrument. And an instrument string is not evidence when the note says the block's counts
+    # were copied onto the row. Both are counted per row-edition and printed as a list that sums to its
+    # own total, because a total nobody can re-derive is the fault this file exists to catch.
+    scan = scan_row_editions(repo)
+    dump13 = sys.argv[sys.argv.index('--dump13') + 1] if '--dump13' in sys.argv else None
+    h_tot = collections.Counter()
+    s_tot = collections.Counter()
+    lines = []
+    for name in sorted(scan):
+        rec = scan[name]
+        h = rec['hollow']
+        st = rec['stamp']
+        if not (h['128'] or h['64'] or st['128'] or st['64']):
+            continue
+        lines.append('   %-24s hollow %3d/%-3d stamped %3d/%-3d  = %3d hollow, %3d stamped'
+                     % (name, h['128'], h['64'], st['128'], st['64'], h['128'] + h['64'], st['128'] + st['64']))
+        h_tot['128'] += h['128']; h_tot['64'] += h['64']
+        s_tot['128'] += st['128']; s_tot['64'] += st['64']
+    n_h = h_tot['128'] + h_tot['64']
+    n_s = s_tot['128'] + s_tot['64']
+    if dump13:
+        rec = scan.get(dump13)
+        if rec is None:
+            print('   no table %s' % dump13)
+        else:
+            tot = 0
+            print('   %s: every row-edition this check counted (file, edition, verdict, n):' % dump13)
+            for f, ed, v, n in rec['hollow_rows']:
+                tot += 1
+                print('     hollow  %s [%s] verdict %s n %s' % (f, ed, v, n))
+            for f, ed, v, n, why in rec['stamp_rows']:
+                tot += 1
+                print('     stamped %s [%s] verdict %s n %s (%s)' % (f, ed, v, n, why))
+            print('     sum for %s = %d' % (dump13, tot))
+    if n_h or n_s:
+        print('GATE FAIL exit 13: %d row-edition(s) carry a positive verdict with nothing behind it, '
+              '%d carry a verdict stamped from an edition block (row-editions, both editions):' % (n_h, n_s))
+        for line in lines:
+            print(line)
+        print('   sum hollow %d = %d at 128 + %d at 64; sum stamped %d = %d at 128 + %d at 64'
+              % (n_h, h_tot['128'], h_tot['64'], n_s, s_tot['128'], s_tot['64']))
+        print('   re-derive one table by hand: python3 tools/coverage.py --gate --dump13 %s'
+              % (sorted(scan)[0] if not lines else lines[0].split()[0]))
         rc = rc or 13
     else:
-        print('GATE ok every verdict carries a count, tokens or a transcript, and an instrument')
+        print('GATE ok every positive verdict carries a count, tokens or a transcript, and a named instrument')
+
     # a header is a stamp, not evidence: recompute every count from the rows and fail when it disagrees
     stamp_bad = []
     for tbl in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
@@ -510,6 +856,7 @@ def main():
     held = held_out(repo)
     print('part rows_expected rows_present no_positive_128 no_positive_64 state')
     tot = collections.Counter()
+    nofile_parts = set()
     for m in mp:
         want = []
         for s in range(m['s1'], m['s2'] + 1):
@@ -518,7 +865,11 @@ def main():
             want += ['%03d%03d.mp3' % (s, a) for a in range(a1, a2 + 1)]
         present = [k for k in want if k in rows]
         bad = {ed: sum(1 for k in present if verdict(k, ed) not in good) for ed in ('128', '64')}
-        is_closed = len(present) == len(want) and bad['128'] == 0 and bad['64'] == 0
+        nofile = [k for k in present if not os.path.exists(os.path.join(repo, k))]
+        if nofile:
+            tot['nofile'] += len(nofile)
+            nofile_parts.add(m['part'])
+        is_closed = len(present) == len(want) and bad['128'] == 0 and bad['64'] == 0 and not nofile
         state = 'closed' if is_closed else 'open'
         if str(m['part']) in held:
             state = 'held: %s' % held[str(m['part'])]
@@ -534,8 +885,16 @@ def main():
     closed = [p for p in closed if p in closed_set(repo, rows, mp, counts)]
     print('')
     print('closed parts: %d of %d' % (len(closed), len(mp)))
+    pst = part_stamps(repo, set(closed))
+    st_tot = collections.Counter()
+    for p, c in pst.items():
+        st_tot['128'] += c['128']; st_tot['64'] += c['64']
+    print('closed parts with stamped row-editions: %d of %d (parts %s; %d stamped row-editions = %d at 128 + %d at 64)'
+          % (len(pst), len(closed), sorted(pst), st_tot['128'] + st_tot['64'], st_tot['128'], st_tot['64']))
     print('closed: %s' % closed)
-    print('ayahs: map wants %d, %d present, %d missing' % (tot['want'], tot['present'], tot['want'] - tot['present']))
+    print('ayahs: map wants %d, %d present as rows, %d with no row' % (tot['want'], tot['present'], tot['want'] - tot['present']))
+    print('rows with no audio file in this repo: %d (parts %s) - a row is not an ayah until its file exists'
+          % (tot['nofile'], sorted(nofile_parts)))
     print('span tables read: %d, holding %d rows' % (len(tables), sum(tables.values())))
     print('tables not named spans_NNN.json: %s'
           % [t for t in sorted(tables) if not (t.startswith('spans_') and t[6:9].isdigit() and t[9:] == '.json')])
