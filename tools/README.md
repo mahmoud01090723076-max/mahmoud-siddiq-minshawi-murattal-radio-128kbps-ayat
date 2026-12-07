@@ -1565,3 +1565,17 @@ The soft pass found 16 further row-editions and retired all of them: either the 
 anti-corroboration sentence or a recogniser rendering inside a single edition ("closes غليض
 where the ayah closes غليظ, a recogniser rendering of the last word"), which is a named pair
 and not an edition comparison.
+
+### The loop test, in three parts
+
+A positive count on a file whose audio ends normally is a read-side loop, not extra audio, and the
+test is the last-speech offset against the duration: if speech ends where the file ends, the count
+ran ahead of the audio and the repeat is the reader's. Then, for any count above the reference:
+
+1. **Name the repeated phrase**, in words.
+2. **Give the repeat count and the token positions** where it recurs.
+3. **Give the leftover reference characters** - reference the read did not account for at all.
+   Rendering differences and split words are accounted for, not leftover; a word the tokeniser cut
+   in two is present.
+
+Zero leftover with a named repeat is a cleared row. Non-zero leftover is a finding, not a clearance.
