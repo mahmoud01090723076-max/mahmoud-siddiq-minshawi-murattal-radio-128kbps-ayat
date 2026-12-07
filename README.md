@@ -1051,3 +1051,22 @@ Read this before writing a table.
     The contamination size on that block: 439 of 1,222 rows, 35.9 percent, were graded against 051867f1. No verdict
     could flip, because the edge matcher strips the alef, so the damage was nil - but that is a property of the
     matcher and not luck, and the distinction is the whole point of 133.
+
+138. COUNT EDGE WORK BY WHAT A ROW STORES, NEVER BY THE NAME IT STORES IT UNDER, AND USE THE OTHER EDITION AS
+    THE CHEAP SECOND INSTRUMENT. (wG.) A census keyed on the field names first_heard and last_heard said 1,212 of
+    1,222 row-editions in spans_019-024 had no edge words and needed reading; keyed on whether the block holds a
+    heard first token and a heard last token under ANY name it was 136. The other 1,076 already carried them as
+    first and last, and 136 were genuinely unread. A field-name census measures a renaming, not a read, and it
+    reports the whole tree as unread on the night somebody standardises a name.
+    The second instrument is the same row in the other edition, and it costs nothing because the read already
+    exists. Worked case: 019023 at 64k heard سيا for منسيا - the reader clipped the word's head - while 128k read
+    the same span clean on the same ayah, so the file is not the fault and the reader is what varies between two
+    editions of one cut. When both editions hear the same wrong edge, the file is the suspect; when they differ,
+    the reader is.
+    The write that followed: spans_019-024 now carry first_heard, last_heard, edge_class and edge_ref_sha256 on
+    all 1,222 row-editions, 4,888 keys into 1,222 blocks (wG-edge-stamps; 64k 1a77230, 128k 1f9871c). The
+    insertion was textual at each block's head and proved by parsing rather than by eye: the stamped object equals
+    main's body plus exactly those keys, with 0 lines changed anywhere else in the six tables. A stamp write does
+    not need a re-serialisation, and a re-serialisation is what makes a diff unreadable; a locator that walks the
+    text must track brace depth and array indices, because the row's audio blocks also carry 128 and 64 keys and a
+    name match without depth lands the stamp in the table's own header.
