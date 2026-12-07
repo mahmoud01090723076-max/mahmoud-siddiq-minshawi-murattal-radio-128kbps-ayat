@@ -550,3 +550,16 @@ The masters are 48000 Hz from misrquran.gov.eg.
     1724.0 s while 009129's row puts that part's end at 1825.325 s, and part 62's ref 11483228
     measures 1614.0 s while spans_059's own note says 1823.928 s. A short fetch and a wrong table
     are different sentences; until the catalogue is compared, neither is established.
+88. A tail test cannot see a late cut, only its neighbour can. A late cut keeps its own last word
+    and appends the next ayah's opening, so the file ends on real speech, the seam is legal, the
+    duration is plausible and every tail test passes it. What it leaves is a paired count: one row
+    over by exactly what its neighbour is under by, with the over-row's transcript ending on the
+    next ayah's first word and the under-row starting mid-ayah. wA's case, 002254|002255 in part 5:
+    002254 is 34.085 s, ends on its own الظالمون and then carries الله لا إله إلا هو; 002255 begins
+    at الحي القيوم missing its first four words; counts 27 against 21 and 44 against 50. The text
+    is complete, no audio is lost and a listener hears Ayat al-Kursi's opening at the end of the
+    previous ayah. tools/paircount.py runs the test over the whole tree: 9,836 adjacent ayah pairs
+    carry both counts, 76 move in opposite directions by the same k, and 0 carry the fingerprint.
+    That zero is not a pass - the known positive is in part 5, which is not in the tree yet, so the
+    instrument has not been shown able to fire. Re-run it when part 5 lands and check 002254|002255
+    appears; a test that has never returned a hit is not evidence of absence.
