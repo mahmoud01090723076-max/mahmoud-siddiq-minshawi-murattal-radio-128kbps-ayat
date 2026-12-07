@@ -2496,7 +2496,8 @@ def gate(repo):
         _outrows.append({'table': tbl, 'file': fname, 'edition': ed, 'count': n, 'expected': e,
                          'deficit': d34, 'part': _part34(s34, a34) if s34 and a34 else None})
     _outrows.sort(key=lambda x: (x['part'] if x['part'] is not None else 99, x['file'], x['edition']))
-    _p34 = os.path.join(repo, 'work', 'short_unexplained.json')
+    _p34 = os.path.join(repo, 'build', 'gate', 'short_unexplained.json')
+    os.makedirs(os.path.dirname(_p34), exist_ok=True)
     try:
         _pred = ("positive verdict in clean/cleared/stands, count (n, else heard_words) below the expected "
                  "token count, and the note does not name the collapse by its tokens and its time range with an "
@@ -2512,7 +2513,7 @@ def gate(repo):
             for _i, _r in enumerate(_outrows):
                 _f.write('  ' + json.dumps(_r, ensure_ascii=False, sort_keys=True) + (',' if _i + 1 < len(_outrows) else '') + '\n')
             _f.write(' ]\n}\n')
-        print('GATE exit 34 list written: work/short_unexplained.json (%d row(s), one per line, part from the ayah '
+        print('GATE exit 34 list written: build/gate/short_unexplained.json (%d row(s), one per line, part from the ayah '
               'range)' % len(_outrows))
     except Exception as _e34:
         print('GATE exit 34 list NOT written: %s' % _e34)
