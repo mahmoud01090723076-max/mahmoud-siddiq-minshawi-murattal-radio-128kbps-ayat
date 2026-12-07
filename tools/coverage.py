@@ -123,6 +123,20 @@ def gate(repo):
                 rc = rc or 6
             else:
                 print('GATE ok both clones agree on the closed count: %d' % len(c_now))
+            # the closed count agreeing is not the trees agreeing: compare every table byte for byte
+            import subprocess as _s2
+            mine = {}
+            for p2 in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+                mine[os.path.basename(p2)] = open(p2, 'rb').read()
+            theirs = {}
+            for p2 in sorted(glob.glob(os.path.join(other, 'work', 'spans_*.json'))):
+                theirs[os.path.basename(p2)] = open(p2, 'rb').read()
+            diff_t = sorted(k for k in set(mine) | set(theirs) if mine.get(k) != theirs.get(k))
+            if diff_t:
+                print('GATE FAIL %d table(s) differ between the clones: %s' % (len(diff_t), diff_t))
+                rc = rc or 11
+            else:
+                print('GATE ok every span table is byte-identical in both clones (%d tables)' % len(mine))
         except FileNotFoundError as e:
             print('GATE cannot compare clones: %s is missing in %s' % (e.filename, other))
             rc = rc or 5
