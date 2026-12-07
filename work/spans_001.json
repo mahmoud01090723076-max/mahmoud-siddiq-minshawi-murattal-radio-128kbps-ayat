@@ -1,0 +1,386 @@
+{
+ "surah": 1,
+ "surah_name": "الفاتحة",
+ "edition": "128",
+ "ayah_count": 7,
+ "file_count": 7,
+ "part": 1,
+ "ref": "11483193",
+ "master": "11483193",
+ "parts": [
+  {
+   "part": 1,
+   "ref": "11483193"
+  }
+ ],
+ "note": "one row per file; start_s/end_s are master seconds. Times reconstructed from the delivered files' own integer sample counts (each file contiguous from the head of part001.mp3, cumulative cut points 10.320 15.320 19.325 23.375 29.410 34.660 46.745) and every one of those cross-checked against a measured quiet-run midpoint in part001.mp3's own envelope: 10.325 15.220 19.295 23.355 29.375 34.710 46.750, largest disagreement 0.10 s = one grid step. The original plan for this surah is not in the tree, so these are the cut the files themselves carry, not a plan. 001:1 is the basmala (the one surah where it is an ayah, not a 000 file) and the part-opening isti'adha is outside every file.",
+ "grid_s": 0.45,
+ "split_edges": [],
+ "dropped_opening": [
+  {
+   "kind": "istiaadha",
+   "start_s": 0.0,
+   "end_s": 4.68,
+   "note": "part-opening isti'adha sits before 001:1 and is in no delivered file, matching 057 and 002"
+  }
+ ],
+ "files": [
+  {
+   "file": "001001.mp3",
+   "start_s": 5.465,
+   "end_s": 10.32,
+   "plan_span": 214106,
+   "samples_44100_plan": 214106,
+   "score": null,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 214106,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 214106,
+    "delta": 0
+   },
+   "part": 1,
+   "ref": "11483193",
+   "start_sample_48000": 262320,
+   "end_sample_48000": 495360,
+   "samples_48000": 233040,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": null,
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "RE-CUT at 04:23: this file previously began with the isti'adha (heard as اعوذ بالله من الشيطان الرجيم, 9 tokens against 4 expected) and now begins on بسم الله at 5.465 s, the midpoint of the measured quiet run 4.68-6.10 between the isti'adha and the basmala; cut fresh from part001.mp3, not trimmed from the old mp3. The isti'adha now sits outside every delivered file, which is the convention everywhere else in the build (057000 reads as the basmala alone and 057001 opens straight into سبح لله).",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens from the full transcript)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": null,
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "RE-CUT at 04:23: this file previously began with the isti'adha (heard as اعوذ بالله من الشيطان الرجيم, 9 tokens against 4 expected) and now begins on بسم الله at 5.465 s, the midpoint of the measured quiet run 4.68-6.10 between the isti'adha and the basmala; cut fresh from part001.mp3, not trimmed from the old mp3. The isti'adha now sits outside every delivered file, which is the convention everywhere else in the build (057000 reads as the basmala alone and 057001 opens straight into سبح لله).",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens from the full transcript)",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "001002.mp3",
+   "start_s": 10.32,
+   "end_s": 15.32,
+   "plan_span": 220500,
+   "samples_44100_plan": 220500,
+   "score": null,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 220500,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 220500,
+    "delta": 0
+   },
+   "part": 1,
+   "ref": "11483193",
+   "start_sample_48000": 495360,
+   "end_sample_48000": 735360,
+   "samples_48000": 240000,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": null,
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens from the full transcript)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": null,
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens from the full transcript)",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "001003.mp3",
+   "start_s": 15.32,
+   "end_s": 19.325,
+   "plan_span": 176400,
+   "samples_44100_plan": 176400,
+   "score": null,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 176400,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 176400,
+    "delta": 0
+   },
+   "part": 1,
+   "ref": "11483193",
+   "start_sample_48000": 735360,
+   "end_sample_48000": 927600,
+   "samples_48000": 192240,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": null,
+     "heard_words": 2,
+     "expected_tokens": 2,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens from the full transcript)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": null,
+     "heard_words": 2,
+     "expected_tokens": 2,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens from the full transcript)",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "001004.mp3",
+   "start_s": 19.325,
+   "end_s": 23.375,
+   "plan_span": 178826,
+   "samples_44100_plan": 178826,
+   "score": null,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 178826,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 178826,
+    "delta": 0
+   },
+   "part": 1,
+   "ref": "11483193",
+   "start_sample_48000": 927600,
+   "end_sample_48000": 1122000,
+   "samples_48000": 194400,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": null,
+     "heard_words": 3,
+     "expected_tokens": 3,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens from the full transcript)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": null,
+     "heard_words": 3,
+     "expected_tokens": 3,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens from the full transcript)",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "001005.mp3",
+   "start_s": 23.375,
+   "end_s": 29.41,
+   "plan_span": 266159,
+   "samples_44100_plan": 266159,
+   "score": null,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 266159,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 266159,
+    "delta": 0
+   },
+   "part": 1,
+   "ref": "11483193",
+   "start_sample_48000": 1122000,
+   "end_sample_48000": 1411680,
+   "samples_48000": 289680,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": null,
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens from the full transcript)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": null,
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens from the full transcript)",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "001006.mp3",
+   "start_s": 29.41,
+   "end_s": 34.66,
+   "plan_span": 231525,
+   "samples_44100_plan": 231525,
+   "score": null,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 231525,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 231525,
+    "delta": 0
+   },
+   "part": 1,
+   "ref": "11483193",
+   "start_sample_48000": 1411680,
+   "end_sample_48000": 1663680,
+   "samples_48000": 252000,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": null,
+     "heard_words": 3,
+     "expected_tokens": 3,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens from the full transcript)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": null,
+     "heard_words": 3,
+     "expected_tokens": 3,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens from the full transcript)",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "001007.mp3",
+   "start_s": 34.66,
+   "end_s": 46.745,
+   "plan_span": 532949,
+   "samples_44100_plan": 532949,
+   "score": null,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 532949,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 532949,
+    "delta": 0
+   },
+   "part": 1,
+   "ref": "11483193",
+   "start_sample_48000": 1663680,
+   "end_sample_48000": 2243760,
+   "samples_48000": 580080,
+   "read_counts": {
+    "128": {
+     "chunked": false,
+     "tail_gap": null,
+     "heard_words": 9,
+     "expected_tokens": 9,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens from the full transcript)",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "chunked": false,
+     "tail_gap": null,
+     "heard_words": 9,
+     "expected_tokens": 9,
+     "diff": 0,
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readsurah.py -> readcheck.read_file (faster-whisper small int8, whole-file pass, tokens from the full transcript)",
+     "transcript": "whole-file"
+    }
+   }
+  }
+ ]
+}
