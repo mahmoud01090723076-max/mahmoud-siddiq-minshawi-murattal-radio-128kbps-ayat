@@ -204,3 +204,13 @@ The masters are 48000 Hz from misrquran.gov.eg.
     recorded not measured. It does not move one row into measured, and it must not be read as if it
     had. The honest gain is that each row's absence becomes visible instead of hiding inside a
     sentence like "129 files read, 120 clean, 9 flagged".
+
+53. A verdict and the reason given for it are separately checkable, and the reason is the part that
+    travels. A cleared row whose note rests on a number the file refutes is a row to reopen even when
+    the verdict turns out right: wA measured 002049 at 30.670 s with last speech 29.490 s, so the file
+    is complete and the clearance was correct, while the note explained it with a -25.57 s tail gap
+    that would put the last word at 56.24 s in a 30.67 s file. A wrong verdict gets caught when
+    somebody re-reads the row; a right verdict on an unsound reason gets reused as precedent. The
+    remedy keeps the verdict, keeps the old clearance in its own field, and rewrites the reason
+    against a measurement. Measure first: duration and last speech settle most rows by arithmetic and
+    only a gap consistent with that measurement needs a windowed read.
