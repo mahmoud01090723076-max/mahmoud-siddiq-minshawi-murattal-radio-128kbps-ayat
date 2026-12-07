@@ -1699,3 +1699,25 @@ Read this before writing a table.
     A ref read in a clone is what that clone last fetched, not what the remote holds. Two lanes made a claim about main
     off a stale ref tonight and one gated a checkout four commits behind it, which is rule 182's failure arriving by a
     different door. Fetch first, name the sha you fetched, and say in the report that you fetched.
+
+186. THE READ DECLARES ITS OWN GAP: 11,628 READ BLOCKS, 1,506 VERIFIABLE, 10,122 NOT. (the token-sequence pass of 8
+    December 2026, and the name of the check matters as much as the number.) 11,628 row-editions carry a read block. Only
+    1,506 carry a read_record_path, and every one of those records exists and was compared against the row's token list;
+    even those store tokens as strings with no timings, so what was run is a TOKEN-SEQUENCE diff and never an interval
+    diff, and the record says so. The other 10,122 blocks cannot be checked at all: the superseded token list was never
+    stored, so there is nothing to compare against. They sit in 70 tables, largest spans_007 414, spans_006 332,
+    spans_009 258, spans_005 242, spans_008 152, spans_004 3. This is a declared gap, not a pass and not a fault, and it
+    is not reconstructed: a gap that is named can be worked around, a gap that is silent gets mistaken for a clean row.
+    Of the 1,506 that could be compared, 4 row-editions differ and both are tokenisation variance, recorded here with
+    both spellings so the diff is not later read as missing words: 003013[64] التقه مثلهم لاولي against التقطه مثليهم
+    لاول, and 003027[128] الحياه against الحي plus اه.
+
+187. A DUPLICATE PAIR IS SETTLED BY THE REFERENCE, NEVER BY THE EDITIONS AGREEING. (the 38 adjacent identical pairs, 8
+    December 2026.) Both editions were cut from the same read, so their agreement proves nothing about a pair of
+    identical adjacent tokens; the reference token list in tools/text_tokens.json is independent of the read and is what
+    settles it. Compared at that ayah's own token row, of 12 distinct cases 1 is a faithful repeat (004136, where the
+    reference itself holds امنوا امنوا at [13,18) and [19,24)) and 11 are the reader's, in three shapes: a word doubled
+    where the ayah repeats a root in two forms (003054 ومكروا ومكر, 004023 امهاتكم وامهاتكم), a word doubled where the
+    reference has it once (029046 واحد, 009083 تقاتلوا, 004150 ويقولون, 004127 وترغبون, 037001 وصافه, 004125 and 029068
+    من), and a fused word split and emitted twice (003026, where the reference holds ممن as one token at [50,53) and the
+    read returns من من). The test is the stored token and its offsets, not a comparison's output.
