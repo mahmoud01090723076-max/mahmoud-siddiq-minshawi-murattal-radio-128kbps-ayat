@@ -976,3 +976,17 @@ Read this before writing a table.
     rate is only a measurement of the audio if it says which side was normalised, and a rate computed without
     the fix is not one. Any character your normaliser drops that the reference treats as a letter is the same
     bug waiting to be counted.
+
+131. WRITE THE DECODE SETTING INTO THE INSTRUMENT STRING. The setting is not unknown, it is unwritten: 12,442
+    row-editions across 113 tables carry 45 distinct instrument strings and not one names vad, beam or
+    temperature. The tree names its readers by script and pipeline commit, so what a read was set to cannot be
+    recovered afterwards - a later reader can see that two counts differ and cannot see whether the difference
+    is the audio or the instrument. Every new or touched read block names the setting it ran under; a block that
+    does not is not comparable to one that does.
+
+132. NORMALISE THE REFERENCE AND THE READER WITH THE SAME FUNCTION. A comparison that normalises the heard side
+    and trusts the reference side is not comparing two normalisers' agreement, it is trusting one of them: the
+    reference side was built by a different normaliser with a different opinion about one letter, and that is how
+    the dagger-alef question became two thirds of one worker's failures. Where the two sides must be normalised
+    separately, both functions are written down side by side and a difference between them is a fault in the
+    comparison, not a finding about the audio.
