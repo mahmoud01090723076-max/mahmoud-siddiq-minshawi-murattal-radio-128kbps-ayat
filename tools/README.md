@@ -745,3 +745,25 @@ long against their ayah and are not a fault.
 One more rule from the same read: when a brief and map.json disagree about which part a file
 belongs to, the map wins and the disagreement is stated. The audit brief put 005106-005120 in
 part 12; map.json makes them part 14, and the reader used the map and said so in its report.
+
+## The longest-pause rule failed on the case it was built for, and the reason is the finding
+
+Part 15 at --gap 0.45, with its own cache, dry: 62 rows, 0 split edges, and 6:73|74 still lands
+at 552.615 on the internal 1.41 s pause. The 2.32 s ayah-final pause at 561.52-563.84 is still
+not chosen.
+
+The rule never had a chance. The blocks at 553.33-556.93 and 558.36-561.52 - "alimu al-ghayb
+wa-l-shahada" and "wa-huwa al-hakim al-khabir", which are 6:74's opening - were assigned to
+6:73's segment before any boundary was placed. The longest-pause rule chooses among the pauses
+between blocks that two consecutive segments already own, so it cannot see that the join belongs
+two blocks later. The error is upstream of the rule.
+
+So the boundary rule is not the lever; the block-to-segment assignment is. A rule that picks the
+best pause inside a wrong assignment produces a confidently wrong answer, which is worse than a
+low score because it looks settled. Do not trust `--prefer-longest-pause` on new cuts. The
+override list stays as the record of where the assignment failed, and each override is a case
+study for the real fix.
+
+What that fix looks like: the assignment has to be scored against the measured pause structure
+of the whole part, not against text similarity alone, so a segment cannot claim blocks that sit
+on the far side of a two-second silence. That is a larger change than anything built tonight.
