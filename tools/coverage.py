@@ -857,8 +857,11 @@ def tail_forms(b):
         f0m, f0sd = hal.get('f0_median_hz'), hal.get('f0_sd_hz')
         flat, tpl = hal.get('flatness'), hal.get('template')
         if not (isinstance(span, list) and len(span) == 2
-                and all(isinstance(x, (int, float)) for x in span) and span[1] - span[0] > 1.5):
-            reasons.append('a hallucination record whose span is missing or shorter than 1.5 s')
+                and all(isinstance(x, (int, float)) for x in span)):
+            reasons.append('a hallucination record with no usable span')
+        elif span[1] - span[0] <= 1.5:
+            reasons.append('refused on length and not on evidence: the span is %.2f s, under the 1.5 s floor, '
+                           'and a held tone of 1.2 s is still a held tone' % (span[1] - span[0]))
         elif not all(isinstance(x, (int, float)) for x in (f0m, f0sd)):
             reasons.append('a hallucination record with no f0 median and sd')
         elif f0sd > 6.0:
@@ -875,8 +878,11 @@ def tail_forms(b):
     if isinstance(rep, dict):
         span, edges = rep.get('span_s'), rep.get('edges')
         if not (isinstance(span, list) and len(span) == 2
-                and all(isinstance(x, (int, float)) for x in span) and span[1] - span[0] > 1.5):
-            reasons.append('a repetition record whose span is missing or shorter than 1.5 s')
+                and all(isinstance(x, (int, float)) for x in span)):
+            reasons.append('a repetition record with no usable span')
+        elif span[1] - span[0] <= 1.5:
+            reasons.append('refused on length and not on evidence: the span is %.2f s, under the 1.5 s floor'
+                           % (span[1] - span[0]))
         elif not (isinstance(edges, list) and len(edges) >= 2
                   and all(isinstance(x, str) and x.strip() for x in edges)):
             reasons.append('a repetition record without both edges named')
@@ -898,6 +904,10 @@ TAIL_SELFTEST = [
     ('a hallucination claim with no measurement stays on the list',
      {'tail_gap': -9.0, 'tail_hallucination': {'span_s': [40.0, 49.0], 'template': 'اشتركوا في القناة'}}, False),
     ('a tail with nothing recorded stays on the list', {'tail_gap': -9.0}, False),
+    ('a measured claim on a 1.2 s span is refused on length and says so',
+     {'tail_gap': -9.0, 'tail_hallucination': {'span_s': [40.0, 41.2], 'f0_median_hz': 152.0,
+      'f0_sd_hz': 1.4, 'flatness': 0.021, 'template': 'اشتركوا في القناة',
+      'instrument': 'f0 and spectral flatness per 100 ms frame over the tail span'}}, False),
 ]
 
 
@@ -908,8 +918,10 @@ def exit38_selftest():
         got, why = tail_forms(b)
         if bool(got) != want:
             bad.append('%s: got %s, wanted %s' % (label, got, want))
-        if want is False and not why and label.startswith('a hallucination claim'):
+        if want is False and not why:
             bad.append('%s: refused with no reason recorded' % label)
+        if label.startswith('a measured claim on a 1.2 s span') and not any('length' in r for r in why):
+            bad.append('%s: the refusal does not say it was on length rather than on evidence' % label)
     if bad:
         return False, '%d of %d case(s) wrong: %s' % (len(bad), len(TAIL_SELFTEST), '; '.join(bad))
     return True, ('%d of %d cases matched: a measured hallucination on a held tone and a measured repetition with '
