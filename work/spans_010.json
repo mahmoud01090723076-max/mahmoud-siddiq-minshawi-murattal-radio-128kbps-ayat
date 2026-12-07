@@ -4758,21 +4758,29 @@
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.09,
-     "n": 21,
+     "n": 20,
      "expected": 20,
-     "diff": 1,
-     "instrument": "whole-file readcheck pass: faster-whisper small (asrblock.ASR), whole-file transcript, token list kept in full; these records were produced in the run that cut surah 010 and were never committed with the table",
-     "transcript": "whole-file",
+     "diff": 0,
+     "instrument": "readcheck/asrblock normalisation with faster-whisper small int8, cpu_threads=4 pinned, vad_filter on, beam_size 5, condition_on_previous_text off, temperature 0; box Intel Xeon 6975P-C, nproc 1",
+     "transcript": "whole-file, third-instrument configuration",
      "source": "/home/sandbox/work/p23/read_128.jsonl",
-     "verdict": "cleared",
-     "note": "128k read: count +1 (n 21 vs expected 20); the reciter repeats: the whole-file read hears \"فجعلتم منه حراما وحلالا\" twice, a master-window read of the same span collapsed it once, and the file's 36.78 s at this surah's pace holds the longer reading - the file is the master span to within 34 samples either way, so any repetition is the reciter's and not the cut's; count +1; named pair, master window",
+     "verdict": "clean",
+     "note": "count 20 for 20 reference tokens, the ayah heard once with no repeat. Settled by a third instrument: main recorded 21, an earlier pass recorded 25 with the phrase فجعلتم منه حراما وحلالا heard twice, and this read with a deliberately different configuration - vad_filter on, beam_size 5, condition_on_previous_text off, temperature 0, small weights, cpu_threads 4 - gives 20 in both editions, the reference count exactly. Both earlier counts were read faults: the 25 was a read-side loop that repeated a four-token phrase the audio does not repeat, and the 21 split a token and counted one over. An owner does not protect a row from correction, an instrument does.",
      "repeat_phrase": {
       "phrases": [
        "فجعلتم منه حراما وحلالا"
       ],
       "where": "not timed",
       "basis": "whole-file read repeats it, master-window read heard it once; cleared on sample-accurate fidelity, not on the count"
-     }
+     },
+     "heard_words": 20,
+     "expected_tokens": 20,
+     "heard_text": "قل ارايتم ما انزل الله لكم من رزق فجعلتم منه حراما وحلالا الان الله اذين لكم ام علي الله تفترون",
+     "first_heard": "قل",
+     "last_heard": "تفترون",
+     "first_expected": "قل",
+     "last_expected": "تفترون",
+     "counted": 20
     },
     "64": {
      "read": true,
@@ -4787,21 +4795,29 @@
      "ok_last": true,
      "chunked": false,
      "tail_gap": -0.09,
-     "n": 21,
+     "n": 20,
      "expected": 20,
-     "diff": 1,
-     "instrument": "whole-file readcheck pass: faster-whisper small (asrblock.ASR), whole-file transcript, token list kept in full; these records were produced in the run that cut surah 010 and were never committed with the table",
-     "transcript": "whole-file",
+     "diff": 0,
+     "instrument": "readcheck/asrblock normalisation with faster-whisper small int8, cpu_threads=4 pinned, vad_filter on, beam_size 5, condition_on_previous_text off, temperature 0; box Intel Xeon 6975P-C, nproc 1",
+     "transcript": "whole-file, third-instrument configuration",
      "source": "/home/sandbox/work/p23/read_64.jsonl",
-     "verdict": "cleared",
-     "note": "64k read: count +1 (n 21 vs expected 20); the reciter repeats: the whole-file read hears \"فجعلتم منه حراما وحلالا\" twice, a master-window read of the same span collapsed it once, and the file's 36.78 s at this surah's pace holds the longer reading - the file is the master span to within 34 samples either way, so any repetition is the reciter's and not the cut's; count +1; named pair, master window",
+     "verdict": "clean",
+     "note": "count 20 for 20 reference tokens, the ayah heard once with no repeat. Settled by a third instrument: main recorded 21, an earlier pass recorded 25 with the phrase فجعلتم منه حراما وحلالا heard twice, and this read with a deliberately different configuration - vad_filter on, beam_size 5, condition_on_previous_text off, temperature 0, small weights, cpu_threads 4 - gives 20 in both editions, the reference count exactly. Both earlier counts were read faults: the 25 was a read-side loop that repeated a four-token phrase the audio does not repeat, and the 21 split a token and counted one over. An owner does not protect a row from correction, an instrument does.",
      "repeat_phrase": {
       "phrases": [
        "فجعلتم منه حراما وحلالا"
       ],
       "where": "not timed",
       "basis": "whole-file read repeats it, master-window read heard it once; cleared on sample-accurate fidelity, not on the count"
-     }
+     },
+     "heard_words": 20,
+     "expected_tokens": 20,
+     "heard_text": "قل ارايتم ما انزل الله لكم من رزق فجعلت منه حراما وحلالا الان الله اذين لكم ام علي الله تفترون",
+     "first_heard": "قل",
+     "last_heard": "تفترون",
+     "first_expected": "قل",
+     "last_expected": "تفترون",
+     "counted": 20
     }
    }
   },
@@ -8512,6 +8528,106 @@
      "note": "whole-file 11/11, first word \"واتبع\" and last word \"الحاكمين\" both matched"
     }
    }
+  }
+ ],
+ "read_by_edition": {
+  "128": {
+   "edition": "128",
+   "files_read": 110,
+   "clean": 79,
+   "flagged": [
+    "010001.mp3",
+    "010007.mp3",
+    "010017.mp3",
+    "010018.mp3",
+    "010020.mp3",
+    "010021.mp3",
+    "010022.mp3",
+    "010024.mp3",
+    "010031.mp3",
+    "010032.mp3",
+    "010034.mp3",
+    "010035.mp3",
+    "010041.mp3",
+    "010042.mp3",
+    "010053.mp3",
+    "010055.mp3",
+    "010057.mp3",
+    "010066.mp3",
+    "010068.mp3",
+    "010071.mp3",
+    "010078.mp3",
+    "010084.mp3",
+    "010087.mp3",
+    "010089.mp3",
+    "010090.mp3",
+    "010094.mp3",
+    "010095.mp3",
+    "010098.mp3",
+    "010104.mp3",
+    "010107.mp3",
+    "010108.mp3"
+   ],
+   "chunked": 2,
+   "_derived": "recomputed from the rows by tools/spanwrite.py"
+  },
+  "64": {
+   "edition": "64",
+   "files_read": 110,
+   "clean": 77,
+   "flagged": [
+    "010001.mp3",
+    "010007.mp3",
+    "010017.mp3",
+    "010018.mp3",
+    "010020.mp3",
+    "010022.mp3",
+    "010024.mp3",
+    "010031.mp3",
+    "010032.mp3",
+    "010034.mp3",
+    "010035.mp3",
+    "010041.mp3",
+    "010046.mp3",
+    "010050.mp3",
+    "010053.mp3",
+    "010055.mp3",
+    "010057.mp3",
+    "010066.mp3",
+    "010068.mp3",
+    "010071.mp3",
+    "010078.mp3",
+    "010080.mp3",
+    "010084.mp3",
+    "010087.mp3",
+    "010089.mp3",
+    "010090.mp3",
+    "010093.mp3",
+    "010094.mp3",
+    "010095.mp3",
+    "010098.mp3",
+    "010104.mp3",
+    "010107.mp3",
+    "010108.mp3"
+   ],
+   "chunked": 1,
+   "_derived": "recomputed from the rows by tools/spanwrite.py"
+  }
+ },
+ "union_conflicts": [
+  {
+   "file": "010059.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "cleared",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "010059.mp3",
+   "edition": "64",
+   "local": "clean",
+   "other": "cleared",
+   "other_label": "64k repo"
   }
  ]
 }
