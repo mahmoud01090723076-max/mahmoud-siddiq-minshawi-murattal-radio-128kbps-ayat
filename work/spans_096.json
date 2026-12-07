@@ -1323,5 +1323,124 @@
  "master_refs": {
   "68": "11483208"
  },
- "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured."
+ "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured.",
+ "read_by_edition": {
+  "128": {
+   "edition": "128",
+   "files_read": 20,
+   "clean": 7,
+   "flagged": [
+    "096001.mp3",
+    "096006.mp3",
+    "096007.mp3",
+    "096008.mp3",
+    "096009.mp3",
+    "096010.mp3",
+    "096011.mp3",
+    "096012.mp3",
+    "096013.mp3",
+    "096015.mp3",
+    "096016.mp3",
+    "096017.mp3",
+    "096019.mp3"
+   ],
+   "chunked": 0,
+   "truncated": 0,
+   "hard_fail": [],
+   "adjudicated": {
+    "096007.mp3": "first word fused: heard \"ارايه استغني\" for \"ان راه استغني\"; sound-alike fusion at the ayah start, last word matches, no neighbour words (096:6 ends ليطغى, 096:8 starts ان الى), cleared",
+    "096019.mp3": "last word mangled: heard \"وقو تريب\" for \"واقترب\"; first words match, ends on the ayah last syllable (word end 6.34 vs speech end 6.35), cleared"
+   },
+   "method": "whole-file ASR (faster-whisper small int8, unprompted, word timestamps); coverage judged against the file's last speech end, not its duration (tolerance 0.5 s)",
+   "flagged_note": "flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated",
+   "_source": "128k repo"
+  },
+  "64": {
+   "edition": "64",
+   "files_read": 20,
+   "clean": 8,
+   "flagged": [
+    "096001.mp3",
+    "096007.mp3",
+    "096008.mp3",
+    "096009.mp3",
+    "096010.mp3",
+    "096011.mp3",
+    "096012.mp3",
+    "096013.mp3",
+    "096015.mp3",
+    "096016.mp3",
+    "096017.mp3",
+    "096019.mp3"
+   ],
+   "chunked": 0,
+   "truncated": 0,
+   "hard_fail": [],
+   "adjudicated": {
+    "096007.mp3": "first word fused: heard \"ارايه استغني\" for \"ان راه استغني\"; sound-alike fusion at the ayah start, last word matches, no neighbour words (096:6 ends ليطغى, 096:8 starts ان الى), cleared",
+    "096019.mp3": "last word mangled: heard \"وقو تريب\" for \"واقترب\"; first words match, ends on the ayah last syllable (word end 6.34 vs speech end 6.35), cleared"
+   },
+   "method": "whole-file ASR (faster-whisper small int8, unprompted, word timestamps); coverage judged against the file's last speech end, not its duration (tolerance 0.5 s)",
+   "flagged_note": "flagged files are recogniser word-splits or mangled letters at a correct boundary (first and last word compared to own ayah at letter level; see per-file report in the run message); none truncated",
+   "_source": "128k repo"
+  }
+ },
+ "union_conflicts": [
+  {
+   "file": "096000.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "096002.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "096003.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "096004.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "096005.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "096006.mp3",
+   "edition": "64",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "096014.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  },
+  {
+   "file": "096018.mp3",
+   "edition": "128",
+   "local": "clean",
+   "other": "unexamined",
+   "other_label": "64k repo"
+  }
+ ]
 }
