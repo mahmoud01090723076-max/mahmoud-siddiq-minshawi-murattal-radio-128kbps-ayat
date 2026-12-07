@@ -1,0 +1,1888 @@
+{
+ "surah": 47,
+ "surah_name": [
+  45,
+  47
+ ],
+ "edition": null,
+ "file_count": 31,
+ "parts": [
+  {
+   "part": 57,
+   "ref": "11483224"
+  }
+ ],
+ "grid_s": 0.45,
+ "note": "Part 57, ref 11483224, 045:30-047:30, 1782.264 s. Cut at the 0.45 s grid; 75 files per edition. 047030 ends at 1777.645, inside the 1777.20-1778.20 pause after its own last word, closing formula dropped. Both editions read whole-file, zero chunked, zero files at a negative gap beyond the pause.",
+ "files": [
+  {
+   "file": "047000.mp3",
+   "start_s": 1105.28,
+   "end_s": 1111.78,
+   "plan_span": 286650,
+   "samples_44100_plan": 286650,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 286650,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 286650,
+    "delta": 0
+   },
+   "read_counts": {
+    "128": {
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.08,
+     "counted": "whole",
+     "heard_text": "بسم الله الرحمن الرحيم",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.06,
+     "counted": "whole",
+     "heard_text": "بسم الله الرحمن الرحيم",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "047001.mp3",
+   "start_s": 1111.78,
+   "end_s": 1122.76,
+   "plan_span": 484218,
+   "samples_44100_plan": 484218,
+   "score": 0.986,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 484218,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 484218,
+    "delta": 0
+   },
+   "read_counts": {
+    "128": {
+     "heard_words": 8,
+     "expected_tokens": 8,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.08,
+     "counted": "whole",
+     "heard_text": "الذين كفروا وصدوا عن سبيل الله اضل اعمالهم",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "heard_words": 8,
+     "expected_tokens": 8,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.08,
+     "counted": "whole",
+     "heard_text": "الذين كفروا وصدوا عن سبيل الله اضل اعمالهم",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "047002.mp3",
+   "start_s": 1122.76,
+   "end_s": 1157.285,
+   "plan_span": 1522552,
+   "samples_44100_plan": 1522552,
+   "score": 0.817,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1522553,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1522553,
+    "delta": 1
+   },
+   "read_counts": {
+    "128": {
+     "heard_words": 27,
+     "expected_tokens": 18,
+     "diff": 9,
+     "chunked": false,
+     "tail_gap": 0.13,
+     "counted": "whole",
+     "heard_text": "والذين امنوا وعملوا الصالحات وامنوا بما نزل علي محمد وهو الحق من ربهم وامنوا بما نزل علي محمد وهو الحق من ربهم كفر عنهم سيئاتهم واصلح بالهم",
+     "adjudication": {
+      "pairs": [
+       [
+        "الصلحت",
+        "الصالحات وامنوا بما نزل علي محمد وهو الحق من ربهم",
+        "DIFFERENT"
+       ],
+       [
+        "سياتهم",
+        "سيئاتهم",
+        "DIFFERENT"
+       ]
+      ],
+      "unexplained_tokens": 9
+     },
+     "verdict": "cleared",
+     "note": "\"وامنوا بما نزل علي محمد وهو الحق من ربهم\" heard twice in the transcript (9 tokens each run); the second run is the recogniser repeating the same phrase, not new audio - the file carries 1522553 samples against a plan span of 1522552, delta 1. وامنوا بما نزل علي محمد وهو الحق من ربهم heard as وامنوا",
+     "note_earlier": "void: the first read repeated a phrase of the same ayah twice",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "heard_words": 27,
+     "expected_tokens": 18,
+     "diff": 9,
+     "chunked": false,
+     "tail_gap": 0.13,
+     "counted": "whole",
+     "heard_text": "والذين امنوا وعملوا الصالحات وامنوا بما نزل علي محمد وهو الحق من ربهم وامنوا بما نزل علي محمد وهو الحق من ربهم كفر عنهم سيئاتهم واصلح بالهم",
+     "adjudication": {
+      "pairs": [
+       [
+        "الصلحت",
+        "الصالحات وامنوا بما نزل علي محمد وهو الحق من ربهم",
+        "DIFFERENT"
+       ],
+       [
+        "سياتهم",
+        "سيئاتهم",
+        "DIFFERENT"
+       ]
+      ],
+      "unexplained_tokens": 9
+     },
+     "verdict": "cleared",
+     "note": "\"وامنوا بما نزل علي محمد وهو الحق من ربهم\" heard twice in the transcript (9 tokens each run); the second run is the recogniser repeating the same phrase, not new audio - the file carries 1522553 samples against a plan span of 1522552, delta 1. وامنوا بما نزل علي محمد وهو الحق من ربهم heard as وامنوا",
+     "note_earlier": "void: the first read repeated a phrase of the same ayah twice",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "047003.mp3",
+   "start_s": 1157.285,
+   "end_s": 1181.98,
+   "plan_span": 1089050,
+   "samples_44100_plan": 1089050,
+   "score": 0.988,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1089050,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1089050,
+    "delta": 0
+   },
+   "read_counts": {
+    "128": {
+     "heard_words": 18,
+     "expected_tokens": 18,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.15,
+     "counted": "whole",
+     "heard_text": "ذلك بان الذين كفروا اتبعوا الباطل وان الذين امنوا اتبعوا الحق من ربهم كذلك يضرب الله للناس امثالهم",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "heard_words": 18,
+     "expected_tokens": 18,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.15,
+     "counted": "whole",
+     "heard_text": "ذلك بان الذين كفروا اتباع الباطل وان الذين امنوا اتباع الحق من ربهم كذلك يضرب الله للناس امثالهم",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "047004.mp3",
+   "start_s": 1181.98,
+   "end_s": 1242.19,
+   "plan_span": 2655261,
+   "samples_44100_plan": 2655261,
+   "score": 0.978,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 2655261,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 2655261,
+    "delta": 0
+   },
+   "read_counts": {
+    "128": {
+     "heard_words": 40,
+     "expected_tokens": 38,
+     "diff": 2,
+     "chunked": false,
+     "tail_gap": 0.14,
+     "counted": "whole",
+     "heard_text": "فاذا لقيتم الذين كفرو فضرب الرقاب حتي اذا اثخنتموهم فشد وثاق فامما منن بعد امما فدا حتي تضع الحرب او زارها ذلك ولو يشا الله لن تصر منهم ولكن ليبل و北عضكم ببعض والذين قتلوا في سبيل الله فلا يضل اعمالهم",
+     "adjudication": {
+      "pairs": [
+       [
+        "كفروا",
+        "كفرو",
+        "DIFFERENT"
+       ],
+       [
+        "فشدوا الوثاق فاما منا",
+        "فشد وثاق فامما منن",
+        "DIFFERENT"
+       ],
+       [
+        "واما",
+        "امما",
+        "DIFFERENT"
+       ],
+       [
+        "اوزارها",
+        "او زارها",
+        "split/merge"
+       ],
+       [
+        "لانتصر",
+        "لن تصر",
+        "DIFFERENT"
+       ],
+       [
+        "ليبلوا بعضكم",
+        "ليبل و北عضكم",
+        "DIFFERENT"
+       ],
+       [
+        "فلن",
+        "فلا",
+        "DIFFERENT"
+       ],
+       [
+        "اعملهم",
+        "اعمالهم",
+        "DIFFERENT"
+       ]
+      ],
+      "unexplained_tokens": 1
+     },
+     "verdict": "cleared",
+     "note": "كفروا heard as كفرو (orthographic); فشدوا الوثاق فاما منا heard as فشد وثاق فامما منن (orthographic); واما heard as امما (orthographic); اوزارها heard as او زارها (split/merge) [named pair]",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "heard_words": 39,
+     "expected_tokens": 38,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": 0.14,
+     "counted": "whole",
+     "heard_text": "فاذا لقيتم الذين كفرو فضرب الرقاب حتي اذا اثخنتموهم فشد وثاق فاما مننبعد واما فدا حتي تضع الحرب او زارها ولو يا شا الله لن تصر منهم ولكن ليبل وبعضكم ببعض والذين قتلوا في سبيل الله فلا يضل اعمالهم",
+     "adjudication": {
+      "pairs": [
+       [
+        "كفروا",
+        "كفرو",
+        "DIFFERENT"
+       ],
+       [
+        "فشدوا الوثاق",
+        "فشد وثاق",
+        "DIFFERENT"
+       ],
+       [
+        "منا بعد",
+        "مننبعد",
+        "DIFFERENT"
+       ],
+       [
+        "اوزارها ذلك",
+        "او زارها",
+        "DIFFERENT"
+       ],
+       [
+        "يشا",
+        "يا شا",
+        "DIFFERENT"
+       ],
+       [
+        "لانتصر",
+        "لن تصر",
+        "DIFFERENT"
+       ],
+       [
+        "ليبلوا بعضكم",
+        "ليبل وبعضكم",
+        "DIFFERENT"
+       ],
+       [
+        "فلن",
+        "فلا",
+        "DIFFERENT"
+       ],
+       [
+        "اعملهم",
+        "اعمالهم",
+        "DIFFERENT"
+       ]
+      ],
+      "unexplained_tokens": 3
+     },
+     "verdict": "cleared",
+     "note": "كفروا heard as كفرو (orthographic); فشدوا الوثاق heard as فشد وثاق (orthographic); منا بعد heard as مننبعد (orthographic); اوزارها ذلك heard as او زارها (orthographic) [named pair]",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "047005.mp3",
+   "start_s": 1242.19,
+   "end_s": 1248.1,
+   "plan_span": 260631,
+   "samples_44100_plan": 260631,
+   "score": 0.97,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 260631,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 260631,
+    "delta": 0
+   },
+   "read_counts": {
+    "128": {
+     "heard_words": 3,
+     "expected_tokens": 3,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.09,
+     "counted": "whole",
+     "heard_text": "سيهديهم ويصلح بالهم",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "heard_words": 3,
+     "expected_tokens": 3,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.09,
+     "counted": "whole",
+     "heard_text": "سيهديهم ويصلح بالهم",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "047006.mp3",
+   "start_s": 1248.1,
+   "end_s": 1255.59,
+   "plan_span": 330309,
+   "samples_44100_plan": 330309,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 330309,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 330309,
+    "delta": 0
+   },
+   "read_counts": {
+    "128": {
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.17,
+     "counted": "whole",
+     "heard_text": "ويدخلهم الجنه عرفها لهم",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "heard_words": 4,
+     "expected_tokens": 4,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.17,
+     "counted": "whole",
+     "heard_text": "ويدخلهم الجنه عرفها لهم",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "047007.mp3",
+   "start_s": 1255.59,
+   "end_s": 1270.73,
+   "plan_span": 667674,
+   "samples_44100_plan": 667674,
+   "score": 0.989,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 667674,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 667674,
+    "delta": 0
+   },
+   "read_counts": {
+    "128": {
+     "heard_words": 10,
+     "expected_tokens": 9,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": 0.22,
+     "counted": "whole",
+     "heard_text": "يا ايها الذين امنوا ان تنصر الله ينصركم ويثبت اقدامكم",
+     "adjudication": {
+      "pairs": [
+       [
+        "يايها",
+        "يا ايها",
+        "DIFFERENT"
+       ],
+       [
+        "تنصروا",
+        "تنصر",
+        "DIFFERENT"
+       ]
+      ],
+      "unexplained_tokens": 1
+     },
+     "verdict": "cleared",
+     "note": "يايها heard as يا ايها (orthographic); تنصروا heard as تنصر (orthographic) [named pair]",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "heard_words": 10,
+     "expected_tokens": 9,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": 0.2,
+     "counted": "whole",
+     "heard_text": "يا ايها الذين امنوا ان تنصر الله ينصركم ويسبت اقدامكم",
+     "adjudication": {
+      "pairs": [
+       [
+        "يايها",
+        "يا ايها",
+        "DIFFERENT"
+       ],
+       [
+        "تنصروا",
+        "تنصر",
+        "DIFFERENT"
+       ],
+       [
+        "ويثبت",
+        "ويسبت",
+        "DIFFERENT"
+       ]
+      ],
+      "unexplained_tokens": 1
+     },
+     "verdict": "cleared",
+     "note": "يايها heard as يا ايها (orthographic); تنصروا heard as تنصر (orthographic); ويثبت heard as ويسبت (orthographic) [named pair]",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "047008.mp3",
+   "start_s": 1270.73,
+   "end_s": 1279.865,
+   "plan_span": 402853,
+   "samples_44100_plan": 402853,
+   "score": 0.966,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 402854,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 402854,
+    "delta": 1
+   },
+   "read_counts": {
+    "128": {
+     "heard_words": 6,
+     "expected_tokens": 6,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.16,
+     "counted": "whole",
+     "heard_text": "والذين كفرو فتعسل لهم واضل اعمالهم",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "heard_words": 6,
+     "expected_tokens": 6,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.16,
+     "counted": "whole",
+     "heard_text": "والذين كفرو فتعسل لهم واضل اعمالهم",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "047009.mp3",
+   "start_s": 1279.865,
+   "end_s": 1291.725,
+   "plan_span": 523026,
+   "samples_44100_plan": 523026,
+   "score": 0.985,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 523055,
+    "delta": 29
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 523055,
+    "delta": 29
+   },
+   "read_counts": {
+    "128": {
+     "heard_words": 8,
+     "expected_tokens": 8,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.17,
+     "counted": "whole",
+     "heard_text": "ذلك بانهم كره ما انزل الله فاحبط اعمالهم",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "heard_words": 8,
+     "expected_tokens": 8,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.15,
+     "counted": "whole",
+     "heard_text": "ذلك بانهم كره ما انزل الله فاحبط اعمالهم",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "047010.mp3",
+   "start_s": 1291.725,
+   "end_s": 1315.65,
+   "plan_span": 1055093,
+   "samples_44100_plan": 1055093,
+   "score": 0.986,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1055093,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1055093,
+    "delta": 0
+   },
+   "read_counts": {
+    "128": {
+     "heard_words": 16,
+     "expected_tokens": 16,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.26,
+     "counted": "whole",
+     "heard_text": "افلم يسيروا في الارض فينظروا كيف كان عاقبه الذين من قبلهم دمر الله عليهم وللكافرين امثالها",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "heard_words": 17,
+     "expected_tokens": 16,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": 0.27,
+     "counted": "whole",
+     "heard_text": "اف لم يسيروا في الارض فينظروا كيف كان عاقبه الذين من قبلهم دمر الله عليهم وللكافرين امثالها",
+     "adjudication": {
+      "pairs": [
+       [
+        "افلم",
+        "اف لم",
+        "split/merge"
+       ],
+       [
+        "عقبه",
+        "عاقبه",
+        "DIFFERENT"
+       ],
+       [
+        "وللكفرين امثلها",
+        "وللكافرين امثالها",
+        "DIFFERENT"
+       ]
+      ],
+      "unexplained_tokens": 0
+     },
+     "verdict": "cleared",
+     "note": "افلم heard as اف لم (split/merge); عقبه heard as عاقبه (orthographic); وللكفرين امثلها heard as وللكافرين امثالها (orthographic) [named pair]",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "047011.mp3",
+   "start_s": 1315.65,
+   "end_s": 1330.315,
+   "plan_span": 646727,
+   "samples_44100_plan": 646727,
+   "score": 0.988,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 646727,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 646727,
+    "delta": 0
+   },
+   "read_counts": {
+    "128": {
+     "heard_words": 11,
+     "expected_tokens": 11,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.2,
+     "counted": "whole",
+     "heard_text": "ذلك بان الله مولي الذين امن وان الكافرين لا مولي لهم",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "heard_words": 11,
+     "expected_tokens": 11,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.2,
+     "counted": "whole",
+     "heard_text": "ذلك بان الله مولي الذين امن وان الكافرين لا مولي لهم",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "047012.mp3",
+   "start_s": 1330.315,
+   "end_s": 1363.225,
+   "plan_span": 1451330,
+   "samples_44100_plan": 1451330,
+   "score": 0.971,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1451331,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1451331,
+    "delta": 1
+   },
+   "read_counts": {
+    "128": {
+     "heard_words": 22,
+     "expected_tokens": 22,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.13,
+     "counted": "whole",
+     "heard_text": "ان الله يدخل الذين امن وعمل الصالحات جنات تجري من تحتها الانهار والذين كفروا يتمتعون وياكلون كما تاكلوا الانعام والنار مثول لهم",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "heard_words": 22,
+     "expected_tokens": 22,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.13,
+     "counted": "whole",
+     "heard_text": "ان الله يدخل الذين امن وعمل الصالحات جنات تجري من تحتها الانهار والذين كفروا يتمتعون وياكلون كما تاكلوا الانعام والنار مثول لهم",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "047013.mp3",
+   "start_s": 1363.225,
+   "end_s": 1383.105,
+   "plan_span": 876708,
+   "samples_44100_plan": 876708,
+   "score": 0.952,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 876719,
+    "delta": 11
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 876719,
+    "delta": 11
+   },
+   "read_counts": {
+    "128": {
+     "heard_words": 14,
+     "expected_tokens": 14,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.22,
+     "counted": "whole",
+     "heard_text": "وكاي من قريه هي اشد قوه من قريه التي اخرجت كاهلكناهم فلا ناصر لهم",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "heard_words": 14,
+     "expected_tokens": 14,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.2,
+     "counted": "whole",
+     "heard_text": "وكاي من قريه هي اشد قوه من قريه التي اخرجت كاهلكناهم فلا ناصر لهم",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "047014.mp3",
+   "start_s": 1383.105,
+   "end_s": 1403.42,
+   "plan_span": 895892,
+   "samples_44100_plan": 895892,
+   "score": 0.989,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 895892,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 895892,
+    "delta": 0
+   },
+   "read_counts": {
+    "128": {
+     "heard_words": 13,
+     "expected_tokens": 13,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.19,
+     "counted": "whole",
+     "heard_text": "افمن كان علي بينه من ربه كمن زين له سوق عمله واتبعوا اهواهم",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "heard_words": 13,
+     "expected_tokens": 13,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.19,
+     "counted": "whole",
+     "heard_text": "افمن كان علي بينه من ربه كمن زين له سوق عمله والتبعوا اهواهم",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "047015.mp3",
+   "start_s": 1403.42,
+   "end_s": 1473.38,
+   "plan_span": 3085236,
+   "samples_44100_plan": 3085236,
+   "score": 0.957,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 3085236,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 3085236,
+    "delta": 0
+   },
+   "read_counts": {
+    "128": {
+     "heard_words": 44,
+     "expected_tokens": 44,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.19,
+     "counted": "whole",
+     "heard_text": "مثل الجنه التي وعد المتقون فيها انهار من ما غير اس وانهار من لبن لم يتغير طعمه وانهار من خمر لذه للشاربين وانهار من عسل مصفي ولهم فيها من كل الثمرات ومغفره من ربهم كمن هو خالد في النار وسقو ما حميما فقطع امعاهم",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "heard_words": 45,
+     "expected_tokens": 44,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": 0.18,
+     "counted": "whole",
+     "heard_text": "مثل الجنه التي وعد المتقون فيها انهار من ما غير اس وانهار من لبن لم يتغير طعمه وانهار من خمر لذه للشاربين وانهار من عسل مصفي ولهم فيها من كل الثمرات ومغفره من ربهم كمن هو خالد في النار وسقو ما حميم فقط طع امعاهم",
+     "adjudication": {
+      "pairs": [
+       [
+        "انهر",
+        "انهار",
+        "DIFFERENT"
+       ],
+       [
+        "اسن وانهر",
+        "اس وانهار",
+        "DIFFERENT"
+       ],
+       [
+        "وانهر",
+        "وانهار",
+        "DIFFERENT"
+       ],
+       [
+        "للشربين وانهر",
+        "للشاربين وانهار",
+        "DIFFERENT"
+       ],
+       [
+        "الثمرت",
+        "الثمرات",
+        "DIFFERENT"
+       ],
+       [
+        "خلد",
+        "خالد",
+        "DIFFERENT"
+       ],
+       [
+        "وسقوا",
+        "وسقو",
+        "DIFFERENT"
+       ],
+       [
+        "حميما فقطع",
+        "حميم فقط طع",
+        "DIFFERENT"
+       ]
+      ],
+      "unexplained_tokens": 1
+     },
+     "verdict": "cleared",
+     "note": "انهر heard as انهار (orthographic); اسن وانهر heard as اس وانهار (orthographic); وانهر heard as وانهار (orthographic); للشربين وانهر heard as للشاربين وانهار (orthographic) [named pair]",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "047016.mp3",
+   "start_s": 1473.38,
+   "end_s": 1507.165,
+   "plan_span": 1489918,
+   "samples_44100_plan": 1489918,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1489919,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1489919,
+    "delta": 1
+   },
+   "read_counts": {
+    "128": {
+     "heard_words": 24,
+     "expected_tokens": 24,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.08,
+     "counted": "whole",
+     "heard_text": "ومنهم من يستمع اليك حتي اذا خرجوا من عندك قالوا للذين اوتوا العلم ماذا قال انفا اولئك الذين طبع الله علي قلوبهم واتبعوا اهواهم",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "heard_words": 24,
+     "expected_tokens": 24,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.06,
+     "counted": "whole",
+     "heard_text": "ومنهم من يستمع اليك حتي اذا خرجوا من عندك قالوا للذين اوتوا العلم ماذا قال انفا اولئك الذين طبع الله علي قلوبهم واتبعوا اهواهم",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "047017.mp3",
+   "start_s": 1507.165,
+   "end_s": 1517.055,
+   "plan_span": 436150,
+   "samples_44100_plan": 436150,
+   "score": 0.952,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 436149,
+    "delta": -1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 436149,
+    "delta": -1
+   },
+   "read_counts": {
+    "128": {
+     "heard_words": 6,
+     "expected_tokens": 6,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.06,
+     "counted": "whole",
+     "heard_text": "والذين اهتدوا زادهم هدي واتاهم تقواهم",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "heard_words": 6,
+     "expected_tokens": 6,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.02,
+     "counted": "whole",
+     "heard_text": "والذين اهتدوا زادهم هدي واتاهم تقواهم",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "047018.mp3",
+   "start_s": 1517.055,
+   "end_s": 1542.505,
+   "plan_span": 1122344,
+   "samples_44100_plan": 1122344,
+   "score": 0.968,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1122345,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1122345,
+    "delta": 1
+   },
+   "read_counts": {
+    "128": {
+     "heard_words": 15,
+     "expected_tokens": 15,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.01,
+     "counted": "whole",
+     "heard_text": "فهل ينظرون الا الساعه ان تاتيهم بغته فقد جا اشراطها فاننا لهم اذا جاتهم ذكراهم",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "heard_words": 15,
+     "expected_tokens": 15,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.01,
+     "counted": "whole",
+     "heard_text": "فهل ينظرون الا الساعه ان تاتيهم بغته؟ فقد جا اشراطها فاننا لهم اذا جاتهم ذكراهم",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "047019.mp3",
+   "start_s": 1542.505,
+   "end_s": 1567.7,
+   "plan_span": 1111100,
+   "samples_44100_plan": 1111100,
+   "score": 0.979,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1111100,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1111100,
+    "delta": 0
+   },
+   "read_counts": {
+    "128": {
+     "heard_words": 14,
+     "expected_tokens": 14,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.18,
+     "counted": "whole",
+     "heard_text": "فعلم انه لا اله الا الله واستغفر لذنبك وللمؤمنين والمؤمنات والله يعلم متقلبكم ومثواكم",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "heard_words": 14,
+     "expected_tokens": 14,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.18,
+     "counted": "whole",
+     "heard_text": "فعلم انه لا اله الا الله واستغفر لذنبك وللمؤمنين والمؤمنات والله يعلم متقلبكم ومثواكم",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "047020.mp3",
+   "start_s": 1567.7,
+   "end_s": 1617.715,
+   "plan_span": 2205662,
+   "samples_44100_plan": 2205662,
+   "score": 0.886,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 2205662,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 2205662,
+    "delta": 0
+   },
+   "read_counts": {
+    "128": {
+     "heard_words": 35,
+     "expected_tokens": 27,
+     "diff": 8,
+     "chunked": false,
+     "tail_gap": 0.15,
+     "counted": "whole",
+     "heard_text": "ويقول الذين امنوا لو لا نزلت سوره فاذا انزلت سوره محكمه وذكره فيها القتال رايت الذين في قلوبهم مرض ينظرون اليك رايت الذين في قلوبهم مرض ينظرون اليك نظر المغشي عليه من الموت فاولي لهم",
+     "adjudication": {
+      "pairs": [
+       [
+        "لولا",
+        "لو لا",
+        "split/merge"
+       ],
+       [
+        "وذكر",
+        "وذكره",
+        "DIFFERENT"
+       ],
+       [
+        "",
+        "رايت الذين في قلوبهم مرض ينظرون اليك",
+        "DIFFERENT"
+       ]
+      ],
+      "unexplained_tokens": 7
+     },
+     "verdict": "cleared",
+     "note": "\"رايت الذين في قلوبهم مرض ينظرون اليك\" heard twice in the transcript (7 tokens each run); the second run is the recogniser repeating the same phrase, not new audio - the file carries 2205662 samples against a plan span of 2205662, delta 0. رايت الذين في قلوبهم مرض ينظرون اليك heard as رايت الذين في ",
+     "note_earlier": "void: the first read repeated a phrase of the same ayah twice",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "heard_words": 35,
+     "expected_tokens": 27,
+     "diff": 8,
+     "chunked": false,
+     "tail_gap": 0.15,
+     "counted": "whole",
+     "heard_text": "ويقول الذين امنوا لو لا نزلت سوره فاذا انزلت سوره محكمه وذكره فيها القتال رايت الذين في قلوبهم مرض ينظرون اليك رايت الذين في قلوبهم مرض ينظرون اليك نظر المغشي عليه من الموت فاولي لهم",
+     "adjudication": {
+      "pairs": [
+       [
+        "لولا",
+        "لو لا",
+        "split/merge"
+       ],
+       [
+        "وذكر",
+        "وذكره",
+        "DIFFERENT"
+       ],
+       [
+        "",
+        "رايت الذين في قلوبهم مرض ينظرون اليك",
+        "DIFFERENT"
+       ]
+      ],
+      "unexplained_tokens": 7
+     },
+     "verdict": "cleared",
+     "note": "\"رايت الذين في قلوبهم مرض ينظرون اليك\" heard twice in the transcript (7 tokens each run); the second run is the recogniser repeating the same phrase, not new audio - the file carries 2205662 samples against a plan span of 2205662, delta 0. رايت الذين في قلوبهم مرض ينظرون اليك heard as رايت الذين في ",
+     "note_earlier": "void: the first read repeated a phrase of the same ayah twice",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "047021.mp3",
+   "start_s": 1617.715,
+   "end_s": 1635.36,
+   "plan_span": 778144,
+   "samples_44100_plan": 778144,
+   "score": 0.946,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 778145,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 778145,
+    "delta": 1
+   },
+   "read_counts": {
+    "128": {
+     "heard_words": 12,
+     "expected_tokens": 12,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.1,
+     "counted": "whole",
+     "heard_text": "طاعه وقول معروف فاذا عزم الامر فلو صدق الله لكان خيرا لهم",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "heard_words": 12,
+     "expected_tokens": 12,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.1,
+     "counted": "whole",
+     "heard_text": "طاعه وقول معروف فاذا عزم الامر فلو صدق الله لكان خيرا لهم",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "047022.mp3",
+   "start_s": 1635.36,
+   "end_s": 1649.505,
+   "plan_span": 623794,
+   "samples_44100_plan": 623794,
+   "score": 0.989,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 623795,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 623795,
+    "delta": 1
+   },
+   "read_counts": {
+    "128": {
+     "heard_words": 10,
+     "expected_tokens": 10,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.18,
+     "counted": "whole",
+     "heard_text": "فهل عسيتم ان توليتم ان تفسدوا في الارض وتقطعوا ارحامكم؟",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "heard_words": 10,
+     "expected_tokens": 10,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.17,
+     "counted": "whole",
+     "heard_text": "فهل عسيتم ان توليتم ان تفسدوا في الارض وتقطعوا ارحامكم؟",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "047023.mp3",
+   "start_s": 1649.505,
+   "end_s": 1662.555,
+   "plan_span": 575506,
+   "samples_44100_plan": 575506,
+   "score": 0.986,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 575505,
+    "delta": -1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 575505,
+    "delta": -1
+   },
+   "read_counts": {
+    "128": {
+     "heard_words": 7,
+     "expected_tokens": 7,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.11,
+     "counted": "whole",
+     "heard_text": "اولئك الذين لعنهم الله فاصمهم واعما بصارهم",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "heard_words": 7,
+     "expected_tokens": 7,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.11,
+     "counted": "whole",
+     "heard_text": "اولئك الذين لعنهم الله فاصمهم واعما بصارهم",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "047024.mp3",
+   "start_s": 1662.555,
+   "end_s": 1675.36,
+   "plan_span": 564700,
+   "samples_44100_plan": 564700,
+   "score": 1.0,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 564701,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 564701,
+    "delta": 1
+   },
+   "read_counts": {
+    "128": {
+     "heard_words": 7,
+     "expected_tokens": 7,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.36,
+     "counted": "whole",
+     "heard_text": "افلا يتدبرون القران ام علي قلوب اقفالها",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "heard_words": 7,
+     "expected_tokens": 7,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.36,
+     "counted": "whole",
+     "heard_text": "افلا يتذبرون القران ام علي قلوب اقفالها",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "047025.mp3",
+   "start_s": 1675.36,
+   "end_s": 1694.655,
+   "plan_span": 850910,
+   "samples_44100_plan": 850910,
+   "score": 0.976,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 850910,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 850910,
+    "delta": 0
+   },
+   "read_counts": {
+    "128": {
+     "heard_words": 17,
+     "expected_tokens": 16,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": 0.1,
+     "counted": "whole",
+     "heard_text": "ان الذين رتدوا علي ادبارهم من بعد ما تبين لهم الهدي الشيطان سول لهم وام لا لهم",
+     "adjudication": {
+      "pairs": [
+       [
+        "ارتدوا",
+        "رتدوا",
+        "DIFFERENT"
+       ],
+       [
+        "ادبرهم",
+        "ادبارهم",
+        "DIFFERENT"
+       ],
+       [
+        "الشيطن",
+        "الشيطان",
+        "DIFFERENT"
+       ],
+       [
+        "واملي",
+        "وام لا",
+        "DIFFERENT"
+       ]
+      ],
+      "unexplained_tokens": 1
+     },
+     "verdict": "cleared",
+     "note": "ارتدوا heard as رتدوا (orthographic); ادبرهم heard as ادبارهم (orthographic); الشيطن heard as الشيطان (orthographic); واملي heard as وام لا (orthographic) [named pair]",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "heard_words": 17,
+     "expected_tokens": 16,
+     "diff": 1,
+     "chunked": false,
+     "tail_gap": 0.1,
+     "counted": "whole",
+     "heard_text": "ان الذين رتدوا علي ادبارهم من بعد ما تبين لهم الهدي الشيطان سول لهم وام لا لهم",
+     "adjudication": {
+      "pairs": [
+       [
+        "ارتدوا",
+        "رتدوا",
+        "DIFFERENT"
+       ],
+       [
+        "ادبرهم",
+        "ادبارهم",
+        "DIFFERENT"
+       ],
+       [
+        "الشيطن",
+        "الشيطان",
+        "DIFFERENT"
+       ],
+       [
+        "واملي",
+        "وام لا",
+        "DIFFERENT"
+       ]
+      ],
+      "unexplained_tokens": 1
+     },
+     "verdict": "cleared",
+     "note": "ارتدوا heard as رتدوا (orthographic); ادبرهم heard as ادبارهم (orthographic); الشيطن heard as الشيطان (orthographic); واملي heard as وام لا (orthographic) [named pair]",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "047026.mp3",
+   "start_s": 1694.655,
+   "end_s": 1714.445,
+   "plan_span": 872738,
+   "samples_44100_plan": 872738,
+   "score": 0.976,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 872739,
+    "delta": 1
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 872739,
+    "delta": 1
+   },
+   "read_counts": {
+    "128": {
+     "heard_words": 15,
+     "expected_tokens": 15,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.11,
+     "counted": "whole",
+     "heard_text": "ذلك بانهم قالوا للذين كره ما نزل الله سنطيعكم في بعض الامو والله يعلم اسرارهم",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "heard_words": 15,
+     "expected_tokens": 15,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.11,
+     "counted": "whole",
+     "heard_text": "ذلك بانهم قالوا للذين كره ما نزل الله سنطيعكم في بعض الامو والله يعلم اسرارهم",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "047027.mp3",
+   "start_s": 1714.445,
+   "end_s": 1726.75,
+   "plan_span": 542651,
+   "samples_44100_plan": 542651,
+   "score": 0.963,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 542651,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 542651,
+    "delta": 0
+   },
+   "read_counts": {
+    "128": {
+     "heard_words": 7,
+     "expected_tokens": 7,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": -0.12,
+     "counted": "whole",
+     "heard_text": "فكيف اذا توفتهم الملائكه يضربون وجوههم وادبارهم؟",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "heard_words": 7,
+     "expected_tokens": 7,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.22,
+     "counted": "whole",
+     "heard_text": "فكيف اذا توفتهم الملائكه يضربون وجوههم وادبارهم",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "047028.mp3",
+   "start_s": 1726.75,
+   "end_s": 1741.14,
+   "plan_span": 634599,
+   "samples_44100_plan": 634599,
+   "score": 0.979,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 634599,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 634599,
+    "delta": 0
+   },
+   "read_counts": {
+    "128": {
+     "heard_words": 10,
+     "expected_tokens": 10,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.18,
+     "counted": "whole",
+     "heard_text": "ذلك بانهم اتبعوا ما اسخط الله وكرهوا رضوانه فاحبط اعمالهم",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "heard_words": 10,
+     "expected_tokens": 10,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.18,
+     "counted": "whole",
+     "heard_text": "ذلك بانهم اتبعوا ما اسخط الله وكرهوا رضوانه فاحبط اعمالهم",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "047029.mp3",
+   "start_s": 1741.14,
+   "end_s": 1753.43,
+   "plan_span": 541989,
+   "samples_44100_plan": 541989,
+   "score": 0.962,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 541989,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 541989,
+    "delta": 0
+   },
+   "read_counts": {
+    "128": {
+     "heard_words": 11,
+     "expected_tokens": 11,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.19,
+     "counted": "whole",
+     "heard_text": "ام حسب الذين في قلوبهم مرض ان لا يخرج الله اضغانهم",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "heard_words": 11,
+     "expected_tokens": 11,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.19,
+     "counted": "whole",
+     "heard_text": "ام حسب الذين في قلوبهم مرض ان لا يخرج الله اضغانهم",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    }
+   }
+  },
+  {
+   "file": "047030.mp3",
+   "start_s": 1753.43,
+   "end_s": 1777.33,
+   "plan_span": 1053990,
+   "samples_44100_plan": 1053990,
+   "score": 0.968,
+   "128": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "128000",
+    "samples": 1053990,
+    "delta": 0
+   },
+   "64": {
+    "sr": "44100",
+    "ch": 2,
+    "br": "64000",
+    "samples": 1053990,
+    "delta": 0
+   },
+   "read_counts": {
+    "128": {
+     "heard_words": 12,
+     "expected_tokens": 12,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.21,
+     "counted": "whole",
+     "heard_text": "ولو نشا لاريناكهم فلعرفتهم بسيماهم ولتعرفنهم في لحن القول والله يعلم اعمالكم",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    },
+    "64": {
+     "heard_words": 12,
+     "expected_tokens": 12,
+     "diff": 0,
+     "chunked": false,
+     "tail_gap": 0.21,
+     "counted": "whole",
+     "heard_text": "ولو نشا لاريناكهم فلعرفتهم بسيماهم ولتعرفنهم في لحن القول والله يعلم اعمالكم",
+     "verdict": "clean",
+     "note": "",
+     "instrument": "readcheck.py read_file (tools/ main, fixed reader: counted from the whole-file token list, text stored untruncated, counted=whole on every row) + wordcount against tools/text_tokens.json",
+     "transcript": "whole-file"
+    }
+   }
+  }
+ ]
+}
