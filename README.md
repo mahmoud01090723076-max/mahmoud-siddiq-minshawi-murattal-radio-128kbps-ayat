@@ -2031,3 +2031,21 @@ Read this before writing a table.
     the AUDIO carries, checked against level, never from the last token the read happened to emit; a token sitting inside digital silence
     is a phantom and no boundary question may be built on it. The 64 edition's count of 24 is corrected to 18 on the same pass, the six
     extra tokens being a repeated station line hallucinated past the ayah's last word.
+
+208. A READ MUST CARRY THE SEQUENCE IT HEARD, NOT TWO WORDS AND THREE HUNDRED CHARACTERS. (main, 2026-12-08, after the
+    boundary check was prototyped and found unbuildable on the record as it stands.) The read files give each row a
+    first and a last heard word as fields and truncate the transcript at 300 characters, so the middle of a read is
+    not in the record at all. That is enough to pair two words and not enough to place a boundary: over the six
+    surahs that carry read files (019 to 024, 605 rows) the two-word comparison resolved 335 rows, could not resolve
+    152 for reasons that have nothing to do with boundaries - اولئك heard as اولائك, الصارقين as الصادقين, the article
+    dropped from الا الرحيم, the muqatta openings spelled out letter by letter - and matched a hundred more against
+    another ayah's first or last token because the word was common: قال opens eight ayahs of سورة مريم. A word that
+    opens eight ayahs is not a position. With the sequence, the check is an alignment, and an alignment is decisive
+    against both defects this class has produced: a missing boundary makes a row's sequence span two ayahs, and a
+    shifted plan puts every row's sequence at the wrong index. So from now on a read carries the full heard token
+    sequence per row. Existing read files are NOT rewritten to satisfy a check invented afterwards - they are the
+    record of what was produced, and filling them in afterwards is the same error as filling a null row with a
+    plausible value. A surah whose reads predate the field is a surah where the boundary check is PARTIAL, and the
+    gate says which of the two it ran per surah, so the number is honest about its own strength and improves by
+    itself as new reads are produced. A muqatta opening is its own class and not a spelling case: the two sides can
+    disagree about how many tokens exist, which is a boundary problem wearing a spelling costume.
