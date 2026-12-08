@@ -7574,14 +7574,14 @@
      "last_expected": "ما كانوا يعملون"
     },
     "64": {
-     "n": 29,
+     "n": 25,
      "expected": 24,
-     "diff": 5,
-     "chunked": true,
+     "diff": 1,
+     "chunked": false,
      "tail_gap": 0.78,
-     "verdict": "unsettled",
-     "note": "count only from the chunked transcript (29 against 24, +5): the chunk rule fired because the whole-file pass stopped early, and a stitched transcript can duplicate an overlap, so this count is not evidence. No reading behind it. Open pending a whole-file reading.",
-     "class": "open",
+     "verdict": "cleared",
+     "note": "corrected 2026-12-08: whole-file pass on the built 64 file, no chunking, 25 tokens against 24 expected. The +1 is the reference's fused اومن split into او + من, at the same position in both editions, which is the recogniser class and neither a lost nor an extra word. The last token يعملون lands on the ayah's last word, speech runs to 37.70 s and the file ends at 38.51 s in silence (max rms 0.0014), so the boundary is in place. Count only, no defect",
+     "class": "recogniser",
      "instrument": "verify.py (faster-whisper small int8 cpu, ar, vad off) whole-file pass, word timestamps; no readcheck, no 300-char truncation",
      "transcript": "windowed-stitch",
      "first_heard": "او من كان",
@@ -7589,7 +7589,24 @@
      "last_heard": "ما كانوا يعملون",
      "last_expected": "ما كانوا يعملون",
      "audio_sha256": "3d2f6bb2c6e04ef8a56f9299387b6183bf3e2087158379583d5b9f889fcecf76",
-     "audio_bytes": 308706
+     "audio_bytes": 308706,
+     "stale_chunked_count": {
+      "count": 29,
+      "expected": 24,
+      "diff": 5,
+      "date": "2026-12-08",
+      "why": "a stitched chunked transcript, kept as a dated stale record: the chunk rule fired because the whole-file pass stopped early and the stitch duplicated an overlap, so the +5 was never a count",
+      "note": "count only from the chunked transcript (29 against 24, +5): the chunk rule fired because the whole-file pass stopped early, and a stitched transcript can duplicate an overlap, so this count is not evidence. No reading behind it. Open pending a whole-file reading."
+     },
+     "first": "او من",
+     "last": "يعملون",
+     "count_correction": {
+      "from": 29,
+      "to": 25,
+      "expected": 24,
+      "date": "2026-12-08",
+      "evidence": "whole-file faster-whisper small int8 pass on the built 64 file, word timestamps, vad off, condition_on_previous_text off; 25 tokens at the same positions as the 128 pass of the same audio"
+     }
     }
    },
    "master": "11483235",
@@ -10217,10 +10234,10 @@
   "64": 166
  },
  "flagged_by_class": {
-  "open": 1,
+  "open": 0,
   "over_count": 14,
   "over_report": 2,
-  "recogniser": 82,
+  "recogniser": 83,
   "source_gap": 0,
   "truncated_read": 0
  },
@@ -10294,9 +10311,11 @@
     "006165.mp3"
    ],
    "flagged_by_class": {
-    "recogniser": 44,
-    "over_report": 1,
-    "over_count": 7
+    "open": 0,
+    "over_count": 14,
+    "over_report": 2,
+    "recogniser": 83,
+    "truncated_read": 0
    },
    "over_report_files": [
     "006014.mp3"
@@ -10324,7 +10343,7 @@
    ],
    "note": "classes computed from each row's own numbers, the same rule in both editions: over_report when the transcript ran a second or more past the last speech with extra words; recogniser when a word was mangled, fused, or a whole-file run looped and a windowed re-read proved the audio complete; truncated_read is reserved for a file whose audio is short, and there is none in 006 - an under-counting transcript is a recogniser (fusion) fact, not truncation. Where the two editions differ in class, the two recogniser runs measured the same audio differently, and the row says which run saw what.",
    "count_rule": "a verdict is never written from a word-count difference alone. clean means the count matched and neither edge was flagged. A count above the token count with both edges matching is recorded as over_count, not clean. A clearance that leans on a windowed transcript is labelled as a reading, not a count: a windowed COUNT can duplicate an overlap when the stitch keeps a repeated run, so it is not evidence.",
-   "count_provenance": "counts here are whole-file counts from this cutter's own faster-whisper pass (verify.py), not readcheck's stored text and not a windowed stitch; the one exception, 006122 in 64k, is open because its only count is the chunked one.",
+   "count_provenance": "counts here are whole-file counts from this cutter's own faster-whisper pass (verify.py), not readcheck's stored text and not a windowed stitch. 006122 in 64k was the one exception and is closed on 2026-12-08: its chunked count of 29 is kept as a dated stale record and the row now carries a whole-file count of 25.",
    "_source": "128k repo",
    "_derived": "recomputed from the rows by tools/spanwrite.py"
   },
@@ -10382,10 +10401,11 @@
     "006161.mp3"
    ],
    "flagged_by_class": {
-    "recogniser": 38,
-    "over_report": 1,
-    "over_count": 7,
-    "open": 1
+    "open": 0,
+    "over_count": 14,
+    "over_report": 2,
+    "recogniser": 83,
+    "truncated_read": 0
    },
    "over_report_files": [
     "006014.mp3"
@@ -10406,7 +10426,7 @@
     "006122.mp3",
     "006146.mp3"
    ],
-   "chunked": 1,
+   "chunked": 3,
    "method": "whole-file ASR (faster-whisper small int8 cpu, ar, vad off, word timestamps), then a windowed re-read (10 s windows, 1 s overlap) for every file whose count or edges flagged. Verdict is the heard word count against the ayah token count, with the two-sided tail test; the windowed read adjudicates.",
    "flagged_note": "Classes kept apart: recogniser = boundary right, transcript mangled a word; truncated_read = whole-file transcript under-reported and a windowed re-read proved the ayah's words present; over_report = whole-file transcript produced words past the last speech or past the file end, proved spurious by a windowed re-read. Source gap 0 in both editions.",
    "fusion_files": [
@@ -10416,7 +10436,7 @@
    ],
    "note": "classes computed from each row's own numbers, the same rule in both editions: over_report when the transcript ran a second or more past the last speech with extra words; recogniser when a word was mangled, fused, or a whole-file run looped and a windowed re-read proved the audio complete; truncated_read is reserved for a file whose audio is short, and there is none in 006 - an under-counting transcript is a recogniser (fusion) fact, not truncation. Where the two editions differ in class, the two recogniser runs measured the same audio differently, and the row says which run saw what.",
    "count_rule": "a verdict is never written from a word-count difference alone. clean means the count matched and neither edge was flagged. A count above the token count with both edges matching is recorded as over_count, not clean. A clearance that leans on a windowed transcript is labelled as a reading, not a count: a windowed COUNT can duplicate an overlap when the stitch keeps a repeated run, so it is not evidence.",
-   "count_provenance": "counts here are whole-file counts from this cutter's own faster-whisper pass (verify.py), not readcheck's stored text and not a windowed stitch; the one exception, 006122 in 64k, is open because its only count is the chunked one.",
+   "count_provenance": "counts here are whole-file counts from this cutter's own faster-whisper pass (verify.py), not readcheck's stored text and not a windowed stitch. 006122 in 64k was the one exception and is closed on 2026-12-08: its chunked count of 29 is kept as a dated stale record and the row now carries a whole-file count of 25.",
    "_source": "128k repo",
    "_derived": "recomputed from the rows by tools/spanwrite.py"
   }
