@@ -16,7 +16,7 @@
  },
  "38": {
   "code": 38,
-  "count": 20,
+  "count": 19,
   "direction": "down",
   "evaluated": 12137,
   "history": [
@@ -29,9 +29,14 @@
     "count": 20,
     "set_in": "593902db5e873fb7ff31df3aaa7387f667b59019",
     "why": "lowered: the population is 20 row-editions on the current tree, five below the 25 set when the check was born. The five that closed did so by being read to the end of their audio, so the threshold now sits on the population and can fail again the moment a new row stops early"
+   },
+   {
+    "count": 19,
+    "set_in": "d20bdfd91ff19963a3ff3484b58429cf1769a097",
+    "why": "lowered: the population is 19 row-editions after 012063[64] and 030024[128] were read to the end of their audio on a windowed pass, so the baseline follows the rows down and still fails above the population"
    }
   ],
-  "set_in": "593902db5e873fb7ff31df3aaa7387f667b59019",
+  "set_in": "d20bdfd91ff19963a3ff3484b58429cf1769a097",
   "unit": "row-edition",
   "what": "a positive verdict on a pass that stops before the end of the audio with no windowed recovery"
  },
