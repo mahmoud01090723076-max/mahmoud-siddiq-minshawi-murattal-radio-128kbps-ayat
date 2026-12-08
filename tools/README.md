@@ -990,15 +990,15 @@ function of its words and side, so it is now memoized on (words, reference, side
 part completes in 79 s with the call ceiling no longer binding. A cost function called from inside
 a DP is memoized on its inputs or it becomes a timeout.
 
-## A plan file belongs to a part, not to a surah
+## A plan file belongs to a part, not to a surah - and a part cannot be the provenance for a surah
 
-Parts 14 and 16 already carried plan files from other surahs cut out of them - plan_11483202.json
-holding 005106-120, plan_11483235.json holding 007's rows. When 006 was cut from the same parts,
-its rows went in beside them: a segments_006 key, a files_006 key where the file was a files list,
-and a note_006 saying the part spans two surahs. Every pre-existing key stayed byte-identical -
-grid_s, part, ref, segments, files, surah_range - which is the check the gate runs, hunk by hunk,
-because those plans are the provenance for files already on main. No rename, no restructure: the
-convention is that a part's plan file carries every surah cut from that part under its own key.
+The member is withdrawn. A plan file is keyed by the master ref, so when a part carries two surahs the first one
+cut from it owns the path; the segments_<surah> convention that was meant to answer this is used in 2 of the 48
+files. Measured over the 126 surah-part pairs whose spans file carries one surah: 77 plan files hold that surah's
+own segments, 33 do not exist, 12 hold only another surah's, 4 are empty. 004 is the case: no plan file carries a
+single 004 segment, and the one file naming a 004 part holds 005000-005002. Segment names and the grid live in
+spans_<surah>.json, which everything reads and which carries start_s, end_s and plan_span that a plan file never
+did; so the member is removed rather than qualified, and the 48 files sit in work/scratch/ as history.
 
 ## A dip cut cannot be cleared by reading
 

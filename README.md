@@ -2063,3 +2063,29 @@ Read this before writing a table.
     adds. Any file that cannot be shown additive goes to the owner with the differing rows rather than into the series.
     Two lanes have lost time tonight to the same shape from the other direction - a stale tip and a stale README - and
     this is the rule that makes the staleness visible before it becomes content.
+
+210. A PLAN FILE IS KEYED BY THE PART, SO IT CANNOT BE THE PROVENANCE FOR THE SURAH. (main, 2026-12-08, after this
+    lane measured the plan member and the owner's call was to drop it.) A plan file's name is plan_<ref>.json, and
+    <ref> identifies a master recording, not a surah; when a part carries two surahs, the first surah cut from it
+    takes the path and the second has nowhere to go. The convention that was meant to answer this - a segments_<surah>
+    key beside the base key - is followed in exactly 2 of the 48 files. Measured over the 126 surah-part pairs whose
+    spans file carries one surah: 77 have a plan file holding that surah's own segments, 33 have no plan file at all,
+    12 have a plan file holding only ANOTHER surah's segments, and 4 are empty. 004 is the case to read: no plan file
+    anywhere carries a single 004 segment, and the one file that mentions a 004 part (plan_11483194.json, part 11)
+    holds 005000-005002, so a reader of the 004 record who followed the plan would be handed 005's files. Nothing in
+    the tree reads a plan file - no tool, no gate line, no README reference - and its content is a subset of what the
+    spans file already carries: bare file names with no start_s, end_s or plan_span, plus a grid_s. So the member was
+    dropped rather than qualified, and the 48 files moved to work/scratch/, where they stay recoverable and outside
+    every glob that reads work/. The test for the next shared member is this one: if the file cannot say which surah
+    it is about, it cannot be cited as the provenance for that surah.
+
+211. A FILE THAT LEAVES A SHARED PROJECTION TAKES THE DIGEST WITH IT IN THE SAME COMMIT. (main, 2026-12-08, the plan
+    removal.) work/.edition-shared.sha256 is a projection of work/, so moving 48 files out of work/ changed it: the
+    projection went from 197 to 149 files and the digest from the old sha to 360c8f78. A commit that moved the files
+    and left the digest behind would be a commit whose gate line 46 says the editions disagree about work/, which is
+    the one line that cannot be true when both editions got the same move - and the honest reading of that red line is
+    that the tree is inconsistent, not that the move was wrong. So the digest rewrite travels in the same commit as
+    the move, both editions, and the gate is then run on the committed shape rather than before it: exit 46 reads
+    "the shared fields of 149 work file(s) match the committed digest 360c8f78", the same digest in both editions.
+    Corollary for any later move: recompute the projection before the commit, never after the push, and never push a
+    digest that was computed against a tree you have since changed.
