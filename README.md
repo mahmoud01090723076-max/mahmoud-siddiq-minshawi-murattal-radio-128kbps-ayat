@@ -2005,6 +2005,20 @@ Read this before writing a table.
     committing and confirm that every line you did not write is unchanged. If a diff shows deletions you cannot account for, stop
     and read them. The same discipline covers values: read the tip, the count or the file at the moment of writing it, never from
     a copy made while working, because a stale value and a stale file fail the same way and only one of them is visible in a diff.
+208. A DERIVED VALUE IS RECOMPUTED ON EVERY PATH WHERE ITS INPUT CAN CHANGE, AND A MERGE THAT WOULD DISCARD A SIDE
+    FAILS INSTEAD OF RESOLVING. (main, 2026-12-08, on tools/spanwrite.py.) Two defects in one writer, both silent, both
+    found by using it. First: spanwrite recomputed the chunked count when it wrote a table and did not recompute
+    flagged_by_class, though that function lives in the same file and its docstring promises a derived header cannot go
+    stale. A row that changed class therefore left the header saying open 1 while the rows said open 0, and the gate reads
+    the header, not the rows. A derived value is recomputed on every path where its input can change, not on the path
+    somebody remembered: the write path now runs the same recount the sweep runs, so the promise holds by construction.
+    Second: the merge took the other edition's blocks from the --other file, so an edit to that edition's block in the
+    local file was overwritten by the other clone's older copy, with no error and no line of output. What a merge must
+    never do is choose one side and say nothing. It now refuses to write when two copies disagree on a field that decides
+    the verdict - n, expected, diff, verdict, class or chunked - naming the row, the edition and both values, and writes
+    past it only with --force, which prints what it drops. Differences in incidental fields still converge silently,
+    because that is the routine case and a merge that refuses it is a merge nobody can use. Both cases are in the module's
+    --self-test, and both fail against the code before this change, because a test that never saw the bug is not evidence.
 
     A CORRECTION, TWICE OVER (main, 2026-12-08, same night). It was reported that the ident template «اشتركوا في القناة» was absent
     from all 25 measured tails and that the hypothesis was dead, and then that 011056's 21.37 s tail was a content defect because 74 per
