@@ -221,7 +221,7 @@
  },
  "52": {
   "code": 52,
-  "count": 290,
+  "count": 0,
   "direction": "down",
   "evaluated": 12696,
   "history": [
@@ -229,9 +229,14 @@
     "count": 290,
     "set_in": "996c6f2183aaed8bc8b6ab06d4ada96cfa9e8fce",
     "why": "first baseline, and the 290 are a standing population rather than a birth count: every one of them is a block present in work/spans_part61.json, 145 files x 2 editions, carrying sr, ch, br, samples and delta and no audio digest. They are counted apart from the 1,798 entry-editions that carry no edition block at all, because an absent block is a schema shape (surahs 17, 18, 019 and 020 keep the facts under a per-edition read/ key; 005, 006, 037 and 065 to 078 carry no 64 block) while a present block without a digest is a hole a per-surah fill closes. The baseline sits on the second population so the check can fail the moment a new block is written without a digest, and it is not a licence to backfill: a digest written without re-reading the file is a claim about bytes nobody measured"
+   },
+   {
+    "count": 0,
+    "set_in": "8bf8104f9a66ec9df8b94d5dfbaea7442f92ed90",
+    "why": "lowered to zero: the 290 were every block of work/spans_part61.json, 145 files x 2 editions, and the file was withdrawn as a part-keyed duplicate under rule 210 rather than filled. All 145 of its rows are present in a surah-keyed file (23 in spans_055, 97 in spans_056, 25 in spans_057), so no row and no block was lost by the removal, and the population it counted no longer exists. From here a single present block without a digest is above the baseline and fails the line"
    }
   ],
-  "set_in": "996c6f2183aaed8bc8b6ab06d4ada96cfa9e8fce",
+  "set_in": "8bf8104f9a66ec9df8b94d5dfbaea7442f92ed90",
   "unit": "edition block",
   "what": "an edition block present in a spans entry with its sample facts and no audio digest, counted apart from the blocks that carry a digest and the entry-editions that carry no block at all. The fill is per surah when the surah is next touched, never in bulk"
  },
