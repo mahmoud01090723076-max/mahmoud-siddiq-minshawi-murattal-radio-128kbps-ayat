@@ -2005,7 +2005,7 @@ Read this before writing a table.
     committing and confirm that every line you did not write is unchanged. If a diff shows deletions you cannot account for, stop
     and read them. The same discipline covers values: read the tip, the count or the file at the moment of writing it, never from
     a copy made while working, because a stale value and a stale file fail the same way and only one of them is visible in a diff.
-208. A DERIVED VALUE IS RECOMPUTED ON EVERY PATH WHERE ITS INPUT CAN CHANGE, AND A MERGE THAT WOULD DISCARD A SIDE
+207. A DERIVED VALUE IS RECOMPUTED ON EVERY PATH WHERE ITS INPUT CAN CHANGE, AND A MERGE THAT WOULD DISCARD A SIDE
     FAILS INSTEAD OF RESOLVING. (main, 2026-12-08, on tools/spanwrite.py.) Two defects in one writer, both silent, both
     found by using it. First: spanwrite recomputed the chunked count when it wrote a table and did not recompute
     flagged_by_class, though that function lives in the same file and its docstring promises a derived header cannot go
