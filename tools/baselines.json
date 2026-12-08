@@ -219,5 +219,21 @@
   "unit": "row",
   "what": "a row whose heard head and tail both belong to the same OTHER ayah, so the read sat on a different ayah from the one the row claims - the shape a shifted plan leaves. Beside it, per surah, the classes that are not faults: resolved, unresolvable, muqatta, loose, ambiguous, skipped, with the surah line saying whether the check was decisive (full heard sequence present) or partial (two words only, which is every read produced before the sequence became a required field)"
  },
+ "52": {
+  "code": 52,
+  "count": 290,
+  "direction": "down",
+  "evaluated": 12986,
+  "history": [
+   {
+    "count": 290,
+    "set_in": "996c6f2183aaed8bc8b6ab06d4ada96cfa9e8fce",
+    "why": "first baseline, and the 290 are a standing population rather than a birth count: every one of them is a block present in work/spans_part61.json, 145 files x 2 editions, carrying sr, ch, br, samples and delta and no audio digest. They are counted apart from the 1,798 entry-editions that carry no edition block at all, because an absent block is a schema shape (surahs 17, 18, 019 and 020 keep the facts under a per-edition read/ key; 005, 006, 037 and 065 to 078 carry no 64 block) while a present block without a digest is a hole a per-surah fill closes. The baseline sits on the second population so the check can fail the moment a new block is written without a digest, and it is not a licence to backfill: a digest written without re-reading the file is a claim about bytes nobody measured"
+   }
+  ],
+  "set_in": "996c6f2183aaed8bc8b6ab06d4ada96cfa9e8fce",
+  "unit": "edition block",
+  "what": "an edition block present in a spans entry with its sample facts and no audio digest, counted apart from the blocks that carry a digest and the entry-editions that carry no block at all. The fill is per surah when the surah is next touched, never in bulk"
+ },
  "_how": "A baseline is the count of a code as of the commit it names in set_in - the commit the count was measured on, which is why the value can be a real sha rather than the commit that writes it. The gate fails when a count EXCEEDS its baseline and never when it equals it, so a check passes on the day it is born and every fixed row lowers the working number. A baseline RATCHETS DOWN (rule 200): lowering it is expected work and happens in the commit that closes the rows, naming them; raising it needs a stated reason in the entry itself, so a reviewer meets the justification beside the number. The gate checks the history on every run (exit 44) and refuses a raise with no reason."
 }
