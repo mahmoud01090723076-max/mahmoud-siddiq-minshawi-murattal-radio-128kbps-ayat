@@ -31,6 +31,9 @@ import json
 import sys
 
 EDITIONS = ('128', '64')
+# Fields that decide what a row-edition says. Two copies that disagree on one of these are two readings of the
+# same audio, and a merge that picks one is a correction disappearing without a word.
+CONTENT_FIELDS = ('n', 'expected', 'diff', 'verdict', 'class', 'chunked')
 LABEL_128 = '128k repo'
 
 
@@ -204,7 +207,7 @@ def recount_table(path, write=False):
 
 def merge(local, other, other_label):
     rep = {'filled': 0, 'agreed': 0, 'conflicts': [], 'rows_only_local': 0,
-           'rows_only_other': 0, 'supplied': {}}
+           'rows_only_other': 0, 'supplied': {}, 'diverged': [], 'converged': []}
     lrows = {f['file']: f for f in local.get('files') or []}
     orows = {f['file']: f for f in other.get('files') or []}
     for name in set(lrows) - set(orows):
@@ -225,16 +228,27 @@ def merge(local, other, other_label):
                 if lb.get('verdict') == ob.get('verdict'):
                     rep['agreed'] += 1
                     if json.dumps(lb, sort_keys=True) != json.dumps(ob, sort_keys=True):
-                        # same verdict, different fields: keep one copy in both
-                        # repos. Deterministic on both sides: heavier block,
-                        # tie to the 128k repo.
-                        take = lb
-                        if weight(ob) > weight(lb):
-                            take = ob
-                        elif weight(ob) == weight(lb) and other_label == LABEL_128:
-                            take = ob
-                        lh[ed] = take
-                        rep['supplied'].setdefault(ed, other_label if take is ob else 'local')
+                        diff = sorted(k for k in set(lb) | set(ob) if lb.get(k) != ob.get(k))
+                        hard = [k for k in diff if k in CONTENT_FIELDS]
+                        if hard:
+                            # Two copies that disagree on a count, a verdict or a class are two readings.
+                            # Picking the heavier block here is how a correction vanishes: the local edit
+                            # is overwritten by the other clone's older copy and nothing says so.
+                            rep['diverged'].append({'file': name, 'edition': ed, 'fields': hard,
+                                                    'local': {k: lb.get(k) for k in hard},
+                                                    'other': {k: ob.get(k) for k in hard},
+                                                    'other_label': other_label})
+                        else:
+                            # same verdict, different incidental fields: keep one copy in both repos.
+                            # Deterministic on both sides: heavier block, tie to the 128k repo.
+                            take = lb
+                            if weight(ob) > weight(lb):
+                                take = ob
+                            elif weight(ob) == weight(lb) and other_label == LABEL_128:
+                                take = ob
+                            lh[ed] = take
+                            rep['supplied'].setdefault(ed, other_label if take is ob else 'local')
+                            rep['converged'].append({'file': name, 'edition': ed, 'fields': diff})
                 else:
                     rep['conflicts'].append({'file': name, 'edition': ed,
                                              'local': lb.get('verdict'),
@@ -270,6 +284,61 @@ def merge(local, other, other_label):
     elif 'union_conflicts' in local:
         del local['union_conflicts']
     return local, rep
+
+
+def write_merged(path, merged):
+    """Write a merged table and recompute its derived headers from its rows in the same call.
+
+    The write path used to dump what the merge produced and leave the derived headers as they were, so a row
+    that changed class left flagged_by_class saying open 1 while the rows said open 0 - and the gate reads the
+    header, not the rows. A derived value is recomputed on every path where its input can change, not on the
+    one path somebody remembered.
+    """
+    json.dump(merged, open(path, 'w'), indent=1, ensure_ascii=False)
+    open(path, 'a').write('\n')
+    return recount_table(path, write=True)
+
+
+def self_test():
+    """Cases this module must pass. Each one is a defect that happened tonight, not a hypothetical."""
+    import os
+    import tempfile
+    fails = []
+    t = {'files': [{'file': '001001.mp3', 'read': {'128': {'n': 1, 'verdict': 'cleared', 'class': 'recogniser'},
+                                                   '64': {}}}]}
+    t['flagged_by_class'] = {'open': 1, 'recogniser': 0, 'over_count': 0, 'over_report': 0,
+                             'truncated_read': 0, 'source_gap': 0}
+    p = tempfile.mktemp(suffix='.json')
+    try:
+        write_merged(p, t)
+        got = json.load(open(p)).get('flagged_by_class') or {}
+        if got.get('open') != 0 or got.get('recogniser') != 1:
+            fails.append('the write path left a stale class header: %s' % json.dumps(got))
+    except AttributeError:
+        fails.append('no write path recomputes the derived headers')
+    finally:
+        if os.path.exists(p):
+            os.unlink(p)
+    loc = {'files': [{'file': 'x.mp3', 'read': {'128': {}, '64': {'n': 25, 'verdict': 'cleared', 'class': 'recogniser'}}}]}
+    oth = {'files': [{'file': 'x.mp3', 'read': {'128': {}, '64': {'n': 29, 'verdict': 'cleared', 'class': 'open'}}}]}
+    try:
+        _, rep = merge(loc, oth, '64k repo')
+        if not rep.get('diverged'):
+            fails.append('merge accepted two different counts for one row-edition without reporting it')
+    except AttributeError:
+        fails.append('merge has no divergence report')
+    loc2 = {'files': [{'file': 'y.mp3', 'read': {'128': {}, '64': {'n': 5, 'verdict': 'clean', 'note': 'a'}}}]}
+    oth2 = {'files': [{'file': 'y.mp3', 'read': {'128': {}, '64': {'n': 5, 'verdict': 'clean', 'note': 'b'}}}]}
+    try:
+        _, rep2 = merge(loc2, oth2, '64k repo')
+        if rep2.get('diverged'):
+            fails.append('merge refused a note-only difference, which is the routine convergence case')
+    except AttributeError:
+        fails.append('merge has no divergence report')
+    for f in fails:
+        print('spanwrite self-test FAIL: %s' % f)
+    print('spanwrite self-test: %d of 3 cases matched' % (3 - len(fails)))
+    return 1 if fails else 0
 
 
 def write_placement_text(path, pmap):
@@ -335,6 +404,8 @@ def apply_placement(table, pmap):
 
 def main():
     a = sys.argv
+    if '--self-test' in a:
+        return self_test()
     if '--recount' in a:
         return recount_table(a[a.index('--recount') + 1], write='--write' in a)
     local = json.load(open(a[a.index('--local') + 1]))
@@ -352,9 +423,21 @@ def main():
         n = apply_placement(merged, pmap)
         rep['placed'] = n
         print('%s: placement written into %d row-edition(s) in memory' % (a[a.index('--local') + 1], n))
+    if rep['diverged'] and '--force' not in a:
+        for dv in rep['diverged']:
+            print('REFUSED %s %s: %s disagree - local %s, %s %s'
+                  % (dv['file'], dv['edition'], ', '.join(dv['fields']),
+                     json.dumps(dv['local'], ensure_ascii=False), dv['other_label'],
+                     json.dumps(dv['other'], ensure_ascii=False)))
+        print('%s: not written - %d row-edition(s) disagree with the other copy on a field that decides the '
+              'verdict. Resolve them, or pass --force to keep the heavier block and print what it drops.'
+              % (a[a.index('--local') + 1], len(rep['diverged'])))
+        return 2
+    if rep['diverged']:
+        for dv in rep['diverged']:
+            print('--force: %s %s, keeping one side of %s' % (dv['file'], dv['edition'], ', '.join(dv['fields'])))
     if '--write' in a:
-        json.dump(merged, open(a[a.index('--local') + 1], 'w'), indent=1, ensure_ascii=False)
-        open(a[a.index('--local') + 1], 'a').write('\n')
+        write_merged(a[a.index('--local') + 1], merged)
     print('%s: filled %d, agreed %d, conflicts %d, rows only local %d, only other %d'
           % (a[a.index('--local') + 1], rep['filled'], rep['agreed'],
              len(rep['conflicts']), rep['rows_only_local'], rep['rows_only_other']))
