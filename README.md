@@ -104,6 +104,18 @@ Read this before writing a table.
 32. A generated table that lives only in an unpushed commit can vanish. Keep
     every generated table's ledger outside the worktree, or its loss is
     permanent. Regenerate from the ledger, never from memory.
+    Scope corrected 2026-12-08 (main): this rule is about GENERATED TABLES and
+    their ledgers, and it has been read as if it also required a ledger of the
+    published files' md5s kept outside the repos. There is no such ledger and
+    none was ever written, so nothing may cite rule 32 as evidence that one
+    exists. What the build actually has is work/sweep_ledger.json and
+    work/exit39_ledger.json, both committed and pushed: the loss this rule was
+    written against - a table that existed only in an unpushed commit - is
+    answered by the repos themselves, not by a copy outside them. A published
+    file's identity is the audio_sha256 on its row, and exit 52 counts that
+    population (10,898 of 12,986 entry-editions carry one); the file's bytes are
+    recoverable from the commit that added it. A missing digest is filled per
+    surah when that surah is next touched, never backfilled (rule 212).
 
 33. A surah table is proved by arithmetic, not by the envelope: its files must
     fill the gap between the previous surah's last row end and the next surah's
