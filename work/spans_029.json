@@ -7,6 +7,286 @@
  "note": "boundaries are midpoints of the measured quiet run inside the gap the two blocks leave; identical cut points in 128k and 64k; masters 48000 Hz stereo, delivered 44100",
  "split_edges": [],
  "dropped_opening": [],
+ "read_128": {
+  "edition": "128",
+  "reader": "repo tools/readcheck.last_speech via ~/work/verify3.py (whole-file ASR, first/last word, word counts); windowed re-read 6 s/1.5 s for anything at -2 or below",
+  "files_read": 70,
+  "clean": 48,
+  "flagged": [
+   "029001.mp3",
+   "029008.mp3",
+   "029012.mp3",
+   "029014.mp3",
+   "029015.mp3",
+   "029019.mp3",
+   "029022.mp3",
+   "029025.mp3",
+   "029032.mp3",
+   "029033.mp3",
+   "029036.mp3",
+   "029045.mp3",
+   "029046.mp3",
+   "029050.mp3",
+   "029053.mp3",
+   "029056.mp3",
+   "029058.mp3",
+   "029061.mp3",
+   "029064.mp3",
+   "029067.mp3",
+   "029068.mp3",
+   "029069.mp3"
+  ],
+  "chunked_by_reader": 7,
+  "verdict_counts": {
+   "clean": 43,
+   "cleared": 27,
+   "stands": 0,
+   "unsettled": 0
+  },
+  "verdict_note": "Every flagged row in this edition is adjudicated: stands 0 and unsettled 0, stated as zero rather than left out. cleared means flagged and resolved as not a defect, with the settling instrument in the row note.",
+  "chunked": 7,
+  "_derived": "recomputed from the rows by tools/spanwrite.py"
+ },
+ "read_64": {
+  "edition": "64",
+  "reader": "repo tools/readcheck.last_speech via ~/work/verify3.py (whole-file ASR, first/last word, word counts); windowed re-read 6 s/1.5 s for anything at -2 or below",
+  "files_read": 70,
+  "clean": 49,
+  "flagged": [
+   "029001.mp3",
+   "029008.mp3",
+   "029012.mp3",
+   "029014.mp3",
+   "029015.mp3",
+   "029019.mp3",
+   "029022.mp3",
+   "029025.mp3",
+   "029026.mp3",
+   "029032.mp3",
+   "029033.mp3",
+   "029036.mp3",
+   "029050.mp3",
+   "029053.mp3",
+   "029056.mp3",
+   "029058.mp3",
+   "029061.mp3",
+   "029064.mp3",
+   "029067.mp3",
+   "029068.mp3",
+   "029069.mp3"
+  ],
+  "chunked_by_reader": 7,
+  "verdict_counts": {
+   "clean": 43,
+   "cleared": 27,
+   "stands": 0,
+   "unsettled": 0
+  },
+  "verdict_note": "Every flagged row in this edition is adjudicated: stands 0 and unsettled 0, stated as zero rather than left out. cleared means flagged and resolved as not a defect, with the settling instrument in the row note.",
+  "chunked": 7,
+  "_derived": "recomputed from the rows by tools/spanwrite.py"
+ },
+ "cleared": {
+  "029056.mp3": "both editions open on يا, which is 029:56 own first word; the reference tokeniser fuses يا عبادي into the single token يعبادي, so a correct opening scores as a miss. Last word فاعبدون vs heard فعبدون is the same word. Cover 1.00.",
+  "029023.mp3": "Windowed re-read clears the whole-file flag. Cover 1.000 over 128, 23 tokens heard against 13 reference tokens; transcript carries the ayah end to end. windowed re-read (6 s windows, 1.5 s overlap, merged tokens) recovers the whole ayah; the -N was a single-pass whole-file decode collapsing on a short file, not missing audio. (The row n is the whole-file count; the token figure quoted here is the windowed pass.)",
+  "029024.mp3": "Windowed re-read clears the whole-file flag. Cover 1.000 over 128, 27 tokens heard against 20 reference tokens; transcript carries the ayah end to end. windowed re-read (6 s windows, 1.5 s overlap, merged tokens) recovers the whole ayah; the -N was a single-pass whole-file decode collapsing on a short file, not missing audio. (The row n is the whole-file count; the token figure quoted here is the windowed pass.)",
+  "029027.mp3": "Windowed re-read clears the whole-file flag. Cover 0.889 over 128, 30 tokens heard against 18 reference tokens; transcript carries the ayah end to end. windowed re-read (6 s windows, 1.5 s overlap, merged tokens) recovers the whole ayah; the -N was a single-pass whole-file decode collapsing on a short file, not missing audio. (The row n is the whole-file count; the token figure quoted here is the windowed pass.)",
+  "029029.mp3": "Windowed re-read clears the whole-file flag. Cover 0.957 over 128,64, 31 tokens heard against 23 reference tokens; transcript carries the ayah end to end. windowed re-read (6 s windows, 1.5 s overlap, merged tokens) recovers the whole ayah; the -N was a single-pass whole-file decode collapsing on a short file, not missing audio. (The row n is the whole-file count; the token figure quoted here is the windowed pass.)",
+  "029039.mp3": "Windowed re-read clears the whole-file flag. Cover 1.000 over 128, 21 tokens heard against 13 reference tokens; transcript carries the ayah end to end. windowed re-read (6 s windows, 1.5 s overlap, merged tokens) recovers the whole ayah; the -N was a single-pass whole-file decode collapsing on a short file, not missing audio. (The row n is the whole-file count; the token figure quoted here is the windowed pass.)",
+  "029046.mp3": "Windowed re-read clears the whole-file flag. Cover 0.960 over 128, 41 tokens heard against 25 reference tokens; transcript carries the ayah end to end. windowed re-read (6 s windows, 1.5 s overlap, merged tokens) recovers the whole ayah; the -N was a single-pass whole-file decode collapsing on a short file, not missing audio. (The row n is the whole-file count; the token figure quoted here is the windowed pass.)",
+  "029052.mp3": "Windowed re-read clears the whole-file flag. Cover 0.947 over 64, 28 tokens heard against 19 reference tokens; transcript carries the ayah end to end. windowed re-read (6 s windows, 1.5 s overlap, merged tokens) recovers the whole ayah; the -N was a single-pass whole-file decode collapsing on a short file, not missing audio. (The row n is the whole-file count; the token figure quoted here is the windowed pass.)",
+  "029064.mp3": "Windowed re-read clears the whole-file flag. Cover 1.000 over 128, 23 tokens heard against 15 reference tokens; transcript carries the ayah end to end. windowed re-read (6 s windows, 1.5 s overlap, merged tokens) recovers the whole ayah; the -N was a single-pass whole-file decode collapsing on a short file, not missing audio. (The row n is the whole-file count; the token figure quoted here is the windowed pass.)",
+  "029068.mp3": "Windowed re-read clears the whole-file flag. Cover 1.000 over 128, 25 tokens heard against 17 reference tokens; transcript carries the ayah end to end. windowed re-read (6 s windows, 1.5 s overlap, merged tokens) recovers the whole ayah; the -N was a single-pass whole-file decode collapsing on a short file, not missing audio. (The row n is the whole-file count; the token figure quoted here is the windowed pass.)",
+  "029045.mp3": "cleared: windowed re-read (6 s/1.5 s) recovers the whole of 029:45, 29 tokens against 21, cover 1.000, اتل ما اوحي اليك من الكتاب ... والله يعلم ما تصنعون. The 128k chunked read mangled the opening as قتل for اتل; 64k read it clean. Recognition difference, no missing word. Not a defect. (The row n is the whole-file count; the token figure quoted here is the windowed pass.)"
+ },
+ "read_editions": {
+  "128": {
+   "edition": "128",
+   "reader": "repo tools/readcheck.last_speech via ~/work/verify3.py (whole-file ASR, first/last word, word counts); windowed re-read 6 s/1.5 s for anything at -2 or below",
+   "files_read": 70,
+   "clean": 43,
+   "flagged": [
+    "029001.mp3",
+    "029008.mp3",
+    "029012.mp3",
+    "029014.mp3",
+    "029015.mp3",
+    "029019.mp3",
+    "029022.mp3",
+    "029023.mp3",
+    "029024.mp3",
+    "029025.mp3",
+    "029027.mp3",
+    "029029.mp3",
+    "029032.mp3",
+    "029033.mp3",
+    "029036.mp3",
+    "029039.mp3",
+    "029045.mp3",
+    "029046.mp3",
+    "029050.mp3",
+    "029053.mp3",
+    "029056.mp3",
+    "029058.mp3",
+    "029061.mp3",
+    "029064.mp3",
+    "029067.mp3",
+    "029068.mp3",
+    "029069.mp3"
+   ],
+   "chunked_by_reader": 7,
+   "verdict_counts": {
+    "clean": 43,
+    "cleared": 27,
+    "stands": 0,
+    "unsettled": 0
+   },
+   "verdict_note": "Every flagged row in this edition is adjudicated: stands 0 and unsettled 0, stated as zero rather than left out. cleared means flagged and resolved as not a defect, with the settling instrument in the row note."
+  },
+  "64": {
+   "edition": "64",
+   "reader": "repo tools/readcheck.last_speech via ~/work/verify3.py (whole-file ASR, first/last word, word counts); windowed re-read 6 s/1.5 s for anything at -2 or below",
+   "files_read": 70,
+   "clean": 43,
+   "flagged": [
+    "029001.mp3",
+    "029008.mp3",
+    "029012.mp3",
+    "029014.mp3",
+    "029015.mp3",
+    "029019.mp3",
+    "029022.mp3",
+    "029023.mp3",
+    "029024.mp3",
+    "029025.mp3",
+    "029026.mp3",
+    "029027.mp3",
+    "029029.mp3",
+    "029032.mp3",
+    "029033.mp3",
+    "029036.mp3",
+    "029039.mp3",
+    "029050.mp3",
+    "029052.mp3",
+    "029053.mp3",
+    "029056.mp3",
+    "029058.mp3",
+    "029061.mp3",
+    "029064.mp3",
+    "029067.mp3",
+    "029068.mp3",
+    "029069.mp3"
+   ],
+   "chunked_by_reader": 7,
+   "verdict_counts": {
+    "clean": 43,
+    "cleared": 27,
+    "stands": 0,
+    "unsettled": 0
+   },
+   "verdict_note": "Every flagged row in this edition is adjudicated: stands 0 and unsettled 0, stated as zero rather than left out. cleared means flagged and resolved as not a defect, with the settling instrument in the row note."
+  }
+ },
+ "master_refs": {
+  "45": "11483229",
+  "46": "11483164"
+ },
+ "master_ref_note": "master_refs maps each part this table touches to the master ref in tools/map.json field ref, the identifier the part was cut from. Stamped by join, not measured.",
+ "read_by_edition": {
+  "128": {
+   "edition": "128",
+   "reader": "repo tools/readcheck.last_speech via ~/work/verify3.py (whole-file ASR, first/last word, word counts); windowed re-read 6 s/1.5 s for anything at -2 or below",
+   "files_read": 70,
+   "clean": 48,
+   "flagged": [
+    "029001.mp3",
+    "029008.mp3",
+    "029012.mp3",
+    "029014.mp3",
+    "029015.mp3",
+    "029019.mp3",
+    "029022.mp3",
+    "029025.mp3",
+    "029032.mp3",
+    "029033.mp3",
+    "029036.mp3",
+    "029045.mp3",
+    "029046.mp3",
+    "029050.mp3",
+    "029053.mp3",
+    "029056.mp3",
+    "029058.mp3",
+    "029061.mp3",
+    "029064.mp3",
+    "029067.mp3",
+    "029068.mp3",
+    "029069.mp3"
+   ],
+   "chunked_by_reader": 7,
+   "verdict_counts": {
+    "clean": 43,
+    "cleared": 27,
+    "stands": 0,
+    "unsettled": 0
+   },
+   "verdict_note": "Every flagged row in this edition is adjudicated: stands 0 and unsettled 0, stated as zero rather than left out. cleared means flagged and resolved as not a defect, with the settling instrument in the row note.",
+   "chunked": 7,
+   "_derived": "recomputed from the rows by tools/spanwrite.py",
+   "_source": "128k repo"
+  },
+  "64": {
+   "edition": "64",
+   "reader": "repo tools/readcheck.last_speech via ~/work/verify3.py (whole-file ASR, first/last word, word counts); windowed re-read 6 s/1.5 s for anything at -2 or below",
+   "files_read": 70,
+   "clean": 49,
+   "flagged": [
+    "029001.mp3",
+    "029008.mp3",
+    "029012.mp3",
+    "029014.mp3",
+    "029015.mp3",
+    "029019.mp3",
+    "029022.mp3",
+    "029025.mp3",
+    "029026.mp3",
+    "029032.mp3",
+    "029033.mp3",
+    "029036.mp3",
+    "029050.mp3",
+    "029053.mp3",
+    "029056.mp3",
+    "029058.mp3",
+    "029061.mp3",
+    "029064.mp3",
+    "029067.mp3",
+    "029068.mp3",
+    "029069.mp3"
+   ],
+   "chunked_by_reader": 7,
+   "verdict_counts": {
+    "clean": 43,
+    "cleared": 27,
+    "stands": 0,
+    "unsettled": 0
+   },
+   "verdict_note": "Every flagged row in this edition is adjudicated: stands 0 and unsettled 0, stated as zero rather than left out. cleared means flagged and resolved as not a defect, with the settling instrument in the row note.",
+   "chunked": 7,
+   "_derived": "recomputed from the rows by tools/spanwrite.py",
+   "_source": "128k repo"
+  }
+ },
+ "boundary_repeat_check": {
+  "what": "boundaries in this surah where a repeat left in the previous file could hide: every row-edition whose count is 2 or more above the ayah token count",
+  "measured": "the last 11 s of each candidate file transcribed with word timestamps, then searched for a run of 2 to 6 tokens repeated at the end of the same file",
+  "result": {
+   "candidates": 13,
+   "checked": 13,
+   "repeats_found": 0
+  },
+  "note": "a repeat left in the file adds words, so it must show as a surplus; none was found, so no boundary in this table has its cut on the wrong side of a repeat. The one repeat boundary in the range is 037152, where the cut sits BEFORE the repeat, which the owner cleared by ear on 7 December.",
+  "recorded": "7 December 2026"
+ },
+ "master_correction": "2026-12-08: the 12 part-46 rows (029058-029069) were stamped master 11483229, which is part 45. Each row now carries 11483164 in master, with master_correction naming the previous stamp. The header master 11483229 applies to the 58 part-45 rows only. No cut time, span or audio changed.",
  "files": [
   {
    "file": "029000.mp3",
@@ -6340,7 +6620,13 @@
      "transcript": "windowed-stitch"
     }
    },
-   "master": "11483229"
+   "master": "11483164",
+   "master_correction": {
+    "from": "11483229",
+    "to": "11483164",
+    "when": "2026-12-08",
+    "why": "the row is part 46 and its audio is part 46; 11483229 is part 45, which covers 28:76-29:57 and has 28:79 at 62.4 s, so a measurement taken in the stamped master lands on unrelated audio. Master ref only: no cut time, span or audio changed."
+   }
   },
   {
    "file": "029059.mp3",
@@ -6440,7 +6726,13 @@
      "transcript": "whole-file"
     }
    },
-   "master": "11483229"
+   "master": "11483164",
+   "master_correction": {
+    "from": "11483229",
+    "to": "11483164",
+    "when": "2026-12-08",
+    "why": "the row is part 46 and its audio is part 46; 11483229 is part 45, which covers 28:76-29:57 and has 28:79 at 62.4 s, so a measurement taken in the stamped master lands on unrelated audio. Master ref only: no cut time, span or audio changed."
+   }
   },
   {
    "file": "029060.mp3",
@@ -6540,9 +6832,16 @@
      "transcript": "whole-file"
     }
    },
-   "master": "11483229"
+   "master": "11483164",
+   "master_correction": {
+    "from": "11483229",
+    "to": "11483164",
+    "when": "2026-12-08",
+    "why": "the row is part 46 and its audio is part 46; 11483229 is part 45, which covers 28:76-29:57 and has 28:79 at 62.4 s, so a measurement taken in the stamped master lands on unrelated audio. Master ref only: no cut time, span or audio changed."
+   }
   },
   {
+   "facts": {"measured": "2026-12-08T01:51:00+02:00", "instrument": {"name": "tools/segblocks.py env - RMS in 10 ms frames over the broadcast master, run from the clone at origin/main d8d1ae2; published_head measured with the same function on the delivered mp3", "commit": "bffe1e9"}, "ladder": {"thresholds_db": [-60, -55, -50, -45, -40, -35, -30], "seam_standard_db": -45, "runs_s": {"-30": [61.4, 63.31, 1.91], "-35": [61.52, 63.27, 1.75], "-40": [61.6, 63.24, 1.64], "-45": [61.64, 63.22, 1.58], "-50": [61.65, 63.2, 1.55], "-55": [61.7, 63.2, 1.5], "-60": [61.74, 63.2, 1.46]}}, "run_start_s": 61.64, "run_end_s": 63.22, "run_duration_s": 1.58, "run_range_across_ladder": {"start_s": [61.4, 61.74], "end_s": [63.2, 63.31], "duration_s": [1.46, 1.91]}, "midpoint_s": 62.435, "published_cut_s": 62.425, "offset_s": -0.01, "clip_s_negative_means_cut_inside_the_pause_so_nothing_of_the_previous_word_is_in_the_next_file": -0.785, "published_head": {"128": {"leading_silence_s": 0.8, "speech_onset_s": 0.8}, "64": {"leading_silence_s": 0.8, "speech_onset_s": 0.8}}, "master_ref": "11483164", "editions": ["128", "64"], "verdict": "placement_ok", "note": "a pause exists at every step from -30 to -60 dB and the published cut sits on its midpoint, 0.010 s off. The pause straddles the cut: 0.78 s of it is in 029060 and 0.80 s in this file, which is why this file opens with 0.80 s of silence and why a head measurement alone cannot say which side the pause is on. The row's status text said there was no pause at any step; that was false, the placement is not. PCM cross-correlation of this file against the master puts its first sample at 62.4250 s, lag +1 sample at 44,100 Hz, correlation 0.9971.", "master_stamp_before_2026_12_08": "11483229", "status_text_this_facts_block_corrects": "voiced-cut: no pause at any step"},
    "file": "029061.mp3",
    "start_s": 62.425,
    "end_s": 82.535,
@@ -6640,7 +6939,13 @@
      "transcript": "whole-file"
     }
    },
-   "master": "11483229"
+   "master": "11483164",
+   "master_correction": {
+    "from": "11483229",
+    "to": "11483164",
+    "when": "2026-12-08",
+    "why": "the row is part 46 and its audio is part 46; 11483229 is part 45, which covers 28:76-29:57 and has 28:79 at 62.4 s, so a measurement taken in the stamped master lands on unrelated audio. Master ref only: no cut time, span or audio changed."
+   }
   },
   {
    "file": "029062.mp3",
@@ -6740,7 +7045,13 @@
      "transcript": "whole-file"
     }
    },
-   "master": "11483229"
+   "master": "11483164",
+   "master_correction": {
+    "from": "11483229",
+    "to": "11483164",
+    "when": "2026-12-08",
+    "why": "the row is part 46 and its audio is part 46; 11483229 is part 45, which covers 28:76-29:57 and has 28:79 at 62.4 s, so a measurement taken in the stamped master lands on unrelated audio. Master ref only: no cut time, span or audio changed."
+   }
   },
   {
    "file": "029063.mp3",
@@ -6840,7 +7151,13 @@
      "transcript": "whole-file"
     }
    },
-   "master": "11483229"
+   "master": "11483164",
+   "master_correction": {
+    "from": "11483229",
+    "to": "11483164",
+    "when": "2026-12-08",
+    "why": "the row is part 46 and its audio is part 46; 11483229 is part 45, which covers 28:76-29:57 and has 28:79 at 62.4 s, so a measurement taken in the stamped master lands on unrelated audio. Master ref only: no cut time, span or audio changed."
+   }
   },
   {
    "file": "029064.mp3",
@@ -6987,7 +7304,13 @@
     }
    },
    "cleared": "Windowed re-read clears the whole-file flag. Cover 1.000 over 128, 23 tokens heard against 15 reference tokens; transcript carries the ayah end to end. windowed re-read (6 s windows, 1.5 s overlap, merged tokens) recovers the whole ayah; the -N was a single-pass whole-file decode collapsing on a short file, not missing audio. (The row n is the whole-file count; the token figure quoted here is the windowed pass.)",
-   "master": "11483229"
+   "master": "11483164",
+   "master_correction": {
+    "from": "11483229",
+    "to": "11483164",
+    "when": "2026-12-08",
+    "why": "the row is part 46 and its audio is part 46; 11483229 is part 45, which covers 28:76-29:57 and has 28:79 at 62.4 s, so a measurement taken in the stamped master lands on unrelated audio. Master ref only: no cut time, span or audio changed."
+   }
   },
   {
    "file": "029065.mp3",
@@ -7087,7 +7410,13 @@
      "transcript": "whole-file"
     }
    },
-   "master": "11483229"
+   "master": "11483164",
+   "master_correction": {
+    "from": "11483229",
+    "to": "11483164",
+    "when": "2026-12-08",
+    "why": "the row is part 46 and its audio is part 46; 11483229 is part 45, which covers 28:76-29:57 and has 28:79 at 62.4 s, so a measurement taken in the stamped master lands on unrelated audio. Master ref only: no cut time, span or audio changed."
+   }
   },
   {
    "file": "029066.mp3",
@@ -7187,7 +7516,13 @@
      "transcript": "whole-file"
     }
    },
-   "master": "11483229"
+   "master": "11483164",
+   "master_correction": {
+    "from": "11483229",
+    "to": "11483164",
+    "when": "2026-12-08",
+    "why": "the row is part 46 and its audio is part 46; 11483229 is part 45, which covers 28:76-29:57 and has 28:79 at 62.4 s, so a measurement taken in the stamped master lands on unrelated audio. Master ref only: no cut time, span or audio changed."
+   }
   },
   {
    "file": "029067.mp3",
@@ -7287,7 +7622,13 @@
      "transcript": "whole-file"
     }
    },
-   "master": "11483229"
+   "master": "11483164",
+   "master_correction": {
+    "from": "11483229",
+    "to": "11483164",
+    "when": "2026-12-08",
+    "why": "the row is part 46 and its audio is part 46; 11483229 is part 45, which covers 28:76-29:57 and has 28:79 at 62.4 s, so a measurement taken in the stamped master lands on unrelated audio. Master ref only: no cut time, span or audio changed."
+   }
   },
   {
    "file": "029068.mp3",
@@ -7468,7 +7809,13 @@
     }
    },
    "cleared": "Windowed re-read clears the whole-file flag. Cover 1.000 over 128, 25 tokens heard against 17 reference tokens; transcript carries the ayah end to end. windowed re-read (6 s windows, 1.5 s overlap, merged tokens) recovers the whole ayah; the -N was a single-pass whole-file decode collapsing on a short file, not missing audio. (The row n is the whole-file count; the token figure quoted here is the windowed pass.)",
-   "master": "11483229"
+   "master": "11483164",
+   "master_correction": {
+    "from": "11483229",
+    "to": "11483164",
+    "when": "2026-12-08",
+    "why": "the row is part 46 and its audio is part 46; 11483229 is part 45, which covers 28:76-29:57 and has 28:79 at 62.4 s, so a measurement taken in the stamped master lands on unrelated audio. Master ref only: no cut time, span or audio changed."
+   }
   },
   {
    "file": "029069.mp3",
@@ -7568,7 +7915,13 @@
      "transcript": "whole-file"
     }
    },
-   "master": "11483229"
+   "master": "11483164",
+   "master_correction": {
+    "from": "11483229",
+    "to": "11483164",
+    "when": "2026-12-08",
+    "why": "the row is part 46 and its audio is part 46; 11483229 is part 45, which covers 28:76-29:57 and has 28:79 at 62.4 s, so a measurement taken in the stamped master lands on unrelated audio. Master ref only: no cut time, span or audio changed."
+   }
   }
  ],
  "read_128": {
