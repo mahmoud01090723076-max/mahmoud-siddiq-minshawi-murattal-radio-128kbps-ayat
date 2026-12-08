@@ -2049,3 +2049,17 @@ Read this before writing a table.
     gate says which of the two it ran per surah, so the number is honest about its own strength and improves by
     itself as new reads are produced. A muqatta opening is its own class and not a spelling case: the two sides can
     disagree about how many tokens exist, which is a boundary problem wearing a spelling costume.
+
+209. A BASE THAT IS AN ANCESTOR IS NOT A BASE THAT IS CURRENT: EVERY SERIES CHECKS ITS OVERLAP WITH MAIN BEFORE IT IS
+    SENT. (main, 2026-12-08, from the 033-041 lane, and the complement of the re-rooting check rather than a repeat of
+    it.) Being an ancestor of origin/main is necessary and not sufficient. That lane's base d827b4e is a genuine
+    ancestor of a10659a, and the series cut from it was still wrong: main had moved 3,958 files past the base, so the
+    series' tree carried work/gate.py 682 lines behind main's and an older work/repair_holes.py that would have
+    reverted a landed fix, and eight of its bounds files were a generation behind main's copies of its own records. A
+    series like that applies cleanly and writes the wrong content, which is worse than one that conflicts, because a
+    conflict stops and a clean application ships. So every series computes its overlap before it is sent: the list of
+    files it touches that main has changed since the base. Each one is resolved in main's favour unless the series'
+    change is PROVABLY ADDITIVE, meaning every value already present in main's copy is unchanged and the change only
+    adds. Any file that cannot be shown additive goes to the owner with the differing rows rather than into the series.
+    Two lanes have lost time tonight to the same shape from the other direction - a stale tip and a stale README - and
+    this is the rule that makes the staleness visible before it becomes content.
