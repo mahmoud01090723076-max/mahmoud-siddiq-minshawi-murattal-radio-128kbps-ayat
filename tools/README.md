@@ -1565,3 +1565,28 @@ The soft pass found 16 further row-editions and retired all of them: either the 
 anti-corroboration sentence or a recogniser rendering inside a single edition ("closes غليض
 where the ayah closes غليظ, a recogniser rendering of the last word"), which is a named pair
 and not an edition comparison.
+
+## What a part join carries, measured on all 67
+
+68 parts make 67 joins, and the joins were read in both editions rather than sampled: 134 reads per edition, no
+errors, and the editions agree join for join. Two statements belong beside each other, because either one alone
+misleads:
+
+- On the master recordings, 63 of 67 joins carry audio that is not the ayah: صدق الله العظيم at the tail, the
+  isti'adhah at the head (66 heads open with it), the basmala in 54 of them. Median rms across the join 0.027.
+- In the published files, none of it reaches a file in either edition: zero of 67 joins carry a join defect, and
+  no join shows the tail phrase inside a published file. The cut is what separates the two statements - the masters
+  are full transmissions with the announcer's furniture, and every published file begins at its ayah's first word
+  and ends at its last.
+
+Ten of the 67 joins are surah changes - 22, 27, 49, 58, 59, 62, 63, 64, 66, 67 - and in every one the head file is
+NNN001.mp3, never NNN000: the basmala belongs to the head surah's first ayah file, which is the placement rule, not
+an accident of the cut.
+
+Six joins open inside a surah on an ayah whose first word is not a normal onset, and each was read by name rather
+than by pattern: 053001 والنجم, 060001 يا أيها النبي, 065001 يا أيها النبي, 069001 الحاقة, 079001 والنازعات, 089001
+والفجر. Four open on a muqatta: 010001 الر, 013001 المر, 036001 يس, 050001 ق. A recogniser renders those four as
+spelled-out letters - ألف لاااا, أليف لاااا, ياسي, and a stretched vowel for ق - and that transcription is expected,
+not a defect: the letters are recited as names, the vowel is held, and the rms of those four sits at 0.024 to 0.045
+against a median of 0.027. The test for a muqatta read is the letter names in order, not a word match, because
+there is no word to match.
