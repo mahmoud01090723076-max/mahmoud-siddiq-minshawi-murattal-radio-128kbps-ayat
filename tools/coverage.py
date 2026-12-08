@@ -3891,30 +3891,6 @@ def gate(repo):
         _n_bl = sum(1 for k in (_BL or {}) if str(k).isdigit())
         print('GATE ok exit 44: %d baseline(s) carry a count, the commit they were set in and a history, and no '
               'baseline has risen without a stated reason' % _n_bl)
-    _known = set(k for k in CODES if isinstance(k, int))
-    _baselined = set(int(k) for k in (_BL or {}) if str(k).isdigit())
-    _announced = _announced_set()
-    _missing = sorted(c for c in _baselined if c not in _announced)
-    _shrunk = []
-    for _c45 in sorted(_baselined):
-        _fl = ((_BL or {}).get(str(_c45)) or {}).get('evaluated')
-        if isinstance(_fl, int) and _c45 in _EVAL and _EVAL[_c45] < _fl:
-            _shrunk.append('%d ran over %d row-edition(s) against a floor of %d' % (_c45, _EVAL[_c45], _fl))
-    if _shrunk:
-        print('GATE FAIL exit 45: %d baselined block(s) stopped early - fewer rows than the floor recorded with '
-              'their baseline, which reads as clean from outside: %s' % (len(_shrunk), '; '.join(_shrunk)))
-        rc = _fail(45, rc)
-    _silent = sorted(_known - _announced)
-    if _missing:
-        print('GATE FAIL exit 45: %d code(s) carry a baseline and reported no verdict this run (%s) - a block that '
-              'stopped running leaves its baseline silently unenforced' % (len(_missing), ', '.join(map(str, _missing))))
-        rc = _fail(45, rc)
-    elif not _shrunk:
-        print('GATE ok exit 45: every one of the %d baselined code(s) reported a verdict this run, fired or '
-              'satisfied at its baseline, and none ran over fewer rows than the floor recorded with it: %s'
-              % (len(_baselined),
-                 ', '.join('%d %d' % (c, _EVAL[c]) for c in sorted(_EVAL)) or 'no population recorded'))
-    _ran(45)
     # exit 50: the record numbers itself. A rule deleted by a whole-file copy leaves no trace in any work file or in
     # any code path - it stops being cited and that is all - so the numbering is checked where it lives. The floor is
     # 43: the run is contiguous from there to the highest number (41 and 42 are exit codes whose rules were never
@@ -3945,6 +3921,30 @@ def gate(repo):
             print('GATE ok exit 50: %d rule block(s) numbered %d to %d with no duplicate and no hole'
                   % (len(_nums), _RULE_FLOOR, _hi))
     _ran(50)
+    _known = set(k for k in CODES if isinstance(k, int))
+    _baselined = set(int(k) for k in (_BL or {}) if str(k).isdigit())
+    _announced = _announced_set()
+    _missing = sorted(c for c in _baselined if c not in _announced)
+    _shrunk = []
+    for _c45 in sorted(_baselined):
+        _fl = ((_BL or {}).get(str(_c45)) or {}).get('evaluated')
+        if isinstance(_fl, int) and _c45 in _EVAL and _EVAL[_c45] < _fl:
+            _shrunk.append('%d ran over %d row-edition(s) against a floor of %d' % (_c45, _EVAL[_c45], _fl))
+    if _shrunk:
+        print('GATE FAIL exit 45: %d baselined block(s) stopped early - fewer rows than the floor recorded with '
+              'their baseline, which reads as clean from outside: %s' % (len(_shrunk), '; '.join(_shrunk)))
+        rc = _fail(45, rc)
+    _silent = sorted(_known - _announced)
+    if _missing:
+        print('GATE FAIL exit 45: %d code(s) carry a baseline and reported no verdict this run (%s) - a block that '
+              'stopped running leaves its baseline silently unenforced' % (len(_missing), ', '.join(map(str, _missing))))
+        rc = _fail(45, rc)
+    elif not _shrunk:
+        print('GATE ok exit 45: every one of the %d baselined code(s) reported a verdict this run, fired or '
+              'satisfied at its baseline, and none ran over fewer rows than the floor recorded with it: %s'
+              % (len(_baselined),
+                 ', '.join('%d %d' % (c, _EVAL[c]) for c in sorted(_EVAL)) or 'no population recorded'))
+    _ran(45)
     print('GATE ok exit 43: the gate function reached its end, so no code is unknown for having been skipped')
     _ran(43)
     _announced = _announced_set()
