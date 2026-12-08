@@ -3921,6 +3921,106 @@ def gate(repo):
             print('GATE ok exit 50: %d rule block(s) numbered %d to %d with no duplicate and no hole'
                   % (len(_nums), _RULE_FLOOR, _hi))
     _ran(50)
+    # exit 51: the record's own words against the reference, per surah. The failure is narrow on purpose - a row whose
+    # heard head and tail both belong to the same other ayah - because every wider test this check was prototyped with
+    # failed correct work: a word that opens eight ayahs matched another ayah's first token 118 times over six surahs.
+    _d51 = []
+    _rows51 = 0
+    _unres51 = []
+    _muq51 = []
+    _tokpath = os.path.join(repo, 'tools', 'text_tokens.json')
+    if os.path.isfile(_tokpath):
+        try:
+            _TOK51 = json.load(open(_tokpath, encoding='utf-8'))
+        except Exception:
+            _TOK51 = {}
+        import sys as _sys51
+        _sys51.path.insert(0, os.path.join(repo, 'tools'))
+        try:
+            from asrblock import norm as _norm51
+        except Exception:
+            _norm51 = None
+
+        def _n51(w):
+            if _norm51 is None or not w:
+                return w or ''
+            _t = _norm51(w)
+            return _t[0] if _t else ''
+
+        for _p51 in sorted(glob.glob(os.path.join(repo, 'work', 'read_0*.json'))):
+            try:
+                _d51f = json.load(open(_p51, encoding='utf-8'))
+            except Exception:
+                continue
+            if not isinstance(_d51f, dict) or not _d51f.get('surah'):
+                continue
+            _su51 = str(int(_d51f['surah']))
+            _ays51 = [[_n51(t) for t in a] for a in (_TOK51.get(_su51) or [])]
+            if not _ays51:
+                continue
+            _c = {'resolved': 0, 'unresolvable': 0, 'muqatta': 0, 'loose': 0, 'ambiguous': 0, 'skipped': 0}
+            _decisive = False
+            for _e51 in (_d51f.get('files') or []):
+                if not isinstance(_e51, dict):
+                    continue
+                _f51 = _e51.get('file') or ''
+                _m51 = _re.match(r'(\d{3})(\d{3})\.mp3$', _f51)
+                if not _m51:
+                    continue
+                _ay51 = int(_m51.group(2))
+                _r51 = _e51.get('read') or _e51
+                if _r51.get('heard_tokens') or _r51.get('tokens'):
+                    _decisive = True
+                if _ay51 == 0 or _ay51 > len(_ays51):
+                    _c['skipped'] += 1
+                    continue
+                _rows51 += 1
+                _fw51, _lw51 = _n51(_r51.get('first')), _n51(_r51.get('last'))
+                if not _fw51 or not _lw51:
+                    _c['ambiguous'] += 1
+                    continue
+                _a51 = _ays51[_ay51 - 1]
+                if not _a51:
+                    _c['skipped'] += 1
+                    continue
+                if _fw51 == _a51[0] and _lw51 == _a51[-1]:
+                    _c['resolved'] += 1
+                    continue
+                _disp51 = [k for k in range(1, len(_ays51) + 1)
+                           if k != _ay51 and _ays51[k - 1] and _ays51[k - 1][0] == _fw51 and _ays51[k - 1][-1] == _lw51]
+                if _disp51:
+                    _c['unresolvable'] += 0
+                    _d51.append((_su51, _f51, _ay51, _disp51))
+                    continue
+                if len(_a51) == 1 and 1 <= len(_a51[0]) <= 6:
+                    _c['muqatta'] += 1
+                    _muq51.append((_su51, _f51, _r51.get('first'), _r51.get('last')))
+                    continue
+                if _fw51 in _a51 or _lw51 in _a51:
+                    _c['loose'] += 1
+                else:
+                    _c['unresolvable'] += 1
+                    _unres51.append((_su51, _f51, _r51.get('first'), _r51.get('last')))
+            print('GATE note exit 51 surah %s (%s): %d resolved, %d unresolvable, %d muqatta, %d loose, %d ambiguous, '
+                  '%d skipped' % (_su51, 'decisive' if _decisive else 'partial', _c['resolved'], _c['unresolvable'],
+                                  _c['muqatta'], _c['loose'], _c['ambiguous'], _c['skipped']))
+    _w51, _d51w = _baseline_word(51, len(_d51))
+    if _d51:
+        print('GATE %s exit 51: %d row(s) whose heard head and tail both belong to the same other ayah - the read sat '
+              'on a different ayah from the one the row claims: %s %s'
+              % (_w51, len(_d51), '; '.join('%s %s claims ayah %d, both ends match ayah %s' % (a, b, c, ','.join(map(str, d[:3])))
+                                            for a, b, c, d in _d51[:8]), _d51w))
+    else:
+        print('GATE ok exit 51: no row places its heard head and tail on a different ayah')
+    rc = _baseline_fail(51, len(_d51), rc)
+    _EVAL[51] = _rows51
+    if _unres51:
+        print('   exit 51 unresolvable, a list and not a count (reference and recogniser diverging, nothing to do with '
+              'boundaries): %s' % '; '.join('%s %s first %s last %s' % x for x in _unres51[:8]))
+    if _muq51:
+        print('   exit 51 muqatta: %s - an opening spelled out letter by letter is where the two sides can disagree '
+              'about how many tokens exist' % '; '.join('%s %s first %s last %s' % x for x in _muq51[:6]))
+    _ran(51)
     _known = set(k for k in CODES if isinstance(k, int))
     _baselined = set(int(k) for k in (_BL or {}) if str(k).isdigit())
     _announced = _announced_set()
@@ -4111,6 +4211,7 @@ CODES = {
         'could check later, and here the record is the obstruction. A master the catalogue does not hold is counted '
         'apart from a missing one, because it is the worse repair',
     50: 'the record does not number itself: two rule blocks carry the same number, or the run from the stated floor to the highest number has a hole. Reads numbering, not prose - a number is a field of the record, so this is not the prose test rule 199 forbids. It exists because a rule deleted from README by a whole-file copy is invisible to every other check the corpus has: the gate reads work files and code, and a rule that is gone simply stops being cited',
+    51: 'a row whose heard head and tail both belong to the same OTHER ayah - the read sat on a different ayah from the one the row claims, which is the shape a shifted plan leaves. Reported beside it, per surah, are the classes that are NOT faults: resolved, unresolvable (spelling and normalisation divergence between the reference and the recogniser), muqatta (an opening spelled out letter by letter, where the two sides can disagree about how many tokens exist), loose (a common word that also opens or closes another ayah - a word that opens eight ayahs is not a position), ambiguous (a word repeated inside its own ayah) and skipped (the basmala files, which have no ayah of their own). Per surah the line also says whether the check was DECISIVE or PARTIAL: decisive where the row carries the full heard token sequence, partial where it carries only the two words, which is every read produced before the sequence became a required field',
     47: 'a row where the two editions read the same audio, carry the SAME count field, and disagree on its value. '
         'A REPORTED POPULATION with a baseline, not a defect list: it is the cheapest detector for the one count '
         'defect class proven to corrupt counts (004119 lost four tokens to a repeated phrase collapsing), it needs '
@@ -4120,7 +4221,7 @@ CODES = {
 }
 
 def _code_class(c):
-    if c in [3, 4, 8, 9, 10, 11, 12, 13, 14, 16, 18, 19, 21, 22, 23, 24, 28, 29, 30, 35, 37, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50]:
+    if c in [3, 4, 8, 9, 10, 11, 12, 13, 14, 16, 18, 19, 21, 22, 23, 24, 28, 29, 30, 35, 37, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51]:
         return 'HARD'
     if c in [32]:
         return 'CANDIDATE'

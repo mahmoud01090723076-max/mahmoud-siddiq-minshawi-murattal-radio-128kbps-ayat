@@ -203,5 +203,21 @@
   "unit": "rule block",
   "what": "a rule block in README.md whose number collides with another, or a hole in the run of numbers from the stated floor (43) to the highest number - the shape a whole-file copy leaves when it deletes a rule the other lane added"
  },
+ "51": {
+  "code": 51,
+  "count": 1,
+  "direction": "down",
+  "evaluated": 605,
+  "history": [
+   {
+    "count": 1,
+    "set_in": "b19389e9bc5af0676efda72934e19d38657bf791",
+    "why": "first baseline, and the one row is a real finding rather than a birth count: 021062.mp3 claims ayah 62 and both its heard ends match ayah 60 of the same surah, so the read sat two ayahs back. It goes on the work queue for the surah-21 lane; the baseline keeps the check from blocking every push while it stands. Measured on 605 rows over the six surahs that carry read files (019 to 024); the other 62 surahs have no read file and are not covered by this check at all"
+   }
+  ],
+  "set_in": "b19389e9bc5af0676efda72934e19d38657bf791",
+  "unit": "row",
+  "what": "a row whose heard head and tail both belong to the same OTHER ayah, so the read sat on a different ayah from the one the row claims - the shape a shifted plan leaves. Beside it, per surah, the classes that are not faults: resolved, unresolvable, muqatta, loose, ambiguous, skipped, with the surah line saying whether the check was decisive (full heard sequence present) or partial (two words only, which is every read produced before the sequence became a required field)"
+ },
  "_how": "A baseline is the count of a code as of the commit it names in set_in - the commit the count was measured on, which is why the value can be a real sha rather than the commit that writes it. The gate fails when a count EXCEEDS its baseline and never when it equals it, so a check passes on the day it is born and every fixed row lowers the working number. A baseline RATCHETS DOWN (rule 200): lowering it is expected work and happens in the commit that closes the rows, naming them; raising it needs a stated reason in the entry itself, so a reviewer meets the justification beside the number. The gate checks the history on every run (exit 44) and refuses a raise with no reason."
 }
