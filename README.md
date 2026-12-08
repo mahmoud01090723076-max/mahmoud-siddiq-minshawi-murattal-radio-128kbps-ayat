@@ -2115,6 +2115,11 @@ Read this before writing a table.
     written without re-reading the file is a claim about bytes nobody measured, and a wrong digest is worse than a
     missing one because a missing one says so. Where a path has more than one commit since it was published, the
     digest is recorded with the commit list beside it rather than as a clean fact, because the file the digest
-    describes may not be the file the row's other fields were measured on. The 290 also name the next question this
-    lane cannot answer alone: a part-keyed spans file is the same shape as the plan member withdrawn in rule 210, and
-    whether it should exist is the owner's call, not a worker's.
+    describes may not be the file the row's other fields were measured on. The 290 were also the next question this lane could not
+    answer alone, and the answer came back the same day: check whether the surah-keyed files exist, and if they do the
+    part-keyed one goes. They do - spans_055.json with 79 rows and 79 digests, spans_056.json with 97 and 97 - and all
+    145 rows of work/spans_part61.json are present in a surah-keyed file (23 in 055, 97 in 056, 25 in 057), so the file
+    was withdrawn under rule 210 with the digest rewrite in the same commit. The 290 therefore closed by REMOVAL and
+    not by a fill, and the baseline ratchets from 290 to 0 in the commit after it. The removal also corrects a
+    denominator this record had been quoting: the rows counted 6,493 and the published files on disk are 6,348 in each
+    edition, the difference being exactly the 145 duplicated rows.
