@@ -2587,9 +2587,9 @@
    "duration_s": 30.285,
    "read": {
     "128": {
-     "n": 41,
+     "n": 20,
      "expected": 21,
-     "diff": 20,
+     "diff": -1,
      "chunked": false,
      "tail_gap": -19.93,
      "cover": 0.952,
@@ -2598,9 +2598,9 @@
      "last_heard": "موتها",
      "last_expected": "يعقلون",
      "verdict": "cleared",
-     "note": "tail_gap -19.93 s with a tail that is this file's own Quran text repeated - the last word heard is موتها, the ayah's own, so this is the repetition artefact class and not a hallucination. Count and verdict stand.",
+     "note": "corrected 2026-12-08 on a windowed read. windows 0-10, 8-18, 16-26, 24-30.29 s of the built 128 file, 10 s with a 2 s overlap, faster-whisper small int8, vad off, word timestamps: the ayah heard once, ومن آياته يريكم البرق خوفا وطمعا وينزل من السماء ماء فيحيبه الأرض بعد موتها إن في ذلك لآيات لقوم يعقلون, 20 tokens against 21 expected. The -1 is فيحيي به fused into فيحيبه. No repetition of the ayah and no second reading: the tail the row called a repeat is the ayah's own last words, ending at 29.1 s of a 30.29 s file. Count only, no defect.",
      "instrument": "verify3.py (my own wrapper): faster-whisper small int8, one whole-file pass over the delivered mp3, first and last word judged against the ayah, transcript stored in full - readcheck.read_file's 300-character txt truncation is not in this path",
-     "transcript": "whole-file",
+     "transcript": "whole-file + windowed",
      "tail_measurement": {
       "span_s": 19.93,
       "tail_window_s": [
@@ -2642,7 +2642,25 @@
       "classification": "this ayah",
       "instrument": "the tail transcription tokenised and matched against tools/text_tokens.json: this ayah, the next ayah, and every other ayah of the same surah"
      },
-     "tail_consequence": "no duplicate in the audio and the tail repeats words the row already counts: the surplus is a read loop, so n overcounts by the repeated stretch where that stretch was counted"
+     "tail_consequence": "no duplicate in the audio and the tail repeats words the row already counts: the surplus is a read loop, so n overcounts by the repeated stretch where that stretch was counted",
+     "stale_count": {
+      "count": 41,
+      "expected": 21,
+      "diff": 20,
+      "date": "2026-12-08",
+      "why": "a stitched chunked transcript; kept as a dated stale record",
+      "note": "tail_gap -19.93 s with a tail that is this file's own Quran text repeated - the last word heard is موتها, the ayah's own, so this is the repetition artefact class and not a hallucination. Count and verdict stand.",
+      "claim_withdrawn": "the note called the tail a repetition of this file own Quran text; the windowed read shows the ayah once and no repeat"
+     },
+     "class": "recogniser",
+     "count_correction": {
+      "from": 41,
+      "to": 20,
+      "expected": 21,
+      "date": "2026-12-08",
+      "evidence": "windowed read above; the whole-file pass on the same file gives 20 at the same positions"
+     },
+     "covered_to_s": 30.29
     },
     "64": {
      "n": 20,
@@ -2700,7 +2718,8 @@
       "classification": "this ayah",
       "instrument": "the tail transcription tokenised and matched against tools/text_tokens.json: this ayah, the next ayah, and every other ayah of the same surah"
      },
-     "tail_consequence": "no duplicate in the audio and the tail repeats words the row already counts: the surplus is a read loop, so n overcounts by the repeated stretch where that stretch was counted"
+     "tail_consequence": "no duplicate in the audio and the tail repeats words the row already counts: the surplus is a read loop, so n overcounts by the repeated stretch where that stretch was counted",
+     "note_superseded": "2026-12-08: this note called the tail a repetition of the file own Quran text. The windowed read of the same audio in the 128 edition shows the ayah once, ending at 29.1 s of a 30.29 s file, with no repeat, so the repeat claim is withdrawn. The count of 20 stands and is now the count in both editions."
     }
    },
    "cleared": "cleared: windowed re-read recovers the whole of 030:24, cover 1.000, ومن اياته يوريكم البرق خوفا وطمعا ... ان في ذلك لايات لقوم يعقلون. The whole-file read ran long with repeats, 41 heard against 21. Tail species, no missing word. Not a defect.",
@@ -6480,7 +6499,9 @@
    "stands": 0,
    "unsettled": 0
   },
-  "verdict_note": "Every flagged row in this edition is adjudicated: stands 0 and unsettled 0, stated as zero rather than left out. cleared means flagged and resolved as not a defect, with the settling instrument in the row note."
+  "verdict_note": "Every flagged row in this edition is adjudicated: stands 0 and unsettled 0, stated as zero rather than left out. cleared means flagged and resolved as not a defect, with the settling instrument in the row note.",
+  "chunked": 4,
+  "_derived": "recomputed from the rows by tools/spanwrite.py"
  },
  "read_64": {
   "edition": "64",
@@ -6519,7 +6540,9 @@
    "stands": 0,
    "unsettled": 0
   },
-  "verdict_note": "Every flagged row in this edition is adjudicated: stands 0 and unsettled 0, stated as zero rather than left out. cleared means flagged and resolved as not a defect, with the settling instrument in the row note."
+  "verdict_note": "Every flagged row in this edition is adjudicated: stands 0 and unsettled 0, stated as zero rather than left out. cleared means flagged and resolved as not a defect, with the settling instrument in the row note.",
+  "chunked": 2,
+  "_derived": "recomputed from the rows by tools/spanwrite.py"
  },
  "cleared": {
   "030004.mp3": "Windowed re-read clears the whole-file flag. Cover 1.000 over 64, 16 tokens heard against 12 reference tokens; transcript carries the ayah end to end. windowed re-read (6 s windows, 1.5 s overlap, merged tokens) recovers the whole ayah; the -N was a single-pass whole-file decode collapsing on a short file, not missing audio. (The row n is the whole-file count; the token figure quoted here is the windowed pass.)",
@@ -6650,7 +6673,8 @@
    },
    "verdict_note": "Every flagged row in this edition is adjudicated: stands 0 and unsettled 0, stated as zero rather than left out. cleared means flagged and resolved as not a defect, with the settling instrument in the row note.",
    "chunked": 4,
-   "_source": "128k repo"
+   "_source": "128k repo",
+   "_derived": "recomputed from the rows by tools/spanwrite.py"
   },
   "64": {
    "edition": "64",
@@ -6691,7 +6715,8 @@
    },
    "verdict_note": "Every flagged row in this edition is adjudicated: stands 0 and unsettled 0, stated as zero rather than left out. cleared means flagged and resolved as not a defect, with the settling instrument in the row note.",
    "chunked": 2,
-   "_source": "128k repo"
+   "_source": "128k repo",
+   "_derived": "recomputed from the rows by tools/spanwrite.py"
   }
  },
  "boundary_repeat_check": {
@@ -6704,5 +6729,13 @@
   },
   "note": "a repeat left in the file adds words, so it must show as a surplus; none was found, so no boundary in this table has its cut on the wrong side of a repeat. The one repeat boundary in the range is 037152, where the cut sits BEFORE the repeat, which the owner cleared by ear on 7 December.",
   "recorded": "7 December 2026"
+ },
+ "flagged_by_class": {
+  "open": 0,
+  "over_count": 0,
+  "over_report": 0,
+  "recogniser": 1,
+  "source_gap": 0,
+  "truncated_read": 0
  }
 }
