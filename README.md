@@ -2031,3 +2031,15 @@ Read this before writing a table.
     the AUDIO carries, checked against level, never from the last token the read happened to emit; a token sitting inside digital silence
     is a phantom and no boundary question may be built on it. The 64 edition's count of 24 is corrected to 18 on the same pass, the six
     extra tokens being a repeated station line hallucinated past the ayah's last word.
+
+208. A BOUNDARY NUMBER WITHOUT ITS CORPUS IS AMBIGUOUS. (main, 2026-12-08, after a run spent reconciling two
+    corpora that were never about each other. Written first as 203, in the gap left when the merge-gate lane's
+    rules 200 to 203 were lost to a stale whole-file copy; moved to 207 when those numbers were taken, and to
+    208 when the wB lane's rule landed at 207; the text is unchanged by the moves.)
+    The Khosht corpus and the Minshawi corpus number their surahs and ayahs the same way and name their files the
+    same way, NNNNNN.mp3, and the audio is different: Khosht 029062 is 308,915 bytes and 19.240 s, Minshawi 029062
+    is 283,838 bytes and 17.660 s. A figure that names a boundary without naming its corpus cannot be checked
+    against anything, and a measurement carried from one corpus to the other reads as a contradiction rather than
+    as a mistake - the Khosht head arrays matched no position in the Minshawi master above 0.858, while the
+    Minshawi files' own arrays match their own positions at 0.998. Name the corpus on every boundary reference,
+    and treat a figure that arrives without one as unsourced until the corpus is known.
