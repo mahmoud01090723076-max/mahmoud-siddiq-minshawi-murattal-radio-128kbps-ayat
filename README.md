@@ -2088,8 +2088,11 @@ Read this before writing a table.
     the tree reads a plan file - no tool, no gate line, no README reference - and its content is a subset of what the
     spans file already carries: bare file names with no start_s, end_s or plan_span, plus a grid_s. So the member was
     dropped rather than qualified, and the 48 files moved to work/scratch/, where they stay recoverable and outside
-    every glob that reads work/. The test for the next shared member is this one: if the file cannot say which surah
-    it is about, it cannot be cited as the provenance for that surah.
+    every glob that reads work/. And the part file was not merely keyed by the wrong thing, it was measurably a
+    different record: its 057 rows put the boundary at 949.365 where the surah-keyed file has 949.36, because it
+    rounded to the master grid - sixteen to eighteen rows, sub-10 ms, and the reason a part-keyed file must never be
+    the provenance rather than an argument about key names. The test for the next shared member is this one: if the
+    file cannot say which surah it is about, it cannot be cited as the provenance for that surah.
 
 211. A FILE THAT LEAVES A SHARED PROJECTION TAKES THE DIGEST WITH IT IN THE SAME COMMIT. (main, 2026-12-08, the plan
     removal.) work/.edition-shared.sha256 is a projection of work/, so moving 48 files out of work/ changed it: the
@@ -2122,4 +2125,9 @@ Read this before writing a table.
     was withdrawn under rule 210 with the digest rewrite in the same commit. The 290 therefore closed by REMOVAL and
     not by a fill, and the baseline ratchets from 290 to 0 in the commit after it. The removal also corrects a
     denominator this record had been quoting: the rows counted 6,493 and the published files on disk are 6,348 in each
-    edition, the difference being exactly the 145 duplicated rows.
+    edition, the difference being exactly the 145 duplicated rows. And the two counts that look like a
+    disagreement - 6,348 here and 4,126 reported from elsewhere - are two different builds, not two answers: 6,348 is
+    the COMPLETE corpus in one edition, 6,236 ayahs plus 112 basmala files named 000, and this build is complete
+    against it; 4,126 is the El-Khosht build at 94 of 114 surahs, whose twenty missing surahs and their basmalas come
+    to 2,222, and 4,126 + 2,222 = 6,348. A reader who meets both numbers without that sentence will measure them
+    against each other and find a defect that is not there.
