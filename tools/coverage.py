@@ -717,8 +717,11 @@ SELFTEST_PAIRS = [
      {'file': '014013.mp3', 'part': 31, 'master': 'm31', 'start_s': 10.860, 'end_s': 35.070}),
     ({'file': '015066.mp3', 'part': 31, 'master': 'm31', 'start_s': 1721.105, 'end_s': 1737.640},
      {'file': '015067.mp3', 'part': 32, 'master': 'm32', 'start_s': 11.350, 'end_s': 19.110}),
+    # 2026-12-08: the 029058 side of this pair recorded master 11483229, which is part 45. The row is part 46
+    # and its audio is part 46 (11483164); the row was corrected and this fixture follows it, so the self-test
+    # agrees with the tree it tests. The pair is still a part boundary either way, which is what it is here to show.
     ({'file': '029057.mp3', 'part': 45, 'master': '11483229', 'start_s': 1765.945, 'end_s': 1780.550},
-     {'file': '029058.mp3', 'part': 46, 'master': '11483229', 'start_s': 10.850, 'end_s': 35.860}),
+     {'file': '029058.mp3', 'part': 46, 'master': '11483164', 'start_s': 10.850, 'end_s': 35.860}),
 ]
 
 
