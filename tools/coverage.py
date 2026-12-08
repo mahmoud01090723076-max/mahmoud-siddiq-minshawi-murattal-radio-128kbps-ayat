@@ -4021,6 +4021,53 @@ def gate(repo):
         print('   exit 51 muqatta: %s - an opening spelled out letter by letter is where the two sides can disagree '
               'about how many tokens exist' % '; '.join('%s %s first %s last %s' % x for x in _muq51[:6]))
     _ran(51)
+    # exit 52: the published files' digests are a population, not a promise, and three states must never share one
+    # number. A block can carry the audio digest, be PRESENT with the sample facts and no digest, or be ABSENT from
+    # the entry entirely. The first is the identity a later reader checks a file against; the second is a hole a
+    # worker fills when it next touches that surah; the third is a schema shape - the surah was cut before the block
+    # was written, or its rows keep the facts under read/ instead. One number over the three would say "2,088 do not
+    # carry a digest" about two different repairs, which is the shape this gate has been wrong about before. The
+    # baseline sits on the present-but-undigested blocks: that is the population a per-surah fill can move, and a
+    # bulk backfill is what must not happen, because a digest written without re-reading the file is a claim about
+    # bytes nobody measured.
+    _have52 = 0
+    _nodig52 = 0
+    _noblk52 = {'128': 0, '64': 0}
+    _ev52 = 0
+    _nodig_by52 = {}
+    for _p52 in sorted(glob.glob(os.path.join(repo, 'work', 'spans_*.json'))):
+        try:
+            _d52 = json.load(open(_p52, encoding='utf-8'))
+        except Exception:
+            continue
+        if not isinstance(_d52, dict):
+            continue
+        _su52 = str(_d52.get('surah') or os.path.basename(_p52)[len('spans_'):-len('.json')])
+        for _f52 in (_d52.get('files') or []):
+            if not isinstance(_f52, dict):
+                continue
+            _ev52 += 2
+            for _e52 in ('128', '64'):
+                _b52 = _f52.get(_e52)
+                if not isinstance(_b52, dict):
+                    _noblk52[_e52] += 1
+                    continue
+                if any(_b52.get(_k52) for _k52 in ('audio_sha256', 'audio_sha', 'sha256_audio')):
+                    _have52 += 1
+                else:
+                    _nodig52 += 1
+                    _nodig_by52[_su52] = _nodig_by52.get(_su52, 0) + 1
+    _w52, _d52w = _baseline_word(52, _nodig52)
+    print('GATE %s exit 52: %d of %d entry-edition(s) carry an audio digest; %d are present with no digest (%s); %d '
+          'have no edition block at all (128 absent %d, 64 absent %d). %s. A missing digest is filled per surah when '
+          'that surah is next touched, never in bulk: a digest written without re-reading the file is a claim about '
+          'bytes nobody measured'
+          % (_w52, _have52, _ev52, _nodig52,
+             ', '.join('%s %d' % (k, v) for k, v in sorted(_nodig_by52.items())) or 'none',
+             _noblk52['128'] + _noblk52['64'], _noblk52['128'], _noblk52['64'], _d52w))
+    rc = _baseline_fail(52, _nodig52, rc)
+    _EVAL[52] = _ev52
+    _ran(52)
     _known = set(k for k in CODES if isinstance(k, int))
     _baselined = set(int(k) for k in (_BL or {}) if str(k).isdigit())
     _announced = _announced_set()
@@ -4212,6 +4259,7 @@ CODES = {
         'apart from a missing one, because it is the worse repair',
     50: 'the record does not number itself: two rule blocks carry the same number, or the run from the stated floor to the highest number has a hole. Reads numbering, not prose - a number is a field of the record, so this is not the prose test rule 199 forbids. It exists because a rule deleted from README by a whole-file copy is invisible to every other check the corpus has: the gate reads work files and code, and a rule that is gone simply stops being cited',
     51: 'a row whose heard head and tail both belong to the same OTHER ayah - the read sat on a different ayah from the one the row claims, which is the shape a shifted plan leaves. Reported beside it, per surah, are the classes that are NOT faults: resolved, unresolvable (spelling and normalisation divergence between the reference and the recogniser), muqatta (an opening spelled out letter by letter, where the two sides can disagree about how many tokens exist), loose (a common word that also opens or closes another ayah - a word that opens eight ayahs is not a position), ambiguous (a word repeated inside its own ayah) and skipped (the basmala files, which have no ayah of their own). Per surah the line also says whether the check was DECISIVE or PARTIAL: decisive where the row carries the full heard token sequence, partial where it carries only the two words, which is every read produced before the sequence became a required field',
+    52: 'edition blocks present in a spans entry with the sample facts and no audio digest - a population with a baseline, not a defect list. Reported beside it are the blocks that carry the digest and the blocks that are ABSENT from the entry entirely, because an absent block is a schema shape (a surah cut before the block was written, or rows that keep the facts under read/) and a present block without a digest is a hole a per-surah fill can close. The baseline sits on the second population only: a digest written without re-reading the file is a claim about bytes nobody measured, so the fill is per surah when the surah is next touched and never a bulk backfill',
     47: 'a row where the two editions read the same audio, carry the SAME count field, and disagree on its value. '
         'A REPORTED POPULATION with a baseline, not a defect list: it is the cheapest detector for the one count '
         'defect class proven to corrupt counts (004119 lost four tokens to a repeated phrase collapsing), it needs '
@@ -4221,7 +4269,7 @@ CODES = {
 }
 
 def _code_class(c):
-    if c in [3, 4, 8, 9, 10, 11, 12, 13, 14, 16, 18, 19, 21, 22, 23, 24, 28, 29, 30, 35, 37, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51]:
+    if c in [3, 4, 8, 9, 10, 11, 12, 13, 14, 16, 18, 19, 21, 22, 23, 24, 28, 29, 30, 35, 37, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52]:
         return 'HARD'
     if c in [32]:
         return 'CANDIDATE'

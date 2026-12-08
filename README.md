@@ -2089,3 +2089,20 @@ Read this before writing a table.
     "the shared fields of 149 work file(s) match the committed digest 360c8f78", the same digest in both editions.
     Corollary for any later move: recompute the projection before the commit, never after the push, and never push a
     digest that was computed against a tree you have since changed.
+
+212. THREE STATES OF A DIGEST ARE THREE NUMBERS, AND A DIGEST IS NEVER BACKFILLED IN BULK. (main, 2026-12-08, exit
+    52.) A published file's identity is the audio digest on its row, and counting the rows that carry one is not the
+    same question as counting the rows that do not. The population has three states and the gate prints all three:
+    10,898 of 12,986 entry-editions carry an audio digest; 290 are PRESENT with the sample facts and no digest, all
+    290 in work/spans_part61.json, 145 files x 2 editions; and 1,798 have no edition block at all - 451 with no 128
+    block (surahs 17, 18, 019, 020, whose rows keep the facts under a per-edition read/ key instead) and 1,347 with
+    no 64 block (005, 006, 037, 065 to 078, and the same four). Collapsing the last two into one number is how a
+    line comes to say "2,088 do not carry a digest" about two different repairs: an absent block is a schema shape
+    and needs a row written, a present block without a digest needs a digest measured. The baseline therefore sits on
+    the 290 only, and the fill is per surah, in the commit that next touches that surah. No bulk backfill: a digest
+    written without re-reading the file is a claim about bytes nobody measured, and a wrong digest is worse than a
+    missing one because a missing one says so. Where a path has more than one commit since it was published, the
+    digest is recorded with the commit list beside it rather than as a clean fact, because the file the digest
+    describes may not be the file the row's other fields were measured on. The 290 also name the next question this
+    lane cannot answer alone: a part-keyed spans file is the same shape as the plan member withdrawn in rule 210, and
+    whether it should exist is the owner's call, not a worker's.
