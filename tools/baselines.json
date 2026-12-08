@@ -126,7 +126,7 @@
  },
  "47": {
   "code": 47,
-  "count": 387,
+  "count": 383,
   "direction": "down",
   "evaluated": 6248,
   "history": [
@@ -149,9 +149,14 @@
     "count": 387,
     "set_in": "900adaa395d797a5a8dff3b00093de8e19511ad8",
     "why": "lowered to 387: three rows closed by wB's continuation reads (the whole-file windowed read replacing the tail-window reading) - 006014 24/36 to 24/24, 006046 22/28 to 22/22, 033052 25/19 to 25/25, in b930255, 7142686 and 0aad66e. 387 of 5989 like-for-like rows disagree"
+   },
+   {
+    "count": 383,
+    "set_in": "67b14b57293759869de7e22fcd0862784074c908",
+    "why": "lowered: the population is 383 row-editions on this tree. Recomputed on the tree at 9bec089, where the 387 was set, and diffed against the current tree: four closed and none opened - 006122 (25 against 29), 011056 (18 against 24), 012063 (17 against 36), 030024 (41 against 20), each closed by another lane windowed read landing after the baseline was written. The baseline follows the rows down and still fails above the population"
    }
   ],
-  "set_in": "900adaa395d797a5a8dff3b00093de8e19511ad8",
+  "set_in": "67b14b57293759869de7e22fcd0862784074c908",
   "unit": "row",
   "what": "a row where the two editions read the same audio, carry the SAME count field (n against n, heard_words against heard_words) and disagree on its value. Rows carrying n in one edition and heard_words in the other are a field mismatch, are reported on their own line and are counted nowhere here"
  },
